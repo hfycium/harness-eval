@@ -526,7 +526,7 @@ export async function main(argv = process.argv.slice(2)) {
   if (preflight.status !== 'ready') {
     run.execution.status = 'not_admitted';
     run.execution.error = { code: 'adapter_not_admitted', message: preflight.reason, phase: 'preflight' };
-    for (const item of preflight.missing ?? []) {
+    for (const item of preflight.blockers ?? preflight.missing ?? []) {
       const field = typeof item === 'string' ? item : item.field;
       const reason = typeof item === 'string' ? 'unknown' : item.reason ?? 'unknown';
       const detail = typeof item === 'string' ? preflight.reason : item.detail ?? preflight.reason;

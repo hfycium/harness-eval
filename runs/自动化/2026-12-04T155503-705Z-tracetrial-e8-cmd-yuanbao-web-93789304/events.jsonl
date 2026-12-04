@@ -1,0 +1,2 @@
+{"sequence":1,"timestamp":"2026-12-04T15:55:03.718Z","phase":"prepare","actor":"launcher","event":"run_created","result":"ok","details":{"run_id":"2026-12-04T155503-705Z-tracetrial-e8-cmd-yuanbao-web-93789304"}}
+{"sequence":2,"timestamp":"2026-12-04T15:55:03.722Z","phase":"preflight","actor":"launcher","event":"execution_blocked","result":"not_admitted","details":{"code":"adapter_not_admitted","message":"当前 case、prompt 与输入哈希没有匹配的元宝能力审查映射。 本运行没有交互终端，无法完成人工检查点。 产物格式或数量不在当前元宝适配器支持范围内。 元宝网页适配器尚未集成可审计的原生命令工具。 没有证据证明元宝执行环境可访问本次 Runner 隔离 workspace。","phase":"preflight"}}

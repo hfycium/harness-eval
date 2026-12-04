@@ -50,6 +50,7 @@ export class YuanbaoWebAdapter extends HarnessAdapter {
     if (!yuanbaoArtifactFormat(artifacts, admission.capability)) missing.push('task_artifact_contract_unsupported');
     const commandTask = /(?:^|[\\/])[^\\/]+\.cmd$/i.test(task?.input_destination ?? '') || /^E8-/i.test(task?.dataset_task_id ?? '');
     if (commandTask) missing.push('native_command_tool_unavailable');
+    if (commandTask) missing.push('runner_workspace_command_access_unverified');
     const profile = process.env[profileEnv];
     if (!profile || !path.isAbsolute(profile)) missing.push('profile_path');
     else {
@@ -59,7 +60,23 @@ export class YuanbaoWebAdapter extends HarnessAdapter {
     }
     if (!Number.isInteger(timeoutSeconds) || timeoutSeconds < 1) missing.push('timeout_seconds');
     try { requireProbe.resolve('playwright'); } catch { missing.push('playwright_dependency'); }
-    return missing.length ? { status: 'not_admitted', missing, reason: '元宝网页适配器仅支持已审查的 TXT/XLSX 文件往返，未集成本地命令工具，且无法证明其可访问 Runner 工作区。' } : { status: 'ready', missing: [] };
+    const details = {
+      task_capability_not_reviewed: { reason: 'not_reviewed', detail: '当前 case、prompt 与输入哈希没有匹配的元宝能力审查映射。' },
+      entry_id: { reason: 'unsupported', detail: '请求的入口不是 yuanbao-web-playwright。' },
+      unsupported_model_label: { reason: 'unsupported', detail: '适配器仅支持配置标签 Hy4。' },
+      unsupported_mode_label: { reason: 'unsupported', detail: '适配器仅支持配置标签专家模式。' },
+      interactive_terminal: { reason: 'not_configured', detail: '本运行没有交互终端，无法完成人工检查点。' },
+      task_artifact_contract_unsupported: { reason: 'unsupported', detail: '产物格式或数量不在当前元宝适配器支持范围内。' },
+      native_command_tool_unavailable: { reason: 'not_integrated', detail: '元宝网页适配器尚未集成可审计的原生命令工具。' },
+      runner_workspace_command_access_unverified: { reason: 'unknown', detail: '没有证据证明元宝执行环境可访问本次 Runner 隔离 workspace。' },
+      profile_path: { reason: 'not_configured', detail: '未配置仓库外的专用浏览器 Profile 路径。' },
+      profile_outside_repository: { reason: 'unsupported', detail: '浏览器 Profile 必须位于仓库外，避免将登录状态写入仓库。' },
+      timeout_seconds: { reason: 'unsupported', detail: '运行超时必须是正整数秒数。' },
+      playwright_dependency: { reason: 'not_configured', detail: '未能从元宝 Playwright 探针包解析 Playwright 依赖。' },
+    };
+    const blockers = missing.map(field => ({ field, ...(details[field] ?? { reason: 'unknown', detail: '适配器没有提供此阻塞项的详细分类。' }) }));
+    const reason = blockers.length ? blockers.map(blocker => blocker.detail).join(' ') : null;
+    return missing.length ? { status: 'not_admitted', missing, blockers, reason } : { status: 'ready', missing: [], blockers: [] };
   }
   buildInvocation() { throw new Error('yuanbao-web uses runSession'); }
   async runSession(context) {
