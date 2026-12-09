@@ -1,0 +1,137 @@
+{
+  "record_version": "0.1",
+  "kind": "diagnostic_not_official_score",
+  "case_id": "spreadsheetbench-493-18-tc2",
+  "dataset_task_id": "493-18",
+  "test_case_index": 2,
+  "run_id": "2026-12-06T070910-527Z-spreadsheetbench-493-18-tc2-codex-container-2320f9b3",
+  "answer_position": "A1:F7",
+  "answer": {
+    "sha256": "17a4f4c745fb95b48815e73efb2d4eb21f492d26002ae18d9f5b72f05dc1c0e7"
+  },
+  "output": {
+    "path": "runs\\自动化\\2026-12-06T070910-527Z-spreadsheetbench-493-18-tc2-codex-container-2320f9b3\\artifacts\\outputs\\493-18_2_output.xlsx",
+    "sha256": "9fdca37e602b6e3cf0276205634753e9b5744c8f8893142e288817d87500aa41"
+  },
+  "evaluator": {
+    "sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+    "note": "official comparator module was imported and used for every comparison below"
+  },
+  "official_decision": {
+    "passed": false,
+    "detail": "",
+    "note": "compare_workbooks() drops the per-range message; detail is normally empty"
+  },
+  "artifact_present": true,
+  "sections": [
+    {
+      "sheet": "Sheet1",
+      "range": "A1:F7",
+      "official_range_pass": false,
+      "official_message": "Value difference at cell A2: ws_gt has Audi,                    ws_proc has None",
+      "mismatch_count": 12,
+      "mismatches": [
+        {
+          "cell": "A2",
+          "answer_value": "'Audi'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "A3",
+          "answer_value": "'Porsche'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "A4",
+          "answer_value": "None",
+          "product_value": "'Audi'",
+          "answer_type": "NoneType",
+          "product_type": "str"
+        },
+        {
+          "cell": "A6",
+          "answer_value": "None",
+          "product_value": "'Porsche'",
+          "answer_type": "NoneType",
+          "product_type": "str"
+        },
+        {
+          "cell": "B2",
+          "answer_value": "785",
+          "product_value": "None",
+          "answer_type": "int",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "B3",
+          "answer_value": "5235",
+          "product_value": "None",
+          "answer_type": "int",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "B4",
+          "answer_value": "None",
+          "product_value": "785",
+          "answer_type": "NoneType",
+          "product_type": "int"
+        },
+        {
+          "cell": "B6",
+          "answer_value": "None",
+          "product_value": "5235",
+          "answer_type": "NoneType",
+          "product_type": "int"
+        },
+        {
+          "cell": "C2",
+          "answer_value": "'Blue'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "C3",
+          "answer_value": "'Pink'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "C4",
+          "answer_value": "None",
+          "product_value": "'Blue'",
+          "answer_type": "NoneType",
+          "product_type": "str"
+        },
+        {
+          "cell": "C6",
+          "answer_value": "None",
+          "product_value": "'Pink'",
+          "answer_type": "NoneType",
+          "product_type": "str"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cells_checked": 42,
+    "mismatched_cells": 12,
+    "formula_without_cached_value": 0,
+    "verdict": "answer_values_differ"
+  },
+  "sheets": {
+    "answer": [
+      "Sheet1"
+    ],
+    "product": [
+      "Sheet1"
+    ],
+    "missing_in_product": [],
+    "extra_in_product": []
+  }
+}
