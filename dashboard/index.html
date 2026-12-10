@@ -1,0 +1,53 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harness 竞品评测面板</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="workflow-data.js" defer></script>
+  <script src="records-data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <h1>Harness 评测</h1>
+    <nav class="page-nav" aria-label="主导航"><a class="active" href="./index.html" aria-current="page">总览</a><a href="./records.html">评测记录</a></nav>
+    <div class="controls" aria-label="面板视图控制">
+      <button id="nav-toggle" type="button" class="quiet" aria-expanded="false" aria-controls="task-list">题目列表</button>
+      <select id="task" aria-label="题目"></select>
+      <button id="mode-product" type="button" class="quiet">按产品</button>
+      <select id="product" aria-label="产品" hidden></select>
+      <button id="show-index" type="button" class="quiet" hidden>自动证据索引</button>
+    </div>
+  </header>
+  <button id="nav-scrim" type="button" aria-label="关闭题目列表" tabindex="-1" hidden></button>
+  <main class="wrap">
+    <nav id="task-list" aria-label="评测题目"></nav>
+    <section class="workspace">
+      <section id="dataset-progress" class="dataset-progress" aria-label="当前测试集进展"></section>
+      <section id="dataset-overview" class="dataset-overview" aria-live="polite"></section>
+      <nav id="dataset-tabs" class="dataset-tabs" aria-label="测试集"></nav>
+      <div class="titleline">
+        <h2 id="view-title">五产品对比</h2>
+        <span id="task-note"></span>
+      </div>
+      <div id="issues" class="issue-list" aria-label="当前题目的异常提示"></div>
+      <section class="comparison" id="comparison" aria-label="五产品实例对比"></section>
+      <section id="workflow-detail" class="workflow-detail" hidden></section>
+      <section class="product-view" id="product-view" aria-label="按产品查看结果" hidden></section>
+      <section class="index-view" id="index-view" aria-label="自动化运行证据索引" hidden>
+        <div class="index-heading">
+          <h2>自动化运行证据索引</h2>
+          <input id="index-search" type="search" placeholder="搜索 run_id、题目或产品" aria-label="搜索证据索引">
+        </div>
+        <p id="index-note" class="index-note"></p>
+        <div class="index-table-wrap"><table class="index-table"><thead><tr><th>运行 / 题目</th><th>产品</th><th>执行</th><th>官方评分</th><th>产物证据</th><th>查看</th></tr></thead><tbody id="index-rows"></tbody></table></div>
+      </section>
+      <section class="detail" id="detail" aria-live="polite" hidden></section>
+      <footer>时间按可核验来源展示；token、积分与倍率口径不统一，面板不作跨产品比较。</footer>
+    </section>
+  </main>
+</body>
+</html>
