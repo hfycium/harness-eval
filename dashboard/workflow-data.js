@@ -171,6 +171,58 @@ workflowCatalog.spreadsheetbench['160-6'] = {
   scoreEvidence: 'runs/review/doubao-spreadsheetbench-rerun-20261210/official-scores/160-6/task-score.json'
 };
 
+const macCandidateLog = 'runs/review/mac-pending-batch-log-20261211/run-log.csv';
+const macCandidateEvidence = label => [{ label, path: macCandidateLog }];
+workflowCatalog.spreadsheetbench['160-6'] = {
+  ...workflowCatalog.spreadsheetbench['160-6'],
+  calibration: '既有 Codex 与豆包单例评分记录保留。本批 Mac 候选探索未运行评分器：WorkBuddy tc1/tc2 与元宝 tc1–tc3 有回收记录；WorkBuddy tc3 因输入被原位改写而停止，输入已从校验包恢复。',
+  attribution: '本批共观察到不同产品的界面执行和交付；WorkBuddy tc3 出现输入改写/恢复异常，产物排除。候选探索不改变既有评分，也不能据此推断 Harness 内部实现。',
+  attributionLevel: '候选探索未评分；WorkBuddy 输入边界异常待核',
+  manualEvidence: macCandidateEvidence('Mac 候选批次运行日志（未评分）'),
+};
+workflowCatalog.spreadsheetbench['239-25'] = {
+  ...workflowCatalog.spreadsheetbench['239-25'],
+  calibration: '本批 Mac 候选运行未评分。豆包工作 tc1–tc3、WorkBuddy tc2 与元宝 tc1 有完成记录；WorkBuddy tc1/tc3 因目录枚举或读取未上传归档材料而停止，元宝 tc2 仍提交处理中，tc3 未尝试。',
+  attribution: 'WorkBuddy 两次运行出现题包目录枚举/未上传归档读取迹象，相关产物排除；其余完成状态仅代表界面交付，尚未比较内容。元宝 tc2 的最终状态未知。',
+  attributionLevel: '候选探索未评分；WorkBuddy 隔离异常，元宝一例处理中',
+  manualEvidence: macCandidateEvidence('Mac 候选批次运行日志（未评分）'),
+};
+workflowCatalog.spreadsheetbench['269-43'] = {
+  ...workflowCatalog.spreadsheetbench['269-43'],
+  calibration: '既有 Codex/豆包候选评分与本批 Mac 手工探索分开保留。本批 WorkBuddy 与豆包工作有完成记录；元宝三例因断连未尝试。未运行评分器。',
+  attribution: '本批只记录界面运行与产物交付，不形成新评分。元宝连接中断导致三例未尝试；其他产品的结果需评测侧复核后再归因。',
+  attributionLevel: '候选探索未评分；元宝未尝试',
+  manualEvidence: macCandidateEvidence('Mac 候选批次运行日志（未评分）'),
+};
+workflowCatalog.spreadsheetbench['283-7'] = {
+  ...workflowCatalog.spreadsheetbench['283-7'],
+  calibration: '原有 Codex/豆包评分记录不变。本批只补 WorkBuddy 与元宝的候选探索；未运行评分器，正式纳入仍待人工决定。',
+  attribution: '本批两产品状态、附件与产物交付摘要见 Mac 运行日志。当前不据候选探索改写既有试跑分或判断题目准入。',
+  attributionLevel: '候选探索未评分；正式准入待人工决定',
+  manualEvidence: macCandidateEvidence('Mac 候选批次运行日志（未评分）'),
+};
+workflowCatalog.spreadsheetbench['458-24'] = {
+  ...workflowCatalog.spreadsheetbench['458-24'],
+  calibration: '本批 Mac 候选探索记录了 WorkBuddy、豆包工作运行；元宝三例因连接中断未尝试。未运行评分器。',
+  attribution: '界面完成与产物回收只作为候选观察；需评测侧核验产物后再比较答案差异。本批没有新增评分或正式结果。',
+  attributionLevel: '候选探索未评分；元宝未尝试',
+  manualEvidence: macCandidateEvidence('Mac 候选批次运行日志（未评分）'),
+};
+workflowCatalog.spreadsheetbench['469-9'] = {
+  ...workflowCatalog.spreadsheetbench['469-9'],
+  calibration: '既有 Codex/豆包候选评分与本批 Mac 手工探索分开保留。本批 WorkBuddy 有完成记录；元宝三例因断连未尝试。未运行评分器。',
+  attribution: '本批未评分。WorkBuddy 界面交付摘要留在运行日志；元宝三例未尝试。产品内部轨迹和隔离状态未知。',
+  attributionLevel: '候选探索未评分；元宝未尝试',
+  manualEvidence: macCandidateEvidence('Mac 候选批次运行日志（未评分）'),
+};
+workflowCatalog.spreadsheetbench['58296'] = {
+  ...workflowCatalog.spreadsheetbench['58296'],
+  calibration: '评分口径仍待核：官方比较器读取公式缓存，不核验公式文本或触发重算。本批 WorkBuddy 与豆包工作仅作非计分探索；WorkBuddy tc3 因读取未上传归档材料而停止并排除，豆包 tc2 因提示正文未确认而取消，元宝三例未尝试。',
+  attribution: '本批非计分探索，不报告分数。WorkBuddy 的输入恢复说明构成未上传材料读取迹象，相关产物排除；豆包 tc2 未确认提示正文即停止。',
+  attributionLevel: '评分口径待核；非计分探索；存在隔离异常',
+  manualEvidence: macCandidateEvidence('Mac 非计分探索运行日志'),
+};
+
 workflowCatalog.spreadsheetbench['177-6'] = {
   tags: ['spreadsheet','files','steps','verify','deliver'],
   calibration: '官方答案与评分口径对 NBSP-only 月格的空白/零约定冲突，现阶段暂停正式比较。豆包 tc1 只显示 prompt.md 附件卡片，缺少 input.xlsx，未提交、无产物。',
@@ -326,8 +378,14 @@ pdfTask.evidence.push(
 );
 
 const quoteTask = workflowCatalog.theagentcompany.find(task => task.id === 'admin-get-best-vendor-quote');
+quoteTask.status = '候选探索：WorkBuddy、豆包工作已交付；元宝未尝试；未评分';
+quoteTask.attribution = 'Mac 候选批次中 WorkBuddy 与豆包工作均交付 CSV；本地改编候选不参与 Mac 评分，当前未做内容评分。元宝因连接中断未尝试。';
+quoteTask.attributionLevel = '候选探索已交付；未评分；元宝未尝试';
+quoteTask.evidence = [...(quoteTask.evidence ?? []), {label:'Mac 候选批次运行日志',path:macCandidateLog}];
 quoteTask.productResults = {
   Codex: { state:'fail', label:'内容差异', entries:[{ batch:'本地改编试跑 · 1 次', headline:'CSV 缺 1 家符合供应商', note:'输出 CloudTech、TechPro，遗漏 DataCore；按校正后的本地 checker 判内容失败，不是官方 benchmark 分。', evidence:tacEvidence(['运行记录','runs/自动化/2026-12-09T060041-108Z-theagentcompany-admin-get-best-vendor-quote-local-codex-c623a510/run.json'],['校正后评分','runs/review/theagentcompany-office-files-pilot-20261209/codex-admin-get-best-vendor-quote-corrected-score-2026-12-10.json'],['CSV 产物','runs/自动化/2026-12-09T060041-108Z-theagentcompany-admin-get-best-vendor-quote-local-codex-c623a510/artifacts/outputs/valid-quotes.csv'])}] },
+  WorkBuddy: { state:'partial', label:'候选已交付 · 未评分', entries:[{batch:'Mac 候选探索 · 2026-12-10',headline:'CSV 已交付',note:'界面称筛出 CloudTech Industries 与 TechPro Solutions；未做本地内容评分，不作为官方分。',evidence:tacEvidence(['Mac 运行日志',macCandidateLog])}] },
+  豆包工作: { state:'partial', label:'候选已交付 · 未评分', entries:[{batch:'Mac 候选探索 · 2026-12-10',headline:'CSV 已交付',note:'本地改编候选；运行回执和产物哈希见日志，未做内容评分，不作为官方分。',evidence:tacEvidence(['Mac 运行日志',macCandidateLog])}] },
 };
 
 const sqlProducts = workflowCatalog.theagentcompany.find(task => task.id === 'ds-sql-exercise');
@@ -355,9 +413,15 @@ excelProducts.productResults = {
 };
 
 const stockProducts = workflowCatalog.theagentcompany.find(task => task.id === 'ds-stock-analysis-slides');
+stockProducts.status = '豆包工作候选运行已交付三份产物；WorkBuddy 因读取未上传文件而停止；未评分';
+stockProducts.attribution = '豆包工作界面显示用时 2 小时 46 分 27 秒，交付清洗 CSV、5 页演示文稿和讲稿；本地改编候选不参与 Mac 评分，当前未评分。WorkBuddy 出现读取未上传 design-principle.md 的子任务，运行已取消，产物排除。';
+stockProducts.attributionLevel = '豆包工作已交付、未评分；WorkBuddy 隔离异常并排除';
+stockProducts.evidence = [...(stockProducts.evidence ?? []), {label:'Mac 候选批次运行日志（含三份产物哈希）',path:macCandidateLog}];
 stockProducts.productResults = {
   Codex: { state:'fail', label:'本地结构差异', entries:[{ batch:'本地改编试跑 · 2026-12-10', headline:'结构检查未通过 · 无总分', note:'CSV 表头和行内容未匹配；另有首次运行超时。', evidence:tacEvidence(['运行记录','runs/自动化/2026-12-10T055422-388Z-theagentcompany-ds-stock-analysis-slides-local-codex-56cc9b96/run.json'],['结构评分','runs/自动化/2026-12-10T055422-388Z-theagentcompany-ds-stock-analysis-slides-local-codex-56cc9b96/artifacts/local-structural-score.json'],['PPTX 产物','runs/自动化/2026-12-10T055422-388Z-theagentcompany-ds-stock-analysis-slides-local-codex-56cc9b96/artifacts/outputs/stock_analysis.pptx'])}] },
   DSH: { state:'partial', label:'本地调整分', entries:[{ batch:'本地改编试跑 · 2026-12-10', headline:'本地质量调整 2/8', note:'CSV 0/1、图表可读性 0/5（标签乱码）、讲稿替代 judge 2/2；非官方分。', evidence:tacEvidence(['运行记录','runs/自动化/2026-12-10T022037-105Z-theagentcompany-ds-stock-analysis-slides-local-dsh-container-586d36a8/run.json'],['质量调整分','runs/自动化/2026-12-10T022037-105Z-theagentcompany-ds-stock-analysis-slides-local-dsh-container-586d36a8/artifacts/upstream-checkpoint-local-score.json'],['图表复核','runs/自动化/2026-12-10T022037-105Z-theagentcompany-ds-stock-analysis-slides-local-dsh-container-586d36a8/artifacts/chart-review/README.md'])}] },
+  豆包工作: { state:'partial', label:'候选已交付 · 未评分', entries:[{batch:'Mac 候选探索 · 2026-12-10 至 11',headline:'三份产物已交付',note:'清洗 CSV、5 页演示文稿和讲稿；界面用时 2小时46分27秒。三份产物 SHA-256 见运行日志。本地改编候选不参与 Mac 评分，未给分。',evidence:tacEvidence(['Mac 运行日志',macCandidateLog])}] },
+  WorkBuddy: { state:'blocked', label:'已停止 · 隔离异常', entries:[{batch:'Mac 候选探索 · 2026-12-10',headline:'运行取消；产物排除',note:'界面出现准备读取未上传的 design-principle.md 子任务；按规则停止，未回收或使用产物。',evidence:tacEvidence(['Mac 运行日志',macCandidateLog])}] },
 };
 
 Object.assign(excelTask, {

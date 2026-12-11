@@ -146,7 +146,7 @@ function issueDefinitions(task, taskRows) {
   ];
   if (task?.id === '58296') return [
     { label: '评分器限制', info: 'formula' },
-    { label: '未试跑', info: 'formula' },
+    { label: '非计分探索', info: 'formula' },
   ];
   if (task?.id === '115-31') {
     const latestByInstance = new Map();
@@ -574,6 +574,7 @@ function renderSpreadsheetWorkflow(task, rows) {
   const source = meta.evidence ? `<p>${escapeHtml(meta.evidence)}</p>` : '';
   const scoreEvidence = meta.scoreEvidence
     ? `<p><a href="../${escapeHtml(meta.scoreEvidence)}">查看官方评分与归档记录</a></p>` : '';
+  const manualEvidence = (meta.manualEvidence ?? []).map(item => `<li><a href="../${escapeHtml(item.path)}">${escapeHtml(item.label)}</a></li>`).join('');
   const promptStatus = task.promptStatus ? `<section class="prompt-status"><div class="prompt-status-head"><h4>提示修订</h4><span class="pill ${escapeHtml(task.promptStatus.kind ?? 'na')}">${escapeHtml(task.promptStatus.label)}</span></div><p>${escapeHtml(task.promptStatus.detail)}</p><p><b>下一步</b>：${escapeHtml(task.promptStatus.next)}</p><a href="../${escapeHtml(task.promptStatus.evidence)}">查看提示/状态依据</a></section>` : '';
   const recLinks = rows.slice(0, 10).map(record => {
     let href = record.evidence;
@@ -586,7 +587,7 @@ function renderSpreadsheetWorkflow(task, rows) {
     ${renderAttributionDraft(task.id)}${renderStages(stages)}
     ${promptStatus}
     <div class="workflow-panels"><section><h4>评分校准</h4><p>${escapeHtml(calibration)}</p><small>评分分层：官方原始分、本地补充检查、报告计分、试跑与正式结果分别保留；Codex 结果只作证据，不自动决定准入。</small></section><section><h4>试跑后归因</h4><p>${escapeHtml(attribution)}</p><span class="attribution-label">${escapeHtml(meta.attributionLevel ?? '证据不足')}</span></section></div>
-    <details class="evidence-disclosure"><summary>题目来源与人工整理的证据</summary><ul><li><a href="../${escapeHtml(task.source)}">题目与选题来源</a></li>${recLinks || '<li>暂无关联试跑证据链接。</li>'}</ul>${source}${scoreEvidence}</details>
+    <details class="evidence-disclosure"><summary>题目来源与人工整理的证据</summary><ul><li><a href="../${escapeHtml(task.source)}">题目与选题来源</a></li>${recLinks || '<li>暂无关联试跑证据链接。</li>'}${manualEvidence}</ul>${source}${scoreEvidence}</details>
     <details class="evidence-disclosure"><summary>自动关联运行索引</summary>${indexedEvidence(task.id)}</details>
   </article>`;
 }
