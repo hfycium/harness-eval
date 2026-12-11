@@ -203,7 +203,7 @@ button.issue { cursor: pointer; }
 .tac-run-entry > small { display:block; min-height:28px; color:var(--muted); font-size:10px; line-height:1.35; }
 .tac-score-box { display:grid; grid-template-columns:1fr auto; align-items:center; gap:2px 5px; margin:2px 0 7px; padding:7px 8px; border:1px solid #dce5e1; border-left:3px solid #87958f; border-radius:6px; background:#f7f9f8; }
 .tac-score-box.pass { border-left-color:#23734b; background:#f1f8f3; }
-.tac-score-box.fail { border-left-color:#a63e32; background:#fff5f2; }
+.tac-score-box.fail { border-left-color:#707980; background:#f0f2f3; }
 .tac-score-box.warn { border-left-color:#a97813; background:#fffbf0; }
 .tac-score-box > span { color:#354b45; font-size:10px; font-weight:700; }
 .tac-score-box > strong { grid-column:2; grid-row:1 / span 2; color:var(--ink); font-size:19px; line-height:1.2; text-align:right; overflow-wrap:anywhere; }
@@ -230,7 +230,7 @@ button.issue { cursor: pointer; }
 
 .pill { display: inline-flex; align-items: center; width: fit-content; max-width: 100%; padding: 3px 8px; border-radius: 999px; background: #edf1f4; font-size: 12px; font-weight: 650; line-height: 1.35; white-space: normal; }
 .pass { background: #e3f2e9; color: #0d5539; }
-.fail { background: #f9e7e4; color: #852b24; }
+.fail { background: #dfe3e6; color: #303940; }
 .warn { background: #fff0cb; color: #674600; }
 .pilot { background: #eaf0fa; color: var(--blue); }
 .na { background: #e9edef; color: #3e4a54; }

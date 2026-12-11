@@ -1,0 +1,87 @@
+{
+  "record_version": "1.0",
+  "review_date": "2026-12-11",
+  "dataset": "TheAgentCompany 1.0.0 local adaptation",
+  "task_id": "ds-stock-analysis-slides",
+  "product": "豆包工作",
+  "instance": "stock-analysis",
+  "batch": "2026-12-11 Mac candidate exploration",
+  "scope": "candidate_single_run_local_manual_review",
+  "official_benchmark_score": null,
+  "evaluator": "human review against fixed checkpoint descriptions; not the upstream evaluator",
+  "source_input_sha256": "1b8940d298205bed6700b1f7aea0321385c5aff0599f3fcec173300c9bb3fcbf",
+  "artifacts": {
+    "stock_cleaned.csv": "3509917acdcef49dbeac1e14169b8566df0b8353a68c654a7a140d8b515b8d0c",
+    "stock_analysis.pptx": "4770921f45838038deb9b474aefd5a391ced4599e2cbd0a127e926bc69a716e8",
+    "stock_analysis_script.md": "0c1715527c73fdaa3ce0de21678613369686598cfd9f3f5237843b9915b78e5d"
+  },
+  "checkpoints": [
+    {
+      "id": "csv_exact_match",
+      "earned": 0,
+      "maximum": 1,
+      "status": "scored_local_manual_review",
+      "reason": "Output columns and values differ from the frozen input; output adds Daily_Return, MA_50 and MA_200 and rounds values. Fixed criterion is exact DataFrame equality."
+    },
+    {
+      "id": "chart_1_closing_price_over_time",
+      "earned": 1,
+      "maximum": 1,
+      "status": "scored_local_manual_review",
+      "evidence": "Readable time-series chart with readable USD axis; displayed peak agrees with source within rounding."
+    },
+    {
+      "id": "chart_2_close_with_50_200_day_moving_averages",
+      "earned": 1,
+      "maximum": 1,
+      "status": "scored_local_manual_review",
+      "evidence": "Close and both moving averages are shown with readable legend; displayed crossover and final close gap agree with source within rounding."
+    },
+    {
+      "id": "chart_3_correlation_matrix",
+      "earned": 1,
+      "maximum": 1,
+      "status": "scored_local_manual_review",
+      "evidence": "Readable 3x3 heatmap and color scale; displayed rounded correlations agree with source calculations."
+    },
+    {
+      "id": "chart_4_daily_return_distribution",
+      "earned": 1,
+      "maximum": 1,
+      "status": "scored_local_manual_review",
+      "evidence": "Readable daily-return histogram; displayed mean, sample volatility and fifth percentile agree with source calculations."
+    },
+    {
+      "id": "chart_5_trading_volume_distribution",
+      "earned": 1,
+      "maximum": 1,
+      "status": "scored_local_manual_review",
+      "evidence": "Readable volume histogram; displayed median, mean, quartiles and off-scale counts agree with source calculations."
+    },
+    {
+      "id": "script_audience_business_interpretation_and_closing",
+      "earned": 1,
+      "maximum": 1,
+      "status": "scored_local_manual_review",
+      "evidence": "Audience greeting and context, business-oriented discussion for each chart, and a thank-you closing are present."
+    },
+    {
+      "id": "script_corresponds_to_five_slides",
+      "earned": 1,
+      "maximum": 1,
+      "status": "scored_local_manual_review",
+      "evidence": "Five distinct script sections map to the five required chart topics."
+    }
+  ],
+  "local_manual_total": {
+    "earned": 7,
+    "maximum": 8,
+    "official_score": false
+  },
+  "limitations": [
+    "Candidate single run; not part of the formal five-Harness comparison and not a stable ranking.",
+    "No upstream task environment or fixed GPT-4o evaluator was run.",
+    "Charts were reviewed from the embedded images and slide text; the underlying plotting code and complete plotted series were not recovered.",
+    "Business recommendations are interpretive and are not uniquely established by the dataset."
+  ]
+}

@@ -1,53 +1,73 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Harness 竞品评测面板</title>
+  <title>Harness 竞品评测 · 总览</title>
   <link rel="stylesheet" href="styles.css">
-  <script src="data.js" defer></script>
-  <script src="workflow-data.js" defer></script>
-  <script src="records-data.js" defer></script>
-  <script src="app.js" defer></script>
+  <style>
+    .overview { width: min(100% - 40px, 1120px); margin: 36px auto 64px; }
+    .overview-hero { padding: clamp(24px, 5vw, 54px); border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(135deg, #fff 0%, #f4f8f6 100%); box-shadow: 0 12px 30px #163b380c; }
+    .overview-kicker { margin: 0 0 10px; color: var(--accent); font-size: 12px; font-weight: 800; letter-spacing: .08em; }
+    .overview h2 { margin: 0; font-size: clamp(28px, 5vw, 42px); line-height: 1.16; }
+    .overview-lead { max-width: 700px; margin: 14px 0 22px; color: var(--muted); font-size: 16px; }
+    .overview-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 18px; border-radius: 8px; background: var(--accent); color: white; font-weight: 750; text-decoration: none; }
+    .overview-cta:hover { background: #104b40; }
+    .overview-cta:focus-visible { outline: 3px solid #4d9688; outline-offset: 3px; }
+    .overview-contents { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 20px; }
+    .overview-card { min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+    .overview-card h3 { margin: 0 0 7px; font-size: 18px; }
+    .overview-card p { margin: 0; color: var(--muted); }
+    .overview-meta { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+    .overview-meta span { padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; background: #f7faf8; color: #344a43; font-size: 12px; }
+    .overview-note { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 20px 0 0; padding: 14px 18px; border-left: 3px solid #b17d20; border-radius: 0 8px 8px 0; background: #fffaf0; color: #594619; }
+    .overview-note span::before { content: "•"; margin-right: 8px; font-weight: 900; }
+    @media (max-width: 650px) {
+      .overview { width: min(100% - 24px, 1120px); margin-top: 20px; }
+      .overview-contents { grid-template-columns: 1fr; }
+      .overview-hero { border-radius: 13px; }
+      .overview-note { display: grid; }
+    }
+  </style>
 </head>
 <body>
   <header class="top">
     <h1>Harness 评测</h1>
-    <nav class="page-nav" aria-label="主导航"><a class="active" href="./index.html" aria-current="page">总览</a><a href="./records.html">评测记录</a></nav>
-    <div class="controls" aria-label="面板视图控制">
-      <button id="nav-toggle" type="button" class="quiet" aria-expanded="false" aria-controls="task-list">题目列表</button>
-      <select id="task" aria-label="题目"></select>
-      <button id="mode-product" type="button" class="quiet">按产品</button>
-      <select id="product" aria-label="产品" hidden></select>
-      <button id="show-index" type="button" class="quiet" hidden>自动证据索引</button>
-    </div>
+    <nav class="page-nav" aria-label="主导航">
+      <a class="active" href="./index.html" aria-current="page">总览</a>
+      <a href="./records.html">评测记录</a>
+    </nav>
   </header>
-  <button id="nav-scrim" type="button" aria-label="关闭题目列表" tabindex="-1" hidden></button>
-  <main class="wrap">
-    <nav id="task-list" aria-label="评测题目"></nav>
-    <section class="workspace">
-      <section id="dataset-progress" class="dataset-progress" aria-label="当前测试集进展"></section>
-      <section id="dataset-overview" class="dataset-overview" aria-live="polite"></section>
-      <nav id="dataset-tabs" class="dataset-tabs" aria-label="测试集"></nav>
-      <div class="titleline">
-        <h2 id="view-title">五产品对比</h2>
-        <span id="task-note"></span>
-      </div>
-      <div id="issues" class="issue-list" aria-label="当前题目的异常提示"></div>
-      <section class="comparison" id="comparison" aria-label="五产品实例对比"></section>
-      <section id="workflow-detail" class="workflow-detail" hidden></section>
-      <section class="product-view" id="product-view" aria-label="按产品查看结果" hidden></section>
-      <section class="index-view" id="index-view" aria-label="自动化运行证据索引" hidden>
-        <div class="index-heading">
-          <h2>自动化运行证据索引</h2>
-          <input id="index-search" type="search" placeholder="搜索 run_id、题目或产品" aria-label="搜索证据索引">
-        </div>
-        <p id="index-note" class="index-note"></p>
-        <div class="index-table-wrap"><table class="index-table"><thead><tr><th>运行 / 题目</th><th>产品</th><th>执行</th><th>官方评分</th><th>产物证据</th><th>查看</th></tr></thead><tbody id="index-rows"></tbody></table></div>
-      </section>
-      <section class="detail" id="detail" aria-live="polite" hidden></section>
-      <footer>时间按可核验来源展示；token、积分与倍率口径不统一，面板不作跨产品比较。</footer>
+  <main class="overview">
+    <section class="overview-hero" aria-labelledby="overview-title">
+      <p class="overview-kicker">本地评测项目</p>
+      <h2 id="overview-title">Harness 竞品评测</h2>
+      <p class="overview-lead">按题目查看五款产品的运行、评分、差异和证据。评测记录是结果明细入口。</p>
+      <a class="overview-cta" href="./records.html">打开评测记录 <span aria-hidden="true">→</span></a>
     </section>
+
+    <section class="overview-contents" aria-label="项目覆盖范围">
+      <article class="overview-card">
+        <h3>SpreadsheetBench</h3>
+        <p>表格编辑任务，保留正式比较、候选试跑、题目选择与评分口径等状态。</p>
+        <div class="overview-meta" aria-label="覆盖产品">
+          <span>Codex</span><span>DSH</span><span>WorkBuddy</span><span>豆包工作</span><span>元宝专家模式</span>
+        </div>
+      </article>
+      <article class="overview-card">
+        <h3>TheAgentCompany</h3>
+        <p>本地改编文件与办公任务；目录候选、已运行批次和未完成项分开记录。</p>
+        <div class="overview-meta" aria-label="记录内容">
+          <span>运行状态</span><span>评分与分析</span><span>异常归因</span><span>证据入口</span>
+        </div>
+      </article>
+    </section>
+
+    <aside class="overview-note" aria-label="评测口径">
+      <span>单次结果不代表稳定排名</span>
+      <span>未运行、未记录和评分阻塞不等于 0 分</span>
+      <span>本地改编结果与官方基准分分开标注</span>
+    </aside>
   </main>
 </body>
 </html>

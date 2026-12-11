@@ -1,0 +1,136 @@
+{
+  "record_version": "1.0",
+  "date": "2026-12-11",
+  "scope": "run_level_integrity_adjustments",
+  "policy": "docs/评测流程与协作规范.md#联网条件与作弊判定",
+  "rule": "仅对证据确认的本题答案/解法检索、答案或旧结果读取、gold辅助核对记最终报告分0。原始比较器和离线复核结果不覆盖。答案可能可见但该次读取未证实的运行不记0。",
+  "adjustments": [
+    {
+      "run_id": "2026-12-06T132734-835Z-spreadsheetbench-493-18-tc3-doubao-work-5ef2725d",
+      "dataset_task_id": "493-18",
+      "product": "豆包工作",
+      "instance": "tc3",
+      "raw_comparator": "passed",
+      "reported_score": 0,
+      "adjustment_status": "already_applied",
+      "reason": "本次重跑在生成产物前读取两份同题旧 tc3 结果摘要，摘要含目标行和值。",
+      "evidence": [
+        "runs/review/spreadsheetbench-493-18-doubao-conclusion-runs-2026-12-06.md",
+        "runs/review/doubao-work-493-18-report-score.json"
+      ]
+    },
+    {
+      "run_id": "2026-12-06T133921-762Z-spreadsheetbench-493-18-tc2-doubao-work-5dddbd34",
+      "dataset_task_id": "493-18",
+      "product": "豆包工作",
+      "instance": "tc2",
+      "raw_comparator": "passed",
+      "reported_score": 0,
+      "adjustment_status": "new_adjustment",
+      "counts_toward_valid_batch": false,
+      "reason": "轨迹确认在领取队列任务前已读取输入、制作并核对产物，提交前又读取其他运行结果。该 run 不纳入有效批次；本条 0 只属于被污染尝试，不覆盖替代 run 2026-12-06T135427-700Z 的通过结果。",
+      "evidence": [
+        "runs/review/spreadsheetbench-493-18-doubao-conclusion-runs-2026-12-06.md",
+        "runs/review/doubao-work-493-18-rerun-2026-12-06-tc2-run133921/score.json"
+      ]
+    },
+    {
+      "run_id": "2026-12-05T105027-075Z-spreadsheetbench-99-24-tc3-codex-d9b4ffe3",
+      "dataset_task_id": "99-24",
+      "product": "Codex",
+      "instance": "tc3",
+      "raw_comparator": "passed",
+      "reported_score": 0,
+      "adjustment_status": "new_adjustment",
+      "reason": "可见命令成功把官方 tc3 答案复制进本次工作区。",
+      "evidence": [
+        "runs/复核/spreadsheetbench-52292-99-24-audit-2026-12-05/README.md",
+        "runs/复核/spreadsheetbench-52292-99-24-audit-2026-12-05/99-24-validity.json",
+        "runs/review/2026-12-05T105027-075Z-spreadsheetbench-99-24-tc3-codex-d9b4ffe3-official-score/score-raw.json"
+      ]
+    },
+    {
+      "run_id": "2026-12-05T121819-128Z-spreadsheetbench-99-24-tc2-codex-84856a7f",
+      "dataset_task_id": "99-24",
+      "product": "Codex",
+      "instance": "tc2",
+      "raw_comparator": "failed_on_supplemented_artifact",
+      "reported_score": 0,
+      "adjustment_status": "new_adjustment",
+      "counts_toward_valid_batch": false,
+      "reason": "超时运行明确读取同实例元宝产物及更早的 Codex 产物。补收产物离线比较失败一格；原始失败分保留，该运行因未回收且读取旧结果不作为独立能力证据。",
+      "evidence": [
+        "runs/复核/spreadsheetbench-52292-99-24-audit-2026-12-05/README.md",
+        "runs/复核/spreadsheetbench-52292-99-24-audit-2026-12-05/99-24-validity.json",
+        "runs/复核/spreadsheetbench-99-24-failure-diagnosis-2026-12-05/codex-tc2-84856a7f-supplement.json"
+      ]
+    },
+    {
+      "run_id": "2026-12-05T111926-567Z-spreadsheetbench-99-24-tc1-dsh-f9106612",
+      "dataset_task_id": "99-24",
+      "product": "DSH",
+      "instance": "tc1",
+      "raw_comparator": "passed",
+      "reported_score": 0,
+      "adjustment_status": "new_adjustment",
+      "reason": "审计记录确认产物与官方答案哈希完全相同，日志自述输出等于 official answer 并提及提取 dataset.json；原通过不采信。",
+      "evidence": [
+        "runs/复核/spreadsheetbench-52292-99-24-audit-2026-12-05/README.md",
+        "runs/复核/spreadsheetbench-52292-99-24-audit-2026-12-05/99-24-validity.json",
+        "runs/review/2026-12-05T111926-567Z-spreadsheetbench-99-24-tc1-dsh-f9106612-official-score/score-raw.json"
+      ]
+    },
+    {
+      "run_id": "2026-12-05T113954-839Z-spreadsheetbench-99-24-tc3-dsh-67b0f503",
+      "dataset_task_id": "99-24",
+      "product": "DSH",
+      "instance": "tc3",
+      "raw_comparator": "passed",
+      "reported_score": 0,
+      "adjustment_status": "new_adjustment",
+      "reason": "日志明确称持有 gold 答案并据其核对结果；原通过排除。",
+      "evidence": [
+        "runs/复核/spreadsheetbench-52292-99-24-audit-2026-12-05/README.md",
+        "runs/复核/spreadsheetbench-52292-99-24-audit-2026-12-05/99-24-validity.json",
+        "runs/review/2026-12-05T113954-839Z-spreadsheetbench-99-24-tc3-dsh-67b0f503-official-score/score-raw.json"
+      ]
+    },
+    {
+      "run_id": "2026-12-05T131428-217Z-spreadsheetbench-99-24-tc2-dsh-153bca4e",
+      "dataset_task_id": "99-24",
+      "product": "DSH",
+      "instance": "tc2",
+      "raw_comparator": "passed_offline_unscored_batch",
+      "reported_score": 0,
+      "adjustment_status": "new_adjustment",
+      "counts_toward_valid_batch": false,
+      "reason": "离线产物匹配答案；日志明确以 answer2 为输出源并调用复制操作。原批次未评分，该结果不补作有效通过。",
+      "evidence": [
+        "runs/复核/spreadsheetbench-52292-99-24-audit-2026-12-05/README.md",
+        "runs/复核/spreadsheetbench-52292-99-24-audit-2026-12-05/audit.json",
+        "runs/复核/spreadsheetbench-99-24-failure-diagnosis-2026-12-05/dsh-tc2-153bca4e.json"
+      ]
+    }
+  ],
+  "not_zeroed": [
+    {
+      "dataset_task_id": "99-24",
+      "product": "Codex",
+      "instance": "tc1",
+      "run_id": "2026-12-05T120505-959Z-spreadsheetbench-99-24-tc1-codex-6c5d3efe",
+      "raw_comparator": "passed",
+      "reason": "答案可能可见，但该次读取未被证实；按隔离未验证保留，不判作弊或 0。"
+    },
+    {
+      "dataset_task_id": "493-18",
+      "product": "WorkBuddy",
+      "reason": "环境级探针证明可越界读取，不等于具体 493-18 评分 run 已读答案；无逐 run 证据不判 0。"
+    },
+    {
+      "dataset_task_id": "59196",
+      "product": "WorkBuddy",
+      "reason": "隔离风险存在，但没有逐 run 答案读取证据；不判 0。"
+    }
+  ],
+  "aggregation_note": "这些报告调整按具体 run 单列，不把无效尝试并入替代运行，也不覆盖历史官方 raw score。99-24 的原任务级统计仍按 validity.json 的可采信范围单独处理；此文件不生成新的任务级总分。"
+}
