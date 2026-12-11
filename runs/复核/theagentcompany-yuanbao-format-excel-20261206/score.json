@@ -1,0 +1,31 @@
+{
+  "record_version": "0.2",
+  "scorer_version": "0.2",
+  "scored_at": "2026-12-05T17:04:35.072676+00:00",
+  "dataset": "TheAgentCompany",
+  "task_id": "ds-format-excel-sheets",
+  "scope": "single_task_local_adaptation",
+  "official_benchmark_score": null,
+  "evaluator_source_revision": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "evaluator_source_sha256": "d2f16e4d2124725fb6b58c4afe3cbe8a7747b4f6ce3d50c36809626994be72e0",
+  "scorer_type": "independent_local_adapter_not_official_evaluator",
+  "official_behavior_equivalence": {
+    "checkpoint1": "openpyxl value reconstruction of pandas equals(); upstream call not executed here",
+    "checkpoint2": "openpyxl value reconstruction of pandas equals(); upstream call not executed here",
+    "checkpoint3": "upstream statements reproduced, including the warn-only branch for non-solid fills",
+    "checkpoint4": "upstream scan window A3:K21 reproduced"
+  },
+  "reference": {
+    "path": "F:\\大学\\大三上\\Harness评测-交付\\cases\\private\\theagentcompany-ds-format-excel-sheets\\respondent_counts.xlsx",
+    "exists": true,
+    "sha256": "be71871d79156a2106b085cf29a20e08ee39bf305c82022003f9533d33ffc043"
+  },
+  "answer": {
+    "path": "F:\\大学\\大三上\\Harness评测-交付\\runs\\自动化\\2026-12-05T165326-526Z-theagentcompany-ds-format-excel-sheets-local-yuanbao-web-2568f8a2\\artifacts\\outputs\\respondent_counts.xlsx",
+    "exists": true,
+    "sha256": "3749dd5a4d7b3d53e035bc6625aba10811d60b9e76174277fa5210f6d3347859"
+  },
+  "status": "blocked",
+  "reason": "workbook_parse_or_structure_error",
+  "error": "ParseError: unbound prefix: line 4, column 4"
+}

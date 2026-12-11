@@ -194,13 +194,13 @@ function drawNavigation() {
       if (task.id.startsWith('tac:')) {
         const candidate = candidates.find(item => `tac:${item.id}` === task.id);
         const decision = candidate.id === 'admin-remove-pages-pdf' ? ['入选 · 基础对照', 'pass']
-          : candidate.id === 'admin-get-best-vendor-quote' ? ['排除 · 待修评分', 'fail'] : ['待定', 'na'];
-        const runState = candidate.id === 'admin-remove-pages-pdf' ? 'Codex 有效运行'
-          : candidate.id === 'admin-get-best-vendor-quote' ? 'Codex 运行 · 评分冲突'
+          : candidate.id === 'admin-get-best-vendor-quote' ? ['排除 · 题面规格待澄清', 'na'] : ['待定', 'na'];
+        const runState = candidate.id === 'admin-remove-pages-pdf' ? '4 款有本地结果 · 元宝模式待核 · WorkBuddy 未跑'
+          : candidate.id === 'admin-get-best-vendor-quote' ? 'Codex 条件分 ambiguous · 其余阻塞/未评分'
           : candidate.id === 'admin-mass-forms-filling' ? '未试跑 · 输入待授权'
             : candidate.id === 'ds-stock-analysis-slides' ? 'Codex/DSH 试跑包已准备'
               : candidate.id === 'ds-sql-exercise' ? '5 款本地改编预实验'
-              : candidate.id === 'ds-format-excel-sheets' ? '元宝试跑 · 原始评分阻塞'
+              : candidate.id === 'ds-format-excel-sheets' ? '元宝试跑 · XLSX 解析阻塞待归因'
                 : '未试跑';
         return `<button type="button" class="task-nav-item" data-task-id="${escapeHtml(task.id)}"><span class="task-nav-name">${escapeHtml(candidate.title)}</span><span class="task-nav-badges"><span class="pill ${decision[1]}">${decision[0]}</span><span class="pill na">${runState}</span></span></button>`;
       }
@@ -544,8 +544,8 @@ const attributionDraft = {
   '565-19':'旧 tc1 数据从 D1 开始，评分区从 D2 开始；修订提示后三例通过，旧记录仍保留。',
   'ds-sql-exercise':'当前补测 Codex 0/6、DSH 6/6；题面“写查询”与评分要求写结果值容易混淆，不能直接断定 Harness 根因。',
   'ds-format-excel-sheets':'DSH 清除了原有填充；元宝原件解析阻塞，修复副本的诊断分不能替代原始分。',
-  'admin-remove-pages-pdf':'Codex 与 DSH 均通过本地 17 页文本和渲染检查；官方参考文件与输入存在差异。',
-  'admin-get-best-vendor-quote':'修正评分器后，Codex CSV 确认漏掉 DataCore；具体执行原因仍待轨迹复核。',
+  'admin-remove-pages-pdf':'Codex、DSH、豆包和元宝产物通过 local-0.2；元宝实际模式待核，WorkBuddy 未运行；官方参考文件与输入存在差异。',
+  'admin-get-best-vendor-quote':'DataCore 仅 4 块 SSD，不符合至少六块；CloudTech 是否合格取决于 1.92 TB 是下限还是精确规格。Codex 同一 CSV 条件评分为通过/失败，整体 ambiguous；官方分 null。',
   'ds-stock-analysis-slides':'DSH 运行完成且回收产物，图表标签乱码；环境缺字体和图像自检不可用是相关条件，唯一根因仍待复核。Codex CSV 结构检查失败；两者评分口径不同。',
 };
 function renderAttributionDraft(id) {
@@ -642,7 +642,7 @@ function renderTheAgentCompanyWorkflow(task) {
   const purpose = task.purpose ? `<details class="evidence-disclosure task-scope"><summary>题目范围与限制</summary><p>${escapeHtml(task.purpose)}</p></details>` : '';
   const decisionClass = task.id === 'admin-remove-pages-pdf' ? ' selected-status' : task.id === 'admin-get-best-vendor-quote' ? ' excluded-status' : '';
   return `<article class="workflow-card"><div class="workflow-card-head"><div><span class="eyebrow">TheAgentCompany · ${escapeHtml(task.id)}</span><h3>${escapeHtml(task.title)}</h3></div><div class="tag-list">${tagChips(task.tags ?? [])}</div></div>
-    <div class="tac-status-line"><span class="candidate-status${decisionClass}">${escapeHtml(task.id === 'admin-remove-pages-pdf' ? '入选 · 基础对照' : task.id === 'admin-get-best-vendor-quote' ? '排除 · 待修评分' : task.group ?? '待定')}</span><span class="tac-run-status">${escapeHtml(task.status ?? '状态未记录')}</span></div>
+    <div class="tac-status-line"><span class="candidate-status${decisionClass}">${escapeHtml(task.id === 'admin-remove-pages-pdf' ? '入选 · 基础对照' : task.id === 'admin-get-best-vendor-quote' ? '排除 · 题面规格待澄清' : task.group ?? '待定')}</span><span class="tac-run-status">${escapeHtml(task.status ?? '状态未记录')}</span></div>
     ${renderTACComparison(task)}${renderAttributionDraft(task.id)}${renderStages(stages)}
     <div class="workflow-panels"><section><h4>评分与运行状态</h4><p>${escapeHtml(task.calibration ?? '尚无评分说明。')}</p></section><section><h4>结果归因</h4><p>${escapeHtml(task.attribution ?? '尚无归因说明。')}</p><span class="attribution-label">${escapeHtml(task.attributionLevel ?? '证据不足')}</span></section></div>
     ${metricDetails}${purpose}

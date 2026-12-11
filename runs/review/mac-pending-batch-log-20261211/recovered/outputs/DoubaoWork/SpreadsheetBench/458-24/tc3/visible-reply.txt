@@ -1,0 +1,1 @@
+Done — workbook saved as outputs/458-24_3_output.xlsx (input untouched; other columns and formatting preserved). UI reports F2 183006/225 BAR/560mm/183214/183233 → 225 BAR/560mm; F3/F4 183021/280 BAR/2850mm/183217/183217 → 280 BAR/2850mm. UI elapsed 29 seconds.

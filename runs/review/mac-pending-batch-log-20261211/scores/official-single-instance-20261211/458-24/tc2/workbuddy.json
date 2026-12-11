@@ -1,0 +1,28 @@
+{
+  "record_version": "0.2",
+  "scored_at": "2026-12-11T07:36:31.849875+00:00",
+  "case_id": "spreadsheetbench-458-24-tc2",
+  "dataset_task_id": "458-24",
+  "test_case_index": 2,
+  "harness_id": "workbuddy",
+  "run_id": null,
+  "scope": "single_test_case_result",
+  "status": "passed",
+  "reason": "official_single_case_comparison",
+  "benchmark_score": null,
+  "score_explanation": "One official task instance was compared; task-level soft/hard scores require all three instances.",
+  "evaluator": {
+    "revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+    "path": "F:\\大学\\大三上\\Harness评测-交付\\public\\spreadsheetbench\\evaluation\\evaluation.py",
+    "sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8"
+  },
+  "answer": {
+    "path": ".cache\\spreadsheetbench\\e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2\\sample_data_200\\spreadsheet\\458-24\\2_458-24_answer.xlsx",
+    "sha256": "7a47720bf7f533358ed7e1f83bccc8667ca779b24f635c4eed3ba62b9fe89d32"
+  },
+  "output": {
+    "path": "runs\\review\\mac-pending-batch-log-20261211\\recovered\\outputs\\WorkBuddy\\SpreadsheetBench\\458-24\\tc2\\458-24_2_output.xlsx",
+    "sha256": "0c436acfec5c6d32fd439d912c1e6a92801272e7428cf467a2cecca7ce4682b0"
+  },
+  "detail": ""
+}

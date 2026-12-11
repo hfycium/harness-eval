@@ -1,0 +1,35 @@
+已按要求完成：把 SH 表中夹在数据之间的空白行整行删除，其余行整体上移，让数据紧贴最后一条有效记录连续排列。
+
+产物路径
+点击打开文件: /Users/dlp--test/WorkBuddy/2026-12-10-21-50-04/outputs/160-6_1_output.xlsx
+
+（该文件由 input.xlsx 复制而来，原文件保持不动）
+
+处理结果
+• 检查发现，这个工作簿只有 SH 一张工作表，没有 CP 表；因此 CP 里的那段写错的宏并不在本文件中，它应来自另一个原始文件。
+• SH 修改前是 A1:L14：第 1 行是表头，第 2–5 行有数据，第 6–11 行是连续 6 个空行，第 12–14 行有数据。
+• 删除第 6–11 行后，SH 变为 A1:L8，也就是表头加 7 条记录，中间没有空行；原第 12、13、14 行分别上移到第 6、7、8 行，没有残留副本。
+• 目标区域 'SH'!A6:L11 的最终内容如下：第 6 行是 KL73992、RT8、K1-SH-127、9929、WHTSH42……；第 7 行是 KL73993、RT9、K1-SH-128、9930、WHTSH43……；第 8 行是 KL73994、RT10、K1-SH-129、9931、WHTSH44……；第 9–11 行空。J、K 两列在整个数据区原本就没有值。
+
+原宏失败的典型原因（因为文件里没有 CP 表，所以按症状还原）
+1. 主要问题是正向循环 For r = 2 To lastRow 删行：每删除一行，下方就会整体上移一行，而 r 仍继续加 1，导致紧跟在被删行后的一行被跳过，空行只删掉一半。必须从最后一行倒序执行 Step -1。
+2. 只判断 A 列是否为空，会误删 A 列为空、但其他列仍有值的记录。应检查整行所有列。
+3. lastRow 取 UsedRange.Rows.Count 或 CurrentRegion；在有空行时，它容易算错行数，导致尾部数据漏检。
+4. 没有用 Set ws = Worksheets("SH") 明确指定工作表，而是直接在 ActiveSheet 上删除，结果删的是当前活动表，而不是目标表。
+5. 判断是否为空时，推荐使用 Trim(CStr(...)) <> ""，以覆盖公式返回的空串和仅含空格的单元格。
+
+对应修正版：
+Sub DeleteBlankRows()
+    Dim ws As Worksheet, lastRow As Long, lastCol As Long
+    Dim r As Long, c As Long, isBlank As Boolean
+    Set ws = ThisWorkbook.Worksheets("SH")
+    lastRow = ws.Cells(ws.Rows.Count, 1).End(xlUp).Row
+    lastCol = ws.Cells(1, ws.Columns.Count).End(xlToLeft).Column
+    For r = lastRow To 2 Step -1
+        isBlank = True
+        For c = 1 To lastCol
+            If Trim(CStr(ws.Cells(r, c).Value)) <> "" Then isBlank = False: Exit For
+        Next c
+        If isBlank Then ws.Rows(r).Delete
+    Next r
+End Sub

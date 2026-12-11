@@ -1,0 +1,15 @@
+﻿{
+    "checker_revision":  "local-0.3-conditional",
+    "status":  "ambiguous",
+    "interpretations":  {
+                            "minimum_capacity":  "passed",
+                            "exact_capacity":  "failed"
+                        },
+    "header_ok":  true,
+    "body_shape_ok":  true,
+    "output_sha256":  "267e09176fbf457020ea193540fc367e8373a42ca976fdaae7d0baaf69120edc",
+    "official_benchmark_score":  null,
+    "product":  "workbuddy",
+    "artifact_path":  "recovered/outputs/WorkBuddy/TheAgentCompany/vendor-quote/valid-quotes.csv",
+    "artifact_size_bytes":  76
+}

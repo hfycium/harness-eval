@@ -1,0 +1,2 @@
+WorkBuddy UI, final visible after cancellation: “我先加载表格处理技能，并查看这个工作簿。” (UI also showed subtask call “列出任务目录内容”; cancellation screen then displayed “正在调用子任务 删除 M 列小于等于 90 的行”.)
+Status: 已取消 25s — 用户已取消.

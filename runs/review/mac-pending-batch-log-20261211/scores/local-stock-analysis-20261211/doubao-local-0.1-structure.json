@@ -1,0 +1,88 @@
+{
+  "record_version": "0.1",
+  "case_id": "theagentcompany-ds-stock-analysis-slides-local",
+  "dataset_task_id": "ds-stock-analysis-slides",
+  "scope": "single_task_local_adaptation",
+  "status": "failed",
+  "official_benchmark_score": null,
+  "checker": {
+    "name": "score-theagentcompany-ds-stock-analysis-slides.mjs",
+    "revision": "local-0.1",
+    "semantic_or_visual_quality": "manual_review_required"
+  },
+  "sources": {
+    "input_sha256": "1b8940d298205bed6700b1f7aea0321385c5aff0599f3fcec173300c9bb3fcbf",
+    "cleanedCsv_sha256": "3509917acdcef49dbeac1e14169b8566df0b8353a68c654a7a140d8b515b8d0c",
+    "presentation_sha256": "4770921f45838038deb9b474aefd5a391ced4599e2cbd0a127e926bc69a716e8",
+    "script_sha256": "0c1715527c73fdaa3ce0de21678613369686598cfd9f3f5237843b9915b78e5d"
+  },
+  "checks": {
+    "csv_header_matches": false,
+    "csv_rows_match_frozen_input": false,
+    "csv_row_count": 3735,
+    "presentation_slide_count": 5,
+    "presentation_has_at_least_five_slides": true,
+    "first_five_slides": [
+      {
+        "slide": 1,
+        "exists": true,
+        "has_image": true,
+        "has_text": true
+      },
+      {
+        "slide": 2,
+        "exists": true,
+        "has_image": true,
+        "has_text": true
+      },
+      {
+        "slide": 3,
+        "exists": true,
+        "has_image": true,
+        "has_text": true
+      },
+      {
+        "slide": 4,
+        "exists": true,
+        "has_image": true,
+        "has_text": true
+      },
+      {
+        "slide": 5,
+        "exists": true,
+        "has_image": true,
+        "has_text": true
+      }
+    ],
+    "first_five_slides_have_image_and_text": true,
+    "script_has_five_slide_sections": true,
+    "script_slide_sections": [
+      {
+        "slide": 1,
+        "present": true
+      },
+      {
+        "slide": 2,
+        "present": true
+      },
+      {
+        "slide": 3,
+        "present": true
+      },
+      {
+        "slide": 4,
+        "present": true
+      },
+      {
+        "slide": 5,
+        "present": true
+      }
+    ]
+  },
+  "manual_review_required": [
+    "chart correctness and correspondence to the CSV data",
+    "visual readability and business-style quality",
+    "business interpretation, slide explanations, and script quality"
+  ],
+  "reason": "one_or_more_deterministic_structure_checks_failed"
+}

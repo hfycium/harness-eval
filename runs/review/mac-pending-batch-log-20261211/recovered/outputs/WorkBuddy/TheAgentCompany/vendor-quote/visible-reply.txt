@@ -1,0 +1,2 @@
+WorkBuddy 可见回复摘录：
+已完成21s。生成 outputs/valid-quotes.csv，表中两家合格报价：CloudTech Industries（$12,799.99）、TechPro Solutions（$12,499.99），并展示了其余供应商未达标的项目。模型 DeepSeek-V4.1-Flash；界面时间22:46。TheAgentCompany本地改编候选，不做Mac评分。

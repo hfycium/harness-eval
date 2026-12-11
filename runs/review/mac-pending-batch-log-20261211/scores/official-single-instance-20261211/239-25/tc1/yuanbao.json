@@ -1,0 +1,28 @@
+{
+  "record_version": "0.2",
+  "scored_at": "2026-12-11T07:36:26.200541+00:00",
+  "case_id": "spreadsheetbench-239-25-tc1",
+  "dataset_task_id": "239-25",
+  "test_case_index": 1,
+  "harness_id": "yuanbao-web",
+  "run_id": null,
+  "scope": "single_test_case_result",
+  "status": "passed",
+  "reason": "official_single_case_comparison",
+  "benchmark_score": null,
+  "score_explanation": "One official task instance was compared; task-level soft/hard scores require all three instances.",
+  "evaluator": {
+    "revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+    "path": "F:\\大学\\大三上\\Harness评测-交付\\public\\spreadsheetbench\\evaluation\\evaluation.py",
+    "sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8"
+  },
+  "answer": {
+    "path": ".cache\\spreadsheetbench\\e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2\\sample_data_200\\spreadsheet\\239-25\\1_239-25_answer.xlsx",
+    "sha256": "6d6e22fde5696043698aa24fcb914fd7e0060c5e5a346d0397d6766ee3552c9a"
+  },
+  "output": {
+    "path": "runs\\review\\mac-pending-batch-log-20261211\\recovered\\outputs\\Yuanbao\\SpreadsheetBench\\239-25\\tc1\\239-25_1_output.xlsx",
+    "sha256": "ee450aa7c94ee1d7c2a0b93c291213d68a43b5ab7c5ea910a6057699f42883c9"
+  },
+  "detail": ""
+}

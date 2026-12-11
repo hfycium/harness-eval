@@ -1,0 +1,1 @@
+Done. I cleaned column F in a copy and saved it separately; original input.xlsx is untouched. UI reports 9 changed cells, rows 2–11 in column F. Example F2: 183006/225 BAR/550mm/183214/183233 → 225 BAR/550mm. UI elapsed 31 seconds.

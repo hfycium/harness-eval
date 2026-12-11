@@ -1,0 +1,1 @@
+Done — the workbook is updated. The UI explained that Table1 was not in the workbook registry; the table was Table13. It also observed #Headers references were header-only, resolving to one cell rather than the data column, and suggested Table13[Amount]/Table13[Date]. UI elapsed 1m18s. No score was computed or reported (NON-SCORING exploration).

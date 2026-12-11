@@ -30,11 +30,153 @@ for (const task of workflowCatalog.theagentcompany) {
 const productSelectRecords = document.querySelector('#records-product');
 productSelectRecords.insertAdjacentHTML('beforeend', products.map(p => `<option value="${escapeRecord(p)}">${escapeRecord(p)}</option>`).join(''));
 function compactState(row) {
-  if (/未启动|未运行|未提交/.test(String(row.state ?? ''))) return '未运行';
-  if (/未回收|Error|NoSuchKey/i.test(`${row.result} ${row.reason}`)) return '交付异常';
-  if (/通过/.test(String(row.result ?? ''))) return '通过';
-  if (/失败/.test(String(row.result ?? ''))) return '失败';
-  return row.state || '有记录';
+  const result=String(row.result??'');
+  const detail=`${row.state??''} ${result} ${row.reason??''}`;
+  if (/通过/.test(result)) return '通过';
+  if (/失败/.test(result)) return '失败';
+  if (/未尝试|未运行|未启动/.test(detail)) return '未运行';
+  return '未评分';
+}
+
+function parseCsv(text) {
+  const parsed=[]; let row=[],field='',quoted=false;
+  for(let i=0;i<text.length;i++){
+    const ch=text[i];
+    if(quoted){
+      if(ch==='"'&&text[i+1]==='"'){field+='"';i++;}
+      else if(ch==='"') quoted=false;
+      else field+=ch;
+    } else if(ch==='"'&&field==='') quoted=true;
+    else if(ch===','){row.push(field);field='';}
+    else if(ch==='\n'||ch==='\r'){
+      if(ch==='\r'&&text[i+1]==='\n')i++;
+      row.push(field);field='';
+      if(row.some(value=>value!==''))parsed.push(row);
+      row=[];
+    } else field+=ch;
+  }
+  if(field!==''||row.length){row.push(field);parsed.push(row);}
+  if(!parsed.length)return[];
+  const headers=parsed.shift();
+  return parsed.map(values=>Object.fromEntries(headers.map((key,index)=>[key,values[index]??''])));
+}
+
+function localBatchPath(value) {
+  const remoteRoot='/Users/dlp--test/Documents/Codex/2026-12-10/mac-harnesseval-manual-candidates-20261210-mac/outputs/';
+  const relative=value.startsWith(remoteRoot)?value.slice(remoteRoot.length):value.startsWith('outputs/')?value.slice('outputs/'.length):'';
+  return relative?`runs/review/mac-pending-batch-log-20261211/recovered/outputs/${relative}`:'';
+}
+
+function addMacBatchRecords(csvText) {
+  const taskAliases={'vendor-quote':'admin-get-best-vendor-quote','stock-analysis':'ds-stock-analysis-slides'};
+  const rawRows=parseCsv(csvText);
+  let completed=0,stopped=0,submitted=0,unattempted=0;
+  for(const source of rawRows){
+    const isSpreadsheet=source.benchmark==='SpreadsheetBench';
+    const [rawTaskId,instance]=String(source.instance??'').split('/');
+    const taskId=isSpreadsheet?rawTaskId:taskAliases[rawTaskId];
+    const task=isSpreadsheet?data.tasks.find(item=>item.id===taskId):workflowCatalog.theagentcompany.find(item=>item.id===taskId);
+    if(!task)continue;
+    let state,result;
+    if(source.status==='completed'){
+      completed++;
+      state='候选运行完成 · 未评分';
+      result='已完成候选运行 · 未评分';
+    } else if(source.status==='submitted_not_completed_stopped'){
+      stopped++;
+      state='已中止 · 产物排除';
+      result='已提交后停止 · 不评分';
+    } else if(source.status==='submitted'){
+      submitted++;
+      state='已提交未完成';
+      result='已提交，完成状态未确认 · 不评分';
+    } else {
+      unattempted++;
+      state='未尝试';
+      result='未运行 · 不评分';
+    }
+    const product=source.product==='元宝'?'元宝专家模式':source.product;
+    const links=[{label:'Mac 批次运行记录（CSV）',path:'runs/review/mac-pending-batch-log-20261211/run-log.csv'}];
+    const artifactPaths=source.status==='completed'?String(source.artifact_path??'').split(/\s*;\s*/).filter(Boolean):[];
+    const hashParts=String(source.artifact_sha256??'').split(/\s*;\s*/).filter(Boolean);
+    const hashByName=new Map(hashParts.filter(value=>value.includes('=')).map(value=>{const at=value.lastIndexOf('=');return[value.slice(0,at),value.slice(at+1)];}));
+    const sizeParts=String(source.artifact_size_bytes??'').split(/\s*;\s*/).filter(Boolean);
+    const sizeByName=new Map(sizeParts.filter(value=>value.includes('=')).map(value=>{const at=value.lastIndexOf('=');return[value.slice(0,at),value.slice(at+1)];}));
+    let linkedArtifacts=0;
+    for(const artifact of artifactPaths){
+      const path=localBatchPath(artifact);
+      if(!path)continue;
+      const name=artifact.split('/').pop();
+      const hash=hashByName.get(name)||(artifactPaths.length===1&&/^[a-f0-9]{64}$/i.test(source.artifact_sha256)?source.artifact_sha256:'');
+      const size=sizeByName.get(name)||(artifactPaths.length===1&&!String(source.artifact_size_bytes??'').includes('=')?source.artifact_size_bytes:'');
+      links.push({label:`产物 ${name}${size?` · ${size} B`:''}${hash?` · SHA-256 ${hash}`:''}`,path});
+      linkedArtifacts++;
+    }
+    const replyPath=localBatchPath(String(source.visible_reply??''));
+    if(replyPath)links.push({label:'产品可见回复记录',path:replyPath});
+    let detail=source.blocker||'';
+    if(!detail){
+      const reply=String(source.visible_reply??'');
+      detail=replyPath?'产品可见回复已单独归档。':reply||'本批按候选探索记录；未运行评分器。';
+    }
+    if(source.session_title_or_id)detail+=`${detail?' ':''}会话/标题：${source.session_title_or_id}。`;
+    rows.push({
+      dataset:source.benchmark,
+      task:task.title,
+      taskId:task.id,
+      product,
+      instance:isSpreadsheet?instance:rawTaskId,
+      sourceInstance:isSpreadsheet?rawTaskId+'/'+instance:rawTaskId,
+      batch:'Mac 候选试跑 · 不计分',
+      result:source.status==='completed'&&linkedArtifacts===0?'界面完成 · 产物回收未核实 · 未评分':result,
+      state,
+      runid:'产品原生 run_id 未记录',
+      reason:detail,
+      time:source.ui_elapsed||'未记录',
+      tokens:'未记录',
+      model:source.model||'未记录',
+      boundary:'隔离未验证；本批仅归档可见界面与文件证据，不代表完整内部轨迹。',
+      links,
+    });
+  }
+  return {count:rawRows.length,completed,stopped,submitted,unattempted};
+}
+function applyMacBatchReview(review) {
+  let linked=0;
+  for (const item of review.items ?? []) {
+    const row=rows.find(candidate => candidate.batch==='Mac 候选试跑 · 不计分' && candidate.dataset===item.dataset && candidate.taskId===item.task_id && candidate.product===item.product &&
+      (item.dataset==='SpreadsheetBench' ? candidate.instance===item.instance : candidate.sourceInstance===item.source_instance));
+    if (!row) continue;
+    linked++;
+    row.links.push({label:`${item.score_label} · ${item.score_status}`,path:item.score_path});
+    if (item.dataset==='SpreadsheetBench') {
+      row.result=`官方单例比较${item.score_status==='passed'?'通过':'失败'} · 候选结果`;
+      row.state='已评分 · 候选单例；非正式任务分';
+      row.reason=`产物哈希已与运行记录对应。固定官方比较器单例结果为 ${item.score_status}；单例结果不生成任务级分数。${row.reason ? ` ${row.reason}` : ''}`;
+    } else if (item.task_id==='admin-get-best-vendor-quote') {
+      row.result=item.score_status==='ambiguous'?'条件检查有歧义，题目排除':'本地条件检查失败；题目排除';
+      row.state=`已完成 · ${item.score_label} · 非官方分`;
+      row.reason=`规格口径存在歧义，WorkBuddy 结果在容量下限/精确规格两种解释下分别通过/失败；豆包 CSV 逗号字段格式不合格。${row.reason ? ` ${row.reason}` : ''}`;
+    } else {
+      row.result='本地结构检查失败 · 语义与视觉审阅未完成';
+      row.state='已做确定性结构检查 · 非官方分';
+      row.reason=`CSV 表头和行内容未匹配冻结输入；PPTX 结构项通过，但语义与视觉质量仍需人工审阅，不能形成总分。${row.reason ? ` ${row.reason}` : ''}`;
+    }
+  }
+  for (const item of review.holds ?? []) {
+    const row=rows.find(candidate => candidate.batch==='Mac 候选试跑 · 不计分' && candidate.dataset===item.dataset && candidate.taskId===item.task_id && candidate.product===item.product &&
+      candidate.instance===item.instance);
+    if (!row) continue;
+    linked++;
+    row.result='未评分 · 比较器口径待解决';
+    row.state='产物已回收 · 暂缓评分';
+    row.reason=item.reason;
+    row.links.push({label:'评分暂缓依据',path:review.report_path});
+  }
+  for (const row of rows.filter(candidate => candidate.batch==='Mac 候选试跑 · 不计分')) {
+    row.links.push({label:'本批评分与异常归因',path:review.report_path});
+  }
+  return linked;
 }
 function renderCell(row) {
   const state = compactState(row);
@@ -54,7 +196,7 @@ function renderTaskMatrix(taskRows, visibleProducts) {
     const label = isSpreadsheet ? key : key;
     const rowCells = visibleProducts.map(product => {
       const cellRows = taskRows.filter(r => r.product === product && (isSpreadsheet ? (r.instance || r.batch) : (r.batch || '运行记录')) === key);
-      return `<td>${cellRows.length ? cellRows.map(renderCell).join('') : '<span class="matrix-empty">—</span>'}</td>`;
+      return `<td>${cellRows.length ? cellRows.map(renderCell).join('') : '<span class="matrix-empty">无本实例关联记录</span>'}</td>`;
     }).join('');
     return `<tr><th scope="row">${escapeRecord(label)}</th>${rowCells}</tr>`;
   }).join('');
@@ -84,6 +226,20 @@ for (const selector of ['#records-dataset','#records-product','#records-search']
   renderRecords();
 });
 renderRecords();
+const macBatchNotice=document.querySelector('#mac-batch-summary');
+fetch('../runs/review/mac-pending-batch-log-20261211/run-log.csv',{cache:'no-store'})
+  .then(response=>{if(!response.ok)throw Error('batch log unavailable');return response.text();})
+  .then(csv=>{
+    const counts=addMacBatchRecords(csv);
+    return fetch('../runs/review/mac-pending-batch-log-20261211/post-run-review.json',{cache:'no-store'})
+      .then(response=>{if(!response.ok)throw Error('post-run review unavailable');return response.json();})
+      .then(review=>{
+        const linked=applyMacBatchReview(review);
+        if(macBatchNotice)macBatchNotice.textContent=`Mac 候选批次：${counts.count} 项；${linked} 项已关联评分/检查，${counts.stopped} 中止已归因，${counts.submitted} 待确认，${counts.unattempted} 未尝试。`;
+        renderRecords();
+      });
+  })
+  .catch(()=>{if(macBatchNotice)macBatchNotice.textContent='Mac 候选批次状态未加载；请从仓库根目录启动本地服务。';});
 fetch('./evidence-index.json', {cache:'no-store'}).then(r => { if (!r.ok) throw Error('unavailable'); return r.json(); }).then(index => {
   const container=document.querySelector('#records-index');
   const items=Array.isArray(index.records) ? index.records : [];

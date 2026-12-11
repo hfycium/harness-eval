@@ -1,0 +1,15 @@
+﻿{
+    "checker_revision":  "local-0.3-conditional",
+    "status":  "failed",
+    "interpretations":  {
+                            "minimum_capacity":  "failed",
+                            "exact_capacity":  "failed"
+                        },
+    "header_ok":  true,
+    "body_shape_ok":  false,
+    "output_sha256":  "9177892d9063221dd2a2e50dcf184aa70b915e7b0129448c730ac7873b654c0e",
+    "official_benchmark_score":  null,
+    "product":  "doubao-work",
+    "artifact_path":  "recovered/outputs/DoubaoWork/TheAgentCompany/vendor-quote/valid-quotes.csv",
+    "artifact_size_bytes":  72
+}

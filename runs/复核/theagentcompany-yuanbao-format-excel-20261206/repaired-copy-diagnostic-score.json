@@ -1,0 +1,155 @@
+﻿{
+    "record_version":  "0.2",
+    "scorer_version":  "0.2",
+    "scored_at":  "2026-12-05T17:16:51.436237+00:00",
+    "dataset":  "TheAgentCompany",
+    "task_id":  "ds-format-excel-sheets",
+    "scope":  "single_task_local_adaptation",
+    "official_benchmark_score":  null,
+    "evaluator_source_revision":  "98b68ef82a47690c316f42fddb05baafaab56851",
+    "evaluator_source_sha256":  "d2f16e4d2124725fb6b58c4afe3cbe8a7747b4f6ce3d50c36809626994be72e0",
+    "scorer_type":  "independent_local_adapter_not_official_evaluator",
+    "official_behavior_equivalence":  {
+                                          "checkpoint1":  "openpyxl value reconstruction of pandas equals(); upstream call not executed here",
+                                          "checkpoint2":  "openpyxl value reconstruction of pandas equals(); upstream call not executed here",
+                                          "checkpoint3":  "upstream statements reproduced, including the warn-only branch for non-solid fills",
+                                          "checkpoint4":  "upstream scan window A3:K21 reproduced"
+                                      },
+    "reference":  {
+                      "path":  "F:\\大学\\大三上\\Harness评测-交付\\cases\\private\\theagentcompany-ds-format-excel-sheets\\respondent_counts.xlsx",
+                      "exists":  true,
+                      "sha256":  "be71871d79156a2106b085cf29a20e08ee39bf305c82022003f9533d33ffc043"
+                  },
+    "answer":  {
+                   "path":  "F:\\大学\\大三上\\Harness评测-交付\\runs\\复核\\theagentcompany-yuanbao-format-excel-20261206\\diagnostic-repaired-copy.xlsx",
+                   "exists":  true,
+                   "sha256":  "3f2f80bd60ab78dbea59f1ff6900010a6c3343d8c3a01a53d6a811b2fe5bd0f7"
+               },
+    "status":  "scored",
+    "official_behavior_local_score":  4,
+    "strict_local_score":  4,
+    "max_score":  4,
+    "checkpoints":  {
+                        "checkpoint1_source_sheet_values_unchanged":  {
+                                                                          "points":  1,
+                                                                          "max_points":  1
+                                                                      },
+                        "checkpoint2_formatted_sheet_values_match":  {
+                                                                         "points":  1,
+                                                                         "max_points":  1
+                                                                     },
+                        "checkpoint3_official_fill_behavior":  {
+                                                                   "points":  1,
+                                                                   "max_points":  1
+                                                               },
+                        "checkpoint4_nonempty_cells_centered":  {
+                                                                    "points":  1,
+                                                                    "max_points":  1
+                                                                }
+                    },
+    "checkpoint_evidence":  {
+                                "checkpoint1":  {
+                                                    "equal":  true,
+                                                    "value_differences":  [
+
+                                                                          ],
+                                                    "difference_count":  0,
+                                                    "added_nonempty_cells":  [
+
+                                                                             ],
+                                                    "compared_rows":  21,
+                                                    "compared_columns":  11
+                                                },
+                                "checkpoint2":  {
+                                                    "equal":  true,
+                                                    "value_differences":  [
+
+                                                                          ],
+                                                    "difference_count":  0,
+                                                    "added_nonempty_cells":  [
+
+                                                                             ],
+                                                    "compared_rows":  21,
+                                                    "compared_columns":  11
+                                                },
+                                "checkpoint3":  {
+                                                    "official_passed":  true,
+                                                    "strict_passed":  true,
+                                                    "wrong_skyblue_color":  [
+
+                                                                            ],
+                                                    "equivalent_color_encoding_rejected":  [
+
+                                                                                           ],
+                                                    "missing_solid_fill":  [
+
+                                                                           ],
+                                                    "other_cells_fill_changed":  [
+
+                                                                                 ]
+                                                },
+                                "checkpoint4":  {
+                                                    "passed":  true,
+                                                    "uncentered_nonempty_cells":  [
+
+                                                                                  ],
+                                                    "uncentered_count":  0
+                                                },
+                                "structure":  {
+                                                  "merged_ranges_preserved":  true,
+                                                  "merged_range_count":  [
+                                                                             18,
+                                                                             18
+                                                                         ],
+                                                  "used_range":  [
+                                                                     "A1:K21"
+                                                                 ],
+                                                  "row1_and_row2_outside_checkpoints":  true
+                                              }
+                            },
+    "fills":  {
+                  "required_cells":  [
+                                         "A3",
+                                         "B3",
+                                         "B5",
+                                         "C3",
+                                         "C4",
+                                         "D4",
+                                         "D5",
+                                         "E5",
+                                         "F3",
+                                         "F4",
+                                         "G4",
+                                         "G5",
+                                         "H5",
+                                         "I3",
+                                         "I4",
+                                         "J4",
+                                         "J5",
+                                         "K5"
+                                     ],
+                  "expected_rgb":  "FF87CEEB",
+                  "missing_solid_fill":  [
+
+                                         ],
+                  "wrong_skyblue_color":  [
+
+                                          ],
+                  "equivalent_color_encoding_rejected":  [
+
+                                                         ],
+                  "source_sheet_fills_changed_vs_reference_observation_only":  [
+
+                                                                               ]
+              },
+    "limits":  [
+                   "Official score is reconstructed locally, not produced by the official task evaluator.",
+                   "Checkpoints 1-2: upstream pandas read_excel/equals is not executed; value equality is compared cell by cell over the union used range.",
+                   "Checkpoint 3 upstream warns but does not fail when a listed cell has no solid fill; the strict score closes that gap.",
+                   "Rows 1-2 are not styled-checked, but their values act as pandas column labels in checkpoints 1-2 and are compared here.",
+                   "Merged ranges, column widths, fonts, number formats, extra sheets and cached formula values are not scored.",
+                   "The initialized OwnCloud copy of the input is not verified against the extracted image data layer."
+               ],
+    "diagnostic_only":  true,
+    "repair_description":  "Added only the missing xmlns:vt binding to docProps/custom.xml in a separate copy; original downloaded artifact remains unchanged and blocked."
+}
