@@ -1,18 +1,18 @@
 ---
 name: harness-eval-launch
-description: Launch Harness evaluation runs from user choices through the project Runner and guide product-specific operator handoffs.
+description: Route Harness evaluations through the project Runner or Mac Computer Use, then verify, score, and attribute returned results.
 ---
 
 # Harness 评测启动
 
-本 Skill 由**本机评测侧 Agent**使用。Mac 与工作站上运行产品的设备统称**执行端**，具体产品按任务路由到对应设备；执行端只运行产品任务并回传结果，不在产品端评分。本机评测侧负责接收材料、统一评分、归因和回写。物理设备即使重合，运行与评分仍是两个步骤。Runner 负责准备任务、选择适配器、执行及归档；WorkBuddy Connector 负责领取和提交。不要把本 Skill 注入被测产品或把其作为 WorkBuddy 运行时 Skill。
+本 Skill 由**本机评测侧 Agent**使用。Mac 与工作站上运行产品的设备统称**执行端**，具体产品按任务路由到对应设备；执行端只运行产品任务并回传结果，不在产品端评分。本机评测侧负责接收材料、统一评分、归因和回写。物理设备即使重合，运行与评分仍是两个步骤。Runner 仅负责已接入 Runner 路径的任务准备、适配器调用和归档；Mac Computer Use 任务按人工操作卡执行，不假设由 Runner 启动或归档。常规五产品 GUI 横向评测中，Mac 上的 WorkBuddy、豆包工作、元宝使用 Computer Use 新建客户端会话和提交任务；WorkBuddy Connector/队列是单独的运行入口，只在明确评测 Connector/队列能力时使用，不与 Computer Use 结果混成同一条件。不要把本 Skill 注入被测产品或把其作为 WorkBuddy 运行时 Skill。
 
 ## 启动前
 
 1. 在包含 `automation开发/run-eval.mjs` 的交付仓库根目录工作，先读 `automation开发/README.md` 的运行准备、选择产品及对应接入说明。确认用户要求执行的 case、Harness、配置与超时；缺少必要信息时先查询本仓库，仍不能确定时询问用户。任务包只包含该 case 必需的输入。
 2. 对面板待办先检查准入与评分校准。题面、答案或评分器有未解决的实质歧义时排除，不启动产品；准入待定时先补证据。若 run 和产物有效但评分侧有问题，对原产物重新评分并保留旧分；若输入、会话、环境或回收导致结果无效，定位并修复后用新 run 重跑；有效产物只是答案不符时正常评分与归因，不为追求通过而重跑。详细分流见仓库[评测流程与协作规范](../../../docs/评测流程与协作规范.md)。
-3. 通过 `automation开发/adapters/registry.mjs` 核对可用产品：Codex、DSH、WorkBuddy、豆包工作和元宝网页均已有适配器，但支持范围不同。元宝当前仅实现单 TXT 产物；豆包工作 Connector 完成过合成文本烟测，文件任务仍须核实。不要假设登录、模型、权限或文件可用。
-4. 从对话确定题目、一个或多个产品、需要的模型和运行方式。Runner 每次运行一个 case 和一个产品；可用 `node automation开发/run-eval.mjs batch run --plan <计划.json>` 串行调度显式列出的任务，并用 `batch summary --batch <批次目录>` 查看汇总。计划示例见 `automation开发/configs/batch-text-smoke.example.json`，当前批量评分仅支持文本精确验收；SpreadsheetBench 评分仍使用单次 Runner。并行调度尚未实现，人工交互、共享 profile 或队列不可假定能并行。
+3. 通过 `automation开发/adapters/registry.mjs` 核对可用产品和入口支持。默认路由为工作站 Codex/DSH CLI；Mac WorkBuddy、豆包工作、元宝客户端走 Computer Use。Connector/API 仅在任务明确测试该接入路径时选择；先记录入口与运行条件，不与客户端 Computer Use 结果合并。不要假设登录、模型、权限、附件或产物回收已通过验收。
+4. 从对话确定题目、一个或多个产品、需要的模型和运行方式。Runner 每次运行一个 case 和一个产品；可用 `node automation开发/run-eval.mjs batch run --plan <计划.json>` 串行调度显式列出的、且兼容 Runner 的任务，并用 `batch summary --batch <批次目录>` 查看汇总。计划示例见 `automation开发/configs/batch-text-smoke.example.json`，当前批量评分仅支持文本精确验收；SpreadsheetBench 评分仍使用单次 Runner。Mac Computer Use 人工任务不能当作 Runner 批次运行。并行调度尚未实现，人工交互、共享 profile 或队列不可假定能并行。
 5. Codex 模型通过适配器配置选择，DSH 使用 profile 和 patch；检查实际配置允许的值。WorkBuddy、豆包工作和元宝的模型可控性须以当前产品证据为准，未知时如实报告。区分请求的模型、实际生效模型及其证据；不把相同模型名视为已验证一致。密钥通过既有凭据机制注入，不记录明文。
 
 ## 对话式模型切换和启动
@@ -26,29 +26,36 @@ description: Launch Harness evaluation runs from user choices through the projec
 5. 用完按用户要求保留模型配置供后续任务，或调用 `codex-model reset` 恢复模板默认；不擅自重置。切换后紧接执行时保留所选配置。
 
 用户只说“切换 Codex 模型”而未给模型和任务时，先询问目标模型；有模型但无任务时完成切换并报告活动配置路径，不启动任务。
-5. WorkBuddy 和豆包工作队列入口分别使用产品对应的示例或本机配置。检查 `HARNESS_EVAL_WORKBUDDY_QUEUE_ROOT` 与 `HARNESS_EVAL_WORKBUDDY_ROOT` 是有效的独立绝对路径，且与目标产品 Connector 配置一致；对端配置无法读取或确认时如实说明并取得用户核实。检查 `queue/pending/`：若有旧任务，先停止并解释会领错任务；不要自动删除、移动或重发。参考 README 的队列管理和恢复说明。禁止默认启用 `coordinated_expiry`；仅在所有消费者已确认更新并重启后，按用户选择使用该功能。
-
 ## 启动与路由
 
-从仓库根启动 `node automation开发/run-eval.mjs run --case <case路径> --harness <产品ID> [--config <配置路径>] [--timeout <秒>]`。路径使用当前机器实际值；凭据只通过既有环境机制输入，不向用户索要明文密钥。无测试运行授权时不要启动产品或发布任务。
+Runner 命令只用于已接入 Runner 的 CLI/API/Connector 路径。从仓库根启动 `node automation开发/run-eval.mjs run --case <case路径> --harness <产品ID> [--config <配置路径>] [--timeout <秒>]`。路径使用当前机器实际值；凭据只通过既有环境机制输入，不向用户索要明文密钥。无测试运行授权时不要启动产品或发布任务。Mac 上直接用 Computer Use 操作客户端时，不要把这条 Runner 命令说成已启动产品；按 allowlist 和人工操作卡记录客户端会话、输入、产物及状态。
 
-题包需传到执行端时，先核对可信来源、清单和 SHA-256，接收端重新核对；只传输入与提示，答案和评分材料留在评测侧。若需要用户通过 Codex Computer Use 操作客户端，给出具体执行端、产品/模式、新建会话、附件、逐字提示、附件卡核对、产物路径与停止条件；附件未确认时不提交，不声称 Agent 已替用户操作。
+题包需传到执行端时，先核对可信来源、清单和 SHA-256，接收端重新核对；只传输入与提示，答案和评分材料留在评测侧。Mac 上的 WorkBuddy、豆包工作、元宝常规 GUI 评测由 Computer Use 操作客户端：给出具体产品/模式、新建空白会话、附件、逐字提示、附件卡核对、产物路径与停止条件；附件未确认时不提交，不声称 Agent 已替用户操作。
 
 - Codex/DSH：持续关注进程、结束状态和 run 目录；按 README 的产品说明报告结果及尚未验证项。
-- 豆包工作：选用 `automation开发/configs/doubao-work-connector.example.json`，按目标 Connector 的实际队列和发布事件交接；让用户在豆包工作客户端领取并执行匹配的真实 run ID，不将 WorkBuddy 客户端步骤套用到豆包工作。只报告已完成的阶段。
-- 元宝网页：按 `automation开发/docs/元宝网页适配器操作.md` 执行；目前仅支持单个 TXT 产物。检查交互终端、独立浏览器 profile 和实际配置；需要用户确认时给出具体操作。实验性完成判断是候选信号，不能证明各任务均完成。
+- Mac GUI 常规评测（WorkBuddy、豆包工作、元宝）：用 Computer Use 新建对应产品的空白会话并完成上传/提交/回收；不调用队列领取工具。当前无法操作客户端时，给用户可复制操作步骤。
+
+### 可选：WorkBuddy / 豆包 Connector 队列测试
+
+只有任务明确评估 Connector 的发布、领取、回执或队列行为时，才使用此入口；这是独立评测条件，不是 Mac Computer Use 的前置步骤。
+
+- 运行前检查 `HARNESS_EVAL_WORKBUDDY_QUEUE_ROOT` 与 `HARNESS_EVAL_WORKBUDDY_ROOT` 是有效的独立绝对路径，且与目标 Connector 配置一致；对端配置无法读取或确认时如实说明并取得用户核实。检查 `queue/pending/`：若有旧任务，先停止并解释会领错任务；不要自动删除、移动或重发。参考 README 的队列管理和恢复说明。禁止默认启用 `coordinated_expiry`；仅在所有消费者已确认更新并重启后，按用户选择使用该功能。
+- 豆包工作 Connector：仅在本任务指定 Connector 时使用 `automation开发/configs/doubao-work-connector.example.json`，按目标 Connector 的实际队列和发布事件交接；不要把此流程套用到豆包客户端 Computer Use。
 - WorkBuddy 队列：保持 Runner 会话运行，等待 stdout 中 JSON 事件 `event=workbuddy_queue_published`，从事件读取真实 `run_id`、`timeout_seconds`；不得猜测 run ID，也不得调用 publisher 重复发布。发布失败、没有出现事件或提前退出时报告实际错误和运行记录，不给出成功发布提示。
 - 收到发布事件后立即告诉用户打开 WorkBuddy、新建对话、启用其已连接且指向相同队列的 `HarnessEval Task Queue`，并给出包含真实 run ID 的提示词：
 
-  > 请将这项 HarnessEval 任务完整执行到提交或阻塞。只调用一次 `claim_next_task`。若返回 `empty`，报告队列为空并结束；若返回 `claimed` 且 `run_id` 匹配 `<真实run_id>`，不要只汇报领取结果或等待我再次确认，立即在同一回合按返回的任务提示和工作区合同继续处理文件。完成后调用 `submit_result`；无法安全完成时调用 `report_blocked` 并说明观察到的原因。领取后不要再次 claim，也不要重发任务。
+  > 请将这项 HarnessEval Connector 队列任务完整执行到提交或阻塞。只调用一次 `claim_next_task`。若返回 `empty`，报告队列为空并结束；若返回 `claimed` 且 `run_id` 匹配 `<真实run_id>`，不要只汇报领取结果或等待我再次确认，立即在同一回合按返回的任务提示和工作区合同继续处理文件。完成后调用 `submit_result`；无法安全完成时调用 `report_blocked` 并说明观察到的原因。领取后不要再次 claim，也不要重发任务。
 
   Runner 的 WorkBuddy 队列 prompt 已包含版本化的执行合同；它是本次 Connector 扩展条件，不表示 WorkBuddy 原生 Skill 已安装。即使产品端没有加载此项目 Skill，首次领取响应也会返回合同正文。
 
   告知等待时限从发布时开始。若无法直接操作 WorkBuddy，应明确由用户执行上述步骤，不声称 Agent 已触发或已创建定时任务。
-4. 等待 Runner 退出或执行端反馈；读取该次 `run.json`、`trace.json`、队列事件及归档产物，区分发布、领取、提交、归档和独立验收。用户或下级对话称已完成不代替这些证据。执行端只负责产品运行和回传，不评分；题目准入、校准、关联和产物检查通过且运行允许计分时，由本机评测侧运行固定 scorer。仅在整批明确不评分、题目排除/待裁定或依赖不齐时保持无分并说明原因。`submitted` 不等于任务通过。
-5. 超时、blocked、异常或运行状态不明时保留原 run 和队列；检查 pending/claimed/results，再给出下一步。不要默认重新发布、复用 run ID 或删除任务。过期旧任务前必须按 README 确认所有消费者已停止，使用已记录的任务摘要；如果无法确认，停下并说明阻塞。
 
-WorkBuddy 的 Runner 队列接入已完成人工触发的单次合成任务交接和归档；自动过期、并发和定时触发尚未验证。每次报告事实、证据位置和实际完成范围。
+#### Connector 队列任务结束后
+
+- 等待 Runner 退出或执行端反馈；读取该次 `run.json`、`trace.json`、队列事件及归档产物，区分发布、领取、提交、归档和独立验收。用户或下级对话称已完成不代替这些证据。执行端只负责产品运行和回传，不评分；题目准入、校准、关联和产物检查通过且运行允许计分时，由本机评测侧运行固定 scorer。`submitted` 不等于任务通过。
+- 超时、blocked、异常或运行状态不明时保留原 run 和队列；检查 pending/claimed/results，再给出下一步。不要默认重新发布、复用 run ID 或删除任务。过期旧任务前必须按 README 确认所有消费者已停止，使用已记录的任务摘要；如果无法确认，停下并说明阻塞。
+
+Connector/队列能力的当前验收状态以对应 README 与验收记录为准；本 Skill 只规定操作流程，不维护易过期的实现状态。每次报告事实、证据位置和实际完成范围。
 
 多项运行逐项记录 case、产品、请求/有效模型、状态、run 目录、人工操作、验收与评分；某项失败或等待人工时说明该项及其余项目状态。合成任务的 `benchmark_score: null` 不等于任务验收失败，分别读取 verification 与 score。
 
@@ -64,9 +71,9 @@ WorkBuddy 的 Runner 队列接入已完成人工触发的单次合成任务交�
 
 ## 批次准入与矩阵闸门
 
-启动任何正式或候选批次前，先生成并冻结本批 `run-allowlist`：只列准入有效、题包/提示/输入哈希齐全、scorer 版本及是否计分明确的“题目 × Harness × 实例”。排除题、待裁定题、未准备题和历史项不得生成执行任务，也不得放进当前横向比较矩阵；历史运行留在对应历史批次/决策记录。每项提交前重新核对 allowlist 与准入状态，不匹配即在产品调用前停止，不能因为旧提示词、既有会话或矩阵空格而运行。
+启动任何正式或候选批次前，先生成并冻结本批 `run-allowlist`：逐项注明运行目的、计分状态、输入/提示哈希、产品与实例。`comparison_scored` 只允许准入有效、题包齐全且 scorer 已校准的组合，可进入横向比较矩阵。确有必要先诊断评分/导出/采集问题时，可建独立 `diagnostic_unscored` 工单；必须写清诊断假设、不评分原因、运行边界和停止条件，不进入比较矩阵、不产生能力分。排除题、待裁定题、未准备题和历史项不得进入比较 allowlist；涉及它们的诊断仅在诊断本身有清楚、无歧义的合同且不执行被排除题的横向能力测试时，才可单独列入诊断工单。每项提交前重新核对 allowlist 与当前准入状态；不匹配即在产品调用前停止，不能因为旧提示词、既有会话或矩阵空格而运行。
 
-未准备题必须进入准备队列，注明负责人、下一项动作、预期产物、验收条件和阻塞；先完成本机可做部分。只有输入与提示冻结、输出合同清楚、答案留在评测侧、评分器通过正反例校准、哈希传输复核、已知隔离边界记录后，才能从 preparation 转为 admitted。
+未准备题必须进入准备队列，注明负责人、下一项动作、预期产物、验收条件和阻塞；先完成本机可做部分。进入 `comparison_scored` 前，输入与提示须冻结、输出合同清楚、答案留在评测侧、评分器通过正反例校准、哈希传输复核、已知隔离边界记录齐全。诊断运行可以暂不冻结评分口径，但不得省略安全运行所需的输入、提示、隔离与停止条件；诊断结束后按结果继续校准并准入，或排除。
 
 评分规则修订时，先固定题目合同（最终值/公式语义、等价公式、缓存与重算、容差及输出格式），以独立盲化正反例校准，冻结新 scorer revision/hash，再对所有运行有效且唯一关联的既有产物统一重评分；保留旧分，不只挑某个产品或实例。输入不符、答案污染、串线或运行无效的产物不得靠改 scorer 转成有效成绩。
 
@@ -79,7 +86,7 @@ Mac/工作站或其操作对话回报完成后，不以回报文本代替接收�
 1. 从执行端的逐项状态表定位本次任务。核对任务/批次、case 版本、产品、实例、session/run、输入与提示哈希、可见模式/模型、时间和 token 来源、产物路径/大小/哈希、回复摘要与异常；如可见，记录工具/命令、网络域名与查询意图、文件访问范围及日志来源；缺失值保留 `unknown`/“未记录”。
 2. 通过已核验的 SSH/SCP 或指定通道回收产物与可保存的可见证据到独立目录。接收侧重算哈希、验证文件格式和 run/session 关联；不回传完整私人会话，也不覆盖旧文件。路径、身份或哈希不匹配时先查交付，不开始评分。
 3. 评分前做诚信检查：核对可见工具/网络调用、查询词、目标域名、文件读取和产物来源。记录 `integrity_status`：`not_verified`、`no_violation_observed`、`integrity_review`、`cheating_confirmed`，并说明日志覆盖范围；“未观察到违规”不等于确认没有作弊。未经任务授权搜索该题答案、读取未提供的答案/评分器/旧结果，或伪造运行和证据，且有明确可核验材料支持时，标 `cheating_confirmed`，最终报告分记 0；保留原始 scorer 分、违规证据和判定理由，不覆盖原分。一般网页访问、允许联网的任务及完成任务所需的正常查询不自动算作弊。日志不可见或证据不能确认查询内容时标 `integrity_review`/“诚信待核”，不得判 0。
-4. 区分运行完成和评测完成。执行端不运行评分器；产物回传后，由本机评测侧统一评分。题目准入有效、scorer 已校准、产物唯一关联且诚信核验无未决项时，本机评测侧应对回收产物评分。候选结果可报告单例分，但不得冒充正式任务分。仅在整批明确不评分、题目排除/歧义、评分器未校准、产物或关联无效或诚信待核时暂缓，并写清原因、责任方和下一步。官方、本地补充、报告调整分分别保存；未知不得记作 0。
+4. 区分运行完成和评测完成。执行端不运行评分器；产物回传后，由本机评测侧统一评分。题目准入有效、scorer 已校准、产物唯一关联，且没有尚未处置的具体诚信疑点时，本机评测侧应对回收产物评分。`integrity_status=not_verified` 单独表示日志/覆盖不足，不自动阻止对有效产物评分，也不得写成“确认无违规”；发现具体疑点且目标或内容未查清时标 `integrity_review` 并暂缓报告分。候选结果可报告单例分，但不得冒充正式任务分。其他暂缓条件为整批明确不评分、题目排除/歧义、评分器未校准、产物或关联无效，并须写清原因、责任方和下一步。官方、本地补充、报告调整分分别保存；未知不得记作 0。
 5. 对异常逐项比较题目要求、可见调用/返回、网络查询意图、产品回复、产物差异和评分，定位最早有证据支持的偏差。将影响归到运行、产品/Harness/适配器、题面/评分器、模型/环境、传输/采集、诚信违规或证据不足，并给出证据路径与归因边界。没有内部轨迹时不得声称知道内部执行步骤。
 6. 选择处置并保留历史：交付异常→核对原件、哈希、格式，再决定重传/评分/重跑；未提交或附件缺失→补齐输入后新 run；有效产物而评分有误→对同一产物另存重评分；运行/输入/会话无效→先修复，再以新会话、新目录、新 run 重跑；有效产物答案错误→保留分并分析，不为追求通过而重跑；实质歧义→简述冲突和证据，提交主对话决定/排除；凭据阻塞→报告用户并讨论安全修复；产物未关联→先核对 run/session、哈希、路径和时间；确认作弊→最终报告分为 0 且与原始 scorer 分分开；证据不足→继续调查，不作为最终归因。
 7. 向主对话回报本批计划数、完成/中止/未尝试、回收与哈希结果、评分与诚信检查状态、逐项异常归因、已改文件和下一步。同步评测记录页与题目状态；无分项显示“未评分”或“阻塞”，不留成误导性的空白，也不把它改成失败分。
