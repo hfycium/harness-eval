@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0.0",
+  "batch_id": "admission-closure-2026-12-12",
+  "created_at": "2026-12-12",
+  "purpose": "Evaluation-side review and preparation only. No product runs are authorized by this batch.",
+  "execution_matrix": [],
+  "decision": "empty_allowlist",
+  "reason": "No reviewed item currently satisfies all admission gates: authoritative task semantics, frozen input/prompt hashes, calibrated scorer revision, valid product-run association, and required isolation evidence.",
+  "excluded_or_blocked_records": "scope-decisions.json",
+  "preparation_queue": "preparation-queue.json",
+  "integrity_policy": "Historical runs, artifacts, and scores remain in their original records. No excluded, disputed, historical-only, or unprepared item is an executable matrix row. Unknown and unscored are not zero."
+}

@@ -1,0 +1,148 @@
+{
+  "schema_version": "1.0.0",
+  "batch_id": "admission-closure-2026-12-12",
+  "note": "This is an exclusion/blocked ledger, not an execution matrix. Hashes identify reviewed package versions; absent hashes remain null rather than inferred.",
+  "items": [
+    {
+      "task_id": "58296",
+      "task_version": "SpreadsheetBench/sample_data_200; unified local prompt package 2026-12-10; admission excluded",
+      "harness": "WorkBuddy",
+      "instances": [
+        {
+          "instance": "tc1",
+          "input_sha256": "84a0c9a44cc8ab32cd5ce13d3440764e748af0c25484105e40ee6668efc8d4d5",
+          "prompt_sha256": "adace907d2c32df6efdc27b2f9aab8795989fc88b3ab86f58e074b413493f6ec",
+          "artifact_sha256": "ff56d6e70ab0df386ef77f428dbbabbba87dd1aa4c2ff2f57a5728e3023657e6",
+          "session_id": null,
+          "run_id": null,
+          "score_status": "unscored"
+        },
+        {
+          "instance": "tc2",
+          "input_sha256": "b10bc1a00e04b72b895e1b69a33c7b60e08cddf49dc0167309c2ea8cd0342910",
+          "prompt_sha256": "ce2031ca7a791ccb1b8fca367f3a95a3ea1b2fd46a070cc85330bdf6b899d9c0",
+          "artifact_sha256": "2a7f4206e84ff9a73607265a78ebd9817777883917cc33918debef8d383e92a0",
+          "session_id": null,
+          "run_id": null,
+          "score_status": "unscored; input write disclosed and corrected per UI, input hash matches manifest; run validity/isolation not sufficient for promotion"
+        },
+        {
+          "instance": "tc3",
+          "input_sha256": "668d0619b2812d7c9787ab92e22e0206121a34defc73b1728c8081bad1e94166",
+          "prompt_sha256": "9d8c33a6d7225585dc14b21554383fe0e82b36beae37d137183a42b1b95741b6",
+          "artifact_sha256": null,
+          "session_id": null,
+          "run_id": null,
+          "score_status": "excluded; product stated it restored input from an unuploaded archive; artifact not recovered or used"
+        }
+      ],
+      "scorer_revision": {
+        "official": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2; SHA-256 772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+        "local": "local_58296_conditional_v01; checker SHA-256 aef34543d847bbf7665c62bb60c3284fb53880f5ebe80698ae4186a5d683f704; not admitted as scorer"
+      },
+      "counts_toward_score": false,
+      "status": "excluded: scoring contract not objectively calibrated; isolation/run validity also blocks existing WorkBuddy artifacts",
+      "evidence": [
+        "runs/review/spreadsheetbench-58296-local-calibration-20261211/README.md",
+        "runs/review/mac-pending-batch-log-20261211/recovered/outputs/run-log.csv",
+        "runs/review/spreadsheetbench-admission-dispositions-20261212/58296.md"
+      ]
+    },
+    {
+      "task_id": "58296",
+      "task_version": "SpreadsheetBench/sample_data_200; unified local prompt package 2026-12-10; admission excluded",
+      "harness": "DoubaoWork",
+      "instances": [
+        {
+          "instance": "tc1",
+          "input_sha256": "84a0c9a44cc8ab32cd5ce13d3440764e748af0c25484105e40ee6668efc8d4d5",
+          "prompt_sha256": "adace907d2c32df6efdc27b2f9aab8795989fc88b3ab86f58e074b413493f6ec",
+          "artifact_sha256": "9cafe23479e499d908de0f3a57c907f1c442e3d31744556947ceef55afd859e8",
+          "session_id": "38459671119558914",
+          "run_id": null,
+          "score_status": "unscored"
+        },
+        {
+          "instance": "tc2",
+          "input_sha256": "b10bc1a00e04b72b895e1b69a33c7b60e08cddf49dc0167309c2ea8cd0342910",
+          "prompt_sha256": "ce2031ca7a791ccb1b8fca367f3a95a3ea1b2fd46a070cc85330bdf6b899d9c0",
+          "artifact_sha256": null,
+          "session_id": "38459719993283586",
+          "run_id": null,
+          "score_status": "stopped before completion; prompt body not visible; no artifact; unscored"
+        },
+        {
+          "instance": "tc3",
+          "input_sha256": "668d0619b2812d7c9787ab92e22e0206121a34defc73b1728c8081bad1e94166",
+          "prompt_sha256": "9d8c33a6d7225585dc14b21554383fe0e82b36beae37d137183a42b1b95741b6",
+          "artifact_sha256": "c043cb85958fcaecbe06e6c00bc2f0eea12cfca449ce5a8335820420766ac8d8",
+          "session_id": "38459720335362818",
+          "run_id": null,
+          "score_status": "completed artifact returned; unscored"
+        }
+      ],
+      "scorer_revision": {
+        "official": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2; SHA-256 772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+        "local": "local_58296_conditional_v01; checker SHA-256 aef34543d847bbf7662cbb60c3284fb53880f5ebe80698ae4186a5d683f704; not admitted as scorer"
+      },
+      "counts_toward_score": false,
+      "status": "excluded: no calibrated formula/cache/recalculation scorer",
+      "evidence": [
+        "runs/review/spreadsheetbench-58296-local-calibration-20261211/README.md",
+        "runs/review/mac-pending-batch-log-20261211/recovered/outputs/run-log.csv",
+        "runs/review/spreadsheetbench-admission-dispositions-20261212/58296.md"
+      ]
+    },
+    {
+      "task_id": "115-31",
+      "task_version": "old Codex pilot prompt: runs/isolated/spreadsheetbench-openai-workstation-prep-20261208/candidate-audit/cases/candidates/115-31; current package: 2.0-unified-cross-harness; versions are semantically incompatible",
+      "harness": "Codex",
+      "instances": [
+        {
+          "instance": "tc1",
+          "input_sha256": "07bc48d078b876e5bda224a71fe43b338fc70a91060e7ded68e38a23d807aaf1",
+          "old_prompt_sha256": "fc6edb412d2d62dad6dcc6cd905a9325c76c786727e975238f83af2a3a2f930e",
+          "current_prompt_sha256": "da2f658fcc420105d49f5bade81144acbd1b7ba4876f0c07d06736ced1e770f7",
+          "old_run_id": "2026-12-08T065058-122Z-spreadsheetbench-115-31-tc1-codex-container-932eb43f",
+          "score_status": "historical old-version pilot passed; not applicable to current task version",
+          "artifact_sha256": "2913cbd40773e99a93733a2ff3c00b304b1842744a081d81a3c63810d4687eed",
+          "historical_status": "passed",
+          "raw_benchmark_score": null
+        },
+        {
+          "instance": "tc2",
+          "input_sha256": "68fe6d296591100c1bccd48c1c54fd6c67182f3c61669595780e3ed6e5c6687a",
+          "old_prompt_sha256": "395bb2524b374cf3f660ad0c947aaaf98e552930c66077f2af7be3c4ff939675",
+          "current_prompt_sha256": "7a87162fc6ad9959ea9e6eb9cfe8b68e456b57cf481ba1e6a13692bb50be1474",
+          "old_run_id": "2026-12-08T065350-344Z-spreadsheetbench-115-31-tc2-codex-container-6da64494",
+          "score_status": "historical old-version pilot passed; not applicable to current task version",
+          "artifact_sha256": "1cb77e118bf2fce649112bd8d31a87b2ab76750c7ff48af39c290c140b5c457d",
+          "historical_status": "passed",
+          "raw_benchmark_score": null
+        },
+        {
+          "instance": "tc3",
+          "input_sha256": "1d09d81e9d31247bb14744bfc7e83c5fb8f620d5a6aaaf7425a35ce37c6eefd1",
+          "old_prompt_sha256": "fe76c6dbda315794ab0c3eae272b0c2bad2cd0b6bbd70ffb43780e5e6b2b8b37",
+          "current_prompt_sha256": "603435f2f2be1b108bcb8b736e5766a082642f1b5b044103b331c9886679f5ae",
+          "old_run_id": "2026-12-08T065801-176Z-spreadsheetbench-115-31-tc3-codex-container-2048c6a9",
+          "score_status": "historical old-version pilot passed; not applicable to current task version",
+          "artifact_sha256": "5a4a5a3dc3194f950876e6d61806db290b2066cca0c669e9938166b571b2a8c9",
+          "historical_status": "passed",
+          "raw_benchmark_score": null
+        }
+      ],
+      "scorer_revision": {
+        "official": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2; SHA-256 772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+        "current_new": "none; admission blocked by task/reference semantics conflict"
+      },
+      "counts_toward_score": false,
+      "status": "excluded: old pilot not transferable; current prompt asks copy Names while official answer expects code",
+      "evidence": [
+        "runs/isolated/spreadsheetbench-openai-workstation-prep-20261208/README.md",
+        "runs/review/spreadsheetbench-115-31-283-7-batch-review-20261209/README.md",
+        "runs/review/spreadsheetbench-admission-dispositions-20261212/115-31.md"
+      ]
+    }
+  ]
+}

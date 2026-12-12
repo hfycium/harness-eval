@@ -101,9 +101,18 @@ for (const row of macDoubaoCandidateRows) {
 }
 
 const task11531=data.tasks.find(task=>task.id==='115-31');
-task11531.title='115-31 · 提取州代码（候选试跑）';
 task11531.kind='候选试跑 · 官方评分口径待校准';
-task11531.promptStatus={label:'题面与评分口径冲突',kind:'warn',detail:'豆包两批共六份产物的官方比较均只差 S!B1；统一提示要求复制 CS!B1（Names），答案却要求 code。两批本地提示遵循检查均为 3/3 通过。',next:'先修订并重新校准提示/答案口径，再决定是否开展跨产品正式评测。',evidence:'runs/review/doubao-spreadsheetbench-rerun-20261210/run-and-scoring-record.md'};
+task11531.title='115-31 · 提取州代码（准入排除）';
+task11531.kind='准入排除 · 当前题面/答案语义冲突';
+task11531.selectionTag='排除准入';
+task11531.selectionNote='当前统一包题面要求复制 Names，固定答案要求 code。旧 Codex 3/3 仅属于旧提示/答案版本，不能套用于当前版本；全部历史运行与原分保留。';
+task11531.promptStatus={label:'排除准入 · 等权威语义统一',kind:'warn',detail:'当前 prompt 要求复制 CS!B1（Names），参考答案却要求 S!B1=code。Codex 旧版 3/3 与当前统一包不是同一语义版本，不计入本批。',next:'基准维护方确定语义后，重新冻结三实例 prompt/input/answer/scorer 哈希并完成正反例校准。',evidence:'runs/review/admission-closure-20261212/spreadsheetbench-115-31-version-difference.md'};
+const task58296=data.tasks.find(task=>task.id==='58296');
+task58296.title='58296 · SUMIFS 公式汇总（准入排除）';
+task58296.kind='准入排除 · scorer/重算合同未校准';
+task58296.selectionTag='排除准入 · 评分器待校准';
+task58296.selectionNote='已有探索产物不计分。官方比较器只看缓存；本地 v01 未实际重算且无法区分缓存被改与公式缓存陈旧。产品 run/session 隔离和关联条件也限制旧产物重评分。';
+task58296.promptStatus={label:'排除准入 · 无可校准重算引擎',kind:'warn',detail:'本批无评分。既有合成检查只覆盖部分静态差异；错误引用范围、缺缓存等未校准。当前机器无 Excel/LibreOffice，Python 3.14 环境也缺 openpyxl，不能固定可验证重算环境。',next:'先裁定公式/解释/缓存合同并提供固定重算引擎；正反例校准通过后再审查哪些历史 run 有资格重评分。',evidence:'runs/review/admission-closure-20261212/spreadsheetbench-58296-scoring-contract.md'};
 const task2837=data.tasks.find(task=>task.id==='283-7');
 task2837.title='283-7 · 矩阵展开（候选试跑）';
 task2837.kind='候选试跑 · Codex 与豆包官方比较均 3/3 通过';

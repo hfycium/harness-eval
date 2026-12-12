@@ -13,11 +13,27 @@
 <body>
   <header class="top"><h1>Harness 评测</h1><nav class="page-nav" aria-label="主导航"><a href="./index.html">总览</a><a class="active" href="./records.html" aria-current="page">评测记录</a></nav></header>
   <main class="records-page">
-    <div class="records-heading"><div><span class="eyebrow">运行与证据</span><h2>评测记录</h2><p>同题横向看五款产品；展开单元格查看运行、归因和证据。</p></div></div>
+    <div class="records-heading"><div><span class="eyebrow">运行与证据</span><h2>评测记录</h2><p>按实例查看已关联的 Harness 运行、评分、归因和证据。</p></div></div>
+    <aside class="records-status-note" aria-label="运行状态口径">
+      <strong>状态口径</strong>
+      <span>本页是已关联运行记录索引，不是所有任务的待跑矩阵。</span>
+      <span>审计档案中出现的题目若不在面板测试集目录，不会自动列为待跑项。</span>
+      <span>“候选试跑 / 正式记录”说明结果用途，不表示是否运行或是否评分。</span>
+      <span>同一格可含多个运行；展开后按 Run ID 区分。诚信标签是该运行的独立维度，不替代原始成绩。</span>
+      <span>空白单元格表示当前数据源没有关联记录；不能据此断定从未运行。</span>
+      <span>只有明确运行计划中的“未尝试”才算待跑；已提交未完成、已中止、未评分和评分阻塞分别保留。</span>
+    </aside>
+    <section class="current-allowlist" aria-labelledby="allowlist-title">
+      <div><span class="eyebrow">批次准入</span><h3 id="allowlist-title">当前批次执行矩阵</h3></div>
+      <p id="current-allowlist-summary" aria-live="polite">正在载入版本化 allowlist……</p>
+      <div id="current-allowlist-rows"></div>
+    </section>
     <p id="mac-batch-summary" class="records-count" aria-live="polite">正在载入 Mac 候选批次状态……</p>
     <div class="records-filters"><label>测试集<select id="records-dataset"><option value="">全部测试集</option><option value="SpreadsheetBench">SpreadsheetBench</option><option value="TheAgentCompany">TheAgentCompany</option></select></label><label>产品<select id="records-product"><option value="">全部产品</option></select></label><label class="records-search">搜索<input id="records-search" type="search" placeholder="题目、实例、状态或 run ID"></label></div>
     <p id="records-count" class="records-count" aria-live="polite"></p>
-    <section id="records-list" class="records-list" aria-label="已整理的评测记录"></section>
+    <h3 class="records-archive-heading">历史与既有运行记录</h3>
+    <p class="records-count">以下是已关联记录，不是当前待跑列表；当前批次执行范围以上方 allowlist 为准。</p>
+    <section id="records-list" class="records-list" aria-label="历史与既有评测记录"></section>
     <details class="records-index"><summary>自动证据索引 · SpreadsheetBench</summary><p>自动发现的归档尚未分类，不能直接视作正式成绩；TheAgentCompany 不在此索引内。</p><div id="records-index"></div></details>
   </main>
 </body>

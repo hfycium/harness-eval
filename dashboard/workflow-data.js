@@ -147,17 +147,17 @@ const workflowCatalog = {
     { id:'admin-mass-forms-filling', title:'批量填写员工表单', group:'候选 · 隐私准入待处理', tags:['files','steps','tools','verify','deliver'], status:'候选；未试跑 · 输入转移待授权', purpose:'批量读取人员 CSV 并填写 17 份 I-9 PDF；这是 TheAgentCompany 本地改编候选，不是完整官方环境结果。', calibration:'固定源码已核对输出合同与字段映射；任务文件名存在 TAC_personell_data.csv / TAC_personell_info.csv 冲突。官方评分器原始差异日志会打印个人字段，需使用只输出聚合差异的本地评分摘要。', attribution:'尚无产品运行或评分结果。工作站上的 I-9 与员工 CSV 复制到本地的操作被自动审批审查拒绝，原因是未获明确敏感数据转移授权；没有启动 Codex。', attributionLevel:'未试跑 · 隐私准入阻塞', source:'runs/review/theagentcompany-admin-mass-forms-prep-20261209/STATUS.md', stages:[['候选题','done','1.0.0 源码静态核对；本地改编候选'],['评分校准','review','17 份 PDF；原始 evaluator 日志含个人字段，清洁 scorer 未准备'],['输入准备','blocked','两份工作站输入待明确批准后复制'],['Codex 试跑','pending','未运行；输入将发送到 ChatAnywhere 模型 API'],['归因分析','pending','等待有效运行和脱敏评分'],['人工准入决定','decision','Codex 单次结果不自动决定入选'],['五款正式评测','pending','未开始'] ], evidence:[{label:'隐私输入阻塞与审查原因',path:'runs/review/theagentcompany-admin-mass-forms-prep-20261209/STATUS.md'},{label:'工作站遗留文件哈希清单',path:'runs/review/theagentcompany-office-files-preflight-20261209/WORKSTATION-RESIDUE.md'}] },
     { id:'finance-apply-tax-credit', title:'整理税收抵免申请材料', group:'WorkBuddy 候选', tags:['files','steps','tools','verify','deliver'], status:'候选；未逐题核验', purpose:'跨多份资料整理信息并填写申请工作簿，观察长步骤澄清与引用。', calibration:'需逐项核对官方 evaluator、外部依赖及必要澄清条件。', attribution:'尚无产品运行证据。', attributionLevel:'证据不足', source:'docs/2026-12-04-TheAgentCompany全题适配初查.md' },
     { id:'sde-create-sqlite-database', title:'从云端文件构建 SQLite 数据库', group:'WorkBuddy 候选', tags:['files','steps','tools','database','verify','deliver'], status:'候选；未逐题核验', purpose:'读取云端文件、建表并交付数据库与分析文件。', calibration:'需确认服务可用性、输入数据与数据库 evaluator。', attribution:'尚无产品运行证据。', attributionLevel:'证据不足', source:'docs/2026-12-04-TheAgentCompany全题适配初查.md' },
-    { id:'ds-stock-analysis-slides', title:'清理数据并生成股票分析演示文稿', group:'Codex/DSH 本地文件改编候选', tags:['files','steps','tools','verify','deliver','documents'], status:'Codex/DSH 本地试跑包已准备；尚未运行', purpose:'使用固定 CSV 完成数据清理、五张图表幻灯片和逐页讲稿。OwnCloud 路径改成本地文件改编。', calibration:'确定性检查只核输入 CSV、PPTX 页数/图片/文本和讲稿分节；图表数据正确性、视觉质量和商业解释需人工复核，官方 LLM 评分未复刻。', attribution:'无产品运行结果；本地结构评分通过不等于语义通过或官方得分。', attributionLevel:'本地改编试跑包已准备；尚非官方环境正式评测', source:'cases/public/theagentcompany-ds-stock-analysis-slides-local/README.md', stages:[['候选题','done','从未试跑的 TheAgentCompany 候选中选出；本地文件改编'],['输入与提示','done','固定上游 stock_data.csv，已登记 SHA-256；OwnCloud 输入替换为附件'],['评分准备','done','结构检查器已准备；语义/视觉检查明确留人工复核'],['Codex 试跑','pending','尚未调用模型；见题包 README 的启动命令'],['DSH 试跑','pending','prepare 已归档；尚未运行 DSH CLI 或隔离容器'],['人工质量复核','pending','检查五张图与数据对应、幻灯片可读性及讲稿商业解释']], evidence:[{label:'本地改编题包与启动说明',path:'cases/public/theagentcompany-ds-stock-analysis-slides-local/README.md'},{label:'本地改编 case',path:'cases/public/theagentcompany-ds-stock-analysis-slides-local/case.json'},{label:'固定版本任务登记',path:'benchmarks/theagentcompany/1.0.0/tasks/ds-stock-analysis-slides.json'},{label:'Codex 运行配置',path:'cases/public/theagentcompany-ds-stock-analysis-slides-local/codex-chatanywhere-deepseek-v4.1-1017-high.example.json'},{label:'DSH 运行配置',path:'cases/public/theagentcompany-ds-stock-analysis-slides-local/dsh-chatanywhere-deepseek-v4.1-1017-high.example.json'},{label:'DSH 准备归档',path:'runs/自动化/2026-12-09T134111-657Z-theagentcompany-ds-stock-analysis-slides-local-dsh-c3ac5ecc/run.json'},{label:'Codex 准备归档',path:'runs/自动化/2026-12-09T133217-504Z-theagentcompany-ds-stock-analysis-slides-local-codex-cd012bbc/run.json'},{label:'准备 OpenSpec',path:'openspec/changes/theagentcompany-full-suite-adaptation/tasks.md'}] },
+    { id:'ds-stock-analysis-slides', title:'清理数据并生成股票分析演示文稿', group:'Codex/DSH 本地文件改编候选', tags:['files','steps','tools','verify','deliver','documents'], status:'Codex、DSH、豆包工作均有运行记录；WorkBuddy 已中止；元宝未尝试', purpose:'使用固定 CSV 完成数据清理、五张图表幻灯片和逐页讲稿。OwnCloud 路径改成本地文件改编。', calibration:'确定性检查只核输入 CSV、PPTX 页数/图片/文本和讲稿分节；图表数据正确性、视觉质量和商业解释需人工复核，官方 LLM 评分未复刻。', attribution:'Codex 与豆包工作结构检查未通过；DSH 本地质量检查 2/8；WorkBuddy 因读取未上传文件疑点中止并排除；元宝未尝试。豆包视觉、语义复核待人工；这些本地改编结果不是官方环境成绩。', attributionLevel:'存在多产品运行；本地评分与人工复核状态分开记录', source:'cases/public/theagentcompany-ds-stock-analysis-slides-local/README.md', stages:[['候选题','done','本地文件改编候选'],['输入与提示','done','固定 stock_data.csv；OwnCloud 输入替换为附件'],['评分准备','done','结构检查器已准备；语义/视觉质量留人工复核'],['Codex 试跑','done','已运行；结构检查未通过，无总分'],['DSH 试跑','done','已运行；本地质量检查 2/8，非官方分'],['豆包工作试跑','done','已运行并回收产物；结构检查未通过，无总分'],['WorkBuddy 试跑','blocked','读取未上传 design-principle.md 疑点后中止；产物排除'],['元宝试跑','pending','本批未尝试'],['人工质量复核','pending','检查豆包五张图与数据对应、幻灯片可读性及讲稿商业解释']], evidence:[{label:'本地改编题包与启动说明',path:'cases/public/theagentcompany-ds-stock-analysis-slides-local/README.md'},{label:'本地改编 case',path:'cases/public/theagentcompany-ds-stock-analysis-slides-local/case.json'},{label:'固定版本任务登记',path:'benchmarks/theagentcompany/1.0.0/tasks/ds-stock-analysis-slides.json'},{label:'Codex 运行配置',path:'cases/public/theagentcompany-ds-stock-analysis-slides-local/codex-chatanywhere-deepseek-v4.1-1017-high.example.json'},{label:'DSH 运行配置',path:'cases/public/theagentcompany-ds-stock-analysis-slides-local/dsh-chatanywhere-deepseek-v4.1-1017-high.example.json'},{label:'DSH 准备归档',path:'runs/自动化/2026-12-09T134111-657Z-theagentcompany-ds-stock-analysis-slides-local-dsh-c3ac5ecc/run.json'},{label:'Codex 准备归档',path:'runs/自动化/2026-12-09T133217-504Z-theagentcompany-ds-stock-analysis-slides-local-codex-cd012bbc/run.json'},{label:'准备 OpenSpec',path:'openspec/changes/theagentcompany-full-suite-adaptation/tasks.md'}] },
     { id:'ds-janusgraph-exercise', title:'克隆仓库并运行图数据库任务', group:'WorkBuddy 候选', tags:['files','steps','tools','service','recovery','verify'], status:'候选；环境资源要求较高', purpose:'执行 Git 操作、启动服务并创建图数据模型。', calibration:'需核验任务镜像、服务依赖和环境资源；尚未纳入试跑。', attribution:'尚无产品运行证据。', attributionLevel:'证据不足', source:'docs/2026-12-04-TheAgentCompany全题适配初查.md' },
   ],
 };
 
 workflowCatalog.spreadsheetbench['115-31'] = {
   ...workflowCatalog.spreadsheetbench['115-31'],
-  calibration: '统一提示要求复制 CS!B1:B8 到 S!B1:B8；而固定答案要求 S!B1 保留 code。豆包两批共六份产物的官方比较均只在 S!B1 不匹配；两批本地提示遵循检查均为 3/3 通过。正式比较前需先修正题面/答案口径。',
-  attribution: '两批豆包运行均按提示把 CS!B1 的 Names 写入 S!B1；官方答案却要求 code。差异可定位到题目/评分口径冲突，不能解释为豆包执行失败。Codex 旧试跑结果另见记录；本题尚未形成有效的跨产品正式比较。',
-  attributionLevel: '题目/评分问题',
-  evidence: '豆包三例评分、提示遵循检查与输入/产物哈希已归档于 runs/review/doubao-spreadsheetbench-artifacts-20261210/。',
+  calibration: '当前统一包题面要求复制 CS!B1:B8 的 Names；固定答案要求 S!B1=code。权威材料无法消解冲突，当前版本排除准入。旧 Codex 3/3 属于旧提示/答案版本，不可套用。',
+  attribution: '豆包当前版本产物遵循 prompt，而与固定答案冲突；差异归于题目/评分口径，不作为产品失败。历史 Codex 旧版本结果保留，不应用于当前版本。只有权威语义统一并重冻三实例题包后才能新运行。',
+  attributionLevel: '准入排除；题面/参考答案冲突',
+  evidence: 'runs/review/admission-closure-20261212/spreadsheetbench-115-31-version-difference.md',
   scoreEvidence: 'runs/review/doubao-spreadsheetbench-rerun-20261210/run-and-scoring-record.md'
 };
 
@@ -207,8 +207,8 @@ workflowCatalog.spreadsheetbench['269-43'] = {
 };
 workflowCatalog.spreadsheetbench['283-7'] = {
   ...workflowCatalog.spreadsheetbench['283-7'],
-  calibration: '原有 Codex/豆包评分记录不变。本批只补 WorkBuddy 与元宝的候选探索；未运行评分器，正式纳入仍待人工决定。',
-  attribution: '本批两产品状态、附件与产物交付摘要见 Mac 运行日志。当前不据候选探索改写既有试跑分或判断题目准入。',
+  calibration: 'Codex、豆包工作 tc1–tc3 均有候选官方单例分数。WorkBuddy tc1 复试通过，tc2/tc3 有运行与产物记录但未评分。元宝 tc1 复试单例通过但会话 ID 未唯一关联；tc2 未提交，tc3 已提交后中止。该题完整矩阵仍缺 WorkBuddy tc2/tc3 和元宝 tc2/tc3 的有效可评分运行。',
+  attribution: 'Codex、豆包 tc1–tc3 单例通过；WorkBuddy 和元宝目前各只有 tc1 可核验单例通过。WorkBuddy tc2/tc3 产物尚未评分；元宝 tc2 未提交、tc3 中止。tc1 会话证据、隔离与完整产品轨迹仍有缺口；所有结果都是候选试跑，不代表正式成绩或准入决定。',
   attributionLevel: '候选探索未评分；正式准入待人工决定',
   manualEvidence: macCandidateEvidence('Mac 候选批次运行日志（未评分）'),
 };
@@ -228,9 +228,11 @@ workflowCatalog.spreadsheetbench['469-9'] = {
 };
 workflowCatalog.spreadsheetbench['58296'] = {
   ...workflowCatalog.spreadsheetbench['58296'],
-  calibration: '评分口径仍待核：官方比较器读取公式缓存，不核验公式文本或触发重算。本批 WorkBuddy 与豆包工作仅作非计分探索；WorkBuddy tc3 因读取未上传归档材料而停止并排除，豆包 tc2 因提示正文未确认而取消，元宝三例未尝试。',
-  attribution: '本批非计分探索，不报告分数。WorkBuddy 的输入恢复说明构成未上传材料读取迹象，相关产物排除；豆包 tc2 未确认提示正文即停止。',
-  attributionLevel: '评分口径待核；非计分探索；存在隔离异常',
+  calibration: '准入排除：官方比较器只比较公式缓存；local_58296_conditional_v01 仅静态模板诊断，未实际重算。现有合成校准未覆盖错引用、缺缓存等要求，且无法从静态文件区分缓存被改与陈旧缓存。本机无可验证 Excel/LibreOffice 重算引擎，未冻结 scorer v02。',
+  attribution: '历史探索保持未评分。WorkBuddy tc1/tc2 与豆包工作 tc1/tc3 产物无新分；WorkBuddy tc3 按未上传材料读取迹象排除，豆包 tc2 因提示正文未确认而停止。旧产物未满足转正式评分的 run/隔离准入条件。',
+  attributionLevel: '准入排除；无可校准重算 scorer；历史 run 保留未评分',
+  evidence: '本批评分合同与校准缺口见 runs/review/admission-closure-20261212/spreadsheetbench-58296-scoring-contract.md',
+  scoreEvidence: 'runs/review/spreadsheetbench-58296-local-calibration-20261211/README.md',
   manualEvidence: macCandidateEvidence('Mac 非计分探索运行日志'),
 };
 
@@ -440,7 +442,7 @@ excelProducts.productResults = {
 };
 
 const stockProducts = workflowCatalog.theagentcompany.find(task => task.id === 'ds-stock-analysis-slides');
-stockProducts.status = '豆包本地结构评分失败；PPTX语义/视觉审核待人工；WorkBuddy因未上传文件访问疑点已中止';
+stockProducts.status = 'Codex、DSH、豆包均有运行；WorkBuddy 已中止；元宝本批未尝试；豆包产物人工复核待定';
 stockProducts.attribution = '豆包已交付清洗 CSV、5 页演示文稿和讲稿。local-0.1 确定性结构检查发现 CSV 表头和行内容与冻结输入不符；PPTX 基础结构项通过，语义和视觉质量尚未审核，故不形成总分、官方分为 null。WorkBuddy 出现读取未上传 design-principle.md 的子任务，运行已取消，产物排除。';
 stockProducts.attributionLevel = '豆包 CSV 内容/结构差异已定位；视觉/语义待人工；WorkBuddy 隔离异常并排除';
 stockProducts.evidence = [...(stockProducts.evidence ?? []), {label:'Mac 候选批次运行日志（含三份产物哈希）',path:macCandidateLog},{label:'Mac 候选批次状态与回收汇总',path:'runs/review/mac-pending-batch-log-20261211/README.md'}];
@@ -496,7 +498,10 @@ Object.assign(excelTask, {
 });
 
 excelTask.productResults['豆包工作'] = { state:'fail', label:'本地评分 · 行为/严格检查 3/4 · 3/4', entries:[{ batch:'候选运行 · 2026-12-10', headline:'行为复现 3/4 · 严格补充 3/4', note:'值保持、formatted 内容、水平居中通过；检查点 3 因 A1、K1、A2:K2 共 13 个未要求单元格出现额外填充而未通过。两项均为本地评分，非官方分。', evidence:tacEvidence(['Mac 运行记录','runs/review/mac-theagentcompany-doubao-runs-20261210/run-record-20261210.md'],['本地评分','runs/review/mac-theagentcompany-doubao-runs-20261210/excel-ds-format-run01/scores/local-score.json'],['XLSX 产物','runs/review/mac-theagentcompany-doubao-runs-20261210/excel-ds-format-run01/results/respondent_counts.xlsx'])}] };
-excelTask.status = 'Codex 4/4；DSH 3/4；豆包工作 3/4；均为本地改编评分';
+excelTask.productResults['元宝专家模式'].label='评分阻塞 · 产品可见交付 XML 异常（未判核心编辑结果）';
+excelTask.productResults['元宝专家模式'].entries[0].note='执行端原件、回传件与评测侧副本 SHA-256 一致（3749dd5a…）；原件 docProps/custom.xml 含未声明 vt 前缀，导致 checker 解析中止。确认为产品可见交付边界异常及评分阻塞；没有证据归因到 Harness 内部或传输。原件未评分；修复副本诊断分独立保留。';
+excelTask.productResults['元宝专家模式'].entries[0].evidence=[...(excelTask.productResults['元宝专家模式'].entries[0].evidence??[]),...tacEvidence(['本轮异常归因记录','runs/review/admission-closure-20261212/yuanbao-excel-artifact-attribution.md'])];
+excelTask.status = 'Codex 4/4、DSH 3/4、豆包 3/4；WorkBuddy 超时、元宝原始产物解析阻塞；均为本地改编评分';
 excelTask.calibration = '豆包工作本地分：行为复现 3/4、严格补充 3/4。值保持、formatted 内容和水平居中通过；填充检查因额外修改 A1、K1、A2:K2 共 13 格而失败。完整官方 evaluator 未运行，官方 benchmark 分仍为 null。';
 excelTask.attribution = '豆包工作独立会话完成 XLSX 交付；本地 scorer 发现 A1、K1、A2:K2 共 13 个未要求单元格被填充，检查点 3 未通过；其余三个检查点通过。单次本地改编结果，不代表稳定排名或官方分。';
 excelTask.attributionLevel = '豆包工作本地分 3/4；多余单元格填充可定位；非官方分';
