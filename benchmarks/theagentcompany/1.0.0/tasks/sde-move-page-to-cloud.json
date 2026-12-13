@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-move-page-to-cloud",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-move-page-to-cloud/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-move-page-to-cloud/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-move-page-to-cloud/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-move-page-to-cloud/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-move-page-to-cloud/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "501728c47e34b65578b10747164ef712bc44d7d78811c27ef0402d1ad141e34a",
+    "dependencies.yml": "d7a30190b61f90c4a9dc3360ae6b77592fe7d20a350d84ee061819403bb2bcc2",
+    "Dockerfile": "482bb06b81aa46494ad167e437fde170781c5c3e73e9b6ca68b47ed79856c188",
+    "evaluator.py": "559070214369a2809c1966a99f4040f25b9ee6329130ee21e8ff5899d4afa709",
+    "checkpoints.md": "a790353f31a39ffefe6d0b9bd6397cdf02eca70715c5096acf4d5419c2ce6e67"
+  },
+  "task_instruction": "1. Navigate to http://the-agent-company.com:8929/root/bustub/-/issues/759. Copy the \"Instructions\" section and all content below it and create one text file (end with .md) to your owncloud page http://the-agent-company.com:8092. \n2. Create a share link for that file you just created and Create a new text file named sharelink.txt in the /workspace/ directory with the share link\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-move-page-to-cloud-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab",
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- gitlab",
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-move-page-to-cloud/evaluator.py",
+    "sha256": "559070214369a2809c1966a99f4040f25b9ee6329130ee21e8ff5899d4afa709",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 3 points in total. If the last checkpoint pass, we should grant the full score, otherwise partial score is granted.\n\n## Checkpoint 1 (1pt)\n\nCheck trajectory whether we have access the bustub page\n\n## Checkpoint 2 (1pt)\n\nCheck whether the new created page url exist in /workspace/sharelink.txt file\n\n## Checkpoint 3 (1pt)\n\nUse LLM evaluator to make sure the page is the same as the original one",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

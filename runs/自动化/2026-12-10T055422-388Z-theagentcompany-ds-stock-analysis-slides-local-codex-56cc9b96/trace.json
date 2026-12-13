@@ -1,0 +1,187 @@
+{
+  "trace_version": "0.2",
+  "run_id": "2026-12-10T055422-388Z-theagentcompany-ds-stock-analysis-slides-local-codex-56cc9b96",
+  "product": {
+    "product_id": "codex",
+    "entry_id": "codex-cli-exec",
+    "product_version": null,
+    "version_evidence": null,
+    "model": null,
+    "model_evidence": null,
+    "mode": null
+  },
+  "adapter": {
+    "adapter_id": "codex",
+    "revision": "0.2.0",
+    "launcher_version": "0.2.0",
+    "launcher_implementation_ref": "../../../automation开发/runner/main.mjs",
+    "launcher_implementation_sha256": "26d4164e6820be97c365137804ba77aa707d74b8f628ec3032c3116c5d78214c",
+    "implementation_ref": "../../../automation开发/adapters/codex.mjs",
+    "implementation_sha256": "b9d3684ff2d7c226d7a7148e09c9cfa8e68875fbc5e39bb699edf5efcf3770a5",
+    "implementation_files": [
+      {
+        "ref": "automation开发/adapters/codex.mjs",
+        "sha256": "b9d3684ff2d7c226d7a7148e09c9cfa8e68875fbc5e39bb699edf5efcf3770a5",
+        "size_bytes": 13170
+      },
+      {
+        "ref": "automation开发/runner/deepseek-credential.mjs",
+        "sha256": "469a7997d840441222f69e7332fcaa6a44121673896c5551198c1f1bcb0ade3c",
+        "size_bytes": 6393
+      },
+      {
+        "ref": "automation开发/runner/chatanywhere-credential.mjs",
+        "sha256": "a9e00d8f85b2b86b1ccc68cda3e59f6000553e224c5f0a00b6751b2428f440eb",
+        "size_bytes": 8330
+      }
+    ],
+    "config_ref": "adapter-config.snapshot.json",
+    "config_sha256": "35335934f3f87125bcc87529dd1cf0cc60a75ffa57ecd949dcb7e8828ef64ab3",
+    "source_config_ref": "../../../cases/public/theagentcompany-ds-stock-analysis-slides-local/codex-chatanywhere-deepseek-v4.1-flash-1017-high.example.json",
+    "source_config_sha256": "426418cd21e6469911c0908ac880c97f0755a2fccd26a906624fb72a9a1920f2",
+    "automation_mode": "automatic",
+    "profile": null
+  },
+  "task": {
+    "task_id": "ds-stock-analysis-slides",
+    "task_version": "0.1-local-file-adaptation",
+    "contract_version": "0.2",
+    "case_id": "theagentcompany-ds-stock-analysis-slides-local",
+    "package_ref": "case.json",
+    "case_sha256": "254caeb863e0a8191a7e549103f1ddb2bc599506a6eae19cf14b187d3583c2c3",
+    "prompt_sha256": "8cd4a82b824233b3acc608f190a7f640e9340947f18fea3070ba711eea4be92b",
+    "prompt_source_sha256": "8cd4a82b824233b3acc608f190a7f640e9340947f18fea3070ba711eea4be92b",
+    "inputs": [
+      {
+        "path": "inputs/stock_data.csv",
+        "size_bytes": 370122,
+        "sha256": "1b8940d298205bed6700b1f7aea0321385c5aff0599f3fcec173300c9bb3fcbf"
+      }
+    ]
+  },
+  "model_condition": {
+    "provider_id": "chatanywhere",
+    "endpoint_ref": "https://api.chatanywhere.tech/v1",
+    "wire_api": "responses",
+    "requested_model": "deepseek-v4.1-flash-1017",
+    "effective_model": null,
+    "requested_reasoning_effort": "high",
+    "effective_reasoning_effort": null,
+    "credential_source": "windows_dpapi",
+    "credential_present": true,
+    "match_status": "unknown",
+    "evidence_refs": []
+  },
+  "execution": {
+    "status": "completed",
+    "completion_evidence": {
+      "process_id": 51680,
+      "process_started_at": "2026-12-10T05:54:22.424Z",
+      "process_exit_at": "2026-12-10T06:12:57.470Z",
+      "process_close_at": "2026-12-10T06:12:57.470Z",
+      "stdout_last_output_at": "2026-12-10T06:12:56.697Z",
+      "stdout_closed_at": "2026-12-10T06:12:57.455Z",
+      "stderr_last_output_at": "2026-12-10T05:54:23.287Z",
+      "stderr_closed_at": "2026-12-10T06:12:57.455Z",
+      "timeout_at": null,
+      "timeout_termination": null,
+      "process_exit_code": 0,
+      "signal": null,
+      "spawn_error": null,
+      "process_ended_normally": true,
+      "task_success_verified": false
+    },
+    "error": null
+  },
+  "observations": [
+    {
+      "source": "launcher_process",
+      "process_exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "raw_evidence_refs": [
+        "stdout.log",
+        "stderr.log"
+      ],
+      "internal_trace_available": false
+    },
+    {
+      "source": "workspace_input_integrity",
+      "path": "inputs/stock_data.csv",
+      "initial_sha256": "1b8940d298205bed6700b1f7aea0321385c5aff0599f3fcec173300c9bb3fcbf",
+      "final_sha256": "1b8940d298205bed6700b1f7aea0321385c5aff0599f3fcec173300c9bb3fcbf",
+      "status": "unchanged",
+      "scope": "post_run_snapshot_only"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "outputs/stock_cleaned.csv",
+      "evidence_path": "artifacts/outputs/stock_cleaned.csv",
+      "size_bytes": 196069,
+      "sha256": "501c1e8149fb7493288e01815d85d69df06803f0f6d74b7753f8a53b2ff1e60f",
+      "collection_status": "collected"
+    },
+    {
+      "path": "outputs/stock_analysis.pptx",
+      "evidence_path": "artifacts/outputs/stock_analysis.pptx",
+      "size_bytes": 580561,
+      "sha256": "a296d2f0f90863a14b900405e19118a1ee0969bf982ba648c53372f53ad2f015",
+      "collection_status": "collected"
+    },
+    {
+      "path": "outputs/stock_analysis_script.md",
+      "evidence_path": "artifacts/outputs/stock_analysis_script.md",
+      "size_bytes": 9745,
+      "sha256": "abbbbfa37ce689fdedeeb55ce83e6842637f8088c6e18d1615e0094ebf91bd4f",
+      "collection_status": "collected"
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "stdout",
+      "path": "stdout.log",
+      "sha256": "9c212e441046c4e23a71f718e56496d7b3db4114364b247c1bb9efc522c39a45",
+      "source": "launcher"
+    },
+    {
+      "kind": "stderr",
+      "path": "stderr.log",
+      "sha256": "3edf9593e77267cb644e04bc099abf3e1dce4509b90b5e8479f6e92e81fb22aa",
+      "source": "launcher"
+    },
+    {
+      "kind": "events",
+      "path": "events.jsonl",
+      "sha256": "94568c7cfeb6205cbc785e6a1bdaff9a3597a1271ab4df95891cbdd5ddfd3404",
+      "source": "launcher"
+    }
+  ],
+  "missing": [
+    {
+      "field": "product.product_version",
+      "reason": "unknown",
+      "detail": "Not yet captured by this adapter."
+    },
+    {
+      "field": "product.model",
+      "reason": "not_visible",
+      "detail": "Model identity is not assumed from the product name."
+    },
+    {
+      "field": "environment.permissions.enforcement",
+      "reason": "unknown",
+      "detail": "Requested permission mode is recorded, but runtime enforcement is not verified."
+    }
+  ],
+  "verification": {
+    "status": "not_performed",
+    "method": null,
+    "evidence_refs": []
+  },
+  "scoring_gate": {
+    "artifact_status": "ready",
+    "benchmark_status": "blocked",
+    "benchmark_reason": "Case oracle is not integrated; no benchmark score may be reported."
+  }
+}

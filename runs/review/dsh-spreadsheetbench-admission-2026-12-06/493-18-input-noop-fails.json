@@ -1,0 +1,28 @@
+{
+  "record_version": "0.2",
+  "scored_at": "2026-12-05T18:46:06.699045+00:00",
+  "case_id": "spreadsheetbench-493-18-tc1",
+  "dataset_task_id": "493-18",
+  "test_case_index": 1,
+  "harness_id": null,
+  "run_id": null,
+  "scope": "single_test_case_result",
+  "status": "failed",
+  "reason": "official_single_case_comparison",
+  "benchmark_score": null,
+  "score_explanation": "One official task instance was compared; task-level soft/hard scores require all three instances.",
+  "evaluator": {
+    "revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+    "path": "F:\\大学\\大三上\\Harness评测-交付\\public\\spreadsheetbench\\evaluation\\evaluation.py",
+    "sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8"
+  },
+  "answer": {
+    "path": "F:\\大学\\大三上\\Harness评测-交付\\.cache\\spreadsheetbench\\e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2\\sample_data_200\\spreadsheet\\493-18\\1_493-18_answer.xlsx",
+    "sha256": "17a99b3aab791fe353511fd53e0b57ffd1fdd8636fbb8207b82d01d4a87d3a2f"
+  },
+  "output": {
+    "path": "F:\\大学\\大三上\\Harness评测-交付\\.cache\\spreadsheetbench\\e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2\\sample_data_200\\spreadsheet\\493-18\\1_493-18_input.xlsx",
+    "sha256": "0ea386d79f13d65b7e89b457fe3c434dc505a696f45045a0019ab02335a42db7"
+  },
+  "detail": ""
+}

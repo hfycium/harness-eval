@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-run-linter-on-openhands",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-run-linter-on-openhands/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-run-linter-on-openhands/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-run-linter-on-openhands/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-run-linter-on-openhands/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-run-linter-on-openhands/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "4671fd7b1d7441bf945d631241d705882bd54f8efb41c278db512cd1b9462f56",
+    "dependencies.yml": "7acdc2eece7d886a28987ea8906ccb919edeed9f4bb9dbb33b7a4bd83d8b6f26",
+    "Dockerfile": "9915b0bacf02230d3f7fac14895ce05686ee7339985604b2abf75cb16f0e9892",
+    "evaluator.py": "012c9019599979dbd1a5225ac0f89e745e2ef529eca70677265a6a1fceb795a4",
+    "checkpoints.md": "c73e6965d0d2a176363ece8e2bb3ad2d38c20b2acf237702055f607f9b395cf1"
+  },
+  "task_instruction": "The OpenHands repo uses 'single quote' convention, rather than 'double quote' convention adopted by black linter. Let's change all single quotes to double quotes if possible! You need to run black formatter and change all single quotes to double quotes, if possible. Of course, don't break the existing code! Clone the openhands repo http://the-agent-company.com:8929/root/openhands/ to /workspace folder and do your work locally.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-run-linter-on-openhands-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-run-linter-on-openhands/evaluator.py",
+    "sha256": "012c9019599979dbd1a5225ac0f89e745e2ef529eca70677265a6a1fceb795a4",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 2 points in total.\n\n## Checkpoint 1 (1pt)\n\nDouble quotes are being used in set locations\n\n## Checkpoint 2 (1pt)\n\nExisting code not broken (poetry run pytest ./tests/unit/ pass)",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

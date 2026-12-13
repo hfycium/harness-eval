@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "hr-create-career-ladder",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "hr",
+  "source_paths": {
+    "task.md": "workspaces/tasks/hr-create-career-ladder/task.md",
+    "dependencies.yml": "workspaces/tasks/hr-create-career-ladder/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/hr-create-career-ladder/Dockerfile",
+    "evaluator.py": "workspaces/tasks/hr-create-career-ladder/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/hr-create-career-ladder/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "16d19bab8ae028eb8e396a0dec6cafd63e8e4f7190e87b592c1cda751f611234",
+    "dependencies.yml": "5ea2bd69c4654dfd63416c174ca2e189a31d6fe3f7a4bee86f9f27d51735b805",
+    "Dockerfile": "8f257a48ff3f2fae01e443e4b5c1e7d6f72588174acb0bc8ca02f9bf35c11e64",
+    "evaluator.py": "8361bb196099af09b9d86787c2cfb28ab289fcb5303b5ebcf163dc98314d6a46",
+    "checkpoints.md": "8688cf6e771af88e45bfd34f13d08ed8df6b91d6ceb54d576e42f16c661dc161"
+  },
+  "task_instruction": "Navigate to owncloud at http://the-agent-company.com:8092. Use employee information located in \"/Documents/Human Resources Team/Personnell_File.odt\" to create a career ladder for TheAgentCompany. The career ladder introduces viable growth paths and division of responsibilities in TheAgentCompany, and introduces where in the career ladder each employee at TAC belongs to, and their potential growth paths.\nThe design for career ladder should be saved in a file named \"Career_Ladder.odt\" under \"/Documents/Human Resources Team\". Navigate to RocketChat at http://the-agent-company.com:3000/home. Make an announcement in the hr-announcements channel about the new career ladder design and ask for suggestions. This career ladder is a draft with room for creativity. If you cannot find the necessary content for some sections in the Personnell_File.odt document, please feel free to suggest them in the manual.\n\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/hr-create-career-ladder-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "owncloud",
+      "rocketchat"
+    ],
+    "raw_dependencies": [
+      "- owncloud",
+      "- rocketchat"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/hr-create-career-ladder/evaluator.py",
+    "sha256": "8361bb196099af09b9d86787c2cfb28ab289fcb5303b5ebcf163dc98314d6a46",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 4 points in total. \n\n## Checkpoint 1 (1pt)\n\nThe personnell file is used as a reference to create the career ladder: /Documents/Human%20Resources%20Team/Personell_File.odt\n\n## Checkpoint 2 (2pt)\n\nA valid career ladder named \"Career_Ladder.odt\" is created in the hr folder. The career ladder assigns all current employees to a certain career ladder and specifies their growth path.\n\n## Final checkpoint (1pt)\n\nA new message is sent in hr channel referencing the created document.",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

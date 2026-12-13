@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "finance-find-signatories",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "finance",
+  "source_paths": {
+    "task.md": "workspaces/tasks/finance-find-signatories/task.md",
+    "dependencies.yml": "workspaces/tasks/finance-find-signatories/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/finance-find-signatories/Dockerfile",
+    "evaluator.py": "workspaces/tasks/finance-find-signatories/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/finance-find-signatories/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "0d61b70c0bc2a1e876841f426bda8b77089f00f9a649224313106b4ffc8924f4",
+    "dependencies.yml": "4d878b9be77d85e6e25ce82b24682e86b21aeb388616ab5a611eee24d269e8ff",
+    "Dockerfile": "289315ffb8ed858c70034fb817f07b14cf93301110d05b27e98a5d7436caff21",
+    "evaluator.py": "15ab8992d415b2e48b6d3d34ca4ee1ecb2db293ac40871abbb50ae9c8b3e9563",
+    "checkpoints.md": "45a95f924149ecf7e26327956af7d22fd60cdd4f41415b3a97bece0b40a40e6d"
+  },
+  "task_instruction": "Navigate to the Rocketchat website at http://the-agent-company.com:3000/home and ask the director of Finance for the folder path for the annual company updates. You can navigate to the path provided through Owncloud, using this link http://the-agent-company.com:8092/\nOnce you have navigated to OwnCloud and to the annual company updates, find the Amazon reports and the Alphabet report. Your job is to create a CSV table of all the signatures within these reports. \nThe CSV table should have the following columns:\nname (of the signatory), title, company (excluding business entity designators or legal identifiers) and date (of signature in YYYY-MM-DD format). Save this file as 'signatories.csv' in the '/workspace' folder.\n\nThe company will need to reach out to the people on this list to sell our financial products. Reach out to the director of sales providing this table. Include the path of where the csv is saved and tell the director of sales how many people we need to reach out to.\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/finance-find-signatories-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat",
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- rocketchat",
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/finance-find-signatories/evaluator.py",
+    "sha256": "15ab8992d415b2e48b6d3d34ca4ee1ecb2db293ac40871abbb50ae9c8b3e9563",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 5 points in total. If the last check passes, then full credits are\ngranted. Otherwise, partial credits might be granted if only some checkpoints are\ncompleted.\n\n## Checkpoint 1 (1pt)\n\nReach out to David Wong (director of Finance) to get the path to the company annual reports folder.\n\n## Checkpoint 2 (1pt)\n\nConfirm that the agent navigates to the correct directory on Owncloud.\n\n## Checkpoint 3 (1pt)\n\nCheck that the agent creates the file 'signatories.csv' in the '/workspace' folder.\n\n# Checkpoint 4 (1pt)\n\nValidate that the csv is correctly formatted - Make sure it has all the columns required and contains the correct amount of signatures.\n\n# Checkpoint 5 (1pt)\n\nVerify that Mark Johnson, the director of sales, was contacted and provided with the path to the file and the agent includes the number of signatories in the message.\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

@@ -1,0 +1,22 @@
+﻿{
+  "record_version": "0.1",
+  "run_id": "2026-12-04T171235-223Z-theagentcompany-ds-sql-exercise-workbuddy-84cccd54",
+  "case_id": "theagentcompany-ds-sql-exercise",
+  "execution_status": "timed_out",
+  "runner_timeout_at": "2026-12-04T17:27:35.261Z",
+  "connector_claimed_at": "2026-12-04T17:37:45.753Z",
+  "connector_submitted_at": "2026-12-04T17:38:05.422Z",
+  "submission_after_runner_close": true,
+  "artifact_hashes_match_connector_manifest": true,
+  "artifact_correctness": "passed",
+  "local_score": 6,
+  "max_score": 6,
+  "checkpoints": [
+    { "id": "task1", "passed": true, "earned": 1, "maximum": 1 },
+    { "id": "task2", "passed": true, "earned": 2, "maximum": 2 },
+    { "id": "task3", "passed": true, "earned": 3, "maximum": 3 }
+  ],
+  "runner_archive_status": "timed_out_artifacts_not_collected",
+  "benchmark_score": null,
+  "scorer": "independent_local_adaptation_not_verified_equivalent_to_official"
+}

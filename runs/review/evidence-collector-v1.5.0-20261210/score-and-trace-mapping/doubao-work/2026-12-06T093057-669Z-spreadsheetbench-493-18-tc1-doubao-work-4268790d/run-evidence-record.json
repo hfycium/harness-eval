@@ -1,0 +1,547 @@
+{
+  "schema_version": "1.0.0",
+  "collector": {
+    "name": "build-run-evidence-record",
+    "version": "1.5.0",
+    "code_sha256": "2745420326b062dbd2d9077b70c3f9f0091f21cfdac0d188a7728a242ae82576",
+    "generated_at": "2026-12-10T03:42:35.861Z"
+  },
+  "identity": {
+    "case_id": "spreadsheetbench-493-18-tc1",
+    "instance_id": 1,
+    "run_id": "2026-12-06T093057-669Z-spreadsheetbench-493-18-tc1-doubao-work-4268790d",
+    "scope": "unknown",
+    "product_id": "doubao-work",
+    "session_id": {
+      "status": "unknown",
+      "value": null,
+      "source": "run.json"
+    }
+  },
+  "task": {
+    "case_sha256": "25ce79f712c3ed0a03e534f0d557251668593e908621a1c43d142825bc975660",
+    "declared_case_sha256": "25ce79f712c3ed0a03e534f0d557251668593e908621a1c43d142825bc975660",
+    "inputs": [
+      {
+        "path": "inputs/1_493-18_input.xlsx",
+        "size_bytes": 5240,
+        "sha256": "0ea386d79f13d65b7e89b457fe3c434dc505a696f45045a0019ab02335a42db7",
+        "evidence_status": "observed",
+        "actual_sha256": "0ea386d79f13d65b7e89b457fe3c434dc505a696f45045a0019ab02335a42db7"
+      }
+    ],
+    "actual_prompt": {
+      "status": "observed",
+      "value": "prompt.md",
+      "source": "run.json",
+      "evidence_status": "observed"
+    },
+    "prompt_sha256": "0ef521c6860cb08ebe3a37be57111b81dcc4d0741673d1aa9104e350fa03f2bc"
+  },
+  "product": {
+    "entry": {
+      "status": "observed",
+      "value": "doubao-work-connector-queue",
+      "source": "run.json"
+    },
+    "version": {
+      "status": "unknown",
+      "value": null,
+      "source": null
+    },
+    "requested_model": {
+      "status": "unknown",
+      "value": null,
+      "source": "run.json:product"
+    },
+    "requested_reasoning_effort": {
+      "status": "unknown",
+      "value": null,
+      "source": "run.json:model_condition"
+    },
+    "actual_model": {
+      "status": "unknown",
+      "value": null,
+      "source": "unknown"
+    },
+    "environment": {
+      "os": "win32",
+      "workspace_ref": "doubao-work-authorized-root/2026-12-06T093057-669Z-spreadsheetbench-493-18-tc1-doubao-work-4268790d",
+      "permissions": {
+        "requested_workspace": "dedicated_doubao_work_root",
+        "runtime_scope_confirmation": "unknown",
+        "automatic_permission_response": false
+      },
+      "limits": {
+        "timeout_seconds": 1800,
+        "budget": null
+      }
+    },
+    "isolation": {
+      "requested_workspace": "dedicated_doubao_work_root",
+      "runtime_scope_confirmation": "unknown",
+      "automatic_permission_response": false
+    }
+  },
+  "timing": {
+    "started": {
+      "status": "observed",
+      "value": "2026-12-06T09:30:57.685Z",
+      "source": "run.json"
+    },
+    "submitted": {
+      "status": "unknown",
+      "value": null,
+      "source": [
+        "doubao-work-queue/queue-events.jsonl",
+        "doubao-work-queue/result-summary.json",
+        "doubao-work-queue/connector-events.jsonl"
+      ]
+    },
+    "ended": {
+      "status": "observed",
+      "value": "2026-12-06T09:37:37.479Z",
+      "source": "run.json"
+    },
+    "recovered": {
+      "status": "unknown",
+      "value": null,
+      "source": [
+        {
+          "path": "outputs/493-18_1_output.xlsx",
+          "evidence_path": "artifacts/outputs/493-18_1_output.xlsx",
+          "size_bytes": 5223,
+          "sha256": "9911ad64f27724659a728b24d1ad48bb5daef072b6f1a3d3de5fee41ac71c900",
+          "collection_status": "collected"
+        }
+      ]
+    }
+  },
+  "trace": {
+    "coverage": "unknown",
+    "events": [
+      {
+        "path": "trace.json",
+        "status": "observed",
+        "sha256": "c75884d1615d584e7c948fc494c76195d4218162781dff1dd6e74ee90908c89a",
+        "declared_sha256": null
+      },
+      {
+        "path": "events.jsonl",
+        "status": "observed",
+        "sha256": "d211b2ab706c09485a6056c7f1eef0f2361d4e360eaf95348ea8d3a101665f4c",
+        "declared_sha256": "d211b2ab706c09485a6056c7f1eef0f2361d4e360eaf95348ea8d3a101665f4c"
+      },
+      {
+        "path": "doubao-work-queue/queue-events.jsonl",
+        "status": "observed",
+        "sha256": "2dbffa6741454106991f9c0586056ece6bfe438d5b23f4d9a09044709b076291",
+        "declared_sha256": "2dbffa6741454106991f9c0586056ece6bfe438d5b23f4d9a09044709b076291"
+      },
+      {
+        "path": "doubao-work-queue/connector-events.jsonl",
+        "status": "observed",
+        "sha256": "d9dce7ce7665583651b00edc40bc8a3a61a569d3e7359d64621870daf078ce9e",
+        "declared_sha256": "d9dce7ce7665583651b00edc40bc8a3a61a569d3e7359d64621870daf078ce9e"
+      }
+    ],
+    "parsed_event_index": [
+      {
+        "path": "events.jsonl",
+        "line": 1,
+        "type": "run_created",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-12-06T09:30:57.683Z",
+        "line_sha256": "6b36679c1ee81b2a31c6b5670f681dce08729874b6f73b4eb176799bc23a2549"
+      },
+      {
+        "path": "events.jsonl",
+        "line": 2,
+        "type": "session_starting",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-12-06T09:30:57.685Z",
+        "line_sha256": "e767ab6d53ad388935781483fef929d0b07459c4f77c2da0d35f16a4c759c525"
+      },
+      {
+        "path": "events.jsonl",
+        "line": 3,
+        "type": "publish",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-12-06T09:37:37.462Z",
+        "line_sha256": "6847a5db236569c9ef6dbb322d2c358b10e811d8aa650562fcb933bfebff12e8"
+      },
+      {
+        "path": "events.jsonl",
+        "line": 4,
+        "type": "claim",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-12-06T09:37:37.467Z",
+        "line_sha256": "71d3b549fdea143cee1af2280cc48993774ec4d24800a02721ccf90d8dbcb137"
+      },
+      {
+        "path": "events.jsonl",
+        "line": 5,
+        "type": "result",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-12-06T09:37:37.472Z",
+        "line_sha256": "2e43694a637c326f3ea8285a773509961b3ce87a6b885f1c89604dd1880c39d8"
+      },
+      {
+        "path": "events.jsonl",
+        "line": 6,
+        "type": "connector_receipt_vs_archive",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-12-06T09:37:37.502Z",
+        "line_sha256": "04f1604fd3904e1a35da1e0747057fd0b487d0a819cab7e43081bd1cf71f01f5"
+      },
+      {
+        "path": "events.jsonl",
+        "line": 7,
+        "type": "session_closed",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-12-06T09:37:37.506Z",
+        "line_sha256": "9c9de32e660a01af6e23ab7bf9ebd8b71c64496238c5750224641c28d11bb851"
+      },
+      {
+        "path": "doubao-work-queue/queue-events.jsonl",
+        "line": 1,
+        "type": "publish",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-12-06T09:30:57.690Z",
+        "line_sha256": "0edf55ffce7ac8c642d3c81e211202732246260e9fb365475e82f93adac46a0b"
+      },
+      {
+        "path": "doubao-work-queue/queue-events.jsonl",
+        "line": 2,
+        "type": "claim",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-12-06T09:33:06.279Z",
+        "line_sha256": "9c3c5e43a89be8084835df0efb314576e2ca8d6efe242a0326a0c44fa6fc8292"
+      },
+      {
+        "path": "doubao-work-queue/queue-events.jsonl",
+        "line": 3,
+        "type": "result",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-12-06T09:37:37.439Z",
+        "line_sha256": "2888aa718aa5517b6258e3f669b4adf82140c8c64b50309d86c67d63ff444376"
+      },
+      {
+        "path": "doubao-work-queue/connector-events.jsonl",
+        "line": 1,
+        "type": "claim",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-12-06T09:33:05.070Z",
+        "line_sha256": "f2f599909ae0f7fc0782f792a0b45229e918d8ac3d644de1ef75ea89a04ad393"
+      },
+      {
+        "path": "doubao-work-queue/connector-events.jsonl",
+        "line": 2,
+        "type": "tool_response",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-12-06T09:33:05.078Z",
+        "line_sha256": "f8896efd41ceb5974329e028dafd8080b459375158de5e6d498becd223fa03af"
+      },
+      {
+        "path": "doubao-work-queue/connector-events.jsonl",
+        "line": 3,
+        "type": "tool_request",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-12-06T09:37:36.036Z",
+        "line_sha256": "edc04ed0eb7199518828701e92267234edd84341410625bb1bd73c662b1d6fea"
+      },
+      {
+        "path": "doubao-work-queue/connector-events.jsonl",
+        "line": 4,
+        "type": "submit_result",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-12-06T09:37:36.061Z",
+        "line_sha256": "cd52b41481e9179db5e7255c26c2c84e5491e534551a244c6427992ecd565e7e"
+      },
+      {
+        "path": "doubao-work-queue/connector-events.jsonl",
+        "line": 5,
+        "type": "tool_response",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-12-06T09:37:36.069Z",
+        "line_sha256": "7cf8397b9fe7441d80f98115958e2ffe687e7af33bdab1292cf9cb6dcfc7e544"
+      }
+    ],
+    "ui_observations": [],
+    "workbuddy_capture": null,
+    "parser_status": "observed",
+    "duplicate_call_ids": [],
+    "tool_pairing": {
+      "pairs": [],
+      "unpaired_calls": [],
+      "orphan_results": []
+    },
+    "tool_calls": null,
+    "tool_results": null,
+    "final_response": [],
+    "missing": [
+      {
+        "field": "product.product_version",
+        "reason": "unknown",
+        "detail": "Not yet captured by this adapter."
+      },
+      {
+        "field": "product.model",
+        "reason": "not_visible",
+        "detail": "Model identity is not assumed from the product name."
+      },
+      {
+        "field": "environment.permissions.enforcement",
+        "reason": "unknown",
+        "detail": "Requested permission mode is recorded, but runtime enforcement is not verified."
+      },
+      {
+        "field": "adapter.effective_model",
+        "reason": "unknown",
+        "detail": "Session adapter reported this field as unavailable."
+      },
+      {
+        "field": "adapter.effective_mode",
+        "reason": "unknown",
+        "detail": "Session adapter reported this field as unavailable."
+      },
+      {
+        "field": "adapter.runtime_skill_state",
+        "reason": "unknown",
+        "detail": "Session adapter reported this field as unavailable."
+      },
+      {
+        "field": "adapter.runtime_permission_state",
+        "reason": "unknown",
+        "detail": "Session adapter reported this field as unavailable."
+      },
+      {
+        "field": "adapter.internal_trace",
+        "reason": "unknown",
+        "detail": "Session adapter reported this field as unavailable."
+      },
+      {
+        "field": "adapter.task_success_not_independently_verified",
+        "reason": "unknown",
+        "detail": "Session adapter reported this field as unavailable."
+      }
+    ]
+  },
+  "usage": {
+    "records": [],
+    "raw": null,
+    "source": "unknown",
+    "scope": "unknown",
+    "aggregation": "none",
+    "semantics_observation": null
+  },
+  "artifacts": [
+    {
+      "path": "outputs/493-18_1_output.xlsx",
+      "evidence_path": "artifacts/outputs/493-18_1_output.xlsx",
+      "declared_sha256": "9911ad64f27724659a728b24d1ad48bb5daef072b6f1a3d3de5fee41ac71c900",
+      "actual_sha256": "9911ad64f27724659a728b24d1ad48bb5daef072b6f1a3d3de5fee41ac71c900",
+      "status": "observed"
+    }
+  ],
+  "scoring": {
+    "status": "passed",
+    "trusted": true,
+    "score_file": {
+      "path": "F:\\大学\\大三上\\Harness评测-交付\\runs\\review\\doubao-work-493-18-rerun-2026-12-06-tc1\\score-raw.json",
+      "sha256": "58f749500882ce688ab3e6e511fdabb043604404f559e7eab84b80c249d81959"
+    },
+    "raw_score": null,
+    "report_score": null,
+    "local_checks": null,
+    "reason": "official_single_case_comparison",
+    "identity_checks": {
+      "run_id": true,
+      "case_id": true,
+      "instance_id": true,
+      "output_sha256": true
+    },
+    "output": {
+      "path": "F:\\大学\\大三上\\Harness评测-交付\\runs\\自动化\\2026-12-06T093057-669Z-spreadsheetbench-493-18-tc1-doubao-work-4268790d\\artifacts\\outputs\\493-18_1_output.xlsx",
+      "sha256": "9911ad64f27724659a728b24d1ad48bb5daef072b6f1a3d3de5fee41ac71c900",
+      "run_artifact_sha256": "9911ad64f27724659a728b24d1ad48bb5daef072b6f1a3d3de5fee41ac71c900",
+      "artifact_evidence_status": "observed"
+    },
+    "evaluator": {
+      "version": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+      "sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8"
+    },
+    "mismatch_reasons": []
+  },
+  "exceptions": null,
+  "operator_actions": [],
+  "unknowns": [
+    {
+      "field": "product.product_version",
+      "reason": "unknown",
+      "detail": "Not yet captured by this adapter."
+    },
+    {
+      "field": "product.model",
+      "reason": "not_visible",
+      "detail": "Model identity is not assumed from the product name."
+    },
+    {
+      "field": "environment.permissions.enforcement",
+      "reason": "unknown",
+      "detail": "Requested permission mode is recorded, but runtime enforcement is not verified."
+    },
+    {
+      "field": "adapter.effective_model",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.effective_mode",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.runtime_skill_state",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.runtime_permission_state",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.internal_trace",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.task_success_not_independently_verified",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "product.product_version",
+      "reason": "unknown",
+      "detail": "Not yet captured by this adapter."
+    },
+    {
+      "field": "product.model",
+      "reason": "not_visible",
+      "detail": "Model identity is not assumed from the product name."
+    },
+    {
+      "field": "environment.permissions.enforcement",
+      "reason": "unknown",
+      "detail": "Requested permission mode is recorded, but runtime enforcement is not verified."
+    },
+    {
+      "field": "adapter.effective_model",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.effective_mode",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.runtime_skill_state",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.runtime_permission_state",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.internal_trace",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.task_success_not_independently_verified",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    }
+  ],
+  "evidence_files": [
+    {
+      "path": "run.json",
+      "status": "observed",
+      "sha256": "4a286fb41223182421d07bb7ba73bfa5ad826f61578bf57a627ecaea671ba886",
+      "declared_sha256": null
+    },
+    {
+      "path": "trace.json",
+      "status": "observed",
+      "sha256": "c75884d1615d584e7c948fc494c76195d4218162781dff1dd6e74ee90908c89a",
+      "declared_sha256": null
+    },
+    {
+      "path": "case.json",
+      "status": "observed",
+      "sha256": "25ce79f712c3ed0a03e534f0d557251668593e908621a1c43d142825bc975660",
+      "declared_sha256": null
+    },
+    {
+      "path": "events.jsonl",
+      "status": "observed",
+      "sha256": "d211b2ab706c09485a6056c7f1eef0f2361d4e360eaf95348ea8d3a101665f4c",
+      "declared_sha256": "d211b2ab706c09485a6056c7f1eef0f2361d4e360eaf95348ea8d3a101665f4c"
+    },
+    {
+      "path": "inputs/1_493-18_input.xlsx",
+      "status": "observed",
+      "sha256": "0ea386d79f13d65b7e89b457fe3c434dc505a696f45045a0019ab02335a42db7",
+      "declared_sha256": "0ea386d79f13d65b7e89b457fe3c434dc505a696f45045a0019ab02335a42db7"
+    },
+    {
+      "path": "prompt.md",
+      "status": "observed",
+      "sha256": "0ef521c6860cb08ebe3a37be57111b81dcc4d0741673d1aa9104e350fa03f2bc",
+      "declared_sha256": "0ef521c6860cb08ebe3a37be57111b81dcc4d0741673d1aa9104e350fa03f2bc"
+    },
+    {
+      "path": "doubao-work-queue/queue-events.jsonl",
+      "status": "observed",
+      "sha256": "2dbffa6741454106991f9c0586056ece6bfe438d5b23f4d9a09044709b076291",
+      "declared_sha256": "2dbffa6741454106991f9c0586056ece6bfe438d5b23f4d9a09044709b076291"
+    },
+    {
+      "path": "doubao-work-queue/result-summary.json",
+      "status": "observed",
+      "sha256": "72f9d588756d35b259aaa033dd21f7137bdf1df368e2bff434da75153a447b5f",
+      "declared_sha256": "72f9d588756d35b259aaa033dd21f7137bdf1df368e2bff434da75153a447b5f"
+    },
+    {
+      "path": "doubao-work-queue/connector-events.jsonl",
+      "status": "observed",
+      "sha256": "d9dce7ce7665583651b00edc40bc8a3a61a569d3e7359d64621870daf078ce9e",
+      "declared_sha256": "d9dce7ce7665583651b00edc40bc8a3a61a569d3e7359d64621870daf078ce9e"
+    },
+    {
+      "path": "artifacts/outputs/493-18_1_output.xlsx",
+      "status": "observed",
+      "sha256": "9911ad64f27724659a728b24d1ad48bb5daef072b6f1a3d3de5fee41ac71c900",
+      "declared_sha256": "9911ad64f27724659a728b24d1ad48bb5daef072b6f1a3d3de5fee41ac71c900"
+    }
+  ]
+}

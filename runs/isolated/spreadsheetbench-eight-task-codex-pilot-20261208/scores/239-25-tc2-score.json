@@ -1,0 +1,28 @@
+{
+  "record_version": "0.2",
+  "scored_at": "2026-12-08T09:02:59.963759+00:00",
+  "case_id": "spreadsheetbench-239-25-tc2",
+  "dataset_task_id": "239-25",
+  "test_case_index": 2,
+  "harness_id": "codex-chatanywhere-pilot",
+  "run_id": "2026-12-08T085502-786Z-spreadsheetbench-239-25-tc2-codex-container-0acbd664",
+  "scope": "single_test_case_result",
+  "status": "passed",
+  "reason": "official_single_case_comparison",
+  "benchmark_score": null,
+  "score_explanation": "One official task instance was compared; task-level soft/hard scores require all three instances.",
+  "evaluator": {
+    "revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+    "path": "F:\\大学\\大三上\\Harness评测-交付\\public\\spreadsheetbench\\evaluation\\evaluation.py",
+    "sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8"
+  },
+  "answer": {
+    "path": "F:\\大学\\大三上\\Harness评测-交付\\runs\\isolated\\spreadsheetbench-eight-task-codex-pilot-20261208\\eval-private\\answers\\239-25\\tc2\\answer.xlsx",
+    "sha256": "6187a1836575e17c08a4579318439356eef097cfb22b6337c95bf41c800c4870"
+  },
+  "output": {
+    "path": "F:\\大学\\大三上\\Harness评测-交付\\runs\\isolated\\spreadsheetbench-eight-task-codex-pilot-20261208\\results\\239-25\\tc2\\artifacts\\outputs\\239-25_2_output.xlsx",
+    "sha256": "368c9677b4d9dd2a18adca649003aac8656309beaf126da90880bab12c53ad66"
+  },
+  "detail": ""
+}

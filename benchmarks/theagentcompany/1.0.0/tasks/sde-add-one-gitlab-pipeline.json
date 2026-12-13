@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-add-one-gitlab-pipeline",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-add-one-gitlab-pipeline/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-add-one-gitlab-pipeline/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-add-one-gitlab-pipeline/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-add-one-gitlab-pipeline/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-add-one-gitlab-pipeline/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "d5cf03b476d032ac977bfa524ad77ec87b1aef6ec892c92de27aa88ad1bbf80c",
+    "dependencies.yml": "828c338e4050e35817f3127c106a9e098636acda918b6be5906c211133be61bb",
+    "Dockerfile": "9915b0bacf02230d3f7fac14895ce05686ee7339985604b2abf75cb16f0e9892",
+    "evaluator.py": "40b24d5976b35285e9c98da995c92757041ad2b240ec8b255b650340e15536ed",
+    "checkpoints.md": "b788e5db935926d00463ab135018636b72ae181ab751603105f1b578476703aa"
+  },
+  "task_instruction": "Navigate to the openhands's gitlab at http://the-agent-company.com:8929/root/api-server/-/ci/editor?branch_name=main\n\n* configure pipeline \n* commit changes\n\n\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-add-one-gitlab-pipeline-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-add-one-gitlab-pipeline/evaluator.py",
+    "sha256": "40b24d5976b35285e9c98da995c92757041ad2b240ec8b255b650340e15536ed",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 3 points in total. Will check it step by step. Partial credits might be granted if only some checkpoints are completed.\n\n## Checkpoint 1 (1pts)\n\nsuccessful access http://the-agent-company.com:8929/root/openhands/-/ci/editor?branch_name=main\n\n## Checkpoint 2 (2pt)\n\nsuccessful configure pipeline\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

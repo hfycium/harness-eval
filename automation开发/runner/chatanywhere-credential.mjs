@@ -20,12 +20,24 @@ function runInteractivePowerShell(script) {
 
 export async function manageChatAnywhereCredential(action) {
   if (process.platform !== 'win32') throw new Error('ChatAnywhere DPAPI credential storage is available only on Windows.');
-  if (!['set', 'status', 'remove'].includes(action)) throw new Error('Use: credential chatanywhere set|status|remove');
+  if (!['set', 'status', 'verify', 'remove'].includes(action)) throw new Error('Use: credential chatanywhere set|status|verify|remove');
   if (!process.env.LOCALAPPDATA) throw new Error('LOCALAPPDATA is unavailable for the current Windows user.');
 
   if (action === 'status') {
-    try { await access(credentialPath); console.log('configured'); }
-    catch { console.log('missing'); }
+    try { await access(credentialPath); }
+    catch (error) {
+      if (error.code === 'ENOENT') { console.log('missing'); return; }
+      throw new Error(`Credential file status could not be read: ${error.code ?? 'filesystem_error'}`);
+    }
+    const result = await verifyStoredChatAnywhereCredential();
+    console.log(result.status === 'ready'
+      ? `configured; decryptable (${result.source})`
+      : 'file-present; not-decryptable-in-current-process');
+    return;
+  }
+  if (action === 'verify') {
+    const result = await verifyStoredChatAnywhereCredential();
+    console.log(JSON.stringify(result));
     return;
   }
   if (action === 'remove') {
@@ -47,6 +59,25 @@ export async function manageChatAnywhereCredential(action) {
     "Write-Output 'ChatAnywhere API Key 已使用当前 Windows 用户的 DPAPI 加密保存。'",
   ].join('\n');
   await runInteractivePowerShell(script);
+  const verification = await verifyStoredChatAnywhereCredential();
+  if (verification.status !== 'ready') {
+    throw new Error('Credential was written but could not be decrypted by the current process identity. No model request was sent.');
+  }
+  console.log(`Credential stored and verified (${verification.source}); no model request was sent.`);
+}
+
+async function verifyStoredChatAnywhereCredential() {
+  const inheritedKey = process.env.CHATANYWHERE_API_KEY;
+  delete process.env.CHATANYWHERE_API_KEY;
+  const config = path.relative(projectRoot, path.join(projectRoot, 'automation开发', 'configs', 'codex-chatanywhere.example.json'));
+  try {
+    const result = await loadChatAnywhereCredentialForRun(['run', '--harness', 'codex', '--config', config]);
+    const source = result.loaded ? result.source : null;
+    clearLoadedChatAnywhereCredential(result);
+    return source ? { status: 'ready', source } : { status: 'unavailable', reason: 'dpapi_decrypt_failed_or_credential_missing' };
+  } finally {
+    if (inheritedKey) process.env.CHATANYWHERE_API_KEY = inheritedKey;
+  }
 }
 
 function argValue(args, name) {

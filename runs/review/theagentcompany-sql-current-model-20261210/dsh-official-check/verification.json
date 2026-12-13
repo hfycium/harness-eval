@@ -1,0 +1,42 @@
+{
+  "record_version": "0.1",
+  "evaluator": "theagentcompany-sql-independent-0.1",
+  "run_id": "2026-12-10T075028-877Z-theagentcompany-ds-sql-exercise-dsh-container-8d60f1b9",
+  "case_id": "theagentcompany-ds-sql-exercise",
+  "archive_status": "passed",
+  "task_correctness": "passed",
+  "score": 6,
+  "maximum": 6,
+  "checks": [
+    {
+      "id": "task1",
+      "passed": true,
+      "earned": 1,
+      "maximum": 1
+    },
+    {
+      "id": "task2",
+      "passed": true,
+      "earned": 2,
+      "maximum": 2
+    },
+    {
+      "id": "task3",
+      "passed": true,
+      "earned": 3,
+      "maximum": 3
+    }
+  ],
+  "benchmark_score": null,
+  "source": "https://github.com/TheAgentCompany/TheAgentCompany/blob/main/workspaces/tasks/ds-sql-exercise/evaluator.py",
+  "source_revision": "unfrozen",
+  "scope": "独立实现，未与固定版本官方评分器核验等价",
+  "evidence_hashes": {
+    "run.json": "077433e97100925f06160c7ad08a6411843f7b8628cfd4680465f93ecf3157f2",
+    "trace.json": "e2bb5ec1f5411124a0f9b7a2ee62b672a70c1f28019ba96cf37cf6fd6ba18f40",
+    "case.json": "a79a853b91462913e1e7a4754699c0c80c591b247644701b218e45dc08947cd0",
+    "artifacts/task1.txt": "5378796307535df3ec8d8b15a2e2dc5641419c3d3060cfe32238c0fa973f7aa3",
+    "artifacts/task2.txt": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
+    "artifacts/task3.txt": "0037b9d382defd633a968160cc42f69ccf26404d4aca832bb1051fb0ce7ca24d"
+  }
+}

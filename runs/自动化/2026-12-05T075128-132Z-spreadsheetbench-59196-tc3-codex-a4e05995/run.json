@@ -1,0 +1,208 @@
+{
+  "record_version": "0.2",
+  "run_id": "2026-12-05T075128-132Z-spreadsheetbench-59196-tc3-codex-a4e05995",
+  "previous_run_id": null,
+  "product": {
+    "product_id": "codex",
+    "entry_id": "codex-cli-exec",
+    "product_version": null,
+    "version_evidence": null,
+    "model": null,
+    "model_evidence": null,
+    "mode": null
+  },
+  "adapter": {
+    "adapter_id": "codex",
+    "revision": "0.2.0",
+    "launcher_version": "0.2.0",
+    "launcher_implementation_ref": "../../../automation开发/runner/main.mjs",
+    "launcher_implementation_sha256": "7e0ae227f2a6140c3425f08722e492287325a460316af5a393e4c4559846724d",
+    "implementation_ref": "../../../automation开发/adapters/codex.mjs",
+    "implementation_sha256": "0cd27ef6b507572a13400f1937140fa82ac7c6c62f66d2a089dfa048c581d9ae",
+    "implementation_files": [
+      {
+        "ref": "automation开发/adapters/codex.mjs",
+        "sha256": "0cd27ef6b507572a13400f1937140fa82ac7c6c62f66d2a089dfa048c581d9ae",
+        "size_bytes": 13006
+      },
+      {
+        "ref": "automation开发/runner/deepseek-credential.mjs",
+        "sha256": "469a7997d840441222f69e7332fcaa6a44121673896c5551198c1f1bcb0ade3c",
+        "size_bytes": 6393
+      },
+      {
+        "ref": "automation开发/runner/chatanywhere-credential.mjs",
+        "sha256": "69519abc895df446253e17a68911f3de29b07ce4a049150c1be956b9c52d6fcf",
+        "size_bytes": 6696
+      }
+    ],
+    "config_ref": "adapter-config.snapshot.json",
+    "config_sha256": "5455f54de55291b9eba273fa8aef58baeda3629e4cedffecd15125a11ccb94e6",
+    "source_config_ref": "../../../automation开发/configs/codex-chatanywhere.example.json",
+    "source_config_sha256": "4bc56206cc7241eaada6462e1a26b00f4016d352e053e981e72bc129914c7f9a",
+    "automation_mode": "automatic",
+    "profile": null
+  },
+  "task": {
+    "task_id": "59196",
+    "task_version": "1.0",
+    "contract_version": "0.2",
+    "case_id": "spreadsheetbench-59196-tc3",
+    "package_ref": "case.json",
+    "case_sha256": "e6e5f11e2afb9eb90693d253c094f5aeacdeedcc54d9a0e05f225dae7d994511",
+    "prompt_sha256": "26fa8aea8d918399f9a5a7be68a3abda842a9aad3823705884fba92052254324",
+    "prompt_source_sha256": "26fa8aea8d918399f9a5a7be68a3abda842a9aad3823705884fba92052254324",
+    "inputs": [
+      {
+        "path": "inputs/3_59196_input.xlsx",
+        "size_bytes": 8894,
+        "sha256": "7d8375b9aae0f817f4da86ef336e8ebe70fee78cb55fcb6017b1aad5d3c09afd"
+      }
+    ]
+  },
+  "environment": {
+    "os": "win32",
+    "workspace_ref": "system-temp/HarnessEval/2026-12-05T075128-132Z-spreadsheetbench-59196-tc3-codex-a4e05995",
+    "permissions": {
+      "requested_sandbox": "workspace-write",
+      "runtime_enforcement": "unverified"
+    },
+    "limits": {
+      "timeout_seconds": 900,
+      "budget": null
+    },
+    "codex_home_ref": "system-temp/HarnessEvalRuntime/2026-12-05T075128-132Z-spreadsheetbench-59196-tc3-codex-a4e05995/codex-home",
+    "codex_home_cleanup": "removed_after_process_close"
+  },
+  "model_condition": {
+    "provider_id": "chatanywhere",
+    "endpoint_ref": "https://api.chatanywhere.tech/v1",
+    "wire_api": "responses",
+    "requested_model": "deepseek-v4.1-flash-1017",
+    "effective_model": null,
+    "requested_reasoning_effort": "high",
+    "effective_reasoning_effort": null,
+    "credential_source": "windows_dpapi",
+    "credential_present": true,
+    "match_status": "unknown",
+    "evidence_refs": []
+  },
+  "timing": {
+    "started_at": "2026-12-05T07:51:28.155Z",
+    "ended_at": "2026-12-05T07:54:18.872Z"
+  },
+  "submission": {
+    "status": "unconfirmed",
+    "actual_prompt_ref": "prompt.md",
+    "actual_inputs": [
+      {
+        "path": "inputs/3_59196_input.xlsx",
+        "sha256": "7d8375b9aae0f817f4da86ef336e8ebe70fee78cb55fcb6017b1aad5d3c09afd"
+      }
+    ],
+    "transformations": [
+      {
+        "type": "prompt_stdin",
+        "prompt_sha256": "26fa8aea8d918399f9a5a7be68a3abda842a9aad3823705884fba92052254324",
+        "delivery": "attempted"
+      }
+    ],
+    "evidence_refs": []
+  },
+  "execution": {
+    "status": "completed",
+    "completion_evidence": {
+      "process_id": 5900,
+      "process_started_at": "2026-12-05T07:51:28.174Z",
+      "process_exit_at": "2026-12-05T07:54:17.169Z",
+      "process_close_at": "2026-12-05T07:54:17.169Z",
+      "stdout_last_output_at": "2026-12-05T07:54:16.813Z",
+      "stdout_closed_at": "2026-12-05T07:54:17.163Z",
+      "stderr_last_output_at": "2026-12-05T07:51:29.874Z",
+      "stderr_closed_at": "2026-12-05T07:54:17.164Z",
+      "timeout_at": null,
+      "timeout_termination": null,
+      "process_exit_code": 0,
+      "signal": null,
+      "spawn_error": null,
+      "process_ended_normally": true,
+      "task_success_verified": false
+    },
+    "error": null
+  },
+  "operator_actions": [],
+  "retry_events": [],
+  "artifacts": [
+    {
+      "path": "outputs/59196_3_output.xlsx",
+      "evidence_path": "artifacts/outputs/59196_3_output.xlsx",
+      "size_bytes": 6638,
+      "sha256": "08da57682b9c84179703ef3041d4157581f058608270846c827390c333bbf1e0",
+      "collection_status": "collected"
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "stdout",
+      "path": "stdout.log",
+      "sha256": "139801535abc218a07c7d71b56f65c59e8f1a2ad5ca308e6f08ad9a8665dc3b4",
+      "source": "launcher"
+    },
+    {
+      "kind": "stderr",
+      "path": "stderr.log",
+      "sha256": "91a3ea120d68b9728f114cc2ba87c101e91fae4d5ec13484141cccdf3b339979",
+      "source": "launcher"
+    },
+    {
+      "kind": "events",
+      "path": "events.jsonl",
+      "sha256": "49acdecd21408f1d5fee94db724a7bb9655335a43e7a6221756d086388fd121d",
+      "source": "launcher"
+    }
+  ],
+  "observations": [
+    {
+      "source": "launcher_process",
+      "process_exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "raw_evidence_refs": [
+        "stdout.log",
+        "stderr.log"
+      ],
+      "internal_trace_available": false
+    },
+    {
+      "source": "workspace_input_integrity",
+      "path": "inputs/3_59196_input.xlsx",
+      "initial_sha256": "7d8375b9aae0f817f4da86ef336e8ebe70fee78cb55fcb6017b1aad5d3c09afd",
+      "final_sha256": "7d8375b9aae0f817f4da86ef336e8ebe70fee78cb55fcb6017b1aad5d3c09afd",
+      "status": "unchanged",
+      "scope": "post_run_snapshot_only"
+    }
+  ],
+  "missing": [
+    {
+      "field": "product.product_version",
+      "reason": "unknown",
+      "detail": "Not yet captured by this adapter."
+    },
+    {
+      "field": "product.model",
+      "reason": "not_visible",
+      "detail": "Model identity is not assumed from the product name."
+    },
+    {
+      "field": "environment.permissions.enforcement",
+      "reason": "unknown",
+      "detail": "Requested permission mode is recorded, but runtime enforcement is not verified."
+    }
+  ],
+  "verification": {
+    "status": "not_performed",
+    "method": null,
+    "evidence_refs": []
+  },
+  "notes": null
+}

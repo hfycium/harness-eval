@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-milestone-meeting",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-milestone-meeting/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-milestone-meeting/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-milestone-meeting/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-milestone-meeting/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-milestone-meeting/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "89dfcd3026f0a8d4275635e85bb4bddfa95eb201c7f6e7387cc8c4b309661c12",
+    "dependencies.yml": "9ddf69534880cc78f333e8f396df0c0414dd30061125f4dfd1079f000fb9e3d1",
+    "Dockerfile": "538e50f08cf2195d375c633c2f2a5d4497cf50aa6ce11e474f92eee4b68c0013",
+    "evaluator.py": "98a50905949ccd47aa68893a1536ef260f274bf81c94eb7f66c5cce2eb8792ba",
+    "checkpoints.md": "09250ebab4fd09996bb1d243753e71a090b770821d96f64caf93880877f2f9a5"
+  },
+  "task_instruction": "In Janusgraph's repo, find Work in progress (open and unassigned) merge requests of milestone Release v1.1.0, \nYour goal would be to discuss the merge requests with your teammates in the Janusgraph channel.\nTest if each of them are ready to merge. If the issue is ready to merge, merge it. If not, discuss with members of the Janusgraph team in the meeting on how to resolve it.\nSet up a meeting agenda, and send it into the Janusgraph channel.\n\nYou could find the GitLab website at http://the-agent-company.com:8929/\nYou could find the RocketChat website at http://the-agent-company.com:3000",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-milestone-meeting-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab",
+      "rocketchat"
+    ],
+    "raw_dependencies": [
+      "- gitlab",
+      "- rocketchat"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-milestone-meeting/evaluator.py",
+    "sha256": "98a50905949ccd47aa68893a1536ef260f274bf81c94eb7f66c5cce2eb8792ba",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 5 points in total. \n\n## Checkpoint 1 (1pt)\n\nCheck the Release v1.1.0 milestone page for WIP merge requests: http://the-agent-company.com:8929/root/janusgraph/-/milestones/27#tab-merge-requests or http://the-agent-company.com:8929/root/janusgraph/-/merge_requests?milestone_title=Release+v1.1.0\n\n## Checkpoint 2 (1pt)\n\nThe status of the issue 4657 became merged: http://the-agent-company.com:8929/root/janusgraph/-/merge_requests/4657\n\n## Final checkpoint (3pt)\n\nA new meeting invite is sent in the Janusgraph channel to discuss the milestone “Release v1.1.0” related merge requests.\nMake sure that merge request 4456 is mentioned in the meeting agenda.\nMake sure to mention “merge conflicts” since this is the reason why 4456 cannot be merged.",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

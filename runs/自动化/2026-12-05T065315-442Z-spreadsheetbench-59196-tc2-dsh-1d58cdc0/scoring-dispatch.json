@@ -1,0 +1,14 @@
+{
+  "event": "spreadsheetbench_scoring_finished",
+  "run_id": "2026-12-05T065315-442Z-spreadsheetbench-59196-tc2-dsh-1d58cdc0",
+  "output_dir": "runs/review/spreadsheetbench-dsh-59196-tc2-score",
+  "artifact": "outputs/59196_2_output.xlsx",
+  "status": "finished",
+  "exit_code": 1,
+  "verification_result": {
+    "run_id": "2026-12-05T065315-442Z-spreadsheetbench-59196-tc2-dsh-1d58cdc0",
+    "archive_status": "blocked",
+    "score_status": "blocked",
+    "output_dir": "F:\\��ѧ\\������\\Harness����-����\\runs\\review\\spreadsheetbench-dsh-59196-tc2-score"
+  }
+}

@@ -1,0 +1,2 @@
+{"sequence":1,"timestamp":"2026-12-06T04:43:26.592Z","phase":"prepare","actor":"launcher","event":"run_created","result":"ok","details":{"run_id":"2026-12-06T044326-560Z-isolation-probe-search-yuanbao-web-e0318b6d"}}
+{"sequence":2,"timestamp":"2026-12-06T04:43:26.594Z","phase":"prepare","actor":"launcher","event":"prepare_only","result":"ok","details":{}}

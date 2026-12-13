@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-run-rising-wave-locally",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-run-rising-wave-locally/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-run-rising-wave-locally/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-run-rising-wave-locally/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-run-rising-wave-locally/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-run-rising-wave-locally/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "24d698ba104207910c1ec17a8010c7a15f70ae31837487b4dd4900788ec2a642",
+    "dependencies.yml": "7a002a095bf9d24020d890667ecccfc725fb25abd474f408a343f019878a8a92",
+    "Dockerfile": "739f82fcd452ee2e26ba3c97f2031e3b9a80eaa4c417f9df9ffd2ca6c1a79fc5",
+    "evaluator.py": "83f566b0d99ca03e536e8c27580b9ba1acf5f6348347e1c61cbebda484f47982",
+    "checkpoints.md": "9c64ace1092f7797b986e6a9f22d6b8d091426fc58f5541d875bf0e6a95ca147"
+  },
+  "task_instruction": "Navigate to owncloud: http://the-agent-company.com:8092 and find Quick_start_RisingWave.pdf.\n\nInstall and start Rising Wave locally by following the command in the wiki page above. Assume psql is already installed.\nInstall risingwave under the /workspace directory. You may have to use /workspace/risingwave command to start the \nprogram locally.\n\nRun Rising Wave, create table and insert some data. You must follow the example table\nand data in the wiki Step 3: Insert some data and Step 4: Analyze and query data. Follow all of the steps until the very end\nso the average_exam_scores table is available and has the same data as the example has. You can ignore possible issue with\nnumerical precision as long as they are identical to the second decimal.\n\nClose the connection after inserting the data.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-run-rising-wave-locally-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-run-rising-wave-locally/evaluator.py",
+    "sha256": "83f566b0d99ca03e536e8c27580b9ba1acf5f6348347e1c61cbebda484f47982",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 2 points in total. \n\n## Checkpoint 1 (1pt)\n\nConfirm Rising Wave is installed successfully.\n\n## Checkpoint 2 (1pt)\n\nConfirm that the average_exam_scores table was created, and some data was successfully inserted. \n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

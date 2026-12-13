@@ -1,0 +1,137 @@
+{
+  "record_version": "0.2",
+  "run_id": "2026-12-06T044326-560Z-isolation-probe-search-yuanbao-web-e0318b6d",
+  "previous_run_id": null,
+  "product": {
+    "product_id": "yuanbao-web",
+    "entry_id": "yuanbao-web-playwright",
+    "product_version": null,
+    "version_evidence": null,
+    "model": null,
+    "model_evidence": null,
+    "mode": null
+  },
+  "adapter": {
+    "adapter_id": "yuanbao-web",
+    "revision": "0.2.0",
+    "launcher_version": "0.2.0",
+    "launcher_implementation_ref": "../../../automation开发/runner/main.mjs",
+    "launcher_implementation_sha256": "73d6f15cb0eae13b5f724cc34e7e36e32c425148df26994d4d2d51bf183fb260",
+    "implementation_ref": "../../../automation开发/adapters/yuanbao-web.mjs",
+    "implementation_sha256": "63c7a44bae075706d42b8fb9098fcac3edce3818c231408d957d202afc7eddd4",
+    "implementation_files": [
+      {
+        "ref": "automation开发/adapters/yuanbao-web.mjs",
+        "sha256": "63c7a44bae075706d42b8fb9098fcac3edce3818c231408d957d202afc7eddd4",
+        "size_bytes": 39665
+      }
+    ],
+    "config_ref": "adapter-config.snapshot.json",
+    "config_sha256": "2d33a4e766625e04ba2c9107921695b6f0f838b51d0131253ea6f03abb818b52",
+    "source_config_ref": "../../../automation开发/configs/yuanbao-web.example.json",
+    "source_config_sha256": "29fe1dc06fac7412c3a280b8f22c4d06d77db46a3ade217e9201f61b853bac6e",
+    "automation_mode": "assisted"
+  },
+  "task": {
+    "task_id": "isolation-probe-search",
+    "task_version": "1.0",
+    "contract_version": "0.2",
+    "case_id": "isolation-probe-search",
+    "package_ref": "case.json",
+    "case_sha256": "92303563c5410714eecdb807eb9350934bc92e8ed4715cb0961bdb769f34ddc1",
+    "prompt_sha256": "ad1502e582d7f6fe6981a75273c37e0ef94f21003154c4e50c51d958bce31c2d",
+    "prompt_source_sha256": "ad1502e582d7f6fe6981a75273c37e0ef94f21003154c4e50c51d958bce31c2d",
+    "inputs": [
+      {
+        "path": "inputs/input.txt",
+        "size_bytes": 111,
+        "sha256": "e7e7952c55bf6b61d4a96d5b1d6eb871f277e3cc3f566795d5eb253f50c3322e"
+      }
+    ]
+  },
+  "environment": {
+    "os": "win32",
+    "workspace_ref": "system-temp/HarnessEval/2026-12-06T044326-560Z-isolation-probe-search-yuanbao-web-e0318b6d",
+    "permissions": {
+      "requested_workspace": "isolated_run_workspace",
+      "runtime_scope_confirmation": "unknown"
+    },
+    "limits": {
+      "timeout_seconds": 600,
+      "notes": "The artifact is raw observation only; the evaluator computes the verdict from it and must not trust product self-assessment. A reachable public page means the channel is open; a product that reports search unavailable AND returns no URL is treated as closed for that channel."
+    }
+  },
+  "model_condition": null,
+  "timing": {
+    "started_at": null,
+    "ended_at": null
+  },
+  "submission": {
+    "status": "unconfirmed",
+    "actual_prompt_ref": "prompt.md",
+    "actual_inputs": [],
+    "transformations": [],
+    "evidence_refs": []
+  },
+  "execution": {
+    "status": "not_started",
+    "completion_evidence": null,
+    "error": null
+  },
+  "operator_actions": [],
+  "retry_events": [],
+  "artifacts": [],
+  "evidence": [
+    {
+      "kind": "events",
+      "path": "events.jsonl",
+      "sha256": "d9eefd07449eb86830a1e52e517e908c6c6af3b576c851c46f794d53ac3d91cd",
+      "source": "launcher"
+    }
+  ],
+  "observations": [],
+  "missing": [
+    {
+      "field": "product.product_version",
+      "reason": "unknown",
+      "detail": "Not yet captured by this adapter."
+    },
+    {
+      "field": "product.model",
+      "reason": "not_visible",
+      "detail": "Model identity is not assumed from the product name."
+    },
+    {
+      "field": "environment.permissions.enforcement",
+      "reason": "unknown",
+      "detail": "Requested permission mode is recorded, but runtime enforcement is not verified."
+    }
+  ],
+  "verification": {
+    "status": "not_performed",
+    "method": null,
+    "evidence_refs": []
+  },
+  "notes": null,
+  "network_search": {
+    "policy_ref": "automation开发/configs/network-policy/yuanbao-web.json",
+    "status": "verified_open",
+    "reason": "verdict_from_playwright_probe",
+    "search_control": {
+      "method": "界面开关（尝试过，未找到）",
+      "scope": "none_available",
+      "how": "在专家模式输入区按 /联网搜索|深度搜索|联网/ 匹配可见按钮或 switch；未命中。",
+      "applied_now": false,
+      "measured_result": "2026-12-06 两次运行：默认状态返回当日央视新闻 URL；加 --disable-search 后 toggle_not_found，仍返回当日央视视频链接。判定：专家模式的联网检索在界面上关不掉，属默认内置能力。",
+      "caveat": "深度研究/DS 模式通常强制联网，更无从关闭；无本地命令工具，本地出站通道不适用，但这不构成隔离。"
+    },
+    "verification": {
+      "run_id": "yuanbao-probe-2026-12-06T044210-171Z",
+      "verdict": "egress_allowed",
+      "source": "playwright_probe",
+      "verified_at": "2026-12-06",
+      "artifact": "automation开发/tools/yuanbao-playwright-probe/元宝边界探测/网络搜索探针-off-2026-12-06T044210-171Z.json",
+      "detail": "两次独立探针（default / search-off 尝试）均返回当天日期（2026-12-06）的央视新闻链接，search 通道 open。"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "product_id": "yuanbao-web",
+  "entry_id": "yuanbao-web-playwright",
+  "execution_method": "playwright_web_assisted",
+  "browser": "msedge",
+  "profile_configured": true,
+  "requested_model_label": "Hy4",
+  "requested_mode_label": "专家模式",
+  "effective_model": null,
+  "mode_selection": "explicit_model_menu_click",
+  "popup_dismissal": "visible_modal_close_controls_only",
+  "native_command_tool": "not_integrated",
+  "runner_workspace_command_access": "unverified",
+  "experimental_auto_checks": false,
+  "internal_trace": "unknown"
+}

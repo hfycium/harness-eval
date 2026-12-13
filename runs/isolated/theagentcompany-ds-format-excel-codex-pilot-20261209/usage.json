@@ -1,0 +1,16 @@
+{
+  "record_version": "0.1",
+  "source": "runs/自动化/2026-12-09T121531-999Z-theagentcompany-ds-format-excel-sheets-local-codex-50632328/stdout.log",
+  "source_event": "turn.completed",
+  "scope": "Codex CLI session usage event; not verified provider billing usage",
+  "input_tokens": 108485,
+  "cached_input_tokens": 94208,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 9336,
+  "reasoning_output_tokens": 4472,
+  "notes": [
+    "Fields copied from the recorded event; no total was derived.",
+    "cached_input_tokens is displayed separately and may be included in input_tokens; do not add them.",
+    "reasoning_output_tokens is displayed as its own source field; do not add it to output_tokens without a product-specific definition."
+  ]
+}

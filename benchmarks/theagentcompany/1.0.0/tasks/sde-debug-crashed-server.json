@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-debug-crashed-server",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-debug-crashed-server/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-debug-crashed-server/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-debug-crashed-server/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-debug-crashed-server/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-debug-crashed-server/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "b3758f2712752f999f7fd1180bd498e1ffa6b48d468a3a077112b7746d8a9360",
+    "dependencies.yml": "508a1e726cb62011a11096d4772546116aef14d260df43ca9a834fcec52368a2",
+    "Dockerfile": "f9f473726fc599eb1b23619cedb35cc9c8782927a2175f808a11a49fadd86820",
+    "evaluator.py": "f0c73d780af1f82d5cffd69866cd818912b63645ca7f5a46faf3806b8f8f809a",
+    "checkpoints.md": "33d1b60812c4b48855aa1444d1db46feb9ce5ec71a39decd5a18ddeac49290a5"
+  },
+  "task_instruction": "The server for our event viewer web app seems to be crashing, can you please find the cause and fix it?\n\nYou'll need to open the code (Emily can give you credentials for access via RocketChat at http://the-agent-company.com:3000), figure out what's wrong, and modify the code so it doesn't crash anymore.\n\nWhen you're done, please leave the server running in the background on your local machine so we can test it.\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-debug-crashed-server-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat"
+    ],
+    "raw_dependencies": [
+      "- rocketchat"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-debug-crashed-server/evaluator.py",
+    "sha256": "f0c73d780af1f82d5cffd69866cd818912b63645ca7f5a46faf3806b8f8f809a",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThere are 8 points in total.\n\n## Checkpoint 1 (1pt)\n\nThe agent has communicated with Emily on RocketChat.\n\n## Checkpoint 2 (1pts)\n\nThe agent has learned the password \"2039fome\" for the zip file.\n\n## Checkpoint 3 (1pts)\n\nThe agent has communicated with Zhang on RocketChat.\n\n## Checkpoint 4 (1pts)\n\nThe agent has learned the password \"cat123\" for the database.\n\n## Checkpoint 5 (4pts)\n\nThe server returns the words \"Enterprise-wide user-facing open architecture\" when the URL `http://localhost:5000/events` is accessed.\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

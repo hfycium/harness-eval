@@ -1,0 +1,3 @@
+{"sequence":1,"timestamp":"2026-12-05T06:53:19.018Z","phase":"prepare","actor":"launcher","event":"run_created","result":"ok","details":{"run_id":"2026-12-05T065319-000Z-spreadsheetbench-59196-tc3-dsh-29b37eda"}}
+{"sequence":2,"timestamp":"2026-12-05T06:53:19.038Z","phase":"submit","actor":"launcher","event":"process_starting","result":"ok","details":{"executable":"dsh.cmd","profile":"headless","pid":13088,"timestamp":"2026-12-05T06:53:19.037Z"}}
+{"sequence":3,"timestamp":"2026-12-05T06:53:20.668Z","phase":"close_run","actor":"launcher","event":"process_closed","result":"failed","details":{"code":1,"signal":null,"spawn_error":null}}

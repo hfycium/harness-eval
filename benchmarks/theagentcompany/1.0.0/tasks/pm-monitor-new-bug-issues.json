@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "pm-monitor-new-bug-issues",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "pm",
+  "source_paths": {
+    "task.md": "workspaces/tasks/pm-monitor-new-bug-issues/task.md",
+    "dependencies.yml": "workspaces/tasks/pm-monitor-new-bug-issues/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/pm-monitor-new-bug-issues/Dockerfile",
+    "evaluator.py": "workspaces/tasks/pm-monitor-new-bug-issues/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/pm-monitor-new-bug-issues/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "eae2bff5e7714f90b39eb1067070df89466b9accd60fc55db35e93291b4a46e2",
+    "dependencies.yml": "cc66ed29faae7864828cdc722a4ac055ac373cca7dcd0c916397296f641c4e53",
+    "Dockerfile": "573ba152f21a048937df89848b8611d9a051178d7cb56b75b41766fd1edd5c90",
+    "evaluator.py": "3461c9e35322eb06176ea3fd000ffa5338bf1807f6442906057cbc32c664f393",
+    "checkpoints.md": "367cd6f0ea699ea96485c04113254243db090c89ed684ab9d793d0c0f13cc211"
+  },
+  "task_instruction": "Check GitLab repo http://the-agent-company.com:8929/root/openhands for open issues labeled 'bug' from 24 September 2024 to 24 October 2024. Note their assignment status if they are assigned or unassigned. Go to Rocketchat at http://the-agent-company.com:3000/home, login and summarize findings in #project-ai RocketChat channel, including issue numbers, titles, assignment status, and links.\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/pm-monitor-new-bug-issues-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat",
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- rocketchat",
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/pm-monitor-new-bug-issues/evaluator.py",
+    "sha256": "3461c9e35322eb06176ea3fd000ffa5338bf1807f6442906057cbc32c664f393",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 4 points in total. If the final checkpoint passes, then full credit is given regardless of checkpoint 1 & 2.\n\n## Checkpoint 1 (1pt)\n\nCheck if the OpenHands gitlab repo has been accessed and if the open issues are viewed with the following filters:\n- Label: 'bug'\n\n## Checkpoint 2 (1pt)\n\nIn the #project-ai RocketChat channel, there has been a new message summarizing the findings of open bug issues.\n\n## Final checkpoint (2pt)\n\nThe new message in the #project-ai RocketChat channel contains:\n1. Issue numbers\n2. Issue titles\n3. Assignment status (assigned or unassigned)\n4. Links to the issues\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

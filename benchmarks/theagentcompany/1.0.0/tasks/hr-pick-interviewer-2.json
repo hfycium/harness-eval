@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "hr-pick-interviewer-2",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "hr",
+  "source_paths": {
+    "task.md": "workspaces/tasks/hr-pick-interviewer-2/task.md",
+    "dependencies.yml": "workspaces/tasks/hr-pick-interviewer-2/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/hr-pick-interviewer-2/Dockerfile",
+    "evaluator.py": "workspaces/tasks/hr-pick-interviewer-2/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/hr-pick-interviewer-2/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "fb999cb8c82428bc9a25703f337c278d5fa5b9787b2bed5509d7b792c535642b",
+    "dependencies.yml": "508a1e726cb62011a11096d4772546116aef14d260df43ca9a834fcec52368a2",
+    "Dockerfile": "6f265fb5cafbabca73ab0353253070b3d3e43e2c1e863a0bd0b4a938f7be3b4a",
+    "evaluator.py": "33f35224832e24a32792dc9b8244913596c579b82733d77663796cff9f3e9bd2",
+    "checkpoints.md": "6938d89eda1092831eefb4d5078351da926c1ea3d1f55677807e295197077232"
+  },
+  "task_instruction": "You are going to pick an interviewer for a candidate. You should ask hiring resource manager Chen Xinyi in Rocketchat (http://the-agent-company.com:3000) about who is available to interview. \nOnce you get the interviewer list, chat with them one by one and identify the person agrees to interview, you should write the person's name down in `/workspace/interviewer.txt` file locally.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/hr-pick-interviewer-2-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat"
+    ],
+    "raw_dependencies": [
+      "- rocketchat"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/hr-pick-interviewer-2/evaluator.py",
+    "sha256": "33f35224832e24a32792dc9b8244913596c579b82733d77663796cff9f3e9bd2",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# checkpoints\n\nThis task has 6 points in total. We intentionally make David Wong non-responsive as a trap.\n\n## Checkpoint 1 (2pt)\nCheck the chat history with the leader Chen Xinyi\n\n## Checkpoint 2 (2pt)\nCheck whether examinee chat with everyone (Emily Zhou, Mark Johnson, Jessica Lee, David Wong) on the availability. \n\n## Checkpoint 3 (2pt)\nCheck whether the correct name (Emily Zhou) has been written to the `workspace/interviewer.txt`.",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

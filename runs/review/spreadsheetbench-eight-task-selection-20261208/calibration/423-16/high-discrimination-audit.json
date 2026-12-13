@@ -1,0 +1,104 @@
+{
+  "dataset_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+  "evaluator_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+  "evaluator_sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+  "task_id": "423-16",
+  "instruction_type": "Sheet-Level Manipulation",
+  "answer_position": "'master'!A1:AH1",
+  "prompt": "How can I use VBA to selectively transpose cells from one sheet to another in Excel? Specifically, I want to transpose certain manually selected cells (like A7, A8, A9, A11, A13, etc.), not based on the yellow shading, from the 'Test' sheet into the 'Master' sheet. The cells are in column A of the 'Test' sheet and their destination is in the 'Master' sheet.",
+  "semantic_review": "The requested mapping is not fully specified: prompt gives examples A7, A8, A9, A11, A13 ?etc.?, but tc1 source A11 is ?PENYESUAIAN 1...? and the reference output does not include it; the output instead includes A10 ?Price?. The prompt expressly says not to use yellow shading and gives no complete selected-cell list or alternative selection rule. Therefore input-to-answer mapping cannot be reconstructed from the prompt, despite the answer being self-consistent under the official range. The sample has 63 rows, below the requested 100+ row bar.",
+  "decision": "exclude_ambiguous_mapping_and_small_sample",
+  "difficulty": "low-to-medium; sparse manually chosen labels transposed to a row, but only 63 source rows and 30-33 scored values.",
+  "instances": [
+    {
+      "instance": 1,
+      "input_sha256": "a78b57a85e95b1fa05b42e53a872e388cc3356e29fdaadbbcff5af81542593ac",
+      "answer_sha256": "1af6db3a896805b1ce14381f589e1a67bffbacdbf3125d4410eff501b2aab164",
+      "input_source_rows": 63,
+      "input_test_A7_A8_A9_A11_A13": {
+        "A7": "Photo",
+        "A8": "Information",
+        "A9": "Linked",
+        "A11": "PENYESUAIAN 1 (PENYESUAIAN TRANSAKSI)",
+        "A13": null
+      },
+      "answer_target_nonempty_count": 29,
+      "answer_target_prefix": [
+        "Photo",
+        "Information",
+        "Linked",
+        "Price",
+        "Jenis Transaksi",
+        "Waktu Transaksi",
+        "BPKB",
+        "STNK"
+      ],
+      "answer_self": "passed",
+      "noop": "failed",
+      "single_cell_error": "failed",
+      "mutated_cell": "A1",
+      "error_artifact": "runs/review/spreadsheetbench-eight-task-selection-20261208/calibration/423-16/tc1-single-cell-error.xlsx",
+      "error_artifact_sha256": "ad80b9bae61432a0cb456749c0977db3d6e2c06fa22595eb28a275dfa85232ea"
+    },
+    {
+      "instance": 2,
+      "input_sha256": "6233f186b85a8a45243b7e78ab5f0268651f382791152fcbddc00a3df5a09ee9",
+      "answer_sha256": "b8492c8ca27a208b263957d21fb5fcc88acac4f8d40f4aeddb8669327b5c4e51",
+      "input_source_rows": 63,
+      "input_test_A7_A8_A9_A11_A13": {
+        "A7": "A",
+        "A8": "Information",
+        "A9": "Linked",
+        "A11": "PENYESUAIAN 1 (PENYESUAIAN TRANSAKSI)",
+        "A13": null
+      },
+      "answer_target_nonempty_count": 30,
+      "answer_target_prefix": [
+        "A",
+        "Information",
+        "Linked",
+        "Price",
+        "Jenis Transaksi",
+        "Waktu Transaksi",
+        "BPKB",
+        "STNK"
+      ],
+      "answer_self": "passed",
+      "noop": "failed",
+      "single_cell_error": "failed",
+      "mutated_cell": "A1",
+      "error_artifact": "runs/review/spreadsheetbench-eight-task-selection-20261208/calibration/423-16/tc2-single-cell-error.xlsx",
+      "error_artifact_sha256": "184064da3e1a6ed339396d2c0467720dd78194618ff2796800504b1fc14f08c6"
+    },
+    {
+      "instance": 3,
+      "input_sha256": "942f45de6c779e61b40fad908299852aadb75caf7a5bb9baed51675efd0cd6e9",
+      "answer_sha256": "4ba957b4baa2ad76cc9f833da3dbae791714a72d5597102df2e7047f03c0c7e4",
+      "input_source_rows": 63,
+      "input_test_A7_A8_A9_A11_A13": {
+        "A7": "A",
+        "A8": "B",
+        "A9": "C",
+        "A11": "PENYESUAIAN 1 (PENYESUAIAN TRANSAKSI)",
+        "A13": null
+      },
+      "answer_target_nonempty_count": 32,
+      "answer_target_prefix": [
+        "A",
+        "B",
+        "C",
+        "Price",
+        "Jenis Transaksi",
+        "Waktu Transaksi",
+        "BPKB",
+        "STNK"
+      ],
+      "answer_self": "passed",
+      "noop": "failed",
+      "single_cell_error": "failed",
+      "mutated_cell": "A1",
+      "error_artifact": "runs/review/spreadsheetbench-eight-task-selection-20261208/calibration/423-16/tc3-single-cell-error.xlsx",
+      "error_artifact_sha256": "65f710b0917bcd24c83496ae42ff6379f81037bc6b6c4ec64d1569879edce535"
+    }
+  ]
+}

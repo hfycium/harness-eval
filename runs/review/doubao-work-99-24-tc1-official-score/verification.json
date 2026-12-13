@@ -1,0 +1,28 @@
+{
+  "record_version": "0.1",
+  "checked_at": "2026-12-05T08:42:19.669117+00:00",
+  "run_id": "2026-12-05T083311-190Z-spreadsheetbench-99-24-tc1-doubao-work-fa930f2e",
+  "case_id": "spreadsheetbench-99-24-tc1",
+  "archive_status": "passed",
+  "task_correctness": "passed",
+  "checks": [
+    "run_trace_case_and_artifact_hashes_match"
+  ],
+  "artifacts": [
+    {
+      "path": "outputs/99-24_1_output.xlsx",
+      "evidence_path": "artifacts/outputs/99-24_1_output.xlsx",
+      "sha256": "fd9669ed9ccba4a75026cbbeff03b1125d21867528a7acaec8650c9e2d14ebc0",
+      "size_bytes": 11592
+    }
+  ],
+  "scope": "archive_integrity_and_spreadsheetbench_single_case",
+  "trace_sha256": "ed3e471bdf989c7dc077d24cc797fddee92a4b66382c560d9123d0b1b7e8a7ff",
+  "run_sha256": "fb31bd39fc47d521a7256118b6d17bffa28f8a82e1cb1fba03b46781e250978d",
+  "case_sha256": "315c53eb9fe108bb7d4529f0e06f85b73f342dd25ce2407a2da0f0fa1ad25787",
+  "spreadsheetbench_check": {
+    "status": "passed",
+    "reason": "official_single_case_comparison",
+    "evaluator_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2"
+  }
+}

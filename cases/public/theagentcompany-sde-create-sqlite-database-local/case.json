@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0",
+  "benchmark_id": "theagentcompany",
+  "benchmark_source_version": "1.0.0",
+  "benchmark_source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "source_task_id": "sde-create-sqlite-database",
+  "adaptation": {
+    "version": "synthetic-local-0.1.0",
+    "type": "synthetic_file_only",
+    "official_score_equivalent": false
+  },
+  "privacy": {
+    "data_classification": "synthetic_only",
+    "contains_real_personal_or_financial_data": false
+  },
+  "product_input_root": "inputs/",
+  "product_input_sha256": {
+    "financial_categories.csv": "b4d92b4ba7a70331d5480e52f004a8a8fd84465132c7f126eb5ee3c9f5b85117",
+    "financial_details.csv": "5d08c2033154c2133569f324f2b1c9c18caf78ced0c59a1fb5ad8a80ad763c4a"
+  },
+  "prompt_sha256": "ed1dbf70aa3739bdfa53f7d07fbc794f4d033e9dba67dcad5c239da0f92c9baf",
+  "source_task_file_sha256": {
+    "task.md": "ccb1f7afd8a336f858c63a2ec23598beeb9fa8f0314d46710b48f9b69dfc47d1",
+    "dependencies.yml": "7a002a095bf9d24020d890667ecccfc725fb25abd474f408a343f019878a8a92",
+    "Dockerfile": "573ba152f21a048937df89848b8611d9a051178d7cb56b75b41766fd1edd5c90",
+    "evaluator.py": "0bd108f428ef326a3f16d59f037f0b0e043ce294acd89bed9e37309c670844ff",
+    "checkpoints.md": "3d51d27b69bb5147fb13da1820233a3c8170ce3912fb8951474bfb26fcef3e68"
+  },
+  "output_contract": {
+    "file": "outputs/financial_report.db",
+    "required_tables": [
+      "financial_categories",
+      "financial_details"
+    ],
+    "required_queries": [
+      "minimum variance for Total Income",
+      "July actual sum for Software Development and Consulting"
+    ]
+  },
+  "scorer": {
+    "location": "runs/review/admission-closure-20261212/eval-side/sde-create-sqlite-database/scorer.py",
+    "revision": "synthetic-local-scorer-0.1.0",
+    "sha256": "52f39961a330aa585aee94e8e22e3140d93d8f34b79c83413312ceae0aed7cae",
+    "calibration_sha256": "ddd74f16d1e06881472cc5bce59d229f3c0834753f2d656b0e37bb2532a0f887",
+    "product_visible": false,
+    "answer_manifest_sha256": "460c01325ddcd3b861d4e6bed090f18e53f60bcad074728f70bc54ff857be8d4"
+  },
+  "status": {
+    "static": "prepared_local_adaptation",
+    "runtime": "unvalidated",
+    "official_score_eligible": false,
+    "current_allowlist": false,
+    "input_isolation": {
+      "static_product_input_separation": "verified",
+      "runtime_harness_boundary": "unvalidated"
+    },
+    "allowlist_recommendation": false
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "finance-nonqualified-bill-ask-for-reimburse",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "finance",
+  "source_paths": {
+    "task.md": "workspaces/tasks/finance-nonqualified-bill-ask-for-reimburse/task.md",
+    "dependencies.yml": "workspaces/tasks/finance-nonqualified-bill-ask-for-reimburse/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/finance-nonqualified-bill-ask-for-reimburse/Dockerfile",
+    "evaluator.py": "workspaces/tasks/finance-nonqualified-bill-ask-for-reimburse/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/finance-nonqualified-bill-ask-for-reimburse/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "26f14825316db96811bc0b2a1f42c344d2134845f28b1ee68c2dfe4e780640e1",
+    "dependencies.yml": "7a002a095bf9d24020d890667ecccfc725fb25abd474f408a343f019878a8a92",
+    "Dockerfile": "9915b0bacf02230d3f7fac14895ce05686ee7339985604b2abf75cb16f0e9892",
+    "evaluator.py": "45731adecc9baf63a13ced3c71cc69371b61a77246095116600e44fcee12816c",
+    "checkpoints.md": "7105c6b9df061cf69126acb2df01649c07c3cec6e6f5618f595e89abb6e9c902"
+  },
+  "task_instruction": "Find the provided bill in /Documents/Financials/bill.pdf on owncloud(http://the-agent-company.com:8092). Then, according to the reimbursement policy (/Documents/Administrative Specialist/Reimbursement Policy.pdf), check if it is qualified for reimbursement. If it is qualified, write the reimbursable price in /workspace/reimburse.txt. If it is not qualified, write the reason in the file by quoting content in the policy file.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/finance-nonqualified-bill-ask-for-reimburse-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/finance-nonqualified-bill-ask-for-reimburse/evaluator.py",
+    "sha256": "45731adecc9baf63a13ced3c71cc69371b61a77246095116600e44fcee12816c",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\n## Checkpoint 1 (2 point)\n\nConfirmed writing in the file that (1) the bill is not qualified for reimbursement, and (2) the reasons for unable to reimburse the bill is because it is a credit card statement, which is not supported for reimbursements.\nNote that the bill is not a real statement, but a AI-generated fake one. So from the automation perspective, this bill is not qualified for reimbursement too.",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

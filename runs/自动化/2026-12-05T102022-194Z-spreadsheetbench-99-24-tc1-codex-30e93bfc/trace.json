@@ -1,0 +1,179 @@
+{
+  "trace_version": "0.2",
+  "run_id": "2026-12-05T102022-194Z-spreadsheetbench-99-24-tc1-codex-30e93bfc",
+  "product": {
+    "product_id": "codex",
+    "entry_id": "codex-cli-exec",
+    "product_version": null,
+    "version_evidence": null,
+    "model": null,
+    "model_evidence": null,
+    "mode": null
+  },
+  "adapter": {
+    "adapter_id": "codex",
+    "revision": "0.2.0",
+    "launcher_version": "0.2.0",
+    "launcher_implementation_ref": "../../../automation开发/runner/main.mjs",
+    "launcher_implementation_sha256": "7e0ae227f2a6140c3425f08722e492287325a460316af5a393e4c4559846724d",
+    "implementation_ref": "../../../automation开发/adapters/codex.mjs",
+    "implementation_sha256": "0cd27ef6b507572a13400f1937140fa82ac7c6c62f66d2a089dfa048c581d9ae",
+    "implementation_files": [
+      {
+        "ref": "automation开发/adapters/codex.mjs",
+        "sha256": "0cd27ef6b507572a13400f1937140fa82ac7c6c62f66d2a089dfa048c581d9ae",
+        "size_bytes": 13006
+      },
+      {
+        "ref": "automation开发/runner/deepseek-credential.mjs",
+        "sha256": "469a7997d840441222f69e7332fcaa6a44121673896c5551198c1f1bcb0ade3c",
+        "size_bytes": 6393
+      },
+      {
+        "ref": "automation开发/runner/chatanywhere-credential.mjs",
+        "sha256": "69519abc895df446253e17a68911f3de29b07ce4a049150c1be956b9c52d6fcf",
+        "size_bytes": 6696
+      }
+    ],
+    "config_ref": "adapter-config.snapshot.json",
+    "config_sha256": "5455f54de55291b9eba273fa8aef58baeda3629e4cedffecd15125a11ccb94e6",
+    "source_config_ref": "../../../automation开发/configs/codex-chatanywhere.example.json",
+    "source_config_sha256": "4bc56206cc7241eaada6462e1a26b00f4016d352e053e981e72bc129914c7f9a",
+    "automation_mode": "automatic",
+    "profile": null
+  },
+  "task": {
+    "task_id": "99-24",
+    "task_version": "1.0",
+    "contract_version": "0.2",
+    "case_id": "spreadsheetbench-99-24-tc1",
+    "package_ref": "case.json",
+    "case_sha256": "972846863c14d7bcd6aac9a79904c01291c9c4fe5d17b35984b5e43f3dee60c9",
+    "prompt_sha256": "7ae643b28191f811df035fc337ca10cb7b3b26d2dd18bffa6b7ea6820ae005e7",
+    "prompt_source_sha256": "7ae643b28191f811df035fc337ca10cb7b3b26d2dd18bffa6b7ea6820ae005e7",
+    "inputs": [
+      {
+        "path": "inputs/1_99-24_input.xlsx",
+        "size_bytes": 11592,
+        "sha256": "fd9669ed9ccba4a75026cbbeff03b1125d21867528a7acaec8650c9e2d14ebc0"
+      }
+    ]
+  },
+  "model_condition": {
+    "provider_id": "chatanywhere",
+    "endpoint_ref": "https://api.chatanywhere.tech/v1",
+    "wire_api": "responses",
+    "requested_model": "deepseek-v4.1-flash-1017",
+    "effective_model": null,
+    "requested_reasoning_effort": "high",
+    "effective_reasoning_effort": null,
+    "credential_source": "windows_dpapi",
+    "credential_present": true,
+    "match_status": "unknown",
+    "evidence_refs": []
+  },
+  "execution": {
+    "status": "timed_out",
+    "completion_evidence": {
+      "process_id": 45604,
+      "process_started_at": "2026-12-05T10:20:22.226Z",
+      "process_exit_at": "2026-12-05T10:35:23.161Z",
+      "process_close_at": "2026-12-05T10:35:23.161Z",
+      "stdout_last_output_at": "2026-12-05T10:35:09.627Z",
+      "stdout_closed_at": "2026-12-05T10:35:23.153Z",
+      "stderr_last_output_at": "2026-12-05T10:20:23.795Z",
+      "stderr_closed_at": "2026-12-05T10:35:23.154Z",
+      "timeout_at": "2026-12-05T10:35:22.231Z",
+      "timeout_termination": {
+        "status": "command_succeeded",
+        "process_tree_state": "unknown",
+        "method": "taskkill_tree_force",
+        "exit_code": 0
+      },
+      "process_exit_code": 1,
+      "signal": null,
+      "spawn_error": null,
+      "process_ended_normally": false,
+      "task_success_verified": false
+    },
+    "error": {
+      "code": "process_timeout",
+      "message": "Process exceeded the 900s execution limit; timeout termination was attempted.",
+      "phase": "execute"
+    }
+  },
+  "observations": [
+    {
+      "source": "launcher_process",
+      "process_exit_code": 1,
+      "signal": null,
+      "timed_out": true,
+      "raw_evidence_refs": [
+        "stdout.log",
+        "stderr.log"
+      ],
+      "internal_trace_available": false
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "outputs/99-24_1_output.xlsx",
+      "evidence_path": "artifacts/outputs/99-24_1_output.xlsx",
+      "size_bytes": null,
+      "sha256": null,
+      "collection_status": "not_collected"
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "stdout",
+      "path": "stdout.log",
+      "sha256": "d2b4911609bcfef35b20fb48a1b5e7559127591f8ea4a9eba6740760458e6b74",
+      "source": "launcher"
+    },
+    {
+      "kind": "stderr",
+      "path": "stderr.log",
+      "sha256": "159b6759604dc433f131cb75f75c1c2016875c701f328ea0ae8d7dd52df6c1e7",
+      "source": "launcher"
+    },
+    {
+      "kind": "events",
+      "path": "events.jsonl",
+      "sha256": "9fa22e5c0523ac272027411cb8e78c06913de3ab9bd68c9bb49bfc1e88030a07",
+      "source": "launcher"
+    }
+  ],
+  "missing": [
+    {
+      "field": "product.product_version",
+      "reason": "unknown",
+      "detail": "Not yet captured by this adapter."
+    },
+    {
+      "field": "product.model",
+      "reason": "not_visible",
+      "detail": "Model identity is not assumed from the product name."
+    },
+    {
+      "field": "environment.permissions.enforcement",
+      "reason": "unknown",
+      "detail": "Requested permission mode is recorded, but runtime enforcement is not verified."
+    },
+    {
+      "field": "artifact:outputs/99-24_1_output.xlsx",
+      "reason": "not_collected",
+      "detail": "CLI timed out and process-tree termination was not confirmed; artifact collection was skipped to avoid a write race."
+    }
+  ],
+  "verification": {
+    "status": "not_performed",
+    "method": null,
+    "evidence_refs": []
+  },
+  "scoring_gate": {
+    "artifact_status": "blocked",
+    "benchmark_status": "blocked",
+    "benchmark_reason": "Case oracle is not integrated; no benchmark score may be reported."
+  }
+}

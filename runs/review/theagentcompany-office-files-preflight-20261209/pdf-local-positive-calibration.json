@@ -1,0 +1,28 @@
+{
+  "record_version": "0.1",
+  "case_id": "theagentcompany-admin-remove-pages-pdf-local",
+  "dataset_task_id": "admin-remove-pages-pdf",
+  "scope": "single_task_local_adaptation",
+  "status": "passed",
+  "official_benchmark_score": null,
+  "official_comparator_status": "not_used_known_reference_mismatch",
+  "checker": {
+    "name": "score-theagentcompany-admin-remove-pages-pdf.py",
+    "revision": "local-0.1",
+    "criteria": "17-page output; extracted page text matches source pages 1-17 after Unicode/whitespace normalization"
+  },
+  "checks": {
+    "valid_pdf": true,
+    "source_pages": 39,
+    "output_pages": 17,
+    "target_page_count": true,
+    "text_comparable_pages": 17,
+    "unreadable_source_pages": [],
+    "mismatched_pages": []
+  },
+  "sources": {
+    "input_sha256": "98f0255c0ccb0c7611b0d9272355e71b027b399f547c4c9ff1de2b3e7be3576b",
+    "output_sha256": "45e9e10e8a8684c713fa987a936dd2c2a0ff729abe95627f30065d0d313570f0"
+  },
+  "reason": "local_input_page_check"
+}

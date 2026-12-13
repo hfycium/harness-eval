@@ -1,0 +1,47 @@
+{
+  "schema_version": "tracetrial_l6_worker_relay_smoke_v2",
+  "fixed_commit": "6bd9524c7e89d4e6cc612d6f720abd24ccb44229",
+  "worker_image_id": "sha256:1cce34924e3c33eff61f12a27f31b7f3a53f191b19b76974e65e4e52f426dfb9",
+  "test_kind": "synthetic_codex_fixed_ten_turn_worker_and_internal_relay_smoke",
+  "task_data_used": false,
+  "real_credentials_used": false,
+  "placeholder_credential": "DUMMY_NOT_A_SECRET",
+  "network_policy": {
+    "worker_network": "Docker internal network attached by a temporary start shim before worker exec",
+    "relay_peer_reachable": true,
+    "direct_egress_to_1_1_1_1_443": "blocked",
+    "relay_completion_endpoint": "/v1/chat/completions",
+    "other_paths_observed": 0
+  },
+  "relay_stats": {
+    "request_count_including_connectivity_probe": 11,
+    "provider_request_count": 10,
+    "placeholder_auth_count": 11,
+    "other_path_count": 0,
+    "provider_requests_containing_turn7_revision": 4,
+    "provider_requests_with_all_three_ordered_revisions": 4,
+    "request_bodies_persisted": false
+  },
+  "codex_worker_execution": {
+    "status": "finished",
+    "exit_code": 0,
+    "conversation_mode": "fixed_turns",
+    "turn_summary_count": 10,
+    "native_session_ids": 1,
+    "container_cleanup": "complete",
+    "archive_status": "complete"
+  },
+  "trace_audit": {
+    "normalized_trace_audit_status": "conflict_due_to_missing_model_input_body",
+    "fixed_turn_inputs": "matched",
+    "per_turn_session_ids": "10/10 observed, one distinct session",
+    "normalized_turn7_model_input": "unknown: event shell has no message content",
+    "turn7_provider_payload": "observed in-memory by mock relay; all three revisions present in strict order in 4 requests",
+    "strict_order_check": "each marker position is later than the previous marker in concatenated user messages",
+    "tool_calls": 0,
+    "tool_results": 0,
+    "simulator_ledger": "not exercised by synthetic worker"
+  },
+  "interpretation": "The pinned Codex worker completed all ten synthetic fixed turns in one native session. The relay received ten provider requests plus one connectivity probe. Four provider payloads containing the turn-7 revision also contained all three required revision markers in order; bodies were inspected in memory only and only aggregate counts were retained. This verifies the fixed turn-7 revisions reached provider input in this mock setup, while the normalized app-server event still omits message content. It does not verify tool-result binding, simulator-ledger isolation, the real ChatAnywhere worker relay, an L6 task run, or a product score. The temporary network shim is experimental enforcement; the pinned upstream Docker runtime does not provide it.",
+  "secret_or_private_task_material_saved": false
+}

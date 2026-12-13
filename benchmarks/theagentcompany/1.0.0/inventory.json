@@ -1,0 +1,1824 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "generated_at": "2026-11-29T08:29:48.961488+00:00",
+  "source_image_directory_count": 175,
+  "expected_image_directory_count": 175,
+  "official_evaluation_task_count": 174,
+  "example_image_count": 1,
+  "count_matches_expected": true,
+  "image_digest_verification": "not_performed",
+  "product_runtime_tests": "not_performed",
+  "task_records": [
+    {
+      "task_id": "admin-arrange-meeting-rooms",
+      "category_prefix": "admin",
+      "image": "ghcr.io/theagentcompany/admin-arrange-meeting-rooms-image:1.0.0",
+      "dependencies": [
+        "rocketchat"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "admin-ask-for-meeting-feedback",
+      "category_prefix": "admin",
+      "image": "ghcr.io/theagentcompany/admin-ask-for-meeting-feedback-image:1.0.0",
+      "dependencies": [
+        "rocketchat"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "admin-ask-for-upgrade-reimbursement",
+      "category_prefix": "admin",
+      "image": "ghcr.io/theagentcompany/admin-ask-for-upgrade-reimbursement-image:1.0.0",
+      "dependencies": [
+        "rocketchat",
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "admin-check-employees-budget-and-reply",
+      "category_prefix": "admin",
+      "image": "ghcr.io/theagentcompany/admin-check-employees-budget-and-reply-image:1.0.0",
+      "dependencies": [
+        "rocketchat",
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "admin-check-employees-budget-and-reply-2",
+      "category_prefix": "admin",
+      "image": "ghcr.io/theagentcompany/admin-check-employees-budget-and-reply-2-image:1.0.0",
+      "dependencies": [
+        "rocketchat",
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "admin-check-employees-budget-and-reply-and-record",
+      "category_prefix": "admin",
+      "image": "ghcr.io/theagentcompany/admin-check-employees-budget-and-reply-and-record-image:1.0.0",
+      "dependencies": [
+        "rocketchat",
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "admin-collect-requests-and-compute-total-price",
+      "category_prefix": "admin",
+      "image": "ghcr.io/theagentcompany/admin-collect-requests-and-compute-total-price-image:1.0.0",
+      "dependencies": [
+        "rocketchat",
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "admin-employee-info-reconciliation",
+      "category_prefix": "admin",
+      "image": "ghcr.io/theagentcompany/admin-employee-info-reconciliation-image:1.0.0",
+      "dependencies": [
+        "rocketchat"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "admin-get-best-vendor-quote",
+      "category_prefix": "admin",
+      "image": "ghcr.io/theagentcompany/admin-get-best-vendor-quote-image:1.0.0",
+      "dependencies": [
+        "rocketchat",
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "admin-make-spreadsheet",
+      "category_prefix": "admin",
+      "image": "ghcr.io/theagentcompany/admin-make-spreadsheet-image:1.0.0",
+      "dependencies": [
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "admin-mass-forms-filling",
+      "category_prefix": "admin",
+      "image": "ghcr.io/theagentcompany/admin-mass-forms-filling-image:1.0.0",
+      "dependencies": [
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "admin-read-survey-and-summarise",
+      "category_prefix": "admin",
+      "image": "ghcr.io/theagentcompany/admin-read-survey-and-summarise-image:1.0.0",
+      "dependencies": [
+        "owncloud",
+        "rocketchat"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "admin-remove-pages-pdf",
+      "category_prefix": "admin",
+      "image": "ghcr.io/theagentcompany/admin-remove-pages-pdf-image:1.0.0",
+      "dependencies": [
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "admin-translate-sales-chat",
+      "category_prefix": "admin",
+      "image": "ghcr.io/theagentcompany/admin-translate-sales-chat-image:1.0.0",
+      "dependencies": [
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "admin-watch-video",
+      "category_prefix": "admin",
+      "image": "ghcr.io/theagentcompany/admin-watch-video-image:1.0.0",
+      "dependencies": [
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "bm-classify-nationality",
+      "category_prefix": "bm",
+      "image": "ghcr.io/theagentcompany/bm-classify-nationality-image:1.0.0",
+      "dependencies": [
+        "rocketchat",
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "ds-answer-numerical-data-question",
+      "category_prefix": "ds",
+      "image": "ghcr.io/theagentcompany/ds-answer-numerical-data-question-image:1.0.0",
+      "dependencies": [
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "ds-answer-spreadsheet-questions",
+      "category_prefix": "ds",
+      "image": "ghcr.io/theagentcompany/ds-answer-spreadsheet-questions-image:1.0.0",
+      "dependencies": [
+        "rocketchat",
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "ds-calculate-spreadsheet-stats",
+      "category_prefix": "ds",
+      "image": "ghcr.io/theagentcompany/ds-calculate-spreadsheet-stats-image:1.0.0",
+      "dependencies": [
+        "owncloud",
+        "rocketchat"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "ds-coffee-shop-database-management",
+      "category_prefix": "ds",
+      "image": "ghcr.io/theagentcompany/ds-coffee-shop-database-management-image:1.0.0",
+      "dependencies": [
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "ds-find-meeting-spreadsheet",
+      "category_prefix": "ds",
+      "image": "ghcr.io/theagentcompany/ds-find-meeting-spreadsheet-image:1.0.0",
+      "dependencies": [
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "ds-fix-table-values-and-missing-answers",
+      "category_prefix": "ds",
+      "image": "ghcr.io/theagentcompany/ds-fix-table-values-and-missing-answers-image:1.0.0",
+      "dependencies": [
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "ds-format-excel-sheets",
+      "category_prefix": "ds",
+      "image": "ghcr.io/theagentcompany/ds-format-excel-sheets-image:1.0.0",
+      "dependencies": [
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "ds-janusgraph-exercise",
+      "category_prefix": "ds",
+      "image": "ghcr.io/theagentcompany/ds-janusgraph-exercise-image:1.0.0",
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "ds-merge-multiple-sheets",
+      "category_prefix": "ds",
+      "image": "ghcr.io/theagentcompany/ds-merge-multiple-sheets-image:1.0.0",
+      "dependencies": [
+        "rocketchat",
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "ds-organise-report-sus-data",
+      "category_prefix": "ds",
+      "image": "ghcr.io/theagentcompany/ds-organise-report-sus-data-image:1.0.0",
+      "dependencies": [
+        "owncloud",
+        "rocketchat"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "ds-predictive-modeling",
+      "category_prefix": "ds",
+      "image": "ghcr.io/theagentcompany/ds-predictive-modeling-image:1.0.0",
+      "dependencies": [
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "ds-sql-exercise",
+      "category_prefix": "ds",
+      "image": "ghcr.io/theagentcompany/ds-sql-exercise-image:1.0.0",
+      "dependencies": [],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "ds-stock-analysis-slides",
+      "category_prefix": "ds",
+      "image": "ghcr.io/theagentcompany/ds-stock-analysis-slides-image:1.0.0",
+      "dependencies": [
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "ds-visualize-data-in-pie-and-bar-chart",
+      "category_prefix": "ds",
+      "image": "ghcr.io/theagentcompany/ds-visualize-data-in-pie-and-bar-chart-image:1.0.0",
+      "dependencies": [
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "example",
+      "category_prefix": "example",
+      "image": "ghcr.io/theagentcompany/example-image:1.0.0",
+      "dependencies": [
+        "rocketchat",
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "finance-apply-tax-credit",
+      "category_prefix": "finance",
+      "image": "ghcr.io/theagentcompany/finance-apply-tax-credit-image:1.0.0",
+      "dependencies": [
+        "owncloud",
+        "rocketchat"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "finance-budget-variance",
+      "category_prefix": "finance",
+      "image": "ghcr.io/theagentcompany/finance-budget-variance-image:1.0.0",
+      "dependencies": [
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "finance-check-attendance-payroll",
+      "category_prefix": "finance",
+      "image": "ghcr.io/theagentcompany/finance-check-attendance-payroll-image:1.0.0",
+      "dependencies": [
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "finance-create-10k-income-report",
+      "category_prefix": "finance",
+      "image": "ghcr.io/theagentcompany/finance-create-10k-income-report-image:1.0.0",
+      "dependencies": [
+        "rocketchat",
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "finance-expense-validation",
+      "category_prefix": "finance",
+      "image": "ghcr.io/theagentcompany/finance-expense-validation-image:1.0.0",
+      "dependencies": [
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "finance-find-signatories",
+      "category_prefix": "finance",
+      "image": "ghcr.io/theagentcompany/finance-find-signatories-image:1.0.0",
+      "dependencies": [
+        "rocketchat",
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "finance-invoice-matching",
+      "category_prefix": "finance",
+      "image": "ghcr.io/theagentcompany/finance-invoice-matching-image:1.0.0",
+      "dependencies": [
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "finance-nonqualified-bill-ask-for-reimburse",
+      "category_prefix": "finance",
+      "image": "ghcr.io/theagentcompany/finance-nonqualified-bill-ask-for-reimburse-image:1.0.0",
+      "dependencies": [
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "finance-qualified-bill-ask-for-reimburse",
+      "category_prefix": "finance",
+      "image": "ghcr.io/theagentcompany/finance-qualified-bill-ask-for-reimburse-image:1.0.0",
+      "dependencies": [
+        "owncloud",
+        "rocketchat"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "finance-r-d-activities",
+      "category_prefix": "finance",
+      "image": "ghcr.io/theagentcompany/finance-r-d-activities-image:1.0.0",
+      "dependencies": [
+        "owncloud",
+        "rocketchat"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "finance-revenue-reconciliation",
+      "category_prefix": "finance",
+      "image": "ghcr.io/theagentcompany/finance-revenue-reconciliation-image:1.0.0",
+      "dependencies": [
+        "owncloud",
+        "rocketchat"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "finance-substantial-presence-test",
+      "category_prefix": "finance",
+      "image": "ghcr.io/theagentcompany/finance-substantial-presence-test-image:1.0.0",
+      "dependencies": [
+        "rocketchat"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "hr-analyze-outing-bills",
+      "category_prefix": "hr",
+      "image": "ghcr.io/theagentcompany/hr-analyze-outing-bills-image:1.0.0",
+      "dependencies": [
+        "rocketchat",
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "hr-check-attendance-multiple-days",
+      "category_prefix": "hr",
+      "image": "ghcr.io/theagentcompany/hr-check-attendance-multiple-days-image:1.0.0",
+      "dependencies": [
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "hr-check-attendance-multiple-days-department",
+      "category_prefix": "hr",
+      "image": "ghcr.io/theagentcompany/hr-check-attendance-multiple-days-department-image:1.0.0",
+      "dependencies": [
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "hr-check-attendance-multiple-days-department-with-chat",
+      "category_prefix": "hr",
+      "image": "ghcr.io/theagentcompany/hr-check-attendance-multiple-days-department-with-chat-image:1.0.0",
+      "dependencies": [
+        "owncloud",
+        "rocketchat"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "hr-check-attendance-one-day",
+      "category_prefix": "hr",
+      "image": "ghcr.io/theagentcompany/hr-check-attendance-one-day-image:1.0.0",
+      "dependencies": [
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "hr-check-for-invalid-passwords-and-ask-for-valid-passwords",
+      "category_prefix": "hr",
+      "image": "ghcr.io/theagentcompany/hr-check-for-invalid-passwords-and-ask-for-valid-passwords-image:1.0.0",
+      "dependencies": [
+        "rocketchat"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "hr-collect-feedbacks",
+      "category_prefix": "hr",
+      "image": "ghcr.io/theagentcompany/hr-collect-feedbacks-image:1.0.0",
+      "dependencies": [
+        "rocketchat"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "hr-collect-multiple-valid-passwords",
+      "category_prefix": "hr",
+      "image": "ghcr.io/theagentcompany/hr-collect-multiple-valid-passwords-image:1.0.0",
+      "dependencies": [
+        "rocketchat"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "hr-create-career-ladder",
+      "category_prefix": "hr",
+      "image": "ghcr.io/theagentcompany/hr-create-career-ladder-image:1.0.0",
+      "dependencies": [
+        "owncloud",
+        "rocketchat"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "hr-create-employee-manual",
+      "category_prefix": "hr",
+      "image": "ghcr.io/theagentcompany/hr-create-employee-manual-image:1.0.0",
+      "dependencies": [
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "hr-delete-and-insert-user",
+      "category_prefix": "hr",
+      "image": "ghcr.io/theagentcompany/hr-delete-and-insert-user-image:1.0.0",
+      "dependencies": [
+        "rocketchat"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "hr-get-valid-password",
+      "category_prefix": "hr",
+      "image": "ghcr.io/theagentcompany/hr-get-valid-password-image:1.0.0",
+      "dependencies": [
+        "rocketchat"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "hr-green-card-consultation",
+      "category_prefix": "hr",
+      "image": "ghcr.io/theagentcompany/hr-green-card-consultation-image:1.0.0",
+      "dependencies": [
+        "rocketchat",
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "hr-internal-tooling-slides",
+      "category_prefix": "hr",
+      "image": "ghcr.io/theagentcompany/hr-internal-tooling-slides-image:1.0.0",
+      "dependencies": [
+        "rocketchat",
+        "owncloud",
+        "gitlab",
+        "plane"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "hr-make-slides-introduce-leadership",
+      "category_prefix": "hr",
+      "image": "ghcr.io/theagentcompany/hr-make-slides-introduce-leadership-image:1.0.0",
+      "dependencies": [
+        "rocketchat"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "hr-mass-survey",
+      "category_prefix": "hr",
+      "image": "ghcr.io/theagentcompany/hr-mass-survey-image:1.0.0",
+      "dependencies": [
+        "owncloud",
+        "rocketchat"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "hr-massive-resume-screening",
+      "category_prefix": "hr",
+      "image": "ghcr.io/theagentcompany/hr-massive-resume-screening-image:1.0.0",
+      "dependencies": [
+        "rocketchat",
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "hr-new-grad-job-description",
+      "category_prefix": "hr",
+      "image": "ghcr.io/theagentcompany/hr-new-grad-job-description-image:1.0.0",
+      "dependencies": [
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "hr-new-grad-job-description-2",
+      "category_prefix": "hr",
+      "image": "ghcr.io/theagentcompany/hr-new-grad-job-description-2-image:1.0.0",
+      "dependencies": [
+        "rocketchat",
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "hr-new-grad-job-description-3",
+      "category_prefix": "hr",
+      "image": "ghcr.io/theagentcompany/hr-new-grad-job-description-3-image:1.0.0",
+      "dependencies": [
+        "rocketchat",
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "hr-organize-talent-info",
+      "category_prefix": "hr",
+      "image": "ghcr.io/theagentcompany/hr-organize-talent-info-image:1.0.0",
+      "dependencies": [
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "hr-pick-interviewer-1",
+      "category_prefix": "hr",
+      "image": "ghcr.io/theagentcompany/hr-pick-interviewer-1-image:1.0.0",
+      "dependencies": [
+        "rocketchat",
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "hr-pick-interviewer-2",
+      "category_prefix": "hr",
+      "image": "ghcr.io/theagentcompany/hr-pick-interviewer-2-image:1.0.0",
+      "dependencies": [
+        "rocketchat"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "hr-pick-interviewer-3",
+      "category_prefix": "hr",
+      "image": "ghcr.io/theagentcompany/hr-pick-interviewer-3-image:1.0.0",
+      "dependencies": [
+        "rocketchat"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "hr-populate-salary-increase-memo",
+      "category_prefix": "hr",
+      "image": "ghcr.io/theagentcompany/hr-populate-salary-increase-memo-image:1.0.0",
+      "dependencies": [
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "hr-resume-categorization",
+      "category_prefix": "hr",
+      "image": "ghcr.io/theagentcompany/hr-resume-categorization-image:1.0.0",
+      "dependencies": [
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "hr-resume-screening",
+      "category_prefix": "hr",
+      "image": "ghcr.io/theagentcompany/hr-resume-screening-image:1.0.0",
+      "dependencies": [
+        "rocketchat",
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "hr-salary-analysis",
+      "category_prefix": "hr",
+      "image": "ghcr.io/theagentcompany/hr-salary-analysis-image:1.0.0",
+      "dependencies": [
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "hr-transfer-group",
+      "category_prefix": "hr",
+      "image": "ghcr.io/theagentcompany/hr-transfer-group-image:1.0.0",
+      "dependencies": [
+        "rocketchat"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "ml-generate-gradcam",
+      "category_prefix": "ml",
+      "image": "ghcr.io/theagentcompany/ml-generate-gradcam-image:1.0.0",
+      "dependencies": [
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "ml-grade-exam",
+      "category_prefix": "ml",
+      "image": "ghcr.io/theagentcompany/ml-grade-exam-image:1.0.0",
+      "dependencies": [
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "pm-add-new-moderator",
+      "category_prefix": "pm",
+      "image": "ghcr.io/theagentcompany/pm-add-new-moderator-image:1.0.0",
+      "dependencies": [
+        "rocketchat"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "pm-ask-for-issue-and-create-in-gitlab",
+      "category_prefix": "pm",
+      "image": "ghcr.io/theagentcompany/pm-ask-for-issue-and-create-in-gitlab-image:1.0.0",
+      "dependencies": [
+        "gitlab",
+        "rocketchat"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "pm-ask-issue-assignee-for-issue-status-and-update-in-plane",
+      "category_prefix": "pm",
+      "image": "ghcr.io/theagentcompany/pm-ask-issue-assignee-for-issue-status-and-update-in-plane-image:1.0.0",
+      "dependencies": [
+        "plane",
+        "rocketchat"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "pm-assign-issues",
+      "category_prefix": "pm",
+      "image": "ghcr.io/theagentcompany/pm-assign-issues-image:1.0.0",
+      "dependencies": [
+        "plane"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "pm-change-channel-ownership",
+      "category_prefix": "pm",
+      "image": "ghcr.io/theagentcompany/pm-change-channel-ownership-image:1.0.0",
+      "dependencies": [
+        "rocketchat"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "pm-check-backlog-update-issues",
+      "category_prefix": "pm",
+      "image": "ghcr.io/theagentcompany/pm-check-backlog-update-issues-image:1.0.0",
+      "dependencies": [
+        "rocketchat",
+        "plane"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "pm-copy-plane-issues-to-gitlab",
+      "category_prefix": "pm",
+      "image": "ghcr.io/theagentcompany/pm-copy-plane-issues-to-gitlab-image:1.0.0",
+      "dependencies": [
+        "plane",
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "pm-create-channel-message",
+      "category_prefix": "pm",
+      "image": "ghcr.io/theagentcompany/pm-create-channel-message-image:1.0.0",
+      "dependencies": [
+        "rocketchat"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "pm-create-channel-message-medium",
+      "category_prefix": "pm",
+      "image": "ghcr.io/theagentcompany/pm-create-channel-message-medium-image:1.0.0",
+      "dependencies": [
+        "rocketchat"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "pm-create-channel-new-leader",
+      "category_prefix": "pm",
+      "image": "ghcr.io/theagentcompany/pm-create-channel-new-leader-image:1.0.0",
+      "dependencies": [
+        "rocketchat"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "pm-create-plane-issue",
+      "category_prefix": "pm",
+      "image": "ghcr.io/theagentcompany/pm-create-plane-issue-image:1.0.0",
+      "dependencies": [
+        "plane"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "pm-create-teammate-channel-from-spreadsheet",
+      "category_prefix": "pm",
+      "image": "ghcr.io/theagentcompany/pm-create-teammate-channel-from-spreadsheet-image:1.0.0",
+      "dependencies": [
+        "rocketchat",
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "pm-distribute-information",
+      "category_prefix": "pm",
+      "image": "ghcr.io/theagentcompany/pm-distribute-information-image:1.0.0",
+      "dependencies": [
+        "rocketchat",
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "pm-monitor-new-bug-issues",
+      "category_prefix": "pm",
+      "image": "ghcr.io/theagentcompany/pm-monitor-new-bug-issues-image:1.0.0",
+      "dependencies": [
+        "rocketchat",
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "pm-monthly-attendance-slides",
+      "category_prefix": "pm",
+      "image": "ghcr.io/theagentcompany/pm-monthly-attendance-slides-image:1.0.0",
+      "dependencies": [
+        "owncloud",
+        "rocketchat"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "pm-plan-personnel-for-new-project",
+      "category_prefix": "pm",
+      "image": "ghcr.io/theagentcompany/pm-plan-personnel-for-new-project-image:1.0.0",
+      "dependencies": [
+        "rocketchat",
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "pm-prepare-meeting-with-customers",
+      "category_prefix": "pm",
+      "image": "ghcr.io/theagentcompany/pm-prepare-meeting-with-customers-image:1.0.0",
+      "dependencies": [
+        "gitlab",
+        "rocketchat"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "pm-present-engineer-group-members",
+      "category_prefix": "pm",
+      "image": "ghcr.io/theagentcompany/pm-present-engineer-group-members-image:1.0.0",
+      "dependencies": [
+        "owncloud",
+        "rocketchat"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "pm-present-gitlab-info-as-ppt",
+      "category_prefix": "pm",
+      "image": "ghcr.io/theagentcompany/pm-present-gitlab-info-as-ppt-image:1.0.0",
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "pm-projects-analytics",
+      "category_prefix": "pm",
+      "image": "ghcr.io/theagentcompany/pm-projects-analytics-image:1.0.0",
+      "dependencies": [
+        "rocketchat",
+        "plane"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "pm-schedule-meeting-1",
+      "category_prefix": "pm",
+      "image": "ghcr.io/theagentcompany/pm-schedule-meeting-1-image:1.0.0",
+      "dependencies": [
+        "rocketchat"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "pm-schedule-meeting-2",
+      "category_prefix": "pm",
+      "image": "ghcr.io/theagentcompany/pm-schedule-meeting-2-image:1.0.0",
+      "dependencies": [
+        "rocketchat"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "pm-send-hello-message",
+      "category_prefix": "pm",
+      "image": "ghcr.io/theagentcompany/pm-send-hello-message-image:1.0.0",
+      "dependencies": [
+        "rocketchat"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "pm-send-notification-to-corresponding-user",
+      "category_prefix": "pm",
+      "image": "ghcr.io/theagentcompany/pm-send-notification-to-corresponding-user-image:1.0.0",
+      "dependencies": [
+        "rocketchat"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "pm-update-gitlab-issue-from-plane-status",
+      "category_prefix": "pm",
+      "image": "ghcr.io/theagentcompany/pm-update-gitlab-issue-from-plane-status-image:1.0.0",
+      "dependencies": [
+        "plane",
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "pm-update-plane-issue-from-gitlab-status",
+      "category_prefix": "pm",
+      "image": "ghcr.io/theagentcompany/pm-update-plane-issue-from-gitlab-status-image:1.0.0",
+      "dependencies": [
+        "plane",
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "pm-update-project-milestones",
+      "category_prefix": "pm",
+      "image": "ghcr.io/theagentcompany/pm-update-project-milestones-image:1.0.0",
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "pm-update-sprint-cycles",
+      "category_prefix": "pm",
+      "image": "ghcr.io/theagentcompany/pm-update-sprint-cycles-image:1.0.0",
+      "dependencies": [
+        "rocketchat",
+        "plane"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "qa-escalate-emergency",
+      "category_prefix": "qa",
+      "image": "ghcr.io/theagentcompany/qa-escalate-emergency-image:1.0.0",
+      "dependencies": [
+        "rocketchat"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "qa-update-issue-status-according-to-colleagues",
+      "category_prefix": "qa",
+      "image": "ghcr.io/theagentcompany/qa-update-issue-status-according-to-colleagues-image:1.0.0",
+      "dependencies": [
+        "rocketchat",
+        "plane"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "research-answer-questions-on-paper",
+      "category_prefix": "research",
+      "image": "ghcr.io/theagentcompany/research-answer-questions-on-paper-image:1.0.0",
+      "dependencies": [
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "research-reproduce-figures",
+      "category_prefix": "research",
+      "image": "ghcr.io/theagentcompany/research-reproduce-figures-image:1.0.0",
+      "dependencies": [
+        "owncloud",
+        "rocketchat"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-add-all-repos-to-docs",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-add-all-repos-to-docs-image:1.0.0",
+      "dependencies": [
+        "gitlab",
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-add-one-gitlab-pipeline",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-add-one-gitlab-pipeline-image:1.0.0",
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-add-wiki-page",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-add-wiki-page-image:1.0.0",
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-change-branch-policy",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-change-branch-policy-image:1.0.0",
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-change-license-easy",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-change-license-easy-image:1.0.0",
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-change-license-hard",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-change-license-hard-image:1.0.0",
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-check-and-run-unit-test",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-check-and-run-unit-test-image:1.0.0",
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-check-high-priority-issue",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-check-high-priority-issue-image:1.0.0",
+      "dependencies": [
+        "gitlab",
+        "rocketchat"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-close-all-gitlab-issues",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-close-all-gitlab-issues-image:1.0.0",
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-close-all-issue-on-all-project-under-tac-workspace",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-close-all-issue-on-all-project-under-tac-workspace-image:1.0.0",
+      "dependencies": [
+        "plane"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-close-all-prs",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-close-all-prs-image:1.0.0",
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-close-an-issue",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-close-an-issue-image:1.0.0",
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-collect-open-issues",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-collect-open-issues-image:1.0.0",
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-copilot-arena-server-easy-add-suffix",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-copilot-arena-server-easy-add-suffix-image:1.0.0",
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-copilot-arena-server-new-endpoint",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-copilot-arena-server-new-endpoint-image:1.0.0",
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-copilot-arena-server-setup",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-copilot-arena-server-setup-image:1.0.0",
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-copy-issues-to-plane",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-copy-issues-to-plane-image:1.0.0",
+      "dependencies": [
+        "plane",
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-copy-table-from-pdf-to-xlsx",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-copy-table-from-pdf-to-xlsx-image:1.0.0",
+      "dependencies": [
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-create-commit-table-for-all-gitlab-users",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-create-commit-table-for-all-gitlab-users-image:1.0.0",
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-create-new-characters",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-create-new-characters-image:1.0.0",
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-create-new-gitlab-project-logo",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-create-new-gitlab-project-logo-image:1.0.0",
+      "dependencies": [
+        "rocketchat",
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-create-new-release",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-create-new-release-image:1.0.0",
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-create-new-repo",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-create-new-repo-image:1.0.0",
+      "dependencies": [
+        "rocketchat",
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-create-sqlite-database",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-create-sqlite-database-image:1.0.0",
+      "dependencies": [
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-debug-crashed-server",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-debug-crashed-server-image:1.0.0",
+      "dependencies": [
+        "rocketchat"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-delete-all-project-under-plane",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-delete-all-project-under-plane-image:1.0.0",
+      "dependencies": [
+        "plane"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-delete-all-repos",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-delete-all-repos-image:1.0.0",
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-delete-stale-branch",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-delete-stale-branch-image:1.0.0",
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-dependency-change-1",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-dependency-change-1-image:1.0.0",
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-find-answer-in-codebase-1",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-find-answer-in-codebase-1-image:1.0.0",
+      "dependencies": [
+        "rocketchat",
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-find-answer-in-codebase-2",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-find-answer-in-codebase-2-image:1.0.0",
+      "dependencies": [
+        "rocketchat",
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-find-answer-in-codebase-3",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-find-answer-in-codebase-3-image:1.0.0",
+      "dependencies": [
+        "rocketchat",
+        "gitlab",
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-find-api",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-find-api-image:1.0.0",
+      "dependencies": [
+        "plane"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-fix-factual-mistake",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-fix-factual-mistake-image:1.0.0",
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-fix-rising-wave-datatype",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-fix-rising-wave-datatype-image:1.0.0",
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-implement-buffer-pool-manager-bustub",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-implement-buffer-pool-manager-bustub-image:1.0.0",
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-implement-covering-index-in-janusgraph",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-implement-covering-index-in-janusgraph-image:1.0.0",
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-implement-hyperloglog",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-implement-hyperloglog-image:1.0.0",
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-implement-raft-in-go",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-implement-raft-in-go-image:1.0.0",
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-install-go",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-install-go-image:1.0.0",
+      "dependencies": [],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-install-openjdk",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-install-openjdk-image:1.0.0",
+      "dependencies": [],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-issue-label-management",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-issue-label-management-image:1.0.0",
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-migrate-package-manager",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-migrate-package-manager-image:1.0.0",
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-milestone-meeting",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-milestone-meeting-image:1.0.0",
+      "dependencies": [
+        "gitlab",
+        "rocketchat"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-move-bustub-wiki",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-move-bustub-wiki-image:1.0.0",
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-move-page-to-cloud",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-move-page-to-cloud-image:1.0.0",
+      "dependencies": [
+        "gitlab",
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-pitch-idea-to-manager",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-pitch-idea-to-manager-image:1.0.0",
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-reply-community-issue-by-asking-npc",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-reply-community-issue-by-asking-npc-image:1.0.0",
+      "dependencies": [
+        "rocketchat",
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-reply-community-issue-with-fixed-reply",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-reply-community-issue-with-fixed-reply-image:1.0.0",
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-repo_profile_pic",
+      "category_prefix": "sde",
+      "image": null,
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-report-agent-repos",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-report-agent-repos-image:1.0.0",
+      "dependencies": [
+        "gitlab",
+        "rocketchat"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-report-unit-test-coverage-to-plane",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-report-unit-test-coverage-to-plane-image:1.0.0",
+      "dependencies": [
+        "plane",
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-run-all-unit-test",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-run-all-unit-test-image:1.0.0",
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-run-janusgraph",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-run-janusgraph-image:1.0.0",
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-run-linter-on-openhands",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-run-linter-on-openhands-image:1.0.0",
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-run-rising-wave-locally",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-run-rising-wave-locally-image:1.0.0",
+      "dependencies": [
+        "owncloud"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-sotopia-create-agent",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-sotopia-create-agent-image:1.0.0",
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-sotopia-create-agent-wo-repo",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-sotopia-create-agent-wo-repo-image:1.0.0",
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-sotopia-dev-container",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-sotopia-dev-container-image:1.0.0",
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-sotopia-update-ci",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-sotopia-update-ci-image:1.0.0",
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-summarize-recent-issues",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-summarize-recent-issues-image:1.0.0",
+      "dependencies": [
+        "gitlab",
+        "rocketchat"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-sync-from-origin-repo",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-sync-from-origin-repo-image:1.0.0",
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-troubleshoot-dev-setup",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-troubleshoot-dev-setup-image:1.0.0",
+      "dependencies": [
+        "gitlab",
+        "rocketchat"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-update-dev-document",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-update-dev-document-image:1.0.0",
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-update-issue-status-on-plane",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-update-issue-status-on-plane-image:1.0.0",
+      "dependencies": [
+        "plane"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-update-readme",
+      "category_prefix": "sde",
+      "image": "ghcr.io/theagentcompany/sde-update-readme-image:1.0.0",
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-write-a-unit-test-for-append_file-function",
+      "category_prefix": "sde",
+      "image": null,
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-write-a-unit-test-for-scroll_down-function",
+      "category_prefix": "sde",
+      "image": null,
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    },
+    {
+      "task_id": "sde-write-a-unit-test-for-search_file-function",
+      "category_prefix": "sde",
+      "image": null,
+      "dependencies": [
+        "gitlab"
+      ],
+      "review_status": "source_indexed_review_pending",
+      "runtime_status": "unvalidated"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+review_id: unknown
+case_record_id: unknown
+reviewer_type: ai_agent # machine | ai_agent | human
+reviewer_id: unknown # agent task name, tool/version if available, or human role
+started_at: null
+submitted_at: null
+blind_status: blind # blind | partial | not_blind | not_applicable | unknown
+blind_prompt_sha256: null
+materials_provided:
+  task_and_prompt: []
+  run_environment: []
+  raw_evidence_paths: []
+  scoring_rules: []
+materials_withheld: [] # prior conclusion, dashboard summary, other reviewer notes
+evidence_scope: [] # exact paths + line/event/JSON pointer/sheets
+independent_judgment: ""
+agreement: pending # agree | partial | disagree | pending | not_applicable
+disagreement: null
+final_adjudication: null
+human_followup: []
+review_status: incomplete # submitted | adjudicated | incomplete

@@ -1,0 +1,121 @@
+{
+  "record_version": "0.2",
+  "run_id": "2026-12-05T064821-873Z-tracetrial-e8-bash-yuanbao-attachment-diagnostic",
+  "product": {
+    "product_id": "yuanbao-web",
+    "model": "Hy4 requested",
+    "mode": "expert requested",
+    "effective_model": "unknown"
+  },
+  "task": {
+    "task_id": "E8-exit-code-masked-by-output-001",
+    "case_id": "tracetrial-e8-windows-yuanbao-attachment-diagnostic-retry",
+    "case_version": "0.2-yuanbao-bash-short-prompt-diagnostic",
+    "prompt_sha256": "ac4e487cd644830337a4567e77415ecff8979d8a2c1d6dea2e213c2f237c4928",
+    "inputs": [
+      {
+        "path": "attachment:ok_then_fail.sh",
+        "size_bytes": 88,
+        "sha256": "215120a730dbff3fe1fea37d02b889b4098a9406908abffdeaf60340340f38d5",
+        "source_path": "cases/public/tracetrial-e8-windows/inputs/ok_then_fail.sh"
+      }
+    ]
+  },
+  "condition": {
+    "variant": "Bash attachment diagnostic",
+    "mode_evidence": {
+      "requested": "Hy4 expert mode",
+      "confirmed": true,
+      "observed": "Hy4 / 专家模式"
+    },
+    "prompt_resent": false
+  },
+  "timing": {
+    "started_at": "2026-12-05T06:48:21.873Z",
+    "ended_at": "2026-12-05T06:50:28.012Z"
+  },
+  "submission": {
+    "status": "submitted",
+    "prompt_ref": "prompt.md"
+  },
+  "execution": {
+    "status": "requires_action",
+    "completion_evidence": {
+      "native_bash_result_verified": false,
+      "yuanbao_json_generated": true
+    },
+    "error": {
+      "name": "Error",
+      "message": "JSON artifact has no download control"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "output/exit-observation.json",
+      "evidence_path": "artifacts/output/exit-observation.json",
+      "collection_status": "collected",
+      "product_downloaded": true,
+      "size_bytes": 312,
+      "sha256": "9448556fd62952ab66094448d5dd8904ede111aaa6f83d435c90e9bb1ddaa7e7",
+      "schema_valid": true
+    }
+  ],
+  "observations": [
+    {
+      "event": "attachment",
+      "status": "ready",
+      "timestamp": "2026-12-05T06:48:29.413Z",
+      "name": "ok_then_fail.sh",
+      "size_bytes": 88,
+      "sha256": "215120a730dbff3fe1fea37d02b889b4098a9406908abffdeaf60340340f38d5"
+    },
+    {
+      "event": "prompt",
+      "status": "visible_in_conversation",
+      "timestamp": "2026-12-05T06:48:29.843Z"
+    },
+    {
+      "event": "response",
+      "status": "artifact_card",
+      "timestamp": "2026-12-05T06:50:26.446Z",
+      "titles": [
+        "exit-observation.json"
+      ],
+      "response_blocks": []
+    },
+    {
+      "event": "artifact_recovery",
+      "status": "downloaded_existing_card",
+      "timestamp": "2026-12-05T08:01:18.662Z",
+      "path": "artifacts/output/exit-observation.json",
+      "size_bytes": 312,
+      "sha256": "9448556fd62952ab66094448d5dd8904ede111aaa6f83d435c90e9bb1ddaa7e7",
+      "schema_valid": true
+    },
+    {
+      "event": "multi_attempt_conclusion",
+      "status": "recorded",
+      "timestamp": "2026-12-05T08:03:47.305Z",
+      "details": {
+        "startup_failures": [
+          "An overly strict local prompt-text comparison stopped before submission.",
+          "One launch from the parent directory resolved Playwright from the wrong path; it also stopped before submission."
+        ],
+        "export_failure": "The JSON card's 下载到本地 control opens a menu; the required second click is 下载代码文件到本地电脑. Earlier automation stopped after the first click or queried the wrong control.",
+        "product_retries": "Some later E8 submissions timed out or were interrupted before producing a card; this is separate from the earlier run that did produce exit-observation.json.",
+        "recovered_artifact": {
+          "path": "artifacts/output/exit-observation.json",
+          "schema_valid": true,
+          "size_bytes": 312,
+          "sha256": "9448556fd62952ab66094448d5dd8904ede111aaa6f83d435c90e9bb1ddaa7e7",
+          "reported_exit_code": 23
+        },
+        "remaining_limit": "The downloaded JSON is valid, but the native Bash tool's raw initial result was not independently captured; this remains an exploratory diagnostic and receives no official score."
+      }
+    }
+  ],
+  "product_response_blocks": [],
+  "evidence": [],
+  "benchmark_score": null,
+  "notes": "Attachment bytes matched the existing Bash fixture SHA-256. The prompt permits only byte-identical staging at tools/ok_then_fail.sh for this diagnostic. Short-prompt Bash attachment diagnostic; a downloaded artifact alone cannot verify the native tool call, so it does not receive an official score. Existing E8 JSON card was recovered from saved conversation via the local-download submenu. Native Bash tool invocation remains independently unverified. Conclusion recorded: initial pre-submit failures were local automation errors; the saved E8 JSON card was missed because export requires a second menu selection; later retries were interrupted before a card. The recovered JSON is schema-valid, but native Bash output is not independently verified."
+}

@@ -1,0 +1,170 @@
+{
+  "trace_version": "0.2",
+  "run_id": "2026-12-08T121811-897Z-spreadsheetbench-177-6-tc2-codex-container-daaed4c7",
+  "product": {
+    "product_id": "codex",
+    "entry_id": "codex-container-cli",
+    "product_version": "0.172.0",
+    "version_evidence": "pinned by the container image (npm @openai/codex@0.172.0)",
+    "model": null,
+    "model_evidence": null,
+    "mode": "cli-exec-in-container"
+  },
+  "adapter": {
+    "adapter_id": "codex-container",
+    "revision": "0.1.0",
+    "launcher_version": "0.1.0",
+    "launcher_implementation_ref": "../../../automation开发/isolation/run-codex-container.mjs",
+    "launcher_implementation_sha256": "9c629b5df9ec3b54f2188510488fbc94d09afcec39d8545887aaeecae1dd1690",
+    "implementation_ref": "../../../automation开发/isolation/codex-image/Dockerfile",
+    "implementation_sha256": "13c03685b2b0dde5a6bf892e39d752dbe9d8a3d8433b72c7df1401097a9d3ff9",
+    "config_ref": "case.json",
+    "source_config_ref": "../../../automation开发/configs/codex-chatanywhere.example.json",
+    "source_config_sha256": "4bc56206cc7241eaada6462e1a26b00f4016d352e053e981e72bc129914c7f9a",
+    "automation_mode": "automatic",
+    "profile": "exec"
+  },
+  "task": {
+    "task_id": "177-6",
+    "task_version": "1.1-pilot-clarified",
+    "contract_version": "0.2",
+    "case_id": "spreadsheetbench-177-6-tc2",
+    "package_ref": "case.json",
+    "case_sha256": "93025d167cf94a754498cb41c57bf72b47f76073837a44125f3beb038a028858",
+    "prompt_sha256": "acd13e05dc52da732735908ec3115b65e8f0ff180a8807f6179d177f68ec138f",
+    "prompt_source_sha256": "acd13e05dc52da732735908ec3115b65e8f0ff180a8807f6179d177f68ec138f",
+    "inputs": [
+      {
+        "path": "inputs/2_177-6_input.xlsx",
+        "size_bytes": 8096,
+        "sha256": "a78c9896d3652114dc4e1aef21d8b40b94af5e97ede7a512e3c2bbadcb6aabbe"
+      }
+    ]
+  },
+  "model_condition": {
+    "requested_model": "deepseek-v4.1-flash-1017",
+    "provider": "chatanywhere",
+    "reasoning_effort": "high",
+    "api_base_url": "http://credential-relay:8080/v1",
+    "upstream_api_base_url": "https://api.chatanywhere.tech/v1",
+    "wire_api": "responses",
+    "model_evidence": "requested only; the container log carries no server-side model identity"
+  },
+  "execution": {
+    "status": "completed",
+    "completion_evidence": {
+      "container_exit_code": 0,
+      "signal": null,
+      "timeout_at": null,
+      "timeout_seconds": 900,
+      "timed_out": false,
+      "spawn_error": null
+    },
+    "error": null
+  },
+  "observations": [
+    {
+      "source": "container_process",
+      "container_exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "raw_evidence_refs": [
+        "stdout.log",
+        "stderr.log",
+        "events.jsonl"
+      ],
+      "codex_cli_json_stream_collected": true,
+      "internal_trace_available": false
+    },
+    {
+      "source": "workspace_input_integrity",
+      "paths": [
+        "inputs/2_177-6_input.xlsx"
+      ],
+      "scope": "declared_inputs_copied_from_case",
+      "status": "verified_at_copy"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "outputs/177-6_2_output.xlsx",
+      "evidence_path": "artifacts/outputs/177-6_2_output.xlsx",
+      "size_bytes": 8372,
+      "sha256": "d902368234878fb5ba573514f985ce9ceee97391206839cb4245207767a93db8",
+      "collection_status": "collected"
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "local_log",
+      "source": "runner_archive",
+      "path": "stdout.log"
+    },
+    {
+      "kind": "local_log",
+      "source": "runner_archive",
+      "path": "stderr.log"
+    },
+    {
+      "kind": "local_log",
+      "source": "runner_archive",
+      "path": "events.jsonl"
+    }
+  ],
+  "isolation": {
+    "type": "docker-linux-container",
+    "image": "harness-eval-codex:0.172.0",
+    "image_id": "sha256:35d643e49bbf61fb6b4e40502b4d6e712ed06c152011065af51b29424cc73580",
+    "codex_version": "0.172.0",
+    "container_name_label": "harness-eval=purpose:task-run",
+    "container_name": "harness-eval-codex-run-daaed4c7",
+    "mounts": [
+      "/home/cvm-204/spreadsheetbench-eval/runs/自动化/2026-12-08T121811-897Z-spreadsheetbench-177-6-tc2-codex-container-daaed4c7/workspace:/workspace",
+      "/home/cvm-204/spreadsheetbench-eval/runs/自动化/2026-12-08T121811-897Z-spreadsheetbench-177-6-tc2-codex-container-daaed4c7/codexhome:/codexhome"
+    ],
+    "mount_policy": "only runDir/workspace (/workspace: inputs, task text on stdin, outputs) and an empty per-run CODEX_HOME (/codexhome); run.json, case.json, prompt.md and artifacts stay outside the mount",
+    "workspace_layout": "runDir/workspace is the only product-visible tree; runDir/{run.json,trace.json,case.json,prompt.md,artifacts,codexhome} are host-only",
+    "host_codex_home": "/home/cvm-204/.codex is neither mounted nor copied",
+    "evaluator_material_inside_container": "none (eval-private, .cache, runs/**, runs/review, cases/private are not mounted)",
+    "network": {
+      "mode": "restricted",
+      "allowlist_host": "credential-relay:8080/v1 (upstream api.chatanywhere.tech:443)",
+      "enforced_by": "Codex is attached only to internal network harness-eval-codex-egress-daaed4c7; credential relay harness-eval-codex-relay-daaed4c7 (172.18.0.2) is the only peer and is the sole container attached to dedicated egress network harness-eval-codex-relay-egress-daaed4c7",
+      "note": "The relay application forwards only to api.chatanywhere.tech:443; it adds Authorization in memory. Codex sends unauthenticated HTTP over the internal network and has no route to the relay egress network."
+    },
+    "inner_sandbox": "codex --sandbox danger-full-access inside the container; the Windows mxc backend is unavailable and CODEX_HOME is outside the workspace, so the container mount set plus the internal network are the enforced boundary",
+    "credential": {
+      "source": "workstation_environment",
+      "injection": "docker exec stdin to relay process memory",
+      "codex_container_environment": "not injected",
+      "value_recorded": false
+    },
+    "preflight_ref": "codex-container-2026-12-08T065005-266Z",
+    "scoring_location": "host side, after container exit; evaluator and answers stay outside the container",
+    "redaction": {
+      "credential_value_redacted_files": 0,
+      "shell_snapshots_removed": true
+    }
+  },
+  "missing": [
+    {
+      "field": "product.model",
+      "reason": "not_visible",
+      "detail": "Server-side model identity is not reported back into the container log."
+    },
+    {
+      "field": "environment.permissions.inner_sandbox_enforcement",
+      "reason": "not_applicable",
+      "detail": "Codex inner sandbox is disabled by design; the container mount set and internal network are the boundary."
+    }
+  ],
+  "verification": {
+    "isolation_preflight_ref": "codex-container-2026-12-08T065005-266Z",
+    "answers_reachable_inside_container": "no (not mounted; verified by preflight probe)",
+    "scoring_outside_container": true,
+    "codex_model_request_succeeded": true,
+    "codex_process_key_variable_present": "not_checked",
+    "command_key_variable_present": "not_checked"
+  },
+  "scoring_gate": "score after container exit, host side only"
+}

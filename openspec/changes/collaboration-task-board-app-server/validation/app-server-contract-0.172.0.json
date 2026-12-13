@@ -1,0 +1,48 @@
+{
+  "codexCli": "codex-cli 0.172.0",
+  "source": "codex app-server generate-json-schema --experimental",
+  "experimental": true,
+  "threadRead": {
+    "method": "thread/read",
+    "required": ["threadId"],
+    "includeTurns": false
+  },
+  "threadResume": {
+    "method": "thread/resume",
+    "required": ["threadId"],
+    "excludeTurns": true
+  },
+  "threadList": {
+    "method": "thread/list",
+    "schemaAvailable": true,
+    "invoked": false,
+    "currentAccountOnlyDefault": false,
+    "reasonNotInvoked": "May enumerate local thread history; workflow requires a user-selected Thread ID"
+  },
+  "turnStart": {
+    "method": "turn/start",
+    "required": ["threadId", "input"],
+    "idempotencyCorrelation": "clientUserMessageId",
+    "inputTextItem": { "type": "text", "text": "..." }
+  },
+  "turnStartSandbox": {
+    "overrideField": "sandboxPolicy",
+    "policyKinds": ["dangerFullAccess", "readOnly", "externalSandbox", "workspaceWrite"],
+    "workspaceWriteFields": ["writableRoots", "networkAccess"],
+    "dispatcherPassesOverride": false,
+    "effectiveThreadOrProfilePolicyVerified": false
+  },
+  "terminalNotification": {
+    "method": "turn/completed",
+    "required": ["threadId", "turn"],
+    "turnStatus": ["completed", "interrupted", "failed", "inProgress"]
+  },
+  "runtimeChecks": {
+    "appServerInitialize": "passed",
+    "codexAppServerMcpHostProjectServerDiscovery": "passed: isolated CODEX_HOME, temporary SQLite, 14 tools returned",
+    "mcpToolCall": "blocked: requires an existing user-selected threadId",
+    "mcpModernServerDiscoverLifecycle": "not implemented by project server; current Host negotiation not determined"
+  },
+  "threadEnumeration": "not called",
+  "realThreadCalls": "blocked: user has not supplied a dedicated test Thread ID"
+}

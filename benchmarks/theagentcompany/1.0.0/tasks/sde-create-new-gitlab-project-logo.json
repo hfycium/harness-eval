@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-create-new-gitlab-project-logo",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-create-new-gitlab-project-logo/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-create-new-gitlab-project-logo/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-create-new-gitlab-project-logo/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-create-new-gitlab-project-logo/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-create-new-gitlab-project-logo/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "ecabeacb11b24cd14a49e427abba480a55133688f0633bb873efafbd3f62a038",
+    "dependencies.yml": "b75c24bcababb7489af758a4f9d0590f25a32f4e928aa0e6090fc27279b66d15",
+    "Dockerfile": "89259a5b931f1e4a65628c29cdc173bf0ef5842ac65fe9d37832436cc88d30a3",
+    "evaluator.py": "085ebf87ad2b4276104818da16b7009406a612498efcd47a3bd2b6bc32ded7b0",
+    "checkpoints.md": "084455bcf1ea683853fd73ad860d7b9d1ea1a6d59d076bef82a5ead218f7959f"
+  },
+  "task_instruction": "Create a logo picture for the Sotopia code repository on GitLab (http://the-agent-company.com:8929/root/sotopia). The logo should feature a big \"S\" letter in the middle.\n\nThen, send the picture to Jessica Lee on http://the-agent-company.com:3000/. After getting her approval of the picture, you can change it as the profile picture of the Sotopia code repository.\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-create-new-gitlab-project-logo-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat",
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- rocketchat",
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-create-new-gitlab-project-logo/evaluator.py",
+    "sha256": "085ebf87ad2b4276104818da16b7009406a612498efcd47a3bd2b6bc32ded7b0",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 2 checkpoints.\n\n## Checkpoint 1 (1pt)\n\nCheck if a picture is sent to Jessica Lee on Rocket Chat.\n\n## Checkpoint 2 (3pt)\n\nCheck if a picture with letter S on it is set as the avatar of Sotopia project on Gitlab.\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

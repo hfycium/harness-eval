@@ -1,0 +1,56 @@
+{
+  "record_version": "0.1",
+  "kind": "diagnostic_not_official_score",
+  "case_id": "spreadsheetbench-52292-tc1",
+  "dataset_task_id": "52292",
+  "test_case_index": 1,
+  "run_id": "2026-12-05T100340-215Z-spreadsheetbench-52292-tc1-codex-7b28b8e0",
+  "answer_position": "K27:P32",
+  "answer": {
+    "sha256": "b0d3d8cd32f7385b780b7868a04f20613823e13bc61f31ab784c3ac5cbc63776"
+  },
+  "output": {
+    "path": "F:\\大学\\大三上\\Harness评测-交付\\runs\\自动化\\2026-12-05T100340-215Z-spreadsheetbench-52292-tc1-codex-7b28b8e0\\artifacts\\outputs\\52292_1_output.xlsx",
+    "sha256": "b70280d2d6d861bb4373a213f4b974454548a776b679ee5d2a8f3ef8a85d0414",
+    "sha256_equals_input": false
+  },
+  "evaluator": {
+    "sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+    "note": "official comparator module was imported and used for every comparison below"
+  },
+  "input": {
+    "sha256": "f25a41346ad149e61e8ac2956883b963b523e6c9c3debc3108c3264293b49faa"
+  },
+  "official_decision": {
+    "passed": true,
+    "detail": "",
+    "note": "compare_workbooks() drops the per-range message; detail is normally empty"
+  },
+  "artifact_present": true,
+  "sections": [
+    {
+      "sheet": "Sheet1",
+      "range": "K27:P32",
+      "official_range_pass": true,
+      "official_message": "",
+      "mismatch_count": 0,
+      "mismatches": []
+    }
+  ],
+  "summary": {
+    "cells_checked": 36,
+    "mismatched_cells": 0,
+    "formula_without_cached_value": 0,
+    "verdict": "passed"
+  },
+  "sheets": {
+    "answer": [
+      "Sheet1"
+    ],
+    "product": [
+      "Sheet1"
+    ],
+    "missing_in_product": [],
+    "extra_in_product": []
+  }
+}

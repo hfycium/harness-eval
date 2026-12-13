@@ -1,0 +1,10 @@
+﻿{
+  "scope": "prompt_consistency_recheck_not_official",
+  "status": "passed",
+  "header_match": true,
+  "expected_count": 2,
+  "actual_count": 2,
+  "rows_match_unordered": true,
+  "artifact_sha256": "e345bf541014368b20772b4c45e19e990ecfa4c88ed794ce67cd76b8a0a5847d",
+  "official_benchmark_score": null
+}

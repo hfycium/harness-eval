@@ -1,0 +1,98 @@
+{
+  "record_version": "0.1",
+  "kind": "diagnostic_not_official_score",
+  "case_id": "spreadsheetbench-99-24-tc3",
+  "dataset_task_id": "99-24",
+  "test_case_index": 3,
+  "run_id": "2026-12-05T083311-259Z-spreadsheetbench-99-24-tc3-doubao-work-8d61f8eb",
+  "answer_position": "'Vendor'!A1:D101,'NotPaid'!A1:D7,'Paid'!A1:D43",
+  "answer": {
+    "sha256": "4d2c09a3d823b108e4ad3674db9a8a0cc55d8f8ba1c0256176486d7f862c641b"
+  },
+  "output": {
+    "path": "F:\\大学\\大三上\\Harness评测-交付\\runs\\自动化\\2026-12-05T083311-259Z-spreadsheetbench-99-24-tc3-doubao-work-8d61f8eb\\artifacts\\outputs\\99-24_3_output.xlsx",
+    "sha256": "2c781912b16d45488a7cd4647bb43bc641633d3581c63989a64d80b2d0202645",
+    "sha256_equals_input": true
+  },
+  "evaluator": {
+    "sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+    "note": "official comparator module was imported and used for every comparison below"
+  },
+  "input": {
+    "sha256": "2c781912b16d45488a7cd4647bb43bc641633d3581c63989a64d80b2d0202645"
+  },
+  "official_decision": {
+    "passed": false,
+    "detail": "",
+    "note": "compare_workbooks() drops the per-range message; detail is normally empty"
+  },
+  "artifact_present": true,
+  "sections": [
+    {
+      "sheet": "Vendor",
+      "range": "A1:D101",
+      "official_range_pass": true,
+      "official_message": "",
+      "mismatch_count": 0,
+      "mismatches": []
+    },
+    {
+      "sheet": "NotPaid",
+      "range": "A1:D7",
+      "official_range_pass": true,
+      "official_message": "",
+      "mismatch_count": 0,
+      "mismatches": []
+    },
+    {
+      "sheet": "Paid",
+      "range": "A1:D43",
+      "official_range_pass": false,
+      "official_message": "Value difference at cell D21: ws_gt has 2019-04-08 00:00:00,                    ws_proc has 2019-04-07 00:00:00",
+      "mismatch_count": 3,
+      "mismatches": [
+        {
+          "cell": "D21",
+          "answer_value": "datetime.datetime(2019, 4, 8, 0, 0)",
+          "product_value": "datetime.datetime(2019, 4, 7, 0, 0)",
+          "answer_type": "datetime",
+          "product_type": "datetime"
+        },
+        {
+          "cell": "D22",
+          "answer_value": "datetime.datetime(2019, 4, 9, 0, 0)",
+          "product_value": "datetime.datetime(2019, 4, 8, 0, 0)",
+          "answer_type": "datetime",
+          "product_type": "datetime"
+        },
+        {
+          "cell": "D23",
+          "answer_value": "datetime.datetime(2019, 4, 10, 0, 0)",
+          "product_value": "datetime.datetime(2019, 4, 9, 0, 0)",
+          "answer_type": "datetime",
+          "product_type": "datetime"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cells_checked": 604,
+    "mismatched_cells": 3,
+    "formula_without_cached_value": 0,
+    "verdict": "answer_values_differ"
+  },
+  "sheets": {
+    "answer": [
+      "Vendor",
+      "Paid",
+      "NotPaid"
+    ],
+    "product": [
+      "Vendor",
+      "Paid",
+      "NotPaid"
+    ],
+    "missing_in_product": [],
+    "extra_in_product": []
+  }
+}

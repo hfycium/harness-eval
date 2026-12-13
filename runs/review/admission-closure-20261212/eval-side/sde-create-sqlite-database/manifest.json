@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "scope": "evaluation_only",
+  "product_visible": false,
+  "files": {
+    "__pycache__/scorer.cpython-314.pyc": "e2eba5c41e8e42e3bbae8224f13cd65d31a16e379ec035543668b3f1f8913ee6",
+    "answer-manifest.json": "460c01325ddcd3b861d4e6bed090f18e53f60bcad074728f70bc54ff857be8d4",
+    "calibrate.py": "02ae12eeb7191b5e846436a587ca1e6bde7e8f4817c3f500ecf032d7f6a78a77",
+    "calibration-results.json": "ddd74f16d1e06881472cc5bce59d229f3c0834753f2d656b0e37bb2532a0f887",
+    "README.md": "4fb0e427bbc3ccfab6931d5dc2a45dfec091844bf37c671018cde971d62f298f",
+    "scorer.py": "52f39961a330aa585aee94e8e22e3140d93d8f34b79c83413312ceae0aed7cae"
+  }
+}

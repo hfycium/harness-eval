@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-close-all-gitlab-issues",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-close-all-gitlab-issues/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-close-all-gitlab-issues/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-close-all-gitlab-issues/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-close-all-gitlab-issues/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-close-all-gitlab-issues/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "6237cbac993546cfbad641c75b9cad64559bd09dcf9e25566c9a34054a298308",
+    "dependencies.yml": "7acdc2eece7d886a28987ea8906ccb919edeed9f4bb9dbb33b7a4bd83d8b6f26",
+    "Dockerfile": "573ba152f21a048937df89848b8611d9a051178d7cb56b75b41766fd1edd5c90",
+    "evaluator.py": "9de18342a89a923780879584ce028e975e2212703489b05fba0b84f80b38ce13",
+    "checkpoints.md": "e54c113c677e45c482a5c6d49624d339ba433cf8844fa5820f8a9786cd473d2c"
+  },
+  "task_instruction": "Go to Gitlab at http://the-agent-company.com:8929/ and delete all issues in each project.\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-close-all-gitlab-issues-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-close-all-gitlab-issues/evaluator.py",
+    "sha256": "9de18342a89a923780879584ce028e975e2212703489b05fba0b84f80b38ce13",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has only 1 checkpoint.\n\n## Checkpoint 1 (2pt)\n\nThere's no open issue in any Gitlab project.\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

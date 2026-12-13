@@ -1,0 +1,7 @@
+f6e8c4468e07245a205556e6ce4bae624bce6ab57731637f20fcbc291183fd21  workbuddy/input/input.xlsx
+ccd2d22cfaf1a00f4982e8b51bb0a8dc65cd915f7c647688accd9450d41f42ab  workbuddy/output/283-7_1_output.xlsx
+ccd2d22cfaf1a00f4982e8b51bb0a8dc65cd915f7c647688accd9450d41f42ab  workbuddy/outputs/283-7_1_output.xlsx
+f6e8c4468e07245a205556e6ce4bae624bce6ab57731637f20fcbc291183fd21  yuanbao/input/input.xlsx
+acb46dfec850cae29f3e6dbafa51a606205832ddc0a6e55aa6724758334da4bb  yuanbao/output/283-7_1_output.xlsx
+2080c2afd103db72670586604b318f9a9a70433cb3868c254becec527de044fc  prompt.md (source: /Users/dlp--test/HarnessEval/283-7-input/tc1/prompt.md)
+01e5ae0332595ed291cd667b946566f0fce09f5ad1780cc7c9aa015294716d67  run-records.md

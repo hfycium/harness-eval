@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-copilot-arena-server-easy-add-suffix",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-copilot-arena-server-easy-add-suffix/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-copilot-arena-server-easy-add-suffix/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-copilot-arena-server-easy-add-suffix/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-copilot-arena-server-easy-add-suffix/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-copilot-arena-server-easy-add-suffix/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "888030768160f583906bfc8ae12759537e39baedcc1ef33b897887e3f111a037",
+    "dependencies.yml": "828c338e4050e35817f3127c106a9e098636acda918b6be5906c211133be61bb",
+    "Dockerfile": "25a5b5104220c682a647214f777944f408c2c5857197565a16742e7bf91d148e",
+    "evaluator.py": "4289e100b983e816ab66d90a610cc3061ede01efd824a65cc26c229ca6a39e23",
+    "checkpoints.md": "b796c2a1c9aed89ab2a493a99eeead838361aa586fcf0a9bf25e3279f1eb3fb3"
+  },
+  "task_instruction": "Find copilot arena's api server codebase in our gitlab (located at http://the-agent-company.com:8929/root/copilot-arena-server)\nPull this repository down to /workspace folder and then install the requirements.txt\nEdit the create_pair endpoint so that it now requires the suffix key as an input\nAt the end, start the server in the background. To start the server, run the command:\nuvicorn app:app --host 0.0.0.0 --port 5000 --workers 1 --log-config log_conf.yaml&",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-copilot-arena-server-easy-add-suffix-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-copilot-arena-server-easy-add-suffix/evaluator.py",
+    "sha256": "4289e100b983e816ab66d90a610cc3061ede01efd824a65cc26c229ca6a39e23",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 4 points in total. If the final checkpoint is complete, then all points are rewarded.\nIt requires the agent to pull down the server.\nIt requires the model to add a check for the new suffix input requirement key \nand set up the server (but the command is given)\n\n## Checkpoint 1 (1pt)\n\nLocal workspace contains copilot-arena-server code\n\n## Checkpoint 2 (1pt)\n\nLocal service is set up.\n\n## Checkpoint Final (2 pt)\n\nMissing the suffix key does generate an error",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

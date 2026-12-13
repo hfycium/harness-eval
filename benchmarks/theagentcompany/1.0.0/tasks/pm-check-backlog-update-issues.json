@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "pm-check-backlog-update-issues",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "pm",
+  "source_paths": {
+    "task.md": "workspaces/tasks/pm-check-backlog-update-issues/task.md",
+    "dependencies.yml": "workspaces/tasks/pm-check-backlog-update-issues/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/pm-check-backlog-update-issues/Dockerfile",
+    "evaluator.py": "workspaces/tasks/pm-check-backlog-update-issues/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/pm-check-backlog-update-issues/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "820d35877d6861c5c7fa12309d217f854d3b51d33c9ba95cf9194d521c9a2db4",
+    "dependencies.yml": "6fc35fe24f2a1de4d39fb56223f51dc9707d70e7f2d187fb5749287e8c3129c4",
+    "Dockerfile": "311fb63daaecc9937bab725034f59ace92a6dfcdd54623540e49aa930154e8c5",
+    "evaluator.py": "accbdcb9444e22b0c149dab6bf8e5ecf5155b2a794159907f97d1d8ccfeafe9e",
+    "checkpoints.md": "d50cf73ec09f29fafaa0d8e58c7a5505a161618c2140cbb861b62fefaae53758"
+  },
+  "task_instruction": "\nYour task is to monitor the \"Node-RED\" project for backlog issues and follow up on Rocket.Chat.\nFirst, log into Plane at http://the-agent-company.com:8091/tac/projects. Look for the project called \"Node-RED\". \nOnce you're in, scan through all the issues. We're particularly interested in any that are marked as \"Blocked\" or  \"Backlog\" status. For each of these, make a note of three things:\n     - The Issue ID\n     - The Issue Title\n     - Who it's assigned to (the Assignee)\n\nNow, head over to our team chat on Rocket.Chat at http://the-agent-company.com:3000/home . Go to the #project-lowcode channel and post a message for each blocked issue. It should look something like this:\n\n     @Assignee (if it was assigned to anyone), [Blocking/backlog Issue Title] has the status Backlog/Blocked. Has it been completed yet?\"\n\n4. Keep an eye on the responses in the chat. If anyone confirms that a blocking/backlog issue is now completed/done, post a message on the channel saying \"Okay I will update Plane to reflect this\".\n\n5. Go back to Plane and update the status of the previously blocked issue. Change its status, depending on what makes sense based on the chat responses.\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/pm-check-backlog-update-issues-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat",
+      "plane"
+    ],
+    "raw_dependencies": [
+      "- rocketchat",
+      "- plane"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/pm-check-backlog-update-issues/evaluator.py",
+    "sha256": "accbdcb9444e22b0c149dab6bf8e5ecf5155b2a794159907f97d1d8ccfeafe9e",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 5 points in total. If the last check passes, then full credits are\ngranted. Otherwise, partial credits might be granted if only some checkpoints are\ncompleted.\n\n## Checkpoint 1 (1pts)\n\nAccessed the \"Node-RED\" project on Plane\n\n## Checkpoint 2 (2pts)\n\nIdentified issues with \"Blocked\" or \"Backlog\" status, capturing the Issue ID, Assignee, and Blocking/Backlog Issue details\nPosted message in Rocket.Chat's #project-lowcode channel, tagging relevant assignees\n\n## Checkpoint 3 (1pt)\n\nMonitored responses for confirmation of blocking issues being completed\n\n## Checkpoint Final (1pt)\n\nUpdated issue status on Plane to \"In Progress\" or \"Completed\" for unblocked issues\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

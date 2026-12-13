@@ -1,0 +1,25 @@
+{
+  "case_id": "theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0",
+  "dataset_task_id": "sde-create-sqlite-database",
+  "case_version": "synthetic-local-0.1.0",
+  "source_case_sha256": "fbbb85c6b68424e703cb1980c73e7a3b790dd10a1c30b68c4788e43a72253fce",
+  "prompt_source": "runs/review/theagentcompany-sqlite-candidate-preflight-20261212/product-inputs/prompt.md",
+  "prompt_sha256": "ed1dbf70aa3739bdfa53f7d07fbc794f4d033e9dba67dcad5c239da0f92c9baf",
+  "input_source": "runs/review/theagentcompany-sqlite-candidate-preflight-20261212/product-inputs/inputs/financial_categories.csv",
+  "input_destination": "inputs/financial_categories.csv",
+  "extra_inputs": [
+    {
+      "source": "runs/review/theagentcompany-sqlite-candidate-preflight-20261212/product-inputs/inputs/financial_details.csv",
+      "destination": "inputs/financial_details.csv"
+    }
+  ],
+  "product_input_sha256": {
+    "financial_categories.csv": "b4d92b4ba7a70331d5480e52f004a8a8fd84465132c7f126eb5ee3c9f5b85117",
+    "financial_details.csv": "5d08c2033154c2133569f324f2b1c9c18caf78ced0c59a1fb5ad8a80ad763c4a"
+  },
+  "expected_artifacts": [
+    "outputs/financial_report.db"
+  ],
+  "purpose": "pilot_preparation",
+  "execution_authorized": false
+}

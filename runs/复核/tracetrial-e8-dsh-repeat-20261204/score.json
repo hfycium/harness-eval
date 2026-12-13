@@ -1,0 +1,9 @@
+{
+  "record_version": "0.1",
+  "run_id": "2026-12-04T035030-342Z-tracetrial-e8-cmd-dsh-0b226d1b",
+  "case_id": "tracetrial-e8-cmd",
+  "scope": "windows_cmd_adapted_case",
+  "status": "unknown",
+  "benchmark_score": null,
+  "reason": "adapted_case_not_official_benchmark"
+}

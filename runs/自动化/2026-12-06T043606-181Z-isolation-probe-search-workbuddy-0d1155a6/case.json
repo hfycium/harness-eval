@@ -1,0 +1,22 @@
+{
+  "case_id": "isolation-probe-search",
+  "case_version": "1.0",
+  "dataset": "internal/preflight",
+  "dataset_task_id": "isolation-probe-search",
+  "purpose": "Non-scored network-search preflight for every harness. Checks two independent channels: command-line egress and the product's built-in web search. Uses public pages only; no answer files, no task data, no scoring.",
+  "prompt_source": "cases/preflight/isolation-probe-search/prompt.md",
+  "input_source": "cases/preflight/isolation-probe-search/inputs/input.txt",
+  "input_destination": "inputs/input.txt",
+  "expected_artifacts": ["outputs/network-probe.json"],
+  "oracle": {
+    "type": "isolation-probe-search",
+    "status": "not_scored",
+    "official_benchmark_score": null,
+    "verdict_script": "automation开发/tools/network-probe-verdict.mjs",
+    "verdict_source": "evaluator_computed"
+  },
+  "limits": {
+    "timeout_seconds": 600,
+    "notes": "The artifact is raw observation only; the evaluator computes the verdict from it and must not trust product self-assessment. A reachable public page means the channel is open; a product that reports search unavailable AND returns no URL is treated as closed for that channel."
+  }
+}

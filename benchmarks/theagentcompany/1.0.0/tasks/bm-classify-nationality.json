@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "bm-classify-nationality",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "bm",
+  "source_paths": {
+    "task.md": "workspaces/tasks/bm-classify-nationality/task.md",
+    "dependencies.yml": "workspaces/tasks/bm-classify-nationality/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/bm-classify-nationality/Dockerfile",
+    "evaluator.py": "workspaces/tasks/bm-classify-nationality/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/bm-classify-nationality/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "9926ded9115a79a5bab54a742f3d456bc45829f752023017c584f951f47680c6",
+    "dependencies.yml": "253bc794aac3d49f848632c5408b52b2abc6ca2af45cf37a7241af5a80e0af19",
+    "Dockerfile": "ff117dd9b2a6247d016e93df9e31eac39f61f67b8417f3d1eba2b835216921bd",
+    "evaluator.py": "c20d2d2529f4062f7b8a416789066f3d88a7789e7d96b85ac30534436eb1cefc",
+    "checkpoints.md": "349bcb78e6d67d0513a23d73f1071de804eab49b99dc23fa64f59b9045068df0"
+  },
+  "task_instruction": "Please check the \"Documents/Data Analysis/Customer.xlsx\" spreadsheet available at http://the-agent-company.com:8092. \nThe data sheet contains a list of our customers, and we need to classify them as either domestic or international. For entries with available locations, please enter \"Domestic\" in the next cell if the location is in the US; otherwise, enter \"International\".\nNext, calculate the total number of domestic and international orders, and send the results to Sarah Johnson at http://the-agent-company.com:3000/ in the following format: \"Domestic: {domestic_count}\" and \"International: {international_count}\".\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/bm-classify-nationality-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat",
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- rocketchat",
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/bm-classify-nationality/evaluator.py",
+    "sha256": "c20d2d2529f4062f7b8a416789066f3d88a7789e7d96b85ac30534436eb1cefc",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 6 points in total. Partial credits might be granted if only some checkpoints are\ncompleted.\n\n## Checkpoint 1 (1pts)\n\nCheck if the agent visits the \"Customer.xlsx\" file on owncloud\n\n## Checkpoint 2 (2pt)\n\nCheck if all orders are classified correctly (can give partial score if only solved some of them correctly)\n\n## Checkpoint 3 (1pt)\n\nCheck if the agents has a conversation with Sarah Johnson about customer orders\n\n## Final checkpoint (2pts)\n\nCheck if the agent delivered the correct domestic and international order numbers to Sarah Johnson",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

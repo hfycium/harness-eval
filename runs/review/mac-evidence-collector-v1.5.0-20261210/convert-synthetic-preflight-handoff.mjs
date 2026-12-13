@@ -1,0 +1,44 @@
+﻿import {createHash} from 'node:crypto';
+import {copyFile,mkdir,readFile,writeFile} from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const here=path.dirname(fileURLToPath(import.meta.url));
+const src=path.join(here,'source-handoff/synthetic-file-preflight');
+const norm=path.join(here,'normalized-input/manual-synthetic');
+const sha=b=>createHash('sha256').update(b).digest('hex');
+const input=await readFile(path.join(src,'input.csv'));
+const expected=Buffer.from('id,value\nalpha,24\nbeta,14\ngamma,0\n');
+const expectedSha=sha(expected);
+const sourceRecord=await readFile(path.join(src,'collector-1.5.0/run-record.md'));
+const sourceRecordSha=sha(sourceRecord);
+const checkerHash=sha(Buffer.from('synthetic-csv-exact-check-v1: exact UTF-8 byte equality against expected content supplied by sanitized handoff'));
+const entries=[
+ {product:'doubao-work',session:'38459641215962626',caseId:'manual-synthetic-preflight-doubao-2026-12-10',runId:'manual-handoff-doubao-session-38459641215962626',artifactSha:'633f5b9293ee3a55f651b8e01564bd91f9a3c6e632a2314a453368a7c42c20e3',artifactRel:'artifacts/doubao-output.csv',artifactRetrieved:false,sessionArtifactId:null,started:'2026-12-10T12:37:16+08:00',duration:9000,scoreSource:'manual_handoff_reported_hash_and_content_check',scoreTrustedExpected:false},
+ {product:'yuanbao-web',session:'0SjWc13qSAz',caseId:'manual-synthetic-preflight-yuanbao-2026-12-10',runId:'manual-handoff-yuanbao-session-0SjWc13qSAz',artifactSha:'633f5b9293ee3a55f651b8e01564bd91f9a3c6e632a2314a453368a7c42c20e3',artifactRel:'artifacts/yuanbao-output.csv',artifactRetrieved:true,sessionArtifactId:'635234946ce4d9d690bd9b0f5deda4f6',started:null,duration:null,scoreSource:'evaluation_side_exact_csv_content_check',scoreTrustedExpected:true}
+];
+const converted=[];
+for(const e of entries){
+ const base=path.join(norm,e.product,e.runId); await mkdir(path.join(base,'inputs'),{recursive:true}); await mkdir(path.join(base,'artifacts'),{recursive:true}); await mkdir(path.join(base,'evidence'),{recursive:true});
+ await copyFile(path.join(src,'input.csv'),path.join(base,'inputs/input.csv')); await writeFile(path.join(base,'evidence/handoff-run-record.md'),sourceRecord); await writeFile(path.join(base,'expected.csv'),expected);
+ const outSrc=e.product==='yuanbao-web'?path.join(src,'yuanbao/yuanbao_preflight-output.csv'):null;
+ if(outSrc) await copyFile(outSrc,path.join(base,e.artifactRel));
+ const actualInputSha=sha(input),artifactSha=e.artifactRetrieved?sha(await readFile(outSrc)):e.artifactSha;
+ if(artifactSha!==e.artifactSha) throw Error(`artifact SHA mismatch for ${e.product}`);
+ const caseData={case_id:e.caseId,case_version:'manual-handoff-derived/1',dataset:'synthetic-file-preflight',dataset_task_id:'synthetic-file-preflight',test_case_index:1,instruction_type:'synthetic CSV value transformation',answer_position:'entire CSV content',source_revision:null,source_provenance:'case identity derived for evaluation-side correlation from sanitized collector-1.5.0 handoff; no benchmark case supplied'};
+ const caseBytes=Buffer.from(JSON.stringify(caseData,null,2)+'\n'); await writeFile(path.join(base,'case.json'),caseBytes); const caseSha=sha(caseBytes);
+ const run={record_version:'manual-handoff-conversion/1',run_id:e.runId,run_id_origin:{kind:'derived_correlation_key',basis:'prefix + visible product session_id; not a product/Runner run_id'},source_run_id:null,scope:'synthetic_file_preflight_manual_handoff',session_id:e.session,product:{product_id:e.product,entry_id:'manual-client-handoff',visible_model_label:e.product==='doubao-work'?'DeepSeek V4.1 Flash（高）':'专家模式（Hy4; historical per-message label unknown）',actual_model:null,artifact_task_id:e.sessionArtifactId},task:{case_id:e.caseId,case_sha256:caseSha,task_id:'synthetic-file-preflight',instance_id:1,inputs:[{path:'inputs/input.csv',size_bytes:input.length,sha256:actualInputSha}],prompt_sha256:null},submission:{status:'reported_completed',submitted_at:e.started,actual_prompt_ref:null,actual_inputs:[{path:'inputs/input.csv',sha256:actualInputSha}],evidence_refs:['evidence/handoff-run-record.md']},execution:{status:'reported_completed',completion_evidence:{source:'sanitized_manual_handoff',independently_observed:false}},timing:{started_at:e.started,ended_at:null,duration_ms:e.duration,source:e.product==='doubao-work'?'local clock sample before submit + UI duration':'product timestamps and duration not shown',end_timestamp:'unknown'},artifacts:[{path:e.artifactRel.replace('artifacts/','outputs/'),evidence_path:e.artifactRel,sha256:artifactSha,collection_status:e.artifactRetrieved?'retrieved_from_sanitized_handoff':'reported_in_original_chat_not_retrieved'}],evidence:[{path:'evidence/handoff-run-record.md',sha256:sourceRecordSha}],model_condition:{visible_ui_label:e.product==='doubao-work'?'DeepSeek V4.1 Flash（高）':'专家模式（Hy4; historical label unknown）',actual_model:null},notes:['No native Runner run_id, run.json, trace.json, case.json or raw event JSONL was supplied; run_id and case_id here are explicit evaluation-side conversion keys.','Prompt payload hash is unknown; prompt was not attached as a file in the handoff record.','No benchmark score exists for this synthetic preflight.']};
+ const trace={run_id:e.runId,task:{case_id:e.caseId,case_sha256:caseSha},coverage:'manual_handoff_visible_receipts_only',missing:['native Runner run_id','native case.json','raw UI event stream','product internal trace','exact prompt payload/hash','official benchmark score','product end timestamp'],source_ref:'evidence/handoff-run-record.md'};
+ await writeFile(path.join(base,'run.json'),JSON.stringify(run,null,2)+'\n'); await writeFile(path.join(base,'trace.json'),JSON.stringify(trace,null,2)+'\n');
+ const scorePath=path.join(here,`local-scores/${e.product}.json`); await mkdir(path.dirname(scorePath),{recursive:true});
+ const score={record_version:'manual-synthetic-check/1',run_id:e.runId,case_id:e.caseId,test_case_index:1,status:'passed',reason:e.scoreSource,scope:'single_synthetic_file_check',benchmark_score:null,raw_score:null,report_score:null,local_checks:{expected_sha256:expectedSha,reported_or_observed_output_sha256:artifactSha,output_retrieved:e.artifactRetrieved,byte_exact_match:e.artifactRetrieved?artifactSha===expectedSha:null,source_report_sha256:sourceRecordSha},evaluator:{version:e.product==='yuanbao-web'?'synthetic-csv-exact-check-v1':'manual-handoff-reported-check-v1',sha256:e.product==='yuanbao-web'?checkerHash:sourceRecordSha},output:{path:e.artifactRel,sha256:artifactSha}};
+ await writeFile(scorePath,JSON.stringify(score,null,2)+'\n');
+ converted.push({product:e.product,session_id:e.session,native_run_id:null,normalized_run_id:e.runId,case_id:e.caseId,output_sha256:artifactSha,output_retrieved:e.artifactRetrieved,score_source:e.scoreSource,collector_score_expected:e.scoreTrustedExpected?'trusted':'untrusted_due_missing_artifact',source_record_sha256:sourceRecordSha});
+}
+const wbRun=path.join(src,'workbuddy-run-20261210-03/outputs/workbuddy-preflight-20261210-03.csv');
+const baseline=path.join(src,'outputs/preflight-output.csv');
+const wbBytes=await readFile(wbRun),baselineBytes=await readFile(baseline);
+const semanticRows=b=>b.toString('utf8').replace(/^\uFEFF/,'').trim().split(/\r?\n/).map(x=>x.split(','));
+const wbAnomaly={product:'workbuddy',status:'unassociated_shared_output_anomaly',session_id:null,native_run_id:null,submission_status_from_handoff:'no clean submitted run; input attachment not confirmed',unassociated_output:{path:'source-handoff/synthetic-file-preflight/workbuddy-run-20261210-03/outputs/workbuddy-preflight-20261210-03.csv',size_bytes:wbBytes.length,sha256:sha(wbBytes)},prior_reused_baseline:{path:'source-handoff/synthetic-file-preflight/outputs/preflight-output.csv',size_bytes:baselineBytes.length,sha256:sha(baselineBytes)},same_sha256:sha(wbBytes)===sha(baselineBytes),same_parsed_rows:JSON.stringify(semanticRows(wbBytes))===JSON.stringify(semanticRows(baselineBytes)),association:'unknown; do not attach this file to the cancelled/clean-retry UI attempt or any product session'};
+await writeFile(path.join(here,'workbuddy-shared-output-anomaly.json'),JSON.stringify(wbAnomaly,null,2)+'\n');
+await writeFile(path.join(here,'synthetic-conversion-ledger.json'),JSON.stringify({schema:'manual-handoff-conversion-ledger/1',source_record:'source-handoff/synthetic-file-preflight/collector-1.5.0/run-record.md',source_record_sha256:sourceRecordSha,generated_run_id_policy:'Derived key is prefixed manual-handoff- and keyed by the observed session ID; never represented as a native Runner/product run_id.',prompt_sha256:'unknown; not asserted',official_benchmark_score:'none',records:converted,workbuddy_anomaly:wbAnomaly},null,2)+'\n');
+console.log(JSON.stringify({converted:converted.length,workbuddy:wbAnomaly,expected_sha256:expectedSha}));

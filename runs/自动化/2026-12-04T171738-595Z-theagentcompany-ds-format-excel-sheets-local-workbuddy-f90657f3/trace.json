@@ -1,0 +1,149 @@
+{
+  "trace_version": "0.2",
+  "run_id": "2026-12-04T171738-595Z-theagentcompany-ds-format-excel-sheets-local-workbuddy-f90657f3",
+  "product": {
+    "product_id": "workbuddy",
+    "entry_id": "workbuddy-connector-queue",
+    "product_version": null,
+    "version_evidence": null,
+    "model": null,
+    "model_evidence": null,
+    "mode": null
+  },
+  "adapter": {
+    "adapter_id": "workbuddy",
+    "revision": "0.2.0",
+    "launcher_version": "0.2.0",
+    "launcher_implementation_ref": "../../../automation开发/runner/main.mjs",
+    "launcher_implementation_sha256": "7e0ae227f2a6140c3425f08722e492287325a460316af5a393e4c4559846724d",
+    "implementation_ref": "../../../automation开发/adapters/workbuddy.mjs",
+    "implementation_sha256": "f99ba56df944651f5c577cdb8959157beb7a9a16294e827ece53a6e3a3d612bb",
+    "implementation_files": [
+      {
+        "ref": "automation开发/adapters/workbuddy.mjs",
+        "sha256": "f99ba56df944651f5c577cdb8959157beb7a9a16294e827ece53a6e3a3d612bb",
+        "size_bytes": 18433
+      },
+      {
+        "ref": "automation开发/adapters/workbuddy-connector-queue.mjs",
+        "sha256": "648b8b87df897bc869fec60fcd54c60cfa9fada91a877dcf79f8e4b1d2748bc4",
+        "size_bytes": 12890
+      },
+      {
+        "ref": "automation开发/connectors/workbuddy-eval/publish-task.mjs",
+        "sha256": "adf734009860951124ad56537c9eeba989e64e46e118b2ecf8cdd5f669a2f0c2",
+        "size_bytes": 6685
+      },
+      {
+        "ref": "automation开发/connectors/workbuddy-eval/server.mjs",
+        "sha256": "352364b91b2ee393d8b1c730e49818e4df5f1a9b22e37c18d32748cc7ccc80ff",
+        "size_bytes": 19102
+      },
+      {
+        "ref": "automation开发/connectors/workbuddy-eval/queue-lifecycle.mjs",
+        "sha256": "6ab5921a206c294df3d249b7b6bc48576f705bae2299a56417dd3a5ab6b4ed99",
+        "size_bytes": 3101
+      },
+      {
+        "ref": "automation开发/adapters/workbuddy/skills/workbuddy-eval-execution/SKILL.md",
+        "sha256": "69bd769cf50a467813b71611eb5e1a0c46c8b139089d26fa388bd5e4e5fb815c",
+        "size_bytes": 2265
+      }
+    ],
+    "config_ref": "adapter-config.snapshot.json",
+    "config_sha256": "5fa1d4dab234616207aeefc79c1731a40e6561debb66ae8c4c4c5768317a4ed8",
+    "source_config_ref": "../../../automation开发/configs/workbuddy-scheduled.local.json",
+    "source_config_sha256": "8a09141a42a6b9964b99ce85763e22a23326569799aea33f2b4addc5a0058704",
+    "automation_mode": "assisted",
+    "profile": null
+  },
+  "task": {
+    "task_id": "ds-format-excel-sheets",
+    "task_version": "0.1",
+    "contract_version": "0.2",
+    "case_id": "theagentcompany-ds-format-excel-sheets-local",
+    "package_ref": "case.json",
+    "case_sha256": "069cc153756fed8e40e60fe845d05fe03012d8b0d992d2d42191054527fbbb91",
+    "prompt_sha256": "5f46a158c608a46c33e0750b6373ea9fbcae9bbcca3cb0f19874c45a4198ca67",
+    "prompt_source_sha256": "6a24a5c5690ada0ef77a62e7f7aa311acdd08ec449df89f8e9abf0f8355f3df8",
+    "inputs": [
+      {
+        "path": "inputs/respondent_counts.xlsx",
+        "size_bytes": 8598,
+        "sha256": "be71871d79156a2106b085cf29a20e08ee39bf305c82022003f9533d33ffc043"
+      }
+    ]
+  },
+  "model_condition": null,
+  "execution": {
+    "status": "timed_out",
+    "completion_evidence": {
+      "task_success_verified": false
+    },
+    "error": {
+      "code": "session_timeout",
+      "phase": "execute"
+    }
+  },
+  "observations": [],
+  "artifacts": [
+    {
+      "path": "outputs/respondent_counts.xlsx",
+      "evidence_path": "artifacts/outputs/respondent_counts.xlsx",
+      "size_bytes": null,
+      "sha256": null,
+      "collection_status": "not_collected"
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "product_session",
+      "path": "workbuddy-queue/queue-events.jsonl",
+      "sha256": "e7cc79a429e4d2c0590c658d73359dd74f58b93fa32ac89b52f87ae48167d892",
+      "source": "runner_queue_adapter"
+    },
+    {
+      "kind": "events",
+      "path": "events.jsonl",
+      "sha256": "57c1debaa76a839b1523125cf2e28a90d0ca70cdb1827e8202895e37f59e15ce",
+      "source": "launcher"
+    }
+  ],
+  "missing": [
+    {
+      "field": "product.product_version",
+      "reason": "unknown",
+      "detail": "Not yet captured by this adapter."
+    },
+    {
+      "field": "product.model",
+      "reason": "not_visible",
+      "detail": "Model identity is not assumed from the product name."
+    },
+    {
+      "field": "environment.permissions.enforcement",
+      "reason": "unknown",
+      "detail": "Requested permission mode is recorded, but runtime enforcement is not verified."
+    },
+    {
+      "field": "adapter.queue_state_requires_manual_reconciliation",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "artifact:outputs/respondent_counts.xlsx",
+      "reason": "not_collected",
+      "detail": "Session timed out; artifact collection was skipped to avoid racing an unresponsive adapter."
+    }
+  ],
+  "verification": {
+    "status": "not_performed",
+    "method": null,
+    "evidence_refs": []
+  },
+  "scoring_gate": {
+    "artifact_status": "blocked",
+    "benchmark_status": "blocked",
+    "benchmark_reason": "Case oracle is not integrated; no benchmark score may be reported."
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "record_version": "0.2",
+  "run_id": "2026-12-05T125925-779Z-spreadsheetbench-99-24-tc1-dsh-6e57017b",
+  "previous_run_id": null,
+  "product": {
+    "product_id": "dsh",
+    "entry_id": "dsh-headless",
+    "product_version": null,
+    "version_evidence": null,
+    "model": null,
+    "model_evidence": null,
+    "mode": null
+  },
+  "adapter": {
+    "adapter_id": "dsh",
+    "revision": "0.2.0",
+    "launcher_version": "0.2.0",
+    "launcher_implementation_ref": "../../../automation开发/runner/main.mjs",
+    "launcher_implementation_sha256": "7e0ae227f2a6140c3425f08722e492287325a460316af5a393e4c4559846724d",
+    "implementation_ref": "../../../automation开发/adapters/dsh.mjs",
+    "implementation_sha256": "1a771469ed7e1a224a16d8723a21ec4b496167ee98b081633a18440b9140635d",
+    "implementation_files": [
+      {
+        "ref": "automation开发/adapters/dsh.mjs",
+        "sha256": "1a771469ed7e1a224a16d8723a21ec4b496167ee98b081633a18440b9140635d",
+        "size_bytes": 8800
+      },
+      {
+        "ref": "automation开发/runner/deepseek-credential.mjs",
+        "sha256": "469a7997d840441222f69e7332fcaa6a44121673896c5551198c1f1bcb0ade3c",
+        "size_bytes": 6393
+      },
+      {
+        "ref": "automation开发/runner/chatanywhere-credential.mjs",
+        "sha256": "69519abc895df446253e17a68911f3de29b07ce4a049150c1be956b9c52d6fcf",
+        "size_bytes": 6696
+      }
+    ],
+    "config_ref": "adapter-config.snapshot.json",
+    "config_sha256": "c0710586d545cdcda6f4862ad8f05ae904fef429621cfa3d4e9d50316a980fc1",
+    "source_config_ref": "../../../automation开发/configs/dsh-chatanywhere.example.json",
+    "source_config_sha256": "9bb169702fb92dffab6fb056bf3e268494fbda4d05f02d0250c1aeedc6eb1b8e",
+    "automation_mode": "automatic",
+    "profile": "headless"
+  },
+  "task": {
+    "task_id": "99-24",
+    "task_version": "1.0",
+    "contract_version": "0.2",
+    "case_id": "spreadsheetbench-99-24-tc1",
+    "package_ref": "case.json",
+    "case_sha256": "972846863c14d7bcd6aac9a79904c01291c9c4fe5d17b35984b5e43f3dee60c9",
+    "prompt_sha256": "7ae643b28191f811df035fc337ca10cb7b3b26d2dd18bffa6b7ea6820ae005e7",
+    "prompt_source_sha256": "7ae643b28191f811df035fc337ca10cb7b3b26d2dd18bffa6b7ea6820ae005e7",
+    "inputs": [
+      {
+        "path": "inputs/1_99-24_input.xlsx",
+        "size_bytes": 11592,
+        "sha256": "fd9669ed9ccba4a75026cbbeff03b1125d21867528a7acaec8650c9e2d14ebc0"
+      }
+    ]
+  },
+  "environment": {
+    "os": "win32",
+    "workspace_ref": "system-temp/HarnessEval/2026-12-05T125925-779Z-spreadsheetbench-99-24-tc1-dsh-6e57017b",
+    "permissions": {
+      "profile_ref": "headless",
+      "runtime_enforcement": "unknown"
+    },
+    "limits": {
+      "timeout_seconds": 900,
+      "budget": null
+    }
+  },
+  "model_condition": {
+    "provider_id": "chatanywhere",
+    "endpoint_ref": "https://api.chatanywhere.tech/v1",
+    "effective_endpoint_ref": null,
+    "wire_api": "openai-completions",
+    "requested_model": "deepseek-v4.1-flash-1017",
+    "effective_model": null,
+    "requested_reasoning_effort": "high",
+    "effective_reasoning_effort": null,
+    "credential_source": "windows_dpapi",
+    "credential_present": true,
+    "process_environment_present": true,
+    "match_status": "unknown",
+    "evidence_refs": [
+      "model-condition/dsh.chatanywhere-high.patch.yml"
+    ]
+  },
+  "timing": {
+    "started_at": "2026-12-05T12:59:25.799Z",
+    "ended_at": "2026-12-05T13:14:27.000Z"
+  },
+  "submission": {
+    "status": "unconfirmed",
+    "actual_prompt_ref": "prompt.md",
+    "actual_inputs": [
+      {
+        "path": "inputs/1_99-24_input.xlsx",
+        "sha256": "fd9669ed9ccba4a75026cbbeff03b1125d21867528a7acaec8650c9e2d14ebc0"
+      }
+    ],
+    "transformations": [
+      {
+        "type": "prompt_stdin",
+        "prompt_sha256": "7ae643b28191f811df035fc337ca10cb7b3b26d2dd18bffa6b7ea6820ae005e7",
+        "delivery": "attempted"
+      }
+    ],
+    "evidence_refs": []
+  },
+  "execution": {
+    "status": "timed_out",
+    "completion_evidence": {
+      "process_id": 42648,
+      "process_started_at": "2026-12-05T12:59:25.816Z",
+      "process_exit_at": "2026-12-05T13:14:26.996Z",
+      "process_close_at": "2026-12-05T13:14:26.996Z",
+      "stdout_last_output_at": null,
+      "stdout_closed_at": "2026-12-05T13:14:26.991Z",
+      "stderr_last_output_at": "2026-12-05T13:14:26.973Z",
+      "stderr_closed_at": "2026-12-05T13:14:26.991Z",
+      "timeout_at": "2026-12-05T13:14:25.832Z",
+      "timeout_termination": {
+        "status": "command_succeeded",
+        "process_tree_state": "unknown",
+        "method": "taskkill_tree_force",
+        "exit_code": 0
+      },
+      "process_exit_code": 1,
+      "signal": null,
+      "spawn_error": null,
+      "process_ended_normally": false,
+      "task_success_verified": false
+    },
+    "error": {
+      "code": "process_timeout",
+      "message": "Process exceeded the 900s execution limit; timeout termination was attempted.",
+      "phase": "execute"
+    }
+  },
+  "operator_actions": [],
+  "retry_events": [],
+  "artifacts": [
+    {
+      "path": "outputs/99-24_1_output.xlsx",
+      "evidence_path": "artifacts/outputs/99-24_1_output.xlsx",
+      "size_bytes": null,
+      "sha256": null,
+      "collection_status": "not_collected"
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "model_condition_config",
+      "path": "model-condition/dsh.chatanywhere-high.patch.yml",
+      "sha256": "e0576b8ac453caa60a7b1021c936f714a8aaf7a5d85690388c56d98eed76b411",
+      "source": "adapter_config"
+    },
+    {
+      "kind": "stdout",
+      "path": "stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "launcher"
+    },
+    {
+      "kind": "stderr",
+      "path": "stderr.log",
+      "sha256": "47d2259962209b8f35080a7f3d3eb1bd2ebc425272b89375a1cb8cbf8d8e898f",
+      "source": "launcher"
+    },
+    {
+      "kind": "events",
+      "path": "events.jsonl",
+      "sha256": "d0865f1623cd5c5a7a29de130f12fceb8fcab61c72a7e80e39f1e81249d24c07",
+      "source": "launcher"
+    }
+  ],
+  "observations": [
+    {
+      "source": "launcher_process",
+      "process_exit_code": 1,
+      "signal": null,
+      "timed_out": true,
+      "raw_evidence_refs": [
+        "stdout.log",
+        "stderr.log"
+      ],
+      "internal_trace_available": false
+    }
+  ],
+  "missing": [
+    {
+      "field": "product.product_version",
+      "reason": "unknown",
+      "detail": "Not yet captured by this adapter."
+    },
+    {
+      "field": "product.model",
+      "reason": "not_visible",
+      "detail": "Model identity is not assumed from the product name."
+    },
+    {
+      "field": "environment.permissions.enforcement",
+      "reason": "unknown",
+      "detail": "Requested permission mode is recorded, but runtime enforcement is not verified."
+    },
+    {
+      "field": "artifact:outputs/99-24_1_output.xlsx",
+      "reason": "not_collected",
+      "detail": "CLI timed out and process-tree termination was not confirmed; artifact collection was skipped to avoid a write race."
+    }
+  ],
+  "verification": {
+    "status": "not_performed",
+    "method": null,
+    "evidence_refs": []
+  },
+  "notes": null
+}

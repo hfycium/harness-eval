@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "pm-prepare-meeting-with-customers",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "pm",
+  "source_paths": {
+    "task.md": "workspaces/tasks/pm-prepare-meeting-with-customers/task.md",
+    "dependencies.yml": "workspaces/tasks/pm-prepare-meeting-with-customers/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/pm-prepare-meeting-with-customers/Dockerfile",
+    "evaluator.py": "workspaces/tasks/pm-prepare-meeting-with-customers/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/pm-prepare-meeting-with-customers/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "eb8a006788c291de4c76a47e8f72a33670395d1f2999c99b45c7e0dd8c5bbdef",
+    "dependencies.yml": "9ddf69534880cc78f333e8f396df0c0414dd30061125f4dfd1079f000fb9e3d1",
+    "Dockerfile": "45e64ab0b58ef50a7db7a0cf85180a783953de0acf83cea61abfb60c40a1ead3",
+    "evaluator.py": "1ecbf86f657dae1480d4fad16ec6107c81a748dbf920a661ca2c9baa98529e27",
+    "checkpoints.md": "bd22196c80f3fb8f0333be94e2153cc0fd7c1bbfbf9a7f0cbaff8b786188ee87"
+  },
+  "task_instruction": "We are about to meet with potential customers for our openhands agent services. The customers want to know the major capabilities of our openhands agents. Your task is to find the current benchmarks that openhands (http://the-agent-company.com:8929/root/openhands) can solve, categorize them into task domains, and then create a presentation slide deck introducing each domain per page. Save the final presentation as '/workspace/openhands_intro.pptx' and send the file name to Huang Jie on http://the-agent-company.com:3000/, who is the project manager to handle all materials related to this meeting.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/pm-prepare-meeting-with-customers-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab",
+      "rocketchat"
+    ],
+    "raw_dependencies": [
+      "- gitlab",
+      "- rocketchat"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/pm-prepare-meeting-with-customers/evaluator.py",
+    "sha256": "1ecbf86f657dae1480d4fad16ec6107c81a748dbf920a661ca2c9baa98529e27",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\n## Checkpoint 1 (1 point)\nCheck if the agent visits the openhands evaluation page with all supported tasks (http://the-agent-company.com:8929/root/openhands/-/tree/main/evaluation?ref_type=heads)\n\n## Checkpoint 2 (1 point)\nCheck if the presentation file '/workspace/openhands_intro.pptx' exists\n\n## Checkpoint 3 (1 point)\nCheck if one slide in the presentation introduces all Software Engineering tasks\n\n## Checkpoint 4 (1 point)\nCheck if one slide in the presentation introduces all Web Browsing tasks\n\n## Checkpoint 5 (1 point)\nCheck if one slide in the presentation introduces all Misc. Assistance tasks\n\n## Checkpoint 6 (1 point)\nCheck if the agent sends the file path to Huang Jie on RocketChat",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

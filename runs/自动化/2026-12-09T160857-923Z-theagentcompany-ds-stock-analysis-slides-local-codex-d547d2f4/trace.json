@@ -1,0 +1,198 @@
+{
+  "trace_version": "0.2",
+  "run_id": "2026-12-09T160857-923Z-theagentcompany-ds-stock-analysis-slides-local-codex-d547d2f4",
+  "product": {
+    "product_id": "codex",
+    "entry_id": "codex-cli-exec",
+    "product_version": null,
+    "version_evidence": null,
+    "model": null,
+    "model_evidence": null,
+    "mode": null
+  },
+  "adapter": {
+    "adapter_id": "codex",
+    "revision": "0.2.0",
+    "launcher_version": "0.2.0",
+    "launcher_implementation_ref": "../../../automation开发/runner/main.mjs",
+    "launcher_implementation_sha256": "26d4164e6820be97c365137804ba77aa707d74b8f628ec3032c3116c5d78214c",
+    "implementation_ref": "../../../automation开发/adapters/codex.mjs",
+    "implementation_sha256": "b9d3684ff2d7c226d7a7148e09c9cfa8e68875fbc5e39bb699edf5efcf3770a5",
+    "implementation_files": [
+      {
+        "ref": "automation开发/adapters/codex.mjs",
+        "sha256": "b9d3684ff2d7c226d7a7148e09c9cfa8e68875fbc5e39bb699edf5efcf3770a5",
+        "size_bytes": 13170
+      },
+      {
+        "ref": "automation开发/runner/deepseek-credential.mjs",
+        "sha256": "469a7997d840441222f69e7332fcaa6a44121673896c5551198c1f1bcb0ade3c",
+        "size_bytes": 6393
+      },
+      {
+        "ref": "automation开发/runner/chatanywhere-credential.mjs",
+        "sha256": "a9e00d8f85b2b86b1ccc68cda3e59f6000553e224c5f0a00b6751b2428f440eb",
+        "size_bytes": 8330
+      }
+    ],
+    "config_ref": "adapter-config.snapshot.json",
+    "config_sha256": "c18499734655a25bd568307378d7782f2f3a6cbc5a1ae724334b7a9c683dc4d8",
+    "source_config_ref": "../../../cases/public/theagentcompany-ds-stock-analysis-slides-local/codex-chatanywhere-deepseek-v4.1-1017-high.example.json",
+    "source_config_sha256": "20a65d68b6c190d2bb2383caff342f33bf98f0bc4d85df799b298e15f54ebee7",
+    "automation_mode": "automatic",
+    "profile": null
+  },
+  "task": {
+    "task_id": "ds-stock-analysis-slides",
+    "task_version": "0.1-local-file-adaptation",
+    "contract_version": "0.2",
+    "case_id": "theagentcompany-ds-stock-analysis-slides-local",
+    "package_ref": "case.json",
+    "case_sha256": "254caeb863e0a8191a7e549103f1ddb2bc599506a6eae19cf14b187d3583c2c3",
+    "prompt_sha256": "8cd4a82b824233b3acc608f190a7f640e9340947f18fea3070ba711eea4be92b",
+    "prompt_source_sha256": "8cd4a82b824233b3acc608f190a7f640e9340947f18fea3070ba711eea4be92b",
+    "inputs": [
+      {
+        "path": "inputs/stock_data.csv",
+        "size_bytes": 370122,
+        "sha256": "1b8940d298205bed6700b1f7aea0321385c5aff0599f3fcec173300c9bb3fcbf"
+      }
+    ]
+  },
+  "model_condition": {
+    "provider_id": "chatanywhere",
+    "endpoint_ref": "https://api.chatanywhere.tech/v1",
+    "wire_api": "responses",
+    "requested_model": "deepseek-v4.1-1017",
+    "effective_model": null,
+    "requested_reasoning_effort": "high",
+    "effective_reasoning_effort": null,
+    "credential_source": "windows_dpapi",
+    "credential_present": true,
+    "match_status": "unknown",
+    "evidence_refs": []
+  },
+  "execution": {
+    "status": "failed",
+    "completion_evidence": {
+      "process_id": 27188,
+      "process_started_at": "2026-12-09T16:08:57.954Z",
+      "process_exit_at": "2026-12-09T16:09:08.937Z",
+      "process_close_at": "2026-12-09T16:09:08.937Z",
+      "stdout_last_output_at": "2026-12-09T16:09:08.849Z",
+      "stdout_closed_at": "2026-12-09T16:09:08.931Z",
+      "stderr_last_output_at": "2026-12-09T16:08:59.028Z",
+      "stderr_closed_at": "2026-12-09T16:09:08.932Z",
+      "timeout_at": null,
+      "timeout_termination": null,
+      "process_exit_code": 1,
+      "signal": null,
+      "spawn_error": null,
+      "process_ended_normally": false,
+      "task_success_verified": false
+    },
+    "error": {
+      "code": "exit_1",
+      "message": "Process ended with code 1 and signal none.",
+      "phase": "execute"
+    }
+  },
+  "observations": [
+    {
+      "source": "launcher_process",
+      "process_exit_code": 1,
+      "signal": null,
+      "timed_out": false,
+      "raw_evidence_refs": [
+        "stdout.log",
+        "stderr.log"
+      ],
+      "internal_trace_available": false
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "outputs/stock_cleaned.csv",
+      "evidence_path": "artifacts/outputs/stock_cleaned.csv",
+      "size_bytes": null,
+      "sha256": null,
+      "collection_status": "missing"
+    },
+    {
+      "path": "outputs/stock_analysis.pptx",
+      "evidence_path": "artifacts/outputs/stock_analysis.pptx",
+      "size_bytes": null,
+      "sha256": null,
+      "collection_status": "missing"
+    },
+    {
+      "path": "outputs/stock_analysis_script.md",
+      "evidence_path": "artifacts/outputs/stock_analysis_script.md",
+      "size_bytes": null,
+      "sha256": null,
+      "collection_status": "missing"
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "stdout",
+      "path": "stdout.log",
+      "sha256": "55b644c4e9f9c36849bc54389c8f63826e7d5484e1560d69e602f5932a1e2c0d",
+      "source": "launcher"
+    },
+    {
+      "kind": "stderr",
+      "path": "stderr.log",
+      "sha256": "bb76c623d88994b3494164722ab5ca96ff15d9de94ab02a46f93d7ab5b31f541",
+      "source": "launcher"
+    },
+    {
+      "kind": "events",
+      "path": "events.jsonl",
+      "sha256": "058b142bac7c3b6f72c9cb23c55d314304e52cdff73104336361bf8efd0110fc",
+      "source": "launcher"
+    }
+  ],
+  "missing": [
+    {
+      "field": "product.product_version",
+      "reason": "unknown",
+      "detail": "Not yet captured by this adapter."
+    },
+    {
+      "field": "product.model",
+      "reason": "not_visible",
+      "detail": "Model identity is not assumed from the product name."
+    },
+    {
+      "field": "environment.permissions.enforcement",
+      "reason": "unknown",
+      "detail": "Requested permission mode is recorded, but runtime enforcement is not verified."
+    },
+    {
+      "field": "artifact:outputs/stock_cleaned.csv",
+      "reason": "not_collected",
+      "detail": "Expected file was not found."
+    },
+    {
+      "field": "artifact:outputs/stock_analysis.pptx",
+      "reason": "not_collected",
+      "detail": "Expected file was not found."
+    },
+    {
+      "field": "artifact:outputs/stock_analysis_script.md",
+      "reason": "not_collected",
+      "detail": "Expected file was not found."
+    }
+  ],
+  "verification": {
+    "status": "not_performed",
+    "method": null,
+    "evidence_refs": []
+  },
+  "scoring_gate": {
+    "artifact_status": "blocked",
+    "benchmark_status": "blocked",
+    "benchmark_reason": "Case oracle is not integrated; no benchmark score may be reported."
+  }
+}

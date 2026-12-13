@@ -1,0 +1,2 @@
+{"sequence":1,"timestamp":"2026-12-05T06:53:09.964Z","phase":"prepare","actor":"launcher","event":"run_created","result":"ok","details":{"run_id":"2026-12-05T065309-949Z-spreadsheetbench-59196-tc3-codex-a8b8c53b"}}
+{"sequence":2,"timestamp":"2026-12-05T06:53:09.966Z","phase":"preflight","actor":"launcher","event":"execution_blocked","result":"not_admitted","details":{"code":"adapter_not_admitted","message":"Codex DeepSeek mode requires the supported provider settings and API key in its named environment variable.","phase":"preflight"}}

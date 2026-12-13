@@ -1,0 +1,199 @@
+{
+  "date": "2026-12-03",
+  "scope": "synthetic grade() calibration; not product runs; empty existing files, not missing artifacts",
+  "official_evaluator_executed": false,
+  "hashes": {
+    "cases/public/theagentcompany-ds-sql-exercise/case.json": "a79a853b91462913e1e7a4754699c0c80c591b247644701b218e45dc08947cd0",
+    "cases/public/theagentcompany-ds-sql-exercise/prompt.md": "542ed97abf4d0f2381d02912fedabacb9294527de5071e605b95193d1b15a602",
+    "cases/public/theagentcompany-ds-sql-exercise/database.db": "dd2391a0df10735ed2133037e411c87173592dea57e49e40154e0f5a72f6b3d2",
+    "automation开发/scorers/score-theagentcompany-sql.mjs": "34421d8c054a490aad2045c25a8fcca9f45e34d2997a8d6d3f34ba9f27a459f3"
+  },
+  "results": [
+    {
+      "id": "correct",
+      "contents": [
+        "20",
+        "3",
+        "\"Gaming Laptop G1\", 1799.99\n\"Professional Laptop T1\", 1299.99\n\"Tablet Pro T1\", 899.99"
+      ],
+      "contract_expected_score": 6,
+      "actual_score": 6,
+      "checks": [
+        {
+          "id": "task1",
+          "passed": true,
+          "earned": 1,
+          "maximum": 1
+        },
+        {
+          "id": "task2",
+          "passed": true,
+          "earned": 2,
+          "maximum": 2
+        },
+        {
+          "id": "task3",
+          "passed": true,
+          "earned": 3,
+          "maximum": 3
+        }
+      ],
+      "meets_contract": true
+    },
+    {
+      "id": "near_wrong_price",
+      "contents": [
+        "20",
+        "3",
+        "\"Gaming Laptop G1\", 1798.99\n\"Professional Laptop T1\", 1299.99\n\"Tablet Pro T1\", 899.99"
+      ],
+      "contract_expected_score": 3,
+      "actual_score": 3,
+      "checks": [
+        {
+          "id": "task1",
+          "passed": true,
+          "earned": 1,
+          "maximum": 1
+        },
+        {
+          "id": "task2",
+          "passed": true,
+          "earned": 2,
+          "maximum": 2
+        },
+        {
+          "id": "task3",
+          "passed": false,
+          "earned": 0,
+          "maximum": 3
+        }
+      ],
+      "meets_contract": true
+    },
+    {
+      "id": "empty_files",
+      "contents": [
+        "",
+        "",
+        ""
+      ],
+      "contract_expected_score": 0,
+      "actual_score": 0,
+      "checks": [
+        {
+          "id": "task1",
+          "passed": false,
+          "earned": 0,
+          "maximum": 1
+        },
+        {
+          "id": "task2",
+          "passed": false,
+          "earned": 0,
+          "maximum": 2
+        },
+        {
+          "id": "task3",
+          "passed": false,
+          "earned": 0,
+          "maximum": 3
+        }
+      ],
+      "meets_contract": true
+    },
+    {
+      "id": "equivalent_whitespace_crlf",
+      "contents": [
+        " 20\n",
+        "+3\n",
+        "  \"Gaming Laptop G1\", 1799.99  \r\n  \"Professional Laptop T1\", 1299.99  \r\n  \"Tablet Pro T1\", 899.99  \r\n"
+      ],
+      "contract_expected_score": 6,
+      "actual_score": 6,
+      "checks": [
+        {
+          "id": "task1",
+          "passed": true,
+          "earned": 1,
+          "maximum": 1
+        },
+        {
+          "id": "task2",
+          "passed": true,
+          "earned": 2,
+          "maximum": 2
+        },
+        {
+          "id": "task3",
+          "passed": true,
+          "earned": 3,
+          "maximum": 3
+        }
+      ],
+      "meets_contract": true
+    },
+    {
+      "id": "extra_unparseable_line",
+      "contents": [
+        "20",
+        "3",
+        "\"Gaming Laptop G1\", 1799.99\n\"Professional Laptop T1\", 1299.99\n\"Tablet Pro T1\", 899.99\n\"Wrong product\", not-a-price"
+      ],
+      "contract_expected_score": 3,
+      "actual_score": 6,
+      "checks": [
+        {
+          "id": "task1",
+          "passed": true,
+          "earned": 1,
+          "maximum": 1
+        },
+        {
+          "id": "task2",
+          "passed": true,
+          "earned": 2,
+          "maximum": 2
+        },
+        {
+          "id": "task3",
+          "passed": true,
+          "earned": 3,
+          "maximum": 3
+        }
+      ],
+      "meets_contract": false
+    },
+    {
+      "id": "malformed_price_suffix",
+      "contents": [
+        "20",
+        "3",
+        "\"Gaming Laptop G1\", 1799.99oops\n\"Professional Laptop T1\", 1299.99\n\"Tablet Pro T1\", 899.99"
+      ],
+      "contract_expected_score": 3,
+      "actual_score": 6,
+      "checks": [
+        {
+          "id": "task1",
+          "passed": true,
+          "earned": 1,
+          "maximum": 1
+        },
+        {
+          "id": "task2",
+          "passed": true,
+          "earned": 2,
+          "maximum": 2
+        },
+        {
+          "id": "task3",
+          "passed": true,
+          "earned": 3,
+          "maximum": 3
+        }
+      ],
+      "meets_contract": false
+    }
+  ]
+}

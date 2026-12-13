@@ -1,0 +1,50 @@
+{
+  "case_id": "theagentcompany-ds-format-excel-sheets-local",
+  "case_version": "0.2",
+  "dataset": "TheAgentCompany",
+  "dataset_revision": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "dataset_task_id": "ds-format-excel-sheets",
+  "adaptation": "Input supplied as a local XLSX file; the OwnCloud upload/download round trip of the original task is replaced by Runner input staging and artifact collection.",
+  "prompt_source": "cases/public/theagentcompany-ds-format-excel-sheets/prompt.md",
+  "input_source": "cases/private/theagentcompany-ds-format-excel-sheets/respondent_counts.xlsx",
+  "input_sha256": "be71871d79156a2106b085cf29a20e08ee39bf305c82022003f9533d33ffc043",
+  "input_destination": "inputs/respondent_counts.xlsx",
+  "expected_artifacts": ["outputs/respondent_counts.xlsx"],
+  "task_requirements": {
+    "source_sheet_unchanged": "checkpoint1",
+    "formatted_sheet_same_values": "checkpoint2",
+    "header_cells_skyblue": "checkpoint3",
+    "nonempty_cells_horizontally_centered": "checkpoint4"
+  },
+  "oracle": {
+    "type": "theagentcompany-ds-format-excel-sheets-local-adapter",
+    "official_benchmark_score": null,
+    "official_evaluator": {
+      "path": "workspaces/tasks/ds-format-excel-sheets/evaluator.py",
+      "revision": "98b68ef82a47690c316f42fddb05baafaab56851",
+      "sha256_lf_normalized": "d2f16e4d2124725fb6b58c4afe3cbe8a7747b4f6ce3d50c36809626994be72e0",
+      "sha256_worktree_crlf": "5bc6346ac9a14540f40bd0884b88ddb2cf3a8c3f1c52b86f13057e182f95a59d",
+      "max_score": 4,
+      "checkpoint_weights": [1, 1, 1, 1]
+    },
+    "scorer": "automation开发/scorers/score-theagentcompany-format-excel.py",
+    "scorer_version": "0.2",
+    "scorer_sha256": "a5bf51803ae675d260147a6f6eed12d3365ddb066ebdeff9486faa24912026f0",
+    "scored_fields": ["official_behavior_local_score", "strict_local_score"],
+    "score_semantics": "official_behavior_local_score reproduces the four upstream checkpoints; checkpoints 3-4 are executed from the pinned source, checkpoints 1-2 are an openpyxl reconstruction of pandas equals(). strict_local_score additionally requires a solid #87CEEB fill on the 18 listed cells. Neither number is the official benchmark score.",
+    "calibration": "runs/复核/format-excel-scorer-calibration-2026-12-05/matrix.json",
+    "status": "scorer_calibrated_runtime_not_admitted"
+  },
+  "harness_admission": {
+    "codex": "unknown",
+    "dsh": "unknown",
+    "workbuddy": "unknown",
+    "doubao-work": "unknown",
+    "yuanbao-expert": "unknown",
+    "note": "No product run has been started for this case. XLSX read/write/collect per entry point is unverified."
+  },
+  "limits": {
+    "timeout_seconds": 900,
+    "notes": "Single-task local adaptation. The official evaluator reads the workbook back from OwnCloud and cannot be invoked here; keep official behavior and strict local fill check separate and do not infer a benchmark result."
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "result_label": "repair_copy_diagnostic_score",
+  "result_label_zh": "修复副本诊断分",
+  "label_statement": "本目录分数只针对补上 docProps/custom.xml 缺失 xmlns:vt 声明后的诊断副本，不替代、也不修改原件的 blocked 状态；未写入历史评分、面板或 run 记录。",
+  "generated_at": "2026-12-13T10:53:51.837906+00:00",
+  "task": {
+    "dataset": "TheAgentCompany",
+    "task_id": "ds-format-excel-sheets",
+    "scope": "single_task_local_adaptation",
+    "harness": "元宝 (yuanbao)",
+    "run_date": "2026-12-13",
+    "run_dir": "runs/review/theagentcompany-format-excel-manual-rerun-20261213/yuanbao"
+  },
+  "artifacts": {
+    "original": {
+      "path": "runs/review/theagentcompany-format-excel-manual-rerun-20261213/yuanbao/respondent_counts.xlsx",
+      "bytes": 11114,
+      "sha256": "5c519a7af39e5de7cea6f292802016d3cabd848da7d79d171795d64669cd8f57",
+      "sha256_expected": "5c519a7af39e5de7cea6f292802016d3cabd848da7d79d171795d64669cd8f57",
+      "sha256_matches": true,
+      "custom_xml_sha256": "2af3f0227a60eac1a017c3c11d89e51bb7ecaa921b5ef43a418f739c9d29415d",
+      "custom_xml_parse": "malformed_xml"
+    },
+    "original_score_json": {
+      "path": "runs/review/theagentcompany-format-excel-manual-rerun-20261213/yuanbao/score.json",
+      "sha256": "2b15110db0200b58f940e11fa73f40c939a2724ce4c3625b986cc86f0df7fa89",
+      "status": "blocked",
+      "reason": "workbook_parse_or_structure_error",
+      "error": "XMLSyntaxError: Namespace prefix vt on lpwstr is not defined, line 4, column 15 (<string>, line 4)"
+    },
+    "diagnostic_copy": {
+      "path": "runs/review/theagentcompany-format-excel-manual-rerun-20261213/yuanbao-diagnostic-repair/diagnostic-copy.xlsx",
+      "bytes": 10709,
+      "sha256": "200562750510141c5c2957b23cc5920e9b2194398c56a28b24b68bfcffedf720",
+      "custom_xml_sha256": "a6fae69d5400d57c92b3868eb005a6d15456f3f7de5e14bb1586ab9532f859e1",
+      "custom_xml_parse": "well_formed"
+    },
+    "reference": {
+      "path": "cases/private/theagentcompany-ds-format-excel-sheets/respondent_counts.xlsx",
+      "sha256": "be71871d79156a2106b085cf29a20e08ee39bf305c82022003f9533d33ffc043"
+    },
+    "score_json": {
+      "path": "runs/review/theagentcompany-format-excel-manual-rerun-20261213/yuanbao-diagnostic-repair/score.json",
+      "sha256": "3886ea8bda97c97f40ee1f130fc954156e57b0971e97ddd5138954580c38bfe9"
+    },
+    "scorer_source": {
+      "path": "automation开发/scorers/score-theagentcompany-format-excel.py",
+      "sha256": "a5bf51803ae675d260147a6f6eed12d3365ddb066ebdeff9486faa24912026f0"
+    },
+    "scorer_stdout_log": {
+      "path": "runs/review/theagentcompany-format-excel-manual-rerun-20261213/yuanbao-diagnostic-repair/scorer-stdout.log",
+      "sha256": "3886ea8bda97c97f40ee1f130fc954156e57b0971e97ddd5138954580c38bfe9"
+    },
+    "build_script": {
+      "path": "runs/review/theagentcompany-format-excel-manual-rerun-20261213/yuanbao-diagnostic-repair/make_diagnostic_copy.py",
+      "sha256": "c768b6804d166168ba6a9615c719fee89fd8f6992ee14a19f5a33891bf59b0b9"
+    },
+    "repair_record": {
+      "path": "runs/review/theagentcompany-format-excel-manual-rerun-20261213/yuanbao-diagnostic-repair/repair-record.json",
+      "sha256": "80e02a409bd108fb0b32004bcfbc267a566d8659332ae2c711e74f7d1c5d938f"
+    }
+  },
+  "repair": {
+    "member": "docProps/custom.xml",
+    "edit": "仅在根元素补上缺失的命名空间声明",
+    "added_declaration": "xmlns:vt=\"http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes\"",
+    "bytes_before": 4508,
+    "bytes_after": 4588,
+    "sha256_before": "2af3f0227a60eac1a017c3c11d89e51bb7ecaa921b5ef43a418f739c9d29415d",
+    "sha256_after": "a6fae69d5400d57c92b3868eb005a6d15456f3f7de5e14bb1586ab9532f859e1",
+    "parse_before": "malformed_xml",
+    "parse_after": "well_formed"
+  },
+  "zip_member_diff": {
+    "members_total": 11,
+    "member_payloads_identical_except_one": true,
+    "changed_members": [
+      "docProps/custom.xml"
+    ],
+    "container_level_note": "未改动成员的未压缩内容逐字节一致（sha256 与 CRC32 均已比对）；重新打包使 ZIP 容器层的压缩结果与数据描述符标志不同，因此整包大小为 10,709 B，原件为 11,114 B。该差异不影响 XML 负载与评分语义。"
+  },
+  "scoring": {
+    "status": "scored",
+    "official_behavior_local_score": 3,
+    "strict_local_score": 3,
+    "max_score": 4,
+    "official_benchmark_score": null,
+    "checkpoints": {
+      "checkpoint1_source_sheet_values_unchanged": 1,
+      "checkpoint2_formatted_sheet_values_match": 1,
+      "checkpoint3_official_fill_behavior": 0,
+      "checkpoint4_nonempty_cells_centered": 1
+    },
+    "scorer_type": "independent_local_adapter_not_official_evaluator",
+    "official_behavior_equivalence": "checkpoints 1-2 为 openpyxl 值比对重建，非官方 pandas 调用"
+  },
+  "anomalies": [
+    {
+      "id": "A1",
+      "severity": "blocking_for_original_only",
+      "detail": "原件 docProps/custom.xml 缺少 xmlns:vt 声明，属性值使用 vt:lpwstr 共 10 处；xml.etree 报 unbound prefix: line 4, column 4；openpyxl/lxml 报 Namespace prefix vt is not defined。"
+    },
+    {
+      "id": "A2",
+      "severity": "scored_failure_checkpoint3",
+      "detail": "修复副本 checkpoint3 失败：18 个指定单元格外另有 12 个单元格被改为 #87CEEB，即产品在多出的 A/B 列区间加色；上游 evaluator 对 cells_to_modify 之外的颜色变化判失败。"
+    }
+  ],
+  "context_not_carried_over": [
+    "2026-12-06 的诊断修复副本针对另一份原件（SHA 3749dd5a…），当时诊断分 4/4；本次原件 SHA 5c519a7a… 是新运行产物，两项结果不可互相引用。",
+    "本次未运行任何产品，未改面板、历史评分或 run 记录，也未验证 Excel/LibreOffice 对原件的打开或自动修复行为。"
+  ],
+  "commands": [
+    {
+      "purpose": "build diagnostic copy",
+      "command": "python yuanbao-diagnostic-repair/make_diagnostic_copy.py"
+    },
+    {
+      "purpose": "score diagnostic copy",
+      "command": "uv run --no-project --offline --with openpyxl python automation开发/scorers/score-theagentcompany-format-excel.py --reference cases/private/theagentcompany-ds-format-excel-sheets/respondent_counts.xlsx --answer runs/review/theagentcompany-format-excel-manual-rerun-20261213/yuanbao-diagnostic-repair/diagnostic-copy.xlsx --output runs/review/theagentcompany-format-excel-manual-rerun-20261213/yuanbao-diagnostic-repair/score.json",
+      "exit_code": 0
+    }
+  ],
+  "environment": {
+    "python_in_sandbox": "C:\\Users\\21157\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe",
+    "python_version": "3.13.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "uv_version": "uv 0.10.9 (f675560f3 2026-03-06)",
+    "network": "offline (--offline, packages resolved from local cache)",
+    "sandbox_note": "使用环境自带 python（C:\\Users\\21157\\.workbuddy\\binaries\\python\\versions\\3.13.12）；未使用此前 Access denied 的 AppData\\Local\\Programs\\Python312 路径。"
+  },
+  "writes_outside_this_directory": false
+}

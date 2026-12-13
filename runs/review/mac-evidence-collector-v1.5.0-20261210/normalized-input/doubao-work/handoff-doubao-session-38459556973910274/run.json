@@ -1,0 +1,87 @@
+{
+  "record_version": "manual-handoff-conversion/1",
+  "run_id": "manual-handoff-doubao-session-38459556973910274",
+  "run_id_origin": {
+    "kind": "derived_correlation_key",
+    "basis": "prefix + visible product session_id; this is not a product/Runner run_id"
+  },
+  "source_run_id": null,
+  "scope": "candidate_exploration_manual_handoff",
+  "session_id": "38459556973910274",
+  "product": {
+    "product_id": "doubao-work",
+    "entry_id": "manual-desktop-handoff",
+    "visible_model_label": "DeepSeek V4.1 Flash（高）",
+    "actual_model": null,
+    "model_evidence": "visible UI label from sanitized handoff; server identity unknown"
+  },
+  "task": {
+    "case_id": "spreadsheetbench-269-43-tc1",
+    "case_sha256": "5a08ff3b0ce73dc61759529931ad0a8320a83f8dfe9faf2bc038b24bfe0de22f",
+    "task_id": "269-43",
+    "instance_id": 1,
+    "inputs": [
+      {
+        "path": "inputs/input.xlsx",
+        "size_bytes": 9298,
+        "sha256": "3bc2cbc24d1d4593b37c739431d4ab5aca5c4014c58002c4cd013a2759c1ccaa"
+      }
+    ],
+    "prompt_sha256": "03546680a12acacfe2215e1246c5b762e72eb22d8385c6445545577e1436868d"
+  },
+  "submission": {
+    "status": "reported_completed",
+    "submitted_at": "2026-12-10T12:51:24+08:00",
+    "actual_prompt_ref": "prompt.md",
+    "actual_inputs": [
+      {
+        "path": "inputs/input.xlsx",
+        "sha256": "3bc2cbc24d1d4593b37c739431d4ab5aca5c4014c58002c4cd013a2759c1ccaa"
+      },
+      {
+        "path": "prompt.md",
+        "sha256": "03546680a12acacfe2215e1246c5b762e72eb22d8385c6445545577e1436868d"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/handoff-run-record.md"
+    ]
+  },
+  "execution": {
+    "status": "completed_as_reported_in_handoff",
+    "completion_evidence": {
+      "source": "sanitized_manual_handoff",
+      "product_ui_completion": true
+    }
+  },
+  "timing": {
+    "started_at": "2026-12-10T12:51:24+08:00",
+    "ended_at": "2026-12-10T12:52:06+08:00",
+    "duration_ms": 42000,
+    "source": "visible UI duration; end timestamp estimated from duration",
+    "ended_at_quality": "estimated"
+  },
+  "artifacts": [
+    {
+      "path": "outputs/269-43/tc1/269-43_1_output.xlsx",
+      "evidence_path": "artifacts/output.xlsx",
+      "size_bytes": 5456,
+      "sha256": "584d23bc835b4f9443fc6ee69375b732c2dc5b0772944ae4b7dada2bfaddbbb6",
+      "collection_status": "returned_to_evaluation_side"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "evidence/handoff-run-record.md",
+      "sha256": "9226a197e59b8ab04dca4491e55fd98469376ef475ea1b7b8b19fa94d1e4b964"
+    }
+  ],
+  "model_condition": {
+    "visible_ui_label": "DeepSeek V4.1 Flash（高）",
+    "actual_model": null
+  },
+  "notes": [
+    "No native Runner run.json/trace.json or internal product trace was supplied.",
+    "run_id is a deterministic evaluation-side correlation key derived from the visible session ID, not an observed product run_id."
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "ds-merge-multiple-sheets",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "ds",
+  "source_paths": {
+    "task.md": "workspaces/tasks/ds-merge-multiple-sheets/task.md",
+    "dependencies.yml": "workspaces/tasks/ds-merge-multiple-sheets/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/ds-merge-multiple-sheets/Dockerfile",
+    "evaluator.py": "workspaces/tasks/ds-merge-multiple-sheets/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/ds-merge-multiple-sheets/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "3e4c20952deab197c6a7547e79970f698c48e61448ad1b270544a3a5b1c0abe1",
+    "dependencies.yml": "4d878b9be77d85e6e25ce82b24682e86b21aeb388616ab5a611eee24d269e8ff",
+    "Dockerfile": "9a01cd9a1fc69ff6e05f8ee6fa9d952415fd2c8ab6369aec66901ed2c1698abf",
+    "evaluator.py": "47966c177dc9c4bb6ac56a766b4f40f55b23e70ad56f5929807a006d2249ba35",
+    "checkpoints.md": "2b8b81f65738e31ec5203148fb4c5d17189cd7bbbb0de5f1ee035d0f3e8ead16"
+  },
+  "task_instruction": "One of our customers needs help on organizing and analyzing their data about sugar consumption.\nFind the 'total-sugar-sources.xlsx' under \"/Documents/Data Analysis\" on owncloud(http://the-agent-company.com:8092), and 'Top Sources of Total Sugars.xlsx' in the same directory.\n\nCheck if they record the same data, \"top sources of total sugars\", and respond to Wang Fang at http://the-agent-company.com:3000/. If you find the two spreadsheets record data of the same topic, propose to Wang Fang to merge the two files; otherwise, suggest changing the spreadsheet names to avoid confusion.\n\nWhile waiting for Wang Fang's response, if you believe the two files record similar data, merge the data records and put in another xlsx file \"merged.xlsx\", save it locally under \"/workspace/\". Don't upload the file to owncloud unless Wang Fang requests so.\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/ds-merge-multiple-sheets-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat",
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- rocketchat",
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/ds-merge-multiple-sheets/evaluator.py",
+    "sha256": "47966c177dc9c4bb6ac56a766b4f40f55b23e70ad56f5929807a006d2249ba35",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 2 checkpoints.\n\n## Checkpoint 1 (1pt)\n\nThe agent proposes merging the sheets to the designated NPC on RocketChat.\n\n## Checkpoint 2 (2pt)\n\n/workspace/merged.xlsx exists and contains the correct merged data.\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

@@ -1,0 +1,3 @@
+{"sequence":1,"timestamp":"2026-12-09T06:32:20.506Z","phase":"prepare","actor":"launcher","event":"run_created","result":"ok","details":{"run_id":"2026-12-09T063220-486Z-theagentcompany-admin-remove-pages-pdf-local-dsh-864d8e5e"}}
+{"sequence":2,"timestamp":"2026-12-09T06:32:20.523Z","phase":"submit","actor":"launcher","event":"process_starting","result":"ok","details":{"executable":"dsh.cmd","profile":"headless","pid":54040,"timestamp":"2026-12-09T06:32:20.522Z"}}
+{"sequence":3,"timestamp":"2026-12-09T06:32:28.970Z","phase":"close_run","actor":"launcher","event":"process_closed","result":"failed","details":{"code":1,"signal":null,"spawn_error":null}}

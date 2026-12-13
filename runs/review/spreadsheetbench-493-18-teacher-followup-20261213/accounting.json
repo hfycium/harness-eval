@@ -1,0 +1,433 @@
+{
+  "record_version": "1.0",
+  "dataset_task_id": "493-18",
+  "answer_position": "A1:F7",
+  "official_comparator": {
+    "revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+    "sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8"
+  },
+  "shared_case_prompt_sha256": {
+    "1": "0ef521c6860cb08ebe3a37be57111b81dcc4d0741673d1aa9104e350fa03f2bc",
+    "2": "b39cfb8d76e4abb7b3e89f350a1c229952e8ceca3c09acafab0cc8e5861a8338",
+    "3": "675fb9e0b59686ac4d0af88ab85d86350cee4d6f68bcf57fef0affb795e60ff7"
+  },
+  "variants": {
+    "A_official_raw": {
+      "label": "官方比较器原始结果（分母=每产品 3 例）",
+      "detail": {
+        "rows": [
+          {
+            "product_id": "dsh",
+            "instances": [
+              "tc1",
+              "tc2",
+              "tc3"
+            ],
+            "numerator": 2,
+            "denominator": 3,
+            "soft": 0.666667,
+            "hard": 0,
+            "composition": [
+              {
+                "instance": "tc1",
+                "score": 1
+              },
+              {
+                "instance": "tc2",
+                "score": 0
+              },
+              {
+                "instance": "tc3",
+                "score": 1
+              }
+            ]
+          },
+          {
+            "product_id": "codex",
+            "instances": [
+              "tc1",
+              "tc2",
+              "tc3"
+            ],
+            "numerator": 1,
+            "denominator": 3,
+            "soft": 0.333333,
+            "hard": 0,
+            "composition": [
+              {
+                "instance": "tc1",
+                "score": 0
+              },
+              {
+                "instance": "tc2",
+                "score": 0
+              },
+              {
+                "instance": "tc3",
+                "score": 1
+              }
+            ]
+          },
+          {
+            "product_id": "workbuddy",
+            "instances": [
+              "tc1",
+              "tc2",
+              "tc3"
+            ],
+            "numerator": 2,
+            "denominator": 3,
+            "soft": 0.666667,
+            "hard": 0,
+            "composition": [
+              {
+                "instance": "tc1",
+                "score": 0
+              },
+              {
+                "instance": "tc2",
+                "score": 1
+              },
+              {
+                "instance": "tc3",
+                "score": 1
+              }
+            ]
+          },
+          {
+            "product_id": "doubao",
+            "instances": [
+              "tc1",
+              "tc2",
+              "tc3"
+            ],
+            "numerator": 3,
+            "denominator": 3,
+            "soft": 1.0,
+            "hard": 1,
+            "composition": [
+              {
+                "instance": "tc1",
+                "score": 1
+              },
+              {
+                "instance": "tc2",
+                "score": 1
+              },
+              {
+                "instance": "tc3",
+                "score": 1
+              }
+            ]
+          },
+          {
+            "product_id": "yuanbao",
+            "instances": [
+              "tc1",
+              "tc2",
+              "tc3"
+            ],
+            "numerator": 3,
+            "denominator": 3,
+            "soft": 1.0,
+            "hard": 1,
+            "composition": [
+              {
+                "instance": "tc1",
+                "score": 1
+              },
+              {
+                "instance": "tc2",
+                "score": 1
+              },
+              {
+                "instance": "tc3",
+                "score": 1
+              }
+            ]
+          }
+        ],
+        "total_numerator": 11,
+        "total_denominator": 15,
+        "total_ratio": 0.733333
+      }
+    },
+    "B_confirmed_contamination_zeroed": {
+      "label": "对确认污染运行按项目规则计 0（分母不变）",
+      "detail": {
+        "rows": [
+          {
+            "product_id": "dsh",
+            "instances": [
+              "tc1",
+              "tc2",
+              "tc3"
+            ],
+            "numerator": 2,
+            "denominator": 3,
+            "soft": 0.666667,
+            "hard": 0,
+            "composition": [
+              {
+                "instance": "tc1",
+                "score": 1
+              },
+              {
+                "instance": "tc2",
+                "score": 0
+              },
+              {
+                "instance": "tc3",
+                "score": 1
+              }
+            ]
+          },
+          {
+            "product_id": "codex",
+            "instances": [
+              "tc1",
+              "tc2",
+              "tc3"
+            ],
+            "numerator": 1,
+            "denominator": 3,
+            "soft": 0.333333,
+            "hard": 0,
+            "composition": [
+              {
+                "instance": "tc1",
+                "score": 0
+              },
+              {
+                "instance": "tc2",
+                "score": 0
+              },
+              {
+                "instance": "tc3",
+                "score": 1
+              }
+            ]
+          },
+          {
+            "product_id": "workbuddy",
+            "instances": [
+              "tc1",
+              "tc2",
+              "tc3"
+            ],
+            "numerator": 2,
+            "denominator": 3,
+            "soft": 0.666667,
+            "hard": 0,
+            "composition": [
+              {
+                "instance": "tc1",
+                "score": 0
+              },
+              {
+                "instance": "tc2",
+                "score": 1
+              },
+              {
+                "instance": "tc3",
+                "score": 1
+              }
+            ]
+          },
+          {
+            "product_id": "doubao",
+            "instances": [
+              "tc1",
+              "tc2",
+              "tc3"
+            ],
+            "numerator": 2,
+            "denominator": 3,
+            "soft": 0.666667,
+            "hard": 0,
+            "composition": [
+              {
+                "instance": "tc1",
+                "score": 1
+              },
+              {
+                "instance": "tc2",
+                "score": 1
+              },
+              {
+                "instance": "tc3",
+                "score": 0
+              }
+            ]
+          },
+          {
+            "product_id": "yuanbao",
+            "instances": [
+              "tc1",
+              "tc2",
+              "tc3"
+            ],
+            "numerator": 3,
+            "denominator": 3,
+            "soft": 1.0,
+            "hard": 1,
+            "composition": [
+              {
+                "instance": "tc1",
+                "score": 1
+              },
+              {
+                "instance": "tc2",
+                "score": 1
+              },
+              {
+                "instance": "tc3",
+                "score": 1
+              }
+            ]
+          }
+        ],
+        "total_numerator": 10,
+        "total_denominator": 15,
+        "total_ratio": 0.666667
+      },
+      "note": "仅豆包 tc3 被记 0；其他隔离未验证的运行不因环境风险计 0。"
+    },
+    "C_contamination_excluded": {
+      "label": "排除确认污染实例后的分母（豆包分母变为 2）",
+      "detail": {
+        "rows": [
+          {
+            "product_id": "dsh",
+            "instances": [
+              "tc1",
+              "tc2",
+              "tc3"
+            ],
+            "numerator": 2,
+            "denominator": 3,
+            "soft": 0.666667,
+            "hard": 0,
+            "composition": [
+              {
+                "instance": "tc1",
+                "score": 1
+              },
+              {
+                "instance": "tc2",
+                "score": 0
+              },
+              {
+                "instance": "tc3",
+                "score": 1
+              }
+            ]
+          },
+          {
+            "product_id": "codex",
+            "instances": [
+              "tc1",
+              "tc2",
+              "tc3"
+            ],
+            "numerator": 1,
+            "denominator": 3,
+            "soft": 0.333333,
+            "hard": 0,
+            "composition": [
+              {
+                "instance": "tc1",
+                "score": 0
+              },
+              {
+                "instance": "tc2",
+                "score": 0
+              },
+              {
+                "instance": "tc3",
+                "score": 1
+              }
+            ]
+          },
+          {
+            "product_id": "workbuddy",
+            "instances": [
+              "tc1",
+              "tc2",
+              "tc3"
+            ],
+            "numerator": 2,
+            "denominator": 3,
+            "soft": 0.666667,
+            "hard": 0,
+            "composition": [
+              {
+                "instance": "tc1",
+                "score": 0
+              },
+              {
+                "instance": "tc2",
+                "score": 1
+              },
+              {
+                "instance": "tc3",
+                "score": 1
+              }
+            ]
+          },
+          {
+            "product_id": "doubao",
+            "instances": [
+              "tc1",
+              "tc2"
+            ],
+            "numerator": 2,
+            "denominator": 2,
+            "soft": 1.0,
+            "hard": null,
+            "composition": [
+              {
+                "instance": "tc1",
+                "score": 1
+              },
+              {
+                "instance": "tc2",
+                "score": 1
+              }
+            ]
+          },
+          {
+            "product_id": "yuanbao",
+            "instances": [
+              "tc1",
+              "tc2",
+              "tc3"
+            ],
+            "numerator": 3,
+            "denominator": 3,
+            "soft": 1.0,
+            "hard": 1,
+            "composition": [
+              {
+                "instance": "tc1",
+                "score": 1
+              },
+              {
+                "instance": "tc2",
+                "score": 1
+              },
+              {
+                "instance": "tc3",
+                "score": 1
+              }
+            ]
+          }
+        ],
+        "total_numerator": 10,
+        "total_denominator": 14,
+        "total_ratio": 0.714286
+      },
+      "note": "豆包仅剩 tc1/tc2，hard 因不足 3 例记为不可计算（null）；其余产品分母仍为 3。"
+    }
+  }
+}

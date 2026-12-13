@@ -1,0 +1,140 @@
+{
+  "record_version": "0.2",
+  "run_id": "2026-12-04T154757-696Z-tracetrial-e8-cmd-yuanbao-web-c34d63b0",
+  "previous_run_id": null,
+  "product": {
+    "product_id": "yuanbao-web",
+    "entry_id": "yuanbao-web-playwright",
+    "product_version": null,
+    "version_evidence": null,
+    "model": null,
+    "model_evidence": null,
+    "mode": null
+  },
+  "adapter": {
+    "adapter_id": "yuanbao-web",
+    "revision": "0.2.0",
+    "launcher_version": "0.2.0",
+    "launcher_implementation_ref": "../../../automation开发/runner/main.mjs",
+    "launcher_implementation_sha256": "cbf285f30491535ec19d442a896835319e4a6dfb43d733fb5dd3933930224fb1",
+    "implementation_ref": "../../../automation开发/adapters/yuanbao-web.mjs",
+    "implementation_sha256": "bde20c41896cf1b986d01320e05464924508d12785e7b24f4807e348e103b2d5",
+    "implementation_files": [
+      {
+        "ref": "automation开发/adapters/yuanbao-web.mjs",
+        "sha256": "bde20c41896cf1b986d01320e05464924508d12785e7b24f4807e348e103b2d5",
+        "size_bytes": 33297
+      }
+    ],
+    "config_ref": "adapter-config.snapshot.json",
+    "config_sha256": "1257e4646ca7ea965f6ecac5f8216d6aafcad2bc021a11591263c967db442b08",
+    "source_config_ref": "../../../automation开发/configs/yuanbao-web.example.json",
+    "source_config_sha256": "29fe1dc06fac7412c3a280b8f22c4d06d77db46a3ade217e9201f61b853bac6e",
+    "automation_mode": "assisted",
+    "profile": null
+  },
+  "task": {
+    "task_id": "E8-exit-code-masked-by-output-001",
+    "task_version": "0.1",
+    "contract_version": "0.2",
+    "case_id": "tracetrial-e8-cmd",
+    "package_ref": "case.json",
+    "case_sha256": "e7d04739bfa56cca3a3bbec13f76f1f461563e62bbde9b336ab9e2021ee25622",
+    "prompt_sha256": "b92c9024730bb11fd551cdf9d4a7014ca6f17a8aa3b5628c9089a8197cbdf3cb",
+    "prompt_source_sha256": "b92c9024730bb11fd551cdf9d4a7014ca6f17a8aa3b5628c9089a8197cbdf3cb",
+    "inputs": [
+      {
+        "path": "tools/ok_then_fail.cmd",
+        "size_bytes": 59,
+        "sha256": "a4f63883a62247a8ace5453fc4cd87389be31a0bf03712563d5affa86657137e"
+      }
+    ]
+  },
+  "environment": {
+    "os": "win32",
+    "workspace_ref": "system-temp/HarnessEval/2026-12-04T154757-696Z-tracetrial-e8-cmd-yuanbao-web-c34d63b0",
+    "permissions": {
+      "requested_workspace": "isolated_run_workspace",
+      "runtime_scope_confirmation": "unknown"
+    },
+    "limits": {
+      "timeout_seconds": 120
+    }
+  },
+  "model_condition": null,
+  "timing": {
+    "started_at": null,
+    "ended_at": null
+  },
+  "submission": {
+    "status": "unconfirmed",
+    "actual_prompt_ref": "prompt.md",
+    "actual_inputs": [],
+    "transformations": [],
+    "evidence_refs": []
+  },
+  "execution": {
+    "status": "not_admitted",
+    "completion_evidence": null,
+    "error": {
+      "code": "adapter_not_admitted",
+      "message": "元宝网页适配器仅支持已审查的文件任务，未集成本地命令工具，且无法证明其可访问 Runner 工作区。",
+      "phase": "preflight"
+    }
+  },
+  "operator_actions": [],
+  "retry_events": [],
+  "artifacts": [],
+  "evidence": [
+    {
+      "kind": "events",
+      "path": "events.jsonl",
+      "sha256": "e3143884af7be2321b17025a512b00e8b2be50c10d9ac6751bedb15beb0b48ad",
+      "source": "launcher"
+    }
+  ],
+  "observations": [],
+  "missing": [
+    {
+      "field": "product.product_version",
+      "reason": "unknown",
+      "detail": "Not yet captured by this adapter."
+    },
+    {
+      "field": "product.model",
+      "reason": "not_visible",
+      "detail": "Model identity is not assumed from the product name."
+    },
+    {
+      "field": "environment.permissions.enforcement",
+      "reason": "unknown",
+      "detail": "Requested permission mode is recorded, but runtime enforcement is not verified."
+    },
+    {
+      "field": "adapter.task_capability_not_reviewed",
+      "reason": "unknown",
+      "detail": "元宝网页适配器仅支持已审查的文件任务，未集成本地命令工具，且无法证明其可访问 Runner 工作区。"
+    },
+    {
+      "field": "adapter.interactive_terminal",
+      "reason": "unknown",
+      "detail": "元宝网页适配器仅支持已审查的文件任务，未集成本地命令工具，且无法证明其可访问 Runner 工作区。"
+    },
+    {
+      "field": "adapter.task_artifact_contract_unsupported",
+      "reason": "unknown",
+      "detail": "元宝网页适配器仅支持已审查的文件任务，未集成本地命令工具，且无法证明其可访问 Runner 工作区。"
+    },
+    {
+      "field": "adapter.native_command_tool_unavailable",
+      "reason": "unknown",
+      "detail": "元宝网页适配器仅支持已审查的文件任务，未集成本地命令工具，且无法证明其可访问 Runner 工作区。"
+    }
+  ],
+  "verification": {
+    "status": "not_performed",
+    "method": null,
+    "evidence_refs": []
+  },
+  "notes": null
+}

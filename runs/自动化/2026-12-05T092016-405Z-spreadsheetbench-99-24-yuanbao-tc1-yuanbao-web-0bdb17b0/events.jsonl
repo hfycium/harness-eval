@@ -1,0 +1,2 @@
+{"sequence":1,"timestamp":"2026-12-05T09:20:16.423Z","phase":"prepare","actor":"launcher","event":"run_created","result":"ok","details":{"run_id":"2026-12-05T092016-405Z-spreadsheetbench-99-24-yuanbao-tc1-yuanbao-web-0bdb17b0"}}
+{"sequence":2,"timestamp":"2026-12-05T09:20:16.428Z","phase":"submit","actor":"launcher","event":"session_starting","result":"ok","details":{"profile":null}}

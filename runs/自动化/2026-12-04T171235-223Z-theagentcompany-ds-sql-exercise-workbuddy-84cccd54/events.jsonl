@@ -1,0 +1,3 @@
+{"sequence":1,"timestamp":"2026-12-04T17:12:35.237Z","phase":"prepare","actor":"launcher","event":"run_created","result":"ok","details":{"run_id":"2026-12-04T171235-223Z-theagentcompany-ds-sql-exercise-workbuddy-84cccd54"}}
+{"sequence":2,"timestamp":"2026-12-04T17:12:35.238Z","phase":"submit","actor":"launcher","event":"session_starting","result":"ok","details":{"profile":null}}
+{"sequence":3,"timestamp":"2026-12-04T17:27:35.261Z","phase":"close_run","actor":"launcher","event":"session_closed","result":"timed_out","details":{"execution_status":"timed_out","submission_status":"unconfirmed"}}

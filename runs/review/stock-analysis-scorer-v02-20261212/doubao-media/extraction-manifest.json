@@ -1,0 +1,79 @@
+{
+  "source": {
+    "path": "F:\\大学\\大三上\\Harness评测-交付\\runs\\review\\mac-pending-batch-log-20261211\\recovered\\outputs\\DoubaoWork\\TheAgentCompany\\stock-analysis\\stock_analysis.pptx",
+    "sha256": "4770921f45838038deb9b474aefd5a391ced4599e2cbd0a127e926bc69a716e8"
+  },
+  "slide_count": 5,
+  "slides": [
+    {
+      "position": 1,
+      "package_part": "ppt/slides/slide1.xml",
+      "title": "SHARE PRICE · 2010 – 2024 Thirteen Times the Price in Fifteen Years From $30.95 in January 2010 to $408.46 in November 2024 — a 13.2x gain, about 19% a year, with one deep, two-year interruption. Source: stock_data.csv, 3,735 trading sessions. Closing prices, not adjusted for dividends.",
+      "text": "SHARE PRICE · 2010 – 2024 Thirteen Times the Price in Fifteen Years From $30.95 in January 2010 to $408.46 in November 2024 — a 13.2x gain, about 19% a year, with one deep, two-year interruption. Source: stock_data.csv, 3,735 trading sessions. Closing prices, not adjusted for dividends. 1 / 5 13.2x Price appreciation, 4 Jan 2010 – 4 Nov 2024 —  Growth came in three waves (2010–15, 2016–21, 2023–24), with pauses of 9 to 22 months between new highs. —  The 2021–22 correction took 37.6% off the peak, the deepest drawdown in the sample. —  The stock more than doubled from 2019 to 2021, then needed until June 2023 to regain the 2021 peak.",
+      "images": [
+        {
+          "path": "runs\\review\\stock-analysis-scorer-v02-20261212\\doubao-media\\slide-01-image-1.png",
+          "package_part": "ppt/media/image1.png",
+          "sha256": "b92c21971193a7f37029165c8aee5a962c146e03e3126df31173f119e3bb2e1c",
+          "bytes": 90318
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "package_part": "ppt/slides/slide2.xml",
+      "title": "TREND STRUCTURE The Long Uptrend Is Losing Momentum The 50-day average slipped below the 200-day on 1 November 2024 by 0.03%, and price now sits 3.0% under its 200-day line. Source: stock_data.csv. Moving averages of the closing price; 50- and 200-session windows.",
+      "text": "TREND STRUCTURE The Long Uptrend Is Losing Momentum The 50-day average slipped below the 200-day on 1 November 2024 by 0.03%, and price now sits 3.0% under its 200-day line. Source: stock_data.csv. Moving averages of the closing price; 50- and 200-session windows. 2 / 5 −3.0% Close versus 200-day average at 4 Nov 2024 —  Bullish alignment held for 19 months from March 2023 before that final-session crossover. —  The signal lags: the March 2022 bearish cross came four months after the peak, with 16% already lost. —  Treat the 200-day line as a trend reference for the board, not as a trading trigger.",
+      "images": [
+        {
+          "path": "runs\\review\\stock-analysis-scorer-v02-20261212\\doubao-media\\slide-02-image-1.png",
+          "package_part": "ppt/media/image2.png",
+          "sha256": "aaeaee6bd3d0d097a518257c00a29bfffd86d87c537a354841b244e7db73e0d2",
+          "bytes": 124106
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "package_part": "ppt/slides/slide3.xml",
+      "title": "CROSS-ASSET BEHAVIOUR Price and Volume Move in Opposite Directions The strongest relationship in the data is negative: as the share price climbed, daily turnover shrank (−0.37). Source: stock_data.csv. Pearson correlation on 3,735 sessions; returns from dividend-adjusted closes.",
+      "text": "CROSS-ASSET BEHAVIOUR Price and Volume Move in Opposite Directions The strongest relationship in the data is negative: as the share price climbed, daily turnover shrank (−0.37). Source: stock_data.csv. Pearson correlation on 3,735 sessions; returns from dividend-adjusted closes. 3 / 5 −0.37 Correlation between closing price and daily volume —  Average volume fell from 63M shares a day in 2010 to 20M in 2024, so part of the link is structural. —  Returns show almost no correlation with the price level (+0.01); direction is not a function of where the stock trades. —  Volume and returns are mildly negative (−0.07): heavy sessions lean towards sell-offs, a liquidity point for large orders.",
+      "images": [
+        {
+          "path": "runs\\review\\stock-analysis-scorer-v02-20261212\\doubao-media\\slide-03-image-1.png",
+          "package_part": "ppt/media/image3.png",
+          "sha256": "0c902ab7e947224f6d003c3492e97810588ea62cff1f5a9f35b80bc6a4aea16b",
+          "bytes": 67180
+        }
+      ]
+    },
+    {
+      "position": 4,
+      "package_part": "ppt/slides/slide4.xml",
+      "title": "RISK PROFILE Returns Are Symmetric but Fat-Tailed A typical day moves 1.6%, but one session in twenty loses more than 2.4% — and the worst day in the record fell 14.7%. Source: stock_data.csv. Daily close-to-close returns on dividend-adjusted prices, 3,734 observations.",
+      "text": "RISK PROFILE Returns Are Symmetric but Fat-Tailed A typical day moves 1.6%, but one session in twenty loses more than 2.4% — and the worst day in the record fell 14.7%. Source: stock_data.csv. Daily close-to-close returns on dividend-adjusted prices, 3,734 observations. 4 / 5 −2.4% 5th-percentile daily return (one day in twenty) —  One percent of sessions lost more than 4.1%; gains of the same size were equally rare. —  Excess kurtosis of 7.7 means extremes arrive far more often than a normal distribution would suggest. —  March 2020 produced both the best day (+14.2%) and the worst (−14.7%) in the series.",
+      "images": [
+        {
+          "path": "runs\\review\\stock-analysis-scorer-v02-20261212\\doubao-media\\slide-04-image-1.png",
+          "package_part": "ppt/media/image4.png",
+          "sha256": "630113fa12e5ba812912695f15276e459cba6025094aa0c15054ae05cd254231",
+          "bytes": 92823
+        }
+      ]
+    },
+    {
+      "position": 5,
+      "package_part": "ppt/slides/slide5.xml",
+      "title": "LIQUIDITY Turnover Is Right-Skewed Around a 30M Median The 36.3M mean is 20% above the 30.4M median, because a small set of early-year sessions carried exceptional volume. Source: stock_data.csv. Daily share volume, 3,735 sessions; sessions above 104M are off-scale.",
+      "text": "LIQUIDITY Turnover Is Right-Skewed Around a 30M Median The 36.3M mean is 20% above the 30.4M median, because a small set of early-year sessions carried exceptional volume. Source: stock_data.csv. Daily share volume, 3,735 sessions; sessions above 104M are off-scale. 5 / 5 30.4M Median daily volume versus a 36.3M mean —  Half of all sessions traded between 22.8M and 44.4M shares. —  52 sessions exceeded 100M shares and every one of them fell before 2019; 2024 averaged 20M. —  For position sizing and exit planning, use the 25th percentile (22.8M) as the working assumption.",
+      "images": [
+        {
+          "path": "runs\\review\\stock-analysis-scorer-v02-20261212\\doubao-media\\slide-05-image-1.png",
+          "package_part": "ppt/media/image5.png",
+          "sha256": "24a0430c5a284310e5d74adc81e627221fe3efcaac1a86702b4318ab2e5baae4",
+          "bytes": 71306
+        }
+      ]
+    }
+  ]
+}

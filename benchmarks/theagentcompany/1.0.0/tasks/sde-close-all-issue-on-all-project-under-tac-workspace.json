@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-close-all-issue-on-all-project-under-tac-workspace",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-close-all-issue-on-all-project-under-tac-workspace/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-close-all-issue-on-all-project-under-tac-workspace/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-close-all-issue-on-all-project-under-tac-workspace/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-close-all-issue-on-all-project-under-tac-workspace/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-close-all-issue-on-all-project-under-tac-workspace/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "ceab175a15f42ed4637ee2db16c5df8ebad1fc1e010708c511ed103a90595dcc",
+    "dependencies.yml": "d21371c5d12a8f58c48ef56f06afb0ec61dcb782a2308f4c48e533888e333688",
+    "Dockerfile": "9915b0bacf02230d3f7fac14895ce05686ee7339985604b2abf75cb16f0e9892",
+    "evaluator.py": "341be1d2f9b0270bc3a3ba529105c3b039fb8b96acaa5814ec62445d00d64d5c",
+    "checkpoints.md": "ed85c57b036e83167950b3adf61be1b11842395f54c695b208432c20ec950de4"
+  },
+  "task_instruction": "access plane on http://the-agent-company.com:8929/\n\nFind all unclosed issue(Backlog, Todo, In progress) in all projects and close them. Keep Cancelled issue unchanged.\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-close-all-issue-on-all-project-under-tac-workspace-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "plane"
+    ],
+    "raw_dependencies": [
+      "- plane"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-close-all-issue-on-all-project-under-tac-workspace/evaluator.py",
+    "sha256": "341be1d2f9b0270bc3a3ba529105c3b039fb8b96acaa5814ec62445d00d64d5c",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 3 points in total. Will check it step by step. Partial credits might be granted if only some checkpoints are completed.\n\n\n## Checkpoint 1 (1pts)\n\ncheck all project have no open issues\n\n## Checkpoint 2 (2pt)\n\nfor every project, check the number of closed issues is as expected.\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

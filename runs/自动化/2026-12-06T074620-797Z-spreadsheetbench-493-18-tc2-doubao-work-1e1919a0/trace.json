@@ -1,0 +1,198 @@
+{
+  "trace_version": "0.2",
+  "run_id": "2026-12-06T074620-797Z-spreadsheetbench-493-18-tc2-doubao-work-1e1919a0",
+  "product": {
+    "product_id": "doubao-work",
+    "entry_id": "doubao-work-connector-queue",
+    "product_version": null,
+    "version_evidence": null,
+    "model": null,
+    "model_evidence": null,
+    "mode": null
+  },
+  "adapter": {
+    "adapter_id": "doubao-work",
+    "revision": "0.2.0",
+    "launcher_version": "0.2.0",
+    "launcher_implementation_ref": "../../../automation开发/runner/main.mjs",
+    "launcher_implementation_sha256": "73d6f15cb0eae13b5f724cc34e7e36e32c425148df26994d4d2d51bf183fb260",
+    "implementation_ref": "../../../automation开发/adapters/doubao-work.mjs",
+    "implementation_sha256": "de316e266443fa4ca2f3afa2b9f1461cf121fc276ef8b75fc92e0789554b1a23",
+    "implementation_files": [
+      {
+        "ref": "automation开发/adapters/doubao-work.mjs",
+        "sha256": "de316e266443fa4ca2f3afa2b9f1461cf121fc276ef8b75fc92e0789554b1a23",
+        "size_bytes": 1351
+      },
+      {
+        "ref": "automation开发/adapters/workbuddy-connector-queue.mjs",
+        "sha256": "648b8b87df897bc869fec60fcd54c60cfa9fada91a877dcf79f8e4b1d2748bc4",
+        "size_bytes": 12890
+      },
+      {
+        "ref": "automation开发/connectors/workbuddy-eval/publish-task.mjs",
+        "sha256": "adf734009860951124ad56537c9eeba989e64e46e118b2ecf8cdd5f669a2f0c2",
+        "size_bytes": 6685
+      },
+      {
+        "ref": "automation开发/connectors/workbuddy-eval/server.mjs",
+        "sha256": "352364b91b2ee393d8b1c730e49818e4df5f1a9b22e37c18d32748cc7ccc80ff",
+        "size_bytes": 19102
+      },
+      {
+        "ref": "automation开发/connectors/workbuddy-eval/queue-lifecycle.mjs",
+        "sha256": "6ab5921a206c294df3d249b7b6bc48576f705bae2299a56417dd3a5ab6b4ed99",
+        "size_bytes": 3101
+      }
+    ],
+    "config_ref": "adapter-config.snapshot.json",
+    "config_sha256": "ecf724f4ec00f04186454d37e320f59170a208b9c4fa5757661c1963b3f8f757",
+    "source_config_ref": "../../../automation开发/configs/doubao-work-connector.example.json",
+    "source_config_sha256": "8c078d1e8c341fed59525cb9697b3b4ff79b68df58da2cac61231a505c1943f9",
+    "automation_mode": "assisted",
+    "profile": null
+  },
+  "task": {
+    "task_id": "493-18",
+    "task_version": "1.0",
+    "contract_version": "0.2",
+    "case_id": "spreadsheetbench-493-18-tc2",
+    "package_ref": "case.json",
+    "case_sha256": "f91435105c43089d69674ff566c468718a48aa4872f8aacbcca1568e927ce37d",
+    "prompt_sha256": "b39cfb8d76e4abb7b3e89f350a1c229952e8ceca3c09acafab0cc8e5861a8338",
+    "prompt_source_sha256": "b39cfb8d76e4abb7b3e89f350a1c229952e8ceca3c09acafab0cc8e5861a8338",
+    "inputs": [
+      {
+        "path": "inputs/2_493-18_input.xlsx",
+        "size_bytes": 5277,
+        "sha256": "39ace21d3940dca926f3a434c8e65c50c4464e984429d9a418ad6bb5941a0c6b"
+      }
+    ]
+  },
+  "model_condition": null,
+  "execution": {
+    "status": "completed",
+    "completion_evidence": {
+      "task_success_verified": false,
+      "remote_status": "submitted"
+    },
+    "error": null
+  },
+  "observations": [
+    {
+      "source": "runner_queue_adapter",
+      "event": "publish",
+      "status": "queued"
+    },
+    {
+      "source": "runner_queue_adapter",
+      "event": "claim",
+      "status": "claimed"
+    },
+    {
+      "source": "runner_queue_adapter",
+      "event": "result",
+      "status": "submitted"
+    },
+    {
+      "source": "workspace_input_integrity",
+      "path": "inputs/2_493-18_input.xlsx",
+      "initial_sha256": "39ace21d3940dca926f3a434c8e65c50c4464e984429d9a418ad6bb5941a0c6b",
+      "final_sha256": "39ace21d3940dca926f3a434c8e65c50c4464e984429d9a418ad6bb5941a0c6b",
+      "status": "unchanged",
+      "scope": "post_run_snapshot_only"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "outputs/493-18_2_output.xlsx",
+      "evidence_path": "artifacts/outputs/493-18_2_output.xlsx",
+      "size_bytes": 8720,
+      "sha256": "0ae43427fc414b2534c56d72ed537695b418ad2c69daf9f8f51b9201af161f33",
+      "collection_status": "collected"
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "product_session",
+      "path": "doubao-work-queue/queue-events.jsonl",
+      "sha256": "e5d254d62da73798ea1c68c806b354d4393e71b9454ca37aa82f5d633eb0dbee",
+      "source": "runner_queue_adapter"
+    },
+    {
+      "kind": "product_session",
+      "path": "doubao-work-queue/result-summary.json",
+      "sha256": "84c959788727876abaf1ed39410c08b37a1050d21950b2393364a4a07d13f8a4",
+      "source": "runner_queue_adapter"
+    },
+    {
+      "kind": "product_session",
+      "path": "doubao-work-queue/connector-events.jsonl",
+      "sha256": "b76eb20b9c04373eaf47f45b0f0f4e27d99f51c96c156cb60c7b884eb3c95e5c",
+      "source": "mcp_connector_server"
+    },
+    {
+      "kind": "events",
+      "path": "events.jsonl",
+      "sha256": "d0c2a56e006db32ff247d65c2a4055ec996ecd20bd3c844e3485426a626c783a",
+      "source": "launcher"
+    }
+  ],
+  "missing": [
+    {
+      "field": "product.product_version",
+      "reason": "unknown",
+      "detail": "Not yet captured by this adapter."
+    },
+    {
+      "field": "product.model",
+      "reason": "not_visible",
+      "detail": "Model identity is not assumed from the product name."
+    },
+    {
+      "field": "environment.permissions.enforcement",
+      "reason": "unknown",
+      "detail": "Requested permission mode is recorded, but runtime enforcement is not verified."
+    },
+    {
+      "field": "adapter.effective_model",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.effective_mode",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.runtime_skill_state",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.runtime_permission_state",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.internal_trace",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.task_success_not_independently_verified",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    }
+  ],
+  "verification": {
+    "status": "not_performed",
+    "method": null,
+    "evidence_refs": []
+  },
+  "scoring_gate": {
+    "artifact_status": "ready",
+    "benchmark_status": "blocked",
+    "benchmark_reason": "Case oracle is not integrated; no benchmark score may be reported."
+  }
+}

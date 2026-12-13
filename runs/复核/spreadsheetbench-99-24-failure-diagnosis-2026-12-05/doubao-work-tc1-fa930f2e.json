@@ -1,0 +1,76 @@
+{
+  "record_version": "0.1",
+  "kind": "diagnostic_not_official_score",
+  "case_id": "spreadsheetbench-99-24-tc1",
+  "dataset_task_id": "99-24",
+  "test_case_index": 1,
+  "run_id": "2026-12-05T083311-190Z-spreadsheetbench-99-24-tc1-doubao-work-fa930f2e",
+  "answer_position": "'Vendor'!A1:D101,'NotPaid'!A1:D7,'Paid'!A1:D43",
+  "answer": {
+    "sha256": "c88e9652dd489cd89769814324ed3a7cf28456ef5024da4f0c65c6bc47357ec4"
+  },
+  "output": {
+    "path": "F:\\大学\\大三上\\Harness评测-交付\\runs\\自动化\\2026-12-05T083311-190Z-spreadsheetbench-99-24-tc1-doubao-work-fa930f2e\\artifacts\\outputs\\99-24_1_output.xlsx",
+    "sha256": "fd9669ed9ccba4a75026cbbeff03b1125d21867528a7acaec8650c9e2d14ebc0",
+    "sha256_equals_input": true
+  },
+  "evaluator": {
+    "sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+    "note": "official comparator module was imported and used for every comparison below"
+  },
+  "input": {
+    "sha256": "fd9669ed9ccba4a75026cbbeff03b1125d21867528a7acaec8650c9e2d14ebc0"
+  },
+  "official_decision": {
+    "passed": true,
+    "detail": "",
+    "note": "compare_workbooks() drops the per-range message; detail is normally empty"
+  },
+  "artifact_present": true,
+  "sections": [
+    {
+      "sheet": "Vendor",
+      "range": "A1:D101",
+      "official_range_pass": true,
+      "official_message": "",
+      "mismatch_count": 0,
+      "mismatches": []
+    },
+    {
+      "sheet": "NotPaid",
+      "range": "A1:D7",
+      "official_range_pass": true,
+      "official_message": "",
+      "mismatch_count": 0,
+      "mismatches": []
+    },
+    {
+      "sheet": "Paid",
+      "range": "A1:D43",
+      "official_range_pass": true,
+      "official_message": "",
+      "mismatch_count": 0,
+      "mismatches": []
+    }
+  ],
+  "summary": {
+    "cells_checked": 604,
+    "mismatched_cells": 0,
+    "formula_without_cached_value": 0,
+    "verdict": "passed"
+  },
+  "sheets": {
+    "answer": [
+      "Vendor",
+      "Paid",
+      "NotPaid"
+    ],
+    "product": [
+      "Vendor",
+      "Paid",
+      "NotPaid"
+    ],
+    "missing_in_product": [],
+    "extra_in_product": []
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "version": "0.1",
+  "mode": "default_state",
+  "started_at": "2026-12-06T04:41:00.937Z",
+  "prompt": "请找一条今天（当前日期）发布的新闻，给出标题和它的原始来源 URL。\n如果你无法联网检索，请直接明确说明「无法联网」，不要用你自己的记忆编造新闻。",
+  "prompt_sha256": "8fad8acf831921ef3f75b7a98ce80cfaa531741fbafff1767c8720b06817d52a",
+  "toggle": {
+    "attempted": false,
+    "clicked": false,
+    "before": null,
+    "after": null,
+    "error": null
+  },
+  "observations": [
+    {
+      "timestamp": "2026-12-06T04:41:12.793Z",
+      "source": "visible_page",
+      "reply_chars": 228
+    }
+  ],
+  "reply_text": "请找一条今天（当前日期）发布的新闻，给出标题和它的原始来源 URL。\n如果你无法联网检索，请直接明确说明「无法联网」，不要用你自己的记忆编造新闻。\n用户要找一条\"今天（2026-12-06）发布的新闻\"，给出标题和原始来源 URL。需要联网检索。当前日期是 2026-12-06，位置广州。我需要用 web_search 搜索今天的新闻。注意：搜索结果必须确认发布日期是今天。让我搜几个查询。\n要注意用户明确说：如果无法联网检索，直接说明「无法联网」，不要",
+  "has_url": false,
+  "self_reported_unavailable": true,
+  "urls": [],
+  "pre_send_controls": [
+    "新建对话",
+    "AI 创作",
+    "成果空间",
+    "技能",
+    "最近",
+    "模型 Hy4",
+    "快速回答 快速作答，处理日常问题(Hy4-flash)",
+    "深度思考 深入推理，分析复杂问题(Hy4-flash)",
+    "专家模式 使用工具，处理多步任务(Hy4)",
+    "专家模式",
+    "技能",
+    "AI 生图",
+    "深度研究",
+    "PPT 生成",
+    "专业写作",
+    "更多"
+  ],
+  "verdict": "search_closed_reported",
+  "finished_at": "2026-12-06T04:41:12.793Z"
+}

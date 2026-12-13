@@ -1,0 +1,286 @@
+{
+  "record_version": "0.1",
+  "kind": "diagnostic_not_official_score",
+  "case_id": "spreadsheetbench-188-39-tc1",
+  "dataset_task_id": "188-39",
+  "test_case_index": 1,
+  "run_id": null,
+  "answer_position": "'result'!B2:D12",
+  "answer": {
+    "sha256": "54ee0c87f74b69b7fac2ac768c36b781d87a13a5affe9a7f94acb37a9b8f9a1a"
+  },
+  "output": {
+    "path": "F:\\大学\\大三上\\Harness评测-交付\\.cache\\spreadsheetbench\\e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2\\sample_data_200\\spreadsheet\\188-39\\1_188-39_input.xlsx",
+    "sha256": "37d9282f761b8c2ad6239d78fdf54e82394e3e291e4c3b9a2fb27e3eb28fd45e"
+  },
+  "evaluator": {
+    "sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+    "note": "official comparator module was imported and used for every comparison below"
+  },
+  "official_decision": {
+    "passed": false,
+    "detail": "",
+    "note": "compare_workbooks() drops the per-range message; detail is normally empty"
+  },
+  "artifact_present": true,
+  "sections": [
+    {
+      "sheet": "result",
+      "range": "B2:D12",
+      "official_range_pass": false,
+      "official_message": "Value difference at cell B2: ws_gt has N/A,                    ws_proc has None",
+      "mismatch_count": 33,
+      "mismatches": [
+        {
+          "cell": "B2",
+          "answer_value": "'N/A'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "B3",
+          "answer_value": "'Branch Manager'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "B4",
+          "answer_value": "'Branch Credit Manager'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "B5",
+          "answer_value": "'N/A'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "B6",
+          "answer_value": "'N/A'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "B7",
+          "answer_value": "'Branch Manager'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "B8",
+          "answer_value": "'Branch Manager'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "B9",
+          "answer_value": "'N/A'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "B10",
+          "answer_value": "'Branch Credit Manager'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "B11",
+          "answer_value": "'N/A'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "B12",
+          "answer_value": "'Branch Credit Manager'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "C2",
+          "answer_value": "'N/A'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "C3",
+          "answer_value": "7768825777",
+          "product_value": "None",
+          "answer_type": "int",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "C4",
+          "answer_value": "9592887766",
+          "product_value": "None",
+          "answer_type": "int",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "C5",
+          "answer_value": "'N/A'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "C6",
+          "answer_value": "'N/A'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "C7",
+          "answer_value": "9999143233",
+          "product_value": "None",
+          "answer_type": "int",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "C8",
+          "answer_value": "9425493385",
+          "product_value": "None",
+          "answer_type": "int",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "C9",
+          "answer_value": "'N/A'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "C10",
+          "answer_value": "9845267900",
+          "product_value": "None",
+          "answer_type": "int",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "C11",
+          "answer_value": "'N/A'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "C12",
+          "answer_value": "7522944799",
+          "product_value": "None",
+          "answer_type": "int",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "D2",
+          "answer_value": "'N/A'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "D3",
+          "answer_value": "'vidhyan@gmail.com'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "D4",
+          "answer_value": "'priyapatil.k@gmail.com'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "D5",
+          "answer_value": "'N/A'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "D6",
+          "answer_value": "'N/A'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "D7",
+          "answer_value": "'vivekgovekar1@gmail.com'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "D8",
+          "answer_value": "'nagarajup@yahoo.com'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "D9",
+          "answer_value": "'N/A'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "D10",
+          "answer_value": "'krishnap@gmail.com'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "D11",
+          "answer_value": "'N/A'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "D12",
+          "answer_value": "'harigu.p@gmail.com'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cells_checked": 33,
+    "mismatched_cells": 33,
+    "formula_without_cached_value": 0,
+    "verdict": "answer_values_differ"
+  },
+  "sheets": {
+    "answer": [
+      "main sheet",
+      "result"
+    ],
+    "product": [
+      "main sheet",
+      "result"
+    ],
+    "missing_in_product": [],
+    "extra_in_product": []
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "trace_version": "0.2",
+  "run_id": "2026-12-05T102742-169Z-spreadsheetbench-99-24-yuanbao-tc3-yuanbao-web-3641262f",
+  "product": {
+    "product_id": "yuanbao-web",
+    "entry_id": "yuanbao-web-playwright",
+    "product_version": null,
+    "version_evidence": null,
+    "model": null,
+    "model_evidence": null,
+    "mode": null
+  },
+  "adapter": {
+    "adapter_id": "yuanbao-web",
+    "revision": "0.2.0",
+    "launcher_version": "0.2.0",
+    "launcher_implementation_ref": "../../../automation开发/runner/main.mjs",
+    "launcher_implementation_sha256": "7e0ae227f2a6140c3425f08722e492287325a460316af5a393e4c4559846724d",
+    "implementation_ref": "../../../automation开发/adapters/yuanbao-web.mjs",
+    "implementation_sha256": "6bb53dcfb826126a4e1385499a2c3fa06bdd51bb57e8fd07b0583cd74ffbcf04",
+    "implementation_files": [
+      {
+        "ref": "automation开发/adapters/yuanbao-web.mjs",
+        "sha256": "6bb53dcfb826126a4e1385499a2c3fa06bdd51bb57e8fd07b0583cd74ffbcf04",
+        "size_bytes": 39094
+      }
+    ],
+    "config_ref": "adapter-config.snapshot.json",
+    "config_sha256": "157f7aee1dae7d9fad070f048bd078805aedacd0b75885f2f3828bdc0a103a1b",
+    "source_config_ref": "../../../automation开发/configs/yuanbao-web-experimental.example.json",
+    "source_config_sha256": "ec96d7d55b8bb19fb67c3f1fc5fc6dfae71975e10cc0affca3a1bfb8762189b7",
+    "automation_mode": "assisted",
+    "profile": null
+  },
+  "task": {
+    "task_id": "99-24",
+    "task_version": "yuanbao-adapted-2026-12-05-v1",
+    "contract_version": "0.2",
+    "case_id": "spreadsheetbench-99-24-yuanbao-tc3",
+    "package_ref": "case.json",
+    "case_sha256": "8e368cac737be3886a82dd04b478f18bacdce47feac94de70dafd72f4804eb8b",
+    "prompt_sha256": "f8bf9ad1db967da625098cdbfe6693845887bc15a9fcf87674611dea1ce6ac20",
+    "prompt_source_sha256": "f8bf9ad1db967da625098cdbfe6693845887bc15a9fcf87674611dea1ce6ac20",
+    "inputs": [
+      {
+        "path": "inputs/3_99-24_input.xlsx",
+        "size_bytes": 11590,
+        "sha256": "2c781912b16d45488a7cd4647bb43bc641633d3581c63989a64d80b2d0202645"
+      }
+    ]
+  },
+  "model_condition": null,
+  "execution": {
+    "status": "timed_out",
+    "completion_evidence": {
+      "task_success_verified": false
+    },
+    "error": {
+      "code": "session_timeout",
+      "phase": "execute"
+    }
+  },
+  "observations": [],
+  "artifacts": [
+    {
+      "path": "outputs/99-24_3_output.xlsx",
+      "evidence_path": "artifacts/outputs/99-24_3_output.xlsx",
+      "size_bytes": null,
+      "sha256": null,
+      "collection_status": "not_collected"
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "events",
+      "path": "events.jsonl",
+      "sha256": "daf74c31970b33ba55cdd66d7bb2ec2ea6712f2cc5ae9c89ee7e0eec1c364207",
+      "source": "launcher"
+    }
+  ],
+  "missing": [
+    {
+      "field": "product.product_version",
+      "reason": "unknown",
+      "detail": "Not yet captured by this adapter."
+    },
+    {
+      "field": "product.model",
+      "reason": "not_visible",
+      "detail": "Model identity is not assumed from the product name."
+    },
+    {
+      "field": "environment.permissions.enforcement",
+      "reason": "unknown",
+      "detail": "Requested permission mode is recorded, but runtime enforcement is not verified."
+    },
+    {
+      "field": "artifact:outputs/99-24_3_output.xlsx",
+      "reason": "not_collected",
+      "detail": "Session timed out; artifact collection was skipped to avoid racing an unresponsive adapter."
+    }
+  ],
+  "verification": {
+    "status": "not_performed",
+    "method": null,
+    "evidence_refs": []
+  },
+  "scoring_gate": {
+    "artifact_status": "blocked",
+    "benchmark_status": "blocked",
+    "benchmark_reason": "Case oracle is not integrated; no benchmark score may be reported."
+  }
+}

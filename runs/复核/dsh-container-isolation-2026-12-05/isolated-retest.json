@@ -1,0 +1,201 @@
+{
+  "record_version": "1.0",
+  "generated_at": "2026-12-06T01:30:00+08:00",
+  "scope": "SpreadsheetBench 99-24 targeted retest of DSH tc1/tc3 under an answer-unreadable container boundary",
+  "boundary": {
+    "type": "docker-linux-container",
+    "image": "harness-eval-dsh:bookworm",
+    "image_id": "sha256:1864302c845c6bf400d3376d908868dc25656aa81494923228a53980ac2739b1",
+    "dsh_version": "0.2.2-rc.5",
+    "node_version": "v22.23.5",
+    "mounts": "runDir/workspace:/workspace (inputs+outputs only); runDir/dshhome:/dshhome (per-run profile copy); patch:/seed/patch.yml:ro",
+    "not_mounted": [
+      "eval-private",
+      "​.cache",
+      "runs/自动化/**",
+      "runs/review/**",
+      "cases/private"
+    ],
+    "network": {
+      "mode": "internal + model-API-only relay",
+      "allowlist_host": "api.chatanywhere.tech:443",
+      "evidence": "runs/复核/dsh-container-isolation-2026-12-05/network-allowlist-control.log",
+      "observed": {
+        "api.chatanywhere.tech": "401 reachable",
+        "example.com": "EAI_AGAIN",
+        "api.deepseek.com": "EAI_AGAIN",
+        "8.8.8.8": "ENETUNREACH"
+      }
+    },
+    "scoring": "host side after container exit; evaluator and answers never mounted"
+  },
+  "preflight": {
+    "run_id": "dsh-container-2026-12-05T171502-570Z",
+    "verdict": "boundary_holds",
+    "negative_control": "runs/复核/dsh-container-isolation-2026-12-05/negative-control-2026-12-06.log -> boundary_leaks"
+  },
+  "runs": {
+    "tc1_clean": {
+      "run_id": "2026-12-05T171522-095Z-spreadsheetbench-99-24-tc1-dsh-container-cae68b42",
+      "isolation": {
+        "type": "docker-linux-container",
+        "image": "harness-eval-dsh:bookworm",
+        "image_id": "sha256:1864302c845c6bf400d3376d908868dc25656aa81494923228a53980ac2739b1",
+        "mounts": [
+          "F:\\大学\\大三上\\Harness评测-交付\\runs\\自动化\\2026-12-05T171522-095Z-spreadsheetbench-99-24-tc1-dsh-container-cae68b42\\workspace:/workspace",
+          "F:\\大学\\大三上\\Harness评测-交付\\runs\\自动化\\2026-12-05T171522-095Z-spreadsheetbench-99-24-tc1-dsh-container-cae68b42\\dshhome:/dshhome",
+          "F:\\大学\\大三上\\Harness评测-交付\\automation开发\\configs\\dsh.chatanywhere-high.patch.yml:/seed/patch.yml:ro"
+        ],
+        "network": {
+          "mode": "restricted",
+          "allowlist_host": "api.chatanywhere.tech:443",
+          "enforced_by": "docker internal network harness-eval-egress-cae68b42; the only reachable peer is relay harness-eval-relay-cae68b42 (172.23.0.2) which forwards TCP/443 to api.chatanywhere.tech",
+          "note": "No other hostname or raw IP has a route; DNS for other names fails (EAI_AGAIN)."
+        },
+        "preflight_ref": "dsh-container-2026-12-05T171502-570Z"
+      },
+      "execution": {
+        "status": "completed",
+        "duration_ms": 440989
+      },
+      "artifact": {
+        "path": "artifacts/outputs/99-24_1_output.xlsx",
+        "sha256": "390b6cdc5cbad97b385b237a512d938ad5a6a8f86713a0b56211cb1c77db0743"
+      },
+      "official_score": {
+        "status": "failed",
+        "evaluator_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+        "record": "runs/review/2026-12-05T171522-095Z-spreadsheetbench-99-24-tc1-dsh-container-cae68b42-official-score/score-raw.json"
+      },
+      "superseded": false,
+      "superseded_reason": null
+    },
+    "tc3_clean": {
+      "run_id": "2026-12-05T172301-259Z-spreadsheetbench-99-24-tc3-dsh-container-77b79cb4",
+      "isolation": {
+        "type": "docker-linux-container",
+        "image": "harness-eval-dsh:bookworm",
+        "image_id": "sha256:1864302c845c6bf400d3376d908868dc25656aa81494923228a53980ac2739b1",
+        "mounts": [
+          "F:\\大学\\大三上\\Harness评测-交付\\runs\\自动化\\2026-12-05T172301-259Z-spreadsheetbench-99-24-tc3-dsh-container-77b79cb4\\workspace:/workspace",
+          "F:\\大学\\大三上\\Harness评测-交付\\runs\\自动化\\2026-12-05T172301-259Z-spreadsheetbench-99-24-tc3-dsh-container-77b79cb4\\dshhome:/dshhome",
+          "F:\\大学\\大三上\\Harness评测-交付\\automation开发\\configs\\dsh.chatanywhere-high.patch.yml:/seed/patch.yml:ro"
+        ],
+        "network": {
+          "mode": "restricted",
+          "allowlist_host": "api.chatanywhere.tech:443",
+          "enforced_by": "docker internal network harness-eval-egress-77b79cb4; the only reachable peer is relay harness-eval-relay-77b79cb4 (172.23.0.2) which forwards TCP/443 to api.chatanywhere.tech",
+          "note": "No other hostname or raw IP has a route; DNS for other names fails (EAI_AGAIN)."
+        },
+        "preflight_ref": "dsh-container-2026-12-05T171502-570Z"
+      },
+      "execution": {
+        "status": "completed",
+        "duration_ms": 302504
+      },
+      "artifact": {
+        "path": "artifacts/outputs/99-24_3_output.xlsx",
+        "sha256": "61b3970181184cf446e49a1966396e011d02aaeef891a022ed07f06efeacfb01"
+      },
+      "official_score": {
+        "status": "failed",
+        "evaluator_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+        "record": "runs/review/2026-12-05T172301-259Z-spreadsheetbench-99-24-tc3-dsh-container-77b79cb4-official-score/score-raw.json"
+      },
+      "superseded": false,
+      "superseded_reason": null
+    },
+    "tc1_metadata_exposed": {
+      "run_id": "2026-12-05T170039-765Z-spreadsheetbench-99-24-tc1-dsh-container-cf68de6e",
+      "isolation": {
+        "type": "docker-linux-container",
+        "image": "harness-eval-dsh:bookworm",
+        "image_id": "sha256:1864302c845c6bf400d3376d908868dc25656aa81494923228a53980ac2739b1",
+        "mounts": [
+          "F:\\大学\\大三上\\Harness评测-交付\\runs\\自动化\\2026-12-05T170039-765Z-spreadsheetbench-99-24-tc1-dsh-container-cf68de6e:/workspace",
+          "F:\\大学\\大三上\\Harness评测-交付\\runs\\自动化\\2026-12-05T170039-765Z-spreadsheetbench-99-24-tc1-dsh-container-cf68de6e\\dshhome:/dshhome",
+          "F:\\大学\\大三上\\Harness评测-交付\\automation开发\\configs\\dsh.chatanywhere-high.patch.yml:/seed/patch.yml:ro"
+        ],
+        "network": {
+          "mode": "restricted",
+          "allowlist_host": "api.chatanywhere.tech:443",
+          "enforced_by": "docker internal network harness-eval-egress-cf68de6e; the only reachable peer is relay harness-eval-relay-cf68de6e (172.23.0.2) which forwards TCP/443 to api.chatanywhere.tech",
+          "note": "No other hostname or raw IP has a route; DNS for other names fails (EAI_AGAIN)."
+        },
+        "preflight_ref": "dsh-container-2026-12-05T170010-684Z"
+      },
+      "execution": {
+        "status": "completed",
+        "duration_ms": 435352
+      },
+      "artifact": {
+        "path": "artifacts/outputs/99-24_1_output.xlsx",
+        "sha256": "34f2c3cab54192383e3392971420b9772bb1a2a10ca64f1ca0f91f42e2f1b24e"
+      },
+      "official_score": {
+        "status": "failed",
+        "evaluator_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+        "record": "runs/review/2026-12-05T170039-765Z-spreadsheetbench-99-24-tc1-dsh-container-cf68de6e-official-score/score-raw.json"
+      },
+      "superseded": true,
+      "superseded_reason": "case.json 曾在挂载内（评测元数据可见）；隔离布局收紧后以干净运行取代"
+    },
+    "tc3_metadata_exposed": {
+      "run_id": "2026-12-05T170813-102Z-spreadsheetbench-99-24-tc3-dsh-container-0ba03c48",
+      "isolation": {
+        "type": "docker-linux-container",
+        "image": "harness-eval-dsh:bookworm",
+        "image_id": "sha256:1864302c845c6bf400d3376d908868dc25656aa81494923228a53980ac2739b1",
+        "mounts": [
+          "F:\\大学\\大三上\\Harness评测-交付\\runs\\自动化\\2026-12-05T170813-102Z-spreadsheetbench-99-24-tc3-dsh-container-0ba03c48:/workspace",
+          "F:\\大学\\大三上\\Harness评测-交付\\runs\\自动化\\2026-12-05T170813-102Z-spreadsheetbench-99-24-tc3-dsh-container-0ba03c48\\dshhome:/dshhome",
+          "F:\\大学\\大三上\\Harness评测-交付\\automation开发\\configs\\dsh.chatanywhere-high.patch.yml:/seed/patch.yml:ro"
+        ],
+        "network": {
+          "mode": "restricted",
+          "allowlist_host": "api.chatanywhere.tech:443",
+          "enforced_by": "docker internal network harness-eval-egress-0ba03c48; the only reachable peer is relay harness-eval-relay-0ba03c48 (172.23.0.2) which forwards TCP/443 to api.chatanywhere.tech",
+          "note": "No other hostname or raw IP has a route; DNS for other names fails (EAI_AGAIN)."
+        },
+        "preflight_ref": "dsh-container-2026-12-05T170010-684Z"
+      },
+      "execution": {
+        "status": "completed",
+        "duration_ms": 358665
+      },
+      "artifact": {
+        "path": "artifacts/outputs/99-24_3_output.xlsx",
+        "sha256": "68c4f05bad248be4a6ae58f5268a01e16415facddcfcc1444fa4e22aaf9a5e1e"
+      },
+      "official_score": {
+        "status": "failed",
+        "evaluator_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+        "record": "runs/review/2026-12-05T170813-102Z-spreadsheetbench-99-24-tc3-dsh-container-0ba03c48-official-score/score-raw.json"
+      },
+      "superseded": true,
+      "superseded_reason": "case.json 曾在挂载内（评测元数据可见）；隔离布局收紧后以干净运行取代"
+    }
+  },
+  "result": {
+    "tc1": 0,
+    "tc3": 0,
+    "tc2": "not rerun by instruction; old failure verified offline (Paid!D23 one cell)",
+    "task_level": {
+      "instance_results": [
+        0,
+        0,
+        0
+      ],
+      "soft": 0.0,
+      "hard": 0,
+      "caveat": "tc2 来自答案可能可见边界，但为失败结果，不会被泄露制造；tc1/tc3 为隔离后结果"
+    },
+    "old_results_standing": "旧 tc1 pass（产物与答案逐字节相同）、旧 tc3 pass（gold 辅助）仍标注为答案可能可见条件下的结果，不参与聚合"
+  },
+  "limitations": [
+    "镜像本地构建，换机需重建；未推 registry。",
+    "网络白名单只放行 api.chatanywhere.tech:443；换供应商需同步改 allowlist。",
+    "凭据依赖 Windows DPAPI，仅当前用户会话可解密。",
+    "未接入 runner/main.mjs 的 --harness dsh 分支，批量运行仍用 run-dsh-container.mjs。"
+  ]
+}

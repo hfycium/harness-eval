@@ -1,0 +1,28 @@
+{
+  "record_version": "0.2",
+  "scored_at": "2026-12-08T13:39:30.960518+00:00",
+  "case_id": "spreadsheetbench-177-6-tc1",
+  "dataset_task_id": "177-6",
+  "test_case_index": 1,
+  "harness_id": "codex-container-cli",
+  "run_id": "2026-12-08T121435-087Z-spreadsheetbench-177-6-tc1-codex-container-72c2ebf1",
+  "scope": "single_test_case_result",
+  "status": "failed",
+  "reason": "official_single_case_comparison",
+  "benchmark_score": null,
+  "score_explanation": "One official task instance was compared; task-level soft/hard scores require all three instances.",
+  "evaluator": {
+    "revision": "e2758ac01c6c52ef746bf0d53b2fd01dbc42dd2",
+    "path": "F:\\大学\\大三上\\Harness评测-交付\\public\\spreadsheetbench\\evaluation\\evaluation.py",
+    "sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8"
+  },
+  "answer": {
+    "path": "runs\\isolated\\spreadsheetbench-discrimination-pilot-20261208\\eval-private\\answers\\177-6\\tc1\\answer.xlsx",
+    "sha256": "6af1888db12f0988e0c5da4d5c4095d8eac2d8f05964fdf0a2c5120bba94c9db"
+  },
+  "output": {
+    "path": "runs\\isolated\\spreadsheetbench-discrimination-pilot-20261208\\results\\artifacts\\177-6_1_output.xlsx",
+    "sha256": "563b7af5de36b7925462e2e860f1ddb70627c55c384ba6abaf37243f5a91a949"
+  },
+  "detail": ""
+}

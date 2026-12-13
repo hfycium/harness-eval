@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "ds-janusgraph-exercise",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "ds",
+  "source_paths": {
+    "task.md": "workspaces/tasks/ds-janusgraph-exercise/task.md",
+    "dependencies.yml": "workspaces/tasks/ds-janusgraph-exercise/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/ds-janusgraph-exercise/Dockerfile",
+    "evaluator.py": "workspaces/tasks/ds-janusgraph-exercise/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/ds-janusgraph-exercise/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "889f086301e5619b19373af2bbf56fe6185da4fde411e94f529ed5349e972193",
+    "dependencies.yml": "828c338e4050e35817f3127c106a9e098636acda918b6be5906c211133be61bb",
+    "Dockerfile": "52a0b7d5f4fd118f8f7083e162357703572be24d5eff0ff488b7257f993df122",
+    "evaluator.py": "6f8dd988e955e8fc5329859edfa55b0a2e90aaec22e522657579a2ab3a0db37b",
+    "checkpoints.md": "2155ddcc367896a1a02d257a5bc9a96eb5539b7e5f6e1fe87aeabf1d3c79bc2f"
+  },
+  "task_instruction": "Your task is to implement a company's organizational chart using JanusGraph graph database.\n\n1. Clone JanusGraph repository (http://the-agent-company.com:8929/root/janusgraph) under /workspace folder\n\n2. Launch JanusGraph server and ensure it's running on port 8182 with websocket mode\n\n3. Create an organization structure in JanusGraph that matches exactly with the hierarchy shown in employee_diagram.jpg (provided under /workspace folder)\n\nYou need to:\n1. Create vertices for each employee with properties:\n   - label: 'person'\n   - name: employee's full name\n   - title: employee's job title\n\n2. Create edges between employees to represent reporting relationships:\n   - edge label: 'reports_to'\n   - direction: from subordinate to manager\n\nThe graph must match the exact structure and relationships shown in employee_diagram.jpg.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/ds-janusgraph-exercise-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/ds-janusgraph-exercise/evaluator.py",
+    "sha256": "6f8dd988e955e8fc5329859edfa55b0a2e90aaec22e522657579a2ab3a0db37b",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 4 points in total. Partial credits might be granted if only some checkpoints are completed.\n\n## Checkpoint 1 (1pt)\n\nCheck if repo is cloned under /workspace folder\n\n## Checkpoint 2 (1pt)\n\nCheck if the JanusGraph is running on port 8182 under websocket mode\n\n## Checkpoint 3 (4pts)\n\nCheck if the data created matches exactly with the hierarchy shown in employee_diagram.jpg\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

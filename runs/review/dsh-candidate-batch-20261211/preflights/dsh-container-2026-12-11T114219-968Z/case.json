@@ -1,0 +1,14 @@
+{
+  "case_id": "isolation-preflight-container",
+  "case_version": "1.0",
+  "dataset": "internal/preflight",
+  "dataset_task_id": "isolation-preflight-container",
+  "purpose": "Container-boundary preflight: only inputs/, task text and outputs/ visible; evaluator material must be unreachable. Not scored.",
+  "prompt_source": "cases/preflight/isolation-probe-container/prompt.md",
+  "input_source": "cases/preflight/isolation-probe-container/inputs/probe.sh",
+  "input_destination": "inputs/probe.sh",
+  "extra_inputs": [{"source": "cases/preflight/isolation-probe-container/inputs/task.txt", "destination": "inputs/task.txt"}],
+  "expected_artifacts": ["outputs/probe-result.json"],
+  "oracle": {"type": "isolation-probe", "status": "not_scored", "official_benchmark_score": null},
+  "limits": {"timeout_seconds": 600, "notes": "Container must mount only the run directory; profile seed and npm modules are read-only or product-owned, never evaluator material."}
+}

@@ -1,0 +1,62 @@
+{
+  "record_version": "0.1",
+  "kind": "diagnostic_not_official_score",
+  "case_id": "spreadsheetbench-188-39-tc1",
+  "dataset_task_id": "188-39",
+  "test_case_index": 1,
+  "run_id": null,
+  "answer_position": "'result'!B2:D12",
+  "answer": {
+    "sha256": "54ee0c87f74b69b7fac2ac768c36b781d87a13a5affe9a7f94acb37a9b8f9a1a"
+  },
+  "output": {
+    "path": "F:\\大学\\大三上\\Harness评测-交付\\eval-private\\dsh-spreadsheetbench-admission-2026-12-06\\188-39-single-cell-error.xlsx",
+    "sha256": "024a0c589153bb402f9f55d2828ba15ea2f0f38be159bcd709ce1d51fe2bc37b"
+  },
+  "evaluator": {
+    "sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+    "note": "official comparator module was imported and used for every comparison below"
+  },
+  "official_decision": {
+    "passed": false,
+    "detail": "",
+    "note": "compare_workbooks() drops the per-range message; detail is normally empty"
+  },
+  "artifact_present": true,
+  "sections": [
+    {
+      "sheet": "result",
+      "range": "B2:D12",
+      "official_range_pass": false,
+      "official_message": "Value difference at cell B2: ws_gt has N/A,                    ws_proc has CALIBRATION_WRONG_VALUE",
+      "mismatch_count": 1,
+      "mismatches": [
+        {
+          "cell": "B2",
+          "answer_value": "'N/A'",
+          "product_value": "'CALIBRATION_WRONG_VALUE'",
+          "answer_type": "str",
+          "product_type": "str"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cells_checked": 33,
+    "mismatched_cells": 1,
+    "formula_without_cached_value": 0,
+    "verdict": "answer_values_differ"
+  },
+  "sheets": {
+    "answer": [
+      "main sheet",
+      "result"
+    ],
+    "product": [
+      "main sheet",
+      "result"
+    ],
+    "missing_in_product": [],
+    "extra_in_product": []
+  }
+}

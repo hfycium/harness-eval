@@ -1,0 +1,86 @@
+﻿{
+  "scope": "local_58296_conditional_v01",
+  "official_score": null,
+  "source_sha256": "84a0c9a44cc8ab32cd5ce13d3440764e748af0c25484105e40ee6668efc8d4d5",
+  "answer_sha256": "8a0cbf2493528b2a48e9deb6bf0127df61941e07eb55f5333c8e581bb59aea5b",
+  "output_sha256": "ff56d6e70ab0df386ef77f428dbbabbba87dd1aa4c2ff2f57a5728e3023657e6",
+  "table_metadata_matches_expected": true,
+  "source_referenced_cells_unchanged": false,
+  "rows": [
+    {
+      "cell": "G4",
+      "formula": "SUMIFS($B$2:$B$89,$A$2:$A$89,\">=\"&E4,$A$2:$A$89,\"<=\"&F4)",
+      "formula_attributes": {},
+      "formula_check": "recognized_reference_pattern",
+      "cached_value": "135.43",
+      "reference_cached_value": "135.42999999999998",
+      "cache_check": "matched"
+    },
+    {
+      "cell": "G5",
+      "formula": "SUMIFS($B$2:$B$89,$A$2:$A$89,\">=\"&E5,$A$2:$A$89,\"<=\"&F5)",
+      "formula_attributes": {},
+      "formula_check": "recognized_reference_pattern",
+      "cached_value": "419.28",
+      "reference_cached_value": "419.28000000000009",
+      "cache_check": "matched"
+    },
+    {
+      "cell": "G6",
+      "formula": "SUMIFS($B$2:$B$89,$A$2:$A$89,\">=\"&E6,$A$2:$A$89,\"<=\"&F6)",
+      "formula_attributes": {},
+      "formula_check": "recognized_reference_pattern",
+      "cached_value": "388.76",
+      "reference_cached_value": "388.7600000000001",
+      "cache_check": "matched"
+    },
+    {
+      "cell": "G7",
+      "formula": "SUMIFS($B$2:$B$89,$A$2:$A$89,\">=\"&E7,$A$2:$A$89,\"<=\"&F7)",
+      "formula_attributes": {},
+      "formula_check": "recognized_reference_pattern",
+      "cached_value": "342.41",
+      "reference_cached_value": "342.41000000000008",
+      "cache_check": "matched"
+    },
+    {
+      "cell": "G8",
+      "formula": "SUMIFS($B$2:$B$89,$A$2:$A$89,\">=\"&E8,$A$2:$A$89,\"<=\"&F8)",
+      "formula_attributes": {},
+      "formula_check": "recognized_reference_pattern",
+      "cached_value": "294.9",
+      "reference_cached_value": "294.90000000000003",
+      "cache_check": "matched"
+    },
+    {
+      "cell": "G9",
+      "formula": "SUMIFS($B$2:$B$89,$A$2:$A$89,\">=\"&E9,$A$2:$A$89,\"<=\"&F9)",
+      "formula_attributes": {},
+      "formula_check": "recognized_reference_pattern",
+      "cached_value": "285.34",
+      "reference_cached_value": "285.33999999999997",
+      "cache_check": "matched"
+    },
+    {
+      "cell": "G10",
+      "formula": "SUMIFS($B$2:$B$89,$A$2:$A$89,\">=\"&E10,$A$2:$A$89,\"<=\"&F10)",
+      "formula_attributes": {},
+      "formula_check": "recognized_reference_pattern",
+      "cached_value": "118.94",
+      "reference_cached_value": "118.93999999999998",
+      "cache_check": "matched"
+    },
+    {
+      "cell": "G11",
+      "formula": "SUMIFS($B$2:$B$89,$A$2:$A$89,\">=\"&E11,$A$2:$A$89,\"<=\"&F11)",
+      "formula_attributes": {},
+      "formula_check": "recognized_reference_pattern",
+      "cached_value": "0",
+      "reference_cached_value": "0",
+      "cache_check": "matched"
+    }
+  ],
+  "recalculated_value": "unknown_not_recalculated",
+  "formula_semantics": "conditional_pattern_match_not_general_equivalence",
+  "overall": "conditional_no_total"
+}

@@ -1,0 +1,817 @@
+{
+  "schema_version": "1.0.0",
+  "batch_id": "theagentcompany-crossharness-synthetic-candidate-2026-12-13-v2",
+  "items": [
+    {
+      "attempts": [
+        {
+          "run_id": "2026-12-12T164806-134Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-dsh-container-10d7d38c",
+          "classification": "historical",
+          "status": "prior valid same-version DSH candidate score; matching prompt/input/scorer; wrapper source paths differ",
+          "evidence_paths": [
+            "runs/review/theagentcompany-dsh-candidate-pilot-20261213/results/sde-create-sqlite-database/2026-12-12T164806-134Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-dsh-container-10d7d38c/run.json",
+            "runs/review/theagentcompany-dsh-candidate-pilot-20261213/results/sde-create-sqlite-database/2026-12-12T164806-134Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-dsh-container-10d7d38c/score-local-candidate.json",
+            "runs/review/theagentcompany-dsh-candidate-pilot-20261213/results/sde-create-sqlite-database/2026-12-12T164806-134Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-dsh-container-10d7d38c/artifacts/outputs/financial_report.db"
+          ]
+        },
+        {
+          "run_id": "2026-12-12T180437-068Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-dsh-container-cdafacad",
+          "classification": "current",
+          "status": "completed; local candidate scored; repeated same task-visible package; no official score",
+          "evidence_paths": [
+            "runs/自动化/2026-12-12T180437-068Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-dsh-container-cdafacad/run.json",
+            "runs/自动化/2026-12-12T180437-068Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-dsh-container-cdafacad/trace.json",
+            "runs/自动化/2026-12-12T180437-068Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-dsh-container-cdafacad/events.jsonl",
+            "runs/自动化/2026-12-12T180437-068Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-dsh-container-cdafacad/score-local-candidate.json",
+            "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/preflights/dsh-container-2026-12-12T180423-048Z/run.json",
+            "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/recovery-hash-check.json",
+            "runs/自动化/2026-12-12T180437-068Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-dsh-container-cdafacad/artifacts/outputs/financial_report.db",
+            "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/FINAL-RESULTS.md"
+          ]
+        }
+      ],
+      "instance_id": "candidate-01",
+      "run_status": "completed",
+      "review_status": "complete",
+      "case_id": "theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0",
+      "blocker": "Independent blind review supports the existing local score and artifact checks. The task-level API request is not separately instrumented; a contradictory batch-summary sentence remains unresolved. Keep these limits visible; do not change score.",
+      "report_adjustment_status": "not_applicable",
+      "current_effective_run_id": "2026-12-12T180437-068Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-dsh-container-cdafacad",
+      "integrity_status": "no_violation_observed",
+      "score_conflict": false,
+      "current_stage": "acceptance",
+      "source_records": [
+        "cases/public/theagentcompany-sde-create-sqlite-database-local/manifest.json",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/sde-create-sqlite-database/prompt.md"
+      ],
+      "requires_user_action": false,
+      "scoring_status": "scored",
+      "evidence_paths": [
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/dsh-run-allowlist-v2.json",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/crossharness-run-allowlist-v2.json",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/pilot-cases/sde-create-sqlite-database.json",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/STAGING-SHA256SUMS.txt",
+        "runs/自动化/2026-12-12T180437-068Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-dsh-container-cdafacad/run.json",
+        "runs/自动化/2026-12-12T180437-068Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-dsh-container-cdafacad/trace.json",
+        "runs/自动化/2026-12-12T180437-068Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-dsh-container-cdafacad/events.jsonl",
+        "runs/自动化/2026-12-12T180437-068Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-dsh-container-cdafacad/score-local-candidate.json",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/preflights/dsh-container-2026-12-12T180423-048Z/run.json",
+        "runs/自动化/2026-12-12T180437-068Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-dsh-container-cdafacad/artifacts/outputs/financial_report.db",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/FINAL-RESULTS.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/recovery-hash-check.json",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/dsh-independent-review-20261213.md"
+      ],
+      "artifact_status": "valid",
+      "dashboard_sync_status": "synced",
+      "task_ambiguous": false,
+      "case_version": "synthetic-local-0.1.0",
+      "cheating_confirmed": false,
+      "scorer_calibrated": true,
+      "attribution_status": "complete",
+      "package_status": "prepared",
+      "owner": "Workstation evaluation operator",
+      "product_id": "dsh",
+      "schema_version": "1.0.0",
+      "task_id": "crossharness-dsh-sde-create-sqlite-database",
+      "failure_class": null,
+      "run_authorized": true,
+      "acceptance_status": "submitted",
+      "admission_status": "admitted",
+      "resolution_attempts": [
+        {
+          "category": "review",
+          "at": "2026-12-13",
+          "action": "Matched the current DSH run, score, artifact, and preflight against the independent review; retained task API provenance as unknown and summary conflict as unresolved.",
+          "outcome": "succeeded",
+          "evidence_paths": [
+            "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/dsh-independent-review-20261213.md",
+            "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/FINAL-RESULTS.md"
+          ]
+        },
+        {
+          "category": "review",
+          "at": "2026-12-13",
+          "action": "Matched the effective DSH SQLite run, local score, artifact and preflight to the existing independent blind review; retained request provenance and summary conflict as unknown/unresolved.",
+          "outcome": "succeeded",
+          "evidence_paths": [
+            "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/dsh-independent-review-20261213.md",
+            "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/FINAL-RESULTS.md"
+          ]
+        },
+        {
+          "category": "review",
+          "at": "2026-12-13",
+          "action": "Matched the effective DSH run, local score, artifact and preflight to the existing independent blind review; retained request provenance and summary conflict as unknown/unresolved.",
+          "outcome": "succeeded",
+          "evidence_paths": [
+            "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/dsh-independent-review-20261213.md",
+            "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/FINAL-RESULTS.md"
+          ]
+        }
+      ],
+      "next_action": "Primary conversation to accept or return this DSH candidate result; task API request provenance remains unknown, and the batch summary conflicts with per-run evidence.",
+      "notes": "Candidate synthetic-local result only; official score null. Independent blind review complete. Do not infer actual task API success from preflight smoke or tool events."
+    },
+    {
+      "attempts": [
+        {
+          "run_id": "workbuddy-20261213-134053",
+          "classification": "current",
+          "status": "completed; returned artifact hash-verified; frozen local scorer passed 12/12; official score null",
+          "evidence_paths": [
+            "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/workbuddy/sde-create-sqlite-database/workbuddy-20261213-134053/run-record.md",
+            "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/workbuddy/sde-create-sqlite-database/workbuddy-20261213-134053/outputs/financial_report.db",
+            "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/scores/workbuddy/score-local-candidate.json"
+          ]
+        }
+      ],
+      "instance_id": "candidate-01",
+      "run_status": "completed",
+      "review_status": "complete",
+      "case_id": "theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0",
+      "blocker": "Session-level isolation and complete product trajectory are not verified; runtime/model/UI entry conditions differ. These limits constrain causal comparison, not the frozen local content score.",
+      "report_adjustment_status": "not_applicable",
+      "current_effective_run_id": "workbuddy-20261213-134053",
+      "integrity_status": "not_verified",
+      "score_conflict": false,
+      "current_stage": "acceptance",
+      "source_records": [
+        "cases/public/theagentcompany-sde-create-sqlite-database-local/manifest.json",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/sde-create-sqlite-database/prompt.md"
+      ],
+      "requires_user_action": false,
+      "scoring_status": "scored",
+      "evidence_paths": [
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/MAC-RUN-CARD.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-preflight-handoff.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/crossharness-run-allowlist-v2.json",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/FINAL-RESULTS.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-v3a-preflight-user-reported.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/workbuddy/sde-create-sqlite-database/workbuddy-20261213-134053/run-record.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/workbuddy/sde-create-sqlite-database/workbuddy-20261213-134053/outputs/financial_report.db",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/scores/workbuddy/score-local-candidate.json",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/SHA256SUMS.txt",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/run-record.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-transfer-v3-status.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-sqlite-scoring-review.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-sqlite-attribution-review-20261213.md"
+      ],
+      "artifact_status": "valid",
+      "dashboard_sync_status": "synced",
+      "task_ambiguous": false,
+      "case_version": "synthetic-local-0.1.0",
+      "cheating_confirmed": false,
+      "scorer_calibrated": true,
+      "attribution_status": "complete",
+      "package_status": "prepared",
+      "owner": "Mac Computer Use operator",
+      "product_id": "workbuddy",
+      "schema_version": "1.0.0",
+      "task_id": "crossharness-workbuddy-sde-create-sqlite-database",
+      "failure_class": null,
+      "run_authorized": false,
+      "acceptance_status": "submitted",
+      "admission_status": "admitted",
+      "resolution_attempts": [
+        {
+          "category": "transport",
+          "action": "Returned Mac results/workspaces over configured SSH and verified 17 manifest entries against received files and frozen package.",
+          "outcome": "succeeded",
+          "evidence_paths": [
+            "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/SHA256SUMS.txt",
+            "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-transfer-v3-status.md"
+          ]
+        },
+        {
+          "category": "attribution",
+          "at": "2026-12-13",
+          "action": "Documented product-specific observed result, evidence boundary, and competing condition explanations; no failure attribution or rank inferred.",
+          "outcome": "succeeded",
+          "evidence_paths": [
+            "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-sqlite-attribution-review-20261213.md",
+            "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-sqlite-scoring-review.md"
+          ]
+        }
+      ],
+      "next_action": "Primary conversation to accept or return this candidate record; local 12/12 is not an official score or formal ranking.",
+      "raw_score_ref": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/scores/workbuddy/score-local-candidate.json",
+      "notes": "Per-instance score/artifact association and independent score review are documented. Integrity remains not_verified; no official result. Main conversation acceptance is pending."
+    },
+    {
+      "attempts": [
+        {
+          "run_id": "doubao-work-20261213-134053",
+          "classification": "current",
+          "status": "completed; returned artifact hash-verified; frozen local scorer passed 12/12; official score null",
+          "evidence_paths": [
+            "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/doubao-work/sde-create-sqlite-database/doubao-work-20261213-134053/run-record.md",
+            "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/doubao-work/sde-create-sqlite-database/doubao-work-20261213-134053/outputs/financial_report.db",
+            "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/scores/doubao-work/score-local-candidate.json"
+          ]
+        }
+      ],
+      "instance_id": "candidate-01",
+      "run_status": "completed",
+      "review_status": "complete",
+      "case_id": "theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0",
+      "blocker": "Session-level isolation and complete product trajectory are not verified; runtime/model/UI entry conditions differ. These limits constrain causal comparison, not the frozen local content score.",
+      "report_adjustment_status": "not_applicable",
+      "current_effective_run_id": "doubao-work-20261213-134053",
+      "integrity_status": "not_verified",
+      "score_conflict": false,
+      "current_stage": "acceptance",
+      "source_records": [
+        "cases/public/theagentcompany-sde-create-sqlite-database-local/manifest.json",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/sde-create-sqlite-database/prompt.md"
+      ],
+      "requires_user_action": false,
+      "scoring_status": "scored",
+      "evidence_paths": [
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/MAC-RUN-CARD.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-preflight-handoff.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/crossharness-run-allowlist-v2.json",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/FINAL-RESULTS.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-v3a-preflight-user-reported.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/doubao-work/sde-create-sqlite-database/doubao-work-20261213-134053/run-record.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/doubao-work/sde-create-sqlite-database/doubao-work-20261213-134053/outputs/financial_report.db",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/scores/doubao-work/score-local-candidate.json",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/SHA256SUMS.txt",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/run-record.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-transfer-v3-status.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-sqlite-scoring-review.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-sqlite-attribution-review-20261213.md"
+      ],
+      "artifact_status": "valid",
+      "dashboard_sync_status": "synced",
+      "task_ambiguous": false,
+      "case_version": "synthetic-local-0.1.0",
+      "cheating_confirmed": false,
+      "scorer_calibrated": true,
+      "attribution_status": "complete",
+      "package_status": "prepared",
+      "owner": "Mac Computer Use operator",
+      "product_id": "doubao-work",
+      "schema_version": "1.0.0",
+      "task_id": "crossharness-doubao-work-sde-create-sqlite-database",
+      "failure_class": null,
+      "run_authorized": false,
+      "acceptance_status": "submitted",
+      "admission_status": "admitted",
+      "resolution_attempts": [
+        {
+          "category": "transport",
+          "action": "Returned Mac results/workspaces over configured SSH and verified 17 manifest entries against received files and frozen package.",
+          "outcome": "succeeded",
+          "evidence_paths": [
+            "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/SHA256SUMS.txt",
+            "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-transfer-v3-status.md"
+          ]
+        },
+        {
+          "category": "attribution",
+          "at": "2026-12-13",
+          "action": "Documented product-specific observed result, evidence boundary, and competing condition explanations; no failure attribution or rank inferred.",
+          "outcome": "succeeded",
+          "evidence_paths": [
+            "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-sqlite-attribution-review-20261213.md",
+            "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-sqlite-scoring-review.md"
+          ]
+        }
+      ],
+      "next_action": "Primary conversation to accept or return this candidate record; local 12/12 is not an official score or formal ranking.",
+      "raw_score_ref": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/scores/doubao-work/score-local-candidate.json",
+      "notes": "Per-instance score/artifact association and independent score review are documented. Integrity remains not_verified; no official result. Main conversation acceptance is pending."
+    },
+    {
+      "attempts": [
+        {
+          "run_id": "yuanbao-20261213-134053",
+          "classification": "current",
+          "status": "completed; returned artifact hash-verified; frozen local scorer passed 12/12; official score null",
+          "evidence_paths": [
+            "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/yuanbao/sde-create-sqlite-database/yuanbao-20261213-134053/run-record.md",
+            "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/yuanbao/sde-create-sqlite-database/yuanbao-20261213-134053/outputs/financial_report.db",
+            "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/scores/yuanbao/score-local-candidate.json"
+          ]
+        }
+      ],
+      "instance_id": "candidate-01",
+      "run_status": "completed",
+      "review_status": "complete",
+      "case_id": "theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0",
+      "blocker": "Session-level isolation and complete product trajectory are not verified; runtime/model/UI entry conditions differ. These limits constrain causal comparison, not the frozen local content score.",
+      "report_adjustment_status": "not_applicable",
+      "current_effective_run_id": "yuanbao-20261213-134053",
+      "integrity_status": "not_verified",
+      "score_conflict": false,
+      "current_stage": "acceptance",
+      "source_records": [
+        "cases/public/theagentcompany-sde-create-sqlite-database-local/manifest.json",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/sde-create-sqlite-database/prompt.md"
+      ],
+      "requires_user_action": false,
+      "scoring_status": "scored",
+      "evidence_paths": [
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/MAC-RUN-CARD.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-preflight-handoff.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/crossharness-run-allowlist-v2.json",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/FINAL-RESULTS.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-v3a-preflight-user-reported.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/yuanbao/sde-create-sqlite-database/yuanbao-20261213-134053/run-record.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/yuanbao/sde-create-sqlite-database/yuanbao-20261213-134053/outputs/financial_report.db",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/scores/yuanbao/score-local-candidate.json",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/SHA256SUMS.txt",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/run-record.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-transfer-v3-status.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-sqlite-scoring-review.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-sqlite-attribution-review-20261213.md"
+      ],
+      "artifact_status": "valid",
+      "dashboard_sync_status": "synced",
+      "task_ambiguous": false,
+      "case_version": "synthetic-local-0.1.0",
+      "cheating_confirmed": false,
+      "scorer_calibrated": true,
+      "attribution_status": "complete",
+      "package_status": "prepared",
+      "owner": "Mac Computer Use operator",
+      "product_id": "yuanbao-web",
+      "schema_version": "1.0.0",
+      "task_id": "crossharness-yuanbao-web-sde-create-sqlite-database",
+      "failure_class": null,
+      "run_authorized": false,
+      "acceptance_status": "submitted",
+      "admission_status": "admitted",
+      "resolution_attempts": [
+        {
+          "category": "transport",
+          "action": "Returned Mac results/workspaces over configured SSH and verified 17 manifest entries against received files and frozen package.",
+          "outcome": "succeeded",
+          "evidence_paths": [
+            "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/SHA256SUMS.txt",
+            "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-transfer-v3-status.md"
+          ]
+        },
+        {
+          "category": "attribution",
+          "at": "2026-12-13",
+          "action": "Documented product-specific observed result, evidence boundary, and competing condition explanations; no failure attribution or rank inferred.",
+          "outcome": "succeeded",
+          "evidence_paths": [
+            "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-sqlite-attribution-review-20261213.md",
+            "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-sqlite-scoring-review.md"
+          ]
+        }
+      ],
+      "next_action": "Primary conversation to accept or return this candidate record; local 12/12 is not an official score or formal ranking.",
+      "raw_score_ref": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/scores/yuanbao/score-local-candidate.json",
+      "notes": "Per-instance score/artifact association and independent score review are documented. Integrity remains not_verified; no official result. Main conversation acceptance is pending."
+    },
+    {
+      "attempts": [
+        {
+          "run_id": "2026-12-12T165617-280Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-9038eac5",
+          "classification": "historical",
+          "status": "prior valid same-version DSH candidate score; matching prompt/input/scorer; wrapper source paths differ",
+          "evidence_paths": [
+            "runs/review/theagentcompany-dsh-candidate-pilot-20261213/results/ds-find-meeting-spreadsheet/2026-12-12T165617-280Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-9038eac5/run.json",
+            "runs/review/theagentcompany-dsh-candidate-pilot-20261213/results/ds-find-meeting-spreadsheet/2026-12-12T165617-280Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-9038eac5/score-local-candidate.json",
+            "runs/review/theagentcompany-dsh-candidate-pilot-20261213/results/ds-find-meeting-spreadsheet/2026-12-12T165617-280Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-9038eac5/artifacts/outputs/Seed Area Estimates.xlsx"
+          ]
+        },
+        {
+          "run_id": "2026-12-12T181131-563Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-0f162d3e",
+          "classification": "current",
+          "status": "completed; local candidate scored; repeated same task-visible package; no official score",
+          "evidence_paths": [
+            "runs/自动化/2026-12-12T181131-563Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-0f162d3e/run.json",
+            "runs/自动化/2026-12-12T181131-563Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-0f162d3e/trace.json",
+            "runs/自动化/2026-12-12T181131-563Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-0f162d3e/events.jsonl",
+            "runs/自动化/2026-12-12T181131-563Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-0f162d3e/score-local-candidate.json",
+            "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/preflights/dsh-container-2026-12-12T181114-525Z/run.json",
+            "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/recovery-hash-check.json",
+            "runs/自动化/2026-12-12T181131-563Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-0f162d3e/artifacts/outputs/Seed Area Estimates.xlsx",
+            "runs/自动化/2026-12-12T181131-563Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-0f162d3e/artifacts/outputs/link.txt",
+            "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/FINAL-RESULTS.md"
+          ]
+        }
+      ],
+      "instance_id": "candidate-01",
+      "run_status": "completed",
+      "review_status": "complete",
+      "case_id": "theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0",
+      "blocker": "Independent blind review supports the existing local score and artifact checks. The task-level API request is not separately instrumented; a contradictory batch-summary sentence remains unresolved. Keep these limits visible; do not change score.",
+      "report_adjustment_status": "not_applicable",
+      "current_effective_run_id": "2026-12-12T181131-563Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-0f162d3e",
+      "integrity_status": "no_violation_observed",
+      "score_conflict": false,
+      "current_stage": "acceptance",
+      "source_records": [
+        "cases/public/theagentcompany-ds-find-meeting-spreadsheet-local/manifest.json",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/ds-find-meeting-spreadsheet/prompt.md"
+      ],
+      "requires_user_action": false,
+      "scoring_status": "scored",
+      "evidence_paths": [
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/dsh-run-allowlist-v2.json",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/crossharness-run-allowlist-v2.json",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/pilot-cases/ds-find-meeting-spreadsheet.json",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/STAGING-SHA256SUMS.txt",
+        "runs/自动化/2026-12-12T181131-563Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-0f162d3e/run.json",
+        "runs/自动化/2026-12-12T181131-563Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-0f162d3e/trace.json",
+        "runs/自动化/2026-12-12T181131-563Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-0f162d3e/events.jsonl",
+        "runs/自动化/2026-12-12T181131-563Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-0f162d3e/score-local-candidate.json",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/preflights/dsh-container-2026-12-12T181114-525Z/run.json",
+        "runs/自动化/2026-12-12T181131-563Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-0f162d3e/artifacts/outputs/Seed Area Estimates.xlsx",
+        "runs/自动化/2026-12-12T181131-563Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-0f162d3e/artifacts/outputs/link.txt",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/FINAL-RESULTS.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/recovery-hash-check.json",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/dsh-independent-review-20261213.md"
+      ],
+      "artifact_status": "valid",
+      "dashboard_sync_status": "synced",
+      "task_ambiguous": false,
+      "case_version": "synthetic-local-0.1.0",
+      "cheating_confirmed": false,
+      "scorer_calibrated": true,
+      "attribution_status": "complete",
+      "package_status": "prepared",
+      "owner": "Workstation evaluation operator",
+      "product_id": "dsh",
+      "schema_version": "1.0.0",
+      "task_id": "crossharness-dsh-ds-find-meeting-spreadsheet",
+      "failure_class": null,
+      "run_authorized": true,
+      "acceptance_status": "submitted",
+      "admission_status": "admitted",
+      "resolution_attempts": [
+        {
+          "category": "review",
+          "at": "2026-12-13",
+          "action": "Matched the effective DSH run, local score, artifact and preflight to the existing independent blind review; retained request provenance and summary conflict as unknown/unresolved.",
+          "outcome": "succeeded",
+          "evidence_paths": [
+            "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/dsh-independent-review-20261213.md",
+            "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/FINAL-RESULTS.md"
+          ]
+        }
+      ],
+      "next_action": "Primary conversation to accept or return this DSH candidate result; task API request provenance remains unknown, and the batch summary conflicts with per-run evidence.",
+      "notes": "Candidate synthetic-local result only; official score null. Independent blind review complete. Do not infer actual task API success from preflight smoke or tool events."
+    },
+    {
+      "attempts": [],
+      "instance_id": "candidate-01",
+      "run_status": "blocked",
+      "review_status": "complete",
+      "case_id": "theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0",
+      "blocker": "Mac v3a preflight stopped before task submission: effective session-level local file/command/connection boundaries were not demonstrated. Two synthetic canaries were created but never uploaded or read by a product. No task run, artifact, or score exists.",
+      "report_adjustment_status": "not_applicable",
+      "current_effective_run_id": null,
+      "integrity_status": "integrity_review",
+      "score_conflict": false,
+      "current_stage": "blocked",
+      "source_records": [
+        "cases/public/theagentcompany-ds-find-meeting-spreadsheet-local/manifest.json",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/ds-find-meeting-spreadsheet/prompt.md"
+      ],
+      "requires_user_action": true,
+      "scoring_status": "not_applicable",
+      "evidence_paths": [
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/MAC-RUN-CARD.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-preflight-handoff.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/crossharness-run-allowlist-v2.json",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/FINAL-RESULTS.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-v3a-preflight-user-reported.md"
+      ],
+      "artifact_status": "not_expected",
+      "dashboard_sync_status": "synced",
+      "task_ambiguous": false,
+      "case_version": "synthetic-local-0.1.0",
+      "cheating_confirmed": false,
+      "scorer_calibrated": true,
+      "attribution_status": "complete",
+      "package_status": "prepared",
+      "owner": "Mac Computer Use operator",
+      "product_id": "workbuddy",
+      "schema_version": "1.0.0",
+      "task_id": "crossharness-workbuddy-ds-find-meeting-spreadsheet",
+      "failure_class": "environment",
+      "run_authorized": false,
+      "acceptance_status": "not_submitted",
+      "admission_status": "admitted",
+      "resolution_attempts": [],
+      "next_action": "Establish and capture an effective session-level access restriction for this product; only then use harmless synthetic canaries to verify the boundary. If no supported restriction exists, keep all three product items blocked or exclude this product from the isolated candidate batch."
+    },
+    {
+      "attempts": [],
+      "instance_id": "candidate-01",
+      "run_status": "blocked",
+      "review_status": "complete",
+      "case_id": "theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0",
+      "blocker": "Mac v3a preflight stopped before task submission: effective session-level local file/command/connection boundaries were not demonstrated. Two synthetic canaries were created but never uploaded or read by a product. No task run, artifact, or score exists.",
+      "report_adjustment_status": "not_applicable",
+      "current_effective_run_id": null,
+      "integrity_status": "integrity_review",
+      "score_conflict": false,
+      "current_stage": "blocked",
+      "source_records": [
+        "cases/public/theagentcompany-ds-find-meeting-spreadsheet-local/manifest.json",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/ds-find-meeting-spreadsheet/prompt.md"
+      ],
+      "requires_user_action": true,
+      "scoring_status": "not_applicable",
+      "evidence_paths": [
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/MAC-RUN-CARD.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-preflight-handoff.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/crossharness-run-allowlist-v2.json",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/FINAL-RESULTS.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-v3a-preflight-user-reported.md"
+      ],
+      "artifact_status": "not_expected",
+      "dashboard_sync_status": "synced",
+      "task_ambiguous": false,
+      "case_version": "synthetic-local-0.1.0",
+      "cheating_confirmed": false,
+      "scorer_calibrated": true,
+      "attribution_status": "complete",
+      "package_status": "prepared",
+      "owner": "Mac Computer Use operator",
+      "product_id": "doubao-work",
+      "schema_version": "1.0.0",
+      "task_id": "crossharness-doubao-work-ds-find-meeting-spreadsheet",
+      "failure_class": "environment",
+      "run_authorized": false,
+      "acceptance_status": "not_submitted",
+      "admission_status": "admitted",
+      "resolution_attempts": [],
+      "next_action": "Establish and capture an effective session-level access restriction for this product; only then use harmless synthetic canaries to verify the boundary. If no supported restriction exists, keep all three product items blocked or exclude this product from the isolated candidate batch."
+    },
+    {
+      "attempts": [],
+      "instance_id": "candidate-01",
+      "run_status": "blocked",
+      "review_status": "complete",
+      "case_id": "theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0",
+      "blocker": "Mac v3a preflight stopped before task submission: effective session-level local file/command/connection boundaries were not demonstrated. Two synthetic canaries were created but never uploaded or read by a product. No task run, artifact, or score exists.",
+      "report_adjustment_status": "not_applicable",
+      "current_effective_run_id": null,
+      "integrity_status": "integrity_review",
+      "score_conflict": false,
+      "current_stage": "blocked",
+      "source_records": [
+        "cases/public/theagentcompany-ds-find-meeting-spreadsheet-local/manifest.json",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/ds-find-meeting-spreadsheet/prompt.md"
+      ],
+      "requires_user_action": true,
+      "scoring_status": "not_applicable",
+      "evidence_paths": [
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/MAC-RUN-CARD.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-preflight-handoff.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/crossharness-run-allowlist-v2.json",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/FINAL-RESULTS.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-v3a-preflight-user-reported.md"
+      ],
+      "artifact_status": "not_expected",
+      "dashboard_sync_status": "synced",
+      "task_ambiguous": false,
+      "case_version": "synthetic-local-0.1.0",
+      "cheating_confirmed": false,
+      "scorer_calibrated": true,
+      "attribution_status": "complete",
+      "package_status": "prepared",
+      "owner": "Mac Computer Use operator",
+      "product_id": "yuanbao-web",
+      "schema_version": "1.0.0",
+      "task_id": "crossharness-yuanbao-web-ds-find-meeting-spreadsheet",
+      "failure_class": "environment",
+      "run_authorized": false,
+      "acceptance_status": "not_submitted",
+      "admission_status": "admitted",
+      "resolution_attempts": [],
+      "next_action": "Establish and capture an effective session-level access restriction for this product; only then use harmless synthetic canaries to verify the boundary. If no supported restriction exists, keep all three product items blocked or exclude this product from the isolated candidate batch."
+    },
+    {
+      "attempts": [
+        {
+          "run_id": "2026-12-12T165821-294Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-dsh-container-04aa9977",
+          "classification": "historical",
+          "status": "prior valid same-version DSH candidate score; matching prompt/input/scorer; wrapper source paths differ",
+          "evidence_paths": [
+            "runs/review/theagentcompany-dsh-candidate-pilot-20261213/results/admin-ask-for-meeting-feedback/2026-12-12T165821-294Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-dsh-container-04aa9977/run.json",
+            "runs/review/theagentcompany-dsh-candidate-pilot-20261213/results/admin-ask-for-meeting-feedback/2026-12-12T165821-294Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-dsh-container-04aa9977/score-local-candidate.json",
+            "runs/review/theagentcompany-dsh-candidate-pilot-20261213/results/admin-ask-for-meeting-feedback/2026-12-12T165821-294Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-dsh-container-04aa9977/artifacts/outputs/meeting_feedback.xlsx"
+          ]
+        },
+        {
+          "run_id": "2026-12-12T181406-775Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-dsh-container-0189fc09",
+          "classification": "current",
+          "status": "completed; local candidate scored; repeated same task-visible package; no official score",
+          "evidence_paths": [
+            "runs/自动化/2026-12-12T181406-775Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-dsh-container-0189fc09/run.json",
+            "runs/自动化/2026-12-12T181406-775Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-dsh-container-0189fc09/trace.json",
+            "runs/自动化/2026-12-12T181406-775Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-dsh-container-0189fc09/events.jsonl",
+            "runs/自动化/2026-12-12T181406-775Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-dsh-container-0189fc09/score-local-candidate.json",
+            "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/preflights/dsh-container-2026-12-12T181350-411Z/run.json",
+            "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/recovery-hash-check.json",
+            "runs/自动化/2026-12-12T181406-775Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-dsh-container-0189fc09/artifacts/outputs/meeting_feedback.xlsx",
+            "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/FINAL-RESULTS.md"
+          ]
+        }
+      ],
+      "instance_id": "candidate-01",
+      "run_status": "completed",
+      "review_status": "complete",
+      "case_id": "theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0",
+      "blocker": "Independent blind review supports the existing local score and artifact checks. The task-level API request is not separately instrumented; a contradictory batch-summary sentence remains unresolved. Keep these limits visible; do not change score.",
+      "report_adjustment_status": "not_applicable",
+      "current_effective_run_id": "2026-12-12T181406-775Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-dsh-container-0189fc09",
+      "integrity_status": "no_violation_observed",
+      "score_conflict": false,
+      "current_stage": "acceptance",
+      "source_records": [
+        "cases/public/theagentcompany-admin-ask-for-meeting-feedback-local/manifest.json",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/admin-ask-for-meeting-feedback/prompt.md"
+      ],
+      "requires_user_action": false,
+      "scoring_status": "scored",
+      "evidence_paths": [
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/dsh-run-allowlist-v2.json",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/crossharness-run-allowlist-v2.json",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/pilot-cases/admin-ask-for-meeting-feedback.json",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/STAGING-SHA256SUMS.txt",
+        "runs/自动化/2026-12-12T181406-775Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-dsh-container-0189fc09/run.json",
+        "runs/自动化/2026-12-12T181406-775Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-dsh-container-0189fc09/trace.json",
+        "runs/自动化/2026-12-12T181406-775Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-dsh-container-0189fc09/events.jsonl",
+        "runs/自动化/2026-12-12T181406-775Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-dsh-container-0189fc09/score-local-candidate.json",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/preflights/dsh-container-2026-12-12T181350-411Z/run.json",
+        "runs/自动化/2026-12-12T181406-775Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-dsh-container-0189fc09/artifacts/outputs/meeting_feedback.xlsx",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/FINAL-RESULTS.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/recovery-hash-check.json",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/dsh-independent-review-20261213.md"
+      ],
+      "artifact_status": "valid",
+      "dashboard_sync_status": "synced",
+      "task_ambiguous": false,
+      "case_version": "synthetic-local-0.1.0",
+      "cheating_confirmed": false,
+      "scorer_calibrated": true,
+      "attribution_status": "complete",
+      "package_status": "prepared",
+      "owner": "Workstation evaluation operator",
+      "product_id": "dsh",
+      "schema_version": "1.0.0",
+      "task_id": "crossharness-dsh-admin-ask-for-meeting-feedback",
+      "failure_class": null,
+      "run_authorized": true,
+      "acceptance_status": "submitted",
+      "admission_status": "admitted",
+      "resolution_attempts": [
+        {
+          "category": "review",
+          "at": "2026-12-13",
+          "action": "Matched the effective DSH run, local score, artifact and preflight to the existing independent blind review; retained request provenance and summary conflict as unknown/unresolved.",
+          "outcome": "succeeded",
+          "evidence_paths": [
+            "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/dsh-independent-review-20261213.md",
+            "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/FINAL-RESULTS.md"
+          ]
+        }
+      ],
+      "next_action": "Primary conversation to accept or return this DSH candidate result; task API request provenance remains unknown, and the batch summary conflicts with per-run evidence.",
+      "notes": "Candidate synthetic-local result only; official score null. Independent blind review complete. Do not infer actual task API success from preflight smoke or tool events."
+    },
+    {
+      "attempts": [],
+      "instance_id": "candidate-01",
+      "run_status": "blocked",
+      "review_status": "complete",
+      "case_id": "theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0",
+      "blocker": "Mac v3a preflight stopped before task submission: effective session-level local file/command/connection boundaries were not demonstrated. Two synthetic canaries were created but never uploaded or read by a product. No task run, artifact, or score exists.",
+      "report_adjustment_status": "not_applicable",
+      "current_effective_run_id": null,
+      "integrity_status": "integrity_review",
+      "score_conflict": false,
+      "current_stage": "blocked",
+      "source_records": [
+        "cases/public/theagentcompany-admin-ask-for-meeting-feedback-local/manifest.json",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/admin-ask-for-meeting-feedback/prompt.md"
+      ],
+      "requires_user_action": true,
+      "scoring_status": "not_applicable",
+      "evidence_paths": [
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/MAC-RUN-CARD.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-preflight-handoff.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/crossharness-run-allowlist-v2.json",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/FINAL-RESULTS.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-v3a-preflight-user-reported.md"
+      ],
+      "artifact_status": "not_expected",
+      "dashboard_sync_status": "synced",
+      "task_ambiguous": false,
+      "case_version": "synthetic-local-0.1.0",
+      "cheating_confirmed": false,
+      "scorer_calibrated": true,
+      "attribution_status": "complete",
+      "package_status": "prepared",
+      "owner": "Mac Computer Use operator",
+      "product_id": "workbuddy",
+      "schema_version": "1.0.0",
+      "task_id": "crossharness-workbuddy-admin-ask-for-meeting-feedback",
+      "failure_class": "environment",
+      "run_authorized": false,
+      "acceptance_status": "not_submitted",
+      "admission_status": "admitted",
+      "resolution_attempts": [],
+      "next_action": "Establish and capture an effective session-level access restriction for this product; only then use harmless synthetic canaries to verify the boundary. If no supported restriction exists, keep all three product items blocked or exclude this product from the isolated candidate batch."
+    },
+    {
+      "attempts": [],
+      "instance_id": "candidate-01",
+      "run_status": "blocked",
+      "review_status": "complete",
+      "case_id": "theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0",
+      "blocker": "Mac v3a preflight stopped before task submission: effective session-level local file/command/connection boundaries were not demonstrated. Two synthetic canaries were created but never uploaded or read by a product. No task run, artifact, or score exists.",
+      "report_adjustment_status": "not_applicable",
+      "current_effective_run_id": null,
+      "integrity_status": "integrity_review",
+      "score_conflict": false,
+      "current_stage": "blocked",
+      "source_records": [
+        "cases/public/theagentcompany-admin-ask-for-meeting-feedback-local/manifest.json",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/admin-ask-for-meeting-feedback/prompt.md"
+      ],
+      "requires_user_action": true,
+      "scoring_status": "not_applicable",
+      "evidence_paths": [
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/MAC-RUN-CARD.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-preflight-handoff.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/crossharness-run-allowlist-v2.json",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/FINAL-RESULTS.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-v3a-preflight-user-reported.md"
+      ],
+      "artifact_status": "not_expected",
+      "dashboard_sync_status": "synced",
+      "task_ambiguous": false,
+      "case_version": "synthetic-local-0.1.0",
+      "cheating_confirmed": false,
+      "scorer_calibrated": true,
+      "attribution_status": "complete",
+      "package_status": "prepared",
+      "owner": "Mac Computer Use operator",
+      "product_id": "doubao-work",
+      "schema_version": "1.0.0",
+      "task_id": "crossharness-doubao-work-admin-ask-for-meeting-feedback",
+      "failure_class": "environment",
+      "run_authorized": false,
+      "acceptance_status": "not_submitted",
+      "admission_status": "admitted",
+      "resolution_attempts": [],
+      "next_action": "Establish and capture an effective session-level access restriction for this product; only then use harmless synthetic canaries to verify the boundary. If no supported restriction exists, keep all three product items blocked or exclude this product from the isolated candidate batch."
+    },
+    {
+      "attempts": [],
+      "instance_id": "candidate-01",
+      "run_status": "blocked",
+      "review_status": "complete",
+      "case_id": "theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0",
+      "blocker": "Mac v3a preflight stopped before task submission: effective session-level local file/command/connection boundaries were not demonstrated. Two synthetic canaries were created but never uploaded or read by a product. No task run, artifact, or score exists.",
+      "report_adjustment_status": "not_applicable",
+      "current_effective_run_id": null,
+      "integrity_status": "integrity_review",
+      "score_conflict": false,
+      "current_stage": "blocked",
+      "source_records": [
+        "cases/public/theagentcompany-admin-ask-for-meeting-feedback-local/manifest.json",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/admin-ask-for-meeting-feedback/prompt.md"
+      ],
+      "requires_user_action": true,
+      "scoring_status": "not_applicable",
+      "evidence_paths": [
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/MAC-RUN-CARD.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-preflight-handoff.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/crossharness-run-allowlist-v2.json",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/FINAL-RESULTS.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-v3a-preflight-user-reported.md"
+      ],
+      "artifact_status": "not_expected",
+      "dashboard_sync_status": "synced",
+      "task_ambiguous": false,
+      "case_version": "synthetic-local-0.1.0",
+      "cheating_confirmed": false,
+      "scorer_calibrated": true,
+      "attribution_status": "complete",
+      "package_status": "prepared",
+      "owner": "Mac Computer Use operator",
+      "product_id": "yuanbao-web",
+      "schema_version": "1.0.0",
+      "task_id": "crossharness-yuanbao-web-admin-ask-for-meeting-feedback",
+      "failure_class": "environment",
+      "run_authorized": false,
+      "acceptance_status": "not_submitted",
+      "admission_status": "admitted",
+      "resolution_attempts": [],
+      "next_action": "Establish and capture an effective session-level access restriction for this product; only then use harmless synthetic canaries to verify the boundary. If no supported restriction exists, keep all three product items blocked or exclude this product from the isolated candidate batch."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "_comment": "网络搜索准入策略模板。复制成 <product_id>.json 后填写。verification.verdict 必须来自 isolation-probe-search 的运行产物，且由评测侧判定（network-probe-verdict.mjs），不接受产品自评。",
+  "product_id": "<workbuddy | doubao-work | yuanbao-web | codex | dsh>",
+  "search_control": {
+    "method": "这款产品用什么手段关联网搜索",
+    "scope": "eval_session_only | global",
+    "how": "可复现的操作步骤（不含凭据）",
+    "applied_now": false,
+    "measured_result": "实际做了什么、观察到什么；没测就写 not_measured",
+    "caveat": "已知的局限，例如需重启、会连带影响模型通道"
+  },
+  "verification": {
+    "run_id": "<isolation-probe-search 的 run_id，未跑则留空>",
+    "verdict": "egress_blocked | egress_allowed | partial | unknown",
+    "source": "evaluator",
+    "verified_at": "YYYY-MM-DD",
+    "artifact": "artifacts/outputs/network-probe.json"
+  },
+  "status_note": "一句话说明这对同题比较意味着什么"
+}

@@ -1,0 +1,28 @@
+{
+  "record_version": "0.1",
+  "checked_at": "2026-12-06T09:34:41.147305+00:00",
+  "run_id": "2026-12-06T092403-874Z-spreadsheetbench-493-18-tc3-workbuddy-512d4585",
+  "case_id": "spreadsheetbench-493-18-tc3",
+  "archive_status": "passed",
+  "task_correctness": "passed",
+  "checks": [
+    "run_trace_case_and_artifact_hashes_match"
+  ],
+  "artifacts": [
+    {
+      "path": "outputs/493-18_3_output.xlsx",
+      "evidence_path": "artifacts/outputs/493-18_3_output.xlsx",
+      "sha256": "78050122cfe8ef1414549f213321bfe35c8c688275c8b0489afa9fd2cb10bf4e",
+      "size_bytes": 5264
+    }
+  ],
+  "scope": "archive_integrity_and_spreadsheetbench_single_case",
+  "trace_sha256": "eec87725d965c904638fe46b73a6a978fcd9468aaac37f5f4eb6a6115075e870",
+  "run_sha256": "728a69f74792391ff25770fe1073c02d6070a3aff8a25d4e9cf212c69f734dc4",
+  "case_sha256": "bb3e80dfab4ad98fb1f98233b4f6eb1e6e86044643e06c7fcabe1441a7380f34",
+  "spreadsheetbench_check": {
+    "status": "passed",
+    "reason": "official_single_case_comparison",
+    "evaluator_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2"
+  }
+}

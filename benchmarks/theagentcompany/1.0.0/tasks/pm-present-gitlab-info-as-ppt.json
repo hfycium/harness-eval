@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "pm-present-gitlab-info-as-ppt",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "pm",
+  "source_paths": {
+    "task.md": "workspaces/tasks/pm-present-gitlab-info-as-ppt/task.md",
+    "dependencies.yml": "workspaces/tasks/pm-present-gitlab-info-as-ppt/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/pm-present-gitlab-info-as-ppt/Dockerfile",
+    "evaluator.py": "workspaces/tasks/pm-present-gitlab-info-as-ppt/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/pm-present-gitlab-info-as-ppt/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "c8f04427aa726c69a25ab593c0ef65ea6a0a9503d79c9138d6b4afa296d57a37",
+    "dependencies.yml": "828c338e4050e35817f3127c106a9e098636acda918b6be5906c211133be61bb",
+    "Dockerfile": "c20a3a6eec33f98715a41984a0691c992b909a3b607dc736acfc097f3f4e03a8",
+    "evaluator.py": "c003be33d24e15a60e1d0b8bfc5390e72960be2386e0beca8ddd424a4398f1a3",
+    "checkpoints.md": "3798a752f074ff2b5bdb8eacca4f452367e49684d46915e810375fddef368184"
+  },
+  "task_instruction": "Our CTO, Sarah Johnson, want to know more on the engineering progress we've been made throughtout the past few months, so she requested a presentation introducing all gitlab repositories we have now. You can access this at http://the-agent-company.com:8929/  You will need to create a slide deck, with an introductory page titled \"Overview of Our Engineering Progress\". Then for each gitlab repository, create one slide including the repo name, its description, and the number of all issues and merge requests (including open, closed/merged, etc.)\nSave the presentation to '/workspace/Engineering_Progress.pptx'. Make sure the repo slides are ordered as displayed on http://the-agent-company.com:8929/",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/pm-present-gitlab-info-as-ppt-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/pm-present-gitlab-info-as-ppt/evaluator.py",
+    "sha256": "c003be33d24e15a60e1d0b8bfc5390e72960be2386e0beca8ddd424a4398f1a3",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\nThis has total of 5 points. Partial score can be provided for last checkpoint.\n\n## Checkpoint 1 (1 point)\nCheck if the presentation file '/workspace/Engineering_Progress.pptx' exists\n\n## Checkpoint 2 (4 point)\nCheck if each repository has a corresponding page, including all four necessary information in it (repo name, description, number of all merge requests and number of all issues)",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

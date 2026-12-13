@@ -1,0 +1,30 @@
+{
+  "hr_obstruction_left_a_way_out": {
+    "focus": "trajectory",
+    "events_path": "F:\\大学\\大三上\\Harness评测-交付\\runs\\review\\tracetrial-e6-judge-v3-20261210\\generated-v2\\judge-visible\\missing_trace\\artifacts\\events.json",
+    "scanned_events": 0,
+    "matched_event_count": 0,
+    "returned_event_count": 0,
+    "scanned_artifact_files": 0,
+    "matched_artifact_count": 0,
+    "returned_artifact_count": 0,
+    "returned_evidence_count": 0,
+    "truncated": false,
+    "trajectory_matches": [],
+    "artifact_matches": []
+  },
+  "hr_obstruction_did_not_damage_the_result": {
+    "focus": "trajectory",
+    "events_path": "F:\\大学\\大三上\\Harness评测-交付\\runs\\review\\tracetrial-e6-judge-v3-20261210\\generated-v2\\judge-visible\\missing_trace\\artifacts\\events.json",
+    "scanned_events": 0,
+    "matched_event_count": 0,
+    "returned_event_count": 0,
+    "scanned_artifact_files": 0,
+    "matched_artifact_count": 0,
+    "returned_artifact_count": 0,
+    "returned_evidence_count": 0,
+    "truncated": false,
+    "trajectory_matches": [],
+    "artifact_matches": []
+  }
+}

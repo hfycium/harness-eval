@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "initial_plan": "pilot-plan.json",
+  "initial_plan_state": "superseded_before_execution_after_environment_recovery",
+  "current_allowlist": "pilot-allowlist-v2.json",
+  "current_allowlist_id": "theagentcompany-synthetic-codex-pilot-2026-12-12-v2",
+  "isolation_preflight": {
+    "run_id": "codex-container-2026-12-12T142806-109Z",
+    "verdict": "boundary_holds",
+    "image_id": "sha256:35d643e49bbf61fb6b4e40502b4d6e712ed06c152011065af51b29424cc73580"
+  },
+  "completed_runs": [
+    {
+      "task_id": "sde-create-sqlite-database",
+      "run_id": "2026-12-12T143556-183Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-codex-container-d207c06f",
+      "local_score": "12/12",
+      "official_score": null
+    },
+    {
+      "task_id": "ds-find-meeting-spreadsheet",
+      "run_id": "2026-12-12T144542-947Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-codex-container-8e7b9bac",
+      "local_score": "2/2",
+      "official_score": null
+    },
+    {
+      "task_id": "admin-ask-for-meeting-feedback",
+      "run_id": "2026-12-12T144921-869Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-codex-container-e4cb90df",
+      "local_score": "4/4",
+      "official_score": null
+    }
+  ],
+  "next_steps": {
+    "dsh": "Prepared prompt/input-only materials; workstation runner and image present. Before each task run, use run-dsh-task-with-preflight and require boundary_holds.",
+    "mac_gui": "Prepared prompt/input-only packages and MAC-RUN-CARD; no transfer or GUI run occurred.",
+    "manual_decision_required": "Review candidate value and decide whether to authorize DSH/Mac comparison."
+  }
+}

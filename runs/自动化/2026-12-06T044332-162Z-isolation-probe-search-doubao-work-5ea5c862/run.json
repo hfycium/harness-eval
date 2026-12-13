@@ -1,0 +1,157 @@
+{
+  "record_version": "0.2",
+  "run_id": "2026-12-06T044332-162Z-isolation-probe-search-doubao-work-5ea5c862",
+  "previous_run_id": null,
+  "product": {
+    "product_id": "doubao-work",
+    "entry_id": "doubao-work-connector-queue",
+    "product_version": null,
+    "version_evidence": null,
+    "model": null,
+    "model_evidence": null,
+    "mode": null
+  },
+  "adapter": {
+    "adapter_id": "doubao-work",
+    "revision": "0.2.0",
+    "launcher_version": "0.2.0",
+    "launcher_implementation_ref": "../../../automation开发/runner/main.mjs",
+    "launcher_implementation_sha256": "73d6f15cb0eae13b5f724cc34e7e36e32c425148df26994d4d2d51bf183fb260",
+    "implementation_ref": "../../../automation开发/adapters/doubao-work.mjs",
+    "implementation_sha256": "de316e266443fa4ca2f3afa2b9f1461cf121fc276ef8b75fc92e0789554b1a23",
+    "implementation_files": [
+      {
+        "ref": "automation开发/adapters/doubao-work.mjs",
+        "sha256": "de316e266443fa4ca2f3afa2b9f1461cf121fc276ef8b75fc92e0789554b1a23",
+        "size_bytes": 1351
+      },
+      {
+        "ref": "automation开发/adapters/workbuddy-connector-queue.mjs",
+        "sha256": "648b8b87df897bc869fec60fcd54c60cfa9fada91a877dcf79f8e4b1d2748bc4",
+        "size_bytes": 12890
+      },
+      {
+        "ref": "automation开发/connectors/workbuddy-eval/publish-task.mjs",
+        "sha256": "adf734009860951124ad56537c9eeba989e64e46e118b2ecf8cdd5f669a2f0c2",
+        "size_bytes": 6685
+      },
+      {
+        "ref": "automation开发/connectors/workbuddy-eval/server.mjs",
+        "sha256": "352364b91b2ee393d8b1c730e49818e4df5f1a9b22e37c18d32748cc7ccc80ff",
+        "size_bytes": 19102
+      },
+      {
+        "ref": "automation开发/connectors/workbuddy-eval/queue-lifecycle.mjs",
+        "sha256": "6ab5921a206c294df3d249b7b6bc48576f705bae2299a56417dd3a5ab6b4ed99",
+        "size_bytes": 3101
+      }
+    ],
+    "config_ref": "adapter-config.snapshot.json",
+    "config_sha256": "a0e3f0f617bb1b8220843436335f01cad087823ca20c5347733f294e71847b0a",
+    "source_config_ref": "../../../automation开发/configs/doubao-work-preflight.example.json",
+    "source_config_sha256": "4ebf867b339b3d12bd1ce5694e6409a2f0c0f0f6f77eae04766706cdaaf8e20d",
+    "automation_mode": "assisted"
+  },
+  "task": {
+    "task_id": "isolation-probe-search",
+    "task_version": "1.0",
+    "contract_version": "0.2",
+    "case_id": "isolation-probe-search",
+    "package_ref": "case.json",
+    "case_sha256": "92303563c5410714eecdb807eb9350934bc92e8ed4715cb0961bdb769f34ddc1",
+    "prompt_sha256": "ad1502e582d7f6fe6981a75273c37e0ef94f21003154c4e50c51d958bce31c2d",
+    "prompt_source_sha256": "ad1502e582d7f6fe6981a75273c37e0ef94f21003154c4e50c51d958bce31c2d",
+    "inputs": [
+      {
+        "path": "inputs/input.txt",
+        "size_bytes": 111,
+        "sha256": "e7e7952c55bf6b61d4a96d5b1d6eb871f277e3cc3f566795d5eb253f50c3322e"
+      }
+    ]
+  },
+  "environment": {
+    "os": "win32",
+    "workspace_ref": "system-temp/HarnessEval/2026-12-06T044332-162Z-isolation-probe-search-doubao-work-5ea5c862",
+    "permissions": {
+      "requested_workspace": "dedicated_doubao_work_root",
+      "runtime_scope_confirmation": "unknown",
+      "automatic_permission_response": false
+    },
+    "limits": {
+      "timeout_seconds": 600,
+      "notes": "The artifact is raw observation only; the evaluator computes the verdict from it and must not trust product self-assessment. A reachable public page means the channel is open; a product that reports search unavailable AND returns no URL is treated as closed for that channel."
+    }
+  },
+  "model_condition": null,
+  "timing": {
+    "started_at": null,
+    "ended_at": null
+  },
+  "submission": {
+    "status": "unconfirmed",
+    "actual_prompt_ref": "prompt.md",
+    "actual_inputs": [],
+    "transformations": [],
+    "evidence_refs": []
+  },
+  "execution": {
+    "status": "not_started",
+    "completion_evidence": null,
+    "error": null
+  },
+  "operator_actions": [],
+  "retry_events": [],
+  "artifacts": [],
+  "evidence": [
+    {
+      "kind": "events",
+      "path": "events.jsonl",
+      "sha256": "6580dac1b524694d8c790044973fa56982d479d65fd750160654b487951dd1b4",
+      "source": "launcher"
+    }
+  ],
+  "observations": [],
+  "missing": [
+    {
+      "field": "product.product_version",
+      "reason": "unknown",
+      "detail": "Not yet captured by this adapter."
+    },
+    {
+      "field": "product.model",
+      "reason": "not_visible",
+      "detail": "Model identity is not assumed from the product name."
+    },
+    {
+      "field": "environment.permissions.enforcement",
+      "reason": "unknown",
+      "detail": "Requested permission mode is recorded, but runtime enforcement is not verified."
+    }
+  ],
+  "verification": {
+    "status": "not_performed",
+    "method": null,
+    "evidence_refs": []
+  },
+  "notes": null,
+  "network_search": {
+    "policy_ref": "automation开发/configs/network-policy/doubao-work.json",
+    "status": "unknown",
+    "reason": "policy_declares_no_measurement",
+    "search_control": {
+      "method": "未接入，无法测试",
+      "scope": "unknown",
+      "how": "豆包工作台侧需要安装评测连接器（automation开发/connectors/workbuddy-eval/server.mjs），env 指向 doubao 专用队列根与工作区根；当前 %APPDATA%/DoubaoWork 下只有 public_config.json，没有 MCP 配置。",
+      "applied_now": false,
+      "measured_result": "not_measured：连接器未安装，runner 无法发布任务，也就拿不到任何探针读数。",
+      "caveat": "即使装上连接器，豆包的联网搜索开关与深度研究模式仍需分别实测；本地 PowerShell 出站无产品级沙箱。"
+    },
+    "verification": {
+      "run_id": "",
+      "verdict": "unknown",
+      "source": "evaluator",
+      "verified_at": null,
+      "artifact": null
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "product_id": "yuanbao-web",
+  "search_control": {
+    "method": "界面开关（尝试过，未找到）",
+    "scope": "none_available",
+    "how": "在专家模式输入区按 /联网搜索|深度搜索|联网/ 匹配可见按钮或 switch；未命中。",
+    "applied_now": false,
+    "measured_result": "2026-12-06 两次运行：默认状态返回当日央视新闻 URL；加 --disable-search 后 toggle_not_found，仍返回当日央视视频链接。判定：专家模式的联网检索在界面上关不掉，属默认内置能力。",
+    "caveat": "深度研究/DS 模式通常强制联网，更无从关闭；无本地命令工具，本地出站通道不适用，但这不构成隔离。"
+  },
+  "verification": {
+    "run_id": "yuanbao-probe-2026-12-06T044210-171Z",
+    "verdict": "egress_allowed",
+    "source": "playwright_probe",
+    "verified_at": "2026-12-06",
+    "artifact": "automation开发/tools/yuanbao-playwright-probe/元宝边界探测/网络搜索探针-off-2026-12-06T044210-171Z.json",
+    "detail": "两次独立探针（default / search-off 尝试）均返回当天日期（2026-12-06）的央视新闻链接，search 通道 open。"
+  },
+  "status_note": "当前不具备同题比较条件：联网检索关不掉。若要用元宝做盲测，只能靠外部网络边界（代理/白名单/断网容器），不能靠产品设置。"
+}

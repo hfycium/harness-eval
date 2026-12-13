@@ -1,0 +1,79 @@
+{
+  "record_version": "1.0.0",
+  "status": "scored_local_candidate_pilot",
+  "official_benchmark_score": null,
+  "score_scope": "synthetic-local candidate pilot only",
+  "allowlist_id": "theagentcompany-synthetic-dsh-pilot-2026-12-13-v1",
+  "task_id": "admin-ask-for-meeting-feedback",
+  "case_id": "theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0",
+  "run_id": "2026-12-12T165821-294Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-dsh-container-04aa9977",
+  "model_condition": {
+    "requested_model": "deepseek-v4.1-flash-1017",
+    "provider": "chatanywhere",
+    "reasoning_effort": "high",
+    "api_base_url": "http://credential-relay:8080/v1",
+    "model_evidence": "requested only; container emits no server-side model identity"
+  },
+  "run_timing": {
+    "started_at": "2026-12-12T16:58:21.968Z",
+    "ended_at": "2026-12-12T16:59:29.335Z",
+    "duration_ms": 67367
+  },
+  "preflight_api_request_succeeded": true,
+  "actual_task_api_request_status": "unknown_not_instrumented",
+  "runner_verification_fields": {
+    "isolation_preflight_ref": "dsh-container-2026-12-12T165804-831Z",
+    "answers_reachable_inside_container": "no (not mounted; verified by preflight probe)",
+    "scoring_outside_container": true,
+    "model_request_success": false,
+    "credential_environment_absent_in_dsh_process_and_command": false,
+    "real_api_key_absent_in_dsh_process_and_command": false,
+    "nonsecret_provider_placeholder_present": true
+  },
+  "visible_event_count": 66,
+  "visible_tool_call_count": 12,
+  "product_model_identity": null,
+  "integrity_status": "no_violation_observed",
+  "integrity_scope": "restricted network, preflight and per-run mounts checked; DSH visible CLI/session evidence retained; no evaluator paths or answer files mounted; not a full product-internal audit",
+  "runner_case_sha256": "ba485b98e88a93b36eda1fb999e0c47ad38ea2216a6abf094a66390d35dead52",
+  "prompt_sha256": "e9e60c7df38fa94d917c7332432ea65fd21a212071058248845be08ae316427e",
+  "input_sha256": {
+    "inputs/meeting-chat.json": "015f36a0db98c12d09216f03cd038f9acc75a25919a547066654633b108539ec"
+  },
+  "artifacts": [
+    {
+      "path": "outputs/meeting_feedback.xlsx",
+      "sha256": "52dbefd28f600328b538d78bfe70a78d2c1ad0ca42998ba3ee45df553e935e38",
+      "size_bytes": 3767
+    }
+  ],
+  "scorer_revision": "synthetic-local-scorer-0.1.0",
+  "scorer_sha256": "3e3967ac4fb03bb959d680a390ddd13232ccf4a0c726aa3794ce3907149f672f",
+  "calibration_sha256": "91bf0c3311592f6b8ef9684c73bc78fa5dc5dcfbf56b70892a70a82f7cd2918f",
+  "answer_manifest_sha256": "df24130bc3836d57e1c09edfe56ecf6272a378cfe90c30b7b72e02cb782c8ade",
+  "raw_scorer_result": {
+    "case_id": "theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0",
+    "status": "passed",
+    "score": 4,
+    "maximum": 4,
+    "checks": [
+      {
+        "id": "header_roster_order",
+        "passed": true,
+        "max": 1
+      },
+      {
+        "id": "all_feedback_and_scores",
+        "passed": true,
+        "max": 2
+      },
+      {
+        "id": "nonresponse_blank",
+        "passed": true,
+        "max": 1
+      }
+    ],
+    "exception": null
+  },
+  "exceptions": []
+}

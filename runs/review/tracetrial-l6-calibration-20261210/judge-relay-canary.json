@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "model": "deepseek-v4.1-flash-1017",
+  "judge_thinking": "disabled_by_fixed_upstream_adapter",
+  "response_nonempty": true,
+  "response_marker_present": true,
+  "response_saved": false,
+  "prompt_saved": false,
+  "credentials_saved": false
+}

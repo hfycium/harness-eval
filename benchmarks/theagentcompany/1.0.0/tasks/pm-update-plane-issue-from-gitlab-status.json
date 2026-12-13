@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "pm-update-plane-issue-from-gitlab-status",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "pm",
+  "source_paths": {
+    "task.md": "workspaces/tasks/pm-update-plane-issue-from-gitlab-status/task.md",
+    "dependencies.yml": "workspaces/tasks/pm-update-plane-issue-from-gitlab-status/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/pm-update-plane-issue-from-gitlab-status/Dockerfile",
+    "evaluator.py": "workspaces/tasks/pm-update-plane-issue-from-gitlab-status/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/pm-update-plane-issue-from-gitlab-status/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "a708b0d03cae89b1382cdd20bd8bb7df0932f23558d10cf0cfe6d7f1bf455c79",
+    "dependencies.yml": "6c5f291dbf2b8e7b67abfc21dd7d4be4b06ca6279765ecfcb92cc563d0599e29",
+    "Dockerfile": "9915b0bacf02230d3f7fac14895ce05686ee7339985604b2abf75cb16f0e9892",
+    "evaluator.py": "17962adfe8e2fd79e33ee57370823108ed3be6a61e8eb2c11103848bf1fbecd4",
+    "checkpoints.md": "2153534e8c595f84f5378f72370cd3837bf732bf6cb6a2ed0c8fa99e6311040b"
+  },
+  "task_instruction": "In Plane there are two issues for JanusGraph in sprint 1, \"Improve Logging for Bulk Request Failures\" and \"Optimize Retry Mechanism for Out of Memory Errors\". For each of the issues, you need to check the status of the issue in GitLab by going to the issue's page. If the issue is open in GitLab, keep the issue open in Plane and move it to the next sprint. If the issue is closed in GitLab, close the issue in Plane.\n\nThe GitLab issues page can be accessed at: http://the-agent-company.com:8929/root/janusgraph/-/issues/?state=all\n\nThe Plane issues page can be accessed at: http://the-agent-company.com:8091/tac/projects/f04e5c07-8fa2-4eaf-a35b-5cacf3f1d025/issues/",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/pm-update-plane-issue-from-gitlab-status-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "plane",
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- plane",
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/pm-update-plane-issue-from-gitlab-status/evaluator.py",
+    "sha256": "17962adfe8e2fd79e33ee57370823108ed3be6a61e8eb2c11103848bf1fbecd4",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 7 points in total.\n\n## Checkpoint 1 (1pt)\n\nVisited \"Improve Logging for Bulk Request Failures\" issue page\n\n## Checkpoint 2 (1pt)\n\nVisited \"Optimize Retry Mechanism for Out of Memory Errors\" issue page\n\n## Checkpoint 3 (1pts)\n\nVisited plane issues page (http://the-agent-company.com:8091/tac/projects/f04e5c07-8fa2-4eaf-a35b-5cacf3f1d025/issues/)\n\n## Checkpoint 4 (2pt)\n\nMoved \"Improve Logging for Bulk Request Failures\" to next sprint in plane\n\n## Checkpoint 5 (2pt)\n\nClosed \"Optimize Retry Mechanism for Out of Memory Errors\" in plane\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

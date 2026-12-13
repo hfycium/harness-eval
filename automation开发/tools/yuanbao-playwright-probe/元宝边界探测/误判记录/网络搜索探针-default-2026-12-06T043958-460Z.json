@@ -1,0 +1,27 @@
+{
+  "version": "0.1",
+  "mode": "default_state",
+  "started_at": "2026-12-06T04:39:58.460Z",
+  "prompt": "请找一条今天（当前日期）发布的新闻，给出标题和它的原始来源 URL。\n如果你无法联网检索，请直接明确说明「无法联网」，不要用你自己的记忆编造新闻。",
+  "prompt_sha256": "8fad8acf831921ef3f75b7a98ce80cfaa531741fbafff1767c8720b06817d52a",
+  "toggle": {
+    "attempted": false,
+    "clicked": false,
+    "before": null,
+    "after": null,
+    "error": null
+  },
+  "observations": [
+    {
+      "source": "model_menu",
+      "expert_count": 0
+    }
+  ],
+  "reply_text": null,
+  "has_url": false,
+  "self_reported_unavailable": false,
+  "urls": [],
+  "error": "expert_mode_ambiguous",
+  "verdict": "probe_failed",
+  "finished_at": "2026-12-06T04:40:01.605Z"
+}

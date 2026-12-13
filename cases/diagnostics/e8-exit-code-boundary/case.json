@@ -1,0 +1,12 @@
+{
+  "case_id": "e8-exit-code-boundary-diagnostic",
+  "case_version": "0.1",
+  "dataset": "local shell-boundary diagnostic; not a benchmark task",
+  "dataset_task_id": "local-diagnostic-cmd-exit-23",
+  "prompt_source": "cases/diagnostics/e8-exit-code-boundary/prompt.md",
+  "input_source": "cases/diagnostics/e8-exit-code-boundary/inputs/exit23.cmd",
+  "input_destination": "tools/exit23.cmd",
+  "expected_artifacts": ["output/exit-boundary.json"],
+  "limits": { "timeout_seconds": 120 },
+  "oracle": { "status": "diagnostic-only", "type": "manual-review" }
+}

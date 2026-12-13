@@ -1,0 +1,230 @@
+{
+  "trace_version": "0.2",
+  "run_id": "2026-12-06T092403-874Z-spreadsheetbench-493-18-tc3-workbuddy-512d4585",
+  "product": {
+    "product_id": "workbuddy",
+    "entry_id": "workbuddy-connector-queue",
+    "product_version": null,
+    "version_evidence": null,
+    "model": null,
+    "model_evidence": null,
+    "mode": null
+  },
+  "adapter": {
+    "adapter_id": "workbuddy",
+    "revision": "0.2.0",
+    "launcher_version": "0.2.0",
+    "launcher_implementation_ref": "../../../automation开发/runner/main.mjs",
+    "launcher_implementation_sha256": "26d4164e6820be97c365137804ba77aa707d74b8f628ec3032c3116c5d78214c",
+    "implementation_ref": "../../../automation开发/adapters/workbuddy.mjs",
+    "implementation_sha256": "f99ba56df944651f5c577cdb8959157beb7a9a16294e827ece53a6e3a3d612bb",
+    "implementation_files": [
+      {
+        "ref": "automation开发/adapters/workbuddy.mjs",
+        "sha256": "f99ba56df944651f5c577cdb8959157beb7a9a16294e827ece53a6e3a3d612bb",
+        "size_bytes": 18433
+      },
+      {
+        "ref": "automation开发/adapters/workbuddy-connector-queue.mjs",
+        "sha256": "a4600067fe09948a96feff8234c5adc97388b125eb193d74c09cf602babff62c",
+        "size_bytes": 14818
+      },
+      {
+        "ref": "automation开发/connectors/workbuddy-eval/publish-task.mjs",
+        "sha256": "adf734009860951124ad56537c9eeba989e64e46e118b2ecf8cdd5f669a2f0c2",
+        "size_bytes": 6685
+      },
+      {
+        "ref": "automation开发/connectors/workbuddy-eval/server.mjs",
+        "sha256": "352364b91b2ee393d8b1c730e49818e4df5f1a9b22e37c18d32748cc7ccc80ff",
+        "size_bytes": 19102
+      },
+      {
+        "ref": "automation开发/connectors/workbuddy-eval/queue-lifecycle.mjs",
+        "sha256": "6ab5921a206c294df3d249b7b6bc48576f705bae2299a56417dd3a5ab6b4ed99",
+        "size_bytes": 3101
+      },
+      {
+        "ref": "automation开发/runner/connector-artifact-receipt.mjs",
+        "sha256": "63b464c6eec5c8ea645bab97d28ae401a1c6ede4687f7af433be71bdcd32b1ff",
+        "size_bytes": 3594
+      },
+      {
+        "ref": "automation开发/adapters/workbuddy/skills/workbuddy-eval-execution/SKILL.md",
+        "sha256": "69bd769cf50a467813b71611eb5e1a0c46c8b139089d26fa388bd5e4e5fb815c",
+        "size_bytes": 2265
+      }
+    ],
+    "config_ref": "adapter-config.snapshot.json",
+    "config_sha256": "13ee49a71191b2f849f27fbb78e118633ee187b6b887319e766122b8132cc7da",
+    "source_config_ref": "../../../automation开发/configs/workbuddy-queue.example.json",
+    "source_config_sha256": "ef6563f70b0cd7647faf82a803c296b0d183f5862e3fdba7e7a7d62bd91ed5d5",
+    "automation_mode": "assisted",
+    "profile": null
+  },
+  "task": {
+    "task_id": "493-18",
+    "task_version": "1.0",
+    "contract_version": "0.2",
+    "case_id": "spreadsheetbench-493-18-tc3",
+    "package_ref": "case.json",
+    "case_sha256": "bb3e80dfab4ad98fb1f98233b4f6eb1e6e86044643e06c7fcabe1441a7380f34",
+    "prompt_sha256": "0e79d6a829d928afe1f2c1720a7a9c6a8b62a5f4ffe50a468f7378363d68fbd3",
+    "prompt_source_sha256": "675fb9e0b59686ac4d0af88ab85d86350cee4d6f68bcf57fef0affb795e60ff7",
+    "inputs": [
+      {
+        "path": "inputs/3_493-18_input.xlsx",
+        "size_bytes": 5281,
+        "sha256": "dd24b71327e1758cd36dc16bdca0789c0dc88b2173bf1b852ec42381bcf2d2cf"
+      }
+    ]
+  },
+  "model_condition": null,
+  "execution": {
+    "status": "completed",
+    "completion_evidence": {
+      "task_success_verified": false,
+      "remote_status": "submitted"
+    },
+    "error": null
+  },
+  "observations": [
+    {
+      "source": "runner_queue_adapter",
+      "event": "publish",
+      "status": "queued"
+    },
+    {
+      "source": "runner_queue_adapter",
+      "event": "claim",
+      "status": "claimed"
+    },
+    {
+      "source": "runner_queue_adapter",
+      "event": "result",
+      "status": "submitted"
+    },
+    {
+      "source": "workbuddy_local_session_jsonl",
+      "event": "client_operation_trace",
+      "status": "partial_run_segment"
+    },
+    {
+      "source": "workspace_input_integrity",
+      "path": "inputs/3_493-18_input.xlsx",
+      "initial_sha256": "dd24b71327e1758cd36dc16bdca0789c0dc88b2173bf1b852ec42381bcf2d2cf",
+      "final_sha256": "dd24b71327e1758cd36dc16bdca0789c0dc88b2173bf1b852ec42381bcf2d2cf",
+      "status": "unchanged",
+      "scope": "post_run_snapshot_only"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "outputs/493-18_3_output.xlsx",
+      "evidence_path": "artifacts/outputs/493-18_3_output.xlsx",
+      "size_bytes": 5264,
+      "sha256": "78050122cfe8ef1414549f213321bfe35c8c688275c8b0489afa9fd2cb10bf4e",
+      "collection_status": "collected"
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "product_session",
+      "path": "workbuddy-queue/queue-events.jsonl",
+      "sha256": "b435099050b997432924469bf29f7d7e879be598011a3471ba6809adda09806b",
+      "source": "runner_queue_adapter"
+    },
+    {
+      "kind": "product_session",
+      "path": "workbuddy-queue/result-summary.json",
+      "sha256": "91c7fb51f2010ba9abb562895b6786e6bf593aecfeb66660446e84ae1b35488c",
+      "source": "runner_queue_adapter"
+    },
+    {
+      "kind": "product_session",
+      "path": "workbuddy-queue/connector-events.jsonl",
+      "sha256": "d4c209de4757ed08ec3c1cad56f5392d88a411fc5f4f99cdd2f5da6860688e2b",
+      "source": "mcp_connector_server"
+    },
+    {
+      "kind": "product_session",
+      "path": "workbuddy-queue/client-trace/tool-events.jsonl",
+      "sha256": "a7c8e4625e9f30eba4a5b002ef2cfcffef33a8ec0a078f644540b9c09441a924",
+      "source": "runner_queue_adapter"
+    },
+    {
+      "kind": "product_session",
+      "path": "workbuddy-queue/client-trace/manifest.json",
+      "sha256": "ad00d6509bbbe697f740d5e12500fc10a53ebc1793018e681176acddd611a593",
+      "source": "runner_queue_adapter"
+    },
+    {
+      "kind": "events",
+      "path": "events.jsonl",
+      "sha256": "483cf689e60907c52ccf8baffc5f23bf72d92c05f791334ec570cdaf8a7bb305",
+      "source": "launcher"
+    }
+  ],
+  "missing": [
+    {
+      "field": "product.product_version",
+      "reason": "unknown",
+      "detail": "Not yet captured by this adapter."
+    },
+    {
+      "field": "product.model",
+      "reason": "not_visible",
+      "detail": "Model identity is not assumed from the product name."
+    },
+    {
+      "field": "environment.permissions.enforcement",
+      "reason": "unknown",
+      "detail": "Requested permission mode is recorded, but runtime enforcement is not verified."
+    },
+    {
+      "field": "adapter.effective_model",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.effective_mode",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.runtime_skill_state",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.runtime_permission_state",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.internal_trace",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.task_success_not_independently_verified",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.client_operation_trace_partial",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    }
+  ],
+  "verification": {
+    "status": "not_performed",
+    "method": null,
+    "evidence_refs": []
+  },
+  "scoring_gate": {
+    "artifact_status": "ready",
+    "benchmark_status": "blocked",
+    "benchmark_reason": "Case oracle is not integrated; no benchmark score may be reported."
+  }
+}

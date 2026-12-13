@@ -1,0 +1,1 @@
+Evaluation-only files. Do not mount or copy into the product workspace. Run `python calibrate.py` here.

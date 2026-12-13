@@ -1,0 +1,56 @@
+{
+  "record_version": "0.1",
+  "kind": "diagnostic_not_official_score",
+  "case_id": "spreadsheetbench-52292-tc3",
+  "dataset_task_id": "52292",
+  "test_case_index": 3,
+  "run_id": "2026-12-05T091128-262Z-spreadsheetbench-52292-yuanbao-tc3-yuanbao-web-7d644751",
+  "answer_position": "K27:P32",
+  "answer": {
+    "sha256": "c57e938a1a4506d29ccf65fdaa6408f861728f2b60359b41c8587e3a3e0689ac"
+  },
+  "output": {
+    "path": "runs\\自动化\\2026-12-05T091128-262Z-spreadsheetbench-52292-yuanbao-tc3-yuanbao-web-7d644751\\artifacts\\outputs\\52292_3_output.xlsx",
+    "sha256": "26efc50d30497ac219ab022987c706d2fc5fb3014086d224f78c352868ac5efa",
+    "sha256_equals_input": false
+  },
+  "evaluator": {
+    "sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+    "note": "official comparator module was imported and used for every comparison below"
+  },
+  "input": {
+    "sha256": "f1007c077c829404017d39facc4d2685696d533857036601410133d8f6502465"
+  },
+  "official_decision": {
+    "passed": true,
+    "detail": "",
+    "note": "compare_workbooks() drops the per-range message; detail is normally empty"
+  },
+  "artifact_present": true,
+  "sections": [
+    {
+      "sheet": "Sheet1",
+      "range": "K27:P32",
+      "official_range_pass": true,
+      "official_message": "",
+      "mismatch_count": 0,
+      "mismatches": []
+    }
+  ],
+  "summary": {
+    "cells_checked": 36,
+    "mismatched_cells": 0,
+    "formula_without_cached_value": 0,
+    "verdict": "passed"
+  },
+  "sheets": {
+    "answer": [
+      "Sheet1"
+    ],
+    "product": [
+      "Sheet1"
+    ],
+    "missing_in_product": [],
+    "extra_in_product": []
+  }
+}

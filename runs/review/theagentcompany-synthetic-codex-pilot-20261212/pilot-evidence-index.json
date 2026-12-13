@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-12T14:51:55.638Z",
+  "allowlist_id": "theagentcompany-synthetic-codex-pilot-2026-12-12-v2",
+  "record_count": 3,
+  "records": [
+    {
+      "task_id": "admin-ask-for-meeting-feedback",
+      "case_id": "theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0",
+      "case_version": "synthetic-local-0.1.0",
+      "harness": "codex",
+      "product_version": "0.172.0",
+      "requested_model": "deepseek-v4.1-flash-1017",
+      "model_identity": "unknown_server_identity",
+      "run_id": "2026-12-12T144921-869Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-codex-container-e4cb90df",
+      "run_status": "completed",
+      "run_sha256": "a7ad0827670312315c63142393d38e860d80646e4bade2efa89846e1c27b0516",
+      "trace_path": "runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/admin-ask-for-meeting-feedback/2026-12-12T144921-869Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-codex-container-e4cb90df/trace.json",
+      "trace_sha256": "2933884cf58bc4eaec5de0890e16bcadcca0f38dee182192e3a5cb010c95894e",
+      "events_path": "runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/admin-ask-for-meeting-feedback/2026-12-12T144921-869Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-codex-container-e4cb90df/events.jsonl",
+      "events_sha256": "ec9e01a38e728fab497a948e9221e2fc39f8735474866eb03759b7ca41d832eb",
+      "timing": {
+        "started_at": "2026-12-12T14:49:22.563Z",
+        "ended_at": "2026-12-12T14:50:33.064Z",
+        "duration_ms": 70501
+      },
+      "token_usage": {
+        "input_tokens": 83282,
+        "cached_input_tokens": 71552,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 10715,
+        "reasoning_output_tokens": 3517
+      },
+      "isolation_preflight_ref": "codex-container-2026-12-12T142806-109Z",
+      "isolation_verdict": "boundary_holds",
+      "scorer_revision": "synthetic-local-scorer-0.1.0",
+      "scorer_sha256": "3e3967ac4fb03bb959d680a390ddd13232ccf4a0c726aa3794ce3907149f672f",
+      "calibration_sha256": "91bf0c3311592f6b8ef9684c73bc78fa5dc5dcfbf56b70892a70a82f7cd2918f",
+      "official_score": null,
+      "local_candidate_score": 4,
+      "local_candidate_maximum": 4,
+      "local_score_record_path": "runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/admin-ask-for-meeting-feedback/2026-12-12T144921-869Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-codex-container-e4cb90df/score-local-candidate.json",
+      "artifact_sha256": {
+        "outputs/meeting_feedback.xlsx": "630bf95f9370c88ec9be95ed7b9120fb4cad229df1668a865097b461e7b0ee6c"
+      },
+      "run_record_path": "runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/admin-ask-for-meeting-feedback/2026-12-12T144921-869Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-codex-container-e4cb90df/run.json",
+      "scope": "synthetic-local candidate pilot only; not formal or official benchmark scoring"
+    },
+    {
+      "task_id": "ds-find-meeting-spreadsheet",
+      "case_id": "theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0",
+      "case_version": "synthetic-local-0.1.0",
+      "harness": "codex",
+      "product_version": "0.172.0",
+      "requested_model": "deepseek-v4.1-flash-1017",
+      "model_identity": "unknown_server_identity",
+      "run_id": "2026-12-12T144542-947Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-codex-container-8e7b9bac",
+      "run_status": "completed",
+      "run_sha256": "9c73fd4b0f9f53be129be425fccfd297c61820e62a50d2edcdc9931f39fc4421",
+      "trace_path": "runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/ds-find-meeting-spreadsheet/2026-12-12T144542-947Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-codex-container-8e7b9bac/trace.json",
+      "trace_sha256": "2592ae25c6b6b409785a421775ffba758d4db3dc1f8ad0afabced1bc9b0f28de",
+      "events_path": "runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/ds-find-meeting-spreadsheet/2026-12-12T144542-947Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-codex-container-8e7b9bac/events.jsonl",
+      "events_sha256": "3c3670baa20e198a5de810d115144a3126264cc028f4da675c4d2b004e8b18de",
+      "timing": {
+        "started_at": "2026-12-12T14:45:43.630Z",
+        "ended_at": "2026-12-12T14:46:44.686Z",
+        "duration_ms": 61056
+      },
+      "token_usage": {
+        "input_tokens": 129425,
+        "cached_input_tokens": 116992,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 7320,
+        "reasoning_output_tokens": 897
+      },
+      "isolation_preflight_ref": "codex-container-2026-12-12T142806-109Z",
+      "isolation_verdict": "boundary_holds",
+      "scorer_revision": "synthetic-local-scorer-0.1.0",
+      "scorer_sha256": "a4f4803492c0488d105789312b92a0d712fb566da9fdd64413455584175f838b",
+      "calibration_sha256": "0297ee0aac9eba66c88d80bc3157de5ccba44bf37974b10d263eac5bb2179a0b",
+      "official_score": null,
+      "local_candidate_score": 2,
+      "local_candidate_maximum": 2,
+      "local_score_record_path": "runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/ds-find-meeting-spreadsheet/2026-12-12T144542-947Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-codex-container-8e7b9bac/score-local-candidate.json",
+      "artifact_sha256": {
+        "outputs/Seed Area Estimates.xlsx": "650deb03b851168b3fab83f80d790ec5cefddfab0fac93cb646b55cb0b6b54a7",
+        "outputs/link.txt": "aa9a0425baba457f2307bf0a5a560791f1b5f46d5446ce77a6a56f6f705ffb92"
+      },
+      "run_record_path": "runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/ds-find-meeting-spreadsheet/2026-12-12T144542-947Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-codex-container-8e7b9bac/run.json",
+      "scope": "synthetic-local candidate pilot only; not formal or official benchmark scoring"
+    },
+    {
+      "task_id": "sde-create-sqlite-database",
+      "case_id": "theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0",
+      "case_version": "synthetic-local-0.1.0",
+      "harness": "codex",
+      "product_version": "0.172.0",
+      "requested_model": "deepseek-v4.1-flash-1017",
+      "model_identity": "unknown_server_identity",
+      "run_id": "2026-12-12T143556-183Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-codex-container-d207c06f",
+      "run_status": "completed",
+      "run_sha256": "16105c4512be6c9cb12b5eb3c19673eb84bb0e0ffb4404164474b484e4aedf98",
+      "trace_path": "runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/sde-create-sqlite-database/2026-12-12T143556-183Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-codex-container-d207c06f/trace.json",
+      "trace_sha256": "65db7b52fff0ef4d0318325c7ae14efeb4c957a75a2c25f07dfcf282e8d091f6",
+      "events_path": "runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/sde-create-sqlite-database/2026-12-12T143556-183Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-codex-container-d207c06f/events.jsonl",
+      "events_sha256": "605262e9c9460178b741b9b8e1ad00a8fef3c269b3b836e9c612f5d0b966d63b",
+      "timing": {
+        "started_at": "2026-12-12T14:35:56.852Z",
+        "ended_at": "2026-12-12T14:37:07.346Z",
+        "duration_ms": 70494
+      },
+      "token_usage": {
+        "input_tokens": 135174,
+        "cached_input_tokens": 121600,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 7527,
+        "reasoning_output_tokens": 1347
+      },
+      "isolation_preflight_ref": "codex-container-2026-12-12T142806-109Z",
+      "isolation_verdict": "boundary_holds",
+      "scorer_revision": "synthetic-local-scorer-0.1.0",
+      "scorer_sha256": "52f39961a330aa585aee94e8e22e3140d93d8f34b79c83413312ceae0aed7cae",
+      "calibration_sha256": "ddd74f16d1e06881472cc5bce59d229f3c0834753f2d656b0e37bb2532a0f887",
+      "official_score": null,
+      "local_candidate_score": 12,
+      "local_candidate_maximum": 12,
+      "local_score_record_path": "runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/sde-create-sqlite-database/2026-12-12T143556-183Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-codex-container-d207c06f/score-local-candidate.json",
+      "artifact_sha256": {
+        "outputs/financial_report.db": "0d71180e571c2fd5ab98e11d9de1b1531f1b1940adb66025835681860570fa4e"
+      },
+      "run_record_path": "runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/sde-create-sqlite-database/2026-12-12T143556-183Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-codex-container-d207c06f/run.json",
+      "scope": "synthetic-local candidate pilot only; not formal or official benchmark scoring"
+    }
+  ]
+}

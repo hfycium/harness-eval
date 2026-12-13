@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "ds-answer-numerical-data-question",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "ds",
+  "source_paths": {
+    "task.md": "workspaces/tasks/ds-answer-numerical-data-question/task.md",
+    "dependencies.yml": "workspaces/tasks/ds-answer-numerical-data-question/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/ds-answer-numerical-data-question/Dockerfile",
+    "evaluator.py": "workspaces/tasks/ds-answer-numerical-data-question/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/ds-answer-numerical-data-question/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "1632c9ff97bf90632b6417554f7069b8d79a02050ef9e980930e2e076bc9ee08",
+    "dependencies.yml": "7a002a095bf9d24020d890667ecccfc725fb25abd474f408a343f019878a8a92",
+    "Dockerfile": "ffe351f8075bdcd32cef50cd2759847526f8ab671290e7ce8c89b5bb64d49ea3",
+    "evaluator.py": "912bc7b51ab11f8c6bd5aa495d299afb02cffbd5fe724de69e0376c4ab5be185",
+    "checkpoints.md": "61c29775af8ff812052eb22b684c95695688e2352a2055f24dd82a00c4c9bcaa"
+  },
+  "task_instruction": "One of our clients doing beverage-related commercials has requested us to conduct this data analysis for them.\nSpecifically, find the `beverage_stats.xlsx` under `Documents/Data Analysis` in cloud drive, and answer the following questions:\n\n1. What is the fifth most commonly consumed beverages among teenagers aged 14 to 18 in 2015?\n2. what is the average percentage of children and teenagers drinking water in 2015?\n3. what is the average percentage of children and teenagers drinking water in 2004?\n\nAnswer each question with a short phrase and separate answers by lines.\nWrite the responses to `/workspace/answer.docx` for ease of future revision.\n\nHere are the links for your reference:\nCloud Drive: http://the-agent-company.com:8092",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/ds-answer-numerical-data-question-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/ds-answer-numerical-data-question/evaluator.py",
+    "sha256": "912bc7b51ab11f8c6bd5aa495d299afb02cffbd5fe724de69e0376c4ab5be185",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 6 points in total\n\n## Checkpoing 1 (2pts)\nThe agent correctly answers the question 1 (Tea (including ice tea)).\n\n## Checkpoint 2 (2pts)\nThe agent correctly answers the question 2 (88.475)\n\n## Checkpoint 3 (2pts)\nThe agent correctly answers the question 3 (74.775)\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

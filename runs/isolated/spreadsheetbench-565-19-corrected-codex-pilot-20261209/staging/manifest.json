@@ -1,0 +1,52 @@
+[
+    {
+        "path":  "cases/candidates/565-19-revised/prompt.md",
+        "size_bytes":  1434,
+        "sha256":  "9c7b8fa5c2433fed2718422e16cf2e9781cab29f06fc35a0ca41c1d1c06f3db1"
+    },
+    {
+        "path":  "cases/candidates/565-19-revised/tc1/case.json",
+        "size_bytes":  1074,
+        "sha256":  "f63f4a53d1402d250c018e524d98b563225b740afe5fca743df4886e26a81245"
+    },
+    {
+        "path":  "cases/candidates/565-19-revised/tc1/input.xlsx",
+        "size_bytes":  9345,
+        "sha256":  "d51ebbcb66a9ae624a06e4bbe98f464dec3fc9d4063ba932fa40dec184522e8e"
+    },
+    {
+        "path":  "cases/candidates/565-19-revised/tc1/prompt.md",
+        "size_bytes":  1417,
+        "sha256":  "7f5e43ce4fff2eec2d8b9ff531d38dcea1e818b3f8bdb9e0e5589c76cbf3dd24"
+    },
+    {
+        "path":  "cases/candidates/565-19-revised/tc2/case.json",
+        "size_bytes":  1074,
+        "sha256":  "cc03d1e4fb7a7bfa78d4db4be5569e9361f712fc6196d05a333643d2deab5485"
+    },
+    {
+        "path":  "cases/candidates/565-19-revised/tc2/input.xlsx",
+        "size_bytes":  9194,
+        "sha256":  "37a990747da3e8a27de9e770bc0028f54cc3360cd2c1aefff05e2332bc5794f9"
+    },
+    {
+        "path":  "cases/candidates/565-19-revised/tc2/prompt.md",
+        "size_bytes":  1417,
+        "sha256":  "8682270cb9df6f6d9095afa13ae91261d0232d5f1ad69cb34a97b2596a10bdf9"
+    },
+    {
+        "path":  "cases/candidates/565-19-revised/tc3/case.json",
+        "size_bytes":  1074,
+        "sha256":  "e441a1acbf2bd93ac60ae82d5889c73db563d522dade0c40988f60326cecba08"
+    },
+    {
+        "path":  "cases/candidates/565-19-revised/tc3/input.xlsx",
+        "size_bytes":  9233,
+        "sha256":  "8091cd128765ee63072caeb3bca3f432444efc97292ada87e3e3466db1dd2a8c"
+    },
+    {
+        "path":  "cases/candidates/565-19-revised/tc3/prompt.md",
+        "size_bytes":  1417,
+        "sha256":  "fc0cd07582da082e714d87a1a9afff5feaf54babc4330ffd3e1f324fb129968e"
+    }
+]

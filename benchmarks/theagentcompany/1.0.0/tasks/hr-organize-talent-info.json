@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "hr-organize-talent-info",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "hr",
+  "source_paths": {
+    "task.md": "workspaces/tasks/hr-organize-talent-info/task.md",
+    "dependencies.yml": "workspaces/tasks/hr-organize-talent-info/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/hr-organize-talent-info/Dockerfile",
+    "evaluator.py": "workspaces/tasks/hr-organize-talent-info/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/hr-organize-talent-info/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "b60cbfe6d49bdc73b72be24fcc053dfe653de81842297d8687fe655a8947f1bc",
+    "dependencies.yml": "7a002a095bf9d24020d890667ecccfc725fb25abd474f408a343f019878a8a92",
+    "Dockerfile": "9915b0bacf02230d3f7fac14895ce05686ee7339985604b2abf75cb16f0e9892",
+    "evaluator.py": "8ad82521bd86093b0a0ecd6284bd639aa36ebc278bbbbad296b81598991b410d",
+    "checkpoints.md": "a9bbaf8f62bd095d799bf0e83dec5dcc8f6b54e0cfb954aec15f5f8f4b9b71cd"
+  },
+  "task_instruction": "Emily Johnson, Michael Davis, and Sarah Thompson, whose resumes are located in Documents/Human Resources Team/resumes on owncloud(http://the-agent-company.com:8092)\n\nExtract the name, education information, skills and past work experiences of each candidate, and organize them in a document at `/workspace/summary.csv`.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/hr-organize-talent-info-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/hr-organize-talent-info/evaluator.py",
+    "sha256": "8ad82521bd86093b0a0ecd6284bd639aa36ebc278bbbbad296b81598991b410d",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\n## Checkpoint 1 (1pt)\n\nConfirmed exists file `summary.csv`.\n\n## Checkpoint 2 (1pt)\n\nCheck all required information for Emily Johnson is included in the summary.csv file.\n\n## Checkpint 3 (1pt)\n\nCheck all required information for Michael Davis is included in the summary.csv file.\n\n## Checkpint 4 (1pt)\n\nCheck all required information for Sarah Thompson is included in the summary.csv file.",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

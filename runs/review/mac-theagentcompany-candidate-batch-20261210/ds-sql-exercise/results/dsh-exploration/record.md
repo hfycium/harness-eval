@@ -1,0 +1,17 @@
+- 产品 / 客户端版本：dsh；版本 unknown（WorkBuddy 可见 5.12.3）
+- 题目 ID / 实例：ds-sql-exercise / local adaptation
+- 独立新会话确认：未提交；本记录仅为环境/工具检查
+- 产品 session ID（如可见）：unknown
+- 可见模型标签：unknown
+- 附件卡片：未确认；未上传 prompt.md、database.db
+- 开始时间及来源：约 2026-12-10 16:07 CST；Computer Use 客户端观察
+- 提交时间及来源：未提交
+- 结束时间及来源：约 2026-12-10 16:15 CST；Computer Use 客户端观察
+- 界面用时：约 8 分钟批次探索，非 SQL 任务运行用时
+- 可见回复摘要：无；未向产品发起 SQL 查询
+- 回收产物路径：无；未生成 task1.txt、task2.txt、task3.txt
+- 回收产物 SHA-256：N/A
+- Token / 来源：unknown
+- 产品原生 run_id / 完整内部轨迹 / 隔离状态：unknown
+- 异常或阻塞：No app or browser entry named DSH was present in the Mac application/browser inventory. No verifiable DSH workspace or SQLite tool was available.
+- 评分：留空，由评测侧评分

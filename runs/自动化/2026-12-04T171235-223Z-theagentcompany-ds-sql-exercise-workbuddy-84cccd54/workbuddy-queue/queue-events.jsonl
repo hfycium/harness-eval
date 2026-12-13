@@ -1,0 +1,3 @@
+{"timestamp":"2026-12-04T17:12:35.244Z","source":"runner_queue_adapter","run_id":"2026-12-04T171235-223Z-theagentcompany-ds-sql-exercise-workbuddy-84cccd54","event":"publish","status":"queued","task_sha256":"e3ddfe1b14a9f241469d4bef48425a02c0d8a50cc4513c1d34ec53304fd0f117"}
+{"timestamp":"2026-12-04T17:27:35.247Z","source":"runner_queue_adapter","run_id":"2026-12-04T171235-223Z-theagentcompany-ds-sql-exercise-workbuddy-84cccd54","event":"wait","status":"timed_out"}
+{"timestamp":"2026-12-04T17:27:35.254Z","source":"runner_queue_adapter","run_id":"2026-12-04T171235-223Z-theagentcompany-ds-sql-exercise-workbuddy-84cccd54","event":"timeout_reconciliation","status":"manual_reconciliation_required","states":{"pending":true,"claimed":false,"results":false,"expired":false}}

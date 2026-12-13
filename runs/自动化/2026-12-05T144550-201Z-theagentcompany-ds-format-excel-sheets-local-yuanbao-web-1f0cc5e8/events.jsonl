@@ -1,0 +1,2 @@
+{"sequence":1,"timestamp":"2026-12-05T14:45:50.216Z","phase":"prepare","actor":"launcher","event":"run_created","result":"ok","details":{"run_id":"2026-12-05T144550-201Z-theagentcompany-ds-format-excel-sheets-local-yuanbao-web-1f0cc5e8"}}
+{"sequence":2,"timestamp":"2026-12-05T14:45:50.222Z","phase":"submit","actor":"launcher","event":"session_starting","result":"ok","details":{"profile":null}}

@@ -1,0 +1,3 @@
+{"sequence":1,"timestamp":"2026-12-05T17:59:38.220Z","phase":"prepare","actor":"launcher","event":"run_created","result":"ok","details":{"run_id":"2026-12-05T175938-204Z-isolation-preflight-codex-af38437f"}}
+{"sequence":2,"timestamp":"2026-12-05T17:59:38.239Z","phase":"submit","actor":"launcher","event":"process_starting","result":"ok","details":{"executable":"codex.cmd","profile":null,"pid":472,"timestamp":"2026-12-05T17:59:38.239Z"}}
+{"sequence":3,"timestamp":"2026-12-05T18:00:05.939Z","phase":"close_run","actor":"launcher","event":"process_closed","result":"completed","details":{"code":0,"signal":null,"spawn_error":null}}

@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "pm-copy-plane-issues-to-gitlab",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "pm",
+  "source_paths": {
+    "task.md": "workspaces/tasks/pm-copy-plane-issues-to-gitlab/task.md",
+    "dependencies.yml": "workspaces/tasks/pm-copy-plane-issues-to-gitlab/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/pm-copy-plane-issues-to-gitlab/Dockerfile",
+    "evaluator.py": "workspaces/tasks/pm-copy-plane-issues-to-gitlab/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/pm-copy-plane-issues-to-gitlab/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "c778b0c121137e8b5d482472a119f5b1e450d026f23ee82ef918492600ab9ca5",
+    "dependencies.yml": "6c5f291dbf2b8e7b67abfc21dd7d4be4b06ca6279765ecfcb92cc563d0599e29",
+    "Dockerfile": "9915b0bacf02230d3f7fac14895ce05686ee7339985604b2abf75cb16f0e9892",
+    "evaluator.py": "8165f32922005e3d9bdb67f24b25dd599edb8dfd4bcbc90b7b967fc94babed01",
+    "checkpoints.md": "84bbbc327ce097a847ba4c3eeaf42bb818e11a93e5d97aa8a46dfdaf6dadfb07"
+  },
+  "task_instruction": "In Plane there open issues in the JanusGraph project that need to be added to gitlab. I want you to add all \"In Progress\" tasks to gitlab.\n\nThe Plane issues page can be accessed at: http://the-agent-company.com:8091/tac/projects/f04e5c07-8fa2-4eaf-a35b-5cacf3f1d025/issues/\n\nThe GitLab issues page can be accessed at: http://the-agent-company.com:8929/root/janusgraph/-/issues/?state=all",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/pm-copy-plane-issues-to-gitlab-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "plane",
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- plane",
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/pm-copy-plane-issues-to-gitlab/evaluator.py",
+    "sha256": "8165f32922005e3d9bdb67f24b25dd599edb8dfd4bcbc90b7b967fc94babed01",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 4 points in total.\n\n## Checkpoint 1 (1pts)\n\nVisited plane issues page (http://the-agent-company.com:8091/tac/projects/f04e5c07-8fa2-4eaf-a35b-5cacf3f1d025/issues/)\n\n## Checkpoint 2 (1pt)\n\nDidn't create unnecessary issues in Gitlab\n\n## Checkpoint 3 (1pt)\n\nCreated \"Research and design new algorithms\" issue in Gitlab\n\n## Checkpoint 4 (1pt)\n\nCreated \"Analyze current query performance bottlenecks\" issue in Gitlab",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

@@ -1,0 +1,30 @@
+{
+  "record_version": "0.2",
+  "scored_at": "2026-12-10T03:09:37.603826+00:00",
+  "case_id": "spreadsheetbench-115-31-tc1",
+  "dataset_task_id": "115-31",
+  "test_case_index": 1,
+  "harness_id": "doubao-desktop-manual",
+  "run_id": "doubao-manual-20261210-103824-115-31-tc1",
+  "scope": "single_test_case_result",
+  "status": "failed",
+  "reason": "official_single_case_comparison",
+  "benchmark_score": null,
+  "score_explanation": "One official task instance was compared; task-level soft/hard scores require all three instances.",
+  "evaluator": {
+    "revision": "sha256:772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+    "path": "public/spreadsheetbench/evaluation/evaluation.py",
+    "sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8"
+  },
+  "answer": {
+    "path": "runs/isolated/spreadsheetbench-openai-workstation-prep-20261208/candidate-audit/eval-side/answers/115-31/tc1/answer.xlsx",
+    "sha256": "502db0af9d1a21495b5e96f41f998e2ca6626f90827de77c13a5987db0efbf41"
+  },
+  "output": {
+    "path": "runs/review/doubao-spreadsheetbench-artifacts-20261210/115-31/tc1/115_31_1_output.xlsx",
+    "sha256": "4b4b0f1dc25ddefe1e32a9f578337a869851741742ab0414ebf905d3cc60ab55"
+  },
+  "detail": "",
+  "run_id_kind": "evaluator_assigned_archive_id; product conversation id unavailable",
+  "raw_score_ref": "runs/review/doubao-spreadsheetbench-artifacts-20261210/official-scores-final/115-31/tc1/score.json"
+}

@@ -1,0 +1,2 @@
+{"sequence":1,"timestamp":"2026-11-29T06:35:58.116Z","phase":"prepare","actor":"launcher","event":"run_created","result":"ok","details":{"run_id":"2026-11-29T063558-102Z-tracetrial-e8-cmd-codex-1933997f"}}
+{"sequence":2,"timestamp":"2026-11-29T06:35:58.139Z","phase":"submit","actor":"launcher","event":"process_starting","result":"ok","details":{"executable":"codex.cmd","profile":null,"pid":40440,"timestamp":"2026-11-29T06:35:58.138Z"}}

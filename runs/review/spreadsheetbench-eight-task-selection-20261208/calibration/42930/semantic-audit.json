@@ -1,0 +1,23 @@
+﻿{
+  "dataset_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+  "task_id": "42930",
+  "answer_position": "C2:C22",
+  "semantic_audit": "excluded_due_input_answer_conflict",
+  "criteria": "Map each subdivision to a unique rank according to its earliest Year House Built value.",
+  "input_earliest_year_by_subdivision": {
+    "tc1": {"C": 1910, "G": 1910, "B": 1911, "A": 1912, "D": 1913, "E": 1917, "F": 1918},
+    "tc2": {"D": 1910, "G": 1910, "B": 1911, "A": 1912, "E": 1917, "F": 1918, "C": 1920},
+    "tc3": {"C": 1910, "G": 1910, "B": 1911, "A": 1912, "D": 1913, "E": 1917, "F": 1918}
+  },
+  "answer_lookup_tables": {
+    "tc1": {"C": 1, "G": 2, "B": 3, "A": 4, "D": 5, "E": 6, "F": 7},
+    "tc2": {"C": 1, "G": 2, "B": 3, "A": 4, "D": 5, "E": 6, "F": 7},
+    "tc3": {"C": 9, "G": 2, "B": 3, "A": 4, "D": 5, "E": 6, "F": 7}
+  },
+  "issues": [
+    "tc2 ranks C first despite its earliest year being 1920; D and G are earliest in the input.",
+    "tc3 maps C to 9 while the other answer lookup ranks range 2 through 7; ranks 1 and 8 are absent.",
+    "Official comparator self/no-op/single-cell calibration alone does not detect the semantic mismatch."
+  ],
+  "decision": "Do not recommend as a benchmark candidate unless official reference is independently reconciled; preserve source answer and evaluator unchanged."
+}

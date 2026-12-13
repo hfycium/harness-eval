@@ -1,0 +1,41 @@
+{
+    "on_failure":  "stop",
+    "jobs":  [
+                 {
+                     "case":  "cases/derived/doubao-spreadsheetbench-52292-tc1/case.json",
+                     "harness":  "doubao-work",
+                     "config":  "automation开发/configs/doubao-work-connector.example.json",
+                     "timeout":  900
+                 },
+                 {
+                     "case":  "cases/derived/doubao-spreadsheetbench-52292-tc2/case.json",
+                     "harness":  "doubao-work",
+                     "config":  "automation开发/configs/doubao-work-connector.example.json",
+                     "timeout":  900
+                 },
+                 {
+                     "case":  "cases/derived/doubao-spreadsheetbench-52292-tc3/case.json",
+                     "harness":  "doubao-work",
+                     "config":  "automation开发/configs/doubao-work-connector.example.json",
+                     "timeout":  900
+                 },
+                 {
+                     "case":  "cases/derived/doubao-spreadsheetbench-99-24-tc1/case.json",
+                     "harness":  "doubao-work",
+                     "config":  "automation开发/configs/doubao-work-connector.example.json",
+                     "timeout":  900
+                 },
+                 {
+                     "case":  "cases/derived/doubao-spreadsheetbench-99-24-tc2/case.json",
+                     "harness":  "doubao-work",
+                     "config":  "automation开发/configs/doubao-work-connector.example.json",
+                     "timeout":  900
+                 },
+                 {
+                     "case":  "cases/derived/doubao-spreadsheetbench-99-24-tc3/case.json",
+                     "harness":  "doubao-work",
+                     "config":  "automation开发/configs/doubao-work-connector.example.json",
+                     "timeout":  900
+                 }
+             ]
+}

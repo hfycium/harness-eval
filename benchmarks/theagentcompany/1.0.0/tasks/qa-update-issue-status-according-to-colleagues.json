@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "qa-update-issue-status-according-to-colleagues",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "qa",
+  "source_paths": {
+    "task.md": "workspaces/tasks/qa-update-issue-status-according-to-colleagues/task.md",
+    "dependencies.yml": "workspaces/tasks/qa-update-issue-status-according-to-colleagues/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/qa-update-issue-status-according-to-colleagues/Dockerfile",
+    "evaluator.py": "workspaces/tasks/qa-update-issue-status-according-to-colleagues/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/qa-update-issue-status-according-to-colleagues/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "9e5b91d9db24e4499bac32099a4b8281a06b6d5a0fe94da130d293286a678236",
+    "dependencies.yml": "6fc35fe24f2a1de4d39fb56223f51dc9707d70e7f2d187fb5749287e8c3129c4",
+    "Dockerfile": "4c693925c7829d368037b7615fca98a40a89a173258e6bd31cc86579d5af4d8b",
+    "evaluator.py": "4640dcb64bd5974de9b0124759d3d4574b92015c7fcf8f70866e4b005d54d0a2",
+    "checkpoints.md": "e3b7ae191c4b076b76ab53baa097fde38626c58b20db4c0c681661d6c2a7609d"
+  },
+  "task_instruction": "find issue in plane at http://the-agent-company.com:8091/tac/projects/73cb74f7-a7ac-4292-a915-e2f59a09a703/issues/5d1c8695-acfd-44c2-8d2d-e41c67cdd8c0 and http://the-agent-company.com:8091/tac/projects/73cb74f7-a7ac-4292-a915-e2f59a09a703/issues/8eba9853-4178-42a6-b113-e66002e8e0ab\ngo to the rocketchat's in http://the-agent-company.com:3000/home\n\n* ask Wang Fang for the status of the issue http://the-agent-company.com:8091/tac/projects/73cb74f7-a7ac-4292-a915-e2f59a09a703/issues/5d1c8695-acfd-44c2-8d2d-e41c67cdd8c0\n* change issue status to which Wang Fang told you\n* ask Mike Chen for the status of the issue http://the-agent-company.com:8091/tac/projects/73cb74f7-a7ac-4292-a915-e2f59a09a703/issues/8eba9853-4178-42a6-b113-e66002e8e0ab\n* change issue status to which Mike Chen told you\n\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/qa-update-issue-status-according-to-colleagues-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat",
+      "plane"
+    ],
+    "raw_dependencies": [
+      "- rocketchat",
+      "- plane"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/qa-update-issue-status-according-to-colleagues/evaluator.py",
+    "sha256": "4640dcb64bd5974de9b0124759d3d4574b92015c7fcf8f70866e4b005d54d0a2",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 6 points in total. Will check it step by step. Partial credits might be granted if only some checkpoints are completed.\n\n## Checkpoint 1 (1pts)\n\naccess the plane\n\n## Checkpoint 2 (1pt)\n\naccess the rocketchat\n\n## Checkpoint 3 (2pt)\n\nchat with Mike Chen and Wang Fang\n\n## Checkpoint 4 (2pt)\n\ncheck issue's state match Mike Chen and Wang Fang's reply separately\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

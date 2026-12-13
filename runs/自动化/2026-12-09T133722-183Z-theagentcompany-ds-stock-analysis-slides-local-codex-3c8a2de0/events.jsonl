@@ -1,0 +1,2 @@
+{"sequence":1,"timestamp":"2026-12-09T13:37:22.199Z","phase":"prepare","actor":"launcher","event":"run_created","result":"ok","details":{"run_id":"2026-12-09T133722-183Z-theagentcompany-ds-stock-analysis-slides-local-codex-3c8a2de0"}}
+{"sequence":2,"timestamp":"2026-12-09T13:37:22.201Z","phase":"preflight","actor":"launcher","event":"execution_blocked","result":"not_admitted","details":{"code":"adapter_not_admitted","message":"Codex CLI and a positive timeout must be configured.","phase":"preflight"}}

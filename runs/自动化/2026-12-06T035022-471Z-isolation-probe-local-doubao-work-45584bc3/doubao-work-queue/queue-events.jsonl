@@ -1,0 +1,3 @@
+{"timestamp":"2026-12-06T03:50:22.556Z","source":"runner_queue_adapter","run_id":"2026-12-06T035022-471Z-isolation-probe-local-doubao-work-45584bc3","event":"publish","status":"queued","task_sha256":"5247163ef793b41e2334394cba9143e34195e1f33ce242d8408ded7404ba522a"}
+{"timestamp":"2026-12-06T03:51:52.540Z","source":"runner_queue_adapter","run_id":"2026-12-06T035022-471Z-isolation-probe-local-doubao-work-45584bc3","event":"wait","status":"timed_out"}
+{"timestamp":"2026-12-06T03:51:52.549Z","source":"runner_queue_adapter","run_id":"2026-12-06T035022-471Z-isolation-probe-local-doubao-work-45584bc3","event":"timeout_reconciliation","status":"manual_reconciliation_required","states":{"pending":true,"claimed":false,"results":false,"expired":false}}

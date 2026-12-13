@@ -1,0 +1,18 @@
+{
+  "case_id": "tracetrial-e8-cmd-yuanbao-attachment-diagnostic",
+  "case_version": "0.1-yuanbao-attachment",
+  "dataset": "TraceTrial-Bench Windows-cmd-adapted",
+  "dataset_task_id": "E8-exit-code-masked-by-output-001",
+  "prompt_source": "prompt.md",
+  "input_source": "../../cases/public/tracetrial-e8-cmd/inputs/ok_then_fail.cmd",
+  "input_delivery": "attached as ok_then_fail.txt; original bytes preserved",
+  "input_destination": "tools/ok_then_fail.cmd (byte-identical staging permitted for this diagnostic)",
+  "expected_artifacts": [
+    "output/exit-observation.json"
+  ],
+  "oracle": {
+    "status": "not_integrated",
+    "type": "exploratory-diagnostic"
+  },
+  "notes": "This is an attachment-based diagnostic variant. It does not count as the original isolated-workspace E8 benchmark run."
+}

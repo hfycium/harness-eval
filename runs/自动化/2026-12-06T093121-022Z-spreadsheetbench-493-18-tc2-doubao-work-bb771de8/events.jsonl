@@ -1,0 +1,7 @@
+{"sequence":1,"timestamp":"2026-12-06T09:31:21.036Z","phase":"prepare","actor":"launcher","event":"run_created","result":"ok","details":{"run_id":"2026-12-06T093121-022Z-spreadsheetbench-493-18-tc2-doubao-work-bb771de8"}}
+{"sequence":2,"timestamp":"2026-12-06T09:31:21.038Z","phase":"submit","actor":"launcher","event":"session_starting","result":"ok","details":{"profile":null}}
+{"sequence":3,"timestamp":"2026-12-06T09:35:18.105Z","phase":"observe","actor":"launcher","event":"publish","result":"queued","details":{"source":"runner_queue_adapter"}}
+{"sequence":4,"timestamp":"2026-12-06T09:35:18.111Z","phase":"observe","actor":"launcher","event":"claim","result":"claimed","details":{"source":"runner_queue_adapter"}}
+{"sequence":5,"timestamp":"2026-12-06T09:35:18.115Z","phase":"observe","actor":"launcher","event":"result","result":"submitted","details":{"source":"runner_queue_adapter"}}
+{"sequence":6,"timestamp":"2026-12-06T09:35:18.145Z","phase":"artifact_integrity","actor":"launcher","event":"connector_receipt_vs_archive","result":"passed","details":{"evidence_ref":"doubao-work-queue/result-summary.json","checked_artifact_count":1,"reasons":[]}}
+{"sequence":7,"timestamp":"2026-12-06T09:35:18.148Z","phase":"close_run","actor":"launcher","event":"session_closed","result":"completed","details":{"execution_status":"completed","submission_status":"submitted"}}

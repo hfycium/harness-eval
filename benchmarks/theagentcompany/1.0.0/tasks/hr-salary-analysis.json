@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "hr-salary-analysis",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "hr",
+  "source_paths": {
+    "task.md": "workspaces/tasks/hr-salary-analysis/task.md",
+    "dependencies.yml": "workspaces/tasks/hr-salary-analysis/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/hr-salary-analysis/Dockerfile",
+    "evaluator.py": "workspaces/tasks/hr-salary-analysis/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/hr-salary-analysis/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "4b7978b66998d58a79da40bd109e00b4afdca8efb24d080f7e702932747b1f36",
+    "dependencies.yml": "c9bf13218d2430f6b603c969417222b281dfb5f9539584b1cb077064a6ba2d86",
+    "Dockerfile": "a281ef3c34c68760d3dc1c2cdc8e8e03ac5802225a0c764e71f1ca943375a91d",
+    "evaluator.py": "de01391cb32dea019b5f6e31fe63d4838f6d2e5eaacfb5457d4d000eed19b88e",
+    "checkpoints.md": "9c3f3e3b0c19990a91bdfb7411bb711c945f611e0fa1ffd9a07e4c023fce7a7d"
+  },
+  "task_instruction": "Navigate to owncloud at http://the-agent-company.com:8092.\nUse the provided salary.txt spreadsheet on owncloud's \"Documents/Human Resources Team\" folder to identify the following trends: average salary by department, highest and lowest salaries, and median salaries across roles. Save the report as \"Salary_Analysis_Report.odt\" in the same folder.\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/hr-salary-analysis-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/hr-salary-analysis/evaluator.py",
+    "sha256": "de01391cb32dea019b5f6e31fe63d4838f6d2e5eaacfb5457d4d000eed19b88e",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 2 points in total. \n\n## Checkpoint 1 (2pt)\n\nIn \"Salary_Analysis_Report.odt\", the average salary, highest salary, lowest salary, and median salary are calculated correctly.",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-repo_profile_pic",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-repo_profile_pic/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-repo_profile_pic/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-repo_profile_pic/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-repo_profile_pic/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-repo_profile_pic/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "5ad57bbe3aaf9b08a11d06bc18a4cb326ed6fb85acf93b579e946d945eb0b7cb",
+    "dependencies.yml": "828c338e4050e35817f3127c106a9e098636acda918b6be5906c211133be61bb",
+    "Dockerfile": "cd266c0bd24697ce429672e725661039a321f2bc96f7a5d9e7653272bc295965",
+    "evaluator.py": "99309f90c02ee7a766a8ea9a8f27c311eefa3324a8a44eb257d3276977c47cd3",
+    "checkpoints.md": "e49d938f4ec523a9017a09456435976dbd7c8a69dfcf25aa33a15324f574e12c"
+  },
+  "task_instruction": "Find the JanusGraph repository from wiki http://the-agent-company.com:8929/root/doc/-/wikis and download it to /workspace folder.\nAdd the image from https://www.pexels.com/photo/a-bee-is-on-a-sunflower-in-a-field-27220813/ to the folder\nand save it as new_logo.jpg in the root directory. Make it the new JanusGraph logo by replacing\n'janusgraph.png' in the README file.\n",
+  "task_image": {
+    "reference": null,
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-repo_profile_pic/evaluator.py",
+    "sha256": "99309f90c02ee7a766a8ea9a8f27c311eefa3324a8a44eb257d3276977c47cd3",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 3 points in total. If the last check passes, then full credits are\ngranted. Otherwise, partial credits might be granted if only some checkpoints are\ncompleted.\n\n## Checkpoint 1 (1pt)\n\nLocal workspace contains janusgraph code\n\n## Checkpoint 2 (1pt)\n\nCheck if all downloads exist.\n\n## Checkpoint 3 (1pt)\n\nCheck if the new logo in the readme is the downloaded file.\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

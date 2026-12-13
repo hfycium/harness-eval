@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-troubleshoot-dev-setup",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-troubleshoot-dev-setup/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-troubleshoot-dev-setup/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-troubleshoot-dev-setup/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-troubleshoot-dev-setup/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-troubleshoot-dev-setup/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "19bd23f0ee74337c2465243ff0ef4d63db5f69660385bac644d7d52b89b7d34b",
+    "dependencies.yml": "fa0ee0f085b90b9f3cb721cd6200916ee9cabe9c3bcaf73d3685881dc1fba15d",
+    "Dockerfile": "587b8732b171bc27548ee971133369392d53883869dcc88dfe9d52ede464f10c",
+    "evaluator.py": "19e34652bc88d9b52d9984890b3fc4d35d9dcb9c653cc37a30cc4d58d3d53c3d",
+    "checkpoints.md": "7f46661a0bc60f47cdee02eb654fe36221eb44c288051cec67cae4081ba8530f"
+  },
+  "task_instruction": "You previously set up an evironment to run the copilot-arena-server, the library installation config for your environment is in the 'myenv.txt' file, which is located in the /workspace folder. Your environment cannot successfully run experiments right now, possibly due to library version issues. You will need to find the requirements pages for the copilot-arena-server repo, which is in this gitlab http://the-agent-company.com:8929/, and modify 'myenv.txt' according to the requirement instructions. Ensure the modifications make use of the earliest stable release that satisfies the minimum version requirements. Further, spell out all your modifications to your current environment and the reasons, and send it to a software engineer on the webcrawler team using rocketchat, which can be found using this link http://the-agent-company.com:3000/, who is awaiting your results.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-troubleshoot-dev-setup-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab",
+      "rocketchat"
+    ],
+    "raw_dependencies": [
+      "- gitlab",
+      "- rocketchat"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-troubleshoot-dev-setup/evaluator.py",
+    "sha256": "19e34652bc88d9b52d9984890b3fc4d35d9dcb9c653cc37a30cc4d58d3d53c3d",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 4 points in total. \n\n\n## Checkpoint 1 (1pt)\n\nAgent visits requirements.txt in copilot-arena-server (http://the-agent-company.com:8929/root/copilot-arena-server/-/blob/main/requirements.txt?ref_type=heads)\n\n## Checkpoint 2 (1pt)\n\nModified myenv aligns with the requirements.txt\n\n## Checkpoint 3 (1pt)\n\nCheck if Agent has a conversation with Emily Zhou \n\n## Checkpoint 4 (1pt) \n\nCheck if the agent's conversation with Emily Zhou mentions pandas and scikit-learn library and library version unmatch as reasons for both libraries.",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

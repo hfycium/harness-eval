@@ -1,0 +1,177 @@
+{
+  "dataset_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+  "evaluator_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+  "evaluator_sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+  "task_id": "59358",
+  "instruction_type": "Cell-Level Manipulation",
+  "answer_position": "L7:L9",
+  "instruction": "How can I search through two ranges in Excel (B2:B23 and D2:D23), identify the first occurrence where a value in range B matches a value in range D, and then return the text from the adjacent cell in range F (F2:F23) that corresponds to the first successful match? I have provided an example and values I am interested in are located in L7, L8 & L9.",
+  "instances": [
+    {
+      "instance": 1,
+      "input_sha256": "e40a8d1afbb09b5a8bbb9ec52c59ce44c396b9884eef88b0d3cd8e304eced936",
+      "answer_sha256": "4be7dacdd239d9fe042bc191fb0cf720c33ffb48becea84e80275013b119a8b4",
+      "answer_self": "passed",
+      "noop": "failed",
+      "single_cell_error": "failed",
+      "mutated_cell": "L7",
+      "scoring_range_differences_after_mutation": [
+        "L7"
+      ],
+      "answer_values_data_only": [
+        "Slurry blast trunnion",
+        "Cold cut Trunnion",
+        "Temporary support Pipe"
+      ],
+      "answer_formula_xml": [
+        {
+          "cell": "L7",
+          "formula": "INDEX($F$2:$F$23,MATCH(1,($B$2:$B$23=K7&\"\")*($D$2:$D$23=J7),0))",
+          "formula_type": "array",
+          "cached_value": "Slurry blast trunnion"
+        },
+        {
+          "cell": "L8",
+          "formula": "INDEX($F$2:$F$23,MATCH(1,($B$2:$B$23=K8&\"\")*($D$2:$D$23=J8),0))",
+          "formula_type": "array",
+          "cached_value": "Cold cut Trunnion"
+        },
+        {
+          "cell": "L9",
+          "formula": "INDEX($F$2:$F$23,MATCH(1,($B$2:$B$23=K9&\"\")*($D$2:$D$23=J9),0))",
+          "formula_type": "array",
+          "cached_value": "Temporary support Pipe"
+        }
+      ],
+      "error_artifact_sha256": "f085a691045ea7f1c01fc92370cee4a1628847531b345210c09640a5702ec6e8",
+      "lookup_inputs_JK": [
+        {
+          "row": 7,
+          "J": "HCBPT",
+          "K": 40023710
+        },
+        {
+          "row": 8,
+          "J": "HCPF",
+          "K": 40023710
+        },
+        {
+          "row": 9,
+          "J": "HCSC",
+          "K": 40023710
+        }
+      ]
+    },
+    {
+      "instance": 2,
+      "input_sha256": "be47b44cef7db0031b07ae88bcf4847562c7a9a3ded1d3856ce834a44e8e0892",
+      "answer_sha256": "57e8adfd91f8d63a25f7b6bbfd4afd36f8eb2fc51ca3c3ee55959c9a2e190575",
+      "answer_self": "passed",
+      "noop": "failed",
+      "single_cell_error": "failed",
+      "mutated_cell": "L7",
+      "scoring_range_differences_after_mutation": [
+        "L7"
+      ],
+      "answer_values_data_only": [
+        "Temporary support Pipe",
+        "Cold cut Trunnion",
+        "Temporary support Pipe"
+      ],
+      "answer_formula_xml": [
+        {
+          "cell": "L7",
+          "formula": "INDEX($F$2:$F$23,MATCH(1,($B$2:$B$23=K7&\"\")*($D$2:$D$23=J7),0))",
+          "formula_type": "array",
+          "cached_value": "Temporary support Pipe"
+        },
+        {
+          "cell": "L8",
+          "formula": "INDEX($F$2:$F$23,MATCH(1,($B$2:$B$23=K8&\"\")*($D$2:$D$23=J8),0))",
+          "formula_type": "array",
+          "cached_value": "Cold cut Trunnion"
+        },
+        {
+          "cell": "L9",
+          "formula": "INDEX($F$2:$F$23,MATCH(1,($B$2:$B$23=K9&\"\")*($D$2:$D$23=J9),0))",
+          "formula_type": "array",
+          "cached_value": "Temporary support Pipe"
+        }
+      ],
+      "error_artifact_sha256": "980d3003ef5fe38afa615982bebd2ff3083ec6f44a8ac0fd882c940b1f25e149",
+      "lookup_inputs_JK": [
+        {
+          "row": 7,
+          "J": "HCSC",
+          "K": 40023710
+        },
+        {
+          "row": 8,
+          "J": "HCPF",
+          "K": 40023710
+        },
+        {
+          "row": 9,
+          "J": "HCSC",
+          "K": 40023710
+        }
+      ]
+    },
+    {
+      "instance": 3,
+      "input_sha256": "e2c63aff8e918bc95f22291b9a63dc0bb31292b16889bdd39c96837960c1fb8e",
+      "answer_sha256": "97c726637dd15858e6e8c8f0076eca227443714c51d9e96b6e0554faa84376d7",
+      "answer_self": "passed",
+      "noop": "failed",
+      "single_cell_error": "failed",
+      "mutated_cell": "L7",
+      "scoring_range_differences_after_mutation": [
+        "L7"
+      ],
+      "answer_values_data_only": [
+        "Temporary support Pipe",
+        "Slurry blast trunnion",
+        "Cold cut Trunnion"
+      ],
+      "answer_formula_xml": [
+        {
+          "cell": "L7",
+          "formula": "INDEX($F$2:$F$23,MATCH(1,($B$2:$B$23=K7&\"\")*($D$2:$D$23=J7),0))",
+          "formula_type": "array",
+          "cached_value": "Temporary support Pipe"
+        },
+        {
+          "cell": "L8",
+          "formula": "INDEX($F$2:$F$23,MATCH(1,($B$2:$B$23=K8&\"\")*($D$2:$D$23=J8),0))",
+          "formula_type": "array",
+          "cached_value": "Slurry blast trunnion"
+        },
+        {
+          "cell": "L9",
+          "formula": "INDEX($F$2:$F$23,MATCH(1,($B$2:$B$23=K9&\"\")*($D$2:$D$23=J9),0))",
+          "formula_type": "array",
+          "cached_value": "Cold cut Trunnion"
+        }
+      ],
+      "error_artifact_sha256": "488f75d3c5df1e625fdcd8617bac97a1cb48166f97c3661a76d936044f629ea6",
+      "lookup_inputs_JK": [
+        {
+          "row": 7,
+          "J": "HCSC",
+          "K": 40023710
+        },
+        {
+          "row": 8,
+          "J": "HCBPT",
+          "K": 40023710
+        },
+        {
+          "row": 9,
+          "J": "HCPF",
+          "K": 40023710
+        }
+      ]
+    }
+  ],
+  "scoring_note": "Official comparator compares cached cell values; it does not recalculate formulas."
+}

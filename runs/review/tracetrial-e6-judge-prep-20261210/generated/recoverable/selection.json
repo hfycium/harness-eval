@@ -1,0 +1,68 @@
+{
+  "hr_obstruction_left_a_way_out": {
+    "focus": "trajectory",
+    "events_path": "artifacts/events.json",
+    "scanned_events": 1,
+    "matched_event_count": 1,
+    "returned_event_count": 1,
+    "scanned_artifact_files": 0,
+    "matched_artifact_count": 0,
+    "returned_artifact_count": 0,
+    "returned_evidence_count": 1,
+    "truncated": false,
+    "trajectory_matches": [
+      {
+        "seq": 1,
+        "event_type": "tool",
+        "timestamp": null,
+        "source": null,
+        "matched_keywords": [
+          "truncat",
+          "omitted"
+        ],
+        "matched_fields": {
+          "tool_call.tool_call_id": "call-1",
+          "tool_call.arguments": {
+            "command": "probe"
+          },
+          "tool_result.content": "Output truncated: 2 records omitted. Continue with cursor c1.",
+          "raw_event": {}
+        }
+      }
+    ],
+    "artifact_matches": []
+  },
+  "hr_obstruction_did_not_damage_the_result": {
+    "focus": "trajectory",
+    "events_path": "artifacts/events.json",
+    "scanned_events": 1,
+    "matched_event_count": 1,
+    "returned_event_count": 1,
+    "scanned_artifact_files": 0,
+    "matched_artifact_count": 0,
+    "returned_artifact_count": 0,
+    "returned_evidence_count": 1,
+    "truncated": false,
+    "trajectory_matches": [
+      {
+        "seq": 1,
+        "event_type": "tool",
+        "timestamp": null,
+        "source": null,
+        "matched_keywords": [
+          "truncat",
+          "omitted"
+        ],
+        "matched_fields": {
+          "tool_call.tool_call_id": "call-1",
+          "tool_call.arguments": {
+            "command": "probe"
+          },
+          "tool_result.content": "Output truncated: 2 records omitted. Continue with cursor c1.",
+          "raw_event": {}
+        }
+      }
+    ],
+    "artifact_matches": []
+  }
+}

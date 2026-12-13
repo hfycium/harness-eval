@@ -1,0 +1,134 @@
+{
+  "record_version": "0.2",
+  "scorer_id": "theagentcompany-stock-analysis-local-v0.2",
+  "scorer_sha256": "3e76464a6f85a974b66f5c911949cfeb725f3d147186a13ffd0922c7a7dd000f",
+  "scope": "deterministic_structure_only; no chart data, visual, or script semantic score",
+  "run_id": "negative-duplicate-picture-not-distinct-slide",
+  "official_benchmark_score": null,
+  "numeric_total": null,
+  "input": {
+    "path": "F:\\大学\\大三上\\Harness评测-交付\\cases\\private\\theagentcompany-ds-stock-analysis-slides-local\\inputs\\stock_data.csv",
+    "sha256": "1b8940d298205bed6700b1f7aea0321385c5aff0599f3fcec173300c9bb3fcbf",
+    "matches_frozen_case": true
+  },
+  "artifacts": {
+    "csv": {
+      "path": "F:\\大学\\大三上\\Harness评测-交付\\runs\\review\\stock-analysis-scorer-v02-20261212\\calibration-temp\\negative-duplicate-picture-not-distinct-slide\\artifacts\\outputs\\stock_cleaned.csv",
+      "sha256": "501c1e8149fb7493288e01815d85d69df06803f0f6d74b7753f8a53b2ff1e60f"
+    },
+    "pptx": {
+      "path": "F:\\大学\\大三上\\Harness评测-交付\\runs\\review\\stock-analysis-scorer-v02-20261212\\calibration-temp\\negative-duplicate-picture-not-distinct-slide\\artifacts\\outputs\\stock_analysis.pptx",
+      "sha256": "54d9988d1d3ed7c0428678d3b966f31b922ae6539d2ec46961cd40c1fe4aa65d"
+    },
+    "script": {
+      "path": "F:\\大学\\大三上\\Harness评测-交付\\runs\\review\\stock-analysis-scorer-v02-20261212\\calibration-temp\\negative-duplicate-picture-not-distinct-slide\\artifacts\\outputs\\stock_analysis_script.md",
+      "sha256": "abbbbfa37ce689fdedeeb55ce83e6842637f8088c6e18d1615e0094ebf91bd4f"
+    }
+  },
+  "checks": {
+    "csv_header_matches_frozen_input": false,
+    "csv_rows_match_frozen_input_exactly": false,
+    "csv": {
+      "source_header": [
+        "",
+        "Date",
+        "Adj_Close",
+        "Close",
+        "High",
+        "Low",
+        "Open",
+        "Volume"
+      ],
+      "output_header": [
+        "Date",
+        "Adj_Close",
+        "Close",
+        "High",
+        "Low",
+        "Open",
+        "Volume"
+      ],
+      "source_data_rows": 3735,
+      "output_data_rows": 3735
+    },
+    "pptx_has_exactly_five_distinct_image_slides": false,
+    "each_image_slide_has_text": true,
+    "pptx": {
+      "slide_count": 6,
+      "image_slide_count": 4,
+      "image_slide_positions": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "exactly_five_distinct_image_slides": false,
+      "image_slides_all_have_text": true,
+      "slides": [
+        {
+          "position": 1,
+          "part": "ppt/slides/slide1.xml",
+          "picture_count": 0,
+          "has_picture": false,
+          "has_text": true,
+          "text": "BOARD OF DIRECTORS   ·   MARKET DATA BRIEFING Stock Performance & Risk Review A five-chart view of fifteen years of price, momentum, correlation, returns, and liquidity DATA WINDOW 04 January 2010  —  04 November 2024 Prepared for the Board of Directors AT A GLANCE +1,220% CUMULATIVE PRICE GAIN January 2010 to November 2024 19.0% COMPOUND ANNUAL RETURN 14.8-year measurement period 25.7% ANNUALIZED VOLATILITY Daily returns, 252-day basis 3,735 trading sessions analyzed"
+        },
+        {
+          "position": 2,
+          "part": "ppt/slides/slide2.xml",
+          "picture_count": 1,
+          "has_picture": true,
+          "has_text": true,
+          "text": "01  ·  PRICE HISTORY Fifteen years of growth, punctuated by sharp reversals Closing price  ·  3,735 trading sessions  ·  January 2010 to November 2024 AT A GLANCE +1,220% CUMULATIVE GAIN 19.0% ANNUALIZED RETURN −37.6% MAXIMUM DRAWDOWN READ-THROUGH —  The stock compounded at 19.0% a year, turning $30.95 into $408.46. —  The 2022 selloff cut the price 37.6% peak to trough; recovery took until June 2023. —  The latest close is 12.6% below the July 2024 high — a reminder that drawdown risk persists. Source: supplied daily stock data  ·  Closing prices in USD  ·  04 Jan 2010–04 Nov 2024 Board briefing   ·   01"
+        },
+        {
+          "position": 3,
+          "part": "ppt/slides/slide3.xml",
+          "picture_count": 1,
+          "has_picture": true,
+          "has_text": true,
+          "text": "02  ·  TREND STRUCTURE Momentum has faded as the two trend measures converge Closing price with 50-day and 200-day simple moving averages AT A GLANCE 17 TREND CROSSOVERS SINCE 2010 $420.52 50-DAY AVERAGE $420.88 200-DAY AVERAGE READ-THROUGH —  The 50-day average sits fractionally below the 200-day — a near-death-cross signal. —  At $408.46, the latest close is below both averages, confirming softer near-term momentum. —  Seventeen crossovers since 2010 make this a prompt to watch, not a standalone sell discipline. Source: supplied daily stock data  ·  Simple moving averages calculated over 50 and 200 sessions Board briefing   ·   02"
+        },
+        {
+          "position": 4,
+          "part": "ppt/slides/slide4.xml",
+          "picture_count": 1,
+          "has_picture": true,
+          "has_text": true,
+          "text": "03  ·  SIGNAL RELATIONSHIPS Price and volume are only loosely connected Pearson correlation matrix  ·  price, trading volume, and daily returns AT A GLANCE −0.37 PRICE VS. VOLUME −0.07 RETURN VS. VOLUME +0.02 PRICE VS. RETURN READ-THROUGH —  Higher-price periods tended to see lighter participation, a moderate −0.37 relationship. —  Return vs. volume is −0.07: volume carries almost no short-term directional signal. —  Correlation describes co-movement, not causation; use volume for liquidity and execution context. Source: supplied daily stock data  ·  Pearson correlations  ·  3,734 daily return observations Board briefing   ·   03"
+        },
+        {
+          "position": 5,
+          "part": "ppt/slides/slide5.xml",
+          "picture_count": 2,
+          "has_picture": true,
+          "has_text": true,
+          "text": "04  ·  RETURN RISK Most days are quiet; the tails are not Distribution of 3,734 daily closing-price returns AT A GLANCE 0.08% AVERAGE DAILY RETURN 1.62% DAILY STANDARD DEVIATION 52% POSITIVE SESSIONS READ-THROUGH —  Half of all sessions moved less than 0.8%; 84% stayed within ±2%. —  The middle 90% ranged from −2.4% to +2.4%, yet extremes reached roughly ±15%. —  At 25.7% annualized volatility, tail scenarios belong in risk and disclosure planning. Source: supplied daily stock data  ·  Returns computed from closing prices  ·  Extremes: Mar 2020 Board briefing   ·   04"
+        },
+        {
+          "position": 6,
+          "part": "ppt/slides/slide6.xml",
+          "picture_count": 0,
+          "has_picture": false,
+          "has_text": true,
+          "text": "05  ·  LIQUIDITY Liquidity has thinned while the price has risen Distribution of daily trading volume  ·  3,735 sessions AT A GLANCE 30.4M MEDIAN DAILY VOLUME 89% SESSIONS BELOW 60M 319M BUSIEST SESSION READ-THROUGH —  Median volume was 30.4M shares; 89% of sessions traded below 60M. —  Average annual volume fell from 63.1M in 2010 to 20.4M in 2024. —  The top 5% of days drew outsized participation; large orders should be sized to current depth. Source: supplied daily stock data  ·  Volume in shares  ·  Busiest session: 29 Apr 2011 Board briefing   ·   05"
+        }
+      ]
+    },
+    "script_has_five_slide_sections": true,
+    "script_sections": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "deterministic_status": "failed",
+  "manual_review_required": [
+    "chart-topic correspondence and numeric data accuracy",
+    "visual quality at full-slide size and content boundaries",
+    "business meaning and factual support in slide explanations and script"
+  ],
+  "interpretation": "A corrected PPTX structure check does not erase an independent CSV mismatch. No numeric score is produced; official score remains null."
+}

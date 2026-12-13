@@ -1,0 +1,7 @@
+{"type":"run_created","run_id":"dsh-container-2026-12-05T165918-783Z","at":"2026-12-05T16:59:20.963Z","boundary":"docker-container","network":"restricted"}
+{"type":"session","sessionId":"session-236ec2d9-566f-4872-a645-9800219ed539","cwd":"/workspace"}
+{"type":"status","phase":"turn_start","turn":1}
+{"type":"status","phase":"step_start","turn":1,"step":1}
+{"type":"status","phase":"step_end","turn":1,"step":1,"usage":{"inputTokens":0,"outputTokens":0,"totalTokens":0}}
+{"type":"status","phase":"turn_end","turn":1,"reason":{"kind":"error","error":{"message":"Connection error.: connect ENETUNREACH 172.17.0.3:443 - Local (0.0.0.0:0)","code":"TRANSPORT"}}}
+{"type":"final","sessionId":"session-236ec2d9-566f-4872-a645-9800219ed539","reason":{"kind":"error","error":{"message":"Connection error.: connect ENETUNREACH 172.17.0.3:443 - Local (0.0.0.0:0)","code":"TRANSPORT"}},"text":""}

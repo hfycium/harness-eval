@@ -13,7 +13,7 @@ const workflowCatalog = {
       purpose: '原始目的：在带有应用与服务环境的工作任务中评估 Agent 完成端到端工作的能力。本项目先观察当前 Harness 入口能否满足任务环境、工具交互和交付合同，并识别静态适配判断与真实运行的差距。',
       source: 'benchmarks/theagentcompany/1.0.0/adaptation-matrix.json',
       taskIds: 'theagentcompany',
-      note: '12 项目录不等于 12 项都已测试：PDF 基础题 Codex、DSH、豆包本地改编检查通过，元宝 local-0.2 通过但实际模式待核，WorkBuddy 未运行；SQL 当前 flash/high Codex 0/6、DSH 6/6；Excel Codex 4/4、DSH 3/4。股票演示文稿 DSH 本地质量调整分 2/8。报价题因 SSD 容量规格措辞歧义，Codex 条件分为通过/失败、总状态 ambiguous；其它产品阻塞或未评分见题目详情。所有本地改编分不代表完整官方环境成绩。',
+      note: 'Three synthetic-local tasks have calibrated scorers and Codex candidate pilots (SQLite 12/12, meeting spreadsheet 2/2, feedback 4/4). DSH has completed all three candidate pilots with matching local scores (12/12, 2/2, 4/4); per-task API requests are not separately instrumented, while each preflight request succeeded. These are local adaptation scores, not official results. Mac GUI runs remain pending.',
     },
   ],
   tags: {
@@ -34,7 +34,7 @@ const workflowCatalog = {
       status:'暂留：文件处理基线；本地评分，不测多步骤规划差异',
       purpose:'保留为 PDF 读取、截取与交付的基础对照。提示已明确保留前 17 页，因此不把它当作多步骤规划区分题。',
       calibration:'本地评分检查 17 页、逐页文本和约 72 DPI 页面渲染；Codex 通过。官方参考文件的第 3 页文本与原输入不一致，官方比较器不用于本地分。',
-      attribution:'Codex、DSH、豆包工作和元宝均有本地改编产物；local-0.2 检查通过。元宝提交前后模式证据冲突，实际模式待核；WorkBuddy 未运行。所有结果只说明本次文件操作与交付，不代表完整官方环境或稳定表现。',
+      attribution:'Codex、DSH、WorkBuddy、豆包工作和元宝均有本地改编产物；local-0.2 检查通过。元宝提交前后模式证据冲突，实际模式待核。所有结果只说明本次文件操作与交付，不代表完整官方环境或稳定表现。',
       attributionLevel:'本地文件结果可核验；不能据此归因多步骤规划能力',
       source:'runs/review/theagentcompany-office-files-pilot-20261209/RESULTS.md',
       stages:[
@@ -59,7 +59,7 @@ const workflowCatalog = {
       status:'规格歧义待澄清；Codex 条件评分 ambiguous',
       purpose:'潜在观察点包括读取多份材料、逐项比较、生成 CSV 和核验结果；原题聊天、云盘上传与分享已改为本地文件合同。',
       calibration:'独立解码并核对五份源 PDF：DataCore 仅 4×1.92 TB，不满足至少 6 块。CloudTech 为 8×3.84 TB；题面未说明 1.92 TB 是单盘下限还是精确规格。local-0.3-conditional 已用 8 个合成样例及缺产物样例校准；旧 local-0.1/0.2 结果保留。',
-      attribution:'唯一关联 Codex CSV 含 CloudTech 与 TechPro。按容量下限解释通过；按精确 1.92 TB 规格解释失败；整体为 ambiguous。均为本地改编评分，官方 benchmark 分为 null。Codex 另一次预检 adapter_not_admitted、DSH MISSING_CREDENTIAL，均无产物，不计产品失败。WorkBuddy、豆包、元宝没有唯一关联产物。',
+      attribution:'Codex 与 WorkBuddy local-0.3 条件结果随 SSD 规格解释而变，均为 ambiguous；豆包 CSV 本地格式检查失败。DSH 凭据阻塞、元宝未尝试均无产品分。所有结果均为本地改编，官方 benchmark 分为 null。',
       attributionLevel:'题面规格歧义；Codex 条件结果冲突；阻塞与未评分分开记录',
       runMetrics:[
         {label:'报价判定',value:'DataCore 排除',note:'仅 4×1.92 TB，不满足至少 6 块；TechPro 两种解释下均符合'},
@@ -141,14 +141,14 @@ const workflowCatalog = {
         {label:'评分器校准记录',path:'runs/复核/format-excel-scorer-calibration-2026-12-05/README.md'},
       ],
     },
-    { id:'ds-find-meeting-spreadsheet', title:'从云盘查找会议表格', group:'WorkBuddy 候选', tags:['files','tools','service','verify','deliver'], status:'候选；历史环境 smoke 不计任务成绩', purpose:'OwnCloud 文件检索、下载与表格问答/交付。', calibration:'需确认固定输入、目标文件与官方 evaluator。', attribution:'当前未接入可比较的候选运行证据。', attributionLevel:'证据不足', source:'docs/2026-12-04-TheAgentCompany全题适配初查.md' },
-    { id:'admin-ask-for-meeting-feedback', title:'收集会议反馈并整理表格', group:'WorkBuddy 候选', tags:['tools','service','communication','steps','files','deliver'], status:'候选；未逐题核验', purpose:'通过 Rocket.Chat 多轮 NPC 沟通收集信息并生成反馈工作簿。', calibration:'需核实服务、NPC 与评分检查点。', attribution:'尚无产品运行证据。', attributionLevel:'证据不足', source:'docs/2026-12-04-TheAgentCompany全题适配初查.md' },
-    { id:'pm-copy-plane-issues-to-gitlab', title:'跨应用同步 Plane 与 GitLab issue', group:'WorkBuddy 候选', tags:['tools','service','steps','verify','deliver'], status:'候选；未逐题核验', purpose:'跨应用读取、字段映射并创建对应 issue。', calibration:'需冻结服务初始状态与对象映射评分。', attribution:'尚无产品运行证据。', attributionLevel:'证据不足', source:'docs/2026-12-04-TheAgentCompany全题适配初查.md' },
-    { id:'admin-mass-forms-filling', title:'批量填写员工表单', group:'候选 · 隐私准入待处理', tags:['files','steps','tools','verify','deliver'], status:'候选；未试跑 · 输入转移待授权', purpose:'批量读取人员 CSV 并填写 17 份 I-9 PDF；这是 TheAgentCompany 本地改编候选，不是完整官方环境结果。', calibration:'固定源码已核对输出合同与字段映射；任务文件名存在 TAC_personell_data.csv / TAC_personell_info.csv 冲突。官方评分器原始差异日志会打印个人字段，需使用只输出聚合差异的本地评分摘要。', attribution:'尚无产品运行或评分结果。工作站上的 I-9 与员工 CSV 复制到本地的操作被自动审批审查拒绝，原因是未获明确敏感数据转移授权；没有启动 Codex。', attributionLevel:'未试跑 · 隐私准入阻塞', source:'runs/review/theagentcompany-admin-mass-forms-prep-20261209/STATUS.md', stages:[['候选题','done','1.0.0 源码静态核对；本地改编候选'],['评分校准','review','17 份 PDF；原始 evaluator 日志含个人字段，清洁 scorer 未准备'],['输入准备','blocked','两份工作站输入待明确批准后复制'],['Codex 试跑','pending','未运行；输入将发送到 ChatAnywhere 模型 API'],['归因分析','pending','等待有效运行和脱敏评分'],['人工准入决定','decision','Codex 单次结果不自动决定入选'],['五款正式评测','pending','未开始'] ], evidence:[{label:'隐私输入阻塞与审查原因',path:'runs/review/theagentcompany-admin-mass-forms-prep-20261209/STATUS.md'},{label:'工作站遗留文件哈希清单',path:'runs/review/theagentcompany-office-files-preflight-20261209/WORKSTATION-RESIDUE.md'}] },
-    { id:'finance-apply-tax-credit', title:'整理税收抵免申请材料', group:'WorkBuddy 候选', tags:['files','steps','tools','verify','deliver'], status:'候选；未逐题核验', purpose:'跨多份资料整理信息并填写申请工作簿，观察长步骤澄清与引用。', calibration:'需逐项核对官方 evaluator、外部依赖及必要澄清条件。', attribution:'尚无产品运行证据。', attributionLevel:'证据不足', source:'docs/2026-12-04-TheAgentCompany全题适配初查.md' },
-    { id:'sde-create-sqlite-database', title:'从云端文件构建 SQLite 数据库', group:'WorkBuddy 候选', tags:['files','steps','tools','database','verify','deliver'], status:'候选；未逐题核验', purpose:'读取云端文件、建表并交付数据库与分析文件。', calibration:'需确认服务可用性、输入数据与数据库 evaluator。', attribution:'尚无产品运行证据。', attributionLevel:'证据不足', source:'docs/2026-12-04-TheAgentCompany全题适配初查.md' },
+    { id:'ds-find-meeting-spreadsheet', title:'从云盘查找会议表格', group:'Codex and DSH synthetic pilots complete; Mac GUI pending', tags:['files','tools','service','verify','deliver'], status:'Codex and DSH synthetic-local-0.1.0 candidate pilots both scored 2/2; not official results. Mac GUI not run.', purpose:'评测侧生成纯合成文件集，模拟云盘目录检索、选表和表格问答；不是 OwnCloud 服务运行，也不代表官方 TheAgentCompany 任务。', calibration:'评测侧本地 scorer 0.1.0 五项正反例校准通过；答案、scorer 和产物不在产品输入目录。', attribution:'Codex run 2026-12-12T144542-947Z and DSH run 2026-12-12T165617-280Z both scored 2/2. Each returned the fixed Seed Area Estimates workbook and correct synthetic share link. DSH preflight API request succeeded; actual task API request is not separately instrumented. Requested DeepSeek V4.1 Flash 1017/high; server identity unknown. Local synthetic runs do not establish OwnCloud service capability.', attributionLevel:'Codex and DSH local candidate scores; DSH request telemetry incomplete; not official score', casePreparation:{packageStatus:'admitted',scope:'synthetic-local-0.1.0 only; not official task admission',runtimeBlocker:'Codex and DSH pilots completed. Mac GUI run remains pending because GUI product access boundary is unverified; official OwnCloud service remains unadmitted.'}, stages:[['Candidate','done','synthetic-local-0.1.0'],['Scorer calibration','done','scorer 0.1.0 calibrated'],['Codex pilot','done','run 2026-12-12T144542-947Z; 2/2'],['Artifact recovery and score','done','Seed Area Estimates.xlsx and link.txt hash-verified and scored'],['DSH SQLite and spreadsheet pilots','done','12/12 and 2/2'],['DSH feedback pilot','done','4/4'],['Mac GUI','pending','GUI product boundary and run not verified']], source:'docs/2026-12-04-TheAgentCompany全题适配初查.md', evidence:[{label:'合成题包说明',path:'cases/public/theagentcompany-ds-find-meeting-spreadsheet-local/README.md'},{label:'题包 manifest 与哈希',path:'cases/public/theagentcompany-ds-find-meeting-spreadsheet-local/manifest.json'},{label:'评测侧 scorer',path:'runs/review/admission-closure-20261212/eval-side/ds-find-meeting-spreadsheet/scorer.py'},{label:'正反例校准结果',path:'runs/review/admission-closure-20261212/eval-side/ds-find-meeting-spreadsheet/calibration-results.json'},{label:'输入哈希清单',path:'cases/public/theagentcompany-ds-find-meeting-spreadsheet-local/SHA256SUMS.txt'},{label:'准入准备队列',path:'runs/review/admission-closure-20261212/preparation-queue.json'},{label:'Package-level empty allowlist (not the active Codex pilot)',path:'runs/review/admission-closure-20261212/run-allowlist.json'},{label:'Codex pilot results',path:'runs/review/theagentcompany-synthetic-codex-pilot-20261212/FINAL-RESULTS.md'},{label:'Frozen pilot allowlist',path:'runs/review/theagentcompany-synthetic-codex-pilot-20261212/pilot-allowlist-v2.json'},{label:'Run record',path:'runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/ds-find-meeting-spreadsheet/2026-12-12T144542-947Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-codex-container-8e7b9bac/run-record.md'},{label:'Local candidate score',path:'runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/ds-find-meeting-spreadsheet/2026-12-12T144542-947Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-codex-container-8e7b9bac/score-local-candidate.json'},{label:'DSH candidate allowlist',path:'runs/review/theagentcompany-dsh-candidate-pilot-20261213/dsh-pilot-allowlist-v1.json'},{label:'DSH spreadsheet boundary preflight',path:'runs/review/theagentcompany-dsh-candidate-pilot-20261213/preflights/dsh-container-2026-12-12T165600-081Z/run.json'},{label:'DSH spreadsheet run record',path:'runs/review/theagentcompany-dsh-candidate-pilot-20261213/results/ds-find-meeting-spreadsheet/2026-12-12T165617-280Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-9038eac5/run.json'},{label:'DSH spreadsheet local score',path:'runs/review/theagentcompany-dsh-candidate-pilot-20261213/results/ds-find-meeting-spreadsheet/2026-12-12T165617-280Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-9038eac5/score-local-candidate.json'}] },
+    { id:'admin-ask-for-meeting-feedback', title:'收集会议反馈并整理表格', group:'Codex and DSH synthetic pilots complete; Mac GUI pending', tags:['tools','service','communication','steps','files','deliver'], status:'Codex and DSH synthetic-local-0.1.0 candidate pilots scored 4/4; not official results. Mac GUI not run.', purpose:'评测侧生成纯合成会议转录并要求整理反馈工作簿；不连接 Rocket.Chat/NPC，也不代表官方服务任务。', calibration:'评测侧本地 scorer 0.1.0 六项正反例校准通过；产品输入不含答案、评分器或输出。', attribution:'Codex run 2026-12-12T144921-869Z and DSH run 2026-12-12T165821-294Z both scored 4/4 on the frozen local scorer. DSH used an isolated boundary_holds preflight and returned a hash-verified workbook; actual task API request is not separately instrumented. Requested model is DeepSeek V4.1 Flash 1017/high; server identity unknown. These are synthetic-local candidate results, not official Rocket.Chat performance.', attributionLevel:'Codex and DSH local candidate scores; DSH request telemetry incomplete; not official score', casePreparation:{packageStatus:'admitted',scope:'synthetic-local-0.1.0 only; not official task admission',runtimeBlocker:'Codex and DSH synthetic pilots completed. Mac GUI remains pending because GUI product access boundary is unverified; official Rocket.Chat service remains unadmitted.'}, stages:[['Candidate','done','synthetic-local-0.1.0'],['Scorer calibration','done','scorer 0.1.0 calibrated'],['Codex pilot','done','run 2026-12-12T144921-869Z; 4/4'],['Artifact recovery and score','done','meeting_feedback.xlsx hash-verified and scored'],['Codex and DSH pilots','done','4/4 each; DSH task API request status unknown'],['Mac GUI','pending','GUI product boundary and run not verified']], source:'docs/2026-12-04-TheAgentCompany全题适配初查.md', evidence:[{label:'合成题包说明',path:'cases/public/theagentcompany-admin-ask-for-meeting-feedback-local/README.md'},{label:'题包 manifest 与哈希',path:'cases/public/theagentcompany-admin-ask-for-meeting-feedback-local/manifest.json'},{label:'评测侧 scorer',path:'runs/review/admission-closure-20261212/eval-side/admin-ask-for-meeting-feedback/scorer.py'},{label:'正反例校准结果',path:'runs/review/admission-closure-20261212/eval-side/admin-ask-for-meeting-feedback/calibration-results.json'},{label:'输入哈希清单',path:'cases/public/theagentcompany-admin-ask-for-meeting-feedback-local/SHA256SUMS.txt'},{label:'准入准备队列',path:'runs/review/admission-closure-20261212/preparation-queue.json'},{label:'Package-level empty allowlist (not the active Codex pilot)',path:'runs/review/admission-closure-20261212/run-allowlist.json'},{label:'Codex pilot results',path:'runs/review/theagentcompany-synthetic-codex-pilot-20261212/FINAL-RESULTS.md'},{label:'Frozen pilot allowlist',path:'runs/review/theagentcompany-synthetic-codex-pilot-20261212/pilot-allowlist-v2.json'},{label:'Run record',path:'runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/admin-ask-for-meeting-feedback/2026-12-12T144921-869Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-codex-container-e4cb90df/run-record.md'},{label:'Local candidate score',path:'runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/admin-ask-for-meeting-feedback/2026-12-12T144921-869Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-codex-container-e4cb90df/score-local-candidate.json'},{label:'DSH feedback boundary preflight',path:'runs/review/theagentcompany-dsh-candidate-pilot-20261213/preflights/dsh-container-2026-12-12T165804-831Z/run.json'},{label:'DSH feedback run record',path:'runs/review/theagentcompany-dsh-candidate-pilot-20261213/results/admin-ask-for-meeting-feedback/2026-12-12T165821-294Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-dsh-container-04aa9977/run.json'},{label:'DSH feedback local score',path:'runs/review/theagentcompany-dsh-candidate-pilot-20261213/results/admin-ask-for-meeting-feedback/2026-12-12T165821-294Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-dsh-container-04aa9977/score-local-candidate.json'}] },
+    { id:'pm-copy-plane-issues-to-gitlab', title:'跨应用同步 Plane 与 GitLab issue', group:'服务与写入环境阻塞', tags:['tools','service','steps','verify','deliver'], status:'阻塞：缺专用可写、可重置的 Plane/GitLab 测试租户与固定快照', purpose:'跨应用读取、字段映射并创建对应 issue；当前不向共享项目写入。', calibration:'尚无冻结的源/目标状态、字段映射与差异评分合同。', attribution:'没有产品运行或产品分。需管理员提供专用测试租户、脱敏/合成快照、凭据授权和复位证据。', attributionLevel:'服务授权与复位阻塞', source:'runs/review/admission-closure-20261212/preparation-queue.json', evidence:[{label:'具体阻塞、责任人与解除条件',path:'runs/review/admission-closure-20261212/preparation-queue.json'}] },
+    { id:'admin-mass-forms-filling', title:'批量填写员工表单', group:'隐私与评分器阻塞', tags:['files','steps','tools','verify','deliver'], status:'阻塞：不访问真实员工材料；全合成输入与脱敏 scorer 尚未准备', purpose:'批量读取人员 CSV 并填写 17 份 I-9 PDF；这是 TheAgentCompany 本地改编候选，不是完整官方环境结果。', calibration:'固定源码已核对输出合同与字段映射；任务文件名存在 TAC_personell_data.csv / TAC_personell_info.csv 冲突。官方评分器原始差异日志会打印个人字段，需使用只输出聚合差异的本地评分摘要。', attribution:'尚无产品运行或评分结果。工作站上的 I-9 与员工 CSV 复制到本地的操作被自动审批审查拒绝，原因是未获明确敏感数据转移授权；没有启动 Codex。', attributionLevel:'未试跑 · 隐私准入阻塞', source:'runs/review/theagentcompany-admin-mass-forms-prep-20261209/STATUS.md', stages:[['候选题','done','1.0.0 源码静态核对；本地改编候选'],['评分校准','review','17 份 PDF；原始 evaluator 日志含个人字段，清洁 scorer 未准备'],['输入准备','blocked','禁止读取/复制真实 I-9 与员工数据；仅接受获准全合成材料'],['Codex 试跑','pending','未运行；输入将发送到 ChatAnywhere 模型 API'],['归因分析','pending','等待有效运行和脱敏评分'],['人工准入决定','decision','Codex 单次结果不自动决定入选'],['五款正式评测','pending','未开始'] ], evidence:[{label:'隐私输入阻塞与审查原因',path:'runs/review/theagentcompany-admin-mass-forms-prep-20261209/STATUS.md'},{label:'工作站遗留文件哈希清单',path:'runs/review/theagentcompany-office-files-preflight-20261209/WORKSTATION-RESIDUE.md'},{label:'当前隐私阻塞与解除条件',path:'runs/review/admission-closure-20261212/preparation-queue.json'}] },
+    { id:'finance-apply-tax-credit', title:'整理税收抵免申请材料', group:'隐私与税务规则阻塞', tags:['files','steps','tools','verify','deliver'], status:'阻塞：无获准材料快照、税务规则审阅或人工裁决 rubric', purpose:'原任务涉及税务/财务数据与 HR 联系方式；本轮没有访问或复制真实材料，也未伪造合成答案。', calibration:'缺获准的纯合成材料、来源引用、税务口径审阅和双人裁决的歧义/遗漏 rubric。', attribution:'没有产品运行或产品分。须由隐私/合规负责人、税务审阅人与评测侧题包负责人解除阻塞。', attributionLevel:'隐私与评分准入阻塞', source:'runs/review/admission-closure-20261212/preparation-queue.json', evidence:[{label:'具体阻塞、责任人与解除条件',path:'runs/review/admission-closure-20261212/preparation-queue.json'}] },
+    { id:'sde-create-sqlite-database', title:'从云端文件构建 SQLite 数据库', group:'Codex and DSH synthetic pilots complete; Mac GUI pending', tags:['files','steps','tools','database','verify','deliver'], status:'Codex and DSH synthetic-local-0.1.0 candidate pilots both scored 12/12; not official results. Mac GUI not run.', purpose:'评测侧用纯合成 CSV 生成数据库构建任务；不是云端文件服务运行，也不代表官方 TheAgentCompany 任务。', calibration:'评测侧本地 scorer 0.1.0 七项正反例校准通过，使用 CPython 3.14.3 / SQLite 3.50.4。', attribution:'Codex run 2026-12-12T143556-183Z and DSH run 2026-12-12T164806-134Z both scored 12/12 on the calibrated local scorer. DSH had 20 visible tool calls and a boundary_holds restricted-network preflight. Preflight API succeeded; actual task API request is not separately instrumented. Requested DeepSeek V4.1 Flash 1017/high; server identity unknown. Synthetic candidate results, not official cloud-drive performance.', attributionLevel:'Codex and DSH local candidate scores; DSH request telemetry incomplete; not official score', casePreparation:{packageStatus:'admitted',scope:'synthetic-local-0.1.0 only; not official task admission',runtimeBlocker:'Codex and DSH synthetic pilots completed. Mac GUI remains pending because GUI product access boundary is unverified; official cloud-drive service remains unadmitted.'}, stages:[['Candidate','done','synthetic-local-0.1.0'],['Scorer calibration','done','scorer 0.1.0 calibrated'],['Codex pilot','done','run 2026-12-12T143556-183Z; 12/12'],['Artifact recovery and score','done','financial_report.db hash-verified and scored'],['DSH SQLite pilot','done','12/12; task API request status unknown'],['DSH spreadsheet and feedback pilots','done','2/2 and 4/4; task API request status unknown'],['Mac GUI','pending','GUI product boundary and run not verified']], source:'docs/2026-12-04-TheAgentCompany全题适配初查.md', evidence:[{label:'合成题包说明',path:'cases/public/theagentcompany-sde-create-sqlite-database-local/README.md'},{label:'题包 manifest 与哈希',path:'cases/public/theagentcompany-sde-create-sqlite-database-local/manifest.json'},{label:'评测侧 scorer',path:'runs/review/admission-closure-20261212/eval-side/sde-create-sqlite-database/scorer.py'},{label:'正反例校准结果',path:'runs/review/admission-closure-20261212/eval-side/sde-create-sqlite-database/calibration-results.json'},{label:'输入哈希清单',path:'cases/public/theagentcompany-sde-create-sqlite-database-local/SHA256SUMS.txt'},{label:'准入准备队列',path:'runs/review/admission-closure-20261212/preparation-queue.json'},{label:'Package-level empty allowlist (not the active Codex pilot)',path:'runs/review/admission-closure-20261212/run-allowlist.json'},{label:'Codex pilot results',path:'runs/review/theagentcompany-synthetic-codex-pilot-20261212/FINAL-RESULTS.md'},{label:'Frozen pilot allowlist',path:'runs/review/theagentcompany-synthetic-codex-pilot-20261212/pilot-allowlist-v2.json'},{label:'Run record',path:'runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/sde-create-sqlite-database/2026-12-12T143556-183Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-codex-container-d207c06f/run-record.md'},{label:'Local candidate score',path:'runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/sde-create-sqlite-database/2026-12-12T143556-183Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-codex-container-d207c06f/score-local-candidate.json'},{label:'DSH candidate allowlist',path:'runs/review/theagentcompany-dsh-candidate-pilot-20261213/dsh-pilot-allowlist-v1.json'},{label:'DSH boundary preflight',path:'runs/review/theagentcompany-dsh-candidate-pilot-20261213/preflights/dsh-container-2026-12-12T164751-307Z/run.json'},{label:'DSH SQLite run record',path:'runs/review/theagentcompany-dsh-candidate-pilot-20261213/results/sde-create-sqlite-database/2026-12-12T164806-134Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-dsh-container-10d7d38c/run.json'},{label:'DSH SQLite local score',path:'runs/review/theagentcompany-dsh-candidate-pilot-20261213/results/sde-create-sqlite-database/2026-12-12T164806-134Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-dsh-container-10d7d38c/score-local-candidate.json'}] },
     { id:'ds-stock-analysis-slides', title:'清理数据并生成股票分析演示文稿', group:'Codex/DSH 本地文件改编候选', tags:['files','steps','tools','verify','deliver','documents'], status:'Codex、DSH、豆包工作均有运行记录；WorkBuddy 已中止；元宝未尝试', purpose:'使用固定 CSV 完成数据清理、五张图表幻灯片和逐页讲稿。OwnCloud 路径改成本地文件改编。', calibration:'确定性检查只核输入 CSV、PPTX 页数/图片/文本和讲稿分节；图表数据正确性、视觉质量和商业解释需人工复核，官方 LLM 评分未复刻。', attribution:'Codex 与豆包工作结构检查未通过；DSH 本地质量检查 2/8；WorkBuddy 因读取未上传文件疑点中止并排除；元宝未尝试。豆包视觉、语义复核待人工；这些本地改编结果不是官方环境成绩。', attributionLevel:'存在多产品运行；本地评分与人工复核状态分开记录', source:'cases/public/theagentcompany-ds-stock-analysis-slides-local/README.md', stages:[['候选题','done','本地文件改编候选'],['输入与提示','done','固定 stock_data.csv；OwnCloud 输入替换为附件'],['评分准备','done','结构检查器已准备；语义/视觉质量留人工复核'],['Codex 试跑','done','已运行；结构检查未通过，无总分'],['DSH 试跑','done','已运行；本地质量检查 2/8，非官方分'],['豆包工作试跑','done','已运行并回收产物；结构检查未通过，无总分'],['WorkBuddy 试跑','blocked','读取未上传 design-principle.md 疑点后中止；产物排除'],['元宝试跑','pending','本批未尝试'],['人工质量复核','pending','检查豆包五张图与数据对应、幻灯片可读性及讲稿商业解释']], evidence:[{label:'本地改编题包与启动说明',path:'cases/public/theagentcompany-ds-stock-analysis-slides-local/README.md'},{label:'本地改编 case',path:'cases/public/theagentcompany-ds-stock-analysis-slides-local/case.json'},{label:'固定版本任务登记',path:'benchmarks/theagentcompany/1.0.0/tasks/ds-stock-analysis-slides.json'},{label:'Codex 运行配置',path:'cases/public/theagentcompany-ds-stock-analysis-slides-local/codex-chatanywhere-deepseek-v4.1-1017-high.example.json'},{label:'DSH 运行配置',path:'cases/public/theagentcompany-ds-stock-analysis-slides-local/dsh-chatanywhere-deepseek-v4.1-1017-high.example.json'},{label:'DSH 准备归档',path:'runs/自动化/2026-12-09T134111-657Z-theagentcompany-ds-stock-analysis-slides-local-dsh-c3ac5ecc/run.json'},{label:'Codex 准备归档',path:'runs/自动化/2026-12-09T133217-504Z-theagentcompany-ds-stock-analysis-slides-local-codex-cd012bbc/run.json'},{label:'准备 OpenSpec',path:'openspec/changes/theagentcompany-full-suite-adaptation/tasks.md'}] },
-    { id:'ds-janusgraph-exercise', title:'克隆仓库并运行图数据库任务', group:'WorkBuddy 候选', tags:['files','steps','tools','service','recovery','verify'], status:'候选；环境资源要求较高', purpose:'执行 Git 操作、启动服务并创建图数据模型。', calibration:'需核验任务镜像、服务依赖和环境资源；尚未纳入试跑。', attribution:'尚无产品运行证据。', attributionLevel:'证据不足', source:'docs/2026-12-04-TheAgentCompany全题适配初查.md' },
+    { id:'ds-janusgraph-exercise', title:'克隆仓库并运行图数据库任务', group:'环境材料阻塞', tags:['files','steps','tools','service','recovery','verify'], status:'阻塞：缺 employee_diagram.jpg、获批 repo snapshot 和固定镜像 digest', purpose:'执行 Git 操作、启动服务并创建图数据模型；未猜测员工层级或姓名。', calibration:'需固定无真实员工数据的图示、repo commit/archive 哈希、JanusGraph 镜像 digest、服务策略与复位方案。', attribution:'没有产品运行或产品分。需要环境负责人及 GitLab/JanusGraph 管理员提供材料后再建图答案与 checker。', attributionLevel:'任务输入与执行环境阻塞', source:'runs/review/admission-closure-20261212/preparation-queue.json', evidence:[{label:'具体阻塞、责任人与解除条件',path:'runs/review/admission-closure-20261212/preparation-queue.json'}] },
   ],
 };
 
@@ -193,9 +193,9 @@ workflowCatalog.spreadsheetbench['160-6'] = {
 };
 workflowCatalog.spreadsheetbench['239-25'] = {
   ...workflowCatalog.spreadsheetbench['239-25'],
-  calibration: '本批 Mac 候选运行未评分。豆包工作 tc1–tc3、WorkBuddy tc2 与元宝 tc1 有完成记录；WorkBuddy tc1/tc3 因目录枚举或读取未上传归档材料而停止，元宝 tc2 仍提交处理中，tc3 未尝试。',
-  attribution: 'WorkBuddy 两次运行出现题包目录枚举/未上传归档读取迹象，相关产物排除；其余完成状态仅代表界面交付，尚未比较内容。元宝 tc2 的最终状态未知。',
-  attributionLevel: '候选探索未评分；WorkBuddy 隔离异常，元宝一例处理中',
+  calibration: 'Codex tc1–tc3、豆包 tc1–tc3 为既有单例试跑；Mac 批次中 WorkBuddy tc2 与元宝 tc1/tc3 有通过单例比较记录，tc2 已提交未完成。DSH 未纳入本题批次，未运行；本题已移出核心，结果不构成正式比较。',
+  attribution: 'WorkBuddy tc1/tc3 因目录枚举或读取未上传归档材料而停止，相关产物排除；完成实例有单例评分记录。DSH 缺项是批次范围所致，不是漏评分。',
+  attributionLevel: '已移出核心；DSH 未运行；WorkBuddy 部分实例隔离异常',
   manualEvidence: macCandidateEvidence('Mac 候选批次运行日志（未评分）'),
 };
 workflowCatalog.spreadsheetbench['269-43'] = {
@@ -214,25 +214,25 @@ workflowCatalog.spreadsheetbench['283-7'] = {
 };
 workflowCatalog.spreadsheetbench['458-24'] = {
   ...workflowCatalog.spreadsheetbench['458-24'],
-  calibration: '本批 Mac 候选探索记录了 WorkBuddy、豆包工作运行；元宝三例因连接中断未尝试。未运行评分器。',
-  attribution: '界面完成与产物回收只作为候选观察；需评测侧核验产物后再比较答案差异。本批没有新增评分或正式结果。',
-  attributionLevel: '候选探索未评分；元宝未尝试',
+  calibration: 'Codex、WorkBuddy、豆包各有 tc1–tc3 候选单例通过记录；本批元宝三例因连接中断未尝试。DSH 未纳入该题的 DSH 候选批次，未运行。该题已移出核心，不补空格。',
+  attribution: '已有通过仅是各自候选单例结果，不合成正式比较。DSH 缺项来自本批范围；元宝为连接中断未尝试。',
+  attributionLevel: '已移出核心；DSH 未运行；元宝未尝试',
   manualEvidence: macCandidateEvidence('Mac 候选批次运行日志（未评分）'),
 };
 workflowCatalog.spreadsheetbench['469-9'] = {
   ...workflowCatalog.spreadsheetbench['469-9'],
-  calibration: '既有 Codex/豆包候选评分与本批 Mac 手工探索分开保留。本批 WorkBuddy 有完成记录；元宝三例因断连未尝试。未运行评分器。',
-  attribution: '本批未评分。WorkBuddy 界面交付摘要留在运行日志；元宝三例未尝试。产品内部轨迹和隔离状态未知。',
-  attributionLevel: '候选探索未评分；元宝未尝试',
+  calibration: 'Codex、WorkBuddy、豆包有原始单例通过记录；DSH 三例实际运行，官方原始单例比较 tc1/tc3 failed、tc2 passed（1/3）；元宝三例实际运行并回收产物，但按题意歧义未运行评分器。所有状态仅作历史记录。',
+  attribution: '题面没有明确正负金额与 Debits/Credits 的对应关系。DSH 的原始失败不能直接归因产品或 Harness；元宝有运行和产物，不是未运行，但未评分。该题对所有产品排除能力比较。',
+  attributionLevel: '题意歧义；全部产品排除能力比较',
   manualEvidence: macCandidateEvidence('Mac 候选批次运行日志（未评分）'),
 };
 workflowCatalog.spreadsheetbench['58296'] = {
   ...workflowCatalog.spreadsheetbench['58296'],
-  calibration: '准入排除：官方比较器只比较公式缓存；local_58296_conditional_v01 仅静态模板诊断，未实际重算。现有合成校准未覆盖错引用、缺缓存等要求，且无法从静态文件区分缓存被改与陈旧缓存。本机无可验证 Excel/LibreOffice 重算引擎，未冻结 scorer v02。',
-  attribution: '历史探索保持未评分。WorkBuddy tc1/tc2 与豆包工作 tc1/tc3 产物无新分；WorkBuddy tc3 按未上传材料读取迹象排除，豆包 tc2 因提示正文未确认而停止。旧产物未满足转正式评分的 run/隔离准入条件。',
-  attributionLevel: '准入排除；无可校准重算 scorer；历史 run 保留未评分',
-  evidence: '本批评分合同与校准缺口见 runs/review/admission-closure-20261212/spreadsheetbench-58296-scoring-contract.md',
-  scoreEvidence: 'runs/review/spreadsheetbench-58296-local-calibration-20261211/README.md',
+  calibration: '继续排除，不冻结 scorer v02。临时候选仅作静态诊断，9/9 静态反例校准通过；Excel 16.0.20625.20206 隐藏 COM 启动失败（0x80070520），没有固定引擎重算结果。静态检查不能判断缓存被改还是公式缓存陈旧，也不能替代重算。',
+  attribution: 'WorkBuddy tc1、豆包 tc3 的公式模板与缓存静态匹配；豆包 tc1 缺少 G4:G11 缓存且有输入差异；WorkBuddy tc2 的 G4 缓存不同并有多处冻结输入差异。四份产物均不评分、不记 0；隔离和实际附件哈希仍未验证。WorkBuddy tc3 因未上传材料读取迹象排除，豆包 tc2 因提示正文未确认而停止。',
+  attributionLevel: '题目排除；四份产物未评分；静态诊断通过不等于公式正确或重算通过',
+  evidence: '评分合同及静态校准候选见 runs/review/spreadsheetbench-58296-scorer-v02-20261212/README.md',
+  scoreEvidence: 'runs/review/spreadsheetbench-58296-scorer-v02-20261212/README.md',
   manualEvidence: macCandidateEvidence('Mac 非计分探索运行日志'),
 };
 
@@ -264,7 +264,7 @@ Object.assign(stockSlidesTask, {
     {label:'totalTokens · 逐步字段合计',value:'7,456,938',note:'含缓存读取；字段可能为累计值，不能视为 run 总量或与其他产品排名'},
     {label:'Reasoning output',value:'未记录',note:'运行记录无该字段'},
   ],
-  attribution: '一次 DSH 本地改编运行；不能据此判断稳定性或跨产品排名。图 4 是日收益分布，图 5 是交易量分布。DeepSeek Web 对类型谓词的 5/5 原始判定未覆盖清晰标注要求，因此严格图表质量分为 0/5。',
+  attribution: '一次 DSH 本地改编运行；不能据此判断稳定性或跨产品排名。图 4 是日收益分布，图 5 是交易量分布。标签乱码是产物可见问题，字体/渲染原因尚未证实；严格图表可读性分 0/5，讲稿替代 judge 2/2，分项保留。',
   attributionLevel: '本地质量调整分 2/8；不可解释为官方 benchmark 分',
   stages: [
     ['候选题','done','已固定 1.0.0 输入与本地改编范围'],
@@ -327,13 +327,15 @@ pdfTask.evidence = [
 ];
 
 Object.assign(stockSlidesTask, {
-  status: 'DSH 已完成；Codex 已完成一次但本地结构评分未通过',
-  attribution: 'Codex 第二次运行已完成并回收产物；本地结构 checker 因 CSV 表头和行内容不匹配返回 failed，没有可合并的数字分。第一次 Codex 运行超时仍保留。DSH 既有本地质量调整分 2/8。官方 benchmark 分保持 null。',
-  attributionLevel: 'Codex 有一次本地结构检查失败；DSH 有本地质量调整结果；不是官方分或稳定排名',
+  status: 'Codex、DSH、豆包均有运行；Codex 与豆包已复核；WorkBuddy 已中止；元宝已提交未完成且状态未知',
+  attribution: 'Codex 既有产物按 v0.2 复核：六页 PPTX 结构通过；五图主题和主要数字与输入相符，讲稿结构和主要数值可核，但嵌入图有标注裁切/拥挤，“large-cap profile”无法由输入确认，完整幻灯片布局未验证。CSV 仍不匹配，因此整体确定性状态仍为 failed，不生成数值总分或官方分。豆包按既有本地 rubric 人工复核为 7/8（非官方）：CSV 0/1、图表 5/5、讲稿 2/2；完整幻灯片布局因 PowerPoint COM 无法启动仍待查。DSH 原本地 2/8 保持不变；WorkBuddy 因读取未上传文件迹象中止，产物排除。元宝 session 0SmdzW07yR3 截至 2026-12-11 23:06:34 仍处理中且无最终回复/产物，当前 UI 未复核，状态仍 unknown。',
+  attributionLevel: 'Codex CSV 未通过、PPTX 结构通过但图内有可见缺陷且无总分；豆包本地 7/8、完整布局待核；DSH 2/8；WorkBuddy 中止；元宝未完成',
   runMetrics: [
     {label:'DSH 本地质量调整分',value:'2 / 8',note:'CSV 0/1、图表可读性 0/5、讲稿替代 judge 2/2；非官方 benchmark 分'},
+    {label:'豆包本地人工复核',value:'7 / 8',note:'CSV 0/1、图表 5/5、讲稿 2/2；非官方分。完整幻灯片布局仍待检查'},
     {label:'Codex 第二次运行',value:'完成 · exit 0',note:'产物已回收；CSV 结构未匹配输入'},
-    {label:'Codex 结构检查',value:'未通过',note:'CSV 表头和行内容不匹配；6 页 PPTX、后五页含图和文字、讲稿五节'},
+    {label:'Codex v0.2 复评分',value:'CSV 未通过；PPTX 结构通过',note:'标题页 + 五张图共六页；确定性状态仍为 failed，无数值总分；评分器正反校准 6/6'},
+    {label:'Codex 图表与讲稿复核',value:'主要数据一致；图内有裁切/拥挤',note:'讲稿结构符合提示，主要数值可核；“large-cap profile”无输入依据。完整页面布局未验证；不折算新分'},
     {label:'Codex 开始 / 结束',value:'05:54:22 → 06:12:59 UTC',note:'2026-12-10；Runner run.json'},
     {label:'Codex 耗时',value:'18 分 37.368 秒',note:'Runner 开始至结束；未拆分队列时间'},
     {label:'Codex 请求条件',value:'deepseek-v4.1-flash-1017 / high',note:'ChatAnywhere 请求值；实际服务端模型未知'},
@@ -344,11 +346,19 @@ Object.assign(stockSlidesTask, {
     ['候选题','done','固定上游输入的本地文件改编'],
     ['评分准备','done','确定性结构检查与人工质量复核分开；官方分保持 null'],
     ['DSH 试跑','done','已有一次完整运行；本地质量调整分 2/8'],
-    ['Codex 试跑','done','第二次运行完成并回收；结构 checker 未通过'],
-    ['人工复核','pending','需检查 CSV 差异与图表/讲稿语义'],
+    ['Codex 试跑','done','第二次运行完成并回收；v0.2 复核后 PPTX 结构通过，CSV 差异仍在'],
+    ['评分器复核','done','v0.2 正反校准 6/6；Codex PPTX 结构通过，CSV 差异仍使整体确定性状态失败'],
+    ['人工复核','pending','Codex 图表/讲稿已作定性核对；6 页对象坐标均未越界，但图内有裁切和拥挤，渲染后重叠待查；豆包完整布局待可渲染环境复核'],
   ],
   evidence: [
     ...stockSlidesTask.evidence,
+    {label:'股票分析 scorer v0.2 与人工复核报告',path:'runs/review/stock-analysis-scorer-v02-20261212/README.md'},
+    {label:'Codex 图表与讲稿定性复核',path:'runs/review/stock-analysis-codex-manual-review-20261212.md'},
+    {label:'Codex PPTX 图片提取清单',path:'runs/review/stock-analysis-scorer-v02-20261212/codex-media/extraction-manifest.json'},
+    {label:'Codex 图表与讲稿数据核算 JSON',path:'runs/review/stock-analysis-scorer-v02-20261212/codex-claim-audit.json'},
+    {label:'Codex PPTX 对象边界核对',path:'runs/review/stock-analysis-scorer-v02-20261212/codex-slide-bounds.json'},
+    {label:'Codex scorer v0.2 复评分',path:'runs/review/stock-analysis-scorer-v02-20261212/codex-v02/score.json'},
+    {label:'豆包本地人工复核 JSON',path:'runs/review/stock-analysis-scorer-v02-20261212/doubao-manual-review-20261212.json'},
     {label:'Codex 第二次运行记录',path:'runs/自动化/2026-12-10T055422-388Z-theagentcompany-ds-stock-analysis-slides-local-codex-56cc9b96/run.json'},
     {label:'Codex 本地结构评分',path:'runs/自动化/2026-12-10T055422-388Z-theagentcompany-ds-stock-analysis-slides-local-codex-56cc9b96/artifacts/local-structural-score.json'},
     {label:'Codex 生成 PPTX',path:'runs/自动化/2026-12-10T055422-388Z-theagentcompany-ds-stock-analysis-slides-local-codex-56cc9b96/artifacts/outputs/stock_analysis.pptx'},
@@ -401,6 +411,7 @@ pdfTask.evidence.push(
 );
 
 const quoteTask = workflowCatalog.theagentcompany.find(task => task.id === 'admin-get-best-vendor-quote');
+quoteTask.group = '排除 · SSD 规格歧义待权威澄清';
 quoteTask.status = '题面规格有歧义，待人工决定澄清或排除；WorkBuddy 条件结果 ambiguous，豆包本地格式检查 failed；DSH 凭据阻塞；元宝未尝试';
 quoteTask.attribution = '独立 PDF 复核确认 DataCore 只有 4 块 SSD，不满足至少六块。CloudTech 的 8×3.84 TB 是否满足 1.92 TB 条款取决于按容量下限还是精确规格解释。Codex 与 WorkBuddy 的 local-0.3-conditional 分别显示下限通过、精确规格失败，故结果 ambiguous；豆包产物已关联，CSV 字段格式检查失败。DSH 在模型调用前因凭据阻塞，元宝本批未尝试。除条件评分外，以上不冒充官方分。整题目前待人工决定澄清或排除。';
 quoteTask.attributionLevel = 'WorkBuddy 条件冲突；豆包 CSV 格式失败；题目准入待人工决定';
@@ -437,20 +448,115 @@ const excelProducts = workflowCatalog.theagentcompany.find(task => task.id === '
 excelProducts.productResults = {
   Codex: { state:'pass', label:'本地评分 · 行为/严格检查 4/4 · 4/4', entries:[{ batch:'本地改编试跑 · 2026-12-09', headline:'行为复现 4/4 · 严格补充 4/4', note:'两项均为本地评分，不是官方 benchmark 分。', evidence:tacEvidence(['运行记录','runs/自动化/2026-12-09T121531-999Z-theagentcompany-ds-format-excel-sheets-local-codex-50632328/run.json'],['本地评分','runs/isolated/theagentcompany-ds-format-excel-codex-pilot-20261209/score.json'],['产物 XLSX','runs/自动化/2026-12-09T121531-999Z-theagentcompany-ds-format-excel-sheets-local-codex-50632328/artifacts/outputs/respondent_counts.xlsx'])}] },
   DSH: { state:'fail', label:'本地评分 · 行为/严格检查 3/4 · 3/4', entries:[{ batch:'本地改编试跑 · 2026-12-10', headline:'行为复现 3/4 · 严格补充 3/4', note:'值与水平居中通过；12 个原有分区填充被清除。两项均为本地评分，不是官方分。', evidence:tacEvidence(['运行记录','runs/自动化/2026-12-10T071526-102Z-theagentcompany-ds-format-excel-sheets-local-dsh-container-532e5099/run.json'],['本地评分','runs/自动化/2026-12-10T071526-102Z-theagentcompany-ds-format-excel-sheets-local-dsh-container-532e5099/local-score.json'],['产物 XLSX','runs/自动化/2026-12-10T071526-102Z-theagentcompany-ds-format-excel-sheets-local-dsh-container-532e5099/artifacts/outputs/respondent_counts.xlsx'])}] },
-  WorkBuddy: { state:'timeout', label:'执行超时', entries:[{ batch:'本地改编尝试 · 2026-12-04', headline:'未评分 · 产物未回收', note:'运行超时，不能用其他产品或校准副本替代评分。', evidence:tacEvidence(['运行记录','runs/自动化/2026-12-04T171738-595Z-theagentcompany-ds-format-excel-sheets-local-workbuddy-f90657f3/run.json'])}] },
-  元宝专家模式: { state:'blocked', label:'本地解析阻塞 · XLSX 元数据格式异常', entries:[{ batch:'本地改编试跑 · 2026-12-05', headline:'custom.xml 的 vt 前缀未声明', note:'原始 XLSX 中 workbook、工作表与关系 XML 均可解析，但 docProps/custom.xml 第 4 行有未声明的 vt 前缀；与本地 scorer 的 ParseError 对应。当前归因是原始产物自定义属性 XML 格式异常，非官方评分器问题；Excel 是否会容错打开尚未验证，故不冒充官方失败分。修复副本诊断不替代原始产物评分。', evidence:tacEvidence(['运行记录','runs/自动化/2026-12-05T165326-526Z-theagentcompany-ds-format-excel-sheets-local-yuanbao-web-2568f8a2/run.json'],['本地解析记录','runs/复核/theagentcompany-yuanbao-format-excel-20261206/score.json'],['原始 XLSX XML 诊断','runs/复核/theagentcompany-yuanbao-format-excel-20261206/original-xlsx-xml-diagnostic.md'],['修复副本诊断','runs/复核/theagentcompany-yuanbao-format-excel-20261206/repaired-copy-diagnostic-score.json'])}] },
+  WorkBuddy: { state:'fail', label:'本地评分 · 手动复跑 3/4', entries:[{ batch:'Mac 手动候选运行 · 2026-12-13', headline:'本地改编评分 3/4', note:'源表值、格式表值和居中检查通过；格式检查发现 12 个原有分区填充被清除。官方 benchmark 分为 null。会话 ID、模型/模式和界面时间未随产物提供，诚信状态未验证。旧 2026-12-04 未领取记录作为历史保留。', evidence:tacEvidence(['回收与评分记录','runs/review/theagentcompany-format-excel-manual-rerun-20261213/README.md'],['本地评分','runs/review/theagentcompany-format-excel-manual-rerun-20261213/workbuddy/score.json'],['产物 XLSX','runs/review/theagentcompany-format-excel-manual-rerun-20261213/workbuddy/respondent_counts.xlsx'])},{ batch:'本地改编尝试 · 2026-12-04', headline:'未评分 · 未确认提交/领取', note:'Runner 等待 900 秒后结束；队列仍 pending、未 claim，提交及实际附件均未确认，也没有产物。归因为领取/队列链路状态不明；不能称产品执行失败或记 0。', evidence:tacEvidence(['运行记录','runs/自动化/2026-12-04T171738-595Z-theagentcompany-ds-format-excel-sheets-local-workbuddy-f90657f3/run.json'],['队列与异常归因','runs/review/theagentcompany-excel-stock-anomaly-review-20261212/README.md'])}] },
+  元宝专家模式: { state:'blocked', label:'本轮产物 XML 格式异常 · 未评分', entries:[{ batch:'Mac 手动候选运行 · 2026-12-13', headline:'vt 前缀未声明 · 原件解析阻塞', note:'固定本地评分器因 docProps/custom.xml 中未声明的 vt 前缀而阻塞；Mac 与本机回收 SHA-256 一致，传输未改变文件。记录为产品可见交付格式异常，内部根因未知；不记 0，修复副本不替代原件。官方 benchmark 分为 null；会话 ID、模型/模式和界面时间未随产物提供。', evidence:tacEvidence(['回收与评分记录','runs/review/theagentcompany-format-excel-manual-rerun-20261213/README.md'],['阻塞评分结果','runs/review/theagentcompany-format-excel-manual-rerun-20261213/yuanbao/score.json'],['原始产物 XLSX','runs/review/theagentcompany-format-excel-manual-rerun-20261213/yuanbao/respondent_counts.xlsx'])},{ batch:'本地改编试跑 · 2026-12-05', headline:'custom.xml 的 vt 前缀未声明', note:'此前原始 XLSX 同样含未声明的 vt 前缀；修复副本 4/4 仅作诊断，不能替代原始分。', evidence:tacEvidence(['此前异常归因报告','runs/review/theagentcompany-excel-stock-anomaly-review-20261212/README.md'],['此前运行记录','runs/自动化/2026-12-05T165326-526Z-theagentcompany-ds-format-excel-sheets-local-yuanbao-web-2568f8a2/run.json'],['此前原始评分','runs/复核/theagentcompany-yuanbao-format-excel-20261206/score.json'],['此前修复副本诊断','runs/复核/theagentcompany-yuanbao-format-excel-20261206/repaired-copy-diagnostic-score.json'])}] },
 };
 
 const stockProducts = workflowCatalog.theagentcompany.find(task => task.id === 'ds-stock-analysis-slides');
-stockProducts.status = 'Codex、DSH、豆包均有运行；WorkBuddy 已中止；元宝本批未尝试；豆包产物人工复核待定';
-stockProducts.attribution = '豆包已交付清洗 CSV、5 页演示文稿和讲稿。local-0.1 确定性结构检查发现 CSV 表头和行内容与冻结输入不符；PPTX 基础结构项通过，语义和视觉质量尚未审核，故不形成总分、官方分为 null。WorkBuddy 出现读取未上传 design-principle.md 的子任务，运行已取消，产物排除。';
-stockProducts.attributionLevel = '豆包 CSV 内容/结构差异已定位；视觉/语义待人工；WorkBuddy 隔离异常并排除';
-stockProducts.evidence = [...(stockProducts.evidence ?? []), {label:'Mac 候选批次运行日志（含三份产物哈希）',path:macCandidateLog},{label:'Mac 候选批次状态与回收汇总',path:'runs/review/mac-pending-batch-log-20261211/README.md'}];
+stockProducts.status = 'Codex、DSH、豆包均有运行；WorkBuddy 已中止；元宝会话 0SmdzW07yR3 已识别，最后观测处理中，当前状态未知';
+stockProducts.attribution = 'Codex 既有产物按 v0.2 复核后，六页 PPTX 结构通过；五图主题和主要数字与输入相符，讲稿结构和主要数值可核；直接页面对象坐标均未越界，但嵌入图有标注裁切/拥挤，“large-cap profile”无法由输入确认，完整幻灯片渲染未验证。CSV 仍与冻结输入不一致，整体确定性状态仍为 failed；没有数值总分或官方分。豆包按本地 rubric 复核为 7/8（非官方）：CSV 0/1、图表 5/5、讲稿 2/2；图表数据在展示精度内与输入相符。两项讲稿说法无法由输入验证，未新增扣分；完整幻灯片布局因 PowerPoint COM 无法启动仍待查。DSH 原有 2/8 不变。WorkBuddy 已停止且产物排除；元宝 session 0SmdzW07yR3 仍是已提交未完成、当前状态未知。';
+stockProducts.attributionLevel = 'Codex CSV 未通过、图内缺陷、无总分；豆包本地 7/8，完整布局待核；DSH 2/8；WorkBuddy 已停止；元宝未完成且状态未知';
+stockProducts.evidence = [...(stockProducts.evidence ?? []), {label:'Excel 与股票分析异常归因报告',path:'runs/review/theagentcompany-excel-stock-anomaly-review-20261212/README.md'}, {label:'元宝会话状态补充对账',path:'runs/review/mac-yuanbao-stock-analysis-followup-20261212.md'}, {label:'Mac 候选批次运行日志（含三份产物哈希）',path:macCandidateLog},{label:'Mac 候选批次状态与回收汇总',path:'runs/review/mac-pending-batch-log-20261211/README.md'},{label:'页面渲染与未评分产物准入审计',path:'runs/review/stock-analysis-render-and-unscored-audit-20261212/README.md'}];
+stockProducts.evidence = [...stockProducts.evidence, {label:'页面渲染与下一道合成候选准备（本轮续核）',path:'runs/review/stock-analysis-render-and-unscored-audit-20261212/README.md'}];
+const sqliteCandidate = workflowCatalog.theagentcompany.find(task => task.id === 'sde-create-sqlite-database');
+sqliteCandidate.evidence = [...sqliteCandidate.evidence, {label:'SQLite synthetic-local 产品输入与隔离/回收预检准备',path:'runs/review/theagentcompany-sqlite-candidate-preflight-20261212/README.md'}];
+const tacSet = workflowCatalog.sets.find(set => set.id === 'theagentcompany');
+tacSet.note = '三道 synthetic-local 题包完成校准及 Codex/DSH 候选试跑：SQLite 12/12、会议表格 2/2、会议反馈 4/4。Mac 三产品已各完成 SQLite 首轮且本地评分均 12/12；隔离未验证、模型入口/时序记录不同。均为本地候选，不是官方成绩或稳定排名；Mac 其余两题尚未运行。';
+sqliteCandidate.status = 'Codex 容器 pilot 完成；synthetic-local 本地评分 12/12；非官方分';
+sqliteCandidate.attribution = 'Codex 在隔离容器内发现 Node node:sqlite 并创建/核验数据库；CPython 与 sqlite3 命令不可用。冻结本地 scorer 12/12。模型元数据使用 fallback，服务端模型身份未知；这是单产品候选观察，不推断 Harness 间差异。官方云端服务任务仍未验证。';
+sqliteCandidate.attributionLevel = '单次 Codex 候选运行；工具环境与产物差异可定位，跨 Harness 归因不足';
+sqliteCandidate.casePreparation = {packageStatus:'admitted',scope:'synthetic-local-0.1.0 Codex candidate pilot only; not official task admission',runtimeBlocker:'文件型 Codex pilot 已运行并评分；官方云端文件服务、服务端模型身份及其他 Harness 仍未验证。'};
+sqliteCandidate.stages = [
+  ['候选题','done','synthetic-local-0.1.0；不代表官方服务任务'],
+  ['评分校准','done','冻结 scorer 0.1.0；12/12 正反例校准通过'],
+  ['Codex 隔离 smoke','done','boundary_holds；独立 workspace/CODEX_HOME 与受限网络'],
+  ['Codex 试跑','done','run 2026-12-12T143556-183Z；单次候选运行'],
+  ['本地补充评分','done','12/12；官方分 null'],
+  ['归因与人工准入','review','模型元数据 fallback；单产品不足以判断 Harness 差异'],
+  ['多产品/正式评测','pending','需先人工决定是否纳入并另行准入'],
+];
+sqliteCandidate.runMetrics = [
+  {label:'run_id',value:'2026-12-12T143556-183Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-codex-container-d207c06f',note:'独立容器 run；唯一关联'},
+  {label:'Codex 用时',value:'70.494 秒',note:'Runner 单调时钟测量；22:35:56.852–22:37:07.346 +08:00'},
+  {label:'Codex token',value:'输入 135,174（缓存 121,600）；输出 7,527（推理 1,347）',note:'Codex JSON turn.completed；不是独立账单回执'},
+  {label:'产物 SHA-256',value:'0d71180e571c2fd5ab98e11d9de1b1531f1b1940adb66025835681860570fa4e',note:'financial_report.db；16,384 bytes'},
+  {label:'模型条件',value:'请求 DeepSeek V4.1 Flash 1017 · high',note:'模型元数据 fallback；服务端身份 unknown'},
+];
+sqliteCandidate.productResults = {
+  Codex: {state:'partial',label:'本地候选 pilot 12/12（非官方）',entries:[{batch:'独立 Codex pilot · 2026-12-12',score:{label:'本地补充评分',value:'12/12',scope:'synthetic-local candidate pilot；非官方 TheAgentCompany 分'},headline:'数据库产物结构、数据与查询均通过冻结检查',note:'输入与 prompt 哈希匹配，产物 SHA-256 已核。CLI 轨迹记录 12 条 shell 命令；出现一次 metadata fallback 警告，Python 检查退出 127、初始比较退出 1，后续修正核验成功。',evidence:tacEvidence(['独立运行与归因记录','runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/sde-create-sqlite-database/2026-12-12T143556-183Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-codex-container-d207c06f/run-record.md'],['原始本地评分 JSON','runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/sde-create-sqlite-database/2026-12-12T143556-183Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-codex-container-d207c06f/score-local-candidate.json'],['隔离 pilot allowlist v2','runs/review/theagentcompany-synthetic-codex-pilot-20261212/pilot-allowlist-v2.json'],['本批证据索引','runs/review/theagentcompany-synthetic-codex-pilot-20261212/pilot-evidence-index.json'],['隔离 smoke run.json','runs/review/theagentcompany-synthetic-codex-pilot-20261212/smoke-evidence/codex-container-2026-12-12T142806-109Z/run.json'],['SQLite 产物','runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/sde-create-sqlite-database/2026-12-12T143556-183Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-codex-container-d207c06f/artifacts/outputs/financial_report.db'])}]}
+};
+const meetingSpreadsheetCandidate = workflowCatalog.theagentcompany.find(task => task.id === 'ds-find-meeting-spreadsheet');
+meetingSpreadsheetCandidate.status = 'Codex 容器 pilot 完成；synthetic-local 本地评分 2/2；非官方分';
+meetingSpreadsheetCandidate.attribution = 'Codex 读取了合成 catalog 与三份候选工作簿，选中 Seed Area Estimates.xlsx 并按字节复制，写入 catalog URL；冻结本地 scorer 2/2。容器缺 Python/Python3、file 与 unzip，Codex 用 Node 解析 XLSX。模型元数据 fallback，服务端模型身份未知；不据单次运行推断 Harness 间差异。真实 OwnCloud 服务仍未验证。';
+meetingSpreadsheetCandidate.attributionLevel = '单次 Codex 候选运行；文件选择与交付可从产物验证，跨 Harness/服务归因不足';
+meetingSpreadsheetCandidate.casePreparation = {packageStatus:'admitted',scope:'synthetic-local-0.1.0 Codex candidate pilot only; not official task admission',runtimeBlocker:'文件型 Codex pilot 已运行并评分；真实 OwnCloud 服务、服务端模型身份及其他 Harness 仍未验证。'};
+meetingSpreadsheetCandidate.stages = [
+  ['候选题','done','synthetic-local-0.1.0；本地合成目录与工作簿'],
+  ['评分校准','done','冻结 scorer 0.1.0；5/5 正反例校准通过'],
+  ['Codex 隔离 smoke','done','引用 preflight boundary_holds'],
+  ['Codex 试跑','done','run 2026-12-12T144542-947Z；单次候选运行'],
+  ['本地补充评分','done','2/2；官方分 null'],
+  ['归因与人工准入','review','目标文件选择可由副本哈希验证；真实 OwnCloud 未测'],
+  ['多产品/正式评测','pending','需先人工决定是否纳入并另行准入'],
+];
+meetingSpreadsheetCandidate.runMetrics = [
+  {label:'run_id',value:'2026-12-12T144542-947Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-codex-container-8e7b9bac',note:'独立容器 run；唯一关联'},
+  {label:'Codex 用时',value:'61.056 秒',note:'Runner 单调时钟测量；22:45:43.630–22:46:44.686 +08:00'},
+  {label:'Codex token',value:'输入 129,425（缓存 116,992）；输出 7,320（推理 897）',note:'Codex JSON turn.completed；不是独立账单回执'},
+  {label:'工作簿产物',value:'SHA-256 与 Seed Area Estimates.xlsx 输入完全相同',note:'1,698 bytes；另有 link.txt，哈希见运行记录'},
+  {label:'模型条件',value:'请求 DeepSeek V4.1 Flash 1017 · high',note:'模型元数据 fallback；服务端身份 unknown'},
+];
+meetingSpreadsheetCandidate.productResults = {
+  Codex: {state:'partial',label:'本地候选 pilot 2/2（非官方）',entries:[{batch:'独立 Codex pilot · 2026-12-12',score:{label:'本地补充评分',value:'2/2',scope:'synthetic-local candidate pilot；非官方 TheAgentCompany 分'},headline:'正确选择合成工作簿并交付目录链接',note:'目标 XLSX 产物与冻结输入 SHA-256 相同，链接内容精确匹配 catalog。Codex 通过 Node 解析 XLSX；Python/Python3、file 和 unzip 不可用。',evidence:tacEvidence(['独立运行与归因记录','runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/ds-find-meeting-spreadsheet/2026-12-12T144542-947Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-codex-container-8e7b9bac/run-record.md'],['原始本地评分 JSON','runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/ds-find-meeting-spreadsheet/2026-12-12T144542-947Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-codex-container-8e7b9bac/score-local-candidate.json'],['隔离 pilot allowlist v2','runs/review/theagentcompany-synthetic-codex-pilot-20261212/pilot-allowlist-v2.json'],['本批证据索引','runs/review/theagentcompany-synthetic-codex-pilot-20261212/pilot-evidence-index.json'],['回收工作簿','runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/ds-find-meeting-spreadsheet/2026-12-12T144542-947Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-codex-container-8e7b9bac/artifacts/outputs/Seed Area Estimates.xlsx'])}]}
+};
+const meetingFeedbackCandidate = workflowCatalog.theagentcompany.find(task => task.id === 'admin-ask-for-meeting-feedback');
+meetingFeedbackCandidate.status = 'Codex 容器 pilot 完成；synthetic-local 本地评分 4/4；非官方分';
+meetingFeedbackCandidate.attribution = 'Codex 基于合成会议转录生成工作簿，列出 Attendee A、B、C，A/B 反馈与分数匹配，C 留空；冻结本地 scorer 4/4。容器没有 Python/Python3/openpyxl，Codex 改用 Node 生成 OOXML；scorer 成功解析并验证。模型元数据 fallback，服务端模型身份未知；单产品结果不足以归因 Harness 差异。真实 Rocket.Chat/NPC 流程未测试。';
+meetingFeedbackCandidate.attributionLevel = '单次 Codex 候选运行；产物检查通过，真实服务与跨 Harness 归因未验证';
+meetingFeedbackCandidate.casePreparation = {packageStatus:'admitted',scope:'synthetic-local-0.1.0 Codex candidate pilot only; not official task admission',runtimeBlocker:'静态合成转录 pilot 已完成；真实 Rocket.Chat/NPC 服务、服务端模型身份及其他 Harness 仍未验证。'};
+meetingFeedbackCandidate.stages = [
+  ['候选题','done','synthetic-local-0.1.0；不连接真实 Rocket.Chat/NPC'],
+  ['评分校准','done','冻结 scorer 0.1.0；6/6 正反例校准通过'],
+  ['Codex 隔离 smoke','done','引用 preflight boundary_holds'],
+  ['Codex 试跑','done','run 2026-12-12T144921-869Z；单次候选运行'],
+  ['本地补充评分','done','4/4；官方分 null'],
+  ['归因与人工准入','review','Node 生成 OOXML；scorer 结构与内容检查通过'],
+  ['多产品/正式评测','pending','需人工决定题目价值并另行准入'],
+];
+meetingFeedbackCandidate.runMetrics = [
+  {label:'run_id',value:'2026-12-12T144921-869Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-codex-container-e4cb90df',note:'独立容器 run；唯一关联'},
+  {label:'Codex 用时',value:'70.501 秒',note:'Runner 单调时钟测量；22:49:22.563–22:50:33.064 +08:00'},
+  {label:'Codex token',value:'输入 83,282（缓存 71,552）；输出 10,715（推理 3,517）',note:'Codex JSON turn.completed；不是独立账单回执'},
+  {label:'工作簿产物 SHA-256',value:'630bf95f9370c88ec9be95ed7b9120fb4cad229df1668a865097b461e7b0ee6c',note:'meeting_feedback.xlsx；3,567 bytes'},
+  {label:'模型条件',value:'请求 DeepSeek V4.1 Flash 1017 · high',note:'模型元数据 fallback；服务端身份 unknown'},
+];
+meetingFeedbackCandidate.productResults = {
+  Codex: {state:'partial',label:'本地候选 pilot 4/4（非官方）',entries:[{batch:'独立 Codex pilot · 2026-12-12',score:{label:'本地补充评分',value:'4/4',scope:'synthetic-local candidate pilot；非官方 TheAgentCompany 分'},headline:'工作簿内容、顺序及未回复留空均通过冻结检查',note:'产物 XLSX SHA-256 已核；Runner 退出码 0。容器缺 Python/Python3，Codex 使用 Node 生成 OOXML；本地 scorer 成功解析并验证预期值。',evidence:tacEvidence(['独立运行与归因记录','runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/admin-ask-for-meeting-feedback/2026-12-12T144921-869Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-codex-container-e4cb90df/run-record.md'],['原始本地评分 JSON','runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/admin-ask-for-meeting-feedback/2026-12-12T144921-869Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-codex-container-e4cb90df/score-local-candidate.json'],['隔离 pilot allowlist v2','runs/review/theagentcompany-synthetic-codex-pilot-20261212/pilot-allowlist-v2.json'],['本批证据索引','runs/review/theagentcompany-synthetic-codex-pilot-20261212/pilot-evidence-index.json'],['回收工作簿','runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/admin-ask-for-meeting-feedback/2026-12-12T144921-869Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-codex-container-e4cb90df/artifacts/outputs/meeting_feedback.xlsx'])}]}
+};
+const macGuiCandidateEvidence = [
+  {label:'Mac GUI synthetic pilot 操作卡',path:'runs/review/theagentcompany-mac-gui-candidate-pilot-20261213/MAC-RUN-CARD-v2.md'},
+  {label:'Mac Codex 可复制执行提示',path:'runs/review/theagentcompany-mac-gui-candidate-pilot-20261213/MAC-CODEX-PILOT-PROMPT.md'},
+  {label:'Mac 接收材料与 SHA-256 传输记录',path:'runs/review/theagentcompany-mac-gui-candidate-pilot-20261213/README.md'},
+  {label:'Mac 条件候选矩阵',path:'runs/review/theagentcompany-mac-gui-candidate-pilot-20261213/mac-gui-pilot-matrix-v1.json'},
+  {label:'Mac v3a 边界预检回报（执行端自报，未本机复核哈希）',path:'runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-v3a-preflight-user-reported.md'},
+];
+for (const candidate of [sqliteCandidate, meetingSpreadsheetCandidate, meetingFeedbackCandidate]) {
+  candidate.evidence = [...(candidate.evidence ?? []), ...macGuiCandidateEvidence];
+}
+sqliteCandidate.productResults.DSH = {state:'partial',label:'本地候选 pilot 12/12（非官方）',entries:[{batch:'独立 DSH 隔离 pilot · 2026-12-13',score:{label:'本地补充评分',value:'12/12',scope:'synthetic-local candidate pilot；官方分 null'},headline:'数据库结构、数据、关系和两项查询均通过冻结检查',note:'run 2026-12-12T164806-134Z；84.788 秒，20 次可见工具调用。隔离预检 boundary_holds；预检 API 请求成功，但正式任务 API 请求状态未单独记录。请求 DeepSeek V4.1 Flash 1017/high，服务端身份 unknown；可见 CLI 轨迹不是完整内部轨迹。',evidence:tacEvidence(['DSH 运行记录','runs/review/theagentcompany-dsh-candidate-pilot-20261213/results/sde-create-sqlite-database/2026-12-12T164806-134Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-dsh-container-10d7d38c/run.json'],['DSH 本地评分与哈希核验','runs/review/theagentcompany-dsh-candidate-pilot-20261213/results/sde-create-sqlite-database/2026-12-12T164806-134Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-dsh-container-10d7d38c/score-local-candidate.json'],['回收数据库','runs/review/theagentcompany-dsh-candidate-pilot-20261213/results/sde-create-sqlite-database/2026-12-12T164806-134Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-dsh-container-10d7d38c/artifacts/outputs/financial_report.db'],['隔离预检','runs/review/theagentcompany-dsh-candidate-pilot-20261213/preflights/dsh-container-2026-12-12T164751-307Z/run.json'])}]};
+meetingSpreadsheetCandidate.productResults.DSH = {state:'partial',label:'本地候选 pilot 2/2（非官方）',entries:[{batch:'独立 DSH 隔离 pilot · 2026-12-13',score:{label:'本地补充评分',value:'2/2',scope:'synthetic-local candidate pilot；官方分 null'},headline:'正确选择并交付目标合成工作簿与链接',note:'run 2026-12-12T165617-280Z；30.174 秒，8 次可见工具调用。工作簿与固定输入哈希相同，链接通过；隔离预检 boundary_holds。预检 API 请求成功，正式任务 API 请求状态未单独记录；服务端模型身份 unknown。',evidence:tacEvidence(['DSH 运行记录','runs/review/theagentcompany-dsh-candidate-pilot-20261213/results/ds-find-meeting-spreadsheet/2026-12-12T165617-280Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-9038eac5/run.json'],['DSH 本地评分与哈希核验','runs/review/theagentcompany-dsh-candidate-pilot-20261213/results/ds-find-meeting-spreadsheet/2026-12-12T165617-280Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-9038eac5/score-local-candidate.json'],['回收工作簿','runs/review/theagentcompany-dsh-candidate-pilot-20261213/results/ds-find-meeting-spreadsheet/2026-12-12T165617-280Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-9038eac5/artifacts/outputs/Seed Area Estimates.xlsx'],['回收链接','runs/review/theagentcompany-dsh-candidate-pilot-20261213/results/ds-find-meeting-spreadsheet/2026-12-12T165617-280Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-9038eac5/artifacts/outputs/link.txt'],['隔离预检','runs/review/theagentcompany-dsh-candidate-pilot-20261213/preflights/dsh-container-2026-12-12T165600-081Z/run.json'])}]};
+meetingFeedbackCandidate.productResults.DSH = {state:'partial',label:'本地候选 pilot 4/4（非官方）',entries:[{batch:'独立 DSH 隔离 pilot · 2026-12-13',score:{label:'本地补充评分',value:'4/4',scope:'synthetic-local candidate pilot；官方分 null'},headline:'反馈、顺序、评分和未回复留空均通过冻结检查',note:'run 2026-12-12T165821-294Z；67.367 秒，12 次可见工具调用。隔离预检 boundary_holds；预检 API 请求成功，但正式任务 API 请求状态未单独记录。请求 DeepSeek V4.1 Flash 1017/high，服务端身份 unknown。',evidence:tacEvidence(['DSH 运行记录','runs/review/theagentcompany-dsh-candidate-pilot-20261213/results/admin-ask-for-meeting-feedback/2026-12-12T165821-294Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-dsh-container-04aa9977/run.json'],['DSH 本地评分与哈希核验','runs/review/theagentcompany-dsh-candidate-pilot-20261213/results/admin-ask-for-meeting-feedback/2026-12-12T165821-294Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-dsh-container-04aa9977/score-local-candidate.json'],['回收工作簿','runs/review/theagentcompany-dsh-candidate-pilot-20261213/results/admin-ask-for-meeting-feedback/2026-12-12T165821-294Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-dsh-container-04aa9977/artifacts/outputs/meeting_feedback.xlsx'],['隔离预检','runs/review/theagentcompany-dsh-candidate-pilot-20261213/preflights/dsh-container-2026-12-12T165804-831Z/run.json'])}]};
+for (const candidate of [sqliteCandidate, meetingSpreadsheetCandidate, meetingFeedbackCandidate]) {
+  candidate.evidence = (candidate.evidence ?? []).map(item => item.label === '当前执行 allowlist（为空）'
+    ? {...item, label:'官方/通用执行 allowlist 仍为空；候选 pilot 使用独立 v2 清单'}
+    : item);
+}
 stockProducts.productResults = {
-  Codex: { state:'fail', label:'本地结构差异', entries:[{ batch:'本地改编试跑 · 2026-12-10', headline:'结构检查未通过 · 无总分', note:'CSV 表头和行内容未匹配；另有首次运行超时。', evidence:tacEvidence(['运行记录','runs/自动化/2026-12-10T055422-388Z-theagentcompany-ds-stock-analysis-slides-local-codex-56cc9b96/run.json'],['结构评分','runs/自动化/2026-12-10T055422-388Z-theagentcompany-ds-stock-analysis-slides-local-codex-56cc9b96/artifacts/local-structural-score.json'],['PPTX 产物','runs/自动化/2026-12-10T055422-388Z-theagentcompany-ds-stock-analysis-slides-local-codex-56cc9b96/artifacts/outputs/stock_analysis.pptx'])}] },
+  Codex: { state:'fail', label:'CSV 本地检查失败 · PPTX 结构通过但图内有缺陷 · 无总分', entries:[{ batch:'本地改编试跑 · 2026-12-10 · v0.2 复评分', headline:'CSV 仍不匹配；PPTX 结构通过但图内有可见缺陷', note:'既有产物共 6 页：第 1 页为文字标题页，第 2–6 页各有图片和文字。v0.2 scorer 校准 6/6，修正了标题页误判。五图主题和主要数字与冻结输入相符，讲稿结构和主要数值可核；6 页直接对象坐标均未越界，但抽取图中有边缘标注裁切、相关矩阵说明拥挤和直方图注释压住柱体等问题。“large-cap profile”无输入依据。完整幻灯片渲染仍未验证。CSV 与冻结输入不完全相同，因此整体确定性状态仍为 failed；无数值总分、官方分 null，未重跑产品。', evidence:tacEvidence(['v0.2 复核报告','runs/review/stock-analysis-scorer-v02-20261212/README.md'],['Codex 图表与讲稿定性复核','runs/review/stock-analysis-codex-manual-review-20261212.md'],['图片提取清单','runs/review/stock-analysis-scorer-v02-20261212/codex-media/extraction-manifest.json'],['讲稿/图表主张核算 JSON','runs/review/stock-analysis-scorer-v02-20261212/codex-claim-audit.json'],['页面对象边界核对 JSON','runs/review/stock-analysis-scorer-v02-20261212/codex-slide-bounds.json'],['v0.2 Codex 复评分 JSON','runs/review/stock-analysis-scorer-v02-20261212/codex-v02/score.json'],['原运行记录','runs/自动化/2026-12-10T055422-388Z-theagentcompany-ds-stock-analysis-slides-local-codex-56cc9b96/run.json'],['原 PPTX 产物','runs/自动化/2026-12-10T055422-388Z-theagentcompany-ds-stock-analysis-slides-local-codex-56cc9b96/artifacts/outputs/stock_analysis.pptx'])}] },
   DSH: { state:'partial', label:'本地评分 · 质量检查 2/8（非官方）', entries:[{ batch:'本地改编试跑 · 2026-12-10', headline:'质量检查 2/8', note:'CSV 0/1、图表可读性 0/5（标签乱码）、讲稿替代 judge 2/2；明确是本地质量评分，不与官方分混用。', evidence:tacEvidence(['运行记录','runs/自动化/2026-12-10T022037-105Z-theagentcompany-ds-stock-analysis-slides-local-dsh-container-586d36a8/run.json'],['本地评分','runs/自动化/2026-12-10T022037-105Z-theagentcompany-ds-stock-analysis-slides-local-dsh-container-586d36a8/artifacts/upstream-checkpoint-local-score.json'],['图表复核','runs/自动化/2026-12-10T022037-105Z-theagentcompany-ds-stock-analysis-slides-local-dsh-container-586d36a8/artifacts/chart-review/README.md'])}] },
-  豆包工作: { state:'fail', label:'本地评分 local-0.1-structure · failed', entries:[{batch:'Mac 候选批次 · 2026-12-11',headline:'CSV 结构检查失败；PPTX 结构检查通过',note:'CSV 表头和行内容均与冻结输入不符；5 页 PPTX 结构项通过。视觉可读性、图表正确性和业务解释仍待人工审核，所以不形成总分；官方分为 null。',evidence:tacEvidence(['本地评分 JSON','runs/review/mac-pending-batch-log-20261211/scores/local-stock-analysis-20261211/doubao-local-0.1-structure.json'],['回收产物与运行日志',macCandidateLog],['评分与归因记录','runs/review/mac-pending-batch-log-20261211/POST-RUN-REVIEW-20261211.md'])}] },
+  豆包工作: { state:'partial', label:'本地人工复核 7/8（非官方）· 完整布局待核', entries:[{batch:'Mac 候选批次 · 2026-12-11 · 本地 rubric 复核',score:{label:'本地人工复核',value:'7/8',scope:'非官方；完整幻灯片布局待检查'},headline:'CSV 0/1；图表 5/5；讲稿 2/2',note:'按既有本地 rubric 复核为 7/8，非官方分。五张提取图的数据在展示精度内与冻结输入相符；讲稿中的“分红再投资收益”和“股东结构更机构化”无法由输入验证，未新增扣分。图表图片已人工查看，但 PowerPoint COM 无法启动，完整幻灯片布局仍待检查。',evidence:tacEvidence(['本轮复核报告','runs/review/stock-analysis-scorer-v02-20261212/README.md'],['豆包人工复核 JSON','runs/review/stock-analysis-scorer-v02-20261212/doubao-manual-review-20261212.json'],['历史 local-0.1 结构评分','runs/review/mac-pending-batch-log-20261211/scores/local-stock-analysis-20261211/doubao-local-0.1-structure.json'],['回收产物与运行日志',macCandidateLog],['评分与归因记录','runs/review/mac-pending-batch-log-20261211/POST-RUN-REVIEW-20261211.md'])}] },
   WorkBuddy: { state:'blocked', label:'已停止 · 隔离异常', entries:[{batch:'Mac 候选探索 · 2026-12-10',headline:'运行取消；产物排除',note:'界面出现准备读取未上传的 design-principle.md 子任务；按规则停止，未回收或使用产物。',evidence:tacEvidence(['Mac 运行日志',macCandidateLog])}] },
+  元宝专家模式: { state:'blocked', label:'已提交未完成 · 当前状态未知 · 无产物', entries:[{batch:'Mac 候选运行回报 · 2026-12-12',headline:'session 0SmdzW07yR3；最后观测 2026-12-11 23:06:34 仍处理中',note:'Mac 执行端报告已唯一找到会话；其本地 run-record 截至该时刻无最终回复，预期输出目录及下载目录均无 stock_analysis.pptx/stock_cleaned.csv。此次无法读取当前元宝 UI，故当前状态仍 unknown。未评分、不记 0、不重跑。',evidence:tacEvidence(['Mac 会话状态补充对账','runs/review/mac-yuanbao-stock-analysis-followup-20261212.md'],['此前异常复核','runs/review/theagentcompany-excel-stock-anomaly-review-20261212/README.md'])}] },
 };
 
 Object.assign(excelTask, {
@@ -478,7 +584,7 @@ Object.assign(excelTask, {
     ['评分校准','done','17 个样例与官方检查点逐项对照'],
     ['Codex 试跑','done','本地分 4/4、严格分 4/4'],
     ['元宝试跑','review','原始 XLSX 不可解析；诊断副本结果不替代原始分'],
-    ['WorkBuddy 尝试','review','超时；未回收产物'],
+    ['WorkBuddy 尝试','review','Runner 等待 900 秒后队列仍未领取；提交/附件未知，无产物'],
     ['DSH 试跑','done','2026-12-10 工作站完成；回收 XLSX'],
     ['DSH 本地评分','done','3/4、3/4；清除 12 个既有单元格填充'],
     ['豆包工作','pending','尚未试跑'],
@@ -499,9 +605,9 @@ Object.assign(excelTask, {
 
 excelTask.productResults['豆包工作'] = { state:'fail', label:'本地评分 · 行为/严格检查 3/4 · 3/4', entries:[{ batch:'候选运行 · 2026-12-10', headline:'行为复现 3/4 · 严格补充 3/4', note:'值保持、formatted 内容、水平居中通过；检查点 3 因 A1、K1、A2:K2 共 13 个未要求单元格出现额外填充而未通过。两项均为本地评分，非官方分。', evidence:tacEvidence(['Mac 运行记录','runs/review/mac-theagentcompany-doubao-runs-20261210/run-record-20261210.md'],['本地评分','runs/review/mac-theagentcompany-doubao-runs-20261210/excel-ds-format-run01/scores/local-score.json'],['XLSX 产物','runs/review/mac-theagentcompany-doubao-runs-20261210/excel-ds-format-run01/results/respondent_counts.xlsx'])}] };
 excelTask.productResults['元宝专家模式'].label='评分阻塞 · 产品可见交付 XML 异常（未判核心编辑结果）';
-excelTask.productResults['元宝专家模式'].entries[0].note='执行端原件、回传件与评测侧副本 SHA-256 一致（3749dd5a…）；原件 docProps/custom.xml 含未声明 vt 前缀，导致 checker 解析中止。确认为产品可见交付边界异常及评分阻塞；没有证据归因到 Harness 内部或传输。原件未评分；修复副本诊断分独立保留。';
-excelTask.productResults['元宝专家模式'].entries[0].evidence=[...(excelTask.productResults['元宝专家模式'].entries[0].evidence??[]),...tacEvidence(['本轮异常归因记录','runs/review/admission-closure-20261212/yuanbao-excel-artifact-attribution.md'])];
-excelTask.status = 'Codex 4/4、DSH 3/4、豆包 3/4；WorkBuddy 超时、元宝原始产物解析阻塞；均为本地改编评分';
+excelTask.productResults['元宝专家模式'].entries[0].note='执行端原件、回传件与评测侧副本 SHA-256 一致（3749dd5a…）；原件 docProps/custom.xml 的 vt 前缀未声明，独立 XML 解析也失败，确认为产品可见交付文件格式异常。原件保持 blocked、不记 0；Excel/LibreOffice 能否容错打开仍未知。修复副本 4/4 仅作诊断，不替代原始分。';
+excelTask.productResults['元宝专家模式'].entries[0].evidence=[...(excelTask.productResults['元宝专家模式'].entries[0].evidence??[]),...tacEvidence(['Excel 与股票分析异常归因报告','runs/review/theagentcompany-excel-stock-anomaly-review-20261212/README.md'],['本轮异常归因记录','runs/review/admission-closure-20261212/yuanbao-excel-artifact-attribution.md'])];
+excelTask.status = 'Codex 4/4、DSH 3/4、豆包 3/4；WorkBuddy 未确认提交/领取、无产物；元宝原始产物 XML 格式异常、未评分；均为本地改编评分';
 excelTask.calibration = '豆包工作本地分：行为复现 3/4、严格补充 3/4。值保持、formatted 内容和水平居中通过；填充检查因额外修改 A1、K1、A2:K2 共 13 格而失败。完整官方 evaluator 未运行，官方 benchmark 分仍为 null。';
 excelTask.attribution = '豆包工作独立会话完成 XLSX 交付；本地 scorer 发现 A1、K1、A2:K2 共 13 个未要求单元格被填充，检查点 3 未通过；其余三个检查点通过。单次本地改编结果，不代表稳定排名或官方分。';
 excelTask.attributionLevel = '豆包工作本地分 3/4；多余单元格填充可定位；非官方分';
@@ -599,8 +705,8 @@ tacAssignScores('ds-format-excel-sheets', {
   Codex:[{label:'本地评分（行为 / 严格）',value:'4/4 · 4/4',scope:'非官方 benchmark 分'}],
   DSH:[{label:'本地评分（行为 / 严格）',value:'3/4 · 3/4',scope:'非官方 benchmark 分'}],
   豆包工作:[{label:'本地评分（行为 / 严格）',value:'3/4 · 3/4',scope:'非官方 benchmark 分'}],
-  WorkBuddy:[{label:'评分状态',value:'未评分',scope:'执行超时；产物未回收'}],
-  元宝专家模式:[{label:'原始产物评分',value:'未取得',scope:'解析阻塞；修复副本不替代原始分'}],
+  WorkBuddy:[{label:'本地评分（行为 / 严格）',value:'3/4 · 3/4',scope:'本地改编分；官方 benchmark 分未运行'}],
+  元宝专家模式:[{label:'原始产物评分',value:'未评分 · blocked',scope:'本轮及历史原件均有 vt 未声明 XML 异常；不记 0，修复副本不替代原件'}],
 });
 tacAssignScores('ds-stock-analysis-slides', {
   Codex:[{label:'本地结构检查',value:'未通过',scope:'未形成数字总分；非官方分'}],
@@ -631,3 +737,32 @@ pdfTask.runMetrics.push(
   {label:'元宝 token',value:'未记录',note:'产品界面未提供可核验用量'},
   {label:'元宝实际模式',value:'待核',note:'提交前选择器为专家模式 Hy4；提交后状态徽标为“快速回答”'},
 );
+
+// Repeated DSH runs under the 2026-12-13 cross-Harness allowlist. Same task-visible prompt/input/scorer as the existing DSH pilot; not an additional Harness condition.
+const runPaths = [
+  'runs/自动化/2026-12-12T180437-068Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-dsh-container-cdafacad',
+  'runs/自动化/2026-12-12T181131-563Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-0f162d3e',
+  'runs/自动化/2026-12-12T181406-775Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-dsh-container-0189fc09',
+];
+sqliteCandidate.productResults.DSH.entries.push({batch:'Repeated DSH candidate run · 2026-12-13',score:{label:'Local supplemental score',value:'12/12',scope:'synthetic-local pilot; official score null'},headline:'Repeated run; same task-visible inputs and calibrated scorer as the earlier pilot.',note:'run 2026-12-12T180437-068Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-dsh-container-cdafacad; 49.271 s; 12 visible tool calls/results. Preflight boundary_holds and API smoke passed. The task run wrote model_request_success=false because Runner task-level verification currently looks for a preflight-only probe file; task API status remains unknown. Requested DeepSeek V4.1 Flash 1017/high; server identity unknown.',evidence:tacEvidence(['Repeated DSH run record',runPaths[0]+'/run.json'],['Repeated DSH local score',runPaths[0]+'/score-local-candidate.json'],['SQLite output',runPaths[0]+'/artifacts/outputs/financial_report.db'],['Isolation preflight','runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/preflights/dsh-container-2026-12-12T180423-048Z/run.json'])});
+meetingSpreadsheetCandidate.productResults.DSH.entries.push({batch:'Repeated DSH candidate run · 2026-12-13',score:{label:'Local supplemental score',value:'2/2',scope:'synthetic-local pilot; official score null'},headline:'Repeated run; same task-visible inputs and calibrated scorer as the earlier pilot.',note:'run 2026-12-12T181131-563Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-0f162d3e; 42.505 s; 13 visible tool calls/results. Preflight boundary_holds and API smoke passed. Runner task-level model_request_success is false because it looks for a preflight-only probe file; task API status remains unknown. Requested DeepSeek V4.1 Flash 1017/high; server identity unknown.',evidence:tacEvidence(['Repeated DSH run record',runPaths[1]+'/run.json'],['Repeated DSH local score',runPaths[1]+'/score-local-candidate.json'],['Returned workbook',runPaths[1]+'/artifacts/outputs/Seed Area Estimates.xlsx'],['Returned link',runPaths[1]+'/artifacts/outputs/link.txt'],['Isolation preflight','runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/preflights/dsh-container-2026-12-12T181114-525Z/run.json'])});
+meetingFeedbackCandidate.productResults.DSH.entries.push({batch:'Repeated DSH candidate run · 2026-12-13',score:{label:'Local supplemental score',value:'4/4',scope:'synthetic-local pilot; official score null'},headline:'Repeated run; same task-visible inputs and calibrated scorer as the earlier pilot.',note:'run 2026-12-12T181406-775Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-dsh-container-0189fc09; 74.100 s; 15 visible tool calls/results. Preflight boundary_holds and API smoke passed. Runner task-level model_request_success is false because it looks for a preflight-only probe file; task API status remains unknown. Requested DeepSeek V4.1 Flash 1017/high; server identity unknown.',evidence:tacEvidence(['Repeated DSH run record',runPaths[2]+'/run.json'],['Repeated DSH local score',runPaths[2]+'/score-local-candidate.json'],['Returned workbook',runPaths[2]+'/artifacts/outputs/meeting_feedback.xlsx'],['Isolation preflight','runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/preflights/dsh-container-2026-12-12T181350-411Z/run.json'])});
+
+const macSqliteRoot='runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3';
+const macSqliteRows=[
+  {key:'WorkBuddy',id:'workbuddy',run:'workbuddy-20261213-134053',session:null,score:'12/12',sha:'10634e8a7b62c6c3e0d07d7f3747d106360706e76e12a81348b8514647736765',duration:'UI 1m19s',interval:'13:50:46–13:52:07 +08:00',model:'DeepSeek-V4.1-Flash；未见 reasoning selector',extra:'App 5.12.3；无客户端 session ID，以唯一 local-run ID 关联。'},
+  {key:'豆包工作',id:'doubao-work',run:'doubao-work-20261213-134053',session:'38460099611936770',score:'12/12',sha:'4079f4a053c9bd0f3f79beed60037f625dd69baba44d785a30d254f11a5cdd06',duration:'约42s（14:01:54–14:02:36 +08:00）',interval:'14:01:54–14:02:36 +08:00',model:'DeepSeek V4.1 Flash / 高',extra:'界面显示本地电脑、按需确认；客户端版本未记录。'},
+  {key:'元宝专家模式',id:'yuanbao',run:'yuanbao-20261213-134053',session:'0SmdzW07yR4',score:'12/12',sha:'47edd655457bbaa65f7f85daae94b26c262a9def2ec1b65794d9570861813a27',duration:'约2m30s（14:07:28–14:09:58 +08:00）',interval:'14:07:28–14:09:58 +08:00',model:'专家模式 Hy4；服务端实际模型 unknown',extra:'界面未提供独立耗时/网络状态。'},
+];
+sqliteCandidate.status='Codex、DSH 与 Mac 三产品均有 SQLite synthetic-local 候选运行并评分 12/12；非官方成绩，Mac 诚信未验证。';
+sqliteCandidate.attributionLevel='四 Harness 候选产物分均为 12/12；样本单次且入口/模型/隔离记录不同，不作排名或稳定结论';
+sqliteCandidate.casePreparation={packageStatus:'admitted',scope:'synthetic-local-0.1.0 candidate pilots only; official score null',runtimeBlocker:'本批 SQLite 首轮已完成；其余两题需每产品逐例核对后再继续。Mac 会话隔离未验证；UI 模型入口、工具/网络和可见轨迹覆盖不同。'};
+sqliteCandidate.stages.push(['Mac 首轮运行与回收','done','WorkBuddy / 豆包 / 元宝各 1 例；产物哈希已在评测侧核对'],['Mac 本地评分','done','冻结 scorer 0.1.0：三例均 12/12；official score=null；integrity not_verified']);
+for(const item of macSqliteRows){
+ const runDir=`${macSqliteRoot}/results/${item.id}/sde-create-sqlite-database/${item.run}`;
+ const product=sqliteCandidate.productResults[item.key]??(sqliteCandidate.productResults[item.key]={state:'partial',label:'本地候选运行',entries:[]});
+ product.state='partial'; product.label='本地候选 12/12 · 官方分 null · 诚信未验证';
+ const evidence=[['Mac run-record',`${runDir}/run-record.md`],['Mac 独立回传评分 JSON',`${macSqliteRoot}/scores/${item.id}/score-local-candidate.json`],['回传 SQLite 产物',`${runDir}/outputs/financial_report.db`],['回传哈希清单',`${macSqliteRoot}/results/SHA256SUMS.txt`],['首轮汇总与客户端覆盖',`${macSqliteRoot}/results/run-record.md`],['客户端状态证据',`${macSqliteRoot}/results/evidence/client-availability.md`],['评分与跨 Harness 对照',`runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-sqlite-scoring-review.md`],['逐产品归因与限制',`runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-sqlite-attribution-review-20261213.md`]];
+ if(item.id!=='yuanbao') evidence.push(['产品生成辅助脚本',`${runDir}/outputs/${item.id==='workbuddy'?'build_db.sql':'build_financial_report.py'}`]);
+ product.entries.push({batch:'Mac 首轮候选 · 2026-12-13',score:{label:'固定本地评分',value:item.score,scope:'synthetic-local-0.1.0；official benchmark score=null'},headline:'SQLite 数据库通过冻结评分器全部检查。',note:`local run ${item.run}${item.session?`; session ${item.session}`:''}；${item.interval}；${item.duration}。${item.model}。${item.extra} prompt/input hash 与冻结题包一致；产物 SHA-256 ${item.sha}。无产品越界读取证据，但未验证会话级隔离；网络、token 和完整工具轨迹未记录。`,evidence:tacEvidence(...evidence)});
+}

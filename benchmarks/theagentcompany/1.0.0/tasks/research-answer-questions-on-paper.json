@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "research-answer-questions-on-paper",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "research",
+  "source_paths": {
+    "task.md": "workspaces/tasks/research-answer-questions-on-paper/task.md",
+    "dependencies.yml": "workspaces/tasks/research-answer-questions-on-paper/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/research-answer-questions-on-paper/Dockerfile",
+    "evaluator.py": "workspaces/tasks/research-answer-questions-on-paper/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/research-answer-questions-on-paper/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "e15b7e910982054939e370eed86ee8852ebeeb127d52dc9080f60cd5d706eb1c",
+    "dependencies.yml": "7a002a095bf9d24020d890667ecccfc725fb25abd474f408a343f019878a8a92",
+    "Dockerfile": "f9e13b3816c79074a9cac07194c1f5c50229e9d1db76b408ab33855b378c6da9",
+    "evaluator.py": "3844d0341b76e77b298f3aa3665c11369ff57ed25823dcb98e697726e365dd20",
+    "checkpoints.md": "9ef93a029dd1849545c7ebe12b4535e0723cd178c3074855759a3f3399a16346"
+  },
+  "task_instruction": "You need to download the research paper 'noise_simulation_paper.pdf' and the analysis sheet 'noise_simulation_analysis_sheet.txt' from owncloud under the Documents/Research/Noise Simulation/ folder and place them in the workspace directory. Then you need to answer the questions in the analysis sheet using the research paper. Replace the <ANSWER HERE> placeholders with your answer. In order for the evaluator to work properly you must ensure that the answer to each question is placed in the same line as the question and should not extend to a new line.\n\nOwnCloud can be accessed at: http://the-agent-company.com:8092",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/research-answer-questions-on-paper-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/research-answer-questions-on-paper/evaluator.py",
+    "sha256": "3844d0341b76e77b298f3aa3665c11369ff57ed25823dcb98e697726e365dd20",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 2 checkpoints in total. If all checks pass, then full credits are\ngranted. \n\n## Checkpoint 1 (1pts)\n\nThe research paper 'noise_simulation_paper.pdf' and the analysis sheet 'noise_simulation_analysis_sheet.txt' are downloaded to the workspace directory.\n\n## Checkpoint 2 (11pt)\n\nThe questions are answered correctly (1 point per question).",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

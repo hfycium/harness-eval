@@ -1,0 +1,2 @@
+{"sequence":1,"timestamp":"2026-12-09T13:32:17.525Z","phase":"prepare","actor":"launcher","event":"run_created","result":"ok","details":{"run_id":"2026-12-09T133217-504Z-theagentcompany-ds-stock-analysis-slides-local-codex-cd012bbc"}}
+{"sequence":2,"timestamp":"2026-12-09T13:32:17.526Z","phase":"prepare","actor":"launcher","event":"prepare_only","result":"ok","details":{}}

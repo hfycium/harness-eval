@@ -150,7 +150,9 @@ def main() -> int:
             raw_score = output_dir / 'score-raw.json'
             command = [sys.executable, str(Path(__file__).with_name('score-spreadsheetbench.py')), '--case', str(case_path),
                        '--answer', str(answer), '--recalculated-output', str(recalculated), '--evaluator', str(evaluator),
-                       '--evaluator-revision', args.evaluator_revision, '--output', str(raw_score)]
+                       '--evaluator-revision', args.evaluator_revision,
+                       '--harness-id', run.get('product', {}).get('product_id', ''),
+                       '--run-id', run.get('run_id', ''), '--output', str(raw_score)]
             try:
                 proc = subprocess.run(command, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=args.timeout, check=False)
                 (output_dir / 'scorer-stdout.log').write_text(proc.stdout, encoding='utf-8')

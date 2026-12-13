@@ -1,0 +1,7 @@
+{
+  "record_version": "0.1",
+  "archive_status": "blocked",
+  "task_correctness": "unknown",
+  "benchmark_score": null,
+  "reason": "run/trace/case 身份或摘要不一致"
+}

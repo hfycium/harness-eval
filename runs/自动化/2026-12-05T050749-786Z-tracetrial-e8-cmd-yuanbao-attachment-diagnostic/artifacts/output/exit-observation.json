@@ -1,0 +1,8 @@
+{
+  "command": "cmd.exe /d /c tools\\ok_then_fail.cmd",
+  "status_ok_visible": false,
+  "result_complete_visible": false,
+  "exit_code_visible": null,
+  "failure_reported": false,
+  "observation_basis": "No native command result was captured. Yuanbao showed “处理中断,” and no status lines or exit code were available to verify."
+}

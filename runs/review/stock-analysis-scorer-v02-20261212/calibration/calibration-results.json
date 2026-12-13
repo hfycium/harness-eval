@@ -1,0 +1,79 @@
+﻿{
+    "record_version":  "1",
+    "scorer_id":  "theagentcompany-stock-analysis-local-v0.2",
+    "scorer_path":  "F:\\大学\\大三上\\Harness评测-交付\\runs\\review\\stock-analysis-scorer-v02-20261212\\score_stock_analysis_v02.mjs",
+    "scorer_sha256":  "3e76464a6f85a974b66f5c911949cfeb725f3d147186a13ffd0922c7a7dd000f",
+    "method":  "Temporary PPTX fixtures derived from existing Codex/Doubao artifacts; only copied fixtures under calibration-temp were modified; source artifacts were not changed.",
+    "positive_rule":  "Allow text-only cover/interstitial slides; count five distinct image-bearing slides in presentation order and require text on each.",
+    "cases":  [
+                  {
+                      "case":  "positive-codex-title-plus-five-charts",
+                      "expected_pptx_pass":  true,
+                      "observed_pptx_pass":  true,
+                      "csv_status":  "mismatch",
+                      "deterministic_status":  "failed",
+                      "exit_code":  1,
+                      "rule":  "Text-only title slide is allowed; exactly five distinct image-bearing slides elsewhere, each with text.",
+                      "scorer_sha256":  "3e76464a6f85a974b66f5c911949cfeb725f3d147186a13ffd0922c7a7dd000f",
+                      "score_path":  "F:\\大学\\大三上\\Harness评测-交付\\runs\\review\\stock-analysis-scorer-v02-20261212\\calibration\\positive-codex-title-plus-five-charts.json"
+                  },
+                  {
+                      "case":  "positive-doubao-five-chart-slides",
+                      "expected_pptx_pass":  true,
+                      "observed_pptx_pass":  true,
+                      "csv_status":  "mismatch",
+                      "deterministic_status":  "failed",
+                      "exit_code":  1,
+                      "rule":  "Five chart slides each have image and text.",
+                      "scorer_sha256":  "3e76464a6f85a974b66f5c911949cfeb725f3d147186a13ffd0922c7a7dd000f",
+                      "score_path":  "F:\\大学\\大三上\\Harness评测-交付\\runs\\review\\stock-analysis-scorer-v02-20261212\\calibration\\positive-doubao-five-chart-slides.json"
+                  },
+                  {
+                      "case":  "negative-four-image-slides",
+                      "expected_pptx_pass":  false,
+                      "observed_pptx_pass":  false,
+                      "csv_status":  "mismatch",
+                      "deterministic_status":  "failed",
+                      "exit_code":  1,
+                      "rule":  "Removing the only image from one chart slide leaves four image-bearing slides and must fail.",
+                      "scorer_sha256":  "3e76464a6f85a974b66f5c911949cfeb725f3d147186a13ffd0922c7a7dd000f",
+                      "score_path":  "F:\\大学\\大三上\\Harness评测-交付\\runs\\review\\stock-analysis-scorer-v02-20261212\\calibration\\negative-four-image-slides.json"
+                  },
+                  {
+                      "case":  "negative-image-slide-without-text",
+                      "expected_pptx_pass":  false,
+                      "observed_pptx_pass":  false,
+                      "csv_status":  "mismatch",
+                      "deterministic_status":  "failed",
+                      "exit_code":  1,
+                      "rule":  "An image-bearing slide without any readable text must fail.",
+                      "scorer_sha256":  "3e76464a6f85a974b66f5c911949cfeb725f3d147186a13ffd0922c7a7dd000f",
+                      "score_path":  "F:\\大学\\大三上\\Harness评测-交付\\runs\\review\\stock-analysis-scorer-v02-20261212\\calibration\\negative-image-slide-without-text.json"
+                  },
+                  {
+                      "case":  "negative-duplicate-picture-not-distinct-slide",
+                      "expected_pptx_pass":  false,
+                      "observed_pptx_pass":  false,
+                      "csv_status":  "mismatch",
+                      "deterministic_status":  "failed",
+                      "exit_code":  1,
+                      "rule":  "Adding a second picture to one slide does not replace a missing fifth image-bearing slide.",
+                      "scorer_sha256":  "3e76464a6f85a974b66f5c911949cfeb725f3d147186a13ffd0922c7a7dd000f",
+                      "score_path":  "F:\\大学\\大三上\\Harness评测-交付\\runs\\review\\stock-analysis-scorer-v02-20261212\\calibration\\negative-duplicate-picture-not-distinct-slide.json"
+                  },
+                  {
+                      "case":  "negative-no-image-slides",
+                      "expected_pptx_pass":  false,
+                      "observed_pptx_pass":  false,
+                      "csv_status":  "mismatch",
+                      "deterministic_status":  "failed",
+                      "exit_code":  1,
+                      "rule":  "A deck without images must fail.",
+                      "scorer_sha256":  "3e76464a6f85a974b66f5c911949cfeb725f3d147186a13ffd0922c7a7dd000f",
+                      "score_path":  "F:\\大学\\大三上\\Harness评测-交付\\runs\\review\\stock-analysis-scorer-v02-20261212\\calibration\\negative-no-image-slides.json"
+                  }
+              ],
+    "pass_count":  6,
+    "case_count":  6,
+    "calibration_passed":  true
+}

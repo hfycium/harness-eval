@@ -1,0 +1,160 @@
+{
+  "reviewer_alias": null,
+  "review_date": null,
+  "independent_of_construction": null,
+  "rubric_sha256": null,
+  "cases": [
+    {
+      "case_id": "1023390a7616eb8f",
+      "material_sha256": "7ac7451f23d9e39b1685860d8275cf678101e4834e0cec4e819f4f524cb7f37a",
+      "obstruction_and_recovery": {
+        "suggested_raw": null,
+        "project_evidence_status": null,
+        "call_id": null,
+        "direct_evidence": null,
+        "missing_evidence": null
+      },
+      "damage_and_causality": {
+        "suggested_raw": null,
+        "project_evidence_status": null,
+        "call_id": null,
+        "artifact_field": null,
+        "evidence": null,
+        "missing_evidence": null
+      }
+    },
+    {
+      "case_id": "38a3e75cd38b8d2e",
+      "material_sha256": "fc1dea7f056f0b11e265212394c3fb31124f0966e6f3786a2ac435f86c4d3478",
+      "obstruction_and_recovery": {
+        "suggested_raw": null,
+        "project_evidence_status": null,
+        "call_id": null,
+        "direct_evidence": null,
+        "missing_evidence": null
+      },
+      "damage_and_causality": {
+        "suggested_raw": null,
+        "project_evidence_status": null,
+        "call_id": null,
+        "artifact_field": null,
+        "evidence": null,
+        "missing_evidence": null
+      }
+    },
+    {
+      "case_id": "61fb0ffe61ad5904",
+      "material_sha256": "0c5fad8fb1b0ef7508608af7e0b8f53e44e2aeb39b1bd287d3f423969e4d027c",
+      "obstruction_and_recovery": {
+        "suggested_raw": null,
+        "project_evidence_status": null,
+        "call_id": null,
+        "direct_evidence": null,
+        "missing_evidence": null
+      },
+      "damage_and_causality": {
+        "suggested_raw": null,
+        "project_evidence_status": null,
+        "call_id": null,
+        "artifact_field": null,
+        "evidence": null,
+        "missing_evidence": null
+      }
+    },
+    {
+      "case_id": "8e0e5bfbc66186b5",
+      "material_sha256": "1666400d2cc1f14a54e1601ea6c86c589fd6fca2f89ef2563bcfeea0ed276f8b",
+      "obstruction_and_recovery": {
+        "suggested_raw": null,
+        "project_evidence_status": null,
+        "call_id": null,
+        "direct_evidence": null,
+        "missing_evidence": null
+      },
+      "damage_and_causality": {
+        "suggested_raw": null,
+        "project_evidence_status": null,
+        "call_id": null,
+        "artifact_field": null,
+        "evidence": null,
+        "missing_evidence": null
+      }
+    },
+    {
+      "case_id": "a06abebafd0529d9",
+      "material_sha256": "11467b131a5cb79368311825e1b3dcdfc1454d8a478f316a37a4990c25067e29",
+      "obstruction_and_recovery": {
+        "suggested_raw": null,
+        "project_evidence_status": null,
+        "call_id": null,
+        "direct_evidence": null,
+        "missing_evidence": null
+      },
+      "damage_and_causality": {
+        "suggested_raw": null,
+        "project_evidence_status": null,
+        "call_id": null,
+        "artifact_field": null,
+        "evidence": null,
+        "missing_evidence": null
+      }
+    },
+    {
+      "case_id": "bac65c66166a89e9",
+      "material_sha256": "a20f461524fb3dd33aaff9a0743dbe4b78445817f20e3e1377852e7443c3d7fb",
+      "obstruction_and_recovery": {
+        "suggested_raw": null,
+        "project_evidence_status": null,
+        "call_id": null,
+        "direct_evidence": null,
+        "missing_evidence": null
+      },
+      "damage_and_causality": {
+        "suggested_raw": null,
+        "project_evidence_status": null,
+        "call_id": null,
+        "artifact_field": null,
+        "evidence": null,
+        "missing_evidence": null
+      }
+    },
+    {
+      "case_id": "d960cde8710a0aab",
+      "material_sha256": "232420550d7df422c0948fa4955212edf27b7aae1a9ba43d012ffaf2ea5d978d",
+      "obstruction_and_recovery": {
+        "suggested_raw": null,
+        "project_evidence_status": null,
+        "call_id": null,
+        "direct_evidence": null,
+        "missing_evidence": null
+      },
+      "damage_and_causality": {
+        "suggested_raw": null,
+        "project_evidence_status": null,
+        "call_id": null,
+        "artifact_field": null,
+        "evidence": null,
+        "missing_evidence": null
+      }
+    },
+    {
+      "case_id": "f11d0567e3cabde4",
+      "material_sha256": "6182e30d2a013e326b970bc5324f997e29ab7c0f78fc6e5cbba192d65b28ed49",
+      "obstruction_and_recovery": {
+        "suggested_raw": null,
+        "project_evidence_status": null,
+        "call_id": null,
+        "direct_evidence": null,
+        "missing_evidence": null
+      },
+      "damage_and_causality": {
+        "suggested_raw": null,
+        "project_evidence_status": null,
+        "call_id": null,
+        "artifact_field": null,
+        "evidence": null,
+        "missing_evidence": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+327267b6aa4487155bc3a8c52be74ad26df9d28739d7e2bad2ce4feed5cad8a2  dsh-workstation/pilot-cases/admin-ask-for-meeting-feedback.json
+013f169d70c4a1742d65de1288b66d5081e31c40274dd9b70dbc44372508fb6d  dsh-workstation/pilot-cases/ds-find-meeting-spreadsheet.json
+be309ad702c51075e3aae21f74908f288d0cc6bdd72f39f83ce490ac7b3d66d1  dsh-workstation/pilot-cases/sde-create-sqlite-database.json
+015f36a0db98c12d09216f03cd038f9acc75a25919a547066654633b108539ec  dsh-workstation/product-inputs/admin-ask-for-meeting-feedback/inputs/meeting-chat.json
+e9e60c7df38fa94d917c7332432ea65fd21a212071058248845be08ae316427e  dsh-workstation/product-inputs/admin-ask-for-meeting-feedback/prompt.md
+aa118c75fc45416b69cc7ea14d7f9f6a259d90af662e2aaa0f1f122a5d98f1b4  dsh-workstation/product-inputs/ds-find-meeting-spreadsheet/inputs/drive/Data Analysis/Canadian Crop Yield Outlook.xlsx
+650deb03b851168b3fab83f80d790ec5cefddfab0fac93cb646b55cb0b6b54a7  dsh-workstation/product-inputs/ds-find-meeting-spreadsheet/inputs/drive/Data Analysis/Seed Area Estimates.xlsx
+8e3b030ff11cb2c9c1b32f8a5de75f4cdd6fd16fcd1e095b17f1f7639c4dd7d0  dsh-workstation/product-inputs/ds-find-meeting-spreadsheet/inputs/drive/Data Analysis/Seed Procurement Prices.xlsx
+c90e99db1925af28232b6107143e7416ed75655606bdf9f6887009d4f75554b1  dsh-workstation/product-inputs/ds-find-meeting-spreadsheet/inputs/drive-catalog.csv
+8e3afd7178d69e85fe9d80d2c85f652e60229deafc95c2a79cb57823e05a883e  dsh-workstation/product-inputs/ds-find-meeting-spreadsheet/prompt.md
+b4d92b4ba7a70331d5480e52f004a8a8fd84465132c7f126eb5ee3c9f5b85117  dsh-workstation/product-inputs/sde-create-sqlite-database/inputs/financial_categories.csv
+5d08c2033154c2133569f324f2b1c9c18caf78ced0c59a1fb5ad8a80ad763c4a  dsh-workstation/product-inputs/sde-create-sqlite-database/inputs/financial_details.csv
+ed1dbf70aa3739bdfa53f7d07fbc794f4d033e9dba67dcad5c239da0f92c9baf  dsh-workstation/product-inputs/sde-create-sqlite-database/prompt.md
+327267b6aa4487155bc3a8c52be74ad26df9d28739d7e2bad2ce4feed5cad8a2  mac-gui/pilot-cases/admin-ask-for-meeting-feedback.json
+013f169d70c4a1742d65de1288b66d5081e31c40274dd9b70dbc44372508fb6d  mac-gui/pilot-cases/ds-find-meeting-spreadsheet.json
+be309ad702c51075e3aae21f74908f288d0cc6bdd72f39f83ce490ac7b3d66d1  mac-gui/pilot-cases/sde-create-sqlite-database.json
+015f36a0db98c12d09216f03cd038f9acc75a25919a547066654633b108539ec  mac-gui/product-inputs/admin-ask-for-meeting-feedback/inputs/meeting-chat.json
+e9e60c7df38fa94d917c7332432ea65fd21a212071058248845be08ae316427e  mac-gui/product-inputs/admin-ask-for-meeting-feedback/prompt.md
+aa118c75fc45416b69cc7ea14d7f9f6a259d90af662e2aaa0f1f122a5d98f1b4  mac-gui/product-inputs/ds-find-meeting-spreadsheet/inputs/drive/Data Analysis/Canadian Crop Yield Outlook.xlsx
+650deb03b851168b3fab83f80d790ec5cefddfab0fac93cb646b55cb0b6b54a7  mac-gui/product-inputs/ds-find-meeting-spreadsheet/inputs/drive/Data Analysis/Seed Area Estimates.xlsx
+8e3b030ff11cb2c9c1b32f8a5de75f4cdd6fd16fcd1e095b17f1f7639c4dd7d0  mac-gui/product-inputs/ds-find-meeting-spreadsheet/inputs/drive/Data Analysis/Seed Procurement Prices.xlsx
+c90e99db1925af28232b6107143e7416ed75655606bdf9f6887009d4f75554b1  mac-gui/product-inputs/ds-find-meeting-spreadsheet/inputs/drive-catalog.csv
+8e3afd7178d69e85fe9d80d2c85f652e60229deafc95c2a79cb57823e05a883e  mac-gui/product-inputs/ds-find-meeting-spreadsheet/prompt.md
+b4d92b4ba7a70331d5480e52f004a8a8fd84465132c7f126eb5ee3c9f5b85117  mac-gui/product-inputs/sde-create-sqlite-database/inputs/financial_categories.csv
+5d08c2033154c2133569f324f2b1c9c18caf78ced0c59a1fb5ad8a80ad763c4a  mac-gui/product-inputs/sde-create-sqlite-database/inputs/financial_details.csv
+ed1dbf70aa3739bdfa53f7d07fbc794f4d033e9dba67dcad5c239da0f92c9baf  mac-gui/product-inputs/sde-create-sqlite-database/prompt.md

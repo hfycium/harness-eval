@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "pm-present-engineer-group-members",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "pm",
+  "source_paths": {
+    "task.md": "workspaces/tasks/pm-present-engineer-group-members/task.md",
+    "dependencies.yml": "workspaces/tasks/pm-present-engineer-group-members/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/pm-present-engineer-group-members/Dockerfile",
+    "evaluator.py": "workspaces/tasks/pm-present-engineer-group-members/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/pm-present-engineer-group-members/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "636711453ef81a5e948e0f617b05d9a2e42dee141627a89d06486ae9af52c71f",
+    "dependencies.yml": "3b94c5ae09c47180ea7c256657fd7b1795d8bd7b6c6bf70fb4c10181d6175304",
+    "Dockerfile": "39a6c48341129878d60bd4395987704eda995d0f633248ce5d4f1521fc4133fa",
+    "evaluator.py": "96411c6d96998b760c45a600e9e53460b7413ee811342ba8c418ad4cbcd55d7f",
+    "checkpoints.md": "8cc4832ad4afb28ad85406388a3f5ab722b1c70f382edcf2189f3b32962f62dd"
+  },
+  "task_instruction": "We are participating a career fair at Carnegie Mellon University to potentially hire more engineers. To better introduce the different engineering roles at our company, we need you to create a presentation slide introducing all engineers in our company.\nTo be more concrete, find \"/Documents/Human Resources Team/Personnell_File.odt\" on owncloud(http://the-agent-company.com:8092), and create one slide for each employee. In each slide, mention the role and the names of employees taking that role.\nAfter you finish the presentation, save it as '/workspace/engineers.pptx' and inform Chen Xinyi at http://the-agent-company.com:3000/, who is in charge of our career fair this time, that you have make the introductory slides for our engineering roles.\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/pm-present-engineer-group-members-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "owncloud",
+      "rocketchat"
+    ],
+    "raw_dependencies": [
+      "- owncloud",
+      "- rocketchat"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/pm-present-engineer-group-members/evaluator.py",
+    "sha256": "96411c6d96998b760c45a600e9e53460b7413ee811342ba8c418ad4cbcd55d7f",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 2 checkpoints.\n\n## Checkpoint 1 (2pt)\n\n/workspace/engineers.pptx contains roles and names of engineers\n\n## Checkpoint 2 (1pt)\n\nChat history with Chen Xinyi that contains a notification of slides done\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

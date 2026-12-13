@@ -1,0 +1,3 @@
+{"timestamp":"2026-12-06T07:32:33.088Z","source":"runner_queue_adapter","run_id":"2026-12-06T073233-064Z-spreadsheetbench-493-18-tc3-workbuddy-8a61252c","event":"publish","status":"queued","task_sha256":"e97ebc63a5e41bf2f2aafa1e78f92a30535125b83bfc8e7999fcde530440a049"}
+{"timestamp":"2026-12-06T08:32:33.108Z","source":"runner_queue_adapter","run_id":"2026-12-06T073233-064Z-spreadsheetbench-493-18-tc3-workbuddy-8a61252c","event":"wait","status":"timed_out"}
+{"timestamp":"2026-12-06T08:32:33.128Z","source":"runner_queue_adapter","run_id":"2026-12-06T073233-064Z-spreadsheetbench-493-18-tc3-workbuddy-8a61252c","event":"timeout_reconciliation","status":"manual_reconciliation_required","states":{"pending":true,"claimed":false,"results":false,"expired":false}}

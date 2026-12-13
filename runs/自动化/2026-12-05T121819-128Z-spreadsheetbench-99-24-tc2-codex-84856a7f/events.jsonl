@@ -1,0 +1,5 @@
+{"sequence":1,"timestamp":"2026-12-05T12:18:19.142Z","phase":"prepare","actor":"launcher","event":"run_created","result":"ok","details":{"run_id":"2026-12-05T121819-128Z-spreadsheetbench-99-24-tc2-codex-84856a7f"}}
+{"sequence":2,"timestamp":"2026-12-05T12:18:19.162Z","phase":"submit","actor":"launcher","event":"process_starting","result":"ok","details":{"executable":"codex.cmd","profile":null,"pid":8176,"timestamp":"2026-12-05T12:18:19.161Z"}}
+{"sequence":3,"timestamp":"2026-12-05T12:33:19.181Z","phase":"execute","actor":"launcher","event":"process_timeout","result":"timed_out","details":{"pid":8176,"timeout_seconds":900,"timestamp":"2026-12-05T12:33:19.179Z"}}
+{"sequence":4,"timestamp":"2026-12-05T12:33:19.968Z","phase":"execute","actor":"launcher","event":"process_tree_termination","result":"command_succeeded","details":{"pid":8176,"method":"taskkill_tree_force","exit_code":0,"reason":null}}
+{"sequence":5,"timestamp":"2026-12-05T12:33:19.979Z","phase":"close_run","actor":"launcher","event":"process_closed","result":"timed_out","details":{"code":1,"signal":null,"spawn_error":null}}

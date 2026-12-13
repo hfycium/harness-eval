@@ -78,7 +78,8 @@ function visibleRecords() {
 }
 
 function selectionLabel(task) {
-  if (task?.excluded || task?.selectionTag === '移出核心') return ['排除', 'fail'];
+  if (task?.excluded || task?.selectionTag === '移出核心' || task?.selectionTag?.startsWith('排除')) return ['排除', 'fail'];
+  if (isNonFormalTask(task) && (task?.core || task?.selectionTag === '基础保留' || task?.selectionTag === '暂留基础对照')) return ['候选保留', 'warn'];
   if (task?.core || task?.selectionTag === '基础保留' || task?.selectionTag === '暂留基础对照') return ['入选', 'pass'];
   if (task?.selectionTag?.startsWith('待试跑')) return ['待试跑', 'warn'];
   if (task?.selectionTag === '基础候补') return ['候补', 'warn'];
@@ -181,7 +182,7 @@ function drawNavigation() {
       if (['ds-format-excel-sheets', 'admin-remove-pages-pdf', 'ds-sql-exercise'].includes(id)) return 'assessment';
       return 'pending';
     }
-    if (task.selectionTag === '移出核心' || task.excluded) return 'excluded';
+    if (task.selectionTag === '移出核心' || task.excluded || task.selectionTag?.startsWith('排除')) return 'excluded';
     if (String(task.selectionTag ?? '').startsWith('暂缓')) return 'assessment';
     const rows = allRecords.filter(record => record.task.id === task.id);
     const hasResult = rows.some(record => !record.unknown && !record.staged && !record.unrun && record.raw !== 'unknown');
@@ -195,9 +196,10 @@ function drawNavigation() {
         const candidate = candidates.find(item => `tac:${item.id}` === task.id);
         const decision = candidate.id === 'admin-remove-pages-pdf' ? ['入选 · 基础对照', 'pass']
           : candidate.id === 'admin-get-best-vendor-quote' ? ['排除 · 题面规格待澄清', 'na'] : ['待定', 'na'];
-        const runState = candidate.id === 'admin-remove-pages-pdf' ? '4 款有本地结果 · 元宝模式待核 · WorkBuddy 未跑'
+        const runState = candidate.id === 'admin-remove-pages-pdf' ? '5 款 local-0.2 通过 · 元宝模式待核 · 官方分 null'
           : candidate.id === 'admin-get-best-vendor-quote' ? 'Codex 条件分 ambiguous · 其余阻塞/未评分'
-          : candidate.id === 'admin-mass-forms-filling' ? '未试跑 · 输入待授权'
+          : ['ds-find-meeting-spreadsheet','admin-ask-for-meeting-feedback','sde-create-sqlite-database'].includes(candidate.id) ? '合成包已校准 · 待隔离/回收预检'
+          : candidate.id === 'admin-mass-forms-filling' ? '未试跑 · 仅全合成材料准入'
             : candidate.id === 'ds-stock-analysis-slides' ? 'Codex/DSH 试跑包已准备'
               : candidate.id === 'ds-sql-exercise' ? '5 款本地改编预实验'
               : candidate.id === 'ds-format-excel-sheets' ? '元宝试跑 · XLSX 解析阻塞待归因'
@@ -262,7 +264,11 @@ function renderComparison(taskRows) {
       const productRows = taskRows.filter(record => record.product === product);
       const instanceRecords = productRows.filter(row => row.instance === instance);
       if (!instanceRecords.length) {
-        const label = selectedTask?.unknown ? '未试跑' : selectedTask?.core ? '正式未运行' : '无记录';
+        const label = selectedTask?.excluded || selectedTask?.selectionTag?.startsWith('排除')
+          ? '排除 · 不计分'
+          : selectedTask?.unknown ? '未试跑'
+            : isNonFormalTask(selectedTask) ? '候选未运行'
+              : selectedTask?.core ? '正式未运行' : '无记录';
         return `<td><span class="comparison-empty">${label}</span></td>`;
       }
       return `<td>${instanceRecords.map(record => {
@@ -544,7 +550,7 @@ const attributionDraft = {
   '565-19':'旧 tc1 数据从 D1 开始，评分区从 D2 开始；修订提示后三例通过，旧记录仍保留。',
   'ds-sql-exercise':'当前补测 Codex 0/6、DSH 6/6；题面“写查询”与评分要求写结果值容易混淆，不能直接断定 Harness 根因。',
   'ds-format-excel-sheets':'DSH 清除了原有填充；元宝原件解析阻塞，修复副本的诊断分不能替代原始分。',
-  'admin-remove-pages-pdf':'Codex、DSH、豆包和元宝产物通过 local-0.2；元宝实际模式待核，WorkBuddy 未运行；官方参考文件与输入存在差异。',
+  'admin-remove-pages-pdf':'Codex、DSH、WorkBuddy、豆包和元宝产物均通过 local-0.2；元宝实际模式待核；官方参考文件与输入存在差异，官方分为 null。',
   'admin-get-best-vendor-quote':'DataCore 仅 4 块 SSD，不符合至少六块；CloudTech 是否合格取决于 1.92 TB 是下限还是精确规格。Codex 同一 CSV 条件评分为通过/失败，整体 ambiguous；官方分 null。',
   'ds-stock-analysis-slides':'DSH 运行完成且回收产物，图表标签乱码；环境缺字体和图像自检不可用是相关条件，唯一根因仍待复核。Codex CSV 结构检查失败；两者评分口径不同。',
 };
@@ -562,12 +568,14 @@ function renderSpreadsheetWorkflow(task, rows) {
   const hasFormal = rows.some(record => !isNonFormalRecord(record));
   const calibration = meta.calibration ?? (task.selectionNote ?? '尚无独立校准记录；不能由 Codex 试跑通过或失败自动决定题目去留。');
   const attribution = meta.attribution ?? (rows.length ? '目前只展示可核验的评分和产物差异；没有足够过程证据时标记为证据不足。' : '尚无可比较的运行证据。');
+  const excludedByDecision = Boolean(task.excluded || task.selectionTag === '移出核心' || task.selectionTag?.startsWith('排除'));
+  const candidateOnly = isNonFormalTask(task);
   const stages = [
     ['候选题', task.selectionTag || task.core ? 'done' : 'pending', task.selectionTag ?? (task.core ? '已列入当前题单' : '候选待审')],
     ['评分校准', meta.calibration || task.calibration ? 'review' : 'pending', calibration],
     ['Codex 试跑', hasPilot ? 'done' : 'pending', hasPilot ? `${rows.filter(isNonFormalRecord).length} 条试跑/准备记录` : '未发现 Codex 试跑记录'],
     ['归因分析', meta.attribution ? 'review' : 'pending', meta.attributionLevel ?? (rows.length ? '按证据逐条分析' : '证据不足')],
-    ['题目收录状态', task.selectionTag?.includes('移出') ? 'review' : task.core ? 'done' : 'decision', task.selectionNote ?? (task.core ? '入选核心题' : '待定；需结合校准与证据决定')],
+    ['题目收录状态', excludedByDecision ? 'review' : candidateOnly ? 'decision' : task.core ? 'done' : 'decision', excludedByDecision ? (task.selectionNote ?? '当前版本排除，不计入正式分') : candidateOnly && task.core ? '候选保留不等于正式准入；正式评测仍待人工决定' : task.selectionNote ?? (task.core ? '入选正式比较范围' : '待定；需结合校准与证据决定')],
     ['五款正式评测', hasFormal ? 'done' : 'pending', hasFormal ? '有正式范围记录；见上方五产品对比' : '尚无正式结果'],
     ['跨产品归因', hasFormal ? 'review' : 'pending', '模型、工具和环境条件不一致时，只描述观察差异，不断言 Harness 内部原因'],
   ];
@@ -622,9 +630,16 @@ function renderTACComparison(task) {
 }
 
 function renderTheAgentCompanyWorkflow(task) {
+  const packagePrepared = task.casePreparation?.packageStatus === 'admitted';
+  const executionBlocked = packagePrepared || /阻塞|排除/.test(String(task.group ?? ''));
+  const preflightStatus = executionBlocked ? 'blocked' : 'pending';
+  const preflightNote = packagePrepared ? task.casePreparation.runtimeBlocker
+    : executionBlocked ? (task.calibration ?? task.attribution ?? '当前准入阻塞；解除前不启动产品预检')
+      : '题包准备完成后再核对产品运行环境、输入隔离与产物回收';
   const stages = task.stages ?? [
     ['候选题', 'done', task.group],
-    ['评分校准', task.id === 'ds-sql-exercise' ? 'review' : task.id === 'ds-format-excel-sheets' ? 'review' : 'pending', task.calibration],
+    ['评分校准', packagePrepared ? 'done' : task.id === 'ds-sql-exercise' ? 'review' : task.id === 'ds-format-excel-sheets' ? 'review' : 'pending', task.calibration],
+    ['产品侧非计分预检', preflightStatus, preflightNote],
     ['Codex 试跑', task.id === 'ds-sql-exercise' ? 'done' : 'pending', task.id === 'ds-sql-exercise' ? '历史本地改编预实验；不作官方 benchmark 分' : '当前候选记录未见产品任务运行'],
     ['归因分析', task.id === 'ds-sql-exercise' ? 'review' : 'pending', task.attributionLevel],
     ['人工决定是否纳入', 'decision', '待人工查看环境适配、评分和证据；不会按 Codex 结果自动纳入'],

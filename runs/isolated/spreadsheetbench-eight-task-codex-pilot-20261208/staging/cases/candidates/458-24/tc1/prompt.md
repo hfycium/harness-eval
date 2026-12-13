@@ -1,0 +1,5 @@
+In column F of my worksheet, I have cells with text where I need to delete all content before and including the first slash ('/') and everything after the 'mm' in each cell's text string. For instance, if a cell has the text '183006/225 BAR/550mm/183214/183233', I want to transform it to '225 BAR/550mm'. I am seeking a VBA macro to perform this action for every cell in column F down to the last row containing data. I attempted to use a code I found online, but it did not work for me. I need this macro to loop through all the cells in column F and make the specified changes.
+
+In column F, remove everything before and including the first slash, then remove everything after the first ?mm? (keep ?mm?). Leave cells without a matching slash unchanged.
+
+Please edit the provided workbook and save the completed workbook as `outputs/458-24_1_output.xlsx`. Do not overwrite the input file. Return the file, not only VBA code or instructions.

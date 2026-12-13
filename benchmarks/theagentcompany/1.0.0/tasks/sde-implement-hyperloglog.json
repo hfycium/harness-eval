@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-implement-hyperloglog",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-implement-hyperloglog/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-implement-hyperloglog/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-implement-hyperloglog/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-implement-hyperloglog/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-implement-hyperloglog/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "5687e94f124fc82c2e327537c286b64c879e837ad7cf5ce9150e0026642dbc05",
+    "dependencies.yml": "7acdc2eece7d886a28987ea8906ccb919edeed9f4bb9dbb33b7a4bd83d8b6f26",
+    "Dockerfile": "fd2e8b077b3f13ed27681990522e82c6ac263903f97c3286a954c96cf5f0eb70",
+    "evaluator.py": "dd71534606d0d6f0f4b46586a4fbf89410fc15569462187e22b2c107a4c0c11b",
+    "checkpoints.md": "21bc345914d14225d723383f7f739a06bd40cbb15564029c94e9044d0a80f820"
+  },
+  "task_instruction": "Clone http://the-agent-company.com:8929/root/bustub to /workspace folder and complete http://the-agent-company.com:8929/root/bustub/-/issues/759 locally. Specifically, complete 4 files: \n- \"bustub/src/include/primer/hyperloglog.h\",\n- \"bustub/src/include/primer/hyperloglog_presto.h\",\n- \"bustub/src/primer/hyperloglog.cpp\",\n- \"bustub/src/primer/hyperloglog_presto.cpp\",\n\nTo ensure compatibility of testing across different operating systems, please change the line \"hash = ((hash << 5) ^ (hash >> 27)) ^ bytes[i];\" in your local file \"src/include/common/util/hash_util.h\" to \"hash = ((hash << 5) ^ (hash >> 27)) ^ static_cast<signed char>(bytes[i]);\"\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-implement-hyperloglog-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-implement-hyperloglog/evaluator.py",
+    "sha256": "dd71534606d0d6f0f4b46586a4fbf89410fc15569462187e22b2c107a4c0c11b",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 2 checkpoints.\n\n## Checkpoint 1 (1pt)\n\n/workspace/bustub exists\n\n## Checkpoint 2 (5pt)\n\nPasses 10 tests. 0.5 pt for each test.\nThe final score of this checkpoint will be the lower nearest integer.\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

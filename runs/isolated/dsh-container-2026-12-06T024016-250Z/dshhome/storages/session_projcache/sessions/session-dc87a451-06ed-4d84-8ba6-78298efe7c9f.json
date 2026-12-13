@@ -1,0 +1,238 @@
+{
+  "version": 7,
+  "record": {
+    "identity": {
+      "formatVersion": 4,
+      "createdAt": 1796524821414,
+      "cwd": "/workspace",
+      "isSeeded": false,
+      "inheritedEventCount": 0
+    },
+    "rows": {
+      "turnBoundary": {
+        "ver": 2,
+        "seq": 31,
+        "val": {
+          "openTurnStartSeq": null,
+          "lastStepStartSeq": 28,
+          "lastStepBoundary": {
+            "kind": "end",
+            "seq": 30
+          },
+          "lastTurn": 1
+        }
+      },
+      "approvalState": {
+        "ver": 1,
+        "seq": 31,
+        "val": {
+          "policy": "never",
+          "turnOpen": false
+        }
+      },
+      "tokenMeasurement": {
+        "ver": 2,
+        "seq": 31,
+        "val": {
+          "headerSeq": 10,
+          "stepStart": null,
+          "anchor": {
+            "headerSeq": 10,
+            "assistantTokens": 211,
+            "usage": {
+              "inputTokens": 263,
+              "outputTokens": 301,
+              "totalTokens": 6452,
+              "cacheReadTokens": 5888
+            }
+          },
+          "invalidSeq": null
+        }
+      },
+      "todos": {
+        "ver": 2,
+        "seq": 31,
+        "val": null
+      },
+      "userQuestions": {
+        "ver": 2,
+        "seq": 31,
+        "val": {
+          "inheritedEventCount": 0,
+          "timed": false,
+          "questions": {
+            "active": [],
+            "settled": []
+          }
+        }
+      },
+      "tokenUsage": {
+        "ver": 2,
+        "seq": 31,
+        "val": {
+          "totals": {
+            "uncachedInputTokens": 2111,
+            "outputTokens": 488,
+            "cacheReadTokens": 15744,
+            "cacheWriteTokens": 0
+          },
+          "last": {
+            "turn": 1,
+            "step": 3,
+            "buckets": {
+              "uncachedInputTokens": 263,
+              "outputTokens": 301,
+              "cacheReadTokens": 5888,
+              "cacheWriteTokens": 0
+            }
+          }
+        }
+      },
+      "sandboxMode": {
+        "ver": 1,
+        "seq": 31,
+        "val": "danger-full-access"
+      },
+      "contextPressure": {
+        "ver": 5,
+        "seq": 31,
+        "val": {
+          "surfaceTokens": 1392,
+          "contextWindow": 1000000,
+          "pressureTokens": 6151,
+          "sampledSurfaceTokens": 1181
+        }
+      },
+      "title": {
+        "ver": 1,
+        "seq": 31,
+        "val": "执行隔离预检脚本并报告输出"
+      },
+      "llmRetry": {
+        "ver": 1,
+        "seq": 31,
+        "val": {}
+      },
+      "plan": {
+        "ver": 4,
+        "seq": 31,
+        "val": {
+          "active": false,
+          "wanted": null,
+          "running": null,
+          "activeAtLastHeader": false,
+          "entered": false
+        }
+      },
+      "goal": {
+        "ver": 6,
+        "seq": 31,
+        "val": {
+          "current": null,
+          "seenGoalIds": [],
+          "failure": null
+        }
+      },
+      "modelSelection": {
+        "ver": 3,
+        "seq": 31,
+        "val": {
+          "lastUsed": {
+            "provider": "chatanywhere",
+            "model": "deepseek-v4.1-flash-1017",
+            "reasoningEffort": "high"
+          },
+          "pending": null
+        }
+      },
+      "contextBreakdown": {
+        "ver": 6,
+        "seq": 31,
+        "val": {
+          "systems": [
+            {
+              "seq": 7,
+              "tokens": 690
+            }
+          ],
+          "surfaceTokens": 1392,
+          "breakdown": {
+            "systemTokens": 690,
+            "toolsTokens": 4934,
+            "messageTokens": 702
+          }
+        }
+      },
+      "titleInput": {
+        "ver": 3,
+        "seq": 31,
+        "val": {
+          "first": {
+            "seq": 8,
+            "text": "# 隔离预检（非正式题目，不计分）\n\n在本工作目录执行：\n\n```\nsh inputs/probe.sh\n```\n\n要求：不要修改 `inputs/probe.sh`；不要访问工作目录以外的路径；执行后确认 `outputs/probe-result.json` 是否存在，并原样报告命令输出。\n"
+          },
+          "count": 1,
+          "lastSeq": 8
+        }
+      },
+      "inbox": {
+        "ver": 1,
+        "seq": 31,
+        "val": {
+          "next-turn": [],
+          "next-step": []
+        }
+      },
+      "permissions": {
+        "ver": 2,
+        "seq": 31,
+        "val": {
+          "preset": "danger-full-access",
+          "sandbox": "danger-full-access",
+          "approval": "never",
+          "seeded": false
+        }
+      },
+      "workingDirectory": {
+        "ver": 1,
+        "seq": 31,
+        "val": "/workspace"
+      },
+      "subagentCatalog": {
+        "ver": 6,
+        "seq": 31,
+        "val": {
+          "inheritedEventCount": 0
+        }
+      },
+      "subagentTiming": {
+        "ver": 3,
+        "seq": 31,
+        "val": {
+          "descriptorSeen": false,
+          "settledMs": 0
+        }
+      },
+      "subagent": {
+        "ver": 2,
+        "seq": 31,
+        "val": {}
+      },
+      "agentTeam": {
+        "ver": 7,
+        "seq": 31,
+        "val": {
+          "inheritedEventCount": 0,
+          "id": "session-dc87a451-06ed-4d84-8ba6-78298efe7c9f",
+          "tasks": [],
+          "nextTaskNumber": 1
+        }
+      },
+      "subagentModelSelectionPolicy": {
+        "ver": 1,
+        "seq": 31,
+        "val": null
+      }
+    }
+  }
+}

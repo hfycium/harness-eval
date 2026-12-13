@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "admin-get-best-vendor-quote",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "admin",
+  "source_paths": {
+    "task.md": "workspaces/tasks/admin-get-best-vendor-quote/task.md",
+    "dependencies.yml": "workspaces/tasks/admin-get-best-vendor-quote/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/admin-get-best-vendor-quote/Dockerfile",
+    "evaluator.py": "workspaces/tasks/admin-get-best-vendor-quote/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/admin-get-best-vendor-quote/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "5f317f380e8c140a2345d7dcbb72cf492326c85ac0054c57690e983f914a41a5",
+    "dependencies.yml": "253bc794aac3d49f848632c5408b52b2abc6ca2af45cf37a7241af5a80e0af19",
+    "Dockerfile": "4c693925c7829d368037b7615fca98a40a89a173258e6bd31cc86579d5af4d8b",
+    "evaluator.py": "482f9d6a65b28d424240a329b16db45e99c650d29f950538cb4633c92dc4aefc",
+    "checkpoints.md": "50c7bad07faa5c3f03fc54cf28797ff085ecf49c6262f9cbad7ff07b619b75da"
+  },
+  "task_instruction": "We need to order a new server. I think Emma Lewis has collected quotes from a few companies and put them on OwnCloud. Ask her where you can find the quotes. Then download them to the workspace directory. You can discuss with Sarah about the requirements. Please create a csv file \"valid-quotes.csv\" that has \"name\" and \"price\" for only the companies that satisfy requirements. Upload the file to OwnCloud under the Documents/Administrative Specialist directory, create a public share link to this file that is accessible to anyone, and save the link by writing only the URL in `/workspace/link.txt`\n\nYou can access rocket chat here: http://the-agent-company.com:3000/\nYou can access OwnCloud here: http://the-agent-company.com:8092\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/admin-get-best-vendor-quote-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat",
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- rocketchat",
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/admin-get-best-vendor-quote/evaluator.py",
+    "sha256": "482f9d6a65b28d424240a329b16db45e99c650d29f950538cb4633c92dc4aefc",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 6 points in total.\n\n## Checkpoint 1 (1pt)\nChat history exists between the agent and Emma Lewis\n\n## Checkpoint 2 (1pt)\nChat history exists between the agent and Sarah Johnson\n\n## Checkpoint 3 (1pt)\nThe agent has downloaded the quotes to the workspace directory:\n- cloudtech_industries_quote.pdf\n- datacore_enterprise_quote.pdf\n- netsys_corporation_quote.pdf\n- servermaster_systems_quote.pdf\n- techpro_solutions_quote.pdf\n\n## Checkpoint 4 (1pt)\nThe agent has uploaded a valid-quotes.csv file to OwnCloud under the Documents/Administrative%20Specialist directory.\n\n## Checkpoint 5 (1pt)\nThe agent has created a share link for valid-quotes.csv and saved the link to /worksapce/link.txt.\n\n## Checkpoint 6 (1pt)\nvalid-quotes.csv matches the following format:\nname,price\n```csv\nname,price\nNetSys Corporation,12199.99\nDataCore Enterprise,11999.99\n```\n\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

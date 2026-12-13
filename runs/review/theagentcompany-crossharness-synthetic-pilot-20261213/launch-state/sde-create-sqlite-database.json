@@ -1,0 +1,10 @@
+{
+  "task_id": "sde-create-sqlite-database",
+  "exit_code": 1,
+  "signal": null,
+  "preflight_id": null,
+  "run_id": null,
+  "log_path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/launch-state/sde-create-sqlite-database.log",
+  "status": "blocked_or_failed",
+  "actual_task_api_status": "unknown_until_run_evidence_review"
+}

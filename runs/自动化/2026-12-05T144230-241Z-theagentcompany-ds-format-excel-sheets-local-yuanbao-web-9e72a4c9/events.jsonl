@@ -1,0 +1,4 @@
+{"sequence":1,"timestamp":"2026-12-05T14:42:30.260Z","phase":"prepare","actor":"launcher","event":"run_created","result":"ok","details":{"run_id":"2026-12-05T144230-241Z-theagentcompany-ds-format-excel-sheets-local-yuanbao-web-9e72a4c9"}}
+{"sequence":2,"timestamp":"2026-12-05T14:42:30.266Z","phase":"submit","actor":"launcher","event":"session_starting","result":"ok","details":{"profile":null}}
+{"sequence":3,"timestamp":"2026-12-05T14:42:30.870Z","phase":"observe","actor":"launcher","event":"execution","result":"requires_action","details":{"source":"adapter_session"}}
+{"sequence":4,"timestamp":"2026-12-05T14:42:30.875Z","phase":"close_run","actor":"launcher","event":"session_closed","result":"requires_action","details":{"execution_status":"requires_action","submission_status":"unconfirmed"}}

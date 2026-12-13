@@ -1,0 +1,40 @@
+{
+  "record_version": "0.1",
+  "run_id": "2026-12-05T073127-530Z-yuanbao-native-bash-capability-probe",
+  "product": {
+    "product_id": "yuanbao-web",
+    "model": "Hy4",
+    "mode": "expert",
+    "mode_confirmed": true
+  },
+  "submitted": true,
+  "task": {
+    "type": "native Bash capability probe",
+    "command": "printf 'NATIVE_BASH_OK\\n'",
+    "prompt_sha256": "cf4cfe8d8f82515cb195412a2d497e952eaccd8315ba1886a7be4fbf45e4a539"
+  },
+  "timing": {
+    "started_at": "2026-12-05T07:31:27.530Z",
+    "ended_at": "2026-12-05T07:32:23.819Z"
+  },
+  "execution": {
+    "status": "requires_action",
+    "native_result_independently_verified": false,
+    "error": {
+      "name": "TimeoutError",
+      "message": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[aria-label=\"下载\"]:visible').first() to be visible\u001b[22m\n"
+    }
+  },
+  "artifact": null,
+  "observations": [
+    {
+      "event": "artifact_wait",
+      "status": "requires_action",
+      "titles": [
+        "bash-probe.json"
+      ]
+    }
+  ],
+  "benchmark_score": null,
+  "notes": "No E8 fixture was submitted. A downloaded JSON is not by itself independent proof of native command execution."
+}

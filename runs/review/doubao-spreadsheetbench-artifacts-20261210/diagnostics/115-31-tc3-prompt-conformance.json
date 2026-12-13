@@ -1,0 +1,9 @@
+{
+  "task_id": "115-31",
+  "instance": "tc3",
+  "check_kind": "prompt_conformance_only",
+  "status": "passed",
+  "official_score_status": "failed",
+  "official_mismatch": "S!B1 prompt says copy CS!B1 (Names); pinned answer expects code",
+  "mismatches": []
+}

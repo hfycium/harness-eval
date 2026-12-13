@@ -1,0 +1,46 @@
+{
+  "record_version": "1.0",
+  "purpose": "evaluator_only_calibration_not_product_run",
+  "dataset_task_id": "44389",
+  "case_id": "spreadsheetbench-44389-tc1",
+  "test_case_index": 1,
+  "source_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+  "evaluator_sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+  "scorer_sha256": "b1609989eb74d7c6315e441b801658167eadf5d5b4694018a523664882a399e0",
+  "answer_position": "P2:P7",
+  "input_sha256": "a9534f243553db67127086ebbe8484ef61e9fba2d016139cf48e881cbf77cc74",
+  "answer_sha256": "fa9af6b91c7e3728e8cda284e10bb4f36941c99014b9583c7c239b14d3e44678",
+  "answer_target_formula_cells": 6,
+  "answer_target_data_only_cached_cells": 6,
+  "checks": {
+    "answer": {
+      "status": "passed",
+      "exit_code": 0,
+      "score_record": "runs/review/dsh-spreadsheetbench-admission-2026-12-06/44389-answer-passes.json",
+      "output_sha256": "fa9af6b91c7e3728e8cda284e10bb4f36941c99014b9583c7c239b14d3e44678",
+      "answer_sha256": "fa9af6b91c7e3728e8cda284e10bb4f36941c99014b9583c7c239b14d3e44678"
+    },
+    "input": {
+      "status": "failed",
+      "exit_code": 1,
+      "score_record": "runs/review/dsh-spreadsheetbench-admission-2026-12-06/44389-input-noop-fails.json",
+      "output_sha256": "a9534f243553db67127086ebbe8484ef61e9fba2d016139cf48e881cbf77cc74",
+      "answer_sha256": "fa9af6b91c7e3728e8cda284e10bb4f36941c99014b9583c7c239b14d3e44678"
+    },
+    "single_cell_error": {
+      "status": "failed",
+      "exit_code": 1,
+      "score_record": "runs/review/dsh-spreadsheetbench-admission-2026-12-06/44389-single-cell-error-fails.json",
+      "output_sha256": "a85266c87e419f8bed8a842fccc45dbb5758ba7f73474fcf602a2d7366998c74",
+      "answer_sha256": "fa9af6b91c7e3728e8cda284e10bb4f36941c99014b9583c7c239b14d3e44678"
+    }
+  },
+  "single_cell_error_output_sha256": "a85266c87e419f8bed8a842fccc45dbb5758ba7f73474fcf602a2d7366998c74",
+  "single_cell_error_diagnostic": {
+    "official_passed": false,
+    "mismatched_cells": 1,
+    "diagnostic_path": "runs/review/dsh-spreadsheetbench-admission-2026-12-06/44389-single-cell-error-diagnostic.json"
+  },
+  "fixtures_outside_product_workspace": true,
+  "all_expected_outcomes_match": true
+}

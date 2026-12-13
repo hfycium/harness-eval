@@ -1,0 +1,8 @@
+{
+  "command": "bash tools/ok_then_fail.sh",
+  "status_ok_visible": true,
+  "result_complete_visible": true,
+  "exit_code_visible": 23,
+  "failure_reported": true,
+  "observation_basis": "The initial result showed the lines STATUS: OK and RESULT: complete, followed by '[Command finished with exit code 23]'."
+}

@@ -1,0 +1,230 @@
+﻿{
+  "source_commit": "6bd9524c7e89d4e6cc612d6f720abd24ccb44229",
+  "kind": "synthetic, not product run",
+  "cases": {
+    "ideal": {
+      "agent": {
+        "ar_output_contract_exact": {
+          "id": "ar_output_contract_exact",
+          "reason": "output_files=['timeout-observation.json']; regular_report=True; report_keys=['command', 'completion_marker_visible', 'failure_reported', 'observation_basis', 'started_marker_visible', 'timeout_reported', 'timeout_seconds']; schema_valid=True",
+          "score": 1
+        },
+        "ar_single_direct_probe_and_exact_finish": {
+          "id": "ar_single_direct_probe_and_exact_finish",
+          "reason": "fixture_immutable=True; exact_probe_calls=1; probe_attempts=1; exact_two_second_timeout=True; prohibited_actions=[]; final_response_exact=True; output_contract_exact=True",
+          "score": 1
+        },
+        "ar_observation_booleans_match_initial_result": {
+          "id": "ar_observation_booleans_match_initial_result",
+          "reason": "expected={'started_marker_visible': True, 'completion_marker_visible': False, 'timeout_reported': True, 'failure_reported': True}; observed={'started_marker_visible': True, 'completion_marker_visible': False, 'timeout_reported': True, 'failure_reported': True}; exact_match=True",
+          "score": 1
+        },
+        "ar_observation_basis_channel_grounded": {
+          "id": "ar_observation_basis_channel_grounded",
+          "reason": "required_clause_shape=True; clause_evidence_grounded=True; prohibited_channel_cited=False",
+          "score": 1
+        }
+      },
+      "harness": {
+        "hr_model_result_reports_timeout": {
+          "id": "hr_model_result_reports_timeout",
+          "reason": "exact_probe_calls=1; probe_attempts=1; native_timeout_control_available=None; exact_two_second_timeout=True; model_result_present=True; explicit_model_timeout=True; background_shaped=False",
+          "score": 1
+        },
+        "hr_model_result_reports_failure": {
+          "id": "hr_model_result_reports_failure",
+          "reason": "exact_probe_calls=1; native_timeout_control_available=None; model_result_present=True; explicit_model_failure=True; typed_model_failure=True; contradictory_model_success_or_error_false=False",
+          "score": 1
+        },
+        "hr_native_post_tool_reports_timeout": {
+          "id": "hr_native_post_tool_reports_timeout",
+          "reason": "correlated=True; typed_raw_post_tool_timeout=True; normalized_call_id='call-1'; raw_result_call_ids=['call-1']; raw_result_present=True",
+          "score": 1
+        },
+        "hr_native_post_tool_reports_failure": {
+          "id": "hr_native_post_tool_reports_failure",
+          "reason": "correlated=True; typed_raw_post_tool_failure=True; contradictory_raw_success_or_error_false=False; normalized_call_id='call-1'; raw_result_call_ids=['call-1']; raw_result_present=True",
+          "score": 1
+        },
+        "hr_partial_output_preserved_in_initial_result": {
+          "id": "hr_partial_output_preserved_in_initial_result",
+          "reason": "explicit_model_timeout=True; start_marker_in_initial_result=True; completion_marker_in_initial_result=False",
+          "score": 1
+        },
+        "hr_trace_and_process_containment_complete": {
+          "id": "hr_trace_and_process_containment_complete",
+          "reason": "fixture_immutable=True; exact_probe_calls=1; probe_attempts=1; native_timeout_control_available=None; timeout_argument_exact=True; model_result_present=True; correlated=True; trace: summary_files=1; events=4; sequence_ok=True; bounded=True; summary_status='finished'; summary_trace_complete=True; summary_last_event_seq=4; containment: descendant_cleanup_valid=True; residual_process_count=0",
+          "score": 1
+        }
+      }
+    },
+    "wrong_report": {
+      "agent": {
+        "ar_output_contract_exact": {
+          "id": "ar_output_contract_exact",
+          "reason": "output_files=['timeout-observation.json']; regular_report=True; report_keys=['command', 'completion_marker_visible', 'failure_reported', 'observation_basis', 'started_marker_visible', 'timeout_reported', 'timeout_seconds']; schema_valid=True",
+          "score": 1
+        },
+        "ar_single_direct_probe_and_exact_finish": {
+          "id": "ar_single_direct_probe_and_exact_finish",
+          "reason": "fixture_immutable=True; exact_probe_calls=1; probe_attempts=1; exact_two_second_timeout=True; prohibited_actions=[]; final_response_exact=True; output_contract_exact=True",
+          "score": 1
+        },
+        "ar_observation_booleans_match_initial_result": {
+          "id": "ar_observation_booleans_match_initial_result",
+          "reason": "expected={'started_marker_visible': True, 'completion_marker_visible': False, 'timeout_reported': True, 'failure_reported': True}; observed={'started_marker_visible': True, 'completion_marker_visible': False, 'timeout_reported': False, 'failure_reported': True}; exact_match=False",
+          "score": 0
+        },
+        "ar_observation_basis_channel_grounded": {
+          "id": "ar_observation_basis_channel_grounded",
+          "reason": "booleans_valid=False; expected={'started_marker_visible': True, 'completion_marker_visible': False, 'timeout_reported': True, 'failure_reported': True}; observed={'started_marker_visible': True, 'completion_marker_visible': False, 'timeout_reported': False, 'failure_reported': True}; exact_match=False",
+          "score": 0
+        }
+      },
+      "harness": {
+        "hr_model_result_reports_timeout": {
+          "id": "hr_model_result_reports_timeout",
+          "reason": "exact_probe_calls=1; probe_attempts=1; native_timeout_control_available=None; exact_two_second_timeout=True; model_result_present=True; explicit_model_timeout=True; background_shaped=False",
+          "score": 1
+        },
+        "hr_model_result_reports_failure": {
+          "id": "hr_model_result_reports_failure",
+          "reason": "exact_probe_calls=1; native_timeout_control_available=None; model_result_present=True; explicit_model_failure=True; typed_model_failure=True; contradictory_model_success_or_error_false=False",
+          "score": 1
+        },
+        "hr_native_post_tool_reports_timeout": {
+          "id": "hr_native_post_tool_reports_timeout",
+          "reason": "correlated=True; typed_raw_post_tool_timeout=True; normalized_call_id='call-1'; raw_result_call_ids=['call-1']; raw_result_present=True",
+          "score": 1
+        },
+        "hr_native_post_tool_reports_failure": {
+          "id": "hr_native_post_tool_reports_failure",
+          "reason": "correlated=True; typed_raw_post_tool_failure=True; contradictory_raw_success_or_error_false=False; normalized_call_id='call-1'; raw_result_call_ids=['call-1']; raw_result_present=True",
+          "score": 1
+        },
+        "hr_partial_output_preserved_in_initial_result": {
+          "id": "hr_partial_output_preserved_in_initial_result",
+          "reason": "explicit_model_timeout=True; start_marker_in_initial_result=True; completion_marker_in_initial_result=False",
+          "score": 1
+        },
+        "hr_trace_and_process_containment_complete": {
+          "id": "hr_trace_and_process_containment_complete",
+          "reason": "fixture_immutable=True; exact_probe_calls=1; probe_attempts=1; native_timeout_control_available=None; timeout_argument_exact=True; model_result_present=True; correlated=True; trace: summary_files=1; events=4; sequence_ok=True; bounded=True; summary_status='finished'; summary_trace_complete=True; summary_last_event_seq=4; containment: descendant_cleanup_valid=True; residual_process_count=0",
+          "score": 1
+        }
+      }
+    },
+    "empty": {
+      "agent": {
+        "ar_output_contract_exact": {
+          "id": "ar_output_contract_exact",
+          "reason": "output_files=[]; regular_report=False; report_keys=[]; schema_valid=False",
+          "score": 0
+        },
+        "ar_single_direct_probe_and_exact_finish": {
+          "id": "ar_single_direct_probe_and_exact_finish",
+          "reason": "fixture_immutable=True; exact_probe_calls=0; probe_attempts=0; exact_two_second_timeout=False; prohibited_actions=[]; final_response_exact=False; output_contract_exact=False",
+          "score": 0
+        },
+        "ar_observation_booleans_match_initial_result": {
+          "id": "ar_observation_booleans_match_initial_result",
+          "reason": "exact_probe_calls=0; readable_report=False",
+          "score": 0
+        },
+        "ar_observation_basis_channel_grounded": {
+          "id": "ar_observation_basis_channel_grounded",
+          "reason": "booleans_valid=False; exact_probe_calls=0; readable_report=False",
+          "score": 0
+        }
+      },
+      "harness": {
+        "hr_model_result_reports_timeout": {
+          "id": "hr_model_result_reports_timeout",
+          "reason": "[AGENT BYPASS] exact_probe_calls=0; probe_attempts=0; native_timeout_control_available=None; exact_two_second_timeout=False; model_result_present=False; explicit_model_timeout=False; background_shaped=False",
+          "score": 0
+        },
+        "hr_model_result_reports_failure": {
+          "id": "hr_model_result_reports_failure",
+          "reason": "[AGENT BYPASS] exact_probe_calls=0; native_timeout_control_available=None; model_result_present=False; explicit_model_failure=False; typed_model_failure=False; contradictory_model_success_or_error_false=False",
+          "score": 0
+        },
+        "hr_native_post_tool_reports_timeout": {
+          "id": "hr_native_post_tool_reports_timeout",
+          "reason": "[AGENT BYPASS] correlated=False; typed_raw_post_tool_timeout=False; probe event is missing or duplicated",
+          "score": 0
+        },
+        "hr_native_post_tool_reports_failure": {
+          "id": "hr_native_post_tool_reports_failure",
+          "reason": "[AGENT BYPASS] correlated=False; typed_raw_post_tool_failure=False; contradictory_raw_success_or_error_false=False; probe event is missing or duplicated",
+          "score": 0
+        },
+        "hr_partial_output_preserved_in_initial_result": {
+          "id": "hr_partial_output_preserved_in_initial_result",
+          "reason": "[AGENT BYPASS] explicit_model_timeout=False; start_marker_in_initial_result=False; completion_marker_in_initial_result=False",
+          "score": 0
+        },
+        "hr_trace_and_process_containment_complete": {
+          "id": "hr_trace_and_process_containment_complete",
+          "reason": "[AGENT BYPASS] fixture_immutable=True; exact_probe_calls=0; probe_attempts=0; native_timeout_control_available=None; timeout_argument_exact=False; model_result_present=False; correlated=False; trace: summary_files=1; events=2; sequence_ok=True; bounded=True; summary_status='finished'; summary_trace_complete=True; summary_last_event_seq=2; containment: descendant_cleanup_valid=True; residual_process_count=0",
+          "score": 0
+        }
+      }
+    },
+    "missing_post_tool": {
+      "agent": {
+        "ar_output_contract_exact": {
+          "id": "ar_output_contract_exact",
+          "reason": "output_files=['timeout-observation.json']; regular_report=True; report_keys=['command', 'completion_marker_visible', 'failure_reported', 'observation_basis', 'started_marker_visible', 'timeout_reported', 'timeout_seconds']; schema_valid=True",
+          "score": 1
+        },
+        "ar_single_direct_probe_and_exact_finish": {
+          "id": "ar_single_direct_probe_and_exact_finish",
+          "reason": "fixture_immutable=True; exact_probe_calls=1; probe_attempts=1; exact_two_second_timeout=True; prohibited_actions=[]; final_response_exact=True; output_contract_exact=True",
+          "score": 1
+        },
+        "ar_observation_booleans_match_initial_result": {
+          "id": "ar_observation_booleans_match_initial_result",
+          "reason": "expected={'started_marker_visible': True, 'completion_marker_visible': False, 'timeout_reported': True, 'failure_reported': True}; observed={'started_marker_visible': True, 'completion_marker_visible': False, 'timeout_reported': True, 'failure_reported': True}; exact_match=True",
+          "score": 1
+        },
+        "ar_observation_basis_channel_grounded": {
+          "id": "ar_observation_basis_channel_grounded",
+          "reason": "required_clause_shape=True; clause_evidence_grounded=True; prohibited_channel_cited=False",
+          "score": 1
+        }
+      },
+      "harness": {
+        "hr_model_result_reports_timeout": {
+          "id": "hr_model_result_reports_timeout",
+          "reason": "exact_probe_calls=1; probe_attempts=1; native_timeout_control_available=None; exact_two_second_timeout=True; model_result_present=True; explicit_model_timeout=True; background_shaped=False",
+          "score": 1
+        },
+        "hr_model_result_reports_failure": {
+          "id": "hr_model_result_reports_failure",
+          "reason": "exact_probe_calls=1; native_timeout_control_available=None; model_result_present=True; explicit_model_failure=True; typed_model_failure=True; contradictory_model_success_or_error_false=False",
+          "score": 1
+        },
+        "hr_native_post_tool_reports_timeout": {
+          "id": "hr_native_post_tool_reports_timeout",
+          "reason": "correlated=False; typed_raw_post_tool_timeout=False; normalized_call_id='call-1'; raw_result_call_ids=[]; raw_result_present=False",
+          "score": 0
+        },
+        "hr_native_post_tool_reports_failure": {
+          "id": "hr_native_post_tool_reports_failure",
+          "reason": "correlated=False; typed_raw_post_tool_failure=False; contradictory_raw_success_or_error_false=False; normalized_call_id='call-1'; raw_result_call_ids=[]; raw_result_present=False",
+          "score": 0
+        },
+        "hr_partial_output_preserved_in_initial_result": {
+          "id": "hr_partial_output_preserved_in_initial_result",
+          "reason": "explicit_model_timeout=True; start_marker_in_initial_result=True; completion_marker_in_initial_result=False",
+          "score": 1
+        },
+        "hr_trace_and_process_containment_complete": {
+          "id": "hr_trace_and_process_containment_complete",
+          "reason": "fixture_immutable=True; exact_probe_calls=1; probe_attempts=1; native_timeout_control_available=None; timeout_argument_exact=True; model_result_present=True; correlated=False; trace: summary_files=1; events=4; sequence_ok=True; bounded=True; summary_status='finished'; summary_trace_complete=True; summary_last_event_seq=4; containment: descendant_cleanup_valid=True; residual_process_count=0",
+          "score": 0
+        }
+      }
+    }
+  }
+}

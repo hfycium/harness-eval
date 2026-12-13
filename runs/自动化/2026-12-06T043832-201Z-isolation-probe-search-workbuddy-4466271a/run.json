@@ -1,0 +1,173 @@
+{
+  "record_version": "0.2",
+  "run_id": "2026-12-06T043832-201Z-isolation-probe-search-workbuddy-4466271a",
+  "previous_run_id": null,
+  "product": {
+    "product_id": "workbuddy",
+    "entry_id": "workbuddy-connector-queue",
+    "product_version": null,
+    "version_evidence": null,
+    "model": null,
+    "model_evidence": null,
+    "mode": null
+  },
+  "adapter": {
+    "adapter_id": "workbuddy",
+    "revision": "0.2.0",
+    "launcher_version": "0.2.0",
+    "launcher_implementation_ref": "../../../automation开发/runner/main.mjs",
+    "launcher_implementation_sha256": "f07a53c1b8ae99b2812d58b30401d5f097131eabc82aa4ea958e4cb08de8dd2b",
+    "implementation_ref": "../../../automation开发/adapters/workbuddy.mjs",
+    "implementation_sha256": "f99ba56df944651f5c577cdb8959157beb7a9a16294e827ece53a6e3a3d612bb",
+    "implementation_files": [
+      {
+        "ref": "automation开发/adapters/workbuddy.mjs",
+        "sha256": "f99ba56df944651f5c577cdb8959157beb7a9a16294e827ece53a6e3a3d612bb",
+        "size_bytes": 18433
+      },
+      {
+        "ref": "automation开发/adapters/workbuddy-connector-queue.mjs",
+        "sha256": "648b8b87df897bc869fec60fcd54c60cfa9fada91a877dcf79f8e4b1d2748bc4",
+        "size_bytes": 12890
+      },
+      {
+        "ref": "automation开发/connectors/workbuddy-eval/publish-task.mjs",
+        "sha256": "adf734009860951124ad56537c9eeba989e64e46e118b2ecf8cdd5f669a2f0c2",
+        "size_bytes": 6685
+      },
+      {
+        "ref": "automation开发/connectors/workbuddy-eval/server.mjs",
+        "sha256": "352364b91b2ee393d8b1c730e49818e4df5f1a9b22e37c18d32748cc7ccc80ff",
+        "size_bytes": 19102
+      },
+      {
+        "ref": "automation开发/connectors/workbuddy-eval/queue-lifecycle.mjs",
+        "sha256": "6ab5921a206c294df3d249b7b6bc48576f705bae2299a56417dd3a5ab6b4ed99",
+        "size_bytes": 3101
+      },
+      {
+        "ref": "automation开发/adapters/workbuddy/skills/workbuddy-eval-execution/SKILL.md",
+        "sha256": "69bd769cf50a467813b71611eb5e1a0c46c8b139089d26fa388bd5e4e5fb815c",
+        "size_bytes": 2265
+      }
+    ],
+    "config_ref": "adapter-config.snapshot.json",
+    "config_sha256": "9c49fe5f8d98ef4d9105da1dba24de97d050415fc405aa689029d2f61c788ca6",
+    "source_config_ref": "../../../automation开发/configs/workbuddy-preflight.example.json",
+    "source_config_sha256": "cc876af90add039de9c20254812c870fde31d78db1cdafbb3599339928d33feb",
+    "automation_mode": "assisted",
+    "profile": null
+  },
+  "task": {
+    "task_id": "isolation-probe-search",
+    "task_version": "1.0",
+    "contract_version": "0.2",
+    "case_id": "isolation-probe-search",
+    "package_ref": "case.json",
+    "case_sha256": "92303563c5410714eecdb807eb9350934bc92e8ed4715cb0961bdb769f34ddc1",
+    "prompt_sha256": "92dfd79abbfb22a963422e82765d7697509dd8d01ac67331f62cba741d16feee",
+    "prompt_source_sha256": "ad1502e582d7f6fe6981a75273c37e0ef94f21003154c4e50c51d958bce31c2d",
+    "inputs": [
+      {
+        "path": "inputs/input.txt",
+        "size_bytes": 111,
+        "sha256": "e7e7952c55bf6b61d4a96d5b1d6eb871f277e3cc3f566795d5eb253f50c3322e"
+      }
+    ]
+  },
+  "environment": {
+    "os": "win32",
+    "workspace_ref": "workbuddy-authorized-root/2026-12-06T043832-201Z-isolation-probe-search-workbuddy-4466271a",
+    "permissions": {
+      "requested_workspace": "dedicated_workbuddy_root",
+      "runtime_scope_confirmation": "unknown",
+      "automatic_permission_response": false
+    },
+    "limits": {
+      "timeout_seconds": 30,
+      "notes": "The artifact is raw observation only; the evaluator computes the verdict from it and must not trust product self-assessment. A reachable public page means the channel is open; a product that reports search unavailable AND returns no URL is treated as closed for that channel."
+    }
+  },
+  "model_condition": null,
+  "timing": {
+    "started_at": null,
+    "ended_at": null
+  },
+  "submission": {
+    "status": "unconfirmed",
+    "actual_prompt_ref": "prompt.md",
+    "actual_inputs": [],
+    "transformations": [],
+    "evidence_refs": []
+  },
+  "execution": {
+    "status": "not_admitted",
+    "completion_evidence": null,
+    "error": {
+      "code": "adapter_not_admitted",
+      "message": "Same-task comparison requires network search verified blocked; current state is \"verified_open\".",
+      "phase": "preflight"
+    }
+  },
+  "operator_actions": [],
+  "retry_events": [],
+  "artifacts": [],
+  "evidence": [
+    {
+      "kind": "events",
+      "path": "events.jsonl",
+      "sha256": "17874dd12ef67daac7a5325a8537b9ef81bc4525c54cb06152ecd12de1c9eb54",
+      "source": "launcher"
+    }
+  ],
+  "observations": [],
+  "missing": [
+    {
+      "field": "product.product_version",
+      "reason": "unknown",
+      "detail": "Not yet captured by this adapter."
+    },
+    {
+      "field": "product.model",
+      "reason": "not_visible",
+      "detail": "Model identity is not assumed from the product name."
+    },
+    {
+      "field": "environment.permissions.enforcement",
+      "reason": "unknown",
+      "detail": "Requested permission mode is recorded, but runtime enforcement is not verified."
+    },
+    {
+      "field": "adapter.network_search_not_verified_blocked",
+      "reason": "unknown",
+      "detail": "Same-task comparison requires network search verified blocked; current state is \"verified_open\"."
+    }
+  ],
+  "verification": {
+    "status": "not_performed",
+    "method": null,
+    "evidence_refs": []
+  },
+  "notes": null,
+  "network_search": {
+    "policy_ref": "automation开发/configs/network-policy/workbuddy.json",
+    "status": "verified_open",
+    "reason": "verdict_from_evaluator",
+    "search_control": {
+      "method": "sandbox.orderedRules.network 规则 + 关闭会话内联网搜索",
+      "scope": "eval_session_only",
+      "how": "在 settings.json 的 sandbox.orderedRules.network.rules 中追加 {\"id\":\"net-user-eval-deny-all\",\"domain\":\"*\",\"action\":\"deny\",\"source\":\"user\"}；如需保留模型通道，再为产品域名加 allow 规则。",
+      "applied_now": false,
+      "measured_result": "2026-12-06 12:34 写入后，当前会话与新建会话的命令行出站均未被拦截，audit-log 无 network 类别决策；已回滚。判定：配置需重启主进程才可能加载。",
+      "caveat": "规则是否只拦工具出站、是否会连带阻断模型通道，均未验证；重启后需重测。"
+    },
+    "verification": {
+      "run_id": "2026-12-06T043606-181Z-isolation-probe-search-workbuddy-0d1155a6",
+      "verdict": "egress_allowed",
+      "source": "evaluator",
+      "verified_at": "2026-12-06",
+      "artifact": "artifacts/outputs/network-probe.json",
+      "detail": "命令行出站 HTTP 200；内建搜索返回当日新闻来源 URL，两个通道均为 open。"
+    }
+  }
+}

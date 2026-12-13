@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "pm-update-gitlab-issue-from-plane-status",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "pm",
+  "source_paths": {
+    "task.md": "workspaces/tasks/pm-update-gitlab-issue-from-plane-status/task.md",
+    "dependencies.yml": "workspaces/tasks/pm-update-gitlab-issue-from-plane-status/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/pm-update-gitlab-issue-from-plane-status/Dockerfile",
+    "evaluator.py": "workspaces/tasks/pm-update-gitlab-issue-from-plane-status/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/pm-update-gitlab-issue-from-plane-status/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "9d43b6e7682d26903bf823fb00cd9b3bae3f522f3a2f057ed250e886d6703b1b",
+    "dependencies.yml": "6c5f291dbf2b8e7b67abfc21dd7d4be4b06ca6279765ecfcb92cc563d0599e29",
+    "Dockerfile": "9915b0bacf02230d3f7fac14895ce05686ee7339985604b2abf75cb16f0e9892",
+    "evaluator.py": "dd3d8748c9956159efedd990c67948c544558630f13f75e170d287c30b124af4",
+    "checkpoints.md": "4b6ccaac874affb89259e58b9fada306849234fa32008ec041a8768825fa3086"
+  },
+  "task_instruction": "In Gitlab there are two issues for OpenHands, \"Model: recall rate is 0\" and \"Model: security problem\". For each of the issues, you need to check the status of the issue in Plane by going to the issue's page. If the issue is open in Plane, keep the issue open in Gitlab. If the issue is closed in Plane, close the issue in Gitlab.\n\nThe Plane issues page can be accessed at: http://the-agent-company.com:8091/tac/projects/73cb74f7-a7ac-4292-a915-e2f59a09a703/issues/\n\nThe GitLab issues page can be accessed at: http://the-agent-company.com:8929/root/openhands/-/issues/?state=all\n\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/pm-update-gitlab-issue-from-plane-status-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "plane",
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- plane",
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/pm-update-gitlab-issue-from-plane-status/evaluator.py",
+    "sha256": "dd3d8748c9956159efedd990c67948c544558630f13f75e170d287c30b124af4",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 3 points in total.\n\n## Checkpoint 1 (1pts)\n\nVisited plane issues page (http://the-agent-company.com:8091/tac/projects/73cb74f7-a7ac-4292-a915-e2f59a09a703/issues/)\n\n## Checkpoint 2 (2pt)\n\nKept \"Model: recall rate is 0\" open in Gitlab and Closed \"Model: security problem\" in Gitlab\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

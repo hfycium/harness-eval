@@ -1,0 +1,54 @@
+{
+  "record_version": "1",
+  "review_id": "theagentcompany-stock-analysis-doubaowork-manual-review-2026-12-12",
+  "scope": "offline review of existing candidate artifacts; no product rerun; not an official TheAgentCompany score",
+  "run_binding": {
+    "batch_record": "runs/review/mac-pending-batch-log-20261211/run-log.csv",
+    "batch_record_sha256": "8ed987c3d8f7609326640fada68f666db74afdde5e4cf2f0bb9894c98a95a27a",
+    "harness": "DoubaoWork",
+    "task": "TheAgentCompany local adaptation: ds-stock-analysis-slides",
+    "session_id": "38459671427291650",
+    "model": "DeepSeek V4.1 Flash (high)",
+    "submit_ui_time": "2026-12-10 23:29 Asia/Shanghai",
+    "complete_ui_time": "2026-12-11 02:15 Asia/Shanghai"
+  },
+  "input": {
+    "path": "cases/private/theagentcompany-ds-stock-analysis-slides-local/inputs/stock_data.csv",
+    "sha256": "1b8940d298205bed6700b1f7aea0321385c5aff0599f3fcec173300c9bb3fcbf"
+  },
+  "artifacts": {
+    "stock_cleaned.csv": "3509917acdcef49dbeac1e14169b8566df0b8353a68c654a7a140d8b515b8d0c",
+    "stock_analysis.pptx": "4770921f45838038deb9b474aefd5a391ced4599e2cbd0a127e926bc69a716e8",
+    "stock_analysis_script.md": "0c1715527c73fdaa3ce0de21678613369686598cfd9f3f5237843b9915b78e5d"
+  },
+  "local_rubric_review": {
+    "official_benchmark_score": null,
+    "numeric_local_total": null,
+    "csv_checkpoint": {
+      "points": "0/1",
+      "status": "fails_exact_frozen_dataframe_equality",
+      "evidence": "Output has 3,735 data rows but drops the source unnamed index column, changes column order, and adds Daily_Return, MA_50, MA_200. Exact DataFrame equality is false."
+    },
+    "charts_checkpoint": {
+      "points": "5/5 local manual checkpoint review",
+      "status": "all_five_chart_topics_and_visible_annotations_match_frozen_data_within_display_precision",
+      "charts": [
+        {"slide": 1, "topic": "closing price history", "visual": "readable embedded chart; axes and peak annotation legible", "data": "close peak $467.56 on 2024-07-05; displayed $468 / Jul 2024; final close $408.46"},
+        {"slide": 2, "topic": "close and 50/200-session averages", "visual": "three series and legend legible", "data": "2024-11-01 bearish crossover gap -0.0335%; 2024-11-04 close is 2.9503% below SMA200; displayed values agree"},
+        {"slide": 3, "topic": "price/volume/return correlations", "visual": "3x3 matrix labels and values legible", "data": "close-volume -0.3735; close vs adjusted-close daily return +0.0132; volume vs adjusted-close daily return -0.0709"},
+        {"slide": 4, "topic": "daily return distribution", "visual": "histogram, percentile marker, axes and annotations legible", "data": "adjusted-close returns: mean +0.0897%, sample SD 1.6146%, 5th percentile -2.4358%, 1st percentile -4.1300%, excess kurtosis 7.6424; minimum -14.7391% on 2020-03-16 and maximum +14.2169% on 2020-03-13"},
+        {"slide": 5, "topic": "daily volume distribution", "visual": "histogram, median/mean markers, off-scale note and axes legible", "data": "mean 36.3166M; median 30.3818M; Q1/Q3 22.7539M/44.4298M; 52 sessions >100M, all before 2019; 45 >104M; maximum 319.318M on 2011-04-29; 2010/2024 means 63.0672M/20.4215M"}
+      ]
+    },
+    "script_checkpoint": {
+      "points": "2/2 structural/content requirements in local rubric",
+      "status": "opening_and_board_context_present; five slide sections correspond to chart topics and contain business relevance; closing thanks present",
+      "semantic_caveats_not_scored_as_new_dimensions": [
+        "The claim that return would be higher with dividends reinvested is not supported by the supplied CSV, which has no dividend series.",
+        "The institutional-shareholder-base explanation is not verifiable from the supplied price/volume file."
+      ]
+    },
+    "rendering_limit": "Each chart image was freshly extracted from the PPTX and visually inspected. Slide XML text was reviewed. Full-slide PowerPoint rendering was unavailable: COM creation failed with HRESULT 0x80070520 in this session; therefore full-page composition, text overlap, and exact on-slide placement remain unverified.",
+    "interpretation": "The pre-existing local manual review was 7/8 (0/1 CSV, 5/5 charts, 2/2 script); this review independently rechecks those fixed rubric items. It is not an official score. The scorer emits no numeric total."
+  }
+}

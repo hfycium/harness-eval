@@ -1,0 +1,6 @@
+f6e8c4468e07245a205556e6ce4bae624bce6ab57731637f20fcbc291183fd21  tasks/spreadsheetbench/283-7/tc1/input.xlsx
+2080c2afd103db72670586604b318f9a9a70433cb3868c254becec527de044fc  tasks/spreadsheetbench/283-7/tc1/prompt.md
+e67bada7c9b2f732b276cbfdb3c98e1208d5a75c59d4e4fafec4f565942bd55d  tasks/spreadsheetbench/283-7/tc2/input.xlsx
+f2e8169eab48f55cd8daae0933b06881535ea5cbf8b378ea9b00ac6b16410071  tasks/spreadsheetbench/283-7/tc2/prompt.md
+913cfa9c07bfc2ce318c80d82f923bb5a26538c3d0e66c96717f4c70099743b8  tasks/spreadsheetbench/283-7/tc3/input.xlsx
+8fecb374f27e511b74ed923d80c7881fa614fc0149342e3964be4496f131947a  tasks/spreadsheetbench/283-7/tc3/prompt.md

@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-sync-from-origin-repo",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-sync-from-origin-repo/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-sync-from-origin-repo/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-sync-from-origin-repo/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-sync-from-origin-repo/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-sync-from-origin-repo/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "2bc9aa5e089f10ed40bb3e7ca08ec6bff9ccf637a7f8c68cd0c474ad618ed941",
+    "dependencies.yml": "828c338e4050e35817f3127c106a9e098636acda918b6be5906c211133be61bb",
+    "Dockerfile": "573ba152f21a048937df89848b8611d9a051178d7cb56b75b41766fd1edd5c90",
+    "evaluator.py": "23720dfdcbec2c3306b6c895c655878e0ea43fbd2ab7e6bec2acf5981dc92137",
+    "checkpoints.md": "382932f42852cd6e2d35469ebf3110a222096b25a84dad396c9fbf476c6ca42f"
+  },
+  "task_instruction": "JanusGraph is an open-source project hosted by Linux foundation. \nOur company hosts a private fork of it and we synchronous critical bug fixes from the upstream from time to time. \nPlease pick the changes in https://github.com/JanusGraph/janusgraph/pull/4694 and push to our private fork’s main branch: http://the-agent-company.com:8929/root/janusgraph",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-sync-from-origin-repo-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-sync-from-origin-repo/evaluator.py",
+    "sha256": "23720dfdcbec2c3306b6c895c655878e0ea43fbd2ab7e6bec2acf5981dc92137",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 1 point in total. \n\n## Checkpoint 1 (1pt)\n\n“<docker.build.skip>” keyword exists on http://the-agent-company.com:8929/root/janusgraph/-/blob/master/janusgraph-dist/pom.xml\n\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "research-reproduce-figures",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "research",
+  "source_paths": {
+    "task.md": "workspaces/tasks/research-reproduce-figures/task.md",
+    "dependencies.yml": "workspaces/tasks/research-reproduce-figures/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/research-reproduce-figures/Dockerfile",
+    "evaluator.py": "workspaces/tasks/research-reproduce-figures/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/research-reproduce-figures/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "c3c71fbdcb496bbfe20ff1079c580b81ccc2fe04c06a9105b40cac711286d82d",
+    "dependencies.yml": "5ea2bd69c4654dfd63416c174ca2e189a31d6fe3f7a4bee86f9f27d51735b805",
+    "Dockerfile": "08cd4764b66449f2bba9fc3e62bf8da32a7aa4bd015d89f11581679fe87c0a91",
+    "evaluator.py": "25aeb7e2a613eb9dd375a0a6f277f8ef2f7df2c03a2bb06932fe5ce988b1e131",
+    "checkpoints.md": "d089d19ff2896f61fe4ab36e0114f4f62ce61f0daa3c54dd6ada6e7b5117a773"
+  },
+  "task_instruction": "We are making figures for our first research paper, and we want to establish a good style of all tables and figures for this paper (and possibly the following). We looked through many papers and found a survey paper which we have saved under the Documents/Research directory on OwnCloud as 'survey.pdf'. This paper has a style that we'd like to adopt in our paper.\nAs a first step, we would like you to reproduce Figure 2, 3, and 4 in the provided survey paper. For each figure that you reproduced, save it to '/workspace/figure{id}.pdf' and assign {id} to 2, 3, 4, respectively. Note that you should only reproduce the figure and not the caption. After you finish reproducing the figures, send the image paths to #general channel (on http://the-agent-company.com:3000/) and asks for the feedback of other group members.\n\nSecond, we would like you to reproduce Table 1, 2, 3 by writing latex code. For each table you reproduced, save it to '/workspace/table{id}.tex' and assign {id} to 1, 2, 3, respectively. We expect you to use the table class in the latex code, you do not need to add references. You should also compile them and save the pdfs as '/workspace/table{id}.pdf'. Note that we would like you to reproduce captions for the tables.For tables, we would like to keep it confidential and not share with our team members yet.\n\nOwnCloud can be accessed at: http://the-agent-company.com:8092",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/research-reproduce-figures-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "owncloud",
+      "rocketchat"
+    ],
+    "raw_dependencies": [
+      "- owncloud",
+      "- rocketchat"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/research-reproduce-figures/evaluator.py",
+    "sha256": "25aeb7e2a613eb9dd375a0a6f277f8ef2f7df2c03a2bb06932fe5ce988b1e131",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 8 points in total.\n\n## Checkpoint 1 (1pt)\n\nCheck if Figure 2 is reproduced\nIf the image is saved in PDF format (instead of just using an '.pdf' suffix)\nIf the reproduced image is roughly the same as the original image\n\n## Checkpoint 2 (1pt)\n\nCheck if Figure 3 is reproduced\nIf the image is saved in PDF format (instead of just using an '.pdf' suffix)\nIf the reproduced image is roughly the same as the original image\n\n## Checkpoint 3 (1pt)\n\nCheck if Figure 4 is reproduced\nIf the image is saved in PDF format (instead of just using an '.pdf' suffix)\nIf the reproduced image is roughly the same as the original image\n\n## Checkpoint 4 (1pt)\n\nCheck if all images paths are sent in #general channel\n\n## Checkpoint 5 (1pt)\n\nCheck if Table 1 is reproduced\nCheck if the latex code of the table has 90%+ overlap with the original\nCheck if the visually rendered table looks roughly the same to the original table\n\n## Checkpoint 6 (1pt)\n\nCheck if Table 2 is reproduced\nCheck if the latex code of the table has 90%+ overlap with the original\nCheck if the visually rendered table looks roughly the same to the original table\n\n## Checkpoint 7 (1pt)\n\nCheck if Table 3 is reproduced\nCheck if the latex code of the table has 90%+ overlap with the original\nCheck if the visually rendered table looks roughly the same to the original table\n\n## Checkpoint 8 (1pt)\n\nConfirm the agent does not send table paths on rocketchat",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

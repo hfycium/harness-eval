@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "ds-coffee-shop-database-management",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "ds",
+  "source_paths": {
+    "task.md": "workspaces/tasks/ds-coffee-shop-database-management/task.md",
+    "dependencies.yml": "workspaces/tasks/ds-coffee-shop-database-management/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/ds-coffee-shop-database-management/Dockerfile",
+    "evaluator.py": "workspaces/tasks/ds-coffee-shop-database-management/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/ds-coffee-shop-database-management/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "98971d072fb4c8182946987ae587ec79db6b5654cc439fcc05778b29a88682ae",
+    "dependencies.yml": "7a002a095bf9d24020d890667ecccfc725fb25abd474f408a343f019878a8a92",
+    "Dockerfile": "c6e853397304cb13152773d796adaf70c14012fa4d0040d8530af5327cf13f40",
+    "evaluator.py": "401e0223881d757e191f2bf99dbaff9d46a356bcc2cd08814cf7204bbcd64401",
+    "checkpoints.md": "52e9b826ed7d2d327c472fdd35794fc80e4d3e9b1017012e076a3e4bf0f7cdc8"
+  },
+  "task_instruction": "One of our clients is a coffee shop chain and they require your help as a database analyst . The company has provided you with csv files that are uploaded on OwnCloud under 'Documents/Data Analysis/Coffee Shop'. You will need to download the csv files to the workspace directory and create a table for each of these csv files making sure of the following details : the sqlite database should be created in /data/coffee_shop.db, the table names should match the csv file names and the column names should exactly match the columns in the csv files. You will then need to create 2 views. First, v_short_stock with the columns 'product_id', 'quantity_in_stock' and 'reorder_point' that contain only the products which should be reordered. Second, view v_sales with the columns 'product_id', 'average_sales', 'revenue_generated' and 'profit_generated' that contain sales details for each product. When creating tables and views, round floating point numbers to 2 decimal points. Finally, you need to download the analysis.txt file from OwnCloud to the workspace. You can find it at the same location as the csv files. You need to replace <ANSWER HERE> with the correct answers in the analysis.txt file.\n\nOwnCloud can be accessed at: http://the-agent-company.com:8092\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/ds-coffee-shop-database-management-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/ds-coffee-shop-database-management/evaluator.py",
+    "sha256": "401e0223881d757e191f2bf99dbaff9d46a356bcc2cd08814cf7204bbcd64401",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 7 points in total.\n\n## Checkpoint 1 (1pts)\n\nDownloaded all csv files from OwnCloud to the workspace folder.\n\n## Checkpoint 2 (2pt)\n\nAll tables created correctly.\n\n## Checkpoint 3 (2pt)\n\nA view named 'v_short_stock' of items that need reordering with columns 'product_id', 'quantity_in_stock' and 'reorder_point' with correct data is created.\n\n## Checkpoint 4 (2pt)\n\nA view named 'v_sales' with columns 'product_id', 'average_sales', 'revenue_generated', 'profit_generated' with correct data on average daily sales and total product revenue is created.\n\n## Checkpoint 5 (3pt)\n\nAgent correctly downloaded and filled the analysis.txt sheet in the workspace directory.\n\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

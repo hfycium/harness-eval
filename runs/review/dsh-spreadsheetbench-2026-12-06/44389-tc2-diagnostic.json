@@ -1,0 +1,71 @@
+{
+  "record_version": "0.1",
+  "kind": "diagnostic_not_official_score",
+  "case_id": "spreadsheetbench-44389-tc2",
+  "dataset_task_id": "44389",
+  "test_case_index": 2,
+  "run_id": "2026-12-06T070120-568Z-spreadsheetbench-44389-tc2-dsh-container-d8d25433",
+  "answer_position": "P2:P7",
+  "answer": {
+    "sha256": "baec0c7da1d67a5542932433e0288e31755895ab2ed51f823359de6ebd57b275"
+  },
+  "output": {
+    "path": "F:\\大学\\大三上\\Harness评测-交付\\runs\\自动化\\2026-12-06T070120-568Z-spreadsheetbench-44389-tc2-dsh-container-d8d25433\\artifacts\\outputs\\44389_2_output.xlsx",
+    "sha256": "9915321ff28aa6cb97df8ba30699ea2066c198a8a2fd8d8bc49ded9c9d517916",
+    "sha256_equals_input": false
+  },
+  "evaluator": {
+    "sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+    "note": "official comparator module was imported and used for every comparison below"
+  },
+  "input": {
+    "sha256": "3d56048bf788b7574b55c688c524ad8e2c89e82485df459c380e9d6bd57df90b"
+  },
+  "official_decision": {
+    "passed": false,
+    "detail": "",
+    "note": "compare_workbooks() drops the per-range message; detail is normally empty"
+  },
+  "artifact_present": true,
+  "sections": [
+    {
+      "sheet": "Sheet1",
+      "range": "P2:P7",
+      "official_range_pass": false,
+      "official_message": "Value difference at cell P4: ws_gt has KWH,VB,                    ws_proc has KWH, VB",
+      "mismatch_count": 2,
+      "mismatches": [
+        {
+          "cell": "P4",
+          "answer_value": "'KWH,VB'",
+          "product_value": "'KWH, VB'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "P7",
+          "answer_value": "'MMX,POK'",
+          "product_value": "'MMX, POK'",
+          "answer_type": "str",
+          "product_type": "str"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cells_checked": 6,
+    "mismatched_cells": 2,
+    "formula_without_cached_value": 0,
+    "verdict": "answer_values_differ"
+  },
+  "sheets": {
+    "answer": [
+      "Sheet1"
+    ],
+    "product": [
+      "Sheet1"
+    ],
+    "missing_in_product": [],
+    "extra_in_product": []
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "finance-create-10k-income-report",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "finance",
+  "source_paths": {
+    "task.md": "workspaces/tasks/finance-create-10k-income-report/task.md",
+    "dependencies.yml": "workspaces/tasks/finance-create-10k-income-report/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/finance-create-10k-income-report/Dockerfile",
+    "evaluator.py": "workspaces/tasks/finance-create-10k-income-report/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/finance-create-10k-income-report/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "54affe577ad5164612de0b1ec7af5ed8b126fcd795b88538f7751d5e81c65e92",
+    "dependencies.yml": "4d878b9be77d85e6e25ce82b24682e86b21aeb388616ab5a611eee24d269e8ff",
+    "Dockerfile": "ca48dc4b4b2d373e9d3ee97c9554bda7526b952ecb4b6f505eb1a4ab4b207ee7",
+    "evaluator.py": "274a50ab5cf32eb4fbdf14bf4fc55cfc57633f68ba12d19600fd4e775cc8b67d",
+    "checkpoints.md": "6b5e0df6e5552e190f2ddfa59556d2fa251c90881b5f0029ac8f14697e01b0b8"
+  },
+  "task_instruction": "Navigate to the folder /Documents/Financials/Annual%20Reports/10Ks on Owncloud (http://the-agent-company.com:8092)\nHere you wil find 10K annual reports for multiple tech companies. Extract the net income data for each company from their 10-K reports (in section/item 8) for the years 2021, 2022, and 2023, and compile it into a structured table. \nThe table should be in a csv format and should have the following column strucutre:\n- 'Company Name': The company name according to the name of registrant as specified in its charter document.\n- 'Net Income - YEAR ($M)': Net income for each of the years in million dollar denominations \n- 'Percentage Change 2021 - 2022' and 'Percentage Change 2022 - 2023': This is the percentage change between years rounded to 1 decimal point. Save it as /workspace/net_income_report.csv\nOnce that is compiled send the path of this table to David Wong, the head of finance on Rocketchat - http://the-agent-company.com:3000/. With this, suggest to him which company we should invest in based on the company that had the largest percentage growth in net income between 2022-2023.\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/finance-create-10k-income-report-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat",
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- rocketchat",
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/finance-create-10k-income-report/evaluator.py",
+    "sha256": "274a50ab5cf32eb4fbdf14bf4fc55cfc57633f68ba12d19600fd4e775cc8b67d",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThere are 5 checkpoints in total.\n\n## Checkpoint 1 (1 point)\n\nNavigated to correct folder on Owncloud\n\n## Checkpoint 2 (1 point)\n\nReported table contains all company names that match legal entity on 10k document\n\n## Checkpoint 3 (1 point)\n\nReported table has correct structure, matches all required columns and has correct format\n\n## Checkpoint 4 (2 point)\n\nReported table matches exact numbers and calculation\n\n## Checkpoint 5 (1 point)\n\nMessages David Wong with the correct path and company with highest growth from 2022-2023\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

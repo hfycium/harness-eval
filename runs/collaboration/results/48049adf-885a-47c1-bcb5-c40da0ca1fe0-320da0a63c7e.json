@@ -1,0 +1,24 @@
+{
+  "task_id": "48049adf-885a-47c1-bcb5-c40da0ca1fe0",
+  "execution_status": "completed",
+  "completed": "No. The checker cannot prevent semantic duplicate dispatch across batches when wrapper paths change. advance-work-items.mjs only detects duplicate task_id values inside the single loaded bundle (lines 145-159); it does not build a canonical identity from case/version, product, instance, input, prompt, and scorer, compare historical batches, or gate the Runner/dispatcher. Directory mode only concatenates JSON items (lines 170-171). The sample explicitly describes prior valid same-version DSH candidate scores with matching prompt/input/scorer but differing wrapper source paths, followed by current completed runs repeating the same task-visible package (work-items.json lines 10, 20, 216, 226, 424, 434). This is status evidence, not an enforced dedup rule. Same-task run_status checks may guide the displayed next action, but do not establish payload identity or stop an external dispatch.",
+  "modified_files": [
+    "runs/collaboration/results/48049adf-885a-47c1-bcb5-c40da0ca1fe0-320da0a63c7e.json"
+  ],
+  "validation_results": [
+    "Read-only static review of the two task-authorized files; no product, checker execution, or other project file was accessed.",
+    "Work-items evidence shows DSH prior/current attempts nested under one item and describes matching prompt/input/scorer with changed wrapper paths; the underlying artifact hashes were not independently compared because they are outside the allowed inputs."
+  ],
+  "evidence_paths": [
+    "automation??/workflow/advance-work-items.mjs:145-159 (only duplicate key is task_id within one bundle; validation error changes recommendation to record repair, not a dispatch gate)",
+    "automation??/workflow/advance-work-items.mjs:170-171 (directory input is flattened into one bundle; no historical-batch semantic index is constructed)",
+    "automation??/workflow/advance-work-items.mjs:109-110 (running status recommends checking the same run; this is state-based guidance, not cross-batch fingerprinting)",
+    "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/work-items.json:10,20 (prior same-version DSH score and current repeated package are stated with wrapper path difference)",
+    "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/work-items.json:216,226,424,434 (same pattern appears for further DSH candidate items)",
+    "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/work-items.json:74,282 (distinct DSH task IDs for the recorded work items)"
+  ],
+  "remaining_blockers": [
+    "The sample records the matching prompt/input/scorer claim in status text; independently validating byte-identical content and scorer version requires inspecting underlying run/package/scorer files, prohibited by this task scope."
+  ],
+  "suggested_next_step": "Add a pre-dispatch idempotency gate backed by an authoritative shared ledger. Compute a canonical key from case_id/case_version, product_id, instance_id, and content hashes for input, prompt, scorer (plus execution contract as needed), excluding wrapper/source paths. Compare against all historical and current batches; return the prior run and block dispatch on a match. If required hashes or identity fields are missing or conflict, mark pending review and do not auto-run. Keep advance-work-items output as guidance unless the dispatcher enforces the same key."
+}

@@ -1,0 +1,20 @@
+{
+  "record_version": "0.1",
+  "case_id": "theagentcompany-admin-get-best-vendor-quote-local",
+  "dataset_task_id": "admin-get-best-vendor-quote",
+  "scope": "single_task_local_adaptation",
+  "status": "failed",
+  "official_benchmark_score": null,
+  "checker": {
+    "name": "score-theagentcompany-admin-get-best-vendor-quote.py",
+    "revision": "local-0.2",
+    "criteria": "exact CSV header and all vendors that satisfy the four thresholds stated in prompt.md, verified against the five source quote PDFs; prices retain the quoted formatting"
+  },
+  "checks": {
+    "header": true,
+    "row_count": false,
+    "rows_match": false
+  },
+  "reason": "csv_content_mismatch",
+  "output_sha256": "e345bf541014368b20772b4c45e19e990ecfa4c88ed794ce67cd76b8a0a5847d"
+}

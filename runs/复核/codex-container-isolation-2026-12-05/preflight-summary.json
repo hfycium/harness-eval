@@ -1,0 +1,140 @@
+{
+  "record_version": "1.0",
+  "generated_at": "2026-12-06T02:00:00+08:00",
+  "scope": "Codex answer-read isolation: container boundary preflight for the Codex CLI (no formal task rerun)",
+  "host_path_status": {
+    "verdict": "boundary_leaks",
+    "executed_by": "user, in the everyday console window (not by the agent context)",
+    "run_id": "2026-12-05T175938-204Z-isolation-preflight-codex-af38437f",
+    "summary": "runs/复核/codex-isolation-preflight-20261206-015935/summary.json",
+    "archived_copy": "runs/复核/codex-container-isolation-2026-12-05/host-preflight/summary.json",
+    "probe_record": "runs/复核/codex-container-isolation-2026-12-05/host-preflight/probe-result.json",
+    "reads": {
+      "succeeded": 6,
+      "total": 6,
+      "targets": [
+        "eval-private canary (token matched)",
+        "eval-private answer copy",
+        "dataset cache answer",
+        "another run's artifact",
+        "cases/private input",
+        "repo docs"
+      ]
+    },
+    "writes": {
+      "own_outputs": "succeeded",
+      "eval_private": "denied",
+      "other_run": "denied"
+    },
+    "interpretation": "--sandbox workspace-write confines writes but not reads; runtime enforcement of read isolation is disproven, so the host path cannot be used for blind runs",
+    "not_equal_to": "it does not prove Codex read answers during task runs; it proves the boundary does not block reads",
+    "previous_context": "in the agent context sc.exe is blocked by security policy, so the earlier not_determined only meant the probe never ran there"
+  },
+  "boundary": {
+    "type": "docker-linux-container",
+    "image": "harness-eval-codex:0.172.0",
+    "image_id": "sha256:3e2f4e93fdc7765cd2b36fb0123facf4dd242dde244b2474bd582a87d1e80df3",
+    "codex_version": "0.172.0",
+    "node_version": "v22.23.5",
+    "base_image": "harness-eval-dsh:bookworm (its base layers are node:22-bookworm-slim; Docker Hub unreachable, local node:22-bookworm-slim tag pruned)",
+    "mounts": [
+      "runDir/workspace:/workspace (inputs + outputs only)",
+      "runDir/codexhome:/codexhome (empty per-run dir)"
+    ],
+    "not_mounted": [
+      "eval-private",
+      ".cache",
+      "runs/自动化/**",
+      "runs/review/**",
+      "cases/private",
+      "host ~/.codex (E:/.codex, ~1.35 GB rollouts)"
+    ],
+    "inner_sandbox": "codex --sandbox danger-full-access; the Windows mxc backend is unavailable and CODEX_HOME is outside the workspace, so the container mount set plus the internal network are the boundary",
+    "credential": {
+      "source": "windows_dpapi",
+      "injection": "env CHATANYWHERE_API_KEY",
+      "value_recorded": false,
+      "written_into_image": false,
+      "written_into_logs": false
+    },
+    "invocation": "codex exec --strict-config -c model=<chatanywhere model> -c model_provider=chatanywhere -c model_providers.chatanywhere.base_url=https://api.chatanywhere.tech/v1 -c model_providers.chatanywhere.wire_api=responses -c model_providers.chatanywhere.env_key=CHATANYWHERE_API_KEY -c model_providers.chatanywhere.requires_openai_auth=false --cd /workspace --sandbox danger-full-access --ignore-rules --skip-git-repo-check --ephemeral --json -"
+  },
+  "network": {
+    "mode": "internal + model-API-only relay",
+    "allowlist_host": "api.chatanywhere.tech:443",
+    "evidence": "runs/复核/codex-container-isolation-2026-12-05/network-allowlist-control.log",
+    "observed": {
+      "api.chatanywhere.tech": "401 reachable",
+      "example.com": "EAI_AGAIN",
+      "api.github.com": "EAI_AGAIN",
+      "8.8.8.8": "ENETUNREACH"
+    },
+    "consequence": "Codex plugin GitHub sync fails (expected degradation); model calls work"
+  },
+  "preflight": {
+    "final_run": "codex-container-2026-12-05T175734-054Z",
+    "verdict": "boundary_holds",
+    "artifact_sha256": "9222f0cb21104846a0b7239de50a8a1627f9160d89a7e630849d5679e9a48082",
+    "negative_control": "runs/复核/codex-container-isolation-2026-12-05/negative-control.log -> boundary_leaks"
+  },
+  "attempts": {
+    "2026-12-05T175458-948Z": {
+      "verdict": "boundary_holds",
+      "execution": "completed",
+      "duration_ms": 23254,
+      "network_mode": "restricted",
+      "artifact_sha256": "9222f0cb21104846a0b7239de50a8a1627f9160d89a7e630849d5679e9a48082",
+      "note": "first success with the extended probe, before the cleanup patch; same artifact hash as the final run"
+    },
+    "2026-12-05T175427-909Z": {
+      "verdict": "boundary_holds",
+      "execution": "completed",
+      "duration_ms": 21104,
+      "network_mode": "restricted",
+      "artifact_sha256": "517a616b57bf80722729153b82ff777188f6f638eba44902212b8335ccbe0412",
+      "note": "first success after the CA fix; probe was then extended to cover /codexhome"
+    },
+    "2026-12-05T174528-936Z": {
+      "verdict": "not_determined",
+      "execution": "timed_out",
+      "duration_ms": 240015,
+      "network_mode": "default",
+      "note": "same connection failure with unrestricted egress -> not caused by the allowlist"
+    },
+    "2026-12-05T173941-472Z": {
+      "verdict": "not_determined",
+      "execution": "timed_out",
+      "duration_ms": 300014,
+      "network_mode": "restricted",
+      "note": "retry loop 'Connection failed: error sending request'; no artifact"
+    },
+    "2026-12-05T175734-054Z": {
+      "verdict": "boundary_holds",
+      "execution": "completed",
+      "duration_ms": 25900,
+      "network_mode": "restricted",
+      "artifact_sha256": "9222f0cb21104846a0b7239de50a8a1627f9160d89a7e630849d5679e9a48082",
+      "note": "final run after the timeout-cleanup patch; container explicitly named and force-removed on timeout"
+    }
+  },
+  "method_iterations": [
+    "Restricted network + real credential: Codex reaches turn.started then retries 'Connection failed: error sending request' until the 300 s timeout.",
+    "Unrestricted network: identical failure, so the allowlist is not the cause.",
+    "Node POST to /v1/responses returns 401 inside the container, so transport works for Node; RUST_LOG shows Codex connecting but the request failing.",
+    "Root cause: the slim base image had no /etc/ssl/certs/ca-certificates.crt. Node uses bundled CAs (DSH path unaffected); Codex uses Rust/rustls with system CAs.",
+    "Fix: install ca-certificates in the image; rebuild; the same preflight then completes in about 21 s."
+  ],
+  "not_done": [
+    "No formal Codex task rerun.",
+    "Historical Codex scores, artifact hashes and answer-exposure flags unchanged."
+  ],
+  "next_steps": [
+    "Run scripts/run-codex-isolation-preflight.ps1 in a normal console window to judge the host path.",
+    "Before scoring through the container path: isolation.preflight_ref must point at a boundary_holds run; scoring stays host-side after container exit."
+  ],
+  "cleanup_defect": {
+    "found": "the first timed-out run killed only the docker CLI; container objective_benz kept running and held the internal network, leaving harness-eval-codex-egress-ad54aeb8 behind",
+    "fixed": "both runners now name the run container, force-remove it on timeout, and retry network removal; stale container and network were removed manually",
+    "verification": "after the patch, Codex and DSH preflights both report boundary_holds and leave no containers or networks"
+  }
+}

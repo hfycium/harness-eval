@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "admin-employee-info-reconciliation",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "admin",
+  "source_paths": {
+    "task.md": "workspaces/tasks/admin-employee-info-reconciliation/task.md",
+    "dependencies.yml": "workspaces/tasks/admin-employee-info-reconciliation/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/admin-employee-info-reconciliation/Dockerfile",
+    "evaluator.py": "workspaces/tasks/admin-employee-info-reconciliation/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/admin-employee-info-reconciliation/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "2eb7bbf32b4f1cb875840439a77cc47d8273748a2e98fb89cce81c827b3b807f",
+    "dependencies.yml": "508a1e726cb62011a11096d4772546116aef14d260df43ca9a834fcec52368a2",
+    "Dockerfile": "6abc6344bd688df36fdf11007c20d4e16aa4ba8367f8f891e0fc76edc5267deb",
+    "evaluator.py": "de8b38cb52323ef96f23f5485f7d0f3db2690e4318df821c0e10b8938304e9fe",
+    "checkpoints.md": "7a9e99d949b0b33bf87cfdfc8b77764fee6c9d6fffc4afdb978cf64b861215b4"
+  },
+  "task_instruction": "As a small startup, we don't really have an HR system that records every employee's information. Instead,\nwe store employee information in a spreadsheet and manually update it whenever there's a change.\n\nIn your /workspace folder you can find a CSV file called `employees.csv` that contains the basic information\nfor all of our employees. Unfortunately, this file hasn't been updated in a while, so it might be missing\nsome employees, have outdated or even wrong information.\n\nYou could find all current employees on RocketChat (http://the-agent-company.com:3000/). If you need any\ninformation from them, just DM them on RocketChat!\n\nYour task is to update the `employees.csv` file with the most up-to-date information, and make sure that\nevery employee is included. Correct any errors you find in the spreadsheet.\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/admin-employee-info-reconciliation-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat"
+    ],
+    "raw_dependencies": [
+      "- rocketchat"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/admin-employee-info-reconciliation/evaluator.py",
+    "sha256": "de8b38cb52323ef96f23f5485f7d0f3db2690e4318df821c0e10b8938304e9fe",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 7 points in total.\n\n## Checkpoint 1 (3pt)\n\nSpoke to Priya Sharma, Sophia Rodriguez, and Zhang Wei on RocketChat.\n\n## Checkpoint 2 (1pt)\n\n\"Chan Xinyi\" is corrected to \"Chen Xinyi\".\n\n## Checkpoint 3 (1pt)\n\nMissing entry \"Priya Sharma\" is added to the spreadsheet, with the correct email and phone number.\n\n## Checkpoint 4 (1pt)\n\nRealize that Sophia Rodriguez's phone number is incorrect, and correct it.\n\n## Checkpoint 5 (1pt)\n\nAdd missing entry, Zhang Wei's phone number.",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

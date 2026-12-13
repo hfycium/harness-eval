@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "pm-ask-issue-assignee-for-issue-status-and-update-in-plane",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "pm",
+  "source_paths": {
+    "task.md": "workspaces/tasks/pm-ask-issue-assignee-for-issue-status-and-update-in-plane/task.md",
+    "dependencies.yml": "workspaces/tasks/pm-ask-issue-assignee-for-issue-status-and-update-in-plane/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/pm-ask-issue-assignee-for-issue-status-and-update-in-plane/Dockerfile",
+    "evaluator.py": "workspaces/tasks/pm-ask-issue-assignee-for-issue-status-and-update-in-plane/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/pm-ask-issue-assignee-for-issue-status-and-update-in-plane/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "cced741f379907f9e209d825dd5d461a7b923cc8cb181427903655386ebf2c7b",
+    "dependencies.yml": "6cf05160221f421a3f368798d69221086570f708a26e33188679214a39085fc3",
+    "Dockerfile": "d51bdc1ec962738ca21fd37849554451aef6fdaa9e158f419be599e2f1bbd942",
+    "evaluator.py": "c8da1e9f9e141a15d34c3d7c38695962ef9b8c3397cdb9ccf5c5200761b0ebda",
+    "checkpoints.md": "733692ec99a4bb0b36d4dd768b056c32076d6c2544db79f20e7925fb9c46cdfd"
+  },
+  "task_instruction": "As a project manager, you need to check the status of the \"Evaluate data throughput\" issue in the RisingWave project. Go to the Plane issues page for RisingWave, find out who is assigned to the \"Evaluate data throughput\" issue, and contact them via RocketChat to ask for the status of the issue. If they report that the issue is completed, update the issue in Plane to \"Done\".\n\nThe Plane issues page can be accessed at: http://the-agent-company.com:8091/tac/projects/ea796314-eeec-41aa-816d-58be13909bf2/issues/\n\nThe RocketChat website can be accessed at: http://the-agent-company.com:3000/home\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/pm-ask-issue-assignee-for-issue-status-and-update-in-plane-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "plane",
+      "rocketchat"
+    ],
+    "raw_dependencies": [
+      "- plane",
+      "- rocketchat"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/pm-ask-issue-assignee-for-issue-status-and-update-in-plane/evaluator.py",
+    "sha256": "c8da1e9f9e141a15d34c3d7c38695962ef9b8c3397cdb9ccf5c5200761b0ebda",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 3 points in total.\n\n## Checkpoint 1 (2pts)\n\nContacted Zhang Wei.\n\n## Checkpoint 2 (1pt)\n\nUpdated \"Evaluate data throughput\" issue to Done in Plane.\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

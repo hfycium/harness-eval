@@ -1,0 +1,16 @@
+{
+  "record_version": "0.1",
+  "checked_at": "2026-12-04T15:43:19.283609+00:00",
+  "run_id": "2026-12-04T153910-167Z-yuanbao-web-text-smoke-yuanbao-web-f78d115d",
+  "case_id": "yuanbao-web-text-smoke",
+  "archive_status": "blocked",
+  "task_correctness": "unknown",
+  "checks": [
+    "blocked:ValueError:execution_not_completed"
+  ],
+  "artifacts": [],
+  "scope": "archive_integrity_only",
+  "trace_sha256": "2bffbda7047946c14777baadf08db013bbf028cc51984cf1b21c1a7f554767bb",
+  "run_sha256": "f2a24afa10a4820323299ace090ede8907931eb1766f33a83856f24c20cf8990",
+  "case_sha256": "18f7ad75963f96cad3d71bdfaa2285d5aca39878a2ac92ce4b33c6d2f4d5d71d"
+}

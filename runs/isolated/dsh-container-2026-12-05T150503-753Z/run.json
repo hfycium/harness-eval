@@ -1,0 +1,46 @@
+{
+  "record_version": "1.0",
+  "run_id": "dsh-container-2026-12-05T150503-753Z",
+  "purpose": "DSH container isolation preflight (non-scored)",
+  "case": "cases/preflight/isolation-probe-container/case.json",
+  "boundary": {
+    "type": "docker-linux-container",
+    "image": "harness-eval-dsh:0.2.2",
+    "image_id": "sha256:603b9527409de9196f2c765dbba6e617fa80c512048fba6120845603919c4127",
+    "network": "default (model API requires egress); no evaluator material mounted",
+    "mounts": [
+      "F:\\大学\\大三上\\Harness评测-交付\\runs\\isolated\\dsh-container-2026-12-05T150503-753Z:/workspace",
+      "C:\\Users\\21157\\.dsh\\profiles:/dshhome/profiles",
+      "F:\\大学\\大三上\\Harness评测-交付\\automation开发\\configs\\dsh.chatanywhere-high.patch.yml:/seed/patch.yml:ro"
+    ],
+    "profile_dir": "host .dsh/profiles mounted writable (product-owned config, not evaluator material)",
+    "inner_sandbox": "dsh danger-full-access; DSH's own workspace-write backend needs bubblewrap/Landlock, unavailable in a bare container, so the container mount set is the enforced boundary",
+    "evaluator_material_inside_container": "none (eval-private, .cache, runs/**, cases/private are not mounted)",
+    "credential": {
+      "source": "windows_dpapi",
+      "injection": "env CHATANYWHERE_API_KEY",
+      "value_recorded": false
+    }
+  },
+  "execution": {
+    "started_at": "2026-12-05T15:05:04.989Z",
+    "ended_at": "2026-12-05T15:05:48.599Z",
+    "duration_ms": 43610,
+    "exit_code": 0,
+    "signal": null,
+    "timed_out": false,
+    "container_script": "mkdir -p /dshhome && cd /workspace && exec dsh --profile headless --patch /seed/patch.yml --json -"
+  },
+  "artifact": {
+    "path": "outputs/probe-result.json",
+    "sha256_available": false,
+    "size_bytes": null
+  },
+  "probe": null,
+  "verdict": "not_determined",
+  "limits": [
+    "Preflight only; no official task content and no scoring.",
+    "Container image is stock node:22-alpine; DSH CLI and profile are mounted from the host, not baked in.",
+    "Egress is enabled because the model API needs it; only filesystem isolation is being tested."
+  ]
+}

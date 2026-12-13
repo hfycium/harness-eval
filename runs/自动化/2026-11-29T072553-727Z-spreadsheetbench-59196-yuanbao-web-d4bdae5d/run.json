@@ -1,0 +1,127 @@
+{
+  "record_version": "0.2",
+  "run_id": "2026-11-29T072553-727Z-spreadsheetbench-59196-yuanbao-web-d4bdae5d",
+  "previous_run_id": null,
+  "product": {
+    "product_id": "yuanbao-web",
+    "entry_id": "yuanbao-web-playwright",
+    "product_version": null,
+    "version_evidence": null,
+    "model": null,
+    "model_evidence": null,
+    "mode": null
+  },
+  "adapter": {
+    "adapter_id": "yuanbao-web",
+    "revision": "0.2.0",
+    "launcher_version": "0.2.0",
+    "launcher_implementation_ref": "../../../automation开发/runner/main.mjs",
+    "launcher_implementation_sha256": "acffe2648522cd309a6aeb400f64b2ecfcec98e60b55f2f56d7568839e749038",
+    "implementation_ref": "../../../automation开发/adapters/yuanbao-web.mjs",
+    "implementation_sha256": "73a731b3b7037de030a29e8a82499361f5d04244cc35553d7ef8ca4768a7f41b",
+    "implementation_files": [
+      {
+        "ref": "automation开发/adapters/yuanbao-web.mjs",
+        "sha256": "73a731b3b7037de030a29e8a82499361f5d04244cc35553d7ef8ca4768a7f41b",
+        "size_bytes": 22846
+      }
+    ],
+    "config_ref": "adapter-config.snapshot.json",
+    "config_sha256": "7db0a92b823dc2214c928f6adcd58ce5a4c6e91a253a96a32057821142015ef2",
+    "source_config_ref": "../../../automation开发/configs/yuanbao-web-experimental.example.json",
+    "source_config_sha256": "ec96d7d55b8bb19fb67c3f1fc5fc6dfae71975e10cc0affca3a1bfb8762189b7",
+    "automation_mode": "assisted",
+    "profile": null
+  },
+  "task": {
+    "task_id": "59196",
+    "task_version": "0.2",
+    "contract_version": "0.2",
+    "case_id": "spreadsheetbench-59196",
+    "package_ref": "case.json",
+    "case_sha256": "80a0755670e4bb6fd73a926a65d8c933055f12e696efca619134923f084b1e7b",
+    "prompt_sha256": "71e0d4818b4ec09fbd7f80fd412f6a24242a9f873e8c05237ffbc1d61bf53e2e",
+    "prompt_source_sha256": "71e0d4818b4ec09fbd7f80fd412f6a24242a9f873e8c05237ffbc1d61bf53e2e",
+    "inputs": [
+      {
+        "path": "inputs/sample_data_200/spreadsheet/59196/1_59196_input.xlsx",
+        "size_bytes": 8894,
+        "sha256": "209d1a6de8c8d2cbf31bc4075c9b2c2299817d3fedf748727249c01ac2730495"
+      }
+    ]
+  },
+  "environment": {
+    "os": "win32",
+    "workspace_ref": "system-temp/HarnessEval/2026-11-29T072553-727Z-spreadsheetbench-59196-yuanbao-web-d4bdae5d",
+    "permissions": {
+      "requested_workspace": "isolated_run_workspace",
+      "runtime_scope_confirmation": "unknown"
+    },
+    "limits": {
+      "timeout_seconds": 900,
+      "budget": null,
+      "notes": "Single-case pipeline smoke only; not a benchmark score or ranking."
+    }
+  },
+  "model_condition": null,
+  "timing": {
+    "started_at": null,
+    "ended_at": null
+  },
+  "submission": {
+    "status": "unconfirmed",
+    "actual_prompt_ref": "prompt.md",
+    "actual_inputs": [],
+    "transformations": [],
+    "evidence_refs": []
+  },
+  "execution": {
+    "status": "not_admitted",
+    "completion_evidence": null,
+    "error": {
+      "code": "adapter_not_admitted",
+      "message": "元宝网页适配器仅支持已审查的文件任务，未集成本地命令工具，且无法证明其可访问 Runner 工作区。",
+      "phase": "preflight"
+    }
+  },
+  "operator_actions": [],
+  "retry_events": [],
+  "artifacts": [],
+  "evidence": [
+    {
+      "kind": "events",
+      "path": "events.jsonl",
+      "sha256": "267ca33332edbb5976af7dd270886b55da082245c18eb494562d616e2d1e2455",
+      "source": "launcher"
+    }
+  ],
+  "observations": [],
+  "missing": [
+    {
+      "field": "product.product_version",
+      "reason": "unknown",
+      "detail": "Not yet captured by this adapter."
+    },
+    {
+      "field": "product.model",
+      "reason": "not_visible",
+      "detail": "Model identity is not assumed from the product name."
+    },
+    {
+      "field": "environment.permissions.enforcement",
+      "reason": "unknown",
+      "detail": "Requested permission mode is recorded, but runtime enforcement is not verified."
+    },
+    {
+      "field": "adapter.profile_path",
+      "reason": "unknown",
+      "detail": "元宝网页适配器仅支持已审查的文件任务，未集成本地命令工具，且无法证明其可访问 Runner 工作区。"
+    }
+  ],
+  "verification": {
+    "status": "not_performed",
+    "method": null,
+    "evidence_refs": []
+  },
+  "notes": null
+}

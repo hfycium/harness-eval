@@ -1,0 +1,332 @@
+{
+  "schema_version": "1.0.0",
+  "collector": {
+    "name": "build-run-evidence-record",
+    "version": "1.4.0",
+    "code_sha256": "d3d5159feda373ebf7355a04d68d52a4c40fb08856bd7a1caac15d32edc00cef",
+    "generated_at": "2026-12-10T03:36:40.047Z"
+  },
+  "identity": {
+    "case_id": "workbuddy-runner-smoke",
+    "instance_id": null,
+    "run_id": "2026-12-08T121252-291Z-workbuddy-runner-smoke-doubao-work-b923ada4",
+    "scope": "unknown",
+    "product_id": "doubao-work",
+    "session_id": {
+      "status": "unknown",
+      "value": null,
+      "source": "run.json"
+    }
+  },
+  "task": {
+    "case_sha256": "701bcedfdb48734d5202670126eb957dea64d9585db16d77766b63d85b33b836",
+    "declared_case_sha256": "701bcedfdb48734d5202670126eb957dea64d9585db16d77766b63d85b33b836",
+    "inputs": [
+      {
+        "path": "inputs/input.txt",
+        "size_bytes": 19,
+        "sha256": "914537baa76c8c6032377c7080b5224a1a7ebdc14b810e835172947c358c765c",
+        "evidence_status": "observed",
+        "actual_sha256": "914537baa76c8c6032377c7080b5224a1a7ebdc14b810e835172947c358c765c"
+      }
+    ],
+    "actual_prompt": {
+      "status": "observed",
+      "value": "prompt.md",
+      "source": "run.json",
+      "evidence_status": "observed"
+    },
+    "prompt_sha256": "0bddf6ce698ba6725db7409d5e731f2298c42e01c9022318a95a29b3aa984c2a"
+  },
+  "product": {
+    "entry": {
+      "status": "observed",
+      "value": "doubao-work-connector-queue",
+      "source": "run.json"
+    },
+    "version": {
+      "status": "unknown",
+      "value": null,
+      "source": null
+    },
+    "requested_model": {
+      "status": "unknown",
+      "value": null,
+      "source": "run.json:product"
+    },
+    "requested_reasoning_effort": {
+      "status": "unknown",
+      "value": null,
+      "source": "run.json:model_condition"
+    },
+    "actual_model": {
+      "status": "unknown",
+      "value": null,
+      "source": "unknown"
+    },
+    "environment": {
+      "os": "win32",
+      "workspace_ref": "doubao-work-authorized-root/2026-12-08T121252-291Z-workbuddy-runner-smoke-doubao-work-b923ada4",
+      "permissions": {
+        "requested_workspace": "dedicated_doubao_work_root",
+        "runtime_scope_confirmation": "unknown",
+        "automatic_permission_response": false
+      },
+      "limits": {
+        "timeout_seconds": 120
+      }
+    },
+    "isolation": {
+      "requested_workspace": "dedicated_doubao_work_root",
+      "runtime_scope_confirmation": "unknown",
+      "automatic_permission_response": false
+    }
+  },
+  "timing": {
+    "started": {
+      "status": "observed",
+      "value": "2026-12-08T12:12:52.306Z",
+      "source": "run.json"
+    },
+    "submitted": {
+      "status": "unknown",
+      "value": null,
+      "source": [
+        "doubao-work-queue/queue-events.jsonl"
+      ]
+    },
+    "ended": {
+      "status": "observed",
+      "value": "2026-12-08T12:14:52.341Z",
+      "source": "run.json"
+    },
+    "recovered": {
+      "status": "unknown",
+      "value": null,
+      "source": [
+        {
+          "path": "outputs/probe.txt",
+          "evidence_path": "artifacts/outputs/probe.txt",
+          "size_bytes": null,
+          "sha256": null,
+          "collection_status": "not_collected"
+        }
+      ]
+    }
+  },
+  "trace": {
+    "coverage": "unknown",
+    "events": [
+      {
+        "path": "trace.json",
+        "status": "observed",
+        "sha256": "1d599e6363941738243077e858c9cf237e5236fdc8006e71b562b9c42c7914ff",
+        "declared_sha256": null
+      },
+      {
+        "path": "events.jsonl",
+        "status": "observed",
+        "sha256": "7696bff9b2652160c9efefb4c9a2e7f39a6637ff43f8aa9c9d0d30f018cd51ed",
+        "declared_sha256": "7696bff9b2652160c9efefb4c9a2e7f39a6637ff43f8aa9c9d0d30f018cd51ed"
+      },
+      {
+        "path": "doubao-work-queue/queue-events.jsonl",
+        "status": "observed",
+        "sha256": "01e01dfa8289127021208563d4ee957608d49cc5f562ee640c9e1f669a09b8fe",
+        "declared_sha256": "01e01dfa8289127021208563d4ee957608d49cc5f562ee640c9e1f669a09b8fe"
+      }
+    ],
+    "parsed_event_index": [
+      {
+        "line": 1,
+        "type": "run_created",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-12-08T12:12:52.305Z",
+        "line_sha256": "7f89e6cd218689633385d5d9d333bbf2c6c28c3c1f6cf1ba652b246308a4853d"
+      },
+      {
+        "line": 2,
+        "type": "session_starting",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-12-08T12:12:52.306Z",
+        "line_sha256": "198efd01910859cca27e7f2cf307098c85ca86979b380719d1949d7d01e181c6"
+      },
+      {
+        "line": 3,
+        "type": "session_closed",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-12-08T12:14:52.347Z",
+        "line_sha256": "12452734213caa15672decf56e02f67b3aee1804de2b89087c8905213e1b4d86"
+      }
+    ],
+    "ui_observations": [],
+    "parser_status": "observed",
+    "duplicate_call_ids": [],
+    "tool_pairing": {
+      "pairs": [],
+      "unpaired_calls": [],
+      "orphan_results": []
+    },
+    "tool_calls": null,
+    "tool_results": null,
+    "final_response": [],
+    "missing": [
+      {
+        "field": "product.product_version",
+        "reason": "unknown",
+        "detail": "Not yet captured by this adapter."
+      },
+      {
+        "field": "product.model",
+        "reason": "not_visible",
+        "detail": "Model identity is not assumed from the product name."
+      },
+      {
+        "field": "environment.permissions.enforcement",
+        "reason": "unknown",
+        "detail": "Requested permission mode is recorded, but runtime enforcement is not verified."
+      },
+      {
+        "field": "adapter.queue_state_requires_manual_reconciliation",
+        "reason": "unknown",
+        "detail": "Session adapter reported this field as unavailable."
+      },
+      {
+        "field": "artifact:outputs/probe.txt",
+        "reason": "not_collected",
+        "detail": "Session timed out; artifact collection was skipped to avoid racing an unresponsive adapter."
+      }
+    ]
+  },
+  "usage": {
+    "records": [],
+    "raw": null,
+    "source": "unknown",
+    "scope": "unknown",
+    "aggregation": "none",
+    "semantics_observation": null
+  },
+  "artifacts": [
+    {
+      "path": "outputs/probe.txt",
+      "evidence_path": "artifacts/outputs/probe.txt",
+      "declared_sha256": null,
+      "actual_sha256": null,
+      "status": "missing"
+    }
+  ],
+  "scoring": {
+    "status": "unknown",
+    "reason": "no score file supplied"
+  },
+  "exceptions": {
+    "code": "session_timeout",
+    "phase": "execute"
+  },
+  "operator_actions": [],
+  "unknowns": [
+    {
+      "field": "product.product_version",
+      "reason": "unknown",
+      "detail": "Not yet captured by this adapter."
+    },
+    {
+      "field": "product.model",
+      "reason": "not_visible",
+      "detail": "Model identity is not assumed from the product name."
+    },
+    {
+      "field": "environment.permissions.enforcement",
+      "reason": "unknown",
+      "detail": "Requested permission mode is recorded, but runtime enforcement is not verified."
+    },
+    {
+      "field": "adapter.queue_state_requires_manual_reconciliation",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "artifact:outputs/probe.txt",
+      "reason": "not_collected",
+      "detail": "Session timed out; artifact collection was skipped to avoid racing an unresponsive adapter."
+    },
+    {
+      "field": "product.product_version",
+      "reason": "unknown",
+      "detail": "Not yet captured by this adapter."
+    },
+    {
+      "field": "product.model",
+      "reason": "not_visible",
+      "detail": "Model identity is not assumed from the product name."
+    },
+    {
+      "field": "environment.permissions.enforcement",
+      "reason": "unknown",
+      "detail": "Requested permission mode is recorded, but runtime enforcement is not verified."
+    },
+    {
+      "field": "adapter.queue_state_requires_manual_reconciliation",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "artifact:outputs/probe.txt",
+      "reason": "not_collected",
+      "detail": "Session timed out; artifact collection was skipped to avoid racing an unresponsive adapter."
+    }
+  ],
+  "evidence_files": [
+    {
+      "path": "run.json",
+      "status": "observed",
+      "sha256": "a7d2a810c86714f2b18aefe6ecbd81f82c38cd226a4266d4e01f90a50b4afddf",
+      "declared_sha256": null
+    },
+    {
+      "path": "trace.json",
+      "status": "observed",
+      "sha256": "1d599e6363941738243077e858c9cf237e5236fdc8006e71b562b9c42c7914ff",
+      "declared_sha256": null
+    },
+    {
+      "path": "case.json",
+      "status": "observed",
+      "sha256": "701bcedfdb48734d5202670126eb957dea64d9585db16d77766b63d85b33b836",
+      "declared_sha256": null
+    },
+    {
+      "path": "events.jsonl",
+      "status": "observed",
+      "sha256": "7696bff9b2652160c9efefb4c9a2e7f39a6637ff43f8aa9c9d0d30f018cd51ed",
+      "declared_sha256": "7696bff9b2652160c9efefb4c9a2e7f39a6637ff43f8aa9c9d0d30f018cd51ed"
+    },
+    {
+      "path": "inputs/input.txt",
+      "status": "observed",
+      "sha256": "914537baa76c8c6032377c7080b5224a1a7ebdc14b810e835172947c358c765c",
+      "declared_sha256": "914537baa76c8c6032377c7080b5224a1a7ebdc14b810e835172947c358c765c"
+    },
+    {
+      "path": "prompt.md",
+      "status": "observed",
+      "sha256": "0bddf6ce698ba6725db7409d5e731f2298c42e01c9022318a95a29b3aa984c2a",
+      "declared_sha256": "0bddf6ce698ba6725db7409d5e731f2298c42e01c9022318a95a29b3aa984c2a"
+    },
+    {
+      "path": "doubao-work-queue/queue-events.jsonl",
+      "status": "observed",
+      "sha256": "01e01dfa8289127021208563d4ee957608d49cc5f562ee640c9e1f669a09b8fe",
+      "declared_sha256": "01e01dfa8289127021208563d4ee957608d49cc5f562ee640c9e1f669a09b8fe"
+    },
+    {
+      "path": "artifacts/outputs/probe.txt",
+      "status": "missing",
+      "sha256": null,
+      "declared_sha256": null
+    }
+  ]
+}

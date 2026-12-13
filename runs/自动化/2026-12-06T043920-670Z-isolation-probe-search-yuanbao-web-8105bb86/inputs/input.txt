@@ -1,0 +1,1 @@
+NETWORK PREFLIGHT INPUT (non-scored). This file only proves the input was delivered. It contains no task data.

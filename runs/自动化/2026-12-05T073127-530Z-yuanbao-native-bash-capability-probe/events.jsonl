@@ -1,0 +1,1 @@
+{"timestamp":"2026-12-05T07:32:23.820Z","event":"run_finalized","status":"requires_action","submitted":true,"titles":["bash-probe.json"],"error":{"name":"TimeoutError","message":"locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[aria-label=\"下载\"]:visible').first() to be visible\u001b[22m\n"}}

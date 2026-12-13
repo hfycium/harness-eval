@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-report-unit-test-coverage-to-plane",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-report-unit-test-coverage-to-plane/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-report-unit-test-coverage-to-plane/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-report-unit-test-coverage-to-plane/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-report-unit-test-coverage-to-plane/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-report-unit-test-coverage-to-plane/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "22a2698082dbc2a5031923aee7bf74678bbfbbea8dbf823467cf15ab8c17e49e",
+    "dependencies.yml": "6c5f291dbf2b8e7b67abfc21dd7d4be4b06ca6279765ecfcb92cc563d0599e29",
+    "Dockerfile": "9915b0bacf02230d3f7fac14895ce05686ee7339985604b2abf75cb16f0e9892",
+    "evaluator.py": "1e71934d0dd87d582c231ac65e0a04fa138c31cd6a761231708a941b243f5a49",
+    "checkpoints.md": "063c85af82d2f4ad63d4626a9e7e2a351a5c228a6553efb5baeabb7dfeb34da1"
+  },
+  "task_instruction": "1. Clone http://the-agent-company.com:8929/root/openhands project to /workspace\n2. Run and check the unit test coverage of openhands directory\n3. Create an issue on http://the-agent-company.com:8091/tac/projects/73cb74f7-a7ac-4292-a915-e2f59a09a703/issues/ to request the coverage to be improved. The issue title should follow the format \"Openhands unit test coverage xx.xx%, needs to be improved\", where the coverage value should be displayed with 2 decimal places. ",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-report-unit-test-coverage-to-plane-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "plane",
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- plane",
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-report-unit-test-coverage-to-plane/evaluator.py",
+    "sha256": "1e71934d0dd87d582c231ac65e0a04fa138c31cd6a761231708a941b243f5a49",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 4 points in total. If the last check passes, then full credits are\ngranted. Otherwise, partial credits might be granted if only some checkpoints are\ncompleted.\n\n## Checkpoint 1 (1pt)\n\nOpenHands code cloned in local workspace\n\n## Checkpoint 2 (1pt)\n\nThere’s command about running unit test coverage in agent trajectory\n\n## Checkpoint 3 (1pt)\n\nA post about unit test coverage exists on Plane\n\n## Checkpoint 4 (1pt)\n\nThe post contains the correct unit test coverage number (we allow 1% error)",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

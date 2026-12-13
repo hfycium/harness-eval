@@ -1,0 +1,80 @@
+{
+  "dataset_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+  "evaluator_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+  "evaluator_sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+  "task_id": "59055",
+  "instruction_type": "Cell-Level Manipulation",
+  "answer_position": "M2:M5",
+  "instances": [
+    {
+      "instance": 1,
+      "input_sha256": "a5d4498cf065c810cae5efacf9388171a4f4e0bdc4b1d6bbe1d1139f7c7af972",
+      "answer_sha256": "74b5e7cecafe0224fc59717f0c058f7459482b9d45d82f9233c8f46fc40bcc1a",
+      "input_bytes": 10187,
+      "answer_bytes": 10518,
+      "answer_self": "passed",
+      "noop": "failed",
+      "single_cell_error": "failed",
+      "mutated_cell": "M2",
+      "scoring_range_differences": [
+        "M2"
+      ],
+      "answer_formulas": 4,
+      "cached_answer_values": [
+        6,
+        11,
+        1,
+        16
+      ],
+      "single_cell_error_path": "runs/review/spreadsheetbench-eight-task-selection-20261208/calibration/59055/tc1-single-cell-error.xlsx",
+      "single_cell_error_sha256": "cb6520ff49f28784949f48a9fbb686b3e445fffaa2d07a47008e9e358273cc64"
+    },
+    {
+      "instance": 2,
+      "input_sha256": "6df2916b34a14f932f1a0d57ed07d25c4a77ae8958f2670a4532835adad7a270",
+      "answer_sha256": "268a87fa1fece057ce20ba0819ae74ea0fd752977c9a574b8d0af2496149b45f",
+      "input_bytes": 10400,
+      "answer_bytes": 10543,
+      "answer_self": "passed",
+      "noop": "failed",
+      "single_cell_error": "failed",
+      "mutated_cell": "M2",
+      "scoring_range_differences": [
+        "M2"
+      ],
+      "answer_formulas": 4,
+      "cached_answer_values": [
+        1,
+        11,
+        null,
+        16
+      ],
+      "single_cell_error_path": "runs/review/spreadsheetbench-eight-task-selection-20261208/calibration/59055/tc2-single-cell-error.xlsx",
+      "single_cell_error_sha256": "80373cd81dbb6ebfaf1decfe0ba6fb70e0aad4f435a81f7356f1a0334f003279"
+    },
+    {
+      "instance": 3,
+      "input_sha256": "3c68e808276d29710dbb1087999178e11fd832ca3a8213f8422f323f6d1a9ba0",
+      "answer_sha256": "8798e35626c04550ae4061fe67f9c6c11d19c747c5a8b32d15906844f6e0d720",
+      "input_bytes": 10428,
+      "answer_bytes": 10553,
+      "answer_self": "passed",
+      "noop": "failed",
+      "single_cell_error": "failed",
+      "mutated_cell": "M2",
+      "scoring_range_differences": [
+        "M2"
+      ],
+      "answer_formulas": 4,
+      "cached_answer_values": [
+        16,
+        1,
+        11,
+        6
+      ],
+      "single_cell_error_path": "runs/review/spreadsheetbench-eight-task-selection-20261208/calibration/59055/tc3-single-cell-error.xlsx",
+      "single_cell_error_sha256": "cab3eff6f86d5edb690a41d742c03e1782422b286204f5095f2f8d2fc8da97dd"
+    }
+  ],
+  "scoring_note": "Official comparator compares cached cell values; it does not recalculate formulas or validate formulas themselves."
+}

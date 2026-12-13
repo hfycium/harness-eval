@@ -1,0 +1,191 @@
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+<sheetPr>
+<outlinePr summaryBelow="1" summaryRight="1" />
+<pageSetUpPr />
+</sheetPr>
+<dimension ref="A1:D12" />
+<sheetViews>
+<sheetView workbookViewId="0">
+<selection activeCell="D7" sqref="D7" />
+</sheetView>
+</sheetViews>
+<sheetFormatPr baseColWidth="8" defaultRowHeight="14" />
+<cols>
+<col width="10.75" customWidth="1" min="1" max="1" />
+<col width="18.83203125" customWidth="1" min="2" max="2" />
+<col width="15.1640625" customWidth="1" min="3" max="3" />
+<col width="13.4140625" customWidth="1" min="4" max="4" />
+</cols>
+<sheetData>
+<row r="1">
+<c r="A1" t="inlineStr">
+<is>
+<t>VenderID</t>
+</is>
+</c>
+<c r="B1" t="inlineStr">
+<is>
+<t>Vendor First</t>
+</is>
+</c>
+<c r="C1" t="inlineStr">
+<is>
+<t>Vendor Last</t>
+</is>
+</c>
+<c r="D1" s="1" t="inlineStr">
+<is>
+<t>Date Paid</t>
+</is>
+</c>
+</row>
+<row r="2">
+<c r="A2" t="n">
+<v>5</v>
+</c>
+<c r="B2" t="inlineStr">
+<is>
+<t>Carter</t>
+</is>
+</c>
+<c r="C2" t="inlineStr">
+<is>
+<t>Malachi'</t>
+</is>
+</c>
+<c r="D2" s="2" t="inlineStr">
+<is>
+<t> </t>
+</is>
+</c>
+</row>
+<row r="3">
+<c r="A3" t="n">
+<v>11</v>
+</c>
+<c r="B3" t="inlineStr">
+<is>
+<t>Garcia</t>
+</is>
+</c>
+<c r="C3" t="inlineStr">
+<is>
+<t>Richard'</t>
+</is>
+</c>
+<c r="D3" s="2" t="inlineStr">
+<is>
+<t> </t>
+</is>
+</c>
+</row>
+<row r="4">
+<c r="A4" t="n">
+<v>17</v>
+</c>
+<c r="B4" t="inlineStr">
+<is>
+<t>Hansley</t>
+</is>
+</c>
+<c r="C4" t="inlineStr">
+<is>
+<t>Beau'</t>
+</is>
+</c>
+<c r="D4" s="2" t="inlineStr">
+<is>
+<t> </t>
+</is>
+</c>
+</row>
+<row r="5">
+<c r="A5" t="n">
+<v>24</v>
+</c>
+<c r="B5" t="inlineStr">
+<is>
+<t>Gonzales</t>
+</is>
+</c>
+<c r="C5" t="inlineStr">
+<is>
+<t>Brielle'</t>
+</is>
+</c>
+<c r="D5" s="2" t="inlineStr">
+<is>
+<t> </t>
+</is>
+</c>
+</row>
+<row r="6">
+<c r="A6" t="n">
+<v>28</v>
+</c>
+<c r="B6" t="inlineStr">
+<is>
+<t>Lewis</t>
+</is>
+</c>
+<c r="C6" t="inlineStr">
+<is>
+<t>Waylon'</t>
+</is>
+</c>
+<c r="D6" s="2" t="inlineStr">
+<is>
+<t> </t>
+</is>
+</c>
+</row>
+<row r="7">
+<c r="A7" t="n">
+<v>32</v>
+</c>
+<c r="B7" t="inlineStr">
+<is>
+<t>Nora</t>
+</is>
+</c>
+<c r="C7" t="inlineStr">
+<is>
+<t>Jonathan'</t>
+</is>
+</c>
+<c r="D7" s="2" t="inlineStr">
+<is>
+<t> </t>
+</is>
+</c>
+</row>
+<row r="8">
+<c r="D8" s="2" t="inlineStr">
+<is>
+<t> </t>
+</is>
+</c>
+</row>
+<row r="9">
+<c r="D9" s="2" t="n" />
+</row>
+<row r="10">
+<c r="D10" s="2" t="n" />
+</row>
+<row r="11">
+<c r="D11" s="2" t="n" />
+</row>
+<row r="12">
+<c r="D12" s="2" t="n" />
+</row>
+</sheetData>
+<conditionalFormatting sqref="D2:D6">
+<cfRule type="expression" priority="1" dxfId="0" stopIfTrue="1">
+<formula>$D2=$F$85</formula>
+</cfRule>
+</conditionalFormatting>
+<dataValidations count="1">
+<dataValidation sqref="D1:D12" showDropDown="0" showInputMessage="1" showErrorMessage="0" allowBlank="1" />
+</dataValidations>
+<pageMargins left="0.7" right="0.7" top="0.75" bottom="0.75" header="0.3" footer="0.3" />
+</worksheet>

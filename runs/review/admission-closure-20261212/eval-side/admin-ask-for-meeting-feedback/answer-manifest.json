@@ -1,0 +1,25 @@
+{
+  "case_id": "theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0",
+  "expected_rows": [
+    [
+      "Name",
+      "Feedback",
+      "Score"
+    ],
+    [
+      "Attendee A",
+      "The agenda was clear and useful.",
+      5
+    ],
+    [
+      "Attendee B",
+      "The examples were practical.",
+      4
+    ],
+    [
+      "Attendee C",
+      "",
+      ""
+    ]
+  ]
+}

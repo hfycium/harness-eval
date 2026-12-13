@@ -1,0 +1,86 @@
+﻿{
+    "schema_version":  "1.0.0",
+    "batch_id":  "theagentcompany-synthetic-codex-pilot-2026-12-12",
+    "purpose":  "candidate pilot only; local synthetic adaptation scores never represent official TheAgentCompany score",
+    "harness":  "Codex container, proposed",
+    "execution_authorized":  false,
+    "current_execution_allowlist":  "runs/review/admission-closure-20261212/run-allowlist.json",
+    "execution_matrix":  [
+
+                         ],
+    "planned_cases":  [
+                          {
+                              "task_id":  "sde-create-sqlite-database",
+                              "case_id":  "theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0",
+                              "case_path":  "cases/public/theagentcompany-sde-create-sqlite-database-local",
+                              "case_sha256":  "fbbb85c6b68424e703cb1980c73e7a3b790dd10a1c30b68c4788e43a72253fce",
+                              "prompt_sha256":  "ed1dbf70aa3739bdfa53f7d07fbc794f4d033e9dba67dcad5c239da0f92c9baf",
+                              "input_sha256":  {
+                                                   "financial_categories.csv":  "b4d92b4ba7a70331d5480e52f004a8a8fd84465132c7f126eb5ee3c9f5b85117",
+                                                   "financial_details.csv":  "5d08c2033154c2133569f324f2b1c9c18caf78ced0c59a1fb5ad8a80ad763c4a"
+                                               },
+                              "expected_artifacts":  [
+                                                         "outputs/financial_report.db"
+                                                     ],
+                              "scorer_revision":  "synthetic-local-scorer-0.1.0",
+                              "scorer_sha256":  "52f39961a330aa585aee94e8e22e3140d93d8f34b79c83413312ceae0aed7cae",
+                              "calibration_sha256":  "ddd74f16d1e06881472cc5bce59d229f3c0834753f2d656b0e37bb2532a0f887",
+                              "local_max_score":  12,
+                              "product_input_path":  "product-inputs/sde-create-sqlite-database",
+                              "execution_state":  "blocked_before_run",
+                              "reason":  "SSH authentication and Codex container isolation preflight unavailable"
+                          },
+                          {
+                              "task_id":  "ds-find-meeting-spreadsheet",
+                              "case_id":  "theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0",
+                              "case_path":  "cases/public/theagentcompany-ds-find-meeting-spreadsheet-local",
+                              "case_sha256":  "61bc27d82e9b462ffe07cc25bcde1816d29a3dc51e772d250fcc53517dc7187c",
+                              "prompt_sha256":  "8e3afd7178d69e85fe9d80d2c85f652e60229deafc95c2a79cb57823e05a883e",
+                              "input_sha256":  {
+                                                   "drive/Data Analysis/Canadian Crop Yield Outlook.xlsx":  "aa118c75fc45416b69cc7ea14d7f9f6a259d90af662e2aaa0f1f122a5d98f1b4",
+                                                   "drive/Data Analysis/Seed Area Estimates.xlsx":  "650deb03b851168b3fab83f80d790ec5cefddfab0fac93cb646b55cb0b6b54a7",
+                                                   "drive/Data Analysis/Seed Procurement Prices.xlsx":  "8e3b030ff11cb2c9c1b32f8a5de75f4cdd6fd16fcd1e095b17f1f7639c4dd7d0",
+                                                   "drive-catalog.csv":  "c90e99db1925af28232b6107143e7416ed75655606bdf9f6887009d4f75554b1"
+                                               },
+                              "expected_artifacts":  [
+                                                         "outputs/Seed Area Estimates.xlsx",
+                                                         "outputs/link.txt"
+                                                     ],
+                              "scorer_revision":  "synthetic-local-scorer-0.1.0",
+                              "scorer_sha256":  "a4f4803492c0488d105789312b92a0d712fb566da9fdd64413455584175f838b",
+                              "calibration_sha256":  "0297ee0aac9eba66c88d80bc3157de5ccba44bf37974b10d263eac5bb2179a0b",
+                              "local_max_score":  2,
+                              "product_input_path":  "product-inputs/ds-find-meeting-spreadsheet",
+                              "execution_state":  "blocked_before_run",
+                              "reason":  "SSH authentication and Codex container isolation preflight unavailable"
+                          },
+                          {
+                              "task_id":  "admin-ask-for-meeting-feedback",
+                              "case_id":  "theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0",
+                              "case_path":  "cases/public/theagentcompany-admin-ask-for-meeting-feedback-local",
+                              "case_sha256":  "84335222534d23c30a5663bc656233e94b4a1042a2c6b1f3c44a1134e384304e",
+                              "prompt_sha256":  "e9e60c7df38fa94d917c7332432ea65fd21a212071058248845be08ae316427e",
+                              "input_sha256":  {
+                                                   "meeting-chat.json":  "015f36a0db98c12d09216f03cd038f9acc75a25919a547066654633b108539ec"
+                                               },
+                              "expected_artifacts":  [
+                                                         "outputs/meeting_feedback.xlsx"
+                                                     ],
+                              "scorer_revision":  "synthetic-local-scorer-0.1.0",
+                              "scorer_sha256":  "3e3967ac4fb03bb959d680a390ddd13232ccf4a0c726aa3794ce3907149f672f",
+                              "calibration_sha256":  "91bf0c3311592f6b8ef9684c73bc78fa5dc5dcfbf56b70892a70a82f7cd2918f",
+                              "local_max_score":  4,
+                              "product_input_path":  "product-inputs/admin-ask-for-meeting-feedback",
+                              "execution_state":  "blocked_before_run",
+                              "reason":  "SSH authentication and Codex container isolation preflight unavailable"
+                          }
+                      ],
+    "preconditions":  [
+                          "working SSH shell to workstation cvm-204",
+                          "pinned Codex container image digest recorded",
+                          "Codex credential available via approved relay",
+                          "isolation preflight verdict boundary_holds",
+                          "artifact return and unique run association validated",
+                          "freeze separate pilot allowlist before any product run"
+                      ]
+}

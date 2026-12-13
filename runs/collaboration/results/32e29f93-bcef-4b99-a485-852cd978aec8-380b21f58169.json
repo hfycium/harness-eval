@@ -1,0 +1,43 @@
+﻿{
+  "task_id": "32e29f93-bcef-4b99-a485-852cd978aec8",
+  "execution_status": "completed",
+  "completed": "已实现 SQLite 事务内的同 Thread 派发闸门。活动、unknown、待回传/待验收或退回中的 task 会阻止其他 task ID 派发，并以 THREAD_TASK_PENDING 返回阻塞任务/状态；MCP 与 App Server 路径会把候选任务转为 blocked 并在看板显示原因。退回任务需显式恢复后续办，新的 dispatch/turn 关联原 dispatch；续办 handoff 含退回意见，结果追加提交事件并再次等待主对话验收。completion 精确校验 task/thread/dispatch/turn/response-message 关联，重复一致结果幂等，冲突结果记 anomaly 且不覆盖已有提交。unknown 只可在核验同一 Thread 新近 idle、明确确认和理由后授权取消，不自动发送/重试。旧 task Markdown 是不可变快照；当前模板已按范围生成，新 handoff 必须使用 materializer 返回的版本路径，旧路径不再复用。",
+  "modified_files": [
+    "automation开发/collaboration/sqlite-repository.mjs",
+    "automation开发/collaboration/mcp-server.mjs",
+    "automation开发/collaboration/dispatcher.mjs",
+    "automation开发/collaboration/task-documents.mjs",
+    "automation开发/collaboration/collaboration-service.test.mjs",
+    "automation开发/collaboration/browser-smoke.mjs",
+    "automation开发/collaboration/README.md",
+    "automation开发/collaboration/SKILL.md",
+    "openspec/changes/thread-task-serialization-recovery/proposal.md",
+    "openspec/changes/thread-task-serialization-recovery/design.md",
+    "openspec/changes/thread-task-serialization-recovery/tasks.md",
+    "openspec/changes/thread-task-serialization-recovery/specs/thread-task-gate/spec.md",
+    "runs/collaboration/results/32e29f93-bcef-4b99-a485-852cd978aec8-380b21f58169.json"
+  ],
+  "validation_results": [
+    "focused node tests：32 passed，0 failed；覆盖正常派发、待验收阻断、退回续办、新 dispatch/turn 关联、冲突回传、事件历史、跨 repository 并发 claim、unknown、显式取消、服务重启恢复和主对话验收。",
+    "Microsoft Edge headless 临时 SQLite 浏览器 smoke 通过；成功派发前置 owner、拒绝同 Thread 无关候选，并在看板详情呈现阻塞 task ID 与原因。未使用默认用户库。",
+    "旧任务 Markdown 不被覆盖；物化新版包含 scope-aware 边界。续办新版文件包含原 dispatch、上一 turn、结果摘要、产物和 primary 退回意见。",
+    "OpenSpec change thread-task-serialization-recovery 严格校验通过；相关 JavaScript 语法检查通过。",
+    "未改写评测数据、Runner、历史评分或现有任务记录。正式 8787 SQLite 当前 revision 48；只读检查发现 3 个 result_pending_review 派发。为保护这些待验收记录，未重启仍在运行的服务；当前正式 MCP/HTTP 进程尚未加载本次代码。"
+  ],
+  "evidence_paths": [
+    "automation开发/collaboration/collaboration-service.test.mjs",
+    "automation开发/collaboration/browser-smoke.mjs",
+    "automation开发/collaboration/sqlite-repository.mjs",
+    "automation开发/collaboration/mcp-server.mjs",
+    "automation开发/collaboration/dispatcher.mjs",
+    "automation开发/collaboration/task-documents.mjs",
+    "automation开发/collaboration/README.md",
+    "automation开发/collaboration/SKILL.md",
+    "openspec/changes/thread-task-serialization-recovery/specs/thread-task-gate/spec.md"
+  ],
+  "remaining_blockers": [
+    "真实 8787 服务仍由旧进程提供，因正式库存在 3 个待验收 dispatch，本轮没有中断服务。需待相关验收/操作完成后安全重载本机协作 MCP/HTTP 服务，代码才会在正式运行进程生效。",
+    "未在真实普通 Codex Thread 派发续办任务；验证使用临时 SQLite 与合成 turn，未发送用户消息。"
+  ],
+  "suggested_next_step": "主对话验收本次代码与 OpenSpec。待正式库当前待验收结果完成处理、确认无正在运行的派发后，重载协作 MCP/8787 服务；之后在专用无害任务上验证一次 returned continuation 的真实 Host turn 关联。"
+}

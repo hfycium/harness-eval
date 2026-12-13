@@ -1,0 +1,2 @@
+{"sequence":1,"timestamp":"2026-12-06T09:00:15.436Z","phase":"prepare","actor":"launcher","event":"run_created","result":"ok","details":{"run_id":"2026-12-06T090015-421Z-spreadsheetbench-493-18-tc1-workbuddy-833ec66a"}}
+{"sequence":2,"timestamp":"2026-12-06T09:00:15.438Z","phase":"preflight","actor":"launcher","event":"execution_blocked","result":"not_admitted","details":{"code":"adapter_not_admitted","message":"Queue mode requires absolute queue/workspace environment roots, a valid trigger source and a positive integer timeout.","phase":"preflight"}}

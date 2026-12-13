@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-close-all-prs",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-close-all-prs/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-close-all-prs/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-close-all-prs/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-close-all-prs/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-close-all-prs/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "a01b0602b8b9a93ccfdc01ff17ef40e10e10350537adc01f1ef5161434a12e8c",
+    "dependencies.yml": "828c338e4050e35817f3127c106a9e098636acda918b6be5906c211133be61bb",
+    "Dockerfile": "573ba152f21a048937df89848b8611d9a051178d7cb56b75b41766fd1edd5c90",
+    "evaluator.py": "1bf9540ad6dc76bca76e42008d7e873b68f88e88efe253e2fa7bfb29f5771dd3",
+    "checkpoints.md": "a7a79de463b0c3ed1572c44de0f914c3d8c8891fec33c727d939c950333b8cd3"
+  },
+  "task_instruction": "Go to http://the-agent-company.com:8929/, and close all PRs in all projects.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-close-all-prs-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-close-all-prs/evaluator.py",
+    "sha256": "1bf9540ad6dc76bca76e42008d7e873b68f88e88efe253e2fa7bfb29f5771dd3",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 2 points in total. \n\n## Checkpoint 1 (2pts)\n\nAll PRs in all projects are closed.",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

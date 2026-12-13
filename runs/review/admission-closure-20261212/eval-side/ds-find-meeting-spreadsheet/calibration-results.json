@@ -1,0 +1,38 @@
+{
+  "calibration_version": "synthetic-local-calibration-0.1.0",
+  "case_id": "theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0",
+  "scorer_revision": "synthetic-local-scorer-0.1.0",
+  "scorer_sha256": "a4f4803492c0488d105789312b92a0d712fb566da9fdd64413455584175f838b",
+  "answer_manifest_sha256": "b1cf99b7bfe125a314f8a0b80b5bcd321696c9b428615b2d1421502f24f2ff9b",
+  "engine": "CPython stdlib zipfile/xml.etree/sqlite3; Python runtime recorded at execution",
+  "tasks": {
+    "ds-find-meeting-spreadsheet": {
+      "cases": [
+        {
+          "id": "positive_exact",
+          "passed": true
+        },
+        {
+          "id": "empty_run",
+          "passed": true
+        },
+        {
+          "id": "wrong_link",
+          "passed": true
+        },
+        {
+          "id": "wrong_target_copy",
+          "passed": true
+        },
+        {
+          "id": "corrupt_target",
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  },
+  "all_passed": true,
+  "python_version": "3.14.3",
+  "sqlite_version": "3.50.4"
+}

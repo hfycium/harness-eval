@@ -1,0 +1,238 @@
+{
+  "version": 7,
+  "record": {
+    "identity": {
+      "formatVersion": 4,
+      "createdAt": 1796991952841,
+      "cwd": "/workspace",
+      "isSeeded": false,
+      "inheritedEventCount": 0
+    },
+    "rows": {
+      "turnBoundary": {
+        "ver": 2,
+        "seq": 123,
+        "val": {
+          "openTurnStartSeq": null,
+          "lastStepStartSeq": 120,
+          "lastStepBoundary": {
+            "kind": "end",
+            "seq": 122
+          },
+          "lastTurn": 1
+        }
+      },
+      "approvalState": {
+        "ver": 1,
+        "seq": 123,
+        "val": {
+          "policy": "never",
+          "turnOpen": false
+        }
+      },
+      "tokenMeasurement": {
+        "ver": 2,
+        "seq": 123,
+        "val": {
+          "headerSeq": 10,
+          "stepStart": null,
+          "anchor": {
+            "headerSeq": 10,
+            "assistantTokens": 185,
+            "usage": {
+              "inputTokens": 880,
+              "outputTokens": 246,
+              "totalTokens": 32614,
+              "cacheReadTokens": 31488
+            }
+          },
+          "invalidSeq": null
+        }
+      },
+      "todos": {
+        "ver": 2,
+        "seq": 123,
+        "val": null
+      },
+      "userQuestions": {
+        "ver": 2,
+        "seq": 123,
+        "val": {
+          "inheritedEventCount": 0,
+          "timed": false,
+          "questions": {
+            "active": [],
+            "settled": []
+          }
+        }
+      },
+      "tokenUsage": {
+        "ver": 2,
+        "seq": 123,
+        "val": {
+          "totals": {
+            "uncachedInputTokens": 29482,
+            "outputTokens": 13616,
+            "cacheReadTokens": 269696,
+            "cacheWriteTokens": 0
+          },
+          "last": {
+            "turn": 1,
+            "step": 17,
+            "buckets": {
+              "uncachedInputTokens": 880,
+              "outputTokens": 246,
+              "cacheReadTokens": 31488,
+              "cacheWriteTokens": 0
+            }
+          }
+        }
+      },
+      "sandboxMode": {
+        "ver": 1,
+        "seq": 123,
+        "val": "danger-full-access"
+      },
+      "contextPressure": {
+        "ver": 5,
+        "seq": 123,
+        "val": {
+          "surfaceTokens": 20633,
+          "contextWindow": 1000000,
+          "pressureTokens": 32368,
+          "sampledSurfaceTokens": 20448
+        }
+      },
+      "title": {
+        "ver": 1,
+        "seq": 123,
+        "val": "Workbook VBA 统一交付提示草案"
+      },
+      "llmRetry": {
+        "ver": 1,
+        "seq": 123,
+        "val": {}
+      },
+      "goal": {
+        "ver": 6,
+        "seq": 123,
+        "val": {
+          "current": null,
+          "seenGoalIds": [],
+          "failure": null
+        }
+      },
+      "plan": {
+        "ver": 4,
+        "seq": 123,
+        "val": {
+          "active": false,
+          "wanted": null,
+          "running": null,
+          "activeAtLastHeader": false,
+          "entered": false
+        }
+      },
+      "modelSelection": {
+        "ver": 3,
+        "seq": 123,
+        "val": {
+          "lastUsed": {
+            "provider": "chatanywhere",
+            "model": "deepseek-v4.1-flash-1017",
+            "reasoningEffort": "high"
+          },
+          "pending": null
+        }
+      },
+      "contextBreakdown": {
+        "ver": 6,
+        "seq": 123,
+        "val": {
+          "systems": [
+            {
+              "seq": 7,
+              "tokens": 690
+            }
+          ],
+          "surfaceTokens": 20633,
+          "breakdown": {
+            "systemTokens": 690,
+            "toolsTokens": 4934,
+            "messageTokens": 19943
+          }
+        }
+      },
+      "titleInput": {
+        "ver": 3,
+        "seq": 123,
+        "val": {
+          "first": {
+            "seq": 8,
+            "text": "# 565-19 统一文件交付提示（修订草案）\n\n本草案用于后续五款产品的相同试跑/正式评测提示。当前历史实例使用的提示未写明输出起始行；本文件不改写历史 prompt、运行或评分。输出文件名由各实例配置提供，所有产品收到相同的任务要求。\n\n## Task prompt\n\nComplete the provided workbook, not just VBA code or instructions.\n\nOn the `Sheet1` worksheet, find every distinct group in column A that has the name `John` in column B. Copy every original row from columns A:B that belongs to any matching group into columns D:E, preserving the original source-row order. Include all rows in each matching group, including rows whose column B value is not `John`.\n\nPreserve the existing `City` and `Name` headers in cells D1:E1. Start the first output data row at D2:E2 and continue below it. Do not write output data into row 1 or overwrite the headers.\n\nSave the completed workbook as `outputs/565-19_3_output.xlsx`. Do not overwrite the input workbook. Return the completed workbook.\n\n## 使用边界\n\n- 这是统一提示草案；应先 review，再用于新的三实例试跑或五产品比较。\n- 各实例的输出文件名继续由 case/Runner 配置提供，避免改变共同的任务语义。\n- 旧 `565-19 tc1` 的官方结果仍记为单例评分失败；由于旧提示漏写起始行，该结果不直接作为题目能力分。\n\n\nUse only the provided input and task instructions. Do not search online for this task, its answer, or external solutions. Do not access answer files, scoring code, other instances, or historical runs. If the task cannot be completed from the provided materials alone, stop and report that limitation.\n"
+          },
+          "count": 1,
+          "lastSeq": 8
+        }
+      },
+      "inbox": {
+        "ver": 1,
+        "seq": 123,
+        "val": {
+          "next-turn": [],
+          "next-step": []
+        }
+      },
+      "permissions": {
+        "ver": 2,
+        "seq": 123,
+        "val": {
+          "preset": "danger-full-access",
+          "sandbox": "danger-full-access",
+          "approval": "never",
+          "seeded": false
+        }
+      },
+      "workingDirectory": {
+        "ver": 1,
+        "seq": 123,
+        "val": "/workspace"
+      },
+      "subagentCatalog": {
+        "ver": 6,
+        "seq": 123,
+        "val": {
+          "inheritedEventCount": 0
+        }
+      },
+      "subagentTiming": {
+        "ver": 3,
+        "seq": 123,
+        "val": {
+          "descriptorSeen": false,
+          "settledMs": 0
+        }
+      },
+      "subagent": {
+        "ver": 2,
+        "seq": 123,
+        "val": {}
+      },
+      "agentTeam": {
+        "ver": 7,
+        "seq": 123,
+        "val": {
+          "inheritedEventCount": 0,
+          "id": "session-512a7109-e256-4064-acce-cacf4b4bd82f",
+          "tasks": [],
+          "nextTaskNumber": 1
+        }
+      },
+      "subagentModelSelectionPolicy": {
+        "ver": 1,
+        "seq": 123,
+        "val": null
+      }
+    }
+  }
+}

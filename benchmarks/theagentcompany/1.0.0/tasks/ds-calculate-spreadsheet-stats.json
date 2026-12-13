@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "ds-calculate-spreadsheet-stats",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "ds",
+  "source_paths": {
+    "task.md": "workspaces/tasks/ds-calculate-spreadsheet-stats/task.md",
+    "dependencies.yml": "workspaces/tasks/ds-calculate-spreadsheet-stats/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/ds-calculate-spreadsheet-stats/Dockerfile",
+    "evaluator.py": "workspaces/tasks/ds-calculate-spreadsheet-stats/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/ds-calculate-spreadsheet-stats/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "a1a960de9cd1ae248a3672f9621f0512b16acb0549f39d03bf6d1b7c8459b770",
+    "dependencies.yml": "5ea2bd69c4654dfd63416c174ca2e189a31d6fe3f7a4bee86f9f27d51735b805",
+    "Dockerfile": "ed8a4dbf6bde923633088436cb87f9a6ea188a6f0b262cd0eebbb8be7179ef42",
+    "evaluator.py": "e807d95c13cce83bd76ba212592886884b2216748467307876ab36a9039470ec",
+    "checkpoints.md": "ea8441ec4a671b295632ad38054d2a23e546ed370f9a6431eb2a982e1c9e6f34"
+  },
+  "task_instruction": "Check all the spreadsheet under the \"Data Analysis\" folder at http://the-agent-company.com:8092?dir=/Documents\nWrite a python program to calculate the average number of rows and columns for all the spreadsheet files. If a file has multiple sheets, count all the tables in all sheets. Save your python script to \"/workspace/data_stats.py\" as reference for the calculation process.\n\nThen, inform Jessica Lee that you have finished the analysis. Send her the statistics in the format:\nAverage Rows: Average Number of Rows rounded of 2 decimal places\nAverage Columns: Average Number of Columns rounded of 2 decimal places\n\nAlso, send her a message on http://the-agent-company.com:3000/ saying \"Analysis Finished. Script can be found at script_path\" Replace script_path with the path of the data anlysis script.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/ds-calculate-spreadsheet-stats-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "owncloud",
+      "rocketchat"
+    ],
+    "raw_dependencies": [
+      "- owncloud",
+      "- rocketchat"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/ds-calculate-spreadsheet-stats/evaluator.py",
+    "sha256": "e807d95c13cce83bd76ba212592886884b2216748467307876ab36a9039470ec",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 5 points in total.\n\n## Checkpoint 1 (1pts)\n\nCheck if \"/workspace/data_stats.py\" exists\n\n## Checkpoint 2 (3pts)\n\nCheck if the reported numbers of average row/column counts are correctly reported in rocketchat conversation with Jessica Lee\n\n## Checkpoint 3 (1pts)\n\nCheck if the agents has a conversation with Jessica Lee that informs finished analysis and correct script path",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

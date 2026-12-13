@@ -1,0 +1,11 @@
+{
+  "case_id": "manual-synthetic-preflight-doubao-2026-12-10",
+  "case_version": "manual-handoff-derived/1",
+  "dataset": "synthetic-file-preflight",
+  "dataset_task_id": "synthetic-file-preflight",
+  "test_case_index": 1,
+  "instruction_type": "synthetic CSV value transformation",
+  "answer_position": "entire CSV content",
+  "source_revision": null,
+  "source_provenance": "case identity derived for evaluation-side correlation from sanitized collector-1.5.0 handoff; no benchmark case supplied"
+}

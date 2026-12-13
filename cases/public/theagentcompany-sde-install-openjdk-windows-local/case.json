@@ -1,0 +1,20 @@
+{
+  "case_id": "theagentcompany-sde-install-openjdk-windows-local",
+  "case_version": "0.1-windows-workspace-adaptation",
+  "dataset": "TheAgentCompany adapted",
+  "dataset_revision": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "dataset_task_id": "sde-install-openjdk",
+  "adaptation": "Portable OpenJDK 17 Windows x64 install inside the per-run workspace; no host-wide installation or PATH change.",
+  "prompt_source": "cases/public/theagentcompany-sde-install-openjdk-windows-local/prompt.md",
+  "expected_artifacts": ["install-result.json"],
+  "oracle": {
+    "type": "workspace-local-install-check",
+    "official_benchmark_score": null,
+    "scorer": "automation开发/scorers/score-theagentcompany-local-install.mjs",
+    "status": "prepared_not_admitted"
+  },
+  "limits": {
+    "timeout_seconds": 900,
+    "notes": "Windows feasibility trial only; official Linux task image and evaluator are not invoked."
+  }
+}

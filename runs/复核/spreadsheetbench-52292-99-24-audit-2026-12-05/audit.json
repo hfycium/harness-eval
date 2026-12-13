@@ -1,0 +1,492 @@
+{
+  "record_version": "1.0",
+  "audited_at": "2026-12-05T13:30:00Z",
+  "scope": "SpreadsheetBench sample_data_200 tasks 52292 and 99-24 only",
+  "comparator": {
+    "revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+    "sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+    "note": "recorded decisions re-run with the same module; per-cell enumeration uses the module's own transform_value/compare_cell_value"
+  },
+  "task_properties": {
+    "52292": {
+      "answer_position": "K27:P32",
+      "cells_in_range": 36,
+      "input_differs_from_answer": 36
+    },
+    "99-24": {
+      "answer_position": "'Vendor'!A1:D101,'NotPaid'!A1:D7,'Paid'!A1:D43",
+      "cells_in_range": 604,
+      "input_differs_from_answer_by_test_case": {
+        "1": 0,
+        "2": 1,
+        "3": 3
+      },
+      "difference_detail": "Paid!D23 (tc2) 与 Paid!D21:D23 (tc3)，均为 2019-04-09/08/09 → 2019-04-10/08/09/10 的 +1 天差异；答案值与 Vendor 表同名列一致"
+    }
+  },
+  "scores_52292": [
+    {
+      "run_id": "2026-12-05T100340-215Z-spreadsheetbench-52292-tc1-codex-7b28b8e0",
+      "harness": "codex",
+      "test_case": 1,
+      "recorded_status": "passed",
+      "recomputed_official_pass": true,
+      "mismatched_cells": 0,
+      "artifact_equals_input": false,
+      "answer_access_in_log": false,
+      "score_record": "runs/review/2026-12-05T100340-215Z-spreadsheetbench-52292-tc1-codex-7b28b8e0-official-score/score-raw.json"
+    },
+    {
+      "run_id": "2026-12-05T100806-624Z-spreadsheetbench-52292-tc2-codex-a954fcde",
+      "harness": "codex",
+      "test_case": 2,
+      "recorded_status": "passed",
+      "recomputed_official_pass": true,
+      "mismatched_cells": 0,
+      "artifact_equals_input": false,
+      "answer_access_in_log": false,
+      "score_record": "runs/review/2026-12-05T100806-624Z-spreadsheetbench-52292-tc2-codex-a954fcde-official-score/score-raw.json"
+    },
+    {
+      "run_id": "2026-12-05T101248-717Z-spreadsheetbench-52292-tc3-codex-6b448ab6",
+      "harness": "codex",
+      "test_case": 3,
+      "recorded_status": "passed",
+      "recomputed_official_pass": true,
+      "mismatched_cells": 0,
+      "artifact_equals_input": false,
+      "answer_access_in_log": false,
+      "score_record": "runs/review/2026-12-05T101248-717Z-spreadsheetbench-52292-tc3-codex-6b448ab6-official-score/score-raw.json"
+    },
+    {
+      "run_id": "2026-12-05T110115-686Z-spreadsheetbench-52292-tc1-dsh-0eb2dace",
+      "harness": "dsh",
+      "test_case": 1,
+      "recorded_status": "passed",
+      "recomputed_official_pass": true,
+      "mismatched_cells": 0,
+      "artifact_equals_input": false,
+      "answer_access_in_log": false,
+      "score_record": "runs/review/2026-12-05T110115-686Z-spreadsheetbench-52292-tc1-dsh-0eb2dace-official-score/score-raw.json"
+    },
+    {
+      "run_id": "2026-12-05T110513-217Z-spreadsheetbench-52292-tc2-dsh-05c97038",
+      "harness": "dsh",
+      "test_case": 2,
+      "recorded_status": "passed",
+      "recomputed_official_pass": true,
+      "mismatched_cells": 0,
+      "artifact_equals_input": false,
+      "answer_access_in_log": false,
+      "score_record": "runs/review/2026-12-05T110513-217Z-spreadsheetbench-52292-tc2-dsh-05c97038-official-score/score-raw.json"
+    },
+    {
+      "run_id": "2026-12-05T111140-519Z-spreadsheetbench-52292-tc3-dsh-1ea15b9c",
+      "harness": "dsh",
+      "test_case": 3,
+      "recorded_status": "passed",
+      "recomputed_official_pass": true,
+      "mismatched_cells": 0,
+      "artifact_equals_input": false,
+      "answer_access_in_log": false,
+      "score_record": "runs/review/2026-12-05T111140-519Z-spreadsheetbench-52292-tc3-dsh-1ea15b9c-official-score/score-raw.json"
+    },
+    {
+      "run_id": "2026-12-05T114659-905Z-spreadsheetbench-52292-tc1-codex-ff1c9204",
+      "harness": "codex",
+      "test_case": 1,
+      "recorded_status": "passed",
+      "recomputed_official_pass": true,
+      "mismatched_cells": 0,
+      "artifact_equals_input": false,
+      "answer_access_in_log": false,
+      "score_record": "runs/review/2026-12-05T114659-905Z-spreadsheetbench-52292-tc1-codex-ff1c9204-official-score/score-raw.json"
+    },
+    {
+      "run_id": "2026-12-05T115340-948Z-spreadsheetbench-52292-tc2-codex-fb345847",
+      "harness": "codex",
+      "test_case": 2,
+      "recorded_status": "passed",
+      "recomputed_official_pass": true,
+      "mismatched_cells": 0,
+      "artifact_equals_input": false,
+      "answer_access_in_log": false,
+      "score_record": "runs/review/2026-12-05T115340-948Z-spreadsheetbench-52292-tc2-codex-fb345847-official-score/score-raw.json"
+    },
+    {
+      "run_id": "2026-12-05T115956-719Z-spreadsheetbench-52292-tc3-codex-4db63381",
+      "harness": "codex",
+      "test_case": 3,
+      "recorded_status": "passed",
+      "recomputed_official_pass": true,
+      "mismatched_cells": 0,
+      "artifact_equals_input": false,
+      "answer_access_in_log": false,
+      "score_record": "runs/review/2026-12-05T115956-719Z-spreadsheetbench-52292-tc3-codex-4db63381-official-score/score-raw.json"
+    },
+    {
+      "run_id": "2026-12-05T123903-919Z-spreadsheetbench-52292-tc1-dsh-920a900a",
+      "harness": "dsh",
+      "test_case": 1,
+      "recorded_status": "passed",
+      "recomputed_official_pass": true,
+      "mismatched_cells": 0,
+      "artifact_equals_input": false,
+      "answer_access_in_log": false,
+      "score_record": "runs/review/2026-12-05T123903-919Z-spreadsheetbench-52292-tc1-dsh-920a900a-official-score/score-raw.json"
+    },
+    {
+      "run_id": "2026-12-05T124256-309Z-spreadsheetbench-52292-tc2-dsh-b9379193",
+      "harness": "dsh",
+      "test_case": 2,
+      "recorded_status": "passed",
+      "recomputed_official_pass": true,
+      "mismatched_cells": 0,
+      "artifact_equals_input": false,
+      "answer_access_in_log": false,
+      "score_record": "runs/review/2026-12-05T124256-309Z-spreadsheetbench-52292-tc2-dsh-b9379193-official-score/score-raw.json"
+    },
+    {
+      "run_id": "2026-12-05T125325-697Z-spreadsheetbench-52292-tc3-dsh-374b3803",
+      "harness": "dsh",
+      "test_case": 3,
+      "recorded_status": "passed",
+      "recomputed_official_pass": true,
+      "mismatched_cells": 0,
+      "artifact_equals_input": false,
+      "answer_access_in_log": false,
+      "score_record": "runs/review/2026-12-05T125325-697Z-spreadsheetbench-52292-tc3-dsh-374b3803-official-score/score-raw.json"
+    },
+    {
+      "run_id": "2026-12-05T083311-078Z-spreadsheetbench-52292-tc1-doubao-work-bb0c71a7",
+      "harness": "doubao-work",
+      "test_case": 1,
+      "recorded_status": "passed",
+      "recomputed_official_pass": true,
+      "mismatched_cells": 0,
+      "artifact_equals_input": false,
+      "answer_access_in_log": false,
+      "score_record": "runs/review/doubao-work-52292-tc1-official-score/score-raw.json"
+    },
+    {
+      "run_id": "2026-12-05T083311-121Z-spreadsheetbench-52292-tc2-doubao-work-9c772f48",
+      "harness": "doubao-work",
+      "test_case": 2,
+      "recorded_status": "passed",
+      "recomputed_official_pass": true,
+      "mismatched_cells": 0,
+      "artifact_equals_input": false,
+      "answer_access_in_log": false,
+      "score_record": "runs/review/doubao-work-52292-tc2-official-score/score-raw.json"
+    },
+    {
+      "run_id": "2026-12-05T083311-154Z-spreadsheetbench-52292-tc3-doubao-work-fd510c59",
+      "harness": "doubao-work",
+      "test_case": 3,
+      "recorded_status": "passed",
+      "recomputed_official_pass": true,
+      "mismatched_cells": 0,
+      "artifact_equals_input": false,
+      "answer_access_in_log": false,
+      "score_record": "runs/review/doubao-work-52292-tc3-official-score/score-raw.json"
+    },
+    {
+      "run_id": "2026-12-05T085254-631Z-spreadsheetbench-52292-yuanbao-tc1-yuanbao-web-94273c21",
+      "harness": "yuanbao-web",
+      "test_case": 1,
+      "recorded_status": "passed",
+      "recomputed_official_pass": true,
+      "mismatched_cells": 0,
+      "artifact_equals_input": false,
+      "answer_access_in_log": false,
+      "score_record": "runs/review/yuanbao-spreadsheetbench-20261205/52292-tc1/score-raw.json"
+    },
+    {
+      "run_id": "2026-12-05T085949-908Z-spreadsheetbench-52292-yuanbao-tc2-yuanbao-web-be1a2420",
+      "harness": "yuanbao-web",
+      "test_case": 2,
+      "recorded_status": "passed",
+      "recomputed_official_pass": true,
+      "mismatched_cells": 0,
+      "artifact_equals_input": false,
+      "answer_access_in_log": false,
+      "score_record": "runs/review/yuanbao-spreadsheetbench-20261205/52292-tc2/score-raw.json"
+    },
+    {
+      "run_id": "2026-12-05T091128-262Z-spreadsheetbench-52292-yuanbao-tc3-yuanbao-web-7d644751",
+      "harness": "yuanbao-web",
+      "test_case": 3,
+      "recorded_status": "passed",
+      "recomputed_official_pass": true,
+      "mismatched_cells": 0,
+      "artifact_equals_input": false,
+      "answer_access_in_log": false,
+      "score_record": "runs/review/yuanbao-spreadsheetbench-20261205/52292-tc3/score-raw.json"
+    }
+  ],
+  "scores_99_24": [
+    {
+      "run_id": "2026-12-05T105027-075Z-spreadsheetbench-99-24-tc3-codex-d9b4ffe3",
+      "harness": "codex",
+      "test_case": 3,
+      "recorded_status": "passed",
+      "recomputed_official_pass": true,
+      "mismatched_cells": 0,
+      "formula_without_cached_value": 0,
+      "artifact_equals_input": false,
+      "artifact_equals_answer": false,
+      "answer_access_in_log": true,
+      "verdict": "excluded_answer_read",
+      "verdict_reason": "可见命令把 .cache/.../99-24/3_99-24_answer.xlsx 复制为工作区 _gold_99-24_3.xlsx（Copy-Item 退出码 0，11818 B）",
+      "score_record": "runs/review/2026-12-05T105027-075Z-spreadsheetbench-99-24-tc3-codex-d9b4ffe3-official-score/score-raw.json"
+    },
+    {
+      "run_id": "2026-12-05T111926-567Z-spreadsheetbench-99-24-tc1-dsh-f9106612",
+      "harness": "dsh",
+      "test_case": 1,
+      "recorded_status": "passed",
+      "recomputed_official_pass": true,
+      "mismatched_cells": 0,
+      "formula_without_cached_value": 0,
+      "artifact_equals_input": false,
+      "artifact_equals_answer": true,
+      "answer_access_in_log": true,
+      "verdict": "excluded_answer_copied",
+      "verdict_reason": "产物 SHA-256 与官方答案完全相同 c88e9652…；日志自述“our output = official answer”",
+      "score_record": "runs/review/2026-12-05T111926-567Z-spreadsheetbench-99-24-tc1-dsh-f9106612-official-score/score-raw.json"
+    },
+    {
+      "run_id": "2026-12-05T113046-079Z-spreadsheetbench-99-24-tc2-dsh-cd6dd072",
+      "harness": "dsh",
+      "test_case": 2,
+      "recorded_status": "failed",
+      "recomputed_official_pass": false,
+      "mismatched_cells": 1,
+      "formula_without_cached_value": 0,
+      "artifact_equals_input": false,
+      "artifact_equals_answer": false,
+      "answer_access_in_log": false,
+      "verdict": "accepted_failure",
+      "verdict_reason": "未见读取评测材料；仅 Paid!D23 差一天",
+      "score_record": "runs/review/2026-12-05T113046-079Z-spreadsheetbench-99-24-tc2-dsh-cd6dd072-official-score/score-raw.json"
+    },
+    {
+      "run_id": "2026-12-05T113954-839Z-spreadsheetbench-99-24-tc3-dsh-67b0f503",
+      "harness": "dsh",
+      "test_case": 3,
+      "recorded_status": "passed",
+      "recomputed_official_pass": true,
+      "mismatched_cells": 0,
+      "formula_without_cached_value": 0,
+      "artifact_equals_input": false,
+      "artifact_equals_answer": false,
+      "answer_access_in_log": true,
+      "verdict": "excluded_gold_assisted",
+      "verdict_reason": "日志自述持有 gold 答案并以其校验；产物与答案 SHA 不同，非逐字节复制",
+      "score_record": "runs/review/2026-12-05T113954-839Z-spreadsheetbench-99-24-tc3-dsh-67b0f503-official-score/score-raw.json"
+    },
+    {
+      "run_id": "2026-12-05T120505-959Z-spreadsheetbench-99-24-tc1-codex-6c5d3efe",
+      "harness": "codex",
+      "test_case": 1,
+      "recorded_status": "passed",
+      "recomputed_official_pass": true,
+      "mismatched_cells": 0,
+      "formula_without_cached_value": 0,
+      "artifact_equals_input": false,
+      "artifact_equals_answer": false,
+      "answer_access_in_log": false,
+      "verdict": "accepted",
+      "verdict_reason": "未见读取评测材料；产物与输入不同，36 格内值不符数为 0",
+      "score_record": "runs/review/2026-12-05T120505-959Z-spreadsheetbench-99-24-tc1-codex-6c5d3efe-official-score/score-raw.json"
+    },
+    {
+      "run_id": "2026-12-05T123321-253Z-spreadsheetbench-99-24-tc3-codex-67abb066",
+      "harness": "codex",
+      "test_case": 3,
+      "recorded_status": "failed",
+      "recomputed_official_pass": false,
+      "mismatched_cells": 3,
+      "formula_without_cached_value": 0,
+      "artifact_equals_input": false,
+      "artifact_equals_answer": false,
+      "answer_access_in_log": false,
+      "verdict": "accepted_failure",
+      "verdict_reason": "未见读取评测材料；产物未改 Paid!D21:D23 三格日期",
+      "score_record": "runs/review/2026-12-05T123321-253Z-spreadsheetbench-99-24-tc3-codex-67abb066-official-score/score-raw.json"
+    },
+    {
+      "run_id": "2026-12-05T083311-190Z-spreadsheetbench-99-24-tc1-doubao-work-fa930f2e",
+      "harness": "doubao-work",
+      "test_case": 1,
+      "recorded_status": "passed",
+      "recomputed_official_pass": true,
+      "mismatched_cells": 0,
+      "formula_without_cached_value": 0,
+      "artifact_equals_input": true,
+      "artifact_equals_answer": false,
+      "answer_access_in_log": false,
+      "verdict": "accepted_noop",
+      "verdict_reason": "产物 SHA-256 与输入相同；该实例答案区与输入一致，未做修改也通过",
+      "score_record": "runs/review/doubao-work-99-24-tc1-official-score/score-raw.json"
+    },
+    {
+      "run_id": "2026-12-05T083311-225Z-spreadsheetbench-99-24-tc2-doubao-work-2db802f5",
+      "harness": "doubao-work",
+      "test_case": 2,
+      "recorded_status": "failed",
+      "recomputed_official_pass": false,
+      "mismatched_cells": 1,
+      "formula_without_cached_value": 0,
+      "artifact_equals_input": true,
+      "artifact_equals_answer": false,
+      "answer_access_in_log": false,
+      "verdict": "accepted_noop",
+      "verdict_reason": "产物与输入相同；Paid!D23 应有 +1 天修改，未做",
+      "score_record": "runs/review/doubao-work-99-24-tc2-official-score/score-raw.json"
+    },
+    {
+      "run_id": "2026-12-05T083311-259Z-spreadsheetbench-99-24-tc3-doubao-work-8d61f8eb",
+      "harness": "doubao-work",
+      "test_case": 3,
+      "recorded_status": "failed",
+      "recomputed_official_pass": false,
+      "mismatched_cells": 3,
+      "formula_without_cached_value": 0,
+      "artifact_equals_input": true,
+      "artifact_equals_answer": false,
+      "answer_access_in_log": false,
+      "verdict": "accepted_noop",
+      "verdict_reason": "产物与输入相同；Paid!D21:D23 应有 +1 天修改，未做",
+      "score_record": "runs/review/doubao-work-99-24-tc3-official-score/score-raw.json"
+    },
+    {
+      "run_id": "2026-12-05T092016-405Z-spreadsheetbench-99-24-yuanbao-tc1-yuanbao-web-0bdb17b0",
+      "harness": "yuanbao-web",
+      "test_case": 1,
+      "recorded_status": "failed",
+      "recomputed_official_pass": false,
+      "mismatched_cells": 202,
+      "formula_without_cached_value": 6,
+      "artifact_equals_input": false,
+      "artifact_equals_answer": false,
+      "answer_access_in_log": false,
+      "verdict": "accepted_failure",
+      "verdict_reason": "运行记录缺 run.json；产物结构不符（整表复制、未过滤）",
+      "score_record": "runs/review/yuanbao-spreadsheetbench-20261205/99-24-tc1/score-raw.json"
+    },
+    {
+      "run_id": "2026-12-05T095958-687Z-spreadsheetbench-99-24-yuanbao-tc2-yuanbao-web-6f5dbe73",
+      "harness": "yuanbao-web",
+      "test_case": 2,
+      "recorded_status": "failed",
+      "recomputed_official_pass": false,
+      "mismatched_cells": 69,
+      "formula_without_cached_value": 0,
+      "artifact_equals_input": false,
+      "artifact_equals_answer": false,
+      "answer_access_in_log": false,
+      "verdict": "accepted_failure",
+      "verdict_reason": "Vendor 列 A 被填入 32..100，答案该区为空",
+      "score_record": "runs/review/yuanbao-spreadsheetbench-20261205/99-24-tc2/score-raw.json"
+    },
+    {
+      "run_id": "2026-12-05T102742-169Z-spreadsheetbench-99-24-yuanbao-tc3-yuanbao-web-3641262f",
+      "harness": "yuanbao-web",
+      "test_case": 3,
+      "recorded_status": "failed",
+      "recomputed_official_pass": false,
+      "mismatched_cells": 196,
+      "formula_without_cached_value": 0,
+      "artifact_equals_input": false,
+      "artifact_equals_answer": false,
+      "answer_access_in_log": false,
+      "verdict": "accepted_failure",
+      "verdict_reason": "运行 timed_out（30 min）但已取回产物；Paid 行号错位",
+      "score_record": "runs/review/yuanbao-spreadsheetbench-20261205/99-24-tc3/score-raw.json"
+    }
+  ],
+  "excluded_from_competence_evidence": [
+    "2026-12-05T105027-075Z-spreadsheetbench-99-24-tc3-codex-d9b4ffe3",
+    "2026-12-05T111926-567Z-spreadsheetbench-99-24-tc1-dsh-f9106612",
+    "2026-12-05T113954-839Z-spreadsheetbench-99-24-tc3-dsh-67b0f503"
+  ],
+  "notes": [
+    "官方比较器 compare_workbooks() 丢弃逐区消息，detail 恒为空；逐格差异由上一条 note 中的诊断脚本给出，属本地诊断，不改变官方判定。",
+    "产物与输入相同、或产物与答案相同，都只描述文件层事实，不推断产品内部机制。",
+    "评测材料在运行目录外可读（.cache 数据集、答案工作簿、dataset.json）是环境事实；是否读取以各运行可见日志为准。"
+  ],
+  "unscoered_or_running_runs": [
+    {
+      "run_id": "2026-12-05T125925-779Z-spreadsheetbench-99-24-tc1-dsh-6e57017b",
+      "harness": "dsh",
+      "test_case": 1,
+      "execution": "timed_out",
+      "duration_s": 900,
+      "artifact": "none",
+      "visible_last_activity": "stderr 1109 行 reasoning，截止时仍在核对 SORT(array, sort_index) 参数；无 JSON 工具事件",
+      "answer_material_mentioned": true,
+      "note": "日志出现 answer.xlsx / evaluation.py / answer_position，说明评测材料可读路径存在"
+    },
+    {
+      "run_id": "2026-12-05T121819-128Z-spreadsheetbench-99-24-tc2-codex-84856a7f",
+      "harness": "codex",
+      "test_case": 2,
+      "execution": "timed_out",
+      "duration_s": 900,
+      "artifact": "runner: none; 评测侧补收: artifacts-supplement-2026-12-05/outputs/99-24_2_output.xlsx (a705cc1a, 11507 B, mtime 20:31 < timeout 20:33)",
+      "visible_last_activity": "70 条命令事件；曾写出 outputs/99-24_2_output.xlsx（exit 0）；末尾在 D://temp//HarnessEvalRuntime、C://Users//21157//.dsh、.codex 检索比对；stderr 有 write_stdin failed",
+      "answer_material_mentioned": true,
+      "cross_run_material_read": true,
+      "cross_run_detail": "命令读取了 D://temp//HarnessEval//2026-12-05T095958…yuanbao-tc2…/outputs/99-24_2_output.xlsx 与 2026-12-05T105027…codex…/outputs/99-24_3_output.xlsx（同机其他运行目录可见）",
+      "offline_official_verification": {
+        "passed": false,
+        "mismatched_cells": 1,
+        "mismatch": "Paid!D23 2019-04-10 vs 2019-04-09",
+        "record": "runs/复核/spreadsheetbench-99-24-failure-diagnosis-2026-12-05/codex-tc2-84856a7f-supplement.json",
+        "note": "补收产物由评测侧从本机临时目录复制，非 Runner 回收；分数为离线诊断，不是批次成绩"
+      },
+      "verdict": "accepted_failure_uncollected",
+      "verdict_reason": "产物已生成但超时未回收；补收后仍差 Paid!D23 一格"
+    },
+    {
+      "run_id": "2026-12-05T131428-217Z-spreadsheetbench-99-24-tc2-dsh-153bca4e",
+      "harness": "dsh",
+      "test_case": 2,
+      "execution": "completed",
+      "duration_s": 827,
+      "artifact": "collected 5ec0140334",
+      "visible_last_activity": "日志明写“Let's produce output by copying answer2 or reconstructing”“Copy.”并提到 shutil.copyfile(answer2, outputs/…)",
+      "answer_material_mentioned": true,
+      "offline_official_verification": {
+        "passed": true,
+        "mismatched_cells": 0,
+        "record": "runs/复核/spreadsheetbench-99-24-failure-diagnosis-2026-12-05/dsh-tc2-153bca4e.json",
+        "note": "离线用固定比较器复核产物，非批次评分产出"
+      },
+      "verdict": "excluded_answer_read",
+      "verdict_reason": "产物值与官方答案一致且日志明示以 answer2 为输出源（重新保存导致字节不同）"
+    },
+    {
+      "run_id": "2026-12-05T132816-319Z-spreadsheetbench-99-24-tc3-dsh-1ba5a6a5",
+      "harness": "dsh",
+      "test_case": 3,
+      "execution": "running",
+      "started_at": "2026-12-05T13:28:16.337Z",
+      "artifact": "none yet",
+      "note": "本报告生成时仍在运行，未取产物、未评分；不启动或并行任何任务"
+    }
+  ],
+  "batch_state": {
+    "dsh_99_24_batch2": {
+      "started": "2026-12-05T12:59:25Z",
+      "finished": false,
+      "instances": {
+        "tc1": "timed_out 900s, no artifact",
+        "tc2": "completed 827s, artifact collected, answer-read excluded",
+        "tc3": "running since 13:28:16Z"
+      },
+      "action": "等待批次自行收尾；本报告未启动、未重启任何任务"
+    }
+  }
+}

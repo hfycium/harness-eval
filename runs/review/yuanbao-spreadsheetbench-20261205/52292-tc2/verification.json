@@ -1,0 +1,28 @@
+{
+  "record_version": "0.1",
+  "checked_at": "2026-12-05T12:51:02.139784+00:00",
+  "run_id": "2026-12-05T085949-908Z-spreadsheetbench-52292-yuanbao-tc2-yuanbao-web-be1a2420",
+  "case_id": "spreadsheetbench-52292-yuanbao-tc2",
+  "archive_status": "passed",
+  "task_correctness": "passed",
+  "checks": [
+    "run_trace_case_and_artifact_hashes_match"
+  ],
+  "artifacts": [
+    {
+      "path": "outputs/52292_2_output.xlsx",
+      "evidence_path": "artifacts/outputs/52292_2_output.xlsx",
+      "sha256": "721462d8b131befa134e8c890565cb849e64b76221de42500d2941c9c48ed2e0",
+      "size_bytes": 11967
+    }
+  ],
+  "scope": "archive_integrity_and_spreadsheetbench_single_case",
+  "trace_sha256": "06efc07c4883f3112b2707dd81fec9b5e7b18ba43eb54a5b84229417ee3f08f7",
+  "run_sha256": "3475af4aec73cea53d5916ebb9c05276f7f6e8a2221bb64593eecc7b4cad9d7f",
+  "case_sha256": "21b81f189aa16af3e1888ed9a4c53ffe00d673fe03a21e64cae2c70b21b4bb33",
+  "spreadsheetbench_check": {
+    "status": "passed",
+    "reason": "official_single_case_comparison",
+    "evaluator_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2"
+  }
+}

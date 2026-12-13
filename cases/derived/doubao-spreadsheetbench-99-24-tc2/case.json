@@ -1,0 +1,25 @@
+{
+    "case_id":  "spreadsheetbench-99-24-tc2",
+    "case_version":  "1.0",
+    "dataset":  "SpreadsheetBench/sample_data_200",
+    "dataset_task_id":  "99-24",
+    "test_case_index":  2,
+    "source_revision":  "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+    "instruction_type":  "Sheet-Level Manipulation",
+    "answer_position":  "\u0027Vendor\u0027!A1:D101,\u0027NotPaid\u0027!A1:D7,\u0027Paid\u0027!A1:D43",
+    "prompt_source":  "cases/derived/doubao-spreadsheetbench-99-24-tc2/prompt.md",
+    "input_source":  ".cache/spreadsheetbench/e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2/sample_data_200/spreadsheet/99-24/2_99-24_input.xlsx",
+    "input_destination":  "inputs/2_99-24_input.xlsx",
+    "source_input_sha256":  "02aae06a05fc26e6c08fbf367b78b1cca244d1bc3df3f15f32a8695e0a90db43",
+    "expected_artifacts":  [
+                               "outputs/99-24_2_output.xlsx"
+                           ],
+    "oracle":  {
+                   "type":  "spreadsheetbench-official",
+                   "status":  "evaluator_only"
+               },
+    "limits":  {
+                   "timeout_seconds":  900,
+                   "budget":  null
+               }
+}

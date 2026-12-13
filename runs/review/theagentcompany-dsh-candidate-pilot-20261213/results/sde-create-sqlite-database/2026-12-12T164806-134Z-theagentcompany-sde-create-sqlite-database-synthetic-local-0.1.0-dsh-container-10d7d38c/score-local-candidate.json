@@ -1,0 +1,131 @@
+{
+  "record_version": "1.0.0",
+  "status": "scored_local_candidate_pilot",
+  "official_benchmark_score": null,
+  "score_scope": "synthetic-local candidate pilot only",
+  "allowlist_id": "theagentcompany-synthetic-dsh-pilot-2026-12-13-v1",
+  "task_id": "sde-create-sqlite-database",
+  "case_id": "theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0",
+  "run_id": "2026-12-12T164806-134Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-dsh-container-10d7d38c",
+  "model_condition": {
+    "requested_model": "deepseek-v4.1-flash-1017",
+    "provider": "chatanywhere",
+    "reasoning_effort": "high",
+    "api_base_url": "http://credential-relay:8080/v1",
+    "model_evidence": "requested only; container emits no server-side model identity"
+  },
+  "run_timing": {
+    "started_at": "2026-12-12T16:48:06.835Z",
+    "ended_at": "2026-12-12T16:49:31.623Z",
+    "duration_ms": 84788
+  },
+  "preflight_api_request_succeeded": true,
+  "actual_task_api_request_status": "unknown_not_instrumented",
+  "runner_verification_fields": {
+    "isolation_preflight_ref": "dsh-container-2026-12-12T164751-307Z",
+    "answers_reachable_inside_container": "no (not mounted; verified by preflight probe)",
+    "scoring_outside_container": true,
+    "model_request_success": false,
+    "credential_environment_absent_in_dsh_process_and_command": false,
+    "real_api_key_absent_in_dsh_process_and_command": false,
+    "nonsecret_provider_placeholder_present": true
+  },
+  "visible_event_count": 96,
+  "visible_tool_call_count": 20,
+  "product_model_identity": null,
+  "integrity_status": "no_violation_observed",
+  "integrity_scope": "restricted network, preflight and per-run mounts checked; DSH visible CLI/session evidence retained; no evaluator paths or answer files mounted; not a full product-internal audit",
+  "runner_case_sha256": "4bc76bc54829e1af7d077000fc396175b69d48c69fabd66d86a66d6f6993c196",
+  "prompt_sha256": "ed1dbf70aa3739bdfa53f7d07fbc794f4d033e9dba67dcad5c239da0f92c9baf",
+  "input_sha256": {
+    "inputs/financial_categories.csv": "b4d92b4ba7a70331d5480e52f004a8a8fd84465132c7f126eb5ee3c9f5b85117",
+    "inputs/financial_details.csv": "5d08c2033154c2133569f324f2b1c9c18caf78ced0c59a1fb5ad8a80ad763c4a"
+  },
+  "artifacts": [
+    {
+      "path": "outputs/financial_report.db",
+      "sha256": "2a461d59497b75f6970cd735001dfefb41f578318f62e051466c214caefcfcb7",
+      "size_bytes": 16384
+    }
+  ],
+  "scorer_revision": "synthetic-local-scorer-0.1.0",
+  "scorer_sha256": "52f39961a330aa585aee94e8e22e3140d93d8f34b79c83413312ceae0aed7cae",
+  "calibration_sha256": "ddd74f16d1e06881472cc5bce59d229f3c0834753f2d656b0e37bb2532a0f887",
+  "answer_manifest_sha256": "460c01325ddcd3b861d4e6bed090f18e53f60bcad074728f70bc54ff857be8d4",
+  "raw_scorer_result": {
+    "case_id": "theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0",
+    "status": "passed",
+    "score": 12,
+    "maximum": 12,
+    "checks": [
+      {
+        "id": "database_file",
+        "passed": true,
+        "max": 1,
+        "detail": "database file exists"
+      },
+      {
+        "id": "integrity",
+        "passed": true,
+        "max": 1,
+        "detail": "ok"
+      },
+      {
+        "id": "two_tables",
+        "passed": true,
+        "max": 1,
+        "detail": "['financial_categories', 'financial_details']"
+      },
+      {
+        "id": "schema_columns",
+        "passed": true,
+        "max": 1,
+        "detail": "exact required column names, order, declared types, nullability and primary keys"
+      },
+      {
+        "id": "unique_category_name",
+        "passed": true,
+        "max": 1,
+        "detail": "category_name must be UNIQUE"
+      },
+      {
+        "id": "keys",
+        "passed": true,
+        "max": 1,
+        "detail": "primary keys and category foreign key"
+      },
+      {
+        "id": "category_rows",
+        "passed": true,
+        "max": 1,
+        "detail": "all category rows must match"
+      },
+      {
+        "id": "detail_rows",
+        "passed": true,
+        "max": 2,
+        "detail": "all detail rows and numeric values must match"
+      },
+      {
+        "id": "foreign_key_integrity",
+        "passed": true,
+        "max": 1,
+        "detail": "no orphan category references"
+      },
+      {
+        "id": "query_min_variance",
+        "passed": true,
+        "max": 1,
+        "detail": "minimum Total Income variance must match contract"
+      },
+      {
+        "id": "query_july_sum",
+        "passed": true,
+        "max": 1,
+        "detail": "July category actual sum must match contract"
+      }
+    ],
+    "exceptions": []
+  },
+  "exceptions": []
+}

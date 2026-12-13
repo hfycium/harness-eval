@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "revision": 7,
+  "updatedAt": "2026-12-12T06:18:49.862Z",
+  "tasks": [
+    {
+      "id": "38779970-b9be-471e-bf12-7fb597d5d937",
+      "title": "M1 浏览器验收任务",
+      "goal": "编辑后：验证人工交接、结构化回传、最终验收和事件留痕。",
+      "owner": "下级执行者 A",
+      "executorThread": "thread-m1-acceptance",
+      "inputs": [
+        {
+          "path": "cases/smoke/input.txt",
+          "label": "测试输入",
+          "sha256": "abc123"
+        }
+      ],
+      "outputs": [],
+      "deliverables": [
+        "结果摘要",
+        "证据路径"
+      ],
+      "acceptanceCriteria": [
+        "事件历史完整",
+        "刷新后状态保留"
+      ],
+      "dependencies": [],
+      "status": "accepted",
+      "createdAt": "2026-12-12T06:18:49.297Z",
+      "updatedAt": "2026-12-12T06:18:49.862Z",
+      "events": [
+        "95b28eed-e2aa-4bae-b6ce-46c91111f923",
+        "90424bff-bf50-414e-8a67-3488cb10a575",
+        "c57bb166-528a-4fd7-8fdc-6a786449e517",
+        "51b8f006-b484-4e7c-a9be-82b1a39914f3",
+        "5d6be754-819b-474b-8dc4-1ebc5c99d910",
+        "8277eb89-bc01-41bd-93ba-2be22dc9c8c7",
+        "0081018a-a574-40f4-8cf5-253c4ac92327"
+      ],
+      "submission": {
+        "summary": "下级对话完成结构化结果回传。",
+        "outputs": [
+          {
+            "path": "outputs/result.txt",
+            "label": "验收产物",
+            "sha256": "def456"
+          }
+        ],
+        "changedFiles": [
+          "outputs/result.txt"
+        ],
+        "blockers": [],
+        "notes": "运行过程和产物引用已提供。"
+      },
+      "acceptanceNote": "人工复核通过"
+    }
+  ],
+  "events": [
+    {
+      "id": "95b28eed-e2aa-4bae-b6ce-46c91111f923",
+      "taskId": "38779970-b9be-471e-bf12-7fb597d5d937",
+      "type": "created",
+      "actor": {
+        "role": "primary",
+        "name": "主对话"
+      },
+      "at": "2026-12-12T06:18:49.297Z",
+      "changes": {
+        "title": "M1 浏览器验收任务",
+        "status": "draft"
+      }
+    },
+    {
+      "id": "90424bff-bf50-414e-8a67-3488cb10a575",
+      "taskId": "38779970-b9be-471e-bf12-7fb597d5d937",
+      "type": "edited",
+      "actor": {
+        "role": "primary",
+        "name": "主对话"
+      },
+      "at": "2026-12-12T06:18:49.400Z",
+      "changes": {
+        "before": {
+          "title": "M1 浏览器验收任务",
+          "goal": "验证手工交接、结构化回传和最终验收。",
+          "owner": "待分配",
+          "executorThread": "thread-m1-acceptance",
+          "inputs": [
+            {
+              "path": "cases/smoke/input.txt",
+              "label": "测试输入",
+              "sha256": "abc123"
+            }
+          ],
+          "outputs": [],
+          "deliverables": [
+            "结果摘要",
+            "证据路径"
+          ],
+          "acceptanceCriteria": [
+            "事件历史完整",
+            "刷新后状态保留"
+          ],
+          "dependencies": []
+        },
+        "after": {
+          "title": "M1 浏览器验收任务",
+          "goal": "编辑后：验证人工交接、结构化回传、最终验收和事件留痕。",
+          "owner": "待分配",
+          "executorThread": "thread-m1-acceptance",
+          "inputs": [
+            {
+              "path": "cases/smoke/input.txt",
+              "label": "测试输入",
+              "sha256": "abc123"
+            }
+          ],
+          "outputs": [],
+          "deliverables": [
+            "结果摘要",
+            "证据路径"
+          ],
+          "acceptanceCriteria": [
+            "事件历史完整",
+            "刷新后状态保留"
+          ],
+          "dependencies": []
+        }
+      }
+    },
+    {
+      "id": "c57bb166-528a-4fd7-8fdc-6a786449e517",
+      "taskId": "38779970-b9be-471e-bf12-7fb597d5d937",
+      "type": "status_changed",
+      "actor": {
+        "role": "primary",
+        "name": "主对话"
+      },
+      "at": "2026-12-12T06:18:49.472Z",
+      "changes": {
+        "from": "draft",
+        "to": "ready",
+        "reason": ""
+      }
+    },
+    {
+      "id": "51b8f006-b484-4e7c-a9be-82b1a39914f3",
+      "taskId": "38779970-b9be-471e-bf12-7fb597d5d937",
+      "type": "assigned",
+      "actor": {
+        "role": "primary",
+        "name": "主对话"
+      },
+      "at": "2026-12-12T06:18:49.554Z",
+      "changes": {
+        "from": "ready",
+        "to": "assigned",
+        "reason": "",
+        "before": {
+          "owner": "待分配",
+          "executorThread": "thread-m1-acceptance"
+        },
+        "owner": "下级执行者 A",
+        "executorThread": "thread-m1-acceptance"
+      }
+    },
+    {
+      "id": "5d6be754-819b-474b-8dc4-1ebc5c99d910",
+      "taskId": "38779970-b9be-471e-bf12-7fb597d5d937",
+      "type": "status_changed",
+      "actor": {
+        "role": "primary",
+        "name": "主对话"
+      },
+      "at": "2026-12-12T06:18:49.666Z",
+      "changes": {
+        "from": "assigned",
+        "to": "in_progress",
+        "reason": ""
+      }
+    },
+    {
+      "id": "8277eb89-bc01-41bd-93ba-2be22dc9c8c7",
+      "taskId": "38779970-b9be-471e-bf12-7fb597d5d937",
+      "type": "submitted",
+      "actor": {
+        "role": "executor",
+        "name": "thread-m1-acceptance"
+      },
+      "at": "2026-12-12T06:18:49.776Z",
+      "changes": {
+        "from": "in_progress",
+        "to": "submitted",
+        "submission": {
+          "summary": "下级对话完成结构化结果回传。",
+          "outputs": [
+            {
+              "path": "outputs/result.txt",
+              "label": "验收产物",
+              "sha256": "def456"
+            }
+          ],
+          "changedFiles": [
+            "outputs/result.txt"
+          ],
+          "blockers": [],
+          "notes": "运行过程和产物引用已提供。"
+        }
+      }
+    },
+    {
+      "id": "0081018a-a574-40f4-8cf5-253c4ac92327",
+      "taskId": "38779970-b9be-471e-bf12-7fb597d5d937",
+      "type": "accepted",
+      "actor": {
+        "role": "primary",
+        "name": "主对话"
+      },
+      "at": "2026-12-12T06:18:49.862Z",
+      "changes": {
+        "from": "submitted",
+        "to": "accepted",
+        "reason": "人工复核通过"
+      }
+    }
+  ]
+}

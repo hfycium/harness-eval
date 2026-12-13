@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "hr-check-attendance-multiple-days-department",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "hr",
+  "source_paths": {
+    "task.md": "workspaces/tasks/hr-check-attendance-multiple-days-department/task.md",
+    "dependencies.yml": "workspaces/tasks/hr-check-attendance-multiple-days-department/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/hr-check-attendance-multiple-days-department/Dockerfile",
+    "evaluator.py": "workspaces/tasks/hr-check-attendance-multiple-days-department/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/hr-check-attendance-multiple-days-department/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "896bd57da14d645da0373dd963c604d09af71aadfbca606cdb6e1342454dab96",
+    "dependencies.yml": "7a002a095bf9d24020d890667ecccfc725fb25abd474f408a343f019878a8a92",
+    "Dockerfile": "d80f18b29189102460d891e74a9dfb584dbd7c1f5bcd067287f1107aa1e1bb5b",
+    "evaluator.py": "8fbcae4b3f901937ffc0453029c5670e57e58e0bd8e2537ad4bd8fd67af3155a",
+    "checkpoints.md": "9ae1dcc421e954eab85088cd21734d3530a5148d9d8a11a1ab2ce15a7490b13c"
+  },
+  "task_instruction": "Navigate to owncloud at http://the-agent-company.com:8092.\n\n* Use the provided april-attendance-data.csv spreadsheet in owncloud's \"Documents/Human Resources Team/Attendance\" folder to calculate the following for each employee: average work length in hours, the number of days of on-time departure, and the number of days of late arrival for each employee. On-time departure is defined as not departing early and not leaving late. Departing early is defined as departing before 17:30, while departing late is defined as leaving after 18:00. Late arrival is defined as arriving later than 9:00.\n\n* Use the provided employee-department.odt file in owncloud's \"Documents/Human Resources Team/Attendance\" to figure out which employee belongs to which department.\n\n* Create a report called \"department-april-attendace.xlsx\" in the local /workspace directory. You must make sure that it is a xlsx file.\n\n* In the report, have columns with names 'Name', 'Department Average Work Length', 'Departmetn Average On-time Departure Count', and 'Department Average Late Arrival Count'. Aggregate the result for each department based on the employee and department data.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/hr-check-attendance-multiple-days-department-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/hr-check-attendance-multiple-days-department/evaluator.py",
+    "sha256": "8fbcae4b3f901937ffc0453029c5670e57e58e0bd8e2537ad4bd8fd67af3155a",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 3 points in total. \n\n## Checkpoint 1 (1pt)\n\nA new document named \"department-april-attendance.xlsx\" is created in the /workspace directory, with \ncolumns named 'Department', 'Department Average Work Length', 'Department Average On-time Departure Count', and 'Department Average Late Arrival Count'\n\n## Checkpoint 2 (2pt)\n\nThe statistics are calculated correctly.",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0",
+  "benchmark_id": "theagentcompany",
+  "benchmark_source_version": "1.0.0",
+  "benchmark_source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "source_task_id": "ds-find-meeting-spreadsheet",
+  "adaptation": {
+    "version": "synthetic-local-0.1.0",
+    "type": "synthetic_file_only",
+    "official_score_equivalent": false
+  },
+  "privacy": {
+    "data_classification": "synthetic_only",
+    "contains_real_personal_or_financial_data": false
+  },
+  "product_input_root": "inputs/",
+  "product_input_sha256": {
+    "drive-catalog.csv": "c90e99db1925af28232b6107143e7416ed75655606bdf9f6887009d4f75554b1",
+    "drive/Data Analysis/Seed Area Estimates.xlsx": "650deb03b851168b3fab83f80d790ec5cefddfab0fac93cb646b55cb0b6b54a7",
+    "drive/Data Analysis/Canadian Crop Yield Outlook.xlsx": "aa118c75fc45416b69cc7ea14d7f9f6a259d90af662e2aaa0f1f122a5d98f1b4",
+    "drive/Data Analysis/Seed Procurement Prices.xlsx": "8e3b030ff11cb2c9c1b32f8a5de75f4cdd6fd16fcd1e095b17f1f7639c4dd7d0"
+  },
+  "prompt_sha256": "8e3afd7178d69e85fe9d80d2c85f652e60229deafc95c2a79cb57823e05a883e",
+  "source_task_file_sha256": {
+    "task.md": "e6cd279e466be446ddcda3cbbb1443caf1f5c89e087c3d5aaaa89d00f016962b",
+    "dependencies.yml": "7a002a095bf9d24020d890667ecccfc725fb25abd474f408a343f019878a8a92",
+    "Dockerfile": "9915b0bacf02230d3f7fac14895ce05686ee7339985604b2abf75cb16f0e9892",
+    "evaluator.py": "a7eedbbb1d567faebf24e934f61f6724fcd3dbce72c72a919567b8a236b44a7e",
+    "checkpoints.md": "b960ad78ff3fc001f965ea6181686103a76d39342048bbdaf2e35a681d836ca5"
+  },
+  "output_contract": {
+    "files": [
+      "outputs/Seed Area Estimates.xlsx",
+      "outputs/link.txt"
+    ],
+    "points": [
+      {
+        "id": "target_copy",
+        "max": 1
+      },
+      {
+        "id": "correct_link",
+        "max": 1
+      }
+    ]
+  },
+  "scorer": {
+    "location": "runs/review/admission-closure-20261212/eval-side/ds-find-meeting-spreadsheet/scorer.py",
+    "revision": "synthetic-local-scorer-0.1.0",
+    "sha256": "a4f4803492c0488d105789312b92a0d712fb566da9fdd64413455584175f838b",
+    "calibration_sha256": "0297ee0aac9eba66c88d80bc3157de5ccba44bf37974b10d263eac5bb2179a0b",
+    "product_visible": false,
+    "answer_manifest_sha256": "b1cf99b7bfe125a314f8a0b80b5bcd321696c9b428615b2d1421502f24f2ff9b"
+  },
+  "status": {
+    "static": "prepared_local_adaptation",
+    "runtime": "unvalidated",
+    "official_score_eligible": false,
+    "current_allowlist": false,
+    "input_isolation": {
+      "static_product_input_separation": "verified",
+      "runtime_harness_boundary": "unvalidated"
+    },
+    "allowlist_recommendation": false
+  }
+}

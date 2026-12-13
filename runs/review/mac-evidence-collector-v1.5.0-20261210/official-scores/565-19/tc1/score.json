@@ -1,0 +1,28 @@
+{
+  "record_version": "0.2",
+  "scored_at": "2026-12-10T05:32:17.712119+00:00",
+  "case_id": "spreadsheetbench-565-19-tc1",
+  "dataset_task_id": "565-19",
+  "test_case_index": 1,
+  "harness_id": "doubao-work-manual-ui",
+  "run_id": "manual-handoff-doubao-session-38459657689482242",
+  "scope": "single_test_case_result",
+  "status": "passed",
+  "reason": "official_single_case_comparison",
+  "benchmark_score": null,
+  "score_explanation": "One official task instance was compared; task-level soft/hard scores require all three instances.",
+  "evaluator": {
+    "revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+    "path": "F:\\大学\\大三上\\Harness评测-交付\\public\\spreadsheetbench\\evaluation\\evaluation.py",
+    "sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8"
+  },
+  "answer": {
+    "path": "F:\\大学\\大三上\\Harness评测-交付\\runs\\isolated\\spreadsheetbench-eight-task-codex-pilot-20261208\\eval-private\\answers\\565-19\\tc1\\answer.xlsx",
+    "sha256": "02b28bfa0cc69cfc89894edfb2ee265221e62b5f40d4542d3d26427ac107dd2d"
+  },
+  "output": {
+    "path": "F:\\大学\\大三上\\Harness评测-交付\\runs\\review\\mac-evidence-collector-v1.5.0-20261210\\normalized-input\\doubao-work\\handoff-doubao-session-38459657689482242\\artifacts\\output.xlsx",
+    "sha256": "ef9472df15f5ac093177142959705a07e0592b7074a35e6672d6cd3094d91237"
+  },
+  "detail": ""
+}

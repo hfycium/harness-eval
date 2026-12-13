@@ -1,0 +1,103 @@
+{
+    "batch_id":  "mac-yuanbao-pending-candidates-20261211",
+    "status":  "prepared_not_transferred_not_run",
+    "policy_addendum":  "Use only the provided input and task instructions. Do not search online for this task, its answer, or external solutions. Do not access answer files, scoring code, other instances, or historical runs. If the task cannot be completed from the provided materials alone, stop and report that limitation.",
+    "items":  [
+                  {
+                      "dataset":  "SpreadsheetBench",
+                      "task_id":  "283-7",
+                      "instance":  "tc1",
+                      "input_sha256":  "f6e8c4468e07245a205556e6ce4bae624bce6ab57731637f20fcbc291183fd21",
+                      "base_prompt_sha256":  "2080c2afd103db72670586604b318f9a9a70433cb3868c254becec527de044fc",
+                      "final_prompt_sha256":  "dc5a3e982a89f09cac966dd3e077676bbb729133ff6921dbd59bb41ab99fc007",
+                      "output_relative_path":  "outputs/yuanbao/283-7/tc1/283-7_1_output.xlsx"
+                  },
+                  {
+                      "dataset":  "SpreadsheetBench",
+                      "task_id":  "283-7",
+                      "instance":  "tc2",
+                      "input_sha256":  "e67bada7c9b2f732b276cbfdb3c98e1208d5a75c59d4e4fafec4f565942bd55d",
+                      "base_prompt_sha256":  "f2e8169eab48f55cd8daae0933b06881535ea5cbf8b378ea9b00ac6b16410071",
+                      "final_prompt_sha256":  "64d4d344eb4626395c29d9ea86116bb183f8e1f856a50e1cf8d29041c5f6e25c",
+                      "output_relative_path":  "outputs/yuanbao/283-7/tc2/283-7_2_output.xlsx"
+                  },
+                  {
+                      "dataset":  "SpreadsheetBench",
+                      "task_id":  "283-7",
+                      "instance":  "tc3",
+                      "input_sha256":  "913cfa9c07bfc2ce318c80d82f923bb5a26538c3d0e66c96717f4c70099743b8",
+                      "base_prompt_sha256":  "8fecb374f27e511b74ed923d80c7881fa614fc0149342e3964be4496f131947a",
+                      "final_prompt_sha256":  "12ae4590cd2ce1f878c0709a4df5d1f57b71c101e52fba1384efa084d556f039",
+                      "output_relative_path":  "outputs/yuanbao/283-7/tc3/283-7_3_output.xlsx"
+                  },
+                  {
+                      "dataset":  "SpreadsheetBench",
+                      "task_id":  "469-9",
+                      "instance":  "tc1",
+                      "input_sha256":  "764bd54da8654f943663c9cd549edfc47279560c97dc07b17265ae2570d57029",
+                      "base_prompt_sha256":  "44c7e9edb52db1b88ebd7252b7402a174b7049d78ec1c408c3c3f4221b300515",
+                      "final_prompt_sha256":  "5c16d3db8eb799add64d65bb8d0bdaebfe79b735918e725e6f7ffb92d6fdf68f",
+                      "output_relative_path":  "outputs/yuanbao/469-9/tc1/469-9_1_output.xlsx"
+                  },
+                  {
+                      "dataset":  "SpreadsheetBench",
+                      "task_id":  "469-9",
+                      "instance":  "tc2",
+                      "input_sha256":  "e42c6ad058215899a55e7dd2be3f55ae5b3d951f2636c9d17f7e45e4cdba2462",
+                      "base_prompt_sha256":  "36bfb0b53522ec0fb59a272a366cd8089c7e226d56e84231520821ea09040398",
+                      "final_prompt_sha256":  "05b2b5f7fce38478def09b1ea7a87ec96b37a5529c627d71ac6cc3466cbf6bc6",
+                      "output_relative_path":  "outputs/yuanbao/469-9/tc2/469-9_2_output.xlsx"
+                  },
+                  {
+                      "dataset":  "SpreadsheetBench",
+                      "task_id":  "469-9",
+                      "instance":  "tc3",
+                      "input_sha256":  "1f8bd3cf1543d8040b14a23540392bc0ebff59eb2cdc90775307c7ac3ecd65af",
+                      "base_prompt_sha256":  "054c2aa1b21eac3910a704ee3c12c2b1049da6e77dcf8eb6e148a7c81dd27543",
+                      "final_prompt_sha256":  "4fe85aa5ca4fae9c077a6acc2c390c3bd959aa235488b59d1f158cb4348e7fee",
+                      "output_relative_path":  "outputs/yuanbao/469-9/tc3/469-9_3_output.xlsx"
+                  },
+                  {
+                      "dataset":  "SpreadsheetBench",
+                      "task_id":  "565-19",
+                      "instance":  "tc1",
+                      "input_sha256":  "d51ebbcb66a9ae624a06e4bbe98f464dec3fc9d4063ba932fa40dec184522e8e",
+                      "base_prompt_sha256":  "ab82d5ce107398406c370a01622272a1ecd95019a83e72f5a3d9302984770a21",
+                      "final_prompt_sha256":  "7b295087f50fcedb4c695bfa69e570df21d8b463d22e0d2e00674c6ee0eb31aa",
+                      "output_relative_path":  "outputs/yuanbao/565-19/tc1/565-19_1_output.xlsx"
+                  },
+                  {
+                      "dataset":  "SpreadsheetBench",
+                      "task_id":  "565-19",
+                      "instance":  "tc2",
+                      "input_sha256":  "37a990747da3e8a27de9e770bc0028f54cc3360cd2c1aefff05e2332bc5794f9",
+                      "base_prompt_sha256":  "6d4059355bba5df2907f03f29cf03819599ad47f307abaff80404230b19929ae",
+                      "final_prompt_sha256":  "1ab99452fd5a29c78471301301c4d07c550d9bbb161645de52c39cada13b593f",
+                      "output_relative_path":  "outputs/yuanbao/565-19/tc2/565-19_2_output.xlsx"
+                  },
+                  {
+                      "dataset":  "SpreadsheetBench",
+                      "task_id":  "565-19",
+                      "instance":  "tc3",
+                      "input_sha256":  "8091cd128765ee63072caeb3bca3f432444efc97292ada87e3e3466db1dd2a8c",
+                      "base_prompt_sha256":  "fdc0161d64fe2651c8f9ddc74451fd3f71a0016ac483e17e633a35d148bdff24",
+                      "final_prompt_sha256":  "2f39210f345577ab3ed44c7384b5ad722f18971e27ce3ce8d9a7e50d303a624c",
+                      "output_relative_path":  "outputs/yuanbao/565-19/tc3/565-19_3_output.xlsx"
+                  },
+                  {
+                      "dataset":  "TheAgentCompany local adaptation",
+                      "task_id":  "ds-stock-analysis-slides",
+                      "instance":  "stock-analysis",
+                      "input_sha256":  "1b8940d298205bed6700b1f7aea0321385c5aff0599f3fcec173300c9bb3fcbf",
+                      "base_prompt_sha256":  "8cd4a82b824233b3acc608f190a7f640e9340947f18fea3070ba711eea4be92b",
+                      "final_prompt_sha256":  "b394b3b7cc463c605dd955f7b182aaaa32566e21a3f10f38a9ebda4dc3c6c146",
+                      "output_relative_paths":  [
+                                                    "outputs/yuanbao/stock-analysis/stock_cleaned.csv",
+                                                    "outputs/yuanbao/stock-analysis/stock_analysis.pptx",
+                                                    "outputs/yuanbao/stock-analysis/stock_analysis_script.md"
+                                                ],
+                      "official_benchmark_score":  null,
+                      "local_review":  "8 fixed checkpoints; manual chart/slide/script review required"
+                  }
+              ]
+}

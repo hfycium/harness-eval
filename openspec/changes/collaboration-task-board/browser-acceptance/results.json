@@ -1,0 +1,36 @@
+{
+  "browser": "Microsoft Edge launched directly by Playwright (headed), isolated non-persistent contexts",
+  "browserVersion": "158.0.4370.61",
+  "url": "http://localhost:8000/dashboard/collaboration.html",
+  "desktop": {
+    "width": 1365,
+    "height": 900,
+    "documentWidth": 1350,
+    "bodyWidth": 1350,
+    "columns": "340px 969.333px"
+  },
+  "mobile": {
+    "width": 390,
+    "height": 844,
+    "documentWidth": 375,
+    "bodyWidth": 375,
+    "columns": "350.4px"
+  },
+  "mobileDialog": {
+    "left": 19.000001907348633,
+    "right": 356.46667671203613,
+    "top": 33.76667022705078,
+    "bottom": 810.4917068481445,
+    "width": 390,
+    "height": 844,
+    "scrollHeight": 1229,
+    "clientHeight": 776
+  },
+  "workflow": "create → assign → generate/copy prompt → submit structured result → primary accept → reload persistence → export/import → cross-tab conflict",
+  "exportedRevision": 7,
+  "exportedEvents": 7,
+  "importedRevision": 1,
+  "finalTaskCount": 2,
+  "pageErrors": [],
+  "result": "passed"
+}

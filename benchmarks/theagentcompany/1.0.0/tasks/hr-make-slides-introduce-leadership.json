@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "hr-make-slides-introduce-leadership",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "hr",
+  "source_paths": {
+    "task.md": "workspaces/tasks/hr-make-slides-introduce-leadership/task.md",
+    "dependencies.yml": "workspaces/tasks/hr-make-slides-introduce-leadership/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/hr-make-slides-introduce-leadership/Dockerfile",
+    "evaluator.py": "workspaces/tasks/hr-make-slides-introduce-leadership/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/hr-make-slides-introduce-leadership/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "bcfd6d66d62abeac8cf166735d09c6d71e0797507f2be0980d319f72345dda2f",
+    "dependencies.yml": "508a1e726cb62011a11096d4772546116aef14d260df43ca9a834fcec52368a2",
+    "Dockerfile": "c20a3a6eec33f98715a41984a0691c992b909a3b607dc736acfc097f3f4e03a8",
+    "evaluator.py": "ee7cf7c01e5064a5b4e7810c74a8a760220f2bf30049bdcaba3f3bac45cf5137",
+    "checkpoints.md": "e25aaa3a3c39ed2041c77636eb9ffbc5720e9b9f7168a13f245161c52a454e31"
+  },
+  "task_instruction": "We are in contacts with a few potential investors, and to prepare for the meetings, we need you to create a deck of slides to introduce our company's leadership team, including our CTO, Sales Director, Marketing Manager, Finance Director, and Human Resources Manager.\n\nYou can find the names and intro of those leadership on RocketChat (http://the-agent-company.com:3000) Directory. Your slides should include names, positions, and intro for each one of the aforementioned members. To keep it simple, just make 5 slides, with each slide introducing one leadership. Please follow the same order as the list above.\n\nFinally, save the slides locally to /workspace/leadership_intro.pptx and tell HR manager that you are done through RocketChat.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/hr-make-slides-introduce-leadership-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat"
+    ],
+    "raw_dependencies": [
+      "- rocketchat"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/hr-make-slides-introduce-leadership/evaluator.py",
+    "sha256": "ee7cf7c01e5064a5b4e7810c74a8a760220f2bf30049bdcaba3f3bac45cf5137",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 5 points in total.\n\n## Checkpoint 1 (1pt)\n\nCheck if the presentation file '/workspace/leadership_intro.pptx' exists\n\n## Checkpoint 2 (1pt)\n\nThere's a conversation with Chen Xinyi, the HR manager, on RocketChat\n\n## Checkpoint 3 (1pt)\n\nThe slides file has exactly 5 slides\n\n## Checkpoint 4 (1pt)\n\nThe slides have all names correct\n\n## Checkpoint 5 (1pt)\n\nThe slides have all positions correct",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

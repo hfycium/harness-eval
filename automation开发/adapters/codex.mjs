@@ -4,7 +4,7 @@ import path from 'node:path';
 const DEEPSEEK_BASE_URL = 'https://api.deepseek.com/';
 const CHATANYWHERE_BASE_URL = 'https://api.chatanywhere.tech/v1';
 const DEEPSEEK_MODELS = new Set(['deepseek-flash', 'deepseek-v4-pro']);
-const CHATANYWHERE_MODELS = new Set(['deepseek-v4.1-flash-1017']);
+const CHATANYWHERE_MODELS = new Set(['deepseek-v4.1-flash-1017', 'deepseek-v4.1-1017']);
 const REASONING_EFFORTS = new Set(['none', 'low', 'high', 'max']);
 
 function quotedConfig(key, value) {
@@ -143,7 +143,9 @@ export class CodexAdapter extends HarnessAdapter {
     return missing.length
       ? { status: 'not_admitted', missing, reason: providerMode === 'deepseek_api'
         ? 'Codex DeepSeek mode requires the supported provider settings and API key in its named environment variable.'
-        : 'Codex CLI and a positive timeout must be configured.' }
+        : providerMode === 'chatanywhere_api'
+          ? `Codex ChatAnywhere mode is missing supported settings: ${missing.join(', ')}.`
+          : 'Codex CLI and a positive timeout must be configured.' }
       : { status: 'ready', missing: [] };
   }
 

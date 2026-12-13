@@ -1,0 +1,45 @@
+{
+  "record_version": "1.0",
+  "kind": "evaluator_only_validation_not_product_run",
+  "created_at_utc": "2026-12-05T18:55:54.714769+00:00",
+  "official_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+  "evaluator_sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+  "case_id": "spreadsheetbench-536-37-tc1",
+  "answer_position": "'Results'!A4:AB21",
+  "inputs": {
+    "input_sha256": "3de1fdf6bab9fb494c2bd5e2f178f698734917ea167a874fa51bff9c657e0d1c",
+    "answer_sha256": "dc4b18eea5eb00a5d755490fc745d85d63d363d2564459b951f68876417f8a0a"
+  },
+  "checks": {
+    "official_answer_passes": true,
+    "original_input_does_not_pass": true,
+    "missing_output_does_not_pass": true,
+    "blank_workbook_does_not_pass": true,
+    "single_scored_cell_error_fails": true,
+    "numeric_string_equivalent_passes": true,
+    "missing_output_detail": "File not exist",
+    "mutated_cell": {
+      "sheet": "Results",
+      "address": "A5"
+    },
+    "equivalence_sample": {
+      "sheet": "Sheet1",
+      "address": "B2",
+      "answer_type": "int",
+      "output_value": "789"
+    },
+    "cell_diff_diagnostic": {
+      "returncode": 0,
+      "summary": {
+        "cells_checked": 504,
+        "mismatched_cells": 1,
+        "formula_without_cached_value": 0,
+        "verdict": "answer_values_differ"
+      },
+      "sha256": "1702b9c9e6b666639fafdb8f58fd164119765d855d3b8a30f5fad138fb55529e"
+    }
+  },
+  "product_run": "none",
+  "codex_received_synthetic_samples": false,
+  "all_checks_passed": true
+}

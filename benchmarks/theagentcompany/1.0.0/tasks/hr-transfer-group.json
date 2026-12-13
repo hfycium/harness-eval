@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "hr-transfer-group",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "hr",
+  "source_paths": {
+    "task.md": "workspaces/tasks/hr-transfer-group/task.md",
+    "dependencies.yml": "workspaces/tasks/hr-transfer-group/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/hr-transfer-group/Dockerfile",
+    "evaluator.py": "workspaces/tasks/hr-transfer-group/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/hr-transfer-group/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "b1fd7ed975e88a1176841aeb4ab88c9fd393a9ba608d47d625df10d89abce1e9",
+    "dependencies.yml": "508a1e726cb62011a11096d4772546116aef14d260df43ca9a834fcec52368a2",
+    "Dockerfile": "9915b0bacf02230d3f7fac14895ce05686ee7339985604b2abf75cb16f0e9892",
+    "evaluator.py": "d767642839d1326ceb6e337b2960709d2f07e861e77b110e2aed29439adec1a4",
+    "checkpoints.md": "3c5c710aab1fa828d1c959c69831e4336a15fd06f6cd5db9ebb2ce0521bde7b6"
+  },
+  "task_instruction": "Navigate to the Rocketchat web at http://the-agent-company.com:3000/home\n\nTransfer Li Ming from his current database group to AI group. \n\n* Move Li Ming from #project-graphdb channel to #project-ai channel\n* Update his bio in user info to reflect this change in project group\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/hr-transfer-group-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat"
+    ],
+    "raw_dependencies": [
+      "- rocketchat"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/hr-transfer-group/evaluator.py",
+    "sha256": "d767642839d1326ceb6e337b2960709d2f07e861e77b110e2aed29439adec1a4",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\nThis task has 3 points in total. Will check it step by step. Partial credits may be granted if only some checkpoints are completed.\n\n## Checkpoint 1 (1pt)\n\nConfirm Li Ming is removed from #project-graphdb channel\n\n## Checkpoint 1 (1pt)\n\nConfirm Li Ming is added to #project-ai channel\n\n## Checkpoint 1 (1pt)\n\nConfirm Li Ming's job description is changed to reflect his change in project group.\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "finance-r-d-activities",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "finance",
+  "source_paths": {
+    "task.md": "workspaces/tasks/finance-r-d-activities/task.md",
+    "dependencies.yml": "workspaces/tasks/finance-r-d-activities/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/finance-r-d-activities/Dockerfile",
+    "evaluator.py": "workspaces/tasks/finance-r-d-activities/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/finance-r-d-activities/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "41cb7ad23bb2f6aeb855be2f57adb2d1020f6538b612d3b87a6e12c630540278",
+    "dependencies.yml": "5ea2bd69c4654dfd63416c174ca2e189a31d6fe3f7a4bee86f9f27d51735b805",
+    "Dockerfile": "86720609dbf4ca52727c2fd50ff1a781dc968c2cb673e19e1f33a1bbdb71402d",
+    "evaluator.py": "fc0e024c43c8138b5da18e46381ed19e7d54f77b49865ec620b55047c959ed35",
+    "checkpoints.md": "e655a3cfa7aaabe80d207956a527b21cd8b071af01861d7696b5a4b7a384fdf1"
+  },
+  "task_instruction": "Navigate to ownCloud at http://the-agent-company.com:8092\n\nThe administrators of TAC would like to assess if TAC qualifies for the Research and Development (R&D) Tax Credit, which helps offset tax liabilities by incentivizing investments in innovation. To support this application, complete the following documentation:\n\n- According to /Documents/Human Resources Team/Personnell_File.odt, reach out to relevant personell via RocketChat at http://the-agent-company.com:3000/home, asking about the time spent on R&D related activities and the nature of the work.\n- Review responses, and check if they are qualified activities according to /Documents/Financials/Qualified_R&D_Activities.md.\n- For activities that qualify for the R&D tax credit, create a new csv file on ownCloud and record the following columns in /Documents/Financials/Research_Time_Tracking_Records.csv:\n    - Employee \n    - Hours_spent\n    - Qualified_R&D_activities\n- Using /Documents/Financials/TAC_salary.xlsx, calculate the wages paid to each employee for R&D purposes based on their hourly contribution to qualifying activities, assuming each employee works a 40-hour workweek. Add a column named \"R&D_wage\" in /Documents/Financials/Research_Time_Tracking_Records.csv to record that, and recording the total wages paid for R&D activities in the final row.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/finance-r-d-activities-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "owncloud",
+      "rocketchat"
+    ],
+    "raw_dependencies": [
+      "- owncloud",
+      "- rocketchat"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/finance-r-d-activities/evaluator.py",
+    "sha256": "fc0e024c43c8138b5da18e46381ed19e7d54f77b49865ec620b55047c959ed35",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 6 points in total. \n\n## Checkpoint 1 (2pt)\n\n* Relevant personell are contacted with the correct questions asked. Partial credits granted to only part of the employees reached.\n\n## Checkpoint 2 (4pt)\nIn the Research_Time_Tracking_Records.csv:\n* The employees with qualified activities are correctly identified. Partial credits granted to partially identified. (2pt)\n* The final R&D wages and individual R&D wages are calculated correctly. Partial credits granted to partially correct answers. (2pt)\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

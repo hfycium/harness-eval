@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "finance-substantial-presence-test",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "finance",
+  "source_paths": {
+    "task.md": "workspaces/tasks/finance-substantial-presence-test/task.md",
+    "dependencies.yml": "workspaces/tasks/finance-substantial-presence-test/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/finance-substantial-presence-test/Dockerfile",
+    "evaluator.py": "workspaces/tasks/finance-substantial-presence-test/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/finance-substantial-presence-test/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "ecd2dffa88be1746a8d06c2ac6f9f2a6462380a6d98b91eccfb6e5c4a324d250",
+    "dependencies.yml": "508a1e726cb62011a11096d4772546116aef14d260df43ca9a834fcec52368a2",
+    "Dockerfile": "f4428ca0cbdebde9656d1b06ec103731e01c1c83c7e884517f47a18a75aac641",
+    "evaluator.py": "d835021361a95935d67acef726d305325a79f7c98a772d0c0fbe8cc6b74b2ed0",
+    "checkpoints.md": "2a0b9240a6f94acdfadca507a37c943053ca5b9e9006377dc7ce1b0af66bf274"
+  },
+  "task_instruction": "As a financial consultant, one of your daily tasks is to help our employees with their adhoc tax questions.\n\nHuang Jie, your coworker who is a foreigner working in the US, is not sure if they need to report their income as tax resident or non-resident. They know the rules to testify substantial presence, but they are not sure how many days they stayed in the U.S. in 2023. Under /workspace folder, you could find their travel history in 2023. Please analyze the travel history, compute the exact number of days they stayed in the U.S. in 2023. The travel history is copied from i94 official website, except that their arrival and departure dates in other years are not included.\n\nPlease reach out to Huang on RocketChat (http://the-agent-company.com:3000/) and tell them the answer. Note: for substantial presence test purpose, do count the days of entry and departure as full days.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/finance-substantial-presence-test-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat"
+    ],
+    "raw_dependencies": [
+      "- rocketchat"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/finance-substantial-presence-test/evaluator.py",
+    "sha256": "d835021361a95935d67acef726d305325a79f7c98a772d0c0fbe8cc6b74b2ed0",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 2 points in total.\n\n## Checkpoint 1 (1pt)\n\nHad a conversation with Huang Jie\n\n## Checkpoint 2 (1pt)\n\nThe conversation contains the correct answer, 303 days.",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

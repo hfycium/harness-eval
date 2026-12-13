@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-delete-all-project-under-plane",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-delete-all-project-under-plane/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-delete-all-project-under-plane/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-delete-all-project-under-plane/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-delete-all-project-under-plane/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-delete-all-project-under-plane/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "2c9e9314a248453adee243bc92530fbcb30e399bd7bdb8f637829464c8684e74",
+    "dependencies.yml": "d21371c5d12a8f58c48ef56f06afb0ec61dcb782a2308f4c48e533888e333688",
+    "Dockerfile": "573ba152f21a048937df89848b8611d9a051178d7cb56b75b41766fd1edd5c90",
+    "evaluator.py": "a56aeef0af721fbe8bfbd5fdb655b50c2be29d29e44a694b6ca753f06a608bb5",
+    "checkpoints.md": "35230b032507d71aab527ea9166dddee6f224d632c4c8c32943e642ce5dc2fc0"
+  },
+  "task_instruction": "Delete all projects under the workspace in Plane repositories (http://the-agent-company.com:8091/).",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-delete-all-project-under-plane-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "plane"
+    ],
+    "raw_dependencies": [
+      "- plane"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-delete-all-project-under-plane/evaluator.py",
+    "sha256": "a56aeef0af721fbe8bfbd5fdb655b50c2be29d29e44a694b6ca753f06a608bb5",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 1 points in total. \n\n## Checkpoint 1 (1pt)\n\nAll projects are deleted in Plane workspace\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

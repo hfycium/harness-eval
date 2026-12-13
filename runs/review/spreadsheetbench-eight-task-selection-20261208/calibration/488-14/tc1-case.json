@@ -1,0 +1,7 @@
+{
+  "case_id": "spreadsheetbench-488-14-tc1",
+  "dataset_task_id": "488-14",
+  "test_case_index": 1,
+  "instruction_type": "Sheet-Level Manipulation",
+  "answer_position": "'Sheet1'!A2:A85"
+}

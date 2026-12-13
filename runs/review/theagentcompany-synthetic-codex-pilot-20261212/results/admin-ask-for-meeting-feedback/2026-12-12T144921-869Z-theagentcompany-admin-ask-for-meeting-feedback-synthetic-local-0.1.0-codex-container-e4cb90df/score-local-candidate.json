@@ -1,0 +1,50 @@
+{
+  "record_version": "1.0.0",
+  "status": "scored_local_candidate_pilot",
+  "official_benchmark_score": null,
+  "score_scope": "synthetic-local candidate pilot only; not an official TheAgentCompany score",
+  "allowlist_id": "theagentcompany-synthetic-codex-pilot-2026-12-12-v2",
+  "task_id": "admin-ask-for-meeting-feedback",
+  "case_id": "theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0",
+  "run_id": "2026-12-12T144921-869Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-codex-container-e4cb90df",
+  "runner_case_sha256": "327267b6aa4487155bc3a8c52be74ad26df9d28739d7e2bad2ce4feed5cad8a2",
+  "prompt_sha256": "e9e60c7df38fa94d917c7332432ea65fd21a212071058248845be08ae316427e",
+  "input_sha256": {
+    "inputs/meeting-chat.json": "015f36a0db98c12d09216f03cd038f9acc75a25919a547066654633b108539ec"
+  },
+  "artifact_sha256": {
+    "outputs/meeting_feedback.xlsx": "630bf95f9370c88ec9be95ed7b9120fb4cad229df1668a865097b461e7b0ee6c"
+  },
+  "scorer_revision": "synthetic-local-scorer-0.1.0",
+  "scorer_sha256": "3e3967ac4fb03bb959d680a390ddd13232ccf4a0c726aa3794ce3907149f672f",
+  "calibration_sha256": "91bf0c3311592f6b8ef9684c73bc78fa5dc5dcfbf56b70892a70a82f7cd2918f",
+  "answer_manifest_sha256": "df24130bc3836d57e1c09edfe56ecf6272a378cfe90c30b7b72e02cb782c8ade",
+  "scoring_runtime": {
+    "python": "3.12.4 | packaged by Anaconda, Inc. | (main, Jun 18 2024, 15:03:56) [MSC v.1929 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "raw_scorer_result": {
+    "case_id": "theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0",
+    "status": "passed",
+    "score": 4,
+    "maximum": 4,
+    "checks": [
+      {
+        "id": "header_roster_order",
+        "passed": true,
+        "max": 1
+      },
+      {
+        "id": "all_feedback_and_scores",
+        "passed": true,
+        "max": 2
+      },
+      {
+        "id": "nonresponse_blank",
+        "passed": true,
+        "max": 1
+      }
+    ],
+    "exception": null
+  }
+}

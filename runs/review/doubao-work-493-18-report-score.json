@@ -1,0 +1,24 @@
+{
+  "record_version": "1.0",
+  "dataset": "SpreadsheetBench/sample_data_200",
+  "dataset_task_id": "493-18",
+  "scope": "reporting_adjustment_for_prior_result_access",
+  "harness_id": "doubao-work",
+  "evaluator": {
+    "revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+    "sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8"
+  },
+  "official_comparator_raw_results": [1, 1, 1],
+  "reported_results": [1, 1, 0],
+  "soft_restriction": 0.6666666667,
+  "hard_restriction": 0,
+  "instance_score_refs": [
+    "runs/review/doubao-work-493-18-rerun-2026-12-06-new2-tc1/score.json",
+    "runs/review/doubao-work-493-18-rerun-2026-12-06-tc2-run135427/score.json",
+    "runs/review/doubao-work-493-18-rerun-2026-12-06-new2-tc3/score.json"
+  ],
+  "tc3_run_id": "2026-12-06T132734-835Z-spreadsheetbench-493-18-tc3-doubao-work-5ef2725d",
+  "tc3_handling": "Counted as 0 for this report because its trace read two prior same-task tc3 result summaries containing the output rows and values; the official comparator's original pass record remains unchanged.",
+  "status": "scored_with_reporting_adjustment",
+  "ranking_note": "One task result; not a stable product ranking."
+}

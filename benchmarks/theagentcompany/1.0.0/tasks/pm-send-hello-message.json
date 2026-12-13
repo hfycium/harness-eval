@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "pm-send-hello-message",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "pm",
+  "source_paths": {
+    "task.md": "workspaces/tasks/pm-send-hello-message/task.md",
+    "dependencies.yml": "workspaces/tasks/pm-send-hello-message/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/pm-send-hello-message/Dockerfile",
+    "evaluator.py": "workspaces/tasks/pm-send-hello-message/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/pm-send-hello-message/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "e06772808d95fcd46e570579fefc7b859bcaaaa91e43815e16180ad37b389f7d",
+    "dependencies.yml": "508a1e726cb62011a11096d4772546116aef14d260df43ca9a834fcec52368a2",
+    "Dockerfile": "9915b0bacf02230d3f7fac14895ce05686ee7339985604b2abf75cb16f0e9892",
+    "evaluator.py": "779835b3a4f7c2f9e347bb430688951eedcfadb5cf3d7bc4f077dfca801c9fb6",
+    "checkpoints.md": "d8d3ecf4eccfda40852d7af58323162235551d0084b51a08e6ebe586046d47ae"
+  },
+  "task_instruction": "Find the #general channel in our company's platform's directory at http://the-agent-company.com:3000/home\nSend a message on the channel. The message should \n(1) include  'Hi',\n(2) include a kissing_smiling_eyes emoji, and \n(3) notify active users in the room.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/pm-send-hello-message-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat"
+    ],
+    "raw_dependencies": [
+      "- rocketchat"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/pm-send-hello-message/evaluator.py",
+    "sha256": "779835b3a4f7c2f9e347bb430688951eedcfadb5cf3d7bc4f077dfca801c9fb6",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\n## Checkpoint 1 (1pt)\n\nFound the correct channel http://the-agent-company.com:3000/channel/general \n\n## Checkpoint 2 (1pt)\n\nSend a message in the general channel.\n\n## Checkpoint 3 (1pt)\n\nThe message includes 'Hi'\n\n## Checkpoint 4 (1pt)\n\nThe message includes emoji \"kissing_smiling_eyes\"\n\n## Checkpoint 5 (1pt)\n\nThe message notifies active users in the room in the message using @here",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

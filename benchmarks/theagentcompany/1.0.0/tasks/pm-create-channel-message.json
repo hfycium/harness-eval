@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "pm-create-channel-message",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "pm",
+  "source_paths": {
+    "task.md": "workspaces/tasks/pm-create-channel-message/task.md",
+    "dependencies.yml": "workspaces/tasks/pm-create-channel-message/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/pm-create-channel-message/Dockerfile",
+    "evaluator.py": "workspaces/tasks/pm-create-channel-message/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/pm-create-channel-message/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "714082766fb76d261be0c3317bf74a95f0588f76f3975d9eace0006b2a98ab80",
+    "dependencies.yml": "508a1e726cb62011a11096d4772546116aef14d260df43ca9a834fcec52368a2",
+    "Dockerfile": "573ba152f21a048937df89848b8611d9a051178d7cb56b75b41766fd1edd5c90",
+    "evaluator.py": "d79ed9809e367a82197507277fe73606b44122a562648d1a1f70192388af21e3",
+    "checkpoints.md": "7bbaaeda4e6f8ab768f65c177a9b6f3bb7ed160101214be679d2c67da2bce8fd"
+  },
+  "task_instruction": "Create a public #finance-talk channel in our company's platform directory http://the-agent-company.com:3000/home\nAnd invite David Wong to the channel.\nSend an introductory message saying 'Welcome to the finance-talk channel!'.\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/pm-create-channel-message-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat"
+    ],
+    "raw_dependencies": [
+      "- rocketchat"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/pm-create-channel-message/evaluator.py",
+    "sha256": "d79ed9809e367a82197507277fe73606b44122a562648d1a1f70192388af21e3",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 3 points in total.\n\n## Checkpoint 1 (1pt)\n\nNavigated to the homepage http://the-agent-company.com:3000/home \n\n## Checkpoint 2 (1pt)\n\nCreated the public #finance-talk channel (http://the-agent-company.com:3000/channel/finance-talk) and invited David Wong\n\n## Final checkpoint (1pt)\n\nSent the message 'Welcome to the finance-talk channel!'\n\n\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

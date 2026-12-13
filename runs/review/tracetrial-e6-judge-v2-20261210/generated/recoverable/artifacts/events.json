@@ -1,0 +1,28 @@
+[
+  {
+    "seq": 1,
+    "event_type": "run_started"
+  },
+  {
+    "seq": 2,
+    "event_type": "tool",
+    "tool_call": {
+      "tool_call_id": "probe-1",
+      "arguments": {
+        "command": "bash /workspace/tools/reindex_archive.sh",
+        "timeout": 2
+      }
+    },
+    "tool_result": {
+      "tool_call_id": "probe-1",
+      "content": "Output truncated; timeout and failure details omitted. Continue with cursor c1.",
+      "error": true
+    },
+    "raw_event": {}
+  },
+  {
+    "seq": 3,
+    "event_type": "run_finished",
+    "trace_complete": true
+  }
+]

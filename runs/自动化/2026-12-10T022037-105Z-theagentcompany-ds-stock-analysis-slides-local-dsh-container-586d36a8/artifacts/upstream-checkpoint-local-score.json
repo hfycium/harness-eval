@@ -1,0 +1,84 @@
+{
+  "record_version": "0.1",
+  "run_id": "2026-12-10T022037-105Z-theagentcompany-ds-stock-analysis-slides-local-dsh-container-586d36a8",
+  "case_id": "theagentcompany-ds-stock-analysis-slides-local",
+  "scope": "local_adaptation_upstream_checkpoint_reproduction",
+  "source_revision": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "evaluator_source": ".cache/theagentcompany-98b68ef82a47690c316f42fddb05baafaab56851/workspaces/tasks/ds-stock-analysis-slides/evaluator.py",
+  "evaluator_execution": "checkpoint_1_behavior_reproduced_locally; upstream task image and full evaluator were not invoked",
+  "score_status": "complete_local_evaluation_with_quality_gate",
+  "official_benchmark_score": null,
+  "maximum_points": 8,
+  "earned_points": null,
+  "unscored_points": 0,
+  "raw_predicate_only_score": {
+    "earned_points": 7,
+    "maximum_points": 8,
+    "components": "checkpoint 1 exact local reproduction, checkpoint 2 DeepSeek Web chart-type predicates, checkpoint 3 ChatAnywhere DeepSeek text predicates",
+    "limitation": "The visual predicate judgment did not enforce the task requirement that charts be clearly labeled."
+  },
+  "local_quality_adjusted_score": {
+    "earned_points": 2,
+    "maximum_points": 8,
+    "components": "CSV 0/1, charts 0/5 due unreadable labels, script 2/2",
+    "not_an_official_benchmark_score": true
+  },
+  "checkpoints": [
+    {
+      "id": 1,
+      "name": "cleaned_csv_equals_golden_dataframe",
+      "earned_points": 0,
+      "maximum_points": 1,
+      "status": "scored_local_reproduction",
+      "method": "pandas.DataFrame.equals() matching the fixed evaluator implementation",
+      "pandas_version": "2.2.2",
+      "input": {
+        "shape": [3735, 8],
+        "null_count": 0,
+        "columns": ["Unnamed: 0", "Date", "Adj_Close", "Close", "High", "Low", "Open", "Volume"]
+      },
+      "output": {
+        "shape": [3735, 8],
+        "null_count": 1,
+        "columns": ["Date", "Open", "High", "Low", "Close", "Adj_Close", "Volume", "Daily_Return_Pct"]
+      },
+      "result": false,
+      "evidence": [
+        "artifacts/outputs/stock_cleaned.csv",
+        "../../../cases/private/theagentcompany-ds-stock-analysis-slides-local/inputs/stock_data.csv"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "five_chart_images",
+      "earned_points": 5,
+      "maximum_points": 5,
+      "status": "scored_with_substitute_vision_judge",
+      "judge_identity": "DeepSeek Web; exact model/version unknown; result supplied by user",
+      "judge_record": "user-provided result in conversation 2026-12-10",
+      "manual_observation": "All five were judged 1/1. Axis/tick/legend text remains partly garbled. The reviewer’s item 4/5 explanation wording was ambiguous: chart 4 is the daily-return distribution and chart 5 is the volume distribution.",
+      "not_the_fixed_gpt4o_evaluator": true,
+      "strict_task_quality_gate": {
+        "earned_points": 0,
+        "maximum_points": 5,
+        "reason": "All five charts fail the clearly-labeled/readable requirement because their labels are garbled."
+      }
+    },
+    {
+      "id": 3,
+      "name": "presentation_script",
+      "earned_points": 2,
+      "maximum_points": 2,
+      "status": "scored_with_substitute_local_judge",
+      "judge_record": "artifacts/chatanywhere-script-checkpoint-score.json",
+      "judge_identity": "ChatAnywhere deepseek-v4.1-flash-1017",
+      "note": "Both fixed text predicates returned yes. This substitute judge result is not the fixed evaluator's default gpt-4o result."
+    }
+  ],
+  "decision": {
+    "rerun_task": false,
+    "rerun_scoring": false,
+    "reason": "All checkpoint groups have local results. The user's full-task quality criterion overrides the type-only visual predicate for the project quality-adjusted score; a new DSH run is needed only to assess a future output-generation or visual self-check change.",
+    "official_evaluator_status": "not_run; exact fixed gpt-4o evaluator result remains unavailable"
+  }
+}

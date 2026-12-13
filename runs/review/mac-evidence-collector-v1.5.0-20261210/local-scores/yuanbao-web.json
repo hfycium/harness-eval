@@ -1,0 +1,27 @@
+{
+  "record_version": "manual-synthetic-check/1",
+  "run_id": "manual-handoff-yuanbao-session-0SjWc13qSAz",
+  "case_id": "manual-synthetic-preflight-yuanbao-2026-12-10",
+  "test_case_index": 1,
+  "status": "passed",
+  "reason": "evaluation_side_exact_csv_content_check",
+  "scope": "single_synthetic_file_check",
+  "benchmark_score": null,
+  "raw_score": null,
+  "report_score": null,
+  "local_checks": {
+    "expected_sha256": "633f5b9293ee3a55f651b8e01564bd91f9a3c6e632a2314a453368a7c42c20e3",
+    "reported_or_observed_output_sha256": "633f5b9293ee3a55f651b8e01564bd91f9a3c6e632a2314a453368a7c42c20e3",
+    "output_retrieved": true,
+    "byte_exact_match": true,
+    "source_report_sha256": "0e18059e53f8f06ca771821f7c3101445766962253f1dac69800d3cb45fb2fae"
+  },
+  "evaluator": {
+    "version": "synthetic-csv-exact-check-v1",
+    "sha256": "b7eca23552303dd7709c56dc7fac8691b4255f5943a9257a2704736b4e1067b5"
+  },
+  "output": {
+    "path": "artifacts/yuanbao-output.csv",
+    "sha256": "633f5b9293ee3a55f651b8e01564bd91f9a3c6e632a2314a453368a7c42c20e3"
+  }
+}

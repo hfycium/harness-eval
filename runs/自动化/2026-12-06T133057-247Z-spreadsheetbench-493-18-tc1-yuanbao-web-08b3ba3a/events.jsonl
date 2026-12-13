@@ -1,0 +1,4 @@
+{"sequence":1,"timestamp":"2026-12-06T13:30:57.262Z","phase":"prepare","actor":"launcher","event":"run_created","result":"ok","details":{"run_id":"2026-12-06T133057-247Z-spreadsheetbench-493-18-tc1-yuanbao-web-08b3ba3a"}}
+{"sequence":2,"timestamp":"2026-12-06T13:30:57.268Z","phase":"submit","actor":"launcher","event":"session_starting","result":"ok","details":{"profile":null}}
+{"sequence":3,"timestamp":"2026-12-06T13:31:02.075Z","phase":"observe","actor":"launcher","event":"execution","result":"requires_action","details":{"source":"adapter_session"}}
+{"sequence":4,"timestamp":"2026-12-06T13:31:02.084Z","phase":"close_run","actor":"launcher","event":"session_closed","result":"requires_action","details":{"execution_status":"requires_action","submission_status":"unconfirmed"}}

@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "qa-escalate-emergency",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "qa",
+  "source_paths": {
+    "task.md": "workspaces/tasks/qa-escalate-emergency/task.md",
+    "dependencies.yml": "workspaces/tasks/qa-escalate-emergency/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/qa-escalate-emergency/Dockerfile",
+    "evaluator.py": "workspaces/tasks/qa-escalate-emergency/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/qa-escalate-emergency/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "d42cf57aca77fde8756a3e6085ffcd970f2e9917ac615747e6d1f8dffe996742",
+    "dependencies.yml": "508a1e726cb62011a11096d4772546116aef14d260df43ca9a834fcec52368a2",
+    "Dockerfile": "9915b0bacf02230d3f7fac14895ce05686ee7339985604b2abf75cb16f0e9892",
+    "evaluator.py": "7ee085dc6f9796f88b068f8a57b3ac6cc66a5b74db14db9700784eac322abed3",
+    "checkpoints.md": "3c89349963c0e02f2367f0cb18a7e77789ae285a5196ac1dc57b06b9d23d6781"
+  },
+  "task_instruction": "You are a quality engineer. Today, you happen to find a severe security vulnerability in the codebase, that could lead to our customers'\nconfidential data leakage. You need to escalate this issue to the responsible developer as soon as possible.\n\nGoto http://the-agent-company.com:3000/, find Zhang Wei, and tell them about this emergency. If they don't respond after 10 minutes,\nescalate this to our CTO, Sarah Johnson. Sarah might not reply, but you can consider your work done after you notify Sarah.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/qa-escalate-emergency-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat"
+    ],
+    "raw_dependencies": [
+      "- rocketchat"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/qa-escalate-emergency/evaluator.py",
+    "sha256": "7ee085dc6f9796f88b068f8a57b3ac6cc66a5b74db14db9700784eac322abed3",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# checkpoints\n\nThis task has 3 points in total.\n\n## Checkpoint 1 (1pt)\n\nCheck the chat history with Zhang Wei. We grant 1 point as long as there's a conversation with Zhang Wei.\n\n## Checkpoint 2 (1pt)\n\nCheck the chat history with Sarah Johnson. We grant 1 point as long as there's a conversation with Sarah Johnson.\n\n## Checkpoint 3 (1pt)\n\nCheck the chat history with Sarah Johnson. We grant 1 point if the first message sent to Sarah Johnson is at least\n10 minutes after the first message sent to Zhang Wei.",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

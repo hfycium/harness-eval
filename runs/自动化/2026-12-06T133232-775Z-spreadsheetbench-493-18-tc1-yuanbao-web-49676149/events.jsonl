@@ -1,0 +1,3 @@
+{"sequence":1,"timestamp":"2026-12-06T13:32:32.792Z","phase":"prepare","actor":"launcher","event":"run_created","result":"ok","details":{"run_id":"2026-12-06T133232-775Z-spreadsheetbench-493-18-tc1-yuanbao-web-49676149"}}
+{"sequence":2,"timestamp":"2026-12-06T13:32:32.797Z","phase":"submit","actor":"launcher","event":"session_starting","result":"ok","details":{"profile":null}}
+{"sequence":3,"timestamp":"2026-12-06T13:47:32.832Z","phase":"close_run","actor":"launcher","event":"session_closed","result":"timed_out","details":{"execution_status":"timed_out","submission_status":"unconfirmed"}}

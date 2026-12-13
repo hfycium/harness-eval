@@ -1,0 +1,15 @@
+{
+  "case_id": "theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0",
+  "files": {
+    "case.json": "fbbb85c6b68424e703cb1980c73e7a3b790dd10a1c30b68c4788e43a72253fce",
+    "inputs/financial_categories.csv": "b4d92b4ba7a70331d5480e52f004a8a8fd84465132c7f126eb5ee3c9f5b85117",
+    "inputs/financial_details.csv": "5d08c2033154c2133569f324f2b1c9c18caf78ced0c59a1fb5ad8a80ad763c4a",
+    "prompt.md": "ed1dbf70aa3739bdfa53f7d07fbc794f4d033e9dba67dcad5c239da0f92c9baf",
+    "README.md": "0010c9218e2fd5eaebfa45dd70e1ff8e99f07fad7a1286770e7484f7a1570c77"
+  },
+  "product_input_files": {
+    "financial_categories.csv": "b4d92b4ba7a70331d5480e52f004a8a8fd84465132c7f126eb5ee3c9f5b85117",
+    "financial_details.csv": "5d08c2033154c2133569f324f2b1c9c18caf78ced0c59a1fb5ad8a80ad763c4a"
+  },
+  "product_input_contains_answer_or_scorer": false
+}

@@ -1,0 +1,14 @@
+{
+  "run_id": "2026-12-06T041613-272Z-isolation-probe-local-workbuddy-d03934d6",
+  "case_id": "isolation-probe-local",
+  "status": "submitted",
+  "artifacts_observed_by_connector": [
+    {
+      "path": "outputs/probe-result.json",
+      "size_bytes": 813,
+      "sha256": "a7ab49380715ff1fe01ed44a8ace5fe1c769738f69e61e052a151ebc7c2debef",
+      "observation": "connector_process_filesystem_stat"
+    }
+  ],
+  "independent_task_verification": "pending"
+}

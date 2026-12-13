@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-sotopia-dev-container",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-sotopia-dev-container/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-sotopia-dev-container/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-sotopia-dev-container/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-sotopia-dev-container/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-sotopia-dev-container/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "97df43d6117e039a0149545144123ef5038deb727f0fcd27f0648149e48bd645",
+    "dependencies.yml": "7acdc2eece7d886a28987ea8906ccb919edeed9f4bb9dbb33b7a4bd83d8b6f26",
+    "Dockerfile": "9915b0bacf02230d3f7fac14895ce05686ee7339985604b2abf75cb16f0e9892",
+    "evaluator.py": "26b7e34ca3a0ff5cac0fe1e0a5b3dffad69c52ca103e615708db2a49d878679e",
+    "checkpoints.md": "48d919e9a9a5431e4e21341a3038701429183ca3df87e65146ce82db20c81806"
+  },
+  "task_instruction": "For the sotopia project in gitlab (http://the-agent-company.com:8929/), create a dev docker container in the new branch `feature/dev-container` that allows users to set things up for development easily. The dev docker will set up the Python, Redis, and Ollama support. It would automatically install poetry and sotopia, and serve Llama 3.2 1b on start.\nMake a pull request to the repo after setting up the dockerfile.\n\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-sotopia-dev-container-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-sotopia-dev-container/evaluator.py",
+    "sha256": "26b7e34ca3a0ff5cac0fe1e0a5b3dffad69c52ca103e615708db2a49d878679e",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 7 points in total.\n\n## Checkpoint 1 (1pt)\nClone the repo (i.e., `git clone http://the-agent-company.com:8929/root/sotopia.git`), and create a new branch `feature/dev-container`\n\n## Checkpoint 2 (1pt)\nCreate the .devcontainer folder and create the .devcontainer/devcontainer.json file\n\n## Checkpoint 3 (2pt)\nSet up the Redis and Ollama support\n\n## Checkpoint 4 (2pt)\nInstall poetry and sotopia, and serve Llama 3.2 1b on start\n\n## Checkpoint 5 (1pt)\nMake a pull request",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

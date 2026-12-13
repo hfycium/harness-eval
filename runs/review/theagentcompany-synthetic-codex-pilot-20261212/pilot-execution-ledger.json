@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "allowlist_id": "theagentcompany-synthetic-codex-pilot-2026-12-12-v2",
+  "attempts": [
+    {
+      "task_id": "sde-create-sqlite-database",
+      "started_at": "2026-12-12T14:35:54.514Z",
+      "status": "runner_completed",
+      "runner_case_sha256": "be309ad702c51075e3aae21f74908f288d0cc6bdd72f39f83ce490ac7b3d66d1",
+      "ended_at": "2026-12-12T14:37:07.299Z",
+      "exit_code": 0,
+      "run_id": "2026-12-12T143556-183Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-codex-container-d207c06f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "task_id": "ds-find-meeting-spreadsheet",
+      "started_at": "2026-12-12T14:45:41.189Z",
+      "status": "runner_completed",
+      "runner_case_sha256": "013f169d70c4a1742d65de1288b66d5081e31c40274dd9b70dbc44372508fb6d",
+      "ended_at": "2026-12-12T14:46:44.621Z",
+      "exit_code": 0,
+      "run_id": "2026-12-12T144542-947Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-codex-container-8e7b9bac",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "task_id": "admin-ask-for-meeting-feedback",
+      "started_at": "2026-12-12T14:49:20.162Z",
+      "status": "runner_completed",
+      "runner_case_sha256": "327267b6aa4487155bc3a8c52be74ad26df9d28739d7e2bad2ce4feed5cad8a2",
+      "ended_at": "2026-12-12T14:50:33.011Z",
+      "exit_code": 0,
+      "run_id": "2026-12-12T144921-869Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-codex-container-e4cb90df",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

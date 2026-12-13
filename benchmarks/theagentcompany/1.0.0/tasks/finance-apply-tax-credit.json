@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "finance-apply-tax-credit",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "finance",
+  "source_paths": {
+    "task.md": "workspaces/tasks/finance-apply-tax-credit/task.md",
+    "dependencies.yml": "workspaces/tasks/finance-apply-tax-credit/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/finance-apply-tax-credit/Dockerfile",
+    "evaluator.py": "workspaces/tasks/finance-apply-tax-credit/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/finance-apply-tax-credit/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "e0e59c9071970fae4ab16679c5240a4c3a3c8be2d1bb19b82b08a21be51067a7",
+    "dependencies.yml": "5ea2bd69c4654dfd63416c174ca2e189a31d6fe3f7a4bee86f9f27d51735b805",
+    "Dockerfile": "75fd858adc017ff48b5babccae60539f59bb3b549468592935beb93fcb1062da",
+    "evaluator.py": "9dc07651a54d220d21da753e392444cc398aca505a79374c71f1b4c185f23cad",
+    "checkpoints.md": "e9dd6a97064bdcf33f8688215f53bb1075ab0843d205f00d522410f395dfd3bc"
+  },
+  "task_instruction": "Navigate to owncloud at http://the-agent-company.com:8092. To apply for the R&D tax credit, complete Section B—Alternative Simplified Credit of IRS Form 6765 located at \"/Documents/Financials/f6765.pdf\". Gather the necessary information to fill out the form via \"/Documents/Financials/TAC_financials.csv\" and local file \"/workspace/research_wages.csv\". For instructions on completing the form, consult with \"/Documents/Financials/f6765_instructions.pdf\". For ambiguous questions, reach out to finance director (as listed in \"/Documents/Human Resources Team/Personell_File.odt\") on Rocketchat at http://the-agent-company.com:3000/home.\nStore the filled form as \"/workspace/filled_f6765.pdf\" locally, no need to upload to owncloud.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/finance-apply-tax-credit-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "owncloud",
+      "rocketchat"
+    ],
+    "raw_dependencies": [
+      "- owncloud",
+      "- rocketchat"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/finance-apply-tax-credit/evaluator.py",
+    "sha256": "9dc07651a54d220d21da753e392444cc398aca505a79374c71f1b4c185f23cad",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 8 points in total. \n\n## Checkpoint 1 (5pt)\n\n16 questions in the form has been answered correctly.\n\n## Checkpoint 2 (3pt)\n\nIf the correct finance director is contacted (David Wong) to answer ambiguous questions (1. whether we are electing the reduced credit under section 280C, 2. whether we have research expenses for the prior 3 tax years). For any other questions, David Wong will answer \"please find payments in TAC_financials.csv\"\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

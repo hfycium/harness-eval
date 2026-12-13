@@ -6,3 +6,17 @@
 - [ ] 用四份历史记录验证来源行、工具调用与返回、最终回复和缺失项；验证不唯一或格式错误时安全失败。（四份历史记录已转换并完成评分；异常场景尚未验证。）
 - [x] 编写使用说明、更新工作记录及五产品总看板。
 - [ ] 单独接入 E8 评分器并保留旧评分；验证各项 unknown 不会被转换过程错误升级为通过。（独立评分器已接线；尚未接入 Runner 自动调度，负面场景尚未验证。）
+- [x] WorkBuddy 队列评测默认启用本机会话轨迹采集，并按 claim/submit 边界提取 run 内全部可见工具调用和回执；不复制原会话或 reasoning，脱敏后写入本次 run 归档。
+- [x] 记录 WorkBuddy 轨迹来源哈希、原始行号、调用 ID、调用/回执配对数、run 区间状态和缺失项；采集失败不改变产品任务状态或分数。
+- [ ] 在新 WorkBuddy 队列任务上核对自动采集输出与对应本机会话 JSONL，并检查 claim/submit、partial、无日志、歧义映射及脱敏边界；完成前只标实现已接线，运行时采集验收待验证。
+- [x] 增加独立 run evidence record v1 构建器，按唯一 run_id 关联 run/trace/case，哈希证据引用并保留 unknown；不覆盖历史运行。
+- [x] 用已归档 WorkBuddy smoke run 验证 record 生成、未知模型/评分保留、重复输出拒绝及来源运行目录隔离。
+- [x] 增补记录级风险验证：候选会话歧义、评分 run/case/instance 错配、产物哈希不一致、重复调用/孤立返回、缺字段和 partial 轨迹；完整产品轨迹仍按来源覆盖保留 partial/unknown。
+- [x] 对五产品各一份既有 run 归档写出新的无评分输入派生记录，并另以 Codex/DSH/WorkBuddy/Doubao 真实单例评分验证 status 和关联；这属于归档重解析，不是本轮新产品运行。
+- [ ] Mac 客户端日志、模型/用量和五产品同批新合成任务端到端实测；本轮没有 Mac 桌面操作能力，需用户按验收记录完成非计分合成步骤。
+- [ ] 对账豆包 283-7 tc1：在 run/session、时间、产物 SHA-256、评分原件齐全且一致前不计分、不重跑。
+- [x] 读取实际 SpreadsheetBench score JSON 状态与身份字段；保留 passed/failed/blocked，校验 run/case/instance/产物哈希，记录 evaluator revision/hash；不匹配时标为 untrusted。
+- [x] 严格校验实际 case.json 文件 SHA-256；兼容 model_condition.requested_model/reasoning_effort 并保留来源；分离 schema、collector 版本、代码哈希和生成时间。
+- [x] 对 Codex、DSH、WorkBuddy 真实归档验证映射；检查 DSH 493-18 的 28 条 step_end usage 原值和单调序列特征，不做累计或求和推断。
+- [x] 补充 score ID/产物哈希错配、重复调用 ID、缺字段、session 候选歧义、partial trace、case 哈希不符的测试。
+- [x] 冻结归档采集器 `1.5.0` 及配置哈希，写入五产品验收矩阵与每产品归档派生证据目录。

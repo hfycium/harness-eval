@@ -1,11 +1,11 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-12-09T02:56:14.672Z",
+  "generated_at": "2026-12-12T18:26:19.502Z",
   "source_roots": {
     "runs": "runs/自动化",
     "scores": "runs/review"
   },
-  "record_count": 165,
+  "record_count": 168,
   "comparison_summary": {
     "52292": {
       "official_comparator_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
@@ -38024,6 +38024,450 @@
       "source_run_path": "runs/自动化/2026-12-06T135427-700Z-spreadsheetbench-493-18-tc2-doubao-work-8e71484f",
       "run_id_uniqueness": "unique",
       "score_link_status": "unique_run_id_and_score"
+    },
+    {
+      "run_id": "2026-12-09T114841-935Z-spreadsheetbench-177-6-tc1-codex-ac23b85b",
+      "run_id_source": "run.json",
+      "case_id": "spreadsheetbench-177-6-tc1",
+      "task_id": "177-6",
+      "product_id": "codex",
+      "entry_id": "codex-cli-exec",
+      "product_version": "unknown",
+      "requested_model": "deepseek-v4.1-flash-1017",
+      "actual_model": "unknown",
+      "environment": "win32",
+      "execution_status": "completed",
+      "execution_error": null,
+      "run_trace_identity": "matched",
+      "input": [
+        {
+          "path": "inputs/177-6_1_input.xlsx",
+          "declared_sha256": "3b32238ab3e84f99a03a9973592780a56f445962bdd8caa81e52ea0a19ad9d28",
+          "actual_sha256": "3b32238ab3e84f99a03a9973592780a56f445962bdd8caa81e52ea0a19ad9d28",
+          "status": "verified",
+          "normalized_sha256": null
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "outputs/177-6_1_output.xlsx",
+          "evidence_path": "artifacts/outputs/177-6_1_output.xlsx",
+          "declared_sha256": "07da9214860579e5df48c468e57601f7ebb7fa62d5ab8b693c5d32cdea790e5f",
+          "actual_sha256": "07da9214860579e5df48c468e57601f7ebb7fa62d5ab8b693c5d32cdea790e5f",
+          "status": "verified",
+          "normalized_sha256": null,
+          "matches_input": false
+        }
+      ],
+      "scores": [],
+      "coverage": {
+        "task_handoff": "unknown",
+        "harness_execution": "captured",
+        "agent_visible_process": "partial",
+        "engine_recalculation": "unknown",
+        "official_scoring": "not_checked"
+      },
+      "missing": [
+        {
+          "field": "product.product_version",
+          "reason": "unknown",
+          "detail": "Not yet captured by this adapter."
+        },
+        {
+          "field": "product.model",
+          "reason": "not_visible",
+          "detail": "Model identity is not assumed from the product name."
+        },
+        {
+          "field": "environment.permissions.enforcement",
+          "reason": "unknown",
+          "detail": "Requested permission mode is recorded, but runtime enforcement is not verified."
+        }
+      ],
+      "sources": [
+        {
+          "kind": "stdout",
+          "source": "launcher",
+          "path": "stdout.log",
+          "declared_sha256": "2f3a417518330d1ffbfeeadd6a0e1c5e94219bc716eae80a9a23e5206c83f534",
+          "status": "verified",
+          "actual_sha256": "2f3a417518330d1ffbfeeadd6a0e1c5e94219bc716eae80a9a23e5206c83f534",
+          "normalized_sha256": null
+        },
+        {
+          "kind": "stderr",
+          "source": "launcher",
+          "path": "stderr.log",
+          "declared_sha256": "cb738e96772765dd3e035cb2ca8054be74ab2826e4629689445069d3060f4da5",
+          "status": "verified",
+          "actual_sha256": "cb738e96772765dd3e035cb2ca8054be74ab2826e4629689445069d3060f4da5",
+          "normalized_sha256": null
+        },
+        {
+          "kind": "events",
+          "source": "launcher",
+          "path": "events.jsonl",
+          "declared_sha256": "5cc2565ce0afdf77089089db60865cd17d4701014323fea6eb4e65e6b4477b54",
+          "status": "verified",
+          "actual_sha256": "5cc2565ce0afdf77089089db60865cd17d4701014323fea6eb4e65e6b4477b54",
+          "normalized_sha256": null
+        },
+        {
+          "kind": "adapter_config",
+          "source": "run_archive",
+          "path": "adapter-config.snapshot.json",
+          "actual_sha256": "5455f54de55291b9eba273fa8aef58baeda3629e4cedffecd15125a11ccb94e6",
+          "status": "observed"
+        },
+        {
+          "kind": "local_log",
+          "source": "run_archive",
+          "path": "artifacts/outputs/177-6_1_output.xlsx",
+          "actual_sha256": "07da9214860579e5df48c468e57601f7ebb7fa62d5ab8b693c5d32cdea790e5f",
+          "status": "observed"
+        },
+        {
+          "kind": "case_record",
+          "source": "run_archive",
+          "path": "case.json",
+          "actual_sha256": "e2f6aa41d9930dc51aed410ba087bef4cd2f3dd2d4539cf9f37423ebc207e93b",
+          "status": "observed"
+        },
+        {
+          "kind": "local_log",
+          "source": "run_archive",
+          "path": "inputs/177-6_1_input.xlsx",
+          "actual_sha256": "3b32238ab3e84f99a03a9973592780a56f445962bdd8caa81e52ea0a19ad9d28",
+          "status": "observed"
+        },
+        {
+          "kind": "local_log",
+          "source": "run_archive",
+          "path": "prompt.md",
+          "actual_sha256": "30fc9776f8548b3a2783c9d2d4481e606c99cf3c5092d15183a86e9e6a3d1fc3",
+          "status": "observed"
+        },
+        {
+          "kind": "local_log",
+          "source": "run_archive",
+          "path": "scoring-dispatch.json",
+          "actual_sha256": "fb6616aef04bce0ea4aa1eaf967349fc13d3f4bc3d1b3f7e65c7eb956db7d705",
+          "status": "observed"
+        },
+        {
+          "kind": "run_record",
+          "source": "runner_archive",
+          "path": "run.json",
+          "actual_sha256": "100dfb0f0c065e12bae15edc56d359dba313a72b73f132f9fb4be6efd315b698",
+          "status": "observed"
+        },
+        {
+          "kind": "trace_record",
+          "source": "runner_archive",
+          "path": "trace.json",
+          "actual_sha256": "c3abf42588b0f6b6b80eacc9aa4e3108c863789f82799d45e4f5d9a0bc44c0cd",
+          "status": "observed"
+        }
+      ],
+      "source_run_path": "runs/自动化/2026-12-09T114841-935Z-spreadsheetbench-177-6-tc1-codex-ac23b85b",
+      "run_id_uniqueness": "unique",
+      "score_link_status": "no_score_for_run"
+    },
+    {
+      "run_id": "2026-12-09T115104-597Z-spreadsheetbench-177-6-tc2-codex-c06870a8",
+      "run_id_source": "run.json",
+      "case_id": "spreadsheetbench-177-6-tc2",
+      "task_id": "177-6",
+      "product_id": "codex",
+      "entry_id": "codex-cli-exec",
+      "product_version": "unknown",
+      "requested_model": "deepseek-v4.1-flash-1017",
+      "actual_model": "unknown",
+      "environment": "win32",
+      "execution_status": "completed",
+      "execution_error": null,
+      "run_trace_identity": "matched",
+      "input": [
+        {
+          "path": "inputs/177-6_2_input.xlsx",
+          "declared_sha256": "a78c9896d3652114dc4e1aef21d8b40b94af5e97ede7a512e3c2bbadcb6aabbe",
+          "actual_sha256": "a78c9896d3652114dc4e1aef21d8b40b94af5e97ede7a512e3c2bbadcb6aabbe",
+          "status": "verified",
+          "normalized_sha256": null
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "outputs/177-6_2_output.xlsx",
+          "evidence_path": "artifacts/outputs/177-6_2_output.xlsx",
+          "declared_sha256": "0723df497302a5371b9915b8c61ab0e3d4cfa51ca98286b71fd6bcc42fd207cd",
+          "actual_sha256": "0723df497302a5371b9915b8c61ab0e3d4cfa51ca98286b71fd6bcc42fd207cd",
+          "status": "verified",
+          "normalized_sha256": null,
+          "matches_input": false
+        }
+      ],
+      "scores": [],
+      "coverage": {
+        "task_handoff": "unknown",
+        "harness_execution": "captured",
+        "agent_visible_process": "partial",
+        "engine_recalculation": "unknown",
+        "official_scoring": "not_checked"
+      },
+      "missing": [
+        {
+          "field": "product.product_version",
+          "reason": "unknown",
+          "detail": "Not yet captured by this adapter."
+        },
+        {
+          "field": "product.model",
+          "reason": "not_visible",
+          "detail": "Model identity is not assumed from the product name."
+        },
+        {
+          "field": "environment.permissions.enforcement",
+          "reason": "unknown",
+          "detail": "Requested permission mode is recorded, but runtime enforcement is not verified."
+        }
+      ],
+      "sources": [
+        {
+          "kind": "stdout",
+          "source": "launcher",
+          "path": "stdout.log",
+          "declared_sha256": "443117c3476125866e5326ef7d3fc09ea2a1b8700030f75869a625689a522751",
+          "status": "verified",
+          "actual_sha256": "443117c3476125866e5326ef7d3fc09ea2a1b8700030f75869a625689a522751",
+          "normalized_sha256": null
+        },
+        {
+          "kind": "stderr",
+          "source": "launcher",
+          "path": "stderr.log",
+          "declared_sha256": "ae4aa81dbbdf2432a3631abfdfc2d41b568b84dec0417226410a3f137695e963",
+          "status": "verified",
+          "actual_sha256": "ae4aa81dbbdf2432a3631abfdfc2d41b568b84dec0417226410a3f137695e963",
+          "normalized_sha256": null
+        },
+        {
+          "kind": "events",
+          "source": "launcher",
+          "path": "events.jsonl",
+          "declared_sha256": "9a455bd599d8b5fdb53f708d8f6e30f0756f43eeafb75cae116447e6a8ab68f5",
+          "status": "verified",
+          "actual_sha256": "9a455bd599d8b5fdb53f708d8f6e30f0756f43eeafb75cae116447e6a8ab68f5",
+          "normalized_sha256": null
+        },
+        {
+          "kind": "adapter_config",
+          "source": "run_archive",
+          "path": "adapter-config.snapshot.json",
+          "actual_sha256": "5455f54de55291b9eba273fa8aef58baeda3629e4cedffecd15125a11ccb94e6",
+          "status": "observed"
+        },
+        {
+          "kind": "local_log",
+          "source": "run_archive",
+          "path": "artifacts/outputs/177-6_2_output.xlsx",
+          "actual_sha256": "0723df497302a5371b9915b8c61ab0e3d4cfa51ca98286b71fd6bcc42fd207cd",
+          "status": "observed"
+        },
+        {
+          "kind": "case_record",
+          "source": "run_archive",
+          "path": "case.json",
+          "actual_sha256": "a54fa9ac168a11d1881224e6f751e77d8e647a9c07f833210328c31af0c1b8ed",
+          "status": "observed"
+        },
+        {
+          "kind": "local_log",
+          "source": "run_archive",
+          "path": "inputs/177-6_2_input.xlsx",
+          "actual_sha256": "a78c9896d3652114dc4e1aef21d8b40b94af5e97ede7a512e3c2bbadcb6aabbe",
+          "status": "observed"
+        },
+        {
+          "kind": "local_log",
+          "source": "run_archive",
+          "path": "prompt.md",
+          "actual_sha256": "c6ba76343fba80539210ae9112f5769bf4ed9fc3b63aa8e5fe96a8201d3381a8",
+          "status": "observed"
+        },
+        {
+          "kind": "local_log",
+          "source": "run_archive",
+          "path": "scoring-dispatch.json",
+          "actual_sha256": "49e685a24947f19a95e0f70cb21e10409156afb12f170811d3311182bcf3ff0b",
+          "status": "observed"
+        },
+        {
+          "kind": "run_record",
+          "source": "runner_archive",
+          "path": "run.json",
+          "actual_sha256": "a01324d3141ef54dd93bc2dd51c446724075b96da44e3d5a57254d8284bf2318",
+          "status": "observed"
+        },
+        {
+          "kind": "trace_record",
+          "source": "runner_archive",
+          "path": "trace.json",
+          "actual_sha256": "a2128b1b96f9efedbd3f6789e5a18a9a767605d8e96229163c316db8ddc3fe2a",
+          "status": "observed"
+        }
+      ],
+      "source_run_path": "runs/自动化/2026-12-09T115104-597Z-spreadsheetbench-177-6-tc2-codex-c06870a8",
+      "run_id_uniqueness": "unique",
+      "score_link_status": "no_score_for_run"
+    },
+    {
+      "run_id": "2026-12-09T115330-423Z-spreadsheetbench-177-6-tc3-codex-fa9262e2",
+      "run_id_source": "run.json",
+      "case_id": "spreadsheetbench-177-6-tc3",
+      "task_id": "177-6",
+      "product_id": "codex",
+      "entry_id": "codex-cli-exec",
+      "product_version": "unknown",
+      "requested_model": "deepseek-v4.1-flash-1017",
+      "actual_model": "unknown",
+      "environment": "win32",
+      "execution_status": "completed",
+      "execution_error": null,
+      "run_trace_identity": "matched",
+      "input": [
+        {
+          "path": "inputs/177-6_3_input.xlsx",
+          "declared_sha256": "af541b7c05632eba745e066167761af2d9702ba061e0fa14e134d0a3c3c6edaa",
+          "actual_sha256": "af541b7c05632eba745e066167761af2d9702ba061e0fa14e134d0a3c3c6edaa",
+          "status": "verified",
+          "normalized_sha256": null
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "outputs/177-6_3_output.xlsx",
+          "evidence_path": "artifacts/outputs/177-6_3_output.xlsx",
+          "declared_sha256": "4577e758ce4efce4c7add15395bec70a08bb0c46c4015968324461e3631911fd",
+          "actual_sha256": "4577e758ce4efce4c7add15395bec70a08bb0c46c4015968324461e3631911fd",
+          "status": "verified",
+          "normalized_sha256": null,
+          "matches_input": false
+        }
+      ],
+      "scores": [],
+      "coverage": {
+        "task_handoff": "unknown",
+        "harness_execution": "captured",
+        "agent_visible_process": "partial",
+        "engine_recalculation": "unknown",
+        "official_scoring": "not_checked"
+      },
+      "missing": [
+        {
+          "field": "product.product_version",
+          "reason": "unknown",
+          "detail": "Not yet captured by this adapter."
+        },
+        {
+          "field": "product.model",
+          "reason": "not_visible",
+          "detail": "Model identity is not assumed from the product name."
+        },
+        {
+          "field": "environment.permissions.enforcement",
+          "reason": "unknown",
+          "detail": "Requested permission mode is recorded, but runtime enforcement is not verified."
+        }
+      ],
+      "sources": [
+        {
+          "kind": "stdout",
+          "source": "launcher",
+          "path": "stdout.log",
+          "declared_sha256": "e1cc575993508f9bf7c7790e4a58b39d5b77bf8b985ce87a3032b560152d72ad",
+          "status": "verified",
+          "actual_sha256": "e1cc575993508f9bf7c7790e4a58b39d5b77bf8b985ce87a3032b560152d72ad",
+          "normalized_sha256": null
+        },
+        {
+          "kind": "stderr",
+          "source": "launcher",
+          "path": "stderr.log",
+          "declared_sha256": "31aa69055518b814c2c192ce318fe26375fd561cdcd2ad861bf24cd638e106c4",
+          "status": "verified",
+          "actual_sha256": "31aa69055518b814c2c192ce318fe26375fd561cdcd2ad861bf24cd638e106c4",
+          "normalized_sha256": null
+        },
+        {
+          "kind": "events",
+          "source": "launcher",
+          "path": "events.jsonl",
+          "declared_sha256": "4e454af450e95b2d4b0184a402722d7e1b0c423a6fa1d89fb5e6f4e465ddeb40",
+          "status": "verified",
+          "actual_sha256": "4e454af450e95b2d4b0184a402722d7e1b0c423a6fa1d89fb5e6f4e465ddeb40",
+          "normalized_sha256": null
+        },
+        {
+          "kind": "adapter_config",
+          "source": "run_archive",
+          "path": "adapter-config.snapshot.json",
+          "actual_sha256": "5455f54de55291b9eba273fa8aef58baeda3629e4cedffecd15125a11ccb94e6",
+          "status": "observed"
+        },
+        {
+          "kind": "local_log",
+          "source": "run_archive",
+          "path": "artifacts/outputs/177-6_3_output.xlsx",
+          "actual_sha256": "4577e758ce4efce4c7add15395bec70a08bb0c46c4015968324461e3631911fd",
+          "status": "observed"
+        },
+        {
+          "kind": "case_record",
+          "source": "run_archive",
+          "path": "case.json",
+          "actual_sha256": "9824fde3ad5c9f43d2b475ff58ca2536b14cdb6fa9ed2714b0200d25e14d1453",
+          "status": "observed"
+        },
+        {
+          "kind": "local_log",
+          "source": "run_archive",
+          "path": "inputs/177-6_3_input.xlsx",
+          "actual_sha256": "af541b7c05632eba745e066167761af2d9702ba061e0fa14e134d0a3c3c6edaa",
+          "status": "observed"
+        },
+        {
+          "kind": "local_log",
+          "source": "run_archive",
+          "path": "prompt.md",
+          "actual_sha256": "ec4b0a944b1b79cfe637486846d291dcad89f2a511452aa58f9053a64cf2c00b",
+          "status": "observed"
+        },
+        {
+          "kind": "local_log",
+          "source": "run_archive",
+          "path": "scoring-dispatch.json",
+          "actual_sha256": "b84c396aca70b90f712d3ed6e12352969ce46aeaa9d8cbaf423ec81b0142e2ad",
+          "status": "observed"
+        },
+        {
+          "kind": "run_record",
+          "source": "runner_archive",
+          "path": "run.json",
+          "actual_sha256": "8bd3bbbeac36145a43300994be820f6d62e920b3b39ba8740559d9397f4bc666",
+          "status": "observed"
+        },
+        {
+          "kind": "trace_record",
+          "source": "runner_archive",
+          "path": "trace.json",
+          "actual_sha256": "1dc41ddf738c15fc26aa1779c6c64167d8b86521a9cd6bba090fb4e146ab3d45",
+          "status": "observed"
+        }
+      ],
+      "source_run_path": "runs/自动化/2026-12-09T115330-423Z-spreadsheetbench-177-6-tc3-codex-fa9262e2",
+      "run_id_uniqueness": "unique",
+      "score_link_status": "no_score_for_run"
     },
     {
       "run_id": "batch-2026-12-05T082325-088Z-db254317-001",

@@ -1,0 +1,14 @@
+﻿{
+  "scope": "565-header-local-not-official",
+  "status": "passed",
+  "input_sha256": "8091cd128765ee63072caeb3bca3f432444efc97292ada87e3e3466db1dd2a8c",
+  "output_sha256": "85f63a72c346782427cad249d139fc9cdcf70b118df3193e1e50de0649078773",
+  "input": {
+    "D1": "City",
+    "E1": "Name"
+  },
+  "output": {
+    "D1": "City",
+    "E1": "Name"
+  }
+}

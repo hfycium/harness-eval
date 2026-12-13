@@ -1,0 +1,25 @@
+﻿{
+    "case_id":  "spreadsheetbench-110-6-tc2",
+    "case_version":  "1.0",
+    "dataset":  "SpreadsheetBench/sample_data_200",
+    "dataset_task_id":  "110-6",
+    "test_case_index":  2,
+    "source_revision":  "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+    "instruction_type":  "Sheet-Level Manipulation",
+    "answer_position":  "\u0027Calculation\u0027!DO14:DO330",
+    "prompt_source":  "cases/candidates/110-6/tc2/prompt.md",
+    "input_source":  "cases/candidates/110-6/tc2/input.xlsx",
+    "input_destination":  "inputs/2_110-6_input.xlsx",
+    "source_input_sha256":  "dad8a35558a0fbe340d02aab8c6cdac341987a0e23e83e764e89146ca91da4b3",
+    "expected_artifacts":  [
+                               "outputs/110-6_2_output.xlsx"
+                           ],
+    "oracle":  {
+                   "type":  "spreadsheetbench-official",
+                   "status":  "evaluator_only"
+               },
+    "limits":  {
+                   "timeout_seconds":  900,
+                   "budget":  null
+               }
+}

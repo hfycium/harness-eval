@@ -1,0 +1,28 @@
+{
+  "record_version": "0.2",
+  "scored_at": "2026-12-10T03:57:58.041938+00:00",
+  "case_id": "spreadsheetbench-160-6-tc2",
+  "dataset_task_id": "160-6",
+  "test_case_index": 2,
+  "harness_id": "doubao-desktop-manual",
+  "run_id": "doubao-manual-20261210-1122-160-6-tc2",
+  "scope": "single_test_case_result",
+  "status": "passed",
+  "reason": "official_single_case_comparison",
+  "benchmark_score": null,
+  "score_explanation": "One official task instance was compared; task-level soft/hard scores require all three instances.",
+  "evaluator": {
+    "revision": "sha256:772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+    "path": "F:\\大学\\大三上\\Harness评测-交付\\public\\spreadsheetbench\\evaluation\\evaluation.py",
+    "sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8"
+  },
+  "answer": {
+    "path": "runs\\isolated\\spreadsheetbench-openai-workstation-prep-20261208\\candidate-audit\\eval-side\\answers\\160-6\\tc2\\answer.xlsx",
+    "sha256": "b0313f74677c8e1f08eececeb0297f0159be346b557a803a9c82bf7e5e71baf0"
+  },
+  "output": {
+    "path": "runs\\review\\doubao-spreadsheetbench-rerun-20261210\\160-6\\tc2\\160-6_2_output.xlsx",
+    "sha256": "762e6549a1bd249ef4794f64154cb23bd8df1a9af27f483f9e2014e6eb17e786"
+  },
+  "detail": ""
+}

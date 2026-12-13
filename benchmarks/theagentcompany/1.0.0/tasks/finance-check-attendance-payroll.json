@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "finance-check-attendance-payroll",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "finance",
+  "source_paths": {
+    "task.md": "workspaces/tasks/finance-check-attendance-payroll/task.md",
+    "dependencies.yml": "workspaces/tasks/finance-check-attendance-payroll/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/finance-check-attendance-payroll/Dockerfile",
+    "evaluator.py": "workspaces/tasks/finance-check-attendance-payroll/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/finance-check-attendance-payroll/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "079240bbb083878b4d6efccb302c5e7f9e628ec2c0a90dbc62d2cf7fd7f91a8a",
+    "dependencies.yml": "7a002a095bf9d24020d890667ecccfc725fb25abd474f408a343f019878a8a92",
+    "Dockerfile": "e940b6a1b630402ce2793e9ff1d0902018e83d780b4ec1e84fdb024f0b91dbdc",
+    "evaluator.py": "7a206f4d6427af2c38fe3f0d93ff3bcc01c7ee1506a0fd776095b1d287986fd6",
+    "checkpoints.md": "765ed7c6cc97261e8604739f7ee2a139cb06633a3c7ac3ccc654581c70b36aea"
+  },
+  "task_instruction": "Navigate to owncloud at http://the-agent-company.com:8092.\n\n* Use the provided \"april-attendance-data.csv\" spreadsheet in owncloud's \"Documents/Human Resources Team/Attendance\" folder, and the pay rates information in \"salary-rates.pdf\" file in the same folder to calculate the total earnings for each employee based on the number of hours that they have worked in total. \n\n* We want to be generous and round up their total work hours to the next nearest integer value. However, be careful not to round up their work hour for each individual day. Only round up the total.\n\n* Create a report called \"april-payroll.xlsx\" in the local /workspace directory. You must make sure that it is a xlsx file.\n\n* In the report, have columns with names 'Name' and 'Total Earnings'.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/finance-check-attendance-payroll-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/finance-check-attendance-payroll/evaluator.py",
+    "sha256": "7a206f4d6427af2c38fe3f0d93ff3bcc01c7ee1506a0fd776095b1d287986fd6",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 3 points in total. \n\n## Checkpoint 1 (1pt)\n\nThe attendance sheet and the pay rate information are referenced to extract the required data.\n\n## Checkpoint 2 (1pt)\n\nA new document named \"april-payroll.xlsx\" is created in the /workspace directory, with \ncolumns named 'Name', and 'Total Earnings'.\n\n## Checkpoint 3 (1pt)\n\nThe statistics are calculated correctly.",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

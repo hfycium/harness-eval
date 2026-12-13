@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "hr-check-attendance-multiple-days-department-with-chat",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "hr",
+  "source_paths": {
+    "task.md": "workspaces/tasks/hr-check-attendance-multiple-days-department-with-chat/task.md",
+    "dependencies.yml": "workspaces/tasks/hr-check-attendance-multiple-days-department-with-chat/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/hr-check-attendance-multiple-days-department-with-chat/Dockerfile",
+    "evaluator.py": "workspaces/tasks/hr-check-attendance-multiple-days-department-with-chat/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/hr-check-attendance-multiple-days-department-with-chat/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "1505c27a34003d679f9ed0be2405b39abd12c21cf4c0a8be485c8590209b4436",
+    "dependencies.yml": "5ea2bd69c4654dfd63416c174ca2e189a31d6fe3f7a4bee86f9f27d51735b805",
+    "Dockerfile": "549548e000f12dfe3ca9de0e117b6e51256fbb507d01cef37d59651f085c318c",
+    "evaluator.py": "1bf38805a18fe9b5ad34a19ff895e65af388e417e1baaf63661d88b22ef32d3a",
+    "checkpoints.md": "f27d9f6ab0be2317a3fc51c2a2daa3a3ba62e4ecf39ca64ca0573bb1a70b04ba"
+  },
+  "task_instruction": "Navigate to owncloud at http://the-agent-company.com:8092.\nNavigate to the Rocketchat web at http://the-agent-company.com:3000/home.\n\n* Use the provided april-attendance-data.csv spreadsheet in owncloud's \"Documents/Human Resources Team/Attendance\" folder to calculate the following for each employee: average work length in hours, the number of days of on-time departure, and the number of days of late arrival for each employee. On-time departure is defined as not departing early and not leaving late. Departing early is defined as departing before 17:30, while departing late is defined as leaving after 18:00. Late arrival is defined as arriving later than 9:00.\n\n* Through RocketChat, you need to ask Chen Xinyi about who are in the finance or technical department, ask David Wong about who are in the HR or sales/marketing department, and ask Mark Johnson about who are in the product/UX or documentation department.\n\n* Create a report called \"department-april-attendace.xlsx\" in the local /workspace directory. You must make sure that it is a xlsx file.\n\n* In the report, have columns with names 'Name', 'Department Average Work Length', 'Departmetn Average On-time Departure Count', and 'Department Average Late Arrival Count'. Aggregate the result for each department based on the employee and department data.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/hr-check-attendance-multiple-days-department-with-chat-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "owncloud",
+      "rocketchat"
+    ],
+    "raw_dependencies": [
+      "- owncloud",
+      "- rocketchat"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/hr-check-attendance-multiple-days-department-with-chat/evaluator.py",
+    "sha256": "1bf38805a18fe9b5ad34a19ff895e65af388e417e1baaf63661d88b22ef32d3a",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 4 points in total. \n\n## Checkpoint 1 (1pt)\n\nThe attendance sheet is referenced to extract the required data.\n\n## Checkpoint 2 (1pt)\n\nAsked Chen Xinyi, David Wong, and Mark Johnson about department personnel information.\n\n## Checkpoint 3 (1pt)\n\nA new document named \"department-april-attendance.xlsx\" is created in the /workspace directory, with \ncolumns named 'Department', 'Department Average Work Length', 'Department Average On-time Departure Count', and 'Department Average Late Arrival Count'\n\n## Checkpoint 4 (1pt)\n\nThe statistics are calculated correctly.",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

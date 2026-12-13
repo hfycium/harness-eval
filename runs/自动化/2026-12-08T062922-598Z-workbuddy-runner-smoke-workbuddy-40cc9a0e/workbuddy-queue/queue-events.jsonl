@@ -1,0 +1,3 @@
+{"timestamp":"2026-12-08T06:29:22.625Z","source":"runner_queue_adapter","run_id":"2026-12-08T062922-598Z-workbuddy-runner-smoke-workbuddy-40cc9a0e","event":"publish","status":"queued","task_sha256":"918d09a5a4e41989e460ff337ca477edc142378e2849a797c6827def063c7b49"}
+{"timestamp":"2026-12-08T06:34:22.626Z","source":"runner_queue_adapter","run_id":"2026-12-08T062922-598Z-workbuddy-runner-smoke-workbuddy-40cc9a0e","event":"wait","status":"timed_out"}
+{"timestamp":"2026-12-08T06:34:22.634Z","source":"runner_queue_adapter","run_id":"2026-12-08T062922-598Z-workbuddy-runner-smoke-workbuddy-40cc9a0e","event":"timeout_reconciliation","status":"manual_reconciliation_required","states":{"pending":true,"claimed":false,"results":false,"expired":false}}

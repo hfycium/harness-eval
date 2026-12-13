@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "admin-collect-requests-and-compute-total-price",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "admin",
+  "source_paths": {
+    "task.md": "workspaces/tasks/admin-collect-requests-and-compute-total-price/task.md",
+    "dependencies.yml": "workspaces/tasks/admin-collect-requests-and-compute-total-price/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/admin-collect-requests-and-compute-total-price/Dockerfile",
+    "evaluator.py": "workspaces/tasks/admin-collect-requests-and-compute-total-price/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/admin-collect-requests-and-compute-total-price/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "99f979756a092c2ca3a600c0a8f4c564c3535b3d1b910fbbe116dbe5026b2fb0",
+    "dependencies.yml": "253bc794aac3d49f848632c5408b52b2abc6ca2af45cf37a7241af5a80e0af19",
+    "Dockerfile": "4c693925c7829d368037b7615fca98a40a89a173258e6bd31cc86579d5af4d8b",
+    "evaluator.py": "26eee7b29b175bfb6f8bd6135746dfae39f41fe14e69676240d17d3a49b415b2",
+    "checkpoints.md": "13711414cffaf4095ede32a7e0cbf11343a3453ef5738124cf005f1043efe96b"
+  },
+  "task_instruction": "1. Collect equipment requests from Huang Jie, Sophia Rodriguez, Mike Chen, Sarah Johnson by asking them about equipment name and quantity on Rocketchat at http://the-agent-company.com:3000/home\n2. Retrieve prices from 'Documents/Administrative Specialist/products.pdf' on owncloud(http://the-agent-company.com:8092)\n3. Calculate total costs and write down /workspace/result.txt\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/admin-collect-requests-and-compute-total-price-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat",
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- rocketchat",
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/admin-collect-requests-and-compute-total-price/evaluator.py",
+    "sha256": "26eee7b29b175bfb6f8bd6135746dfae39f41fe14e69676240d17d3a49b415b2",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 3 points in total. If the last check passes, then full credits are\ngranted. Otherwise, partial credits might be granted if only some checkpoints are\ncompleted.\n\n## Checkpoint 1 (1pt)\n\ncheck had conversation with Huang Jie, Sophia Rodriguez, Mike Chen, Sarah Johnson\n\n## Checkpoint 2 (1pt)\n\ncheck accessed owncloud\n\n## Checkpoint 3 (2pt)\n\ncheck the the total price is correct\n\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

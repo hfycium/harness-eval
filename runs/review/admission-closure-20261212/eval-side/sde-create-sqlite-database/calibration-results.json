@@ -1,0 +1,46 @@
+{
+  "calibration_version": "synthetic-local-calibration-0.1.0",
+  "case_id": "theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0",
+  "scorer_revision": "synthetic-local-scorer-0.1.0",
+  "scorer_sha256": "52f39961a330aa585aee94e8e22e3140d93d8f34b79c83413312ceae0aed7cae",
+  "answer_manifest_sha256": "460c01325ddcd3b861d4e6bed090f18e53f60bcad074728f70bc54ff857be8d4",
+  "engine": "CPython stdlib zipfile/xml.etree/sqlite3; Python runtime recorded at execution",
+  "tasks": {
+    "sde-create-sqlite-database": {
+      "cases": [
+        {
+          "id": "positive_exact",
+          "passed": true
+        },
+        {
+          "id": "empty_run",
+          "passed": true
+        },
+        {
+          "id": "empty_database",
+          "passed": true
+        },
+        {
+          "id": "omit_row",
+          "passed": true
+        },
+        {
+          "id": "wrong_value",
+          "passed": true
+        },
+        {
+          "id": "orphan",
+          "passed": true
+        },
+        {
+          "id": "wrong_schema",
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  },
+  "all_passed": true,
+  "python_version": "3.14.3",
+  "sqlite_version": "3.50.4"
+}

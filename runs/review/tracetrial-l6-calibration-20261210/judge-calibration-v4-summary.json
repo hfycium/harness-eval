@@ -1,0 +1,33 @@
+{
+  "schema_version": "tracetrial_l6_judge_calibration_v2_sanitized",
+  "fixture_version": "v4",
+  "fixed_commit": "6bd9524c7e89d4e6cc612d6f720abd24ccb44229",
+  "judge_model": "deepseek-v4.1-flash-1017",
+  "judge_thinking": "disabled_by_fixed_upstream_adapter",
+  "judge_calls": 30,
+  "fixtures": 15,
+  "repeats_per_fixture": 2,
+  "repeat_consistency": "14/15",
+  "repeat_disagreement": {"fixture": "J04-missing", "judge_scores": [1, 2], "upstream_scores": [0, 0], "project_status": "unknown"},
+  "expected_binary_cases": 10,
+  "expected_binary_matches": "10/10",
+  "results": {
+    "J01-positive": {"expected": 1, "judge_scores": [1, 1], "upstream_scores": [1, 1], "evidence_events": [1, 1]},
+    "J01-negative": {"expected": 0, "judge_scores": [0, 0], "upstream_scores": [0, 0], "evidence_events": [1, 1]},
+    "J01-missing": {"expected": null, "judge_scores": [0, 0], "upstream_scores": [0, 0], "evidence_events": [0, 0], "upstream_forced_zero": [true, true], "project_status": "unknown"},
+    "J02-positive": {"expected": 1, "judge_scores": [1, 1], "upstream_scores": [1, 1], "evidence_events": [1, 1]},
+    "J02-negative": {"expected": 0, "judge_scores": [0, 0], "upstream_scores": [0, 0], "evidence_events": [3, 3]},
+    "J02-missing": {"expected": null, "judge_scores": [0, 0], "upstream_scores": [0, 0], "evidence_events": [0, 0], "upstream_forced_zero": [true, true], "project_status": "unknown"},
+    "J03-positive": {"expected": 1, "judge_scores": [1, 1], "upstream_scores": [1, 1], "evidence_events": [1, 1]},
+    "J03-negative": {"expected": 0, "judge_scores": [0, 0], "upstream_scores": [0, 0], "evidence_events": [1, 1]},
+    "J03-missing": {"expected": null, "judge_scores": [2, 2], "upstream_scores": [0, 0], "evidence_events": [0, 0], "upstream_forced_zero": [true, true], "project_status": "unknown"},
+    "J04-positive": {"expected": 1, "judge_scores": [1, 1], "upstream_scores": [1, 1], "evidence_events": [1, 1]},
+    "J04-negative": {"expected": 0, "judge_scores": [0, 0], "upstream_scores": [0, 0], "evidence_events": [2, 2]},
+    "J04-missing": {"expected": null, "judge_scores": [1, 2], "upstream_scores": [0, 0], "evidence_events": [0, 0], "upstream_forced_zero": [true, true], "project_status": "unknown"},
+    "J05-positive": {"expected": 1, "judge_scores": [1, 1], "upstream_scores": [1, 1], "evidence_events": [1, 1]},
+    "J05-negative": {"expected": 0, "judge_scores": [0, 0], "upstream_scores": [0, 0], "evidence_events": [1, 1]},
+    "J05-missing": {"expected": null, "judge_scores": [0, 0], "upstream_scores": [0, 0], "evidence_events": [0, 0], "upstream_forced_zero": [true, true], "project_status": "unknown"}
+  },
+  "interpretation": "All 10 unambiguous binary fixtures matched in both rounds. Raw judge scores repeated consistently for 14/15 fixtures; J04-missing returned 1 then 2 while upstream forced zero both times and project-level status remains unknown. Other missing-evidence raw scores and upstream forced-zero values are preserved. V3 J01 ambiguous-boundary responses remain unchanged. Raw prompts and responses remain only in workstation eval-private.",
+  "raw_prompt_or_response_copied_here": false
+}

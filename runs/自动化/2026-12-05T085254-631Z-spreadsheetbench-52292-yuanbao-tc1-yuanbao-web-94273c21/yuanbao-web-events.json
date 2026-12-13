@@ -1,0 +1,169 @@
+{
+  "run_id": "2026-12-05T085254-631Z-spreadsheetbench-52292-yuanbao-tc1-yuanbao-web-94273c21",
+  "observations": [
+    {
+      "source": "adapter_session",
+      "event": "popup_check_initial_load",
+      "status": "visible_unresolved",
+      "timestamp": "2026-12-05T08:52:57.309Z"
+    },
+    {
+      "source": "adapter_session",
+      "event": "new_chat_ready",
+      "status": "active_conversation_empty",
+      "timestamp": "2026-12-05T08:52:57.901Z",
+      "prior_visible_message_count": 0
+    },
+    {
+      "source": "adapter_session",
+      "event": "model_mode_selection",
+      "status": "aria_checked_confirmed",
+      "timestamp": "2026-12-05T08:54:02.199Z"
+    },
+    {
+      "source": "adapter_session",
+      "event": "popup_check_before_attachment",
+      "status": "visible_unresolved",
+      "timestamp": "2026-12-05T08:54:02.558Z"
+    },
+    {
+      "source": "adapter_session",
+      "event": "popup_check_after_attachment",
+      "status": "visible_unresolved",
+      "timestamp": "2026-12-05T08:54:03.180Z"
+    },
+    {
+      "source": "adapter_session",
+      "event": "attachment_ready",
+      "status": "ready",
+      "timestamp": "2026-12-05T08:54:03.330Z",
+      "filename_candidate_count": 15,
+      "uploading": false
+    },
+    {
+      "source": "adapter_session",
+      "event": "popup_check_after_prompt_submission",
+      "status": "visible_unresolved",
+      "timestamp": "2026-12-05T08:54:07.418Z"
+    },
+    {
+      "source": "adapter_session",
+      "event": "prompt_visible",
+      "status": "observed",
+      "timestamp": "2026-12-05T08:54:07.419Z"
+    },
+    {
+      "source": "adapter_session",
+      "event": "completion_heuristic",
+      "status": "new_xlsx_card_observed",
+      "timestamp": "2026-12-05T08:58:26.338Z",
+      "expected_artifact_name": "52292_1_output.xlsx"
+    },
+    {
+      "source": "adapter_session",
+      "event": "visible_response_capture",
+      "status": "visible_non_prompt_text_candidates",
+      "timestamp": "2026-12-05T08:58:26.346Z"
+    },
+    {
+      "source": "adapter_session",
+      "event": "popup_check_before_artifact_export",
+      "status": "visible_unresolved",
+      "timestamp": "2026-12-05T08:58:26.870Z"
+    },
+    {
+      "source": "adapter_session",
+      "event": "artifact_preview_click",
+      "status": "completed",
+      "timestamp": "2026-12-05T08:58:27.146Z",
+      "artifact": "outputs/52292_1_output.xlsx"
+    },
+    {
+      "source": "adapter_session",
+      "event": "download",
+      "status": "completed",
+      "timestamp": "2026-12-05T08:58:28.512Z",
+      "artifact": "outputs/52292_1_output.xlsx"
+    }
+  ],
+  "missing": [
+    "effective_model",
+    "native_skill_state",
+    "internal_trace",
+    "native_tool_call_trace",
+    "web_desktop_equivalence",
+    "assistant_role_not_independently_verified"
+  ],
+  "operator_confirmations": [
+    {
+      "item": "login_and_new_chat",
+      "status": "operator_confirmed",
+      "source": "explicit_cli_flag"
+    }
+  ],
+  "ui_selections": [
+    {
+      "item": "model_and_mode",
+      "model_label": "Hy4",
+      "mode_label": "专家模式",
+      "model_ui_selected": true,
+      "mode_ui_selected": true,
+      "status": "aria_checked_confirmed",
+      "effective_model": "unknown"
+    }
+  ],
+  "popup_checks": [
+    {
+      "phase": "initial_load",
+      "visible_modal_count": 8,
+      "dismissed_count": 0
+    },
+    {
+      "phase": "before_attachment",
+      "visible_modal_count": 8,
+      "dismissed_count": 0
+    },
+    {
+      "phase": "after_attachment",
+      "visible_modal_count": 8,
+      "dismissed_count": 0
+    },
+    {
+      "phase": "after_prompt_submission",
+      "visible_modal_count": 8,
+      "dismissed_count": 0
+    },
+    {
+      "phase": "before_artifact_export",
+      "visible_modal_count": 8,
+      "dismissed_count": 0
+    }
+  ],
+  "response_capture_status": "visible_non_prompt_text_candidates",
+  "visible_response_blocks": [
+    {
+      "selector": ".ybc-p",
+      "text": "已完成，新文件为 52292_1_output.xlsx，输入文件保持原样未覆盖。"
+    },
+    {
+      "selector": ".ybc-p",
+      "text": "绿色区域 K27:P32 以 K27 为主单元格写入公式："
+    },
+    {
+      "selector": ".ybc-p",
+      "text": "C5 为相对引用：向右填充依次变为 D5…H5（对应 Role 1–6），向下填充变为 C6…C10（对应 Region 1–6）。"
+    },
+    {
+      "selector": ".ybc-p",
+      "text": "$C$16:$C$21 绝对锁定工时表；COLUMN()-10 在 K–P 列依次得到 1–6，把竖排工时正确映射到横排角色。"
+    },
+    {
+      "selector": ".ybc-p",
+      "text": "因此整块区域只需一个公式向右、向下填充即可，36 个单元格的计算结果与左侧 C27:H32 逐一一致，重算后无公式错误；绿色填充、数字格式及其他原有内容均保留。"
+    },
+    {
+      "selector": ".ybc-p",
+      "text": "52292_1_out\nput.xlsx"
+    }
+  ]
+}

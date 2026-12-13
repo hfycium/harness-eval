@@ -1,0 +1,8 @@
+{"sequence":1,"timestamp":"2026-11-29T07:20:16.008Z","phase":"prepare","actor":"launcher","event":"run_created","result":"ok","details":{"run_id":"2026-11-29T072015-984Z-spreadsheetbench-59196-yuanbao-web-c2a28f18"}}
+{"sequence":2,"timestamp":"2026-11-29T07:20:16.035Z","phase":"submit","actor":"launcher","event":"session_starting","result":"ok","details":{"profile":null}}
+{"sequence":3,"timestamp":"2026-11-29T07:22:17.365Z","phase":"observe","actor":"launcher","event":"popup_check_initial_load","result":"visible_unresolved","details":{"source":"adapter_session"}}
+{"sequence":4,"timestamp":"2026-11-29T07:22:17.368Z","phase":"observe","actor":"launcher","event":"model_mode_selection","result":"aria_checked_confirmed","details":{"source":"adapter_session"}}
+{"sequence":5,"timestamp":"2026-11-29T07:22:17.372Z","phase":"observe","actor":"launcher","event":"popup_check_before_attachment","result":"visible_unresolved","details":{"source":"adapter_session"}}
+{"sequence":6,"timestamp":"2026-11-29T07:22:17.374Z","phase":"observe","actor":"launcher","event":"popup_check_after_attachment","result":"visible_unresolved","details":{"source":"adapter_session"}}
+{"sequence":7,"timestamp":"2026-11-29T07:22:17.377Z","phase":"observe","actor":"launcher","event":"execution","result":"requires_action","details":{"source":"adapter_session"}}
+{"sequence":8,"timestamp":"2026-11-29T07:22:17.388Z","phase":"close_run","actor":"launcher","event":"session_closed","result":"requires_action","details":{"execution_status":"requires_action","submission_status":"unconfirmed"}}

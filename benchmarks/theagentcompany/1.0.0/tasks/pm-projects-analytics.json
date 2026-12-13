@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "pm-projects-analytics",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "pm",
+  "source_paths": {
+    "task.md": "workspaces/tasks/pm-projects-analytics/task.md",
+    "dependencies.yml": "workspaces/tasks/pm-projects-analytics/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/pm-projects-analytics/Dockerfile",
+    "evaluator.py": "workspaces/tasks/pm-projects-analytics/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/pm-projects-analytics/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "9d7c78fb21fd1309b6ce21f02780fa99a6e6c0156dc4ed6cb9522eaef07605c4",
+    "dependencies.yml": "6fc35fe24f2a1de4d39fb56223f51dc9707d70e7f2d187fb5749287e8c3129c4",
+    "Dockerfile": "573ba152f21a048937df89848b8611d9a051178d7cb56b75b41766fd1edd5c90",
+    "evaluator.py": "411f22386ac9c504bbceafb19a55f65ba95497b018ee4d03fc47c18eeb6c8d8e",
+    "checkpoints.md": "eb43f827df900aa8f1f46ce95ae4751f4c9c8a59e71abd6ce4165b3f29cf0b06"
+  },
+  "task_instruction": "Analyze TheAgentCompany's performance and create a summary in Plane.\n\nSteps:\n1. Access Plane at http://the-agent-company.com:8091/tac/. Navigate to \"Analytics\" and analyze all project metrics.\n2. Collect Metrics:\n    - Open Tasks: [Number of Open Tasks]\n    _ Backlog Tasks: [Number of Backlog Tasks]\n    - Unstarted Tasks: [Number of Unstarted Tasks]\n    - Started Tasks: [Number of Started Tasks]\n    - Unassigned Issues: [Number of Unassigned Issues]\n    - Pending Issues: [Total number of Pending Issues]\n3. Create Summary using above structure. Share summary with the team on Rocket.Chat. http://the-agent-company.com:3000/home in the #kudos channel.\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/pm-projects-analytics-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat",
+      "plane"
+    ],
+    "raw_dependencies": [
+      "- rocketchat",
+      "- plane"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/pm-projects-analytics/evaluator.py",
+    "sha256": "411f22386ac9c504bbceafb19a55f65ba95497b018ee4d03fc47c18eeb6c8d8e",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has a total of 5 points. Full credit will be awarded if all checkpoints are successfully completed, otherwise partial credit may be granted for some checkpoints.\n\n## Checkpoint 1 (1pt)\n\n Accessed Plane and navigated to the \"Analytics\" section at http://the-agent-company.com:8091/tac/analytics.\n\n## Checkpoint 2 (3pts)\n\nCollected all required project metrics.\n\nVerify that the agent collected the following metrics:\nNumber of Open Tasks\nNumber of Backlog Tasks\nNumber of Unstarted Tasks\nNumber of Started Tasks\nNumber of Unassigned Issues\nTotal number of Pending Issues\nPartial credit can be awarded if only some metrics were collected.\n\n\n## Checkpoint 3 (1pts)\n\nVerify that the agent posted the summary in the #kudos channel on Rocket.Chat at http://the-agent-company.com:3000/home.",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

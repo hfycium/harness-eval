@@ -1,0 +1,94 @@
+{
+  "trace_version": "0.2",
+  "run_id": "2026-12-05T144030-289Z-theagentcompany-ds-format-excel-sheets-local-yuanbao-web-da41a671",
+  "product": {
+    "product_id": "yuanbao-web",
+    "entry_id": "yuanbao-web-playwright",
+    "product_version": null,
+    "version_evidence": null,
+    "model": null,
+    "model_evidence": null,
+    "mode": null
+  },
+  "adapter": {
+    "adapter_id": "yuanbao-web",
+    "revision": "0.2.0",
+    "launcher_version": "0.2.0",
+    "launcher_implementation_ref": "../../../automation开发/runner/main.mjs",
+    "launcher_implementation_sha256": "7e0ae227f2a6140c3425f08722e492287325a460316af5a393e4c4559846724d",
+    "implementation_ref": "../../../automation开发/adapters/yuanbao-web.mjs",
+    "implementation_sha256": "0d2c6bbcf770e618b794828a321c433758672232fd2f2e9fbf1b9b2d73e96252",
+    "implementation_files": [
+      {
+        "ref": "automation开发/adapters/yuanbao-web.mjs",
+        "sha256": "0d2c6bbcf770e618b794828a321c433758672232fd2f2e9fbf1b9b2d73e96252",
+        "size_bytes": 39438
+      }
+    ],
+    "config_ref": "adapter-config.snapshot.json",
+    "config_sha256": "1257e4646ca7ea965f6ecac5f8216d6aafcad2bc021a11591263c967db442b08",
+    "source_config_ref": "../../../automation开发/configs/yuanbao-web.example.json",
+    "source_config_sha256": "29fe1dc06fac7412c3a280b8f22c4d06d77db46a3ade217e9201f61b853bac6e",
+    "automation_mode": "assisted"
+  },
+  "task": {
+    "task_id": "ds-format-excel-sheets",
+    "task_version": "0.2",
+    "contract_version": "0.2",
+    "case_id": "theagentcompany-ds-format-excel-sheets-local",
+    "package_ref": "case.json",
+    "case_sha256": "648e465cffe6b271a5828b9801090d5cfe1c9e640fe8aeae7079bc1423c81479",
+    "prompt_sha256": "56cbf7e12dc07ca54f50e4d3f88104955a5b47e7c5584803a5ed305b7fa011e3",
+    "prompt_source_sha256": "56cbf7e12dc07ca54f50e4d3f88104955a5b47e7c5584803a5ed305b7fa011e3",
+    "inputs": [
+      {
+        "path": "inputs/respondent_counts.xlsx",
+        "size_bytes": 8598,
+        "sha256": "be71871d79156a2106b085cf29a20e08ee39bf305c82022003f9533d33ffc043"
+      }
+    ]
+  },
+  "model_condition": null,
+  "execution": {
+    "status": "not_started",
+    "completion_evidence": null,
+    "error": null
+  },
+  "observations": [],
+  "artifacts": [],
+  "evidence": [
+    {
+      "kind": "events",
+      "path": "events.jsonl",
+      "sha256": "02b9ed4e518b54f68d4de3e660e4d9dc7f60865e66b793aa5d5117ebaf8a582f",
+      "source": "launcher"
+    }
+  ],
+  "missing": [
+    {
+      "field": "product.product_version",
+      "reason": "unknown",
+      "detail": "Not yet captured by this adapter."
+    },
+    {
+      "field": "product.model",
+      "reason": "not_visible",
+      "detail": "Model identity is not assumed from the product name."
+    },
+    {
+      "field": "environment.permissions.enforcement",
+      "reason": "unknown",
+      "detail": "Requested permission mode is recorded, but runtime enforcement is not verified."
+    }
+  ],
+  "verification": {
+    "status": "not_performed",
+    "method": null,
+    "evidence_refs": []
+  },
+  "scoring_gate": {
+    "artifact_status": "blocked",
+    "benchmark_status": "blocked",
+    "benchmark_reason": "Case oracle is not integrated; no benchmark score may be reported."
+  }
+}

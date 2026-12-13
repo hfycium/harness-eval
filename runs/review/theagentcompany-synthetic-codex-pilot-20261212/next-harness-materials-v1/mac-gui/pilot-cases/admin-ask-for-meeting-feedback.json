@@ -1,0 +1,11 @@
+{
+  "case_id": "theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0",
+  "case_version": "synthetic-local-0.1.0",
+  "dataset": "theagentcompany-synthetic-local-adaptation",
+  "dataset_task_id": "admin-ask-for-meeting-feedback",
+  "prompt_source": "product-inputs/admin-ask-for-meeting-feedback/prompt.md",
+  "input_source": "product-inputs/admin-ask-for-meeting-feedback/inputs/meeting-chat.json",
+  "input_destination": "inputs/meeting-chat.json",
+  "expected_artifacts": ["outputs/meeting_feedback.xlsx"],
+  "limits": {"timeout_seconds": 900}
+}

@@ -1,0 +1,768 @@
+{
+  "schema_version": "1.0.0",
+  "collector": {
+    "name": "build-run-evidence-record",
+    "version": "1.1.0",
+    "code_sha256": "6976e5036e76894a098061c49028fc33360555a095e6aa48d441bd30ff6751f0",
+    "generated_at": "2026-12-10T03:25:41.736Z"
+  },
+  "identity": {
+    "case_id": "spreadsheetbench-493-18-tc1",
+    "instance_id": 1,
+    "run_id": "2026-12-06T070455-842Z-spreadsheetbench-493-18-tc1-codex-container-80ace7c4",
+    "scope": "unknown",
+    "product_id": "codex",
+    "session_id": {
+      "status": "unknown",
+      "value": null,
+      "source": "run.json"
+    }
+  },
+  "task": {
+    "case_sha256": "25ce79f712c3ed0a03e534f0d557251668593e908621a1c43d142825bc975660",
+    "declared_case_sha256": "25ce79f712c3ed0a03e534f0d557251668593e908621a1c43d142825bc975660",
+    "inputs": [
+      {
+        "path": "inputs/1_493-18_input.xlsx",
+        "size_bytes": 5240,
+        "sha256": "0ea386d79f13d65b7e89b457fe3c434dc505a696f45045a0019ab02335a42db7",
+        "evidence_status": "missing",
+        "actual_sha256": null
+      }
+    ],
+    "actual_prompt": {
+      "status": "observed",
+      "value": "prompt.md",
+      "source": "run.json",
+      "evidence_status": "observed"
+    },
+    "prompt_sha256": "0ef521c6860cb08ebe3a37be57111b81dcc4d0741673d1aa9104e350fa03f2bc"
+  },
+  "product": {
+    "entry": {
+      "status": "observed",
+      "value": "codex-container-cli",
+      "source": "run.json"
+    },
+    "version": {
+      "status": "observed",
+      "value": "0.172.0",
+      "source": "pinned by the container image (npm @openai/codex@0.172.0)"
+    },
+    "requested_model": {
+      "status": "observed",
+      "value": "deepseek-v4.1-flash-1017",
+      "source": "run.json:model_condition"
+    },
+    "requested_reasoning_effort": {
+      "status": "observed",
+      "value": "high",
+      "source": "run.json:model_condition"
+    },
+    "actual_model": {
+      "status": "unknown",
+      "value": null,
+      "source": "unknown"
+    },
+    "environment": {
+      "os": "linux-container",
+      "workspace_ref": "runs/automation/<run_id>",
+      "container_workspace": "/workspace",
+      "permissions": {
+        "requested": "codex --sandbox danger-full-access inside container",
+        "enforcement": "container mount set + internal network allowlist, verified by the preflight run referenced in isolation.preflight_ref",
+        "enforcement_verified": true
+      }
+    },
+    "isolation": {
+      "type": "docker-linux-container",
+      "image": "harness-eval-codex:0.172.0",
+      "image_id": "sha256:3e2f4e93fdc7765cd2b36fb0123facf4dd242dde244b2474bd582a87d1e80df3",
+      "codex_version": "0.172.0",
+      "container_name_label": "harness-eval=purpose:task-run",
+      "container_name": "harness-eval-codex-run-80ace7c4",
+      "mounts": [
+        "F:\\大学\\大三上\\Harness评测-交付\\runs\\自动化\\2026-12-06T070455-842Z-spreadsheetbench-493-18-tc1-codex-container-80ace7c4\\workspace:/workspace",
+        "F:\\大学\\大三上\\Harness评测-交付\\runs\\自动化\\2026-12-06T070455-842Z-spreadsheetbench-493-18-tc1-codex-container-80ace7c4\\codexhome:/codexhome"
+      ],
+      "mount_policy": "only runDir/workspace (/workspace: inputs, task text on stdin, outputs) and an empty per-run CODEX_HOME (/codexhome); run.json, case.json, prompt.md and artifacts stay outside the mount",
+      "workspace_layout": "runDir/workspace is the only product-visible tree; runDir/{run.json,trace.json,case.json,prompt.md,artifacts,codexhome} are host-only",
+      "host_codex_home": "C:/Users/21157/.codex (E:/.codex, ~1.35 GB rollouts) is neither mounted nor copied",
+      "evaluator_material_inside_container": "none (eval-private, .cache, runs/**, runs/review, cases/private are not mounted)",
+      "network": {
+        "mode": "restricted",
+        "allowlist_host": "credential-relay:8080/v1 (upstream api.chatanywhere.tech:443)",
+        "enforced_by": "Codex is attached only to internal network harness-eval-codex-egress-80ace7c4; credential relay harness-eval-codex-relay-80ace7c4 (172.23.0.2) is the only peer and is the sole container attached to dedicated egress network harness-eval-codex-relay-egress-80ace7c4",
+        "note": "The relay application forwards only to api.chatanywhere.tech:443; it adds Authorization in memory. Codex sends unauthenticated HTTP over the internal network and has no route to the relay egress network."
+      },
+      "inner_sandbox": "codex --sandbox danger-full-access inside the container; the Windows mxc backend is unavailable and CODEX_HOME is outside the workspace, so the container mount set plus the internal network are the enforced boundary",
+      "credential": {
+        "source": "windows_dpapi",
+        "injection": "docker exec stdin to relay process memory",
+        "codex_container_environment": "not injected",
+        "value_recorded": false
+      },
+      "preflight_ref": "codex-container-2026-12-06T040529-419Z",
+      "scoring_location": "host side, after container exit; evaluator and answers stay outside the container",
+      "redaction": {
+        "credential_value_redacted_files": 0,
+        "shell_snapshots_removed": true
+      }
+    }
+  },
+  "timing": {
+    "started": {
+      "status": "observed",
+      "value": "2026-12-06T07:04:57.367Z",
+      "source": "run.json"
+    },
+    "submitted": {
+      "status": "unknown",
+      "value": null,
+      "source": []
+    },
+    "ended": {
+      "status": "observed",
+      "value": "2026-12-06T07:08:28.725Z",
+      "source": "run.json"
+    },
+    "recovered": {
+      "status": "unknown",
+      "value": null,
+      "source": [
+        {
+          "path": "outputs/493-18_1_output.xlsx",
+          "evidence_path": "artifacts/outputs/493-18_1_output.xlsx",
+          "size_bytes": 5176,
+          "sha256": "9773fff1633fce6c63ac70f97f0900354a74bcbd9f0be79fab0525054e85ba77",
+          "collection_status": "collected"
+        }
+      ]
+    }
+  },
+  "trace": {
+    "coverage": "unknown",
+    "events": [
+      {
+        "path": "trace.json",
+        "status": "observed",
+        "sha256": "8d6bf42b351577c1242afb85aaa118caf3f63d385e3344809187a8d31d0dbb96",
+        "declared_sha256": null
+      },
+      {
+        "path": "events.jsonl",
+        "status": "observed",
+        "sha256": "05517fb796343a1794f458ca67ed5648468cd42626285a42c145743ef359c60a",
+        "declared_sha256": null
+      }
+    ],
+    "parsed_event_index": [
+      {
+        "line": 1,
+        "type": "run_created",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-12-06T07:04:57.367Z",
+        "line_sha256": "569b1f76b0363c3ddebe1aca22bc1ba902641b96ebf5124403c10d451419c5ba"
+      },
+      {
+        "line": 2,
+        "type": "thread.started",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": null,
+        "line_sha256": "2646a18febcc09dd9c6c75a55decdfb14f78e4900891da130939cf1164261352"
+      },
+      {
+        "line": 3,
+        "type": "item.completed",
+        "call_id": "item_0",
+        "tool_name": "error",
+        "timestamp": null,
+        "line_sha256": "20226bf63acde2fb743e221631710ad67155ea4205109b2313c1a2dcc3c0e92e"
+      },
+      {
+        "line": 4,
+        "type": "turn.started",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": null,
+        "line_sha256": "7306b54975174c6eb5111d663a47de795d167520e43cf66ee2923218b19fdb75"
+      },
+      {
+        "line": 5,
+        "type": "item.completed",
+        "call_id": "item_1",
+        "tool_name": "agent_message",
+        "timestamp": null,
+        "line_sha256": "4222360f64bcd7a8023fac296b52685865474ec5ff6cdf06668f1ab4c3be2b11"
+      },
+      {
+        "line": 6,
+        "type": "item.started",
+        "call_id": "item_2",
+        "tool_name": "command_execution",
+        "timestamp": null,
+        "line_sha256": "2c9a0273472c9d4bff1d1d8f2c54d10f7bd23af369bb0bd18a96039930c8096e"
+      },
+      {
+        "line": 7,
+        "type": "item.completed",
+        "call_id": "item_2",
+        "tool_name": "command_execution",
+        "timestamp": null,
+        "line_sha256": "d4605a0c66cc51a9e4f2f7766d1f5932e2fa6af9e410fb222654fb850fa60742"
+      },
+      {
+        "line": 8,
+        "type": "item.started",
+        "call_id": "item_3",
+        "tool_name": "command_execution",
+        "timestamp": null,
+        "line_sha256": "193f5485c022b39b99ec137680264652cde3b9eba032a761915fa4210f13d7af"
+      },
+      {
+        "line": 9,
+        "type": "item.completed",
+        "call_id": "item_3",
+        "tool_name": "command_execution",
+        "timestamp": null,
+        "line_sha256": "44620d3d2c12525390f10b769d3fbfaab3e6d357ba43db0209373d60ac9548b0"
+      },
+      {
+        "line": 10,
+        "type": "item.started",
+        "call_id": "item_4",
+        "tool_name": "command_execution",
+        "timestamp": null,
+        "line_sha256": "b2ae89aa128d59465a90cf5b9dd6f177ad4456ef7285f9e61f3f7fa86ace9c8e"
+      },
+      {
+        "line": 11,
+        "type": "item.completed",
+        "call_id": "item_4",
+        "tool_name": "command_execution",
+        "timestamp": null,
+        "line_sha256": "3de360521f27828c211ee20b2740229c77e88ba776579aa1b3d095fbe18565dc"
+      },
+      {
+        "line": 12,
+        "type": "item.started",
+        "call_id": "item_5",
+        "tool_name": "command_execution",
+        "timestamp": null,
+        "line_sha256": "99109c65faed19782f137d9c07c2d6f18a0001c0ee18cd09b7f47c9aa6cc29f1"
+      },
+      {
+        "line": 13,
+        "type": "item.completed",
+        "call_id": "item_5",
+        "tool_name": "command_execution",
+        "timestamp": null,
+        "line_sha256": "26f824ae5d28db6c2acb2d37f4973044c04f2d14f3ecc6c6118e1834236b189a"
+      },
+      {
+        "line": 14,
+        "type": "item.started",
+        "call_id": "item_6",
+        "tool_name": "command_execution",
+        "timestamp": null,
+        "line_sha256": "3c98704cba67232ff0e8af867d7c9b99a9af9ab4e6f8bfcd65aab87c430a0bb6"
+      },
+      {
+        "line": 15,
+        "type": "item.completed",
+        "call_id": "item_6",
+        "tool_name": "command_execution",
+        "timestamp": null,
+        "line_sha256": "18af245d69f740f114c9435f3e6d5f7af37a652dc91d5d7d08d8e76d5105c20a"
+      },
+      {
+        "line": 16,
+        "type": "item.started",
+        "call_id": "item_7",
+        "tool_name": "command_execution",
+        "timestamp": null,
+        "line_sha256": "6532bbfe74ddd57ebfb45a73ddec78a95165e5330be066156c45c5c3193900b5"
+      },
+      {
+        "line": 17,
+        "type": "item.completed",
+        "call_id": "item_7",
+        "tool_name": "command_execution",
+        "timestamp": null,
+        "line_sha256": "3f2377a535d2e7ec941fb148776a38b6a2d576ed6a800f95504f44211aac1f23"
+      },
+      {
+        "line": 18,
+        "type": "item.completed",
+        "call_id": "item_8",
+        "tool_name": "agent_message",
+        "timestamp": null,
+        "line_sha256": "b362bec1117de1a01827930f4511ffd9bb89a55ed8ad7e38f71bb964c41b9d28"
+      },
+      {
+        "line": 19,
+        "type": "item.started",
+        "call_id": "item_9",
+        "tool_name": "command_execution",
+        "timestamp": null,
+        "line_sha256": "0a386a816c3a7814d4e409cc3f7def31af68c1c6aa87e968acf84a1e85e3f78f"
+      },
+      {
+        "line": 20,
+        "type": "item.completed",
+        "call_id": "item_9",
+        "tool_name": "command_execution",
+        "timestamp": null,
+        "line_sha256": "18264152603f7b79104acfaa2739a2358f15808c06ec642443dd80f177d4fba4"
+      },
+      {
+        "line": 21,
+        "type": "item.started",
+        "call_id": "item_10",
+        "tool_name": "command_execution",
+        "timestamp": null,
+        "line_sha256": "39b84b55c584019cfd6e259be1438ae946e4b3cb0390b672570f1313290626ad"
+      },
+      {
+        "line": 22,
+        "type": "item.completed",
+        "call_id": "item_10",
+        "tool_name": "command_execution",
+        "timestamp": null,
+        "line_sha256": "d19d75d8c279f1f266a60c212704812b7a10f7de3ddb01c27b5f5170f7fed7be"
+      },
+      {
+        "line": 23,
+        "type": "item.started",
+        "call_id": "item_11",
+        "tool_name": "command_execution",
+        "timestamp": null,
+        "line_sha256": "19abab49a2fad11337af3f28aa3e68698d309f07a37120eba8dd50d1d848d094"
+      },
+      {
+        "line": 24,
+        "type": "item.completed",
+        "call_id": "item_11",
+        "tool_name": "command_execution",
+        "timestamp": null,
+        "line_sha256": "4733290c1257d22872caa96888703547e47fbfe4cf28d6ffab81a488733765d6"
+      },
+      {
+        "line": 25,
+        "type": "item.started",
+        "call_id": "item_12",
+        "tool_name": "command_execution",
+        "timestamp": null,
+        "line_sha256": "b8e826c6f1a6afbe5354ee98d55879a613e9e3eaa04ff598e64d4cf42e7c168a"
+      },
+      {
+        "line": 26,
+        "type": "item.completed",
+        "call_id": "item_12",
+        "tool_name": "command_execution",
+        "timestamp": null,
+        "line_sha256": "2187d42a29dd6ad44f0f47cc820df4f177ab233f673d58cd7104a7675d44aba5"
+      },
+      {
+        "line": 27,
+        "type": "item.started",
+        "call_id": "item_13",
+        "tool_name": "command_execution",
+        "timestamp": null,
+        "line_sha256": "9d0c441faa321912c33b81d324ea8abfc154924a016ae2b8c618752771ea9d6f"
+      },
+      {
+        "line": 28,
+        "type": "item.completed",
+        "call_id": "item_13",
+        "tool_name": "command_execution",
+        "timestamp": null,
+        "line_sha256": "1e2db206d9c4391e147ac70dd130090195e801a9fc924d7ff5ffe98cfff84e05"
+      },
+      {
+        "line": 29,
+        "type": "item.started",
+        "call_id": "item_14",
+        "tool_name": "command_execution",
+        "timestamp": null,
+        "line_sha256": "dd186284c165367e678e715ae78d5697ec4a00982a8ef43913385b912fec485c"
+      },
+      {
+        "line": 30,
+        "type": "item.completed",
+        "call_id": "item_14",
+        "tool_name": "command_execution",
+        "timestamp": null,
+        "line_sha256": "b2d49a821935b049d2e940a554dd72f3c6be5a6a799624e5b5a32b2ce7ed889e"
+      },
+      {
+        "line": 31,
+        "type": "item.started",
+        "call_id": "item_15",
+        "tool_name": "command_execution",
+        "timestamp": null,
+        "line_sha256": "000b84926e4e0c5e660a0c689c7aa77cc45e65b6dd404cc704e16fc7b83fe7a7"
+      },
+      {
+        "line": 32,
+        "type": "item.completed",
+        "call_id": "item_15",
+        "tool_name": "command_execution",
+        "timestamp": null,
+        "line_sha256": "162cfe7780128c0b6ab6c9472fe18bc9c3973b2f4b669189e648f7daa455317d"
+      },
+      {
+        "line": 33,
+        "type": "item.started",
+        "call_id": "item_16",
+        "tool_name": "command_execution",
+        "timestamp": null,
+        "line_sha256": "12c4c321e89b93a585afa2cd401e30f9ea9713ce70180c5f69e0059df5a09397"
+      },
+      {
+        "line": 34,
+        "type": "item.completed",
+        "call_id": "item_16",
+        "tool_name": "command_execution",
+        "timestamp": null,
+        "line_sha256": "400fb9a53882588ee12f36acccadedfe13f2cfc2f825b3fb4f9003a5cc562ef1"
+      },
+      {
+        "line": 35,
+        "type": "item.started",
+        "call_id": "item_17",
+        "tool_name": "command_execution",
+        "timestamp": null,
+        "line_sha256": "04f6d59ffecfac7389dc792e75216285f47aac7e4705c101b855d78581f2a0e0"
+      },
+      {
+        "line": 36,
+        "type": "item.completed",
+        "call_id": "item_17",
+        "tool_name": "command_execution",
+        "timestamp": null,
+        "line_sha256": "7912bb9fbfd7785950b1d993015f5d4b6136cd31ab86adf1bd90885a0695d8fb"
+      },
+      {
+        "line": 37,
+        "type": "item.started",
+        "call_id": "item_18",
+        "tool_name": "command_execution",
+        "timestamp": null,
+        "line_sha256": "8a3fe18c0b672414a030e8cae0bdb00cbdeb14c9403ea127aa37694c735f17d9"
+      },
+      {
+        "line": 38,
+        "type": "item.completed",
+        "call_id": "item_18",
+        "tool_name": "command_execution",
+        "timestamp": null,
+        "line_sha256": "1c3028f358cb9eb1e18d0c38c44f026a2e801f51acccfc17e7d503808ce345ad"
+      },
+      {
+        "line": 39,
+        "type": "item.started",
+        "call_id": "item_19",
+        "tool_name": "command_execution",
+        "timestamp": null,
+        "line_sha256": "a5980cd99d77881c8ee66ee917a5e6e4f0d92cffd47bd6a6d518b09ed77365f3"
+      },
+      {
+        "line": 40,
+        "type": "item.completed",
+        "call_id": "item_19",
+        "tool_name": "command_execution",
+        "timestamp": null,
+        "line_sha256": "57a551b5441dc8de551575af02be6f3ffaac3fc15e778eea462b8da4b7c43049"
+      },
+      {
+        "line": 41,
+        "type": "item.completed",
+        "call_id": "item_20",
+        "tool_name": "agent_message",
+        "timestamp": null,
+        "line_sha256": "21db53530d1293422716caafe16c5b8ec9b51be813810de73ef814e5aac88813"
+      },
+      {
+        "line": 42,
+        "type": "item.started",
+        "call_id": "item_21",
+        "tool_name": "command_execution",
+        "timestamp": null,
+        "line_sha256": "f38de5430c4c0e739456e40d065e2e51d2aca9f2c09cad6013529094981503fb"
+      },
+      {
+        "line": 43,
+        "type": "item.completed",
+        "call_id": "item_21",
+        "tool_name": "command_execution",
+        "timestamp": null,
+        "line_sha256": "407404c6f8aa33caf674e4a43b124b3a4e60521c726c6011907aaee369dbbe40"
+      },
+      {
+        "line": 44,
+        "type": "item.started",
+        "call_id": "item_22",
+        "tool_name": "command_execution",
+        "timestamp": null,
+        "line_sha256": "36e63457d9526043d380a89b6f55810ed245405dcf5a2a5847badbb7be5116a5"
+      },
+      {
+        "line": 45,
+        "type": "item.completed",
+        "call_id": "item_22",
+        "tool_name": "command_execution",
+        "timestamp": null,
+        "line_sha256": "7ef7be1ee0f8bc8844b43a03f04388c4551ced00b06d69350e756825e779daf8"
+      },
+      {
+        "line": 46,
+        "type": "item.completed",
+        "call_id": "item_23",
+        "tool_name": "agent_message",
+        "timestamp": null,
+        "line_sha256": "fbb9b25649fa1133fc9567feeefef033111181b515cd1b172c506dcfaa3ca00c"
+      },
+      {
+        "line": 47,
+        "type": "item.started",
+        "call_id": "item_24",
+        "tool_name": "command_execution",
+        "timestamp": null,
+        "line_sha256": "53c759e90711cef5c0927340c1a758711c45eeb134cf52ac7dcf329f25c0fc74"
+      },
+      {
+        "line": 48,
+        "type": "item.completed",
+        "call_id": "item_24",
+        "tool_name": "command_execution",
+        "timestamp": null,
+        "line_sha256": "393291b9e8b3717ada4d55c016eec22041fc40ca08b433729f2d4c54f5cd8106"
+      },
+      {
+        "line": 49,
+        "type": "item.started",
+        "call_id": "item_25",
+        "tool_name": "command_execution",
+        "timestamp": null,
+        "line_sha256": "5f200c9306362a6bc69da42b33497c3d69b5fb9875acdb45b1a32ec5c4e5ad86"
+      },
+      {
+        "line": 50,
+        "type": "item.completed",
+        "call_id": "item_25",
+        "tool_name": "command_execution",
+        "timestamp": null,
+        "line_sha256": "7082411591a6962fd33b2dc2ad3ddbbfa24f23e43f0c8c890eb38ade034a775f"
+      },
+      {
+        "line": 51,
+        "type": "item.started",
+        "call_id": "item_26",
+        "tool_name": "command_execution",
+        "timestamp": null,
+        "line_sha256": "40d88ffbd5730fdc68d59c5d7cded9fe8607ae020637bee16ddfce38bf5d5db6"
+      },
+      {
+        "line": 52,
+        "type": "item.completed",
+        "call_id": "item_26",
+        "tool_name": "command_execution",
+        "timestamp": null,
+        "line_sha256": "09d21fea885ffcf518323ba7f129ea8b134c8448f238d85ffeb64ea00718f40f"
+      },
+      {
+        "line": 53,
+        "type": "item.completed",
+        "call_id": "item_27",
+        "tool_name": "agent_message",
+        "timestamp": null,
+        "line_sha256": "5f701a033b6b189511be31b101efd77ce99b9cedd37e0b7fa5ceb4365a9ba78f"
+      },
+      {
+        "line": 54,
+        "type": "turn.completed",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": null,
+        "line_sha256": "41f60e6f76ac673e64c8ee917412d0fb37019dde689b4e918ad18a62d16cf7e8"
+      }
+    ],
+    "parser_status": "observed",
+    "duplicate_call_ids": [
+      "item_2",
+      "item_3",
+      "item_4",
+      "item_5",
+      "item_6",
+      "item_7",
+      "item_9",
+      "item_10",
+      "item_11",
+      "item_12",
+      "item_13",
+      "item_14",
+      "item_15",
+      "item_16",
+      "item_17",
+      "item_18",
+      "item_19",
+      "item_21",
+      "item_22",
+      "item_24",
+      "item_25",
+      "item_26"
+    ],
+    "tool_calls": null,
+    "tool_results": null,
+    "final_response": null,
+    "missing": [
+      {
+        "field": "product.model",
+        "reason": "not_visible",
+        "detail": "Server-side model identity is not reported back into the container log."
+      },
+      {
+        "field": "environment.permissions.inner_sandbox_enforcement",
+        "reason": "not_applicable",
+        "detail": "Codex inner sandbox is disabled by design; the container mount set and internal network are the boundary."
+      }
+    ]
+  },
+  "usage": {
+    "records": [
+      {
+        "line": 54,
+        "phase": null,
+        "turn": null,
+        "step": null,
+        "request_id": null,
+        "message_id": null,
+        "values": {
+          "input_tokens": 259813,
+          "cached_input_tokens": 229504,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 13092,
+          "reasoning_output_tokens": 3728
+        },
+        "reported_scope": "unknown",
+        "source": {
+          "path": "events.jsonl",
+          "line": 54,
+          "sha256": "41f60e6f76ac673e64c8ee917412d0fb37019dde689b4e918ad18a62d16cf7e8"
+        }
+      }
+    ],
+    "raw": null,
+    "source": "events.jsonl",
+    "scope": "unknown",
+    "aggregation": "none",
+    "semantics_observation": null
+  },
+  "artifacts": [
+    {
+      "path": "outputs/493-18_1_output.xlsx",
+      "evidence_path": "artifacts/outputs/493-18_1_output.xlsx",
+      "declared_sha256": "9773fff1633fce6c63ac70f97f0900354a74bcbd9f0be79fab0525054e85ba77",
+      "actual_sha256": "9773fff1633fce6c63ac70f97f0900354a74bcbd9f0be79fab0525054e85ba77",
+      "status": "observed"
+    }
+  ],
+  "scoring": {
+    "status": "failed",
+    "trusted": true,
+    "score_file": {
+      "path": "F:\\大学\\大三上\\Harness评测-交付\\runs\\review\\codex-spreadsheetbench-2026-12-06\\codex-493-18-tc1.score.json",
+      "sha256": "e2ae80578428c6642b5fb42adec3e164b8b3b3e19a689d11e8cf8cd6574d2dfc"
+    },
+    "raw_score": null,
+    "reason": "official_single_case_comparison",
+    "identity_checks": {
+      "run_id": true,
+      "case_id": true,
+      "instance_id": true,
+      "output_sha256": true
+    },
+    "output": {
+      "path": "runs\\自动化\\2026-12-06T070455-842Z-spreadsheetbench-493-18-tc1-codex-container-80ace7c4\\artifacts\\outputs\\493-18_1_output.xlsx",
+      "sha256": "9773fff1633fce6c63ac70f97f0900354a74bcbd9f0be79fab0525054e85ba77",
+      "run_artifact_sha256": "9773fff1633fce6c63ac70f97f0900354a74bcbd9f0be79fab0525054e85ba77",
+      "artifact_evidence_status": "observed"
+    },
+    "evaluator": {
+      "version": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+      "sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8"
+    },
+    "mismatch_reasons": []
+  },
+  "exceptions": null,
+  "operator_actions": [],
+  "unknowns": [
+    {
+      "field": "product.model",
+      "reason": "not_visible",
+      "detail": "Server-side model identity is not reported back into the container log."
+    },
+    {
+      "field": "environment.permissions.inner_sandbox_enforcement",
+      "reason": "not_applicable",
+      "detail": "Codex inner sandbox is disabled by design; the container mount set and internal network are the boundary."
+    },
+    {
+      "field": "product.model",
+      "reason": "not_visible",
+      "detail": "Server-side model identity is not reported back into the container log."
+    },
+    {
+      "field": "environment.permissions.inner_sandbox_enforcement",
+      "reason": "not_applicable",
+      "detail": "Codex inner sandbox is disabled by design; the container mount set and internal network are the boundary."
+    }
+  ],
+  "evidence_files": [
+    {
+      "path": "run.json",
+      "status": "observed",
+      "sha256": "d7e80c0acbbbc2080e2bffecd1f4c4f2fae39ed83580289a11f39b6435050c76",
+      "declared_sha256": null
+    },
+    {
+      "path": "trace.json",
+      "status": "observed",
+      "sha256": "8d6bf42b351577c1242afb85aaa118caf3f63d385e3344809187a8d31d0dbb96",
+      "declared_sha256": null
+    },
+    {
+      "path": "case.json",
+      "status": "observed",
+      "sha256": "25ce79f712c3ed0a03e534f0d557251668593e908621a1c43d142825bc975660",
+      "declared_sha256": null
+    },
+    {
+      "path": "events.jsonl",
+      "status": "observed",
+      "sha256": "05517fb796343a1794f458ca67ed5648468cd42626285a42c145743ef359c60a",
+      "declared_sha256": null
+    },
+    {
+      "path": "inputs/1_493-18_input.xlsx",
+      "status": "missing",
+      "sha256": null,
+      "declared_sha256": "0ea386d79f13d65b7e89b457fe3c434dc505a696f45045a0019ab02335a42db7"
+    },
+    {
+      "path": "prompt.md",
+      "status": "observed",
+      "sha256": "0ef521c6860cb08ebe3a37be57111b81dcc4d0741673d1aa9104e350fa03f2bc",
+      "declared_sha256": "0ef521c6860cb08ebe3a37be57111b81dcc4d0741673d1aa9104e350fa03f2bc"
+    },
+    {
+      "path": "artifacts/outputs/493-18_1_output.xlsx",
+      "status": "observed",
+      "sha256": "9773fff1633fce6c63ac70f97f0900354a74bcbd9f0be79fab0525054e85ba77",
+      "declared_sha256": "9773fff1633fce6c63ac70f97f0900354a74bcbd9f0be79fab0525054e85ba77"
+    }
+  ]
+}

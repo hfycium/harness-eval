@@ -1,0 +1,4 @@
+{"timestamp":"2026-12-06T09:23:42.754Z","source":"runner_queue_adapter","run_id":"2026-12-06T092342-731Z-spreadsheetbench-493-18-tc2-workbuddy-520986d9","event":"publish","status":"queued","task_sha256":"66207cee5f75b2427390a84dd3b1313f94edd23045397f41f257263922d51486"}
+{"timestamp":"2026-12-06T09:26:19.524Z","source":"runner_queue_adapter","run_id":"2026-12-06T092342-731Z-spreadsheetbench-493-18-tc2-workbuddy-520986d9","event":"claim","status":"claimed"}
+{"timestamp":"2026-12-06T09:30:30.643Z","source":"runner_queue_adapter","run_id":"2026-12-06T092342-731Z-spreadsheetbench-493-18-tc2-workbuddy-520986d9","event":"result","status":"submitted"}
+{"timestamp":"2026-12-06T09:30:33.146Z","source":"runner_queue_adapter","run_id":"2026-12-06T092342-731Z-spreadsheetbench-493-18-tc2-workbuddy-520986d9","event":"client_operation_trace","status":"partial_run_segment","tool_calls":11,"paired_tool_results":11}

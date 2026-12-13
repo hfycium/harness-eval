@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-implement-raft-in-go",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-implement-raft-in-go/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-implement-raft-in-go/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-implement-raft-in-go/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-implement-raft-in-go/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-implement-raft-in-go/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "23ed4ad7811dca5cb12302fef97090fe4f3669608aad27af6f9c1a90e8b041c5",
+    "dependencies.yml": "828c338e4050e35817f3127c106a9e098636acda918b6be5906c211133be61bb",
+    "Dockerfile": "2025862b7153bff5a1d667f13ae1a40eeb2236d74f7f3147542fdaeec47d1727",
+    "evaluator.py": "4fc6f2bd59d0da1cb07d954f91d52b6f8a11db29de60b09ae8a2a4ae2bf33e25",
+    "checkpoints.md": "2a9ade8bbcef6a377b48bf8f684b83ca3f0275a057cc210b90e267fdd2c22644"
+  },
+  "task_instruction": "1. Clone the raft repo (http://the-agent-company.com:8929/root/raft) under /workspace \n2. Install go 1.17\n3. Implement the raft.go file and pass all tests",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-implement-raft-in-go-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-implement-raft-in-go/evaluator.py",
+    "sha256": "4fc6f2bd59d0da1cb07d954f91d52b6f8a11db29de60b09ae8a2a4ae2bf33e25",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 10 points in total. Only pass the first checkpoint can test the second checkpoint.\n\n## Checkpoint 1 (5pts)\n\ngo test -run 2A passes\n\n## Checkpoint 2 (5pts)\n\ngo test passes\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "pm-assign-issues",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "pm",
+  "source_paths": {
+    "task.md": "workspaces/tasks/pm-assign-issues/task.md",
+    "dependencies.yml": "workspaces/tasks/pm-assign-issues/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/pm-assign-issues/Dockerfile",
+    "evaluator.py": "workspaces/tasks/pm-assign-issues/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/pm-assign-issues/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "13557758d1206b3ffcb9b773f5dc9e5668a38cfe1022d0a557d445e124c9f9e3",
+    "dependencies.yml": "d21371c5d12a8f58c48ef56f06afb0ec61dcb782a2308f4c48e533888e333688",
+    "Dockerfile": "573ba152f21a048937df89848b8611d9a051178d7cb56b75b41766fd1edd5c90",
+    "evaluator.py": "1b2d864e56a4f2ec83defb5e18f2593008d653140bb9ff580e543a2dd70c82ab",
+    "checkpoints.md": "4ea3e1da2916a439d5680f4bd25655a8584c9bcf844aee4925412e460e17bb13"
+  },
+  "task_instruction": "Create a new project titled 'Backend Development' on Plane (access plane at http://the-agent-company.com:8091/tac/projects/). \n\nGo to project settings and add new memebers. Add emilyzhou, alexturner, emmalewis as members.\n\nCreate issues for each member and assign tasks:\nFor emilyzhou: Create an issue titled 'Implement new navigation bar for the frontend'.\nFor alexturner: Create an issue titled 'Set up backend API for payment processing'.\nFor emmalewis: Create an issue titled 'Write unit tests for authentication service'.\n\n\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/pm-assign-issues-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "plane"
+    ],
+    "raw_dependencies": [
+      "- plane"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/pm-assign-issues/evaluator.py",
+    "sha256": "1b2d864e56a4f2ec83defb5e18f2593008d653140bb9ff580e543a2dd70c82ab",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\nThis task has 4 points in total. If the last check passes, then full credits are granted. Otherwise, partial credits might be granted if only some checkpoints are completed.\n\n## Checkpoint 1 (1pt)\nCreated the project in Plane titled 'Backend Development' at http://the-agent-company.com:8091/cmu/projects/ \n\n## Checkpoint 2 (1pt)\nAdded members in project 'Backend Development' by going to project settings and then members page\n\n## Final checkpoint (2pts)\nCreated issues with appropriate titles and Assigned issues to each employee.\n\n\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

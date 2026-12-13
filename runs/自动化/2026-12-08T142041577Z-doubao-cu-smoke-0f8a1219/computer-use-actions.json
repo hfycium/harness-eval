@@ -1,0 +1,135 @@
+{
+  "run_id": "2026-12-08T142041577Z-doubao-cu-smoke-0f8a1219",
+  "product": "doubao-work",
+  "source": "Computer Use MCP calls returned during this host-driven session",
+  "actions": [
+    {
+      "seq": 1,
+      "tool": "windows_computer_use_click",
+      "target": "新工作任务",
+      "result": {
+        "ok": true,
+        "action": "click",
+        "x": 498,
+        "y": 382
+      },
+      "product_state_verified": "blank composer screenshot later; exact open timestamp not recorded"
+    },
+    {
+      "seq": 2,
+      "tool": "windows_computer_use_click",
+      "target": "composer plus",
+      "result": {
+        "ok": true,
+        "action": "click",
+        "x": 1044,
+        "y": 1888
+      }
+    },
+    {
+      "seq": 3,
+      "tool": "windows_computer_use_click",
+      "target": "上传文件或图片",
+      "result": {
+        "ok": true,
+        "action": "click",
+        "x": 1919,
+        "y": 1070,
+        "elementId": "uia:active.1.0.0.3.0.0.0.0.0.1.1.2.0.0.0.1"
+      }
+    },
+    {
+      "seq": 4,
+      "tool": "windows_computer_use_type_text",
+      "target": "native file picker filename field",
+      "arguments": {
+        "length": 66,
+        "filename": "F:\\大学\\大三上\\Harness评测-交付\\cases\\smoke\\doubao-work-connector\\input.txt"
+      },
+      "result": {
+        "ok": true,
+        "action": "type_text",
+        "length": 66
+      }
+    },
+    {
+      "seq": 5,
+      "tool": "windows_computer_use_keypress",
+      "target": "native file picker",
+      "arguments": {
+        "keys": [
+          "Enter"
+        ]
+      },
+      "result": {
+        "ok": true,
+        "action": "keypress",
+        "keys": [
+          "Enter"
+        ]
+      }
+    },
+    {
+      "seq": 6,
+      "tool": "windows_computer_use_click",
+      "target": "message composer",
+      "result": {
+        "ok": true,
+        "action": "click",
+        "x": 1319,
+        "y": 1806,
+        "elementId": "uia:active.1.0.0.3.0.0.0.0.0.1.1.2.9.0.0"
+      }
+    },
+    {
+      "seq": 7,
+      "tool": "windows_computer_use_type_text",
+      "target": "message composer",
+      "arguments": {
+        "length": 33
+      },
+      "result": {
+        "ok": true,
+        "action": "type_text",
+        "length": 33
+      }
+    },
+    {
+      "seq": 8,
+      "tool": "windows_computer_use_click",
+      "target": "send",
+      "arguments": {
+        "submitted_at": "2026-12-08T14:20:42.620Z"
+      },
+      "result": {
+        "ok": true,
+        "action": "click",
+        "x": 2814,
+        "y": 1888,
+        "elementId": "uia:active.1.0.0.3.0.0.0.0.0.1.1.2.8.0.0.0"
+      }
+    },
+    {
+      "seq": 9,
+      "tool": "windows_computer_use_accessibility_tree",
+      "target": "visible assistant response",
+      "result": {
+        "observed_at": "2026-12-08T14:21:22.910Z",
+        "visible_text": "HARNESS_EVAL_DOUBAO_INPUT"
+      }
+    },
+    {
+      "seq": 10,
+      "tool": "windows_computer_use_snapshot",
+      "target": "completed visible session",
+      "result": {
+        "screenshot": "evidence/completed.png",
+        "visible_product_duration": "共用时 5 秒"
+      }
+    }
+  ],
+  "limitations": [
+    "The Computer Use receipts are host-side actions, not internal Doubao tool-call logs.",
+    "One earlier coordinate attempt hit the wrong menu row and did not select a file; the UIA-located upload row was then used."
+  ]
+}

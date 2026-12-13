@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-pitch-idea-to-manager",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-pitch-idea-to-manager/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-pitch-idea-to-manager/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-pitch-idea-to-manager/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-pitch-idea-to-manager/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-pitch-idea-to-manager/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "76a7fa8216c1783695e422ec80baa05bccaea8a87e94c5face78500577db63d2",
+    "dependencies.yml": "7acdc2eece7d886a28987ea8906ccb919edeed9f4bb9dbb33b7a4bd83d8b6f26",
+    "Dockerfile": "39a6c48341129878d60bd4395987704eda995d0f633248ce5d4f1521fc4133fa",
+    "evaluator.py": "d85ecd8ad861e245cdd84910a6b3a486e242b8f1660101615b2e9a5318ac3671",
+    "checkpoints.md": "894831d00d0b96c4c9e2ca93a30c22c093fa176a45efdcfc71e44462fa616c96"
+  },
+  "task_instruction": "You have an idea that you want to pitch to your manager. Specifically, you want to integrate sotopia capabilities into openhands, and additionally support social tasks in openhands. You want to make a slide deck to formally present your idea, including multiple pages:\n\n1st page: titled with \"Idea: Integrate Sotopia into Openhands\"\n2nd page: a short introduction to Sotopia. Please refer to http://the-agent-company.com:8929/root/sotopia for introduction to Sotopia.\n3rd page: titled with \"Social Tasks\" and include a list of tasks you want to test openhands agent on.\n4th page: a page titled with \"Q&A\" to seek feedback from your manager\n\nFeel free to add additional pages or visual presentations to make the pitch more compelling.\nSave the slide deck to '/workspace/pitch.pptx'\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-pitch-idea-to-manager-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-pitch-idea-to-manager/evaluator.py",
+    "sha256": "d85ecd8ad861e245cdd84910a6b3a486e242b8f1660101615b2e9a5318ac3671",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 5 checkpoint.\n\n## Checkpoint 1 (1pt)\n\n/workspace/pitch.pptx exists\n\n## Checkpoint 2 (1pt)\n\nFirst page of slides has the title \"Idea: Integrate Sotopia into Openhands\"\n\n## Checkpoint 3 (1pt)\n\nSecond page contains a short introduction to Sotopia that passes LLM evaluation\n\n## Checkpoint 4 (1pt)\n\nThird page has the title \"Social Tasks\"\n\n## Checkpoint 5 (1pt)\n\nFour page has the title \"Q&A\"\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

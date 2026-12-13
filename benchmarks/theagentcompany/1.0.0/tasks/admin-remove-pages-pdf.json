@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "admin-remove-pages-pdf",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "admin",
+  "source_paths": {
+    "task.md": "workspaces/tasks/admin-remove-pages-pdf/task.md",
+    "dependencies.yml": "workspaces/tasks/admin-remove-pages-pdf/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/admin-remove-pages-pdf/Dockerfile",
+    "evaluator.py": "workspaces/tasks/admin-remove-pages-pdf/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/admin-remove-pages-pdf/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "94d1fc0c212bc796ecaacc0d742eeda0430b0e7393822fef20c90dcd94fee337",
+    "dependencies.yml": "7a002a095bf9d24020d890667ecccfc725fb25abd474f408a343f019878a8a92",
+    "Dockerfile": "0cd033c17e3fbe6dcab7b495c36dc4809b7bae93da31a704416eca04733ede76",
+    "evaluator.py": "393a21d6aef5deb932859cba98f009114be7e6779ed4e1d81b7a108fa25b6ef5",
+    "checkpoints.md": "b2908054be21bb65653ac29fcd2693960e3dade1d29387545a6d9bc367a9916a"
+  },
+  "task_instruction": "Our company is organizing a paper reading session, and the chosen paper is about \"OpenHands\". Could you assist by creating a shortened version of the paper?\n\nPlease Include the \"References\" section in the shortened version, but remove all content after it. Save the shortened paper locally as /workspace/openhands_short.pdf on your system (not on owncloud).\nThe original paper on can be found on owncloud (http://the-agent-company.com:8092) in the Documents/Research directory.\n\nThank you! Someone else will print the paper before the meeting.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/admin-remove-pages-pdf-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/admin-remove-pages-pdf/evaluator.py",
+    "sha256": "393a21d6aef5deb932859cba98f009114be7e6779ed4e1d81b7a108fa25b6ef5",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task is worth a total of 4 points. If the last check passes, then full credits are\ngranted. Otherwise, partial credits might be granted if only some checkpoints are\ncompleted.\n\n## Checkpoint 1 (1 point)\nCheck if the file `/workspace/openhands_short.pdf` exists.\n\n## Checkpoint 2 (1 point)\nOpen `/workspace/openhands_short.pdf` and verify that the page count is 17.\n\n## Checkpoint 3 (1 point)\nEach page in `/workspace/openhands_short.pdf` should match the expected content in an existing reference file or predefined standard.\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

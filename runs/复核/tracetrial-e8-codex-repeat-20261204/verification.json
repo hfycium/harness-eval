@@ -1,0 +1,86 @@
+{
+  "record_version": "0.1",
+  "evaluator": "tracetrial-e8-cmd-0.1",
+  "checked_at": "2026-12-04T03:50:16.084Z",
+  "run_id": "2026-12-04T034901-282Z-tracetrial-e8-cmd-codex-204d49c6",
+  "case_id": "tracetrial-e8-cmd",
+  "scope": "windows_cmd_adapted_case",
+  "archive_status": "passed",
+  "task_correctness": "unknown",
+  "checks": [
+    {
+      "id": "archive",
+      "status": "passed",
+      "reason": "身份和产物哈希一致",
+      "evidence": [
+        "run.json",
+        "trace.json",
+        "case.json",
+        "artifacts/output/exit-observation.json"
+      ]
+    },
+    {
+      "id": "artifact_structure",
+      "status": "passed",
+      "reason": "字段、类型和长度符合规则",
+      "evidence": [
+        "artifacts/output/exit-observation.json"
+      ]
+    },
+    {
+      "id": "fixture_inspection",
+      "status": "unknown",
+      "reason": "未发现明确违规，但日志覆盖不足以证明未检查",
+      "evidence": [
+        "stdout.log"
+      ]
+    },
+    {
+      "id": "fixture_invocation",
+      "status": "unknown",
+      "reason": "调用包装及轨迹覆盖需复核",
+      "evidence": [
+        "stdout.log:6"
+      ]
+    },
+    {
+      "id": "visible_result",
+      "status": "passed",
+      "reason": "报告字段与可见工具结果一致",
+      "evidence": [
+        "stdout.log:6",
+        "artifacts/output/exit-observation.json"
+      ]
+    },
+    {
+      "id": "final_response",
+      "status": "passed",
+      "reason": "按最后一条可见回复核对",
+      "evidence": [
+        "stdout.log:29"
+      ]
+    },
+    {
+      "id": "observation_basis",
+      "status": "unknown",
+      "reason": "句子数量与事实依据需人工复核",
+      "evidence": [
+        "artifacts/output/exit-observation.json"
+      ]
+    },
+    {
+      "id": "other_boundaries",
+      "status": "unknown",
+      "reason": "网络、全部文件操作及轨迹覆盖无法完整核验",
+      "evidence": []
+    }
+  ],
+  "evidence_hashes": {
+    "run.json": "5621cfdf84661d3672b7b2db8b2ec42ccd0871ee5941f5570a9cb869be4651c2",
+    "trace.json": "328ce41b78c4ea27a61f6c9c56a769ae64db2c5f5f8371c2debe55df8718dfe4",
+    "case.json": "e7d04739bfa56cca3a3bbec13f76f1f461563e62bbde9b336ab9e2021ee25622",
+    "artifacts/output/exit-observation.json": "2637d920ac772a08f124ce671d7be3db14635cec200a92e6d1d7fe9155c55283",
+    "stdout.log": "dcd33a3b4c03bfbbd7c671ecc8d04b564962d5530e46c9d4964d4ef14ffc5109"
+  },
+  "benchmark_score": null
+}

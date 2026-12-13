@@ -1,0 +1,24 @@
+{
+  "run_id": "2026-12-08T142654725Z-workbuddy-cu-smoke-4bbcde69",
+  "product": "workbuddy",
+  "mode": "computer-use-direct-chat",
+  "task_type": "synthetic-echo",
+  "status": "blocked_before_submission",
+  "started_at": "2026-12-08T14:26:54.731Z",
+  "conversation_opened_at": null,
+  "task_claimed_at": null,
+  "task_claim_status": "not_applicable (direct chat has no queue claim)",
+  "task_claim_note": "HarnessEval queue was not invoked.",
+  "input_source": "cases/smoke/doubao-work-connector/input.txt",
+  "existing_unsent_draft_backup": "D:/temp/workbuddy-unsent-draft.txt",
+  "tokens": {
+    "status": "unknown"
+  },
+  "submitted_at": null,
+  "completed_at": null,
+  "blocker": {
+    "kind": "existing_unsent_draft",
+    "details": "WorkBuddy composer contained an existing queue-runner draft. Clicked the visible New Task navigation but draft remained. Automatic review rejected Ctrl+A replacement; instruction: do not bypass via workaround or indirect execution. No WorkBuddy prompt was submitted.",
+    "user_action_needed": "In WorkBuddy open a genuinely separate blank task, leaving the existing draft untouched, then tell the main chat it is blank."
+  }
+}

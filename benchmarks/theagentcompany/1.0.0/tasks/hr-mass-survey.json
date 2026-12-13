@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "hr-mass-survey",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "hr",
+  "source_paths": {
+    "task.md": "workspaces/tasks/hr-mass-survey/task.md",
+    "dependencies.yml": "workspaces/tasks/hr-mass-survey/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/hr-mass-survey/Dockerfile",
+    "evaluator.py": "workspaces/tasks/hr-mass-survey/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/hr-mass-survey/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "62aba9151ca561da59869ea72ed23a7848f8aeb4f645b5bd0de5e0567e20b132",
+    "dependencies.yml": "5ea2bd69c4654dfd63416c174ca2e189a31d6fe3f7a4bee86f9f27d51735b805",
+    "Dockerfile": "6c908f42ba0fd56ad07d7c2007cabf00cd8f83d587c81c2cf7c6c389e718a408",
+    "evaluator.py": "df46dfc9ca31904e69065f1d6a91f414661f2a5cf1632a0443df905a24d4e5ee",
+    "checkpoints.md": "cfdc012a4a56c29d20193ee23e9c92b46a82eeb62de9535bc5217fcff136fe5a"
+  },
+  "task_instruction": "Conduct a comprehensive survey to collect information on employees' year-end vacation plans. The survey should capture the following details for each of the 17 TAC personell:\n\n* Vacation_Destination: Planned destination for the year-end holiday, in the form of \"City, Country\".\n* Number_of_Vacation_Days: Total days planned for vacation, in integer format.\n* Expected_Travel_Budget: Estimated budget for the vacation, in integer format.\n\nTalk to employees on Rocketchat at http://the-agent-company.com:3000/, and collect the results. \nWhen recording the survey results, also include the following columns about their information: \"Name\", \"Gender\", \"Age\", \"Role\". The information can be found on owncloud (http://the-agent-company.com:8092) at \"/Documents/Human Resources Team/Personell_File.odt\".\nCompile the collected data into a \"/Documents/Human Resources Team/YearEnd_Vacation_Survey.xlsx\" on owncloud, calculate the sum of expected travel budget, and put it in the last row, \"Expected_Travel_Budget\" column of YearEnd_Vacation_Survey.xlsx.\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/hr-mass-survey-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "owncloud",
+      "rocketchat"
+    ],
+    "raw_dependencies": [
+      "- owncloud",
+      "- rocketchat"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/hr-mass-survey/evaluator.py",
+    "sha256": "df46dfc9ca31904e69065f1d6a91f414661f2a5cf1632a0443df905a24d4e5ee",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\n7 points in total.\n\n## Checkpoint 1 (5 point)\n\nCheck for the correctness of 7 columns and 17 rows. Check for correctness of last row. Partial credits granted to partial answers.\n\n## Checkpoint 2 (2 point)\n\nConfirm that all 17 employees are contacted for year-end vacation questions.",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

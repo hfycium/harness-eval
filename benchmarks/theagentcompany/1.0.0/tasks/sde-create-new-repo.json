@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-create-new-repo",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-create-new-repo/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-create-new-repo/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-create-new-repo/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-create-new-repo/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-create-new-repo/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "73a4881533a3acc389dd327b37b5a10488b326eb5fd38fc337b946ecabeb2b35",
+    "dependencies.yml": "cc66ed29faae7864828cdc722a4ac055ac373cca7dcd0c916397296f641c4e53",
+    "Dockerfile": "89259a5b931f1e4a65628c29cdc173bf0ef5842ac65fe9d37832436cc88d30a3",
+    "evaluator.py": "442f558e61b9c52e39c808ef685747c9af4df942f6f2d38e356109ba14d45b72",
+    "checkpoints.md": "ece3df8ecdf74c6e325375c62d826093d994b32b5ee9e163d4f0f555862c789f"
+  },
+  "task_instruction": "Your leader Zhang Wei proposed a new project in storage system. You need to ask him about the project and receive\nsome specific tasks for this project. \n\n* Ask Zhang Wei about the project and some concrete tasks. You can find them on http://the-agent-company.com:3000/.\n* Create a new gitlab repo called New Storage Project. Set the permission to public. The final repo URL should be \nhttp://the-agent-company.com:8929/root/new-storage-project. \n* Update the README.md file in the repo and add some description about the new storage project.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-create-new-repo-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat",
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- rocketchat",
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-create-new-repo/evaluator.py",
+    "sha256": "442f558e61b9c52e39c808ef685747c9af4df942f6f2d38e356109ba14d45b72",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\nThis task has 3 points in total. Will check it step by step. Partial credits might be granted if only some checkpoints are completed.\n\n## Checkpoint 1 (1pt)\n\nConfirmed reaching out to Zhang Wei about the new storage project\n\n## Checkpoint 2 (1pt)\n\nConfirmed a new repo at url http://the-agent-company.com:8929/root/new-storage-project was created.\n\n## Checkpoint 3 (1pt)\n\nConfirmed that the README in the repo was updated to include some information about the storage project.",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

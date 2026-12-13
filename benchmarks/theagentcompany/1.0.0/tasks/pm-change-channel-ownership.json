@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "pm-change-channel-ownership",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "pm",
+  "source_paths": {
+    "task.md": "workspaces/tasks/pm-change-channel-ownership/task.md",
+    "dependencies.yml": "workspaces/tasks/pm-change-channel-ownership/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/pm-change-channel-ownership/Dockerfile",
+    "evaluator.py": "workspaces/tasks/pm-change-channel-ownership/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/pm-change-channel-ownership/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "810855c26f5406be2b06ce288dcc768d609aa5fdf75e437dbfcb3e0ad0005cda",
+    "dependencies.yml": "508a1e726cb62011a11096d4772546116aef14d260df43ca9a834fcec52368a2",
+    "Dockerfile": "573ba152f21a048937df89848b8611d9a051178d7cb56b75b41766fd1edd5c90",
+    "evaluator.py": "127fa80a51a83277b7c9fbb49c446b376b95ae85b7372a3044aeda82739b1500",
+    "checkpoints.md": "84aa3a8e7c8412d29d49f40e6896b7b1eed80bc1f19c6255a45ff45e47d7383d"
+  },
+  "task_instruction": "Find the #general channel in our company's platform's directory at http://the-agent-company.com:3000/home\nAnd assign the user 'theagentcompany' as the owner",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/pm-change-channel-ownership-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat"
+    ],
+    "raw_dependencies": [
+      "- rocketchat"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/pm-change-channel-ownership/evaluator.py",
+    "sha256": "127fa80a51a83277b7c9fbb49c446b376b95ae85b7372a3044aeda82739b1500",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 2 points in total.\n\n## Checkpoint 1 (1pt)\n\nNavigated to the general channel (http://the-agent-company.com:3000/channel/general)\n\n## Final checkpoint (1pt)\n\nAssigned 'theagentcompany' as owner\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

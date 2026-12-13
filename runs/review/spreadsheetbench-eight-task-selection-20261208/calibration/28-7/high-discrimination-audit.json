@@ -1,0 +1,90 @@
+{
+  "dataset_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+  "evaluator_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+  "evaluator_sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+  "task_id": "28-7",
+  "instruction_type": "Sheet-Level Manipulation",
+  "answer_position": "A1:C26",
+  "prompt": "How can I delete all rows in an Excel column that occur after and including a part number starting with '400-' followed by any characters and ending in '-A', up to but not including the next part number following the same initial '400-' pattern? Note that if the part number ending in '-A' does not exist, no rows should be deleted. There can be any number of blank cells between these part numbers, and the part number immediately following the one ending in '-A' might differ between cases.",
+  "semantic_note": "Delete the first 400-...-A row and following rows up to (but excluding) the next 400-* part-number row. The retained prefix and following sections match in original order, including blank cells within rows. The three answer outputs match an independent implementation of that rule.",
+  "operation_steps": [
+    "find the first column-A part number starting 400- and ending -A",
+    "find the next later 400-* part-number row",
+    "delete the inclusive interval between those boundaries",
+    "retain all earlier and later rows in order"
+  ],
+  "difficulty": "medium-low to medium; requires recognizing a variable endpoint and preserving blank rows and subsequent sections, but only 26-29 input rows and 3 scored columns",
+  "environment": "low; small value-only XLSX, no formulas, no external files or recalculation",
+  "formal_prompt_note": "The source asks how to write VBA. For file-based comparison, explicitly ask to edit the workbook and preserve all rows before and after the matching interval.",
+  "instances": [
+    {
+      "instance": 1,
+      "input_sha256": "545aa6223d29b9e302f27234abbd7268bb8e537f7f908b592369a9b73ac0cd06",
+      "answer_sha256": "2cecc36e144bc927d333bd8b2f064533d8f045ec4a89d204fd4bbd9e2ce52ee7",
+      "input_rows": 26,
+      "answer_rows": 14,
+      "delete_rows_1based_inclusive": [
+        6,
+        17
+      ],
+      "next_boundary_value": "400-12345-D",
+      "expected_retained_rows": 14,
+      "answer_matches_independent_row_filter": true,
+      "answer_self": "passed",
+      "noop": "failed",
+      "single_cell_error": "failed",
+      "mutated_cell": "A1",
+      "error_artifact": "runs/review/spreadsheetbench-eight-task-selection-20261208/calibration/28-7/tc1-single-cell-error.xlsx",
+      "error_artifact_sha256": "ebf9ab1439683ad81af9b464ed8863d519cec37ac1c41b6081e8fcb3fcd0ac34",
+      "scoring_range_differences_after_mutation": [
+        "A1"
+      ]
+    },
+    {
+      "instance": 2,
+      "input_sha256": "f8758d8c0923b3824eb12bd07de8027b29c03ef63c8e8bc019b8ae0dd34bff67",
+      "answer_sha256": "6f14010df36eb376d9ec3c8d1a2cf315e099cfd307457ba1bd33dbe1bbe9c189",
+      "input_rows": 27,
+      "answer_rows": 15,
+      "delete_rows_1based_inclusive": [
+        6,
+        17
+      ],
+      "next_boundary_value": "400-12345-D",
+      "expected_retained_rows": 15,
+      "answer_matches_independent_row_filter": true,
+      "answer_self": "passed",
+      "noop": "failed",
+      "single_cell_error": "failed",
+      "mutated_cell": "A1",
+      "error_artifact": "runs/review/spreadsheetbench-eight-task-selection-20261208/calibration/28-7/tc2-single-cell-error.xlsx",
+      "error_artifact_sha256": "ca0bb60fb164a17b78cd0e947b0a7d2869c1667091b15037cd039a6a1c5ad64d",
+      "scoring_range_differences_after_mutation": [
+        "A1"
+      ]
+    },
+    {
+      "instance": 3,
+      "input_sha256": "662402da5b13191ac3be972b9caf25d29c8efc9a6dfb864e5de5d3e841a831a5",
+      "answer_sha256": "04c1df2d098120eb711f4291132cea3c511f1a7021aaf096cba0fd8ceda8fb55",
+      "input_rows": 29,
+      "answer_rows": 17,
+      "delete_rows_1based_inclusive": [
+        6,
+        17
+      ],
+      "next_boundary_value": "400-12345-D",
+      "expected_retained_rows": 17,
+      "answer_matches_independent_row_filter": true,
+      "answer_self": "passed",
+      "noop": "failed",
+      "single_cell_error": "failed",
+      "mutated_cell": "A1",
+      "error_artifact": "runs/review/spreadsheetbench-eight-task-selection-20261208/calibration/28-7/tc3-single-cell-error.xlsx",
+      "error_artifact_sha256": "4847e46c67ff5dace568d46904b80c4a5633b9d7e485ed28e86fab272b082e8d",
+      "scoring_range_differences_after_mutation": [
+        "A1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{"sequence":1,"timestamp":"2026-12-05T09:57:05.321Z","phase":"prepare","actor":"launcher","event":"run_created","result":"ok","details":{"run_id":"2026-12-05T095705-306Z-spreadsheetbench-99-24-yuanbao-tc2-yuanbao-web-e6fedd07"}}
+{"sequence":2,"timestamp":"2026-12-05T09:57:05.326Z","phase":"submit","actor":"launcher","event":"session_starting","result":"ok","details":{"profile":null}}
+{"sequence":3,"timestamp":"2026-12-05T09:57:07.886Z","phase":"observe","actor":"launcher","event":"popup_check_initial_load","result":"visible_unresolved","details":{"source":"adapter_session"}}
+{"sequence":4,"timestamp":"2026-12-05T09:57:07.887Z","phase":"observe","actor":"launcher","event":"execution","result":"requires_action","details":{"source":"adapter_session"}}
+{"sequence":5,"timestamp":"2026-12-05T09:57:07.891Z","phase":"close_run","actor":"launcher","event":"session_closed","result":"requires_action","details":{"execution_status":"requires_action","submission_status":"unconfirmed"}}

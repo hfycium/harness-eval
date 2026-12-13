@@ -1,0 +1,259 @@
+{
+  "version": 7,
+  "record": {
+    "identity": {
+      "formatVersion": 4,
+      "createdAt": 1796869240966,
+      "cwd": "/workspace",
+      "isSeeded": false,
+      "inheritedEventCount": 0
+    },
+    "rows": {
+      "turnBoundary": {
+        "ver": 2,
+        "seq": 641,
+        "val": {
+          "openTurnStartSeq": null,
+          "lastStepStartSeq": 638,
+          "lastStepBoundary": {
+            "kind": "end",
+            "seq": 640
+          },
+          "lastTurn": 1
+        }
+      },
+      "approvalState": {
+        "ver": 1,
+        "seq": 641,
+        "val": {
+          "policy": "never",
+          "turnOpen": false
+        }
+      },
+      "tokenMeasurement": {
+        "ver": 2,
+        "seq": 641,
+        "val": {
+          "headerSeq": 10,
+          "stepStart": null,
+          "anchor": {
+            "headerSeq": 10,
+            "assistantTokens": 1299,
+            "usage": {
+              "inputTokens": 1440,
+              "outputTokens": 1334,
+              "totalTokens": 173270,
+              "cacheReadTokens": 170496
+            }
+          },
+          "invalidSeq": null
+        }
+      },
+      "todos": {
+        "ver": 2,
+        "seq": 641,
+        "val": [
+          {
+            "content": "Inspect and clean stock data; save outputs/stock_cleaned.csv + stats",
+            "status": "in_progress"
+          },
+          {
+            "content": "Build five board-quality chart images (price, MAs, correlation heatmap, returns dist, volume dist)",
+            "status": "pending"
+          },
+          {
+            "content": "Assemble 5-slide PPTX with titles, insights, chart images, footer",
+            "status": "pending"
+          },
+          {
+            "content": "Render PPTX to PNG and visually verify layout/content; fix issues",
+            "status": "pending"
+          },
+          {
+            "content": "Write outputs/stock_analysis_script.md and final validation",
+            "status": "pending"
+          }
+        ]
+      },
+      "userQuestions": {
+        "ver": 2,
+        "seq": 641,
+        "val": {
+          "inheritedEventCount": 0,
+          "timed": false,
+          "questions": {
+            "active": [],
+            "settled": []
+          }
+        }
+      },
+      "tokenUsage": {
+        "ver": 2,
+        "seq": 641,
+        "val": {
+          "totals": {
+            "uncachedInputTokens": 374352,
+            "outputTokens": 93018,
+            "cacheReadTokens": 6989568,
+            "cacheWriteTokens": 0
+          },
+          "last": {
+            "turn": 1,
+            "step": 81,
+            "buckets": {
+              "uncachedInputTokens": 1440,
+              "outputTokens": 1334,
+              "cacheReadTokens": 170496,
+              "cacheWriteTokens": 0
+            }
+          }
+        }
+      },
+      "sandboxMode": {
+        "ver": 1,
+        "seq": 641,
+        "val": "danger-full-access"
+      },
+      "contextPressure": {
+        "ver": 5,
+        "seq": 641,
+        "val": {
+          "surfaceTokens": 136759,
+          "contextWindow": 1000000,
+          "pressureTokens": 171936,
+          "sampledSurfaceTokens": 135460
+        }
+      },
+      "title": {
+        "ver": 1,
+        "seq": 641,
+        "val": "Stock analysis board presentation"
+      },
+      "llmRetry": {
+        "ver": 1,
+        "seq": 641,
+        "val": {}
+      },
+      "goal": {
+        "ver": 6,
+        "seq": 641,
+        "val": {
+          "current": null,
+          "seenGoalIds": [],
+          "failure": null
+        }
+      },
+      "plan": {
+        "ver": 4,
+        "seq": 641,
+        "val": {
+          "active": false,
+          "wanted": null,
+          "running": null,
+          "activeAtLastHeader": false,
+          "entered": false
+        }
+      },
+      "modelSelection": {
+        "ver": 3,
+        "seq": 641,
+        "val": {
+          "lastUsed": {
+            "provider": "chatanywhere",
+            "model": "deepseek-v4.1-flash-1017",
+            "reasoningEffort": "high"
+          },
+          "pending": null
+        }
+      },
+      "contextBreakdown": {
+        "ver": 6,
+        "seq": 641,
+        "val": {
+          "systems": [
+            {
+              "seq": 7,
+              "tokens": 690
+            }
+          ],
+          "surfaceTokens": 136759,
+          "breakdown": {
+            "systemTokens": 690,
+            "toolsTokens": 4934,
+            "messageTokens": 136069
+          }
+        }
+      },
+      "titleInput": {
+        "ver": 3,
+        "seq": 641,
+        "val": {
+          "first": {
+            "seq": 8,
+            "text": "Use the attached `inputs/stock_data.csv` to prepare a business-style stock analysis presentation for company board members.\n\n1. Clean the supplied data and save it as `outputs/stock_cleaned.csv`.\n2. Create `outputs/stock_analysis.pptx` with five separate charts, one per slide:\n   - closing prices over time;\n   - closing prices with 50-day and 200-day moving averages;\n   - a correlation matrix, focusing on price, volume, and returns;\n   - daily return distribution;\n   - trading volume distribution.\n   Give each slide a clear title and a brief explanation. Keep all content within the slide boundaries.\n3. Write `outputs/stock_analysis_script.md`, with a short opening, a business-focused explanation corresponding to each of the five slides, and a closing thank-you.\n\nThis is a local file adaptation of TheAgentCompany 1.0.0 task `ds-stock-analysis-slides`. OwnCloud access and its upload paths are replaced by the fixed input attachment and local output paths. This adaptation does not produce an official TheAgentCompany benchmark score.\n"
+          },
+          "count": 1,
+          "lastSeq": 8
+        }
+      },
+      "inbox": {
+        "ver": 1,
+        "seq": 641,
+        "val": {
+          "next-turn": [],
+          "next-step": []
+        }
+      },
+      "permissions": {
+        "ver": 2,
+        "seq": 641,
+        "val": {
+          "preset": "danger-full-access",
+          "sandbox": "danger-full-access",
+          "approval": "never",
+          "seeded": false
+        }
+      },
+      "workingDirectory": {
+        "ver": 1,
+        "seq": 641,
+        "val": "/workspace"
+      },
+      "subagentCatalog": {
+        "ver": 6,
+        "seq": 641,
+        "val": {
+          "inheritedEventCount": 0
+        }
+      },
+      "subagentTiming": {
+        "ver": 3,
+        "seq": 641,
+        "val": {
+          "descriptorSeen": false,
+          "settledMs": 0
+        }
+      },
+      "subagent": {
+        "ver": 2,
+        "seq": 641,
+        "val": {}
+      },
+      "agentTeam": {
+        "ver": 7,
+        "seq": 641,
+        "val": {
+          "inheritedEventCount": 0,
+          "id": "session-9d1ee05c-b0f4-4eb9-982a-5b92952ec87b",
+          "tasks": [],
+          "nextTaskNumber": 1
+        }
+      },
+      "subagentModelSelectionPolicy": {
+        "ver": 1,
+        "seq": 641,
+        "val": null
+      }
+    }
+  }
+}

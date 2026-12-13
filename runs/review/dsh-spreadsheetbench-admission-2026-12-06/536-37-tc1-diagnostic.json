@@ -1,0 +1,78 @@
+{
+  "record_version": "0.1",
+  "kind": "diagnostic_not_official_score",
+  "case_id": "spreadsheetbench-536-37-tc1",
+  "dataset_task_id": "536-37",
+  "test_case_index": 1,
+  "run_id": "2026-12-06T025753-239Z-spreadsheetbench-536-37-tc1-dsh-container-9e4ce435",
+  "answer_position": "'Results'!A4:AB21",
+  "answer": {
+    "sha256": "dc4b18eea5eb00a5d755490fc745d85d63d363d2564459b951f68876417f8a0a"
+  },
+  "output": {
+    "path": "runs\\自动化\\2026-12-06T025753-239Z-spreadsheetbench-536-37-tc1-dsh-container-9e4ce435\\artifacts\\outputs\\536-37_1_output.xlsx",
+    "sha256": "e69caca2182e77c553d5fa5622d845be8961e293e9b596a4eb91bb04ac79eeca",
+    "sha256_equals_input": false
+  },
+  "evaluator": {
+    "sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+    "note": "official comparator module was imported and used for every comparison below"
+  },
+  "input": {
+    "sha256": "3de1fdf6bab9fb494c2bd5e2f178f698734917ea167a874fa51bff9c657e0d1c"
+  },
+  "official_decision": {
+    "passed": false,
+    "detail": "",
+    "note": "compare_workbooks() drops the per-range message; detail is normally empty"
+  },
+  "artifact_present": true,
+  "sections": [
+    {
+      "sheet": "Results",
+      "range": "A4:AB21",
+      "official_range_pass": false,
+      "official_message": "Value difference at cell AB13: ws_gt has  TO, VR,                    ws_proc has TO, VR",
+      "mismatch_count": 3,
+      "mismatches": [
+        {
+          "cell": "AB13",
+          "answer_value": "' TO, VR'",
+          "product_value": "'TO, VR'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "AB19",
+          "answer_value": "' TO, VR'",
+          "product_value": "'TO, VR'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "AB20",
+          "answer_value": "' TO, VR'",
+          "product_value": "'TO, VR'",
+          "answer_type": "str",
+          "product_type": "str"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cells_checked": 504,
+    "mismatched_cells": 3,
+    "formula_without_cached_value": 0,
+    "verdict": "answer_values_differ"
+  },
+  "sheets": {
+    "answer": [
+      "Results"
+    ],
+    "product": [
+      "Results"
+    ],
+    "missing_in_product": [],
+    "extra_in_product": []
+  }
+}

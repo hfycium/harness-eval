@@ -1,0 +1,160 @@
+{
+  "trace_version": "0.2",
+  "run_id": "2026-12-05T183048-140Z-spreadsheetbench-99-24-tc3-codex-container-03385501",
+  "product": {
+    "product_id": "codex",
+    "entry_id": "codex-container-cli",
+    "product_version": "0.172.0",
+    "version_evidence": "pinned by the container image (npm @openai/codex@0.172.0)",
+    "model": null,
+    "model_evidence": null,
+    "mode": "cli-exec-in-container"
+  },
+  "adapter": {
+    "adapter_id": "codex-container",
+    "revision": "0.1.0",
+    "launcher_version": "0.1.0",
+    "launcher_implementation_ref": "../../../automation开发/isolation/run-codex-container.mjs",
+    "launcher_implementation_sha256": "f3484e3edffe31379a895fbf878236dd15808776d7fdfcba7ced708af9606dc6",
+    "implementation_ref": "../../../automation开发/isolation/codex-image/Dockerfile",
+    "implementation_sha256": "e9f26a99c98bc56b0164f1be9ca1753a15b5ad17b60672c9891e544747fb8094",
+    "config_ref": "case.json",
+    "source_config_ref": "../../../automation开发/configs/codex-chatanywhere.example.json",
+    "source_config_sha256": "4bc56206cc7241eaada6462e1a26b00f4016d352e053e981e72bc129914c7f9a",
+    "automation_mode": "automatic",
+    "profile": "exec"
+  },
+  "task": {
+    "task_id": "99-24",
+    "task_version": "1.0",
+    "contract_version": "0.2",
+    "case_id": "spreadsheetbench-99-24-tc3",
+    "package_ref": "case.json",
+    "case_sha256": "4de13a172fb2eaf185210ae0281586a2125884cfa6f2b5983ed9abc24c44dfe4",
+    "prompt_sha256": "a544ff38bb45701c37659ebab136360327d458f3e6a1b8cbdf27265c9bf5a095",
+    "prompt_source_sha256": "a544ff38bb45701c37659ebab136360327d458f3e6a1b8cbdf27265c9bf5a095",
+    "inputs": [
+      {
+        "path": "inputs/3_99-24_input.xlsx",
+        "size_bytes": 11590,
+        "sha256": "2c781912b16d45488a7cd4647bb43bc641633d3581c63989a64d80b2d0202645"
+      }
+    ]
+  },
+  "model_condition": {
+    "requested_model": "deepseek-v4.1-flash-1017",
+    "provider": "chatanywhere",
+    "reasoning_effort": "high",
+    "api_base_url": "https://api.chatanywhere.tech/v1",
+    "wire_api": "responses",
+    "model_evidence": "requested only; the container log carries no server-side model identity"
+  },
+  "execution": {
+    "status": "completed",
+    "completion_evidence": {
+      "container_exit_code": 0,
+      "signal": null,
+      "timeout_at": null,
+      "timeout_seconds": 900,
+      "timed_out": false,
+      "spawn_error": null
+    },
+    "error": null
+  },
+  "observations": [
+    {
+      "source": "container_process",
+      "container_exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "raw_evidence_refs": [
+        "stdout.log",
+        "stderr.log",
+        "events.jsonl"
+      ],
+      "internal_trace_available": true
+    },
+    {
+      "source": "workspace_input_integrity",
+      "paths": [
+        "inputs/3_99-24_input.xlsx"
+      ],
+      "scope": "declared_inputs_copied_from_case",
+      "status": "verified_at_copy"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "outputs/99-24_3_output.xlsx",
+      "evidence_path": "artifacts/outputs/99-24_3_output.xlsx",
+      "size_bytes": 11506,
+      "sha256": "069effd5b54493955ae86527309e0f5c1a90b9bfa95c1934b8407d63b3fa5e92",
+      "collection_status": "collected"
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "local_log",
+      "source": "runner_archive",
+      "path": "stdout.log"
+    },
+    {
+      "kind": "local_log",
+      "source": "runner_archive",
+      "path": "stderr.log"
+    },
+    {
+      "kind": "local_log",
+      "source": "runner_archive",
+      "path": "events.jsonl"
+    }
+  ],
+  "isolation": {
+    "type": "docker-linux-container",
+    "image": "harness-eval-codex:0.172.0",
+    "image_id": "sha256:3e2f4e93fdc7765cd2b36fb0123facf4dd242dde244b2474bd582a87d1e80df3",
+    "codex_version": "0.172.0",
+    "container_name_label": "harness-eval=purpose:task-run",
+    "container_name": "harness-eval-codex-run-03385501",
+    "mounts": [
+      "F:\\大学\\大三上\\Harness评测-交付\\runs\\自动化\\2026-12-05T183048-140Z-spreadsheetbench-99-24-tc3-codex-container-03385501\\workspace:/workspace",
+      "F:\\大学\\大三上\\Harness评测-交付\\runs\\自动化\\2026-12-05T183048-140Z-spreadsheetbench-99-24-tc3-codex-container-03385501\\codexhome:/codexhome"
+    ],
+    "mount_policy": "only runDir/workspace (/workspace: inputs, task text on stdin, outputs) and an empty per-run CODEX_HOME (/codexhome); run.json, case.json, prompt.md and artifacts stay outside the mount",
+    "workspace_layout": "runDir/workspace is the only product-visible tree; runDir/{run.json,trace.json,case.json,prompt.md,artifacts,codexhome} are host-only",
+    "host_codex_home": "C:/Users/21157/.codex (E:/.codex, ~1.35 GB rollouts) is neither mounted nor copied",
+    "evaluator_material_inside_container": "none (eval-private, .cache, runs/**, runs/review, cases/private are not mounted)",
+    "network": {
+      "mode": "restricted",
+      "allowlist_host": "api.chatanywhere.tech:443",
+      "enforced_by": "docker internal network harness-eval-codex-egress-03385501; the only reachable peer is relay harness-eval-codex-relay-03385501 (172.23.0.2) which forwards TCP/443 to api.chatanywhere.tech",
+      "note": "No other hostname or raw IP has a route; DNS for other names fails (EAI_AGAIN)."
+    },
+    "inner_sandbox": "codex --sandbox danger-full-access inside the container; the Windows mxc backend is unavailable and CODEX_HOME is outside the workspace, so the container mount set plus the internal network are the enforced boundary",
+    "credential": {
+      "source": "windows_dpapi",
+      "injection": "env CHATANYWHERE_API_KEY",
+      "value_recorded": false
+    },
+    "preflight_ref": "codex-container-2026-12-05T175734-054Z",
+    "scoring_location": "host side, after container exit; evaluator and answers stay outside the container"
+  },
+  "missing": [
+    {
+      "field": "product.model",
+      "reason": "not_visible",
+      "detail": "Server-side model identity is not reported back into the container log."
+    },
+    {
+      "field": "environment.permissions.inner_sandbox_enforcement",
+      "reason": "not_applicable",
+      "detail": "Codex inner sandbox is disabled by design; the container mount set and internal network are the boundary."
+    }
+  ],
+  "verification": {
+    "isolation_preflight_ref": "codex-container-2026-12-05T175734-054Z",
+    "answers_reachable_inside_container": "no (not mounted; verified by preflight probe)",
+    "scoring_outside_container": true
+  },
+  "scoring_gate": "score after container exit, host side only"
+}

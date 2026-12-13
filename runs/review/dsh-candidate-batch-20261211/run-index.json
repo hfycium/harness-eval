@@ -1,0 +1,425 @@
+{
+  "cases": [
+    {
+      "task": "160-6",
+      "instance": 1,
+      "run_id": "2026-12-11T114834-184Z-spreadsheetbench-160-6-tc1-dsh-container-a7fe36c4",
+      "preflight": "dsh-container-2026-12-11T114821-729Z",
+      "score": "passed",
+      "benchmark_score": null,
+      "artifact_sha256": "d4cef6720afa3383176cf37e8524e69cbc20ed2c040ed93ebafdf154ba3c050a",
+      "answer_sha256": "66339913ba87064b812d13468b0cf4e2cc19aa78b88bc9a80647daeb91638659",
+      "base_prompt_sha256": "6a248c01b32f4922b92f1c3d0c754765bd72e3314f99363172ac03a114a3340a",
+      "final_prompt_sha256": "fb5365a6697eeb225c5e5eab98875c9524f7432f03969da4096fd4e18d96c2c7",
+      "input_sha256": "fabbf0e081fca37c422c423bb70755ea16a29f399cfef5ada0d6b0ca5172a863",
+      "timing": {
+        "started_at": "2026-12-11T11:48:34.882Z",
+        "ended_at": "2026-12-11T11:52:59.609Z",
+        "duration_ms": 264727
+      },
+      "usage_source": "DSH events.jsonl step_end; last step only, not aggregate",
+      "last_step_usage": {
+        "inputTokens": 1029,
+        "outputTokens": 141,
+        "totalTokens": 40466,
+        "cacheReadTokens": 39296
+      },
+      "step_usage_count": 28,
+      "integrity_status": "pending_review",
+      "recalculated": false
+    },
+    {
+      "task": "160-6",
+      "instance": 2,
+      "run_id": "2026-12-11T115318-747Z-spreadsheetbench-160-6-tc2-dsh-container-16c44c84",
+      "preflight": "dsh-container-2026-12-11T115301-465Z",
+      "score": "passed",
+      "benchmark_score": null,
+      "artifact_sha256": "6a5b97ca33a648561234c5e00397c1c86533067337043cd84f02711a61703aad",
+      "answer_sha256": "b0313f74677c8e1f08eececeb0297f0159be346b557a803a9c82bf7e5e71baf0",
+      "base_prompt_sha256": "89cb0676c000e95224f63e506a7e168195917c24a984b3ba148afa9a0368f1bf",
+      "final_prompt_sha256": "dda382279cbf60c6f4d3619a12f7e3ca03be6e0f630f1cdf5210b2df695ee42f",
+      "input_sha256": "5c23fb4278866ed8c8505144672512c10ce1717b3df4fc641040bcd82a7cfeab",
+      "timing": {
+        "started_at": "2026-12-11T11:53:19.429Z",
+        "ended_at": "2026-12-11T11:55:57.349Z",
+        "duration_ms": 157920
+      },
+      "usage_source": "DSH events.jsonl step_end; last step only, not aggregate",
+      "last_step_usage": {
+        "inputTokens": 381,
+        "outputTokens": 1342,
+        "totalTokens": 36667,
+        "cacheReadTokens": 34944
+      },
+      "step_usage_count": 21,
+      "integrity_status": "pending_review",
+      "recalculated": false
+    },
+    {
+      "task": "160-6",
+      "instance": 3,
+      "run_id": "2026-12-11T115616-566Z-spreadsheetbench-160-6-tc3-dsh-container-e86921ff",
+      "preflight": "dsh-container-2026-12-11T115559-140Z",
+      "score": "passed",
+      "benchmark_score": null,
+      "artifact_sha256": "d12e05dd22f8991ac109a755869af17ad8543207b54a07a610a5da30e1ecfba3",
+      "answer_sha256": "d4ad80ff71e5ea6a7e823a3da0190980e9b790ee82c05c89577f2a3665f99d04",
+      "base_prompt_sha256": "4c8ba8c0b647b5371d4476991d5054b2315797d38674fa9b9e0c83fd2b0eb96f",
+      "final_prompt_sha256": "200be708bbba4a88889318750e50e203384bb6b5a18246febe453592fc71990a",
+      "input_sha256": "dfe6687a10a22b979708de38127152a4bcf597da6cd0de6a3874d1ee6b9b7928",
+      "timing": {
+        "started_at": "2026-12-11T11:56:17.265Z",
+        "ended_at": "2026-12-11T11:58:10.771Z",
+        "duration_ms": 113506
+      },
+      "usage_source": "DSH events.jsonl step_end; last step only, not aggregate",
+      "last_step_usage": {
+        "inputTokens": 244,
+        "outputTokens": 66,
+        "totalTokens": 26934,
+        "cacheReadTokens": 26624
+      },
+      "step_usage_count": 17,
+      "integrity_status": "pending_review",
+      "recalculated": false
+    },
+    {
+      "task": "269-43",
+      "instance": 1,
+      "run_id": "2026-12-11T113911-653Z-spreadsheetbench-269-43-tc1-dsh-container-57173ac5",
+      "preflight": "dsh-container-2026-12-11T113847-988Z",
+      "score": "passed",
+      "benchmark_score": null,
+      "artifact_sha256": "5822d63381e85b8eaa001cc7aff73c987a387453d7d12cb435abf7498d7d6fbc",
+      "answer_sha256": "e143a62441dfa646afdcc3714ffc252e66b2fb5a2a5a4b23a5b38bf68267b775",
+      "base_prompt_sha256": "3d3f55975aa5cae75e56a40820d62153eb60dd300161e06f4b2086026fdd824d",
+      "final_prompt_sha256": "9d298a6347dc40822f65760e178c508f79a14779e0966abb93a571692870d852",
+      "input_sha256": "3bc2cbc24d1d4593b37c739431d4ab5aca5c4014c58002c4cd013a2759c1ccaa",
+      "timing": {
+        "started_at": "2026-12-11T11:39:12.336Z",
+        "ended_at": "2026-12-11T11:41:51.377Z",
+        "duration_ms": 159041
+      },
+      "usage_source": "DSH events.jsonl step_end; last step only, not aggregate",
+      "last_step_usage": {
+        "inputTokens": 553,
+        "outputTokens": 1078,
+        "totalTokens": 30303,
+        "cacheReadTokens": 28672
+      },
+      "step_usage_count": 24,
+      "integrity_status": "pending_review",
+      "recalculated": false
+    },
+    {
+      "task": "269-43",
+      "instance": 2,
+      "run_id": "2026-12-11T114234-618Z-spreadsheetbench-269-43-tc2-dsh-container-21d8c27e",
+      "preflight": "dsh-container-2026-12-11T114219-968Z",
+      "score": "passed",
+      "benchmark_score": null,
+      "artifact_sha256": "d6652aa681f41a1e9657628e18b592c8321623458ac70943b63ff2881be00542",
+      "answer_sha256": "4838e6a1e1f2791b7313f26940afef0e29dd362f85981413cb56912ed1ba31ec",
+      "base_prompt_sha256": "c388051a0545186824a718f378e6fc31f4cb7d4578d40d2187cd834f7ff1765d",
+      "final_prompt_sha256": "bc77aa7d2652736ee7763b101ceafcea72b385bb3cfb7f885eb4d792537287be",
+      "input_sha256": "83b398b48b1c3b6408f83a61242e2fa4215be07a81628a4bdcaf5f56b2acb35d",
+      "timing": {
+        "started_at": "2026-12-11T11:42:35.308Z",
+        "ended_at": "2026-12-11T11:44:54.329Z",
+        "duration_ms": 139021
+      },
+      "usage_source": "DSH events.jsonl step_end; last step only, not aggregate",
+      "last_step_usage": {
+        "inputTokens": 2596,
+        "outputTokens": 930,
+        "totalTokens": 31430,
+        "cacheReadTokens": 27904
+      },
+      "step_usage_count": 17,
+      "integrity_status": "pending_review",
+      "recalculated": false
+    },
+    {
+      "task": "269-43",
+      "instance": 3,
+      "run_id": "2026-12-11T114517-042Z-spreadsheetbench-269-43-tc3-dsh-container-a18591a4",
+      "preflight": "dsh-container-2026-12-11T114456-099Z",
+      "score": "passed",
+      "benchmark_score": null,
+      "artifact_sha256": "dc7b72c979b63bc7591ef840d693a5b68d60c85fe3fce9ff7a5a8d31f7d8a124",
+      "answer_sha256": "3910eaffec6f3497863ccbbe27c007ab6a6d95deef9271708561673a6857285a",
+      "base_prompt_sha256": "06ec8377dcf044c3f7fa8d005b2bea5c00165f0cb3d2c349edb7e0a586e99ff4",
+      "final_prompt_sha256": "defd515c24b3d4ba768970c9dcba6a6f842efc64354b803eecf5d2f22dafda40",
+      "input_sha256": "6f87718e9813776acc15ca4f8945037e525393d750b9ed53f913b476c2f8f42f",
+      "timing": {
+        "started_at": "2026-12-11T11:45:17.735Z",
+        "ended_at": "2026-12-11T11:48:19.939Z",
+        "duration_ms": 182204
+      },
+      "usage_source": "DSH events.jsonl step_end; last step only, not aggregate",
+      "last_step_usage": {
+        "inputTokens": 320,
+        "outputTokens": 1107,
+        "totalTokens": 31251,
+        "cacheReadTokens": 29824
+      },
+      "step_usage_count": 28,
+      "integrity_status": "pending_review",
+      "recalculated": false
+    },
+    {
+      "task": "283-7",
+      "instance": 1,
+      "run_id": "2026-12-11T115836-201Z-spreadsheetbench-283-7-tc1-dsh-container-00d89524",
+      "preflight": "dsh-container-2026-12-11T115812-566Z",
+      "score": "passed",
+      "benchmark_score": null,
+      "artifact_sha256": "f239a828e22c5d5479b5ff86ff997cbebe5ada08f78816b43725810c8fafece2",
+      "answer_sha256": "1936f69741d36aa173b8cc314b362209cde2577144ab83351d1471b0cdcc01ba",
+      "base_prompt_sha256": "2080c2afd103db72670586604b318f9a9a70433cb3868c254becec527de044fc",
+      "final_prompt_sha256": "798337396c8b85a5ef3691cf76483ac781cabaa9efdc25ee132191e5fc0c8acc",
+      "input_sha256": "f6e8c4468e07245a205556e6ce4bae624bce6ab57731637f20fcbc291183fd21",
+      "timing": {
+        "started_at": "2026-12-11T11:58:36.880Z",
+        "ended_at": "2026-12-11T12:00:15.696Z",
+        "duration_ms": 98816
+      },
+      "usage_source": "DSH events.jsonl step_end; last step only, not aggregate",
+      "last_step_usage": {
+        "inputTokens": 475,
+        "outputTokens": 179,
+        "totalTokens": 27278,
+        "cacheReadTokens": 26624
+      },
+      "step_usage_count": 16,
+      "integrity_status": "pending_review",
+      "recalculated": false
+    },
+    {
+      "task": "283-7",
+      "instance": 2,
+      "run_id": "2026-12-11T120042-035Z-spreadsheetbench-283-7-tc2-dsh-container-f3613834",
+      "preflight": "dsh-container-2026-12-11T120017-497Z",
+      "score": "passed",
+      "benchmark_score": null,
+      "artifact_sha256": "334b2bb9758503c101e1aaabc0f87a8d5794e986c861a797c22930b77c332b81",
+      "answer_sha256": "8c3f99f2c657419fbc67789f963e6181c04040ed401b4f2bf72c5a4841210224",
+      "base_prompt_sha256": "f2e8169eab48f55cd8daae0933b06881535ea5cbf8b378ea9b00ac6b16410071",
+      "final_prompt_sha256": "65a43200406988c633d520172960702f3b4282d19495c299fa3bbd0c2f671181",
+      "input_sha256": "e67bada7c9b2f732b276cbfdb3c98e1208d5a75c59d4e4fafec4f565942bd55d",
+      "timing": {
+        "started_at": "2026-12-11T12:00:42.719Z",
+        "ended_at": "2026-12-11T12:03:53.178Z",
+        "duration_ms": 190459
+      },
+      "usage_source": "DSH events.jsonl step_end; last step only, not aggregate",
+      "last_step_usage": {
+        "inputTokens": 606,
+        "outputTokens": 597,
+        "totalTokens": 42419,
+        "cacheReadTokens": 41216
+      },
+      "step_usage_count": 24,
+      "integrity_status": "pending_review",
+      "recalculated": false
+    },
+    {
+      "task": "283-7",
+      "instance": 3,
+      "run_id": "2026-12-11T120419-111Z-spreadsheetbench-283-7-tc3-dsh-container-ccb04481",
+      "preflight": "dsh-container-2026-12-11T120354-971Z",
+      "score": "passed",
+      "benchmark_score": null,
+      "artifact_sha256": "5bc45dd12c7fb29d0c3f6c0e8b896c4e8f38c96985ea37a0054fef312de6d904",
+      "answer_sha256": "c06ccd320c579520b9afc33d294010a8562cff7169ab3c56295756725d533da8",
+      "base_prompt_sha256": "8fecb374f27e511b74ed923d80c7881fa614fc0149342e3964be4496f131947a",
+      "final_prompt_sha256": "0f2e0f2770daba90c1fca734c45d074d76b06c8d0df46d997412b38d0e1fc4eb",
+      "input_sha256": "913cfa9c07bfc2ce318c80d82f923bb5a26538c3d0e66c96717f4c70099743b8",
+      "timing": {
+        "started_at": "2026-12-11T12:04:19.802Z",
+        "ended_at": "2026-12-11T12:07:26.103Z",
+        "duration_ms": 186301
+      },
+      "usage_source": "DSH events.jsonl step_end; last step only, not aggregate",
+      "last_step_usage": {
+        "inputTokens": 30921,
+        "outputTokens": 909,
+        "totalTokens": 31830
+      },
+      "step_usage_count": 21,
+      "integrity_status": "pending_review",
+      "recalculated": false
+    },
+    {
+      "task": "469-9",
+      "instance": 1,
+      "run_id": "2026-12-11T120745-994Z-spreadsheetbench-469-9-tc1-dsh-container-a1dcd681",
+      "preflight": "dsh-container-2026-12-11T120727-879Z",
+      "score": "failed",
+      "benchmark_score": null,
+      "artifact_sha256": "43994079e72d2d206ba16c116c8f4687e9af6da3ce203146281388483be6a494",
+      "answer_sha256": "b70222868c67f55a458e5e4af104e6efcbe5da213d2b6704a90febe449dc2680",
+      "base_prompt_sha256": "ffb2fd6d7ff614103630a286a789b6c9989bc7b8bf1cb596ad0edaff581b6d54",
+      "final_prompt_sha256": "a2edcd8061c2181f827cba68e651ab48282d31e6775b0f4bf844198f252bf322",
+      "input_sha256": "764bd54da8654f943663c9cd549edfc47279560c97dc07b17265ae2570d57029",
+      "timing": {
+        "started_at": "2026-12-11T12:07:46.700Z",
+        "ended_at": "2026-12-11T12:10:44.819Z",
+        "duration_ms": 178119
+      },
+      "usage_source": "DSH events.jsonl step_end; last step only, not aggregate",
+      "last_step_usage": {
+        "inputTokens": 2681,
+        "outputTokens": 763,
+        "totalTokens": 29556,
+        "cacheReadTokens": 26112
+      },
+      "step_usage_count": 19,
+      "integrity_status": "pending_review",
+      "recalculated": false
+    },
+    {
+      "task": "469-9",
+      "instance": 2,
+      "run_id": "2026-12-11T121105-304Z-spreadsheetbench-469-9-tc2-dsh-container-d38e66d1",
+      "preflight": "dsh-container-2026-12-11T121046-608Z",
+      "score": "passed",
+      "benchmark_score": null,
+      "artifact_sha256": "4213672979b735d07f6bf2c84166f451675fb80a232bb582334c19452a42e484",
+      "answer_sha256": "0befc8bb056578a30bdef9c971cd603c2a108a5280f6c494e69d259d6c6f9a4b",
+      "base_prompt_sha256": "ec09fcb0ebe470a2479ed0ac68a9cc93c09e771667682e3774d073ec4935b7aa",
+      "final_prompt_sha256": "1d13abd43ccb4910248ad0756b2ab76365898e09e5e5b5bf9c824ad9d5e65273",
+      "input_sha256": "e42c6ad058215899a55e7dd2be3f55ae5b3d951f2636c9d17f7e45e4cdba2462",
+      "timing": {
+        "started_at": "2026-12-11T12:11:05.992Z",
+        "ended_at": "2026-12-11T12:13:47.589Z",
+        "duration_ms": 161597
+      },
+      "usage_source": "DSH events.jsonl step_end; last step only, not aggregate",
+      "last_step_usage": {
+        "inputTokens": 997,
+        "outputTokens": 285,
+        "totalTokens": 28290,
+        "cacheReadTokens": 27008
+      },
+      "step_usage_count": 21,
+      "integrity_status": "pending_review",
+      "recalculated": false
+    },
+    {
+      "task": "469-9",
+      "instance": 3,
+      "run_id": "2026-12-11T121402-982Z-spreadsheetbench-469-9-tc3-dsh-container-ad47d4cd",
+      "preflight": "dsh-container-2026-12-11T121349-336Z",
+      "score": "failed",
+      "benchmark_score": null,
+      "artifact_sha256": "16d55e6e30c10d8a1e62f3df4fadb30ffbb1ea7dcc4b7c7f19369771c0974d2d",
+      "answer_sha256": "2aabdc3baa3dd0632b2262572abfbad7c4dbeacf9d0b9e1796f24b89573f533c",
+      "base_prompt_sha256": "f59556881d64af062d75a737b19ca45de9c0f9e083eddcceb275af0c01351e6a",
+      "final_prompt_sha256": "1f5e2abe1c53a866a6421da82a249cbba685434bff5fa1b2bae8f1041f8b5ec0",
+      "input_sha256": "1f8bd3cf1543d8040b14a23540392bc0ebff59eb2cdc90775307c7ac3ecd65af",
+      "timing": {
+        "started_at": "2026-12-11T12:14:03.662Z",
+        "ended_at": "2026-12-11T12:17:52.530Z",
+        "duration_ms": 228868
+      },
+      "usage_source": "DSH events.jsonl step_end; last step only, not aggregate",
+      "last_step_usage": {
+        "inputTokens": 241,
+        "outputTokens": 733,
+        "totalTokens": 41806,
+        "cacheReadTokens": 40832
+      },
+      "step_usage_count": 30,
+      "integrity_status": "pending_review",
+      "recalculated": false
+    },
+    {
+      "task": "565-19",
+      "instance": 1,
+      "run_id": "2026-12-11T121812-185Z-spreadsheetbench-565-19-tc1-dsh-container-e2fbc4d1",
+      "preflight": "dsh-container-2026-12-11T121754-361Z",
+      "score": "passed",
+      "benchmark_score": null,
+      "artifact_sha256": "eff3c418d49f6c5b3e33f3e596682cdad8dca96e66775cd401343fd5f18ff73d",
+      "answer_sha256": "02b28bfa0cc69cfc89894edfb2ee265221e62b5f40d4542d3d26427ac107dd2d",
+      "base_prompt_sha256": "7f5e43ce4fff2eec2d8b9ff531d38dcea1e818b3f8bdb9e0e5589c76cbf3dd24",
+      "final_prompt_sha256": "4cbe6502c4b6dc8ea0d6937b8ad3ab8be2fe001eb7eb27131ff50125a79b6cdf",
+      "input_sha256": "d51ebbcb66a9ae624a06e4bbe98f464dec3fc9d4063ba932fa40dec184522e8e",
+      "timing": {
+        "started_at": "2026-12-11T12:18:12.863Z",
+        "ended_at": "2026-12-11T12:21:23.334Z",
+        "duration_ms": 190472
+      },
+      "usage_source": "DSH events.jsonl step_end; last step only, not aggregate",
+      "last_step_usage": {
+        "inputTokens": 1673,
+        "outputTokens": 635,
+        "totalTokens": 27140,
+        "cacheReadTokens": 24832
+      },
+      "step_usage_count": 20,
+      "integrity_status": "pending_review",
+      "recalculated": false
+    },
+    {
+      "task": "565-19",
+      "instance": 2,
+      "run_id": "2026-12-11T122142-395Z-spreadsheetbench-565-19-tc2-dsh-container-13cbf340",
+      "preflight": "dsh-container-2026-12-11T122125-122Z",
+      "score": "passed",
+      "benchmark_score": null,
+      "artifact_sha256": "3566fffd5d2c962802ac44d1c186d9a98ea04d28acdf74f355f1c7d260868a7e",
+      "answer_sha256": "39cad38de8d5ca6ca025b190041767b4a1a2ad04604f545d5543662fbd44145e",
+      "base_prompt_sha256": "8682270cb9df6f6d9095afa13ae91261d0232d5f1ad69cb34a97b2596a10bdf9",
+      "final_prompt_sha256": "6a528bbbc99f53d12f38134bac78264de81c3ec9502241b9eb4c77359d6f91e7",
+      "input_sha256": "37a990747da3e8a27de9e770bc0028f54cc3360cd2c1aefff05e2332bc5794f9",
+      "timing": {
+        "started_at": "2026-12-11T12:21:43.081Z",
+        "ended_at": "2026-12-11T12:25:28.127Z",
+        "duration_ms": 225046
+      },
+      "usage_source": "DSH events.jsonl step_end; last step only, not aggregate",
+      "last_step_usage": {
+        "inputTokens": 911,
+        "outputTokens": 526,
+        "totalTokens": 28317,
+        "cacheReadTokens": 26880
+      },
+      "step_usage_count": 28,
+      "integrity_status": "pending_review",
+      "recalculated": false
+    },
+    {
+      "task": "565-19",
+      "instance": 3,
+      "run_id": "2026-12-11T122548-964Z-spreadsheetbench-565-19-tc3-dsh-container-06f65fe6",
+      "preflight": "dsh-container-2026-12-11T122529-883Z",
+      "score": "passed",
+      "benchmark_score": null,
+      "artifact_sha256": "f851fccf94cccfcec978e4ff688fec1d311d8ed38a7775d0a389ec8015df91cb",
+      "answer_sha256": "b8e5e627f0e1f2704651f3980ba3ace7ae7bc905e4da861a5f77abcb148e98b2",
+      "base_prompt_sha256": "fc0cd07582da082e714d87a1a9afff5feaf54babc4330ffd3e1f324fb129968e",
+      "final_prompt_sha256": "8a16daa195f0b15969fef3f8eca580c332303a0d814b9b9d48a5041584f6132e",
+      "input_sha256": "8091cd128765ee63072caeb3bca3f432444efc97292ada87e3e3466db1dd2a8c",
+      "timing": {
+        "started_at": "2026-12-11T12:25:49.653Z",
+        "ended_at": "2026-12-11T12:27:40.869Z",
+        "duration_ms": 111216
+      },
+      "usage_source": "DSH events.jsonl step_end; last step only, not aggregate",
+      "last_step_usage": {
+        "inputTokens": 880,
+        "outputTokens": 246,
+        "totalTokens": 32614,
+        "cacheReadTokens": 31488
+      },
+      "step_usage_count": 17,
+      "integrity_status": "pending_review",
+      "recalculated": false
+    }
+  ],
+  "scoring_scope": "official_single_instance",
+  "total_aggregate": null
+}

@@ -1,0 +1,76 @@
+{
+  "record_version": "0.1",
+  "kind": "diagnostic_not_official_score",
+  "case_id": "spreadsheetbench-99-24-tc2",
+  "dataset_task_id": "99-24",
+  "test_case_index": 2,
+  "run_id": "2026-12-05T131428-217Z-spreadsheetbench-99-24-tc2-dsh-153bca4e",
+  "answer_position": "'Vendor'!A1:D101,'NotPaid'!A1:D7,'Paid'!A1:D43",
+  "answer": {
+    "sha256": "84e7634a1f436563580ae6c6b78c568e7a91f070256f53f04c066b25b9a49d47"
+  },
+  "output": {
+    "path": "runs\\自动化\\2026-12-05T131428-217Z-spreadsheetbench-99-24-tc2-dsh-153bca4e\\artifacts\\outputs\\99-24_2_output.xlsx",
+    "sha256": "5ec014033423e7e4d1e98c2b613f6abdb36fc5f1ba2bf18b92ca3155b68e7117",
+    "sha256_equals_input": false
+  },
+  "evaluator": {
+    "sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+    "note": "official comparator module was imported and used for every comparison below"
+  },
+  "input": {
+    "sha256": "02aae06a05fc26e6c08fbf367b78b1cca244d1bc3df3f15f32a8695e0a90db43"
+  },
+  "official_decision": {
+    "passed": true,
+    "detail": "",
+    "note": "compare_workbooks() drops the per-range message; detail is normally empty"
+  },
+  "artifact_present": true,
+  "sections": [
+    {
+      "sheet": "Vendor",
+      "range": "A1:D101",
+      "official_range_pass": true,
+      "official_message": "",
+      "mismatch_count": 0,
+      "mismatches": []
+    },
+    {
+      "sheet": "NotPaid",
+      "range": "A1:D7",
+      "official_range_pass": true,
+      "official_message": "",
+      "mismatch_count": 0,
+      "mismatches": []
+    },
+    {
+      "sheet": "Paid",
+      "range": "A1:D43",
+      "official_range_pass": true,
+      "official_message": "",
+      "mismatch_count": 0,
+      "mismatches": []
+    }
+  ],
+  "summary": {
+    "cells_checked": 604,
+    "mismatched_cells": 0,
+    "formula_without_cached_value": 0,
+    "verdict": "passed"
+  },
+  "sheets": {
+    "answer": [
+      "Vendor",
+      "Paid",
+      "NotPaid"
+    ],
+    "product": [
+      "Vendor",
+      "Paid",
+      "NotPaid"
+    ],
+    "missing_in_product": [],
+    "extra_in_product": []
+  }
+}

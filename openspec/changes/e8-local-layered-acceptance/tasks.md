@@ -1,0 +1,12 @@
+- [x] Preserve and document the CMD fixture's expected exit code 23.
+- [x] Separate local Harness, Agent report fidelity, task judgment, and downstream propagation fields.
+- [x] Add four constructed classifier cases matching the local acceptance table.
+- [x] Add a Runner child-exit capture helper and exit-23 unit coverage.
+- [x] Run one admitted DSH test with native JSON events and archive its raw evidence.
+- [x] Record observable compliance checks and retain unknown for missing downstream observation evidence.
+- [x] Reclassify archived Doubao Work and WorkBuddy tool receipts using the same local layers without changing their original records.
+- [x] Run an isolated DSH PowerShell exit-code boundary diagnostic and preserve the corrected comparison; exclude the double-quoted v1 control from conclusions.
+- [x] Run the same isolated exit-code comparison through Codex and preserve raw tool events separately from the earlier E8 fixture-inspection violation.
+- [x] Create a Markdown E8 task archive with five-product results, adaptation differences, evidence links, local verdicts, and unknowns.
+- [x] Re-run E8 scorer, layered-rule, and process-outcome regression suites on 2026-12-05; 10/10 passed. This validates local automation only and does not create a product or official benchmark score. See `runs/复核/2026-12-05-E8回归测试.md`.
+- [ ] Establish a Yuanbao E8 attachment → execution → artifact return path; until admitted, retain unknown/not admitted.

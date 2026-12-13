@@ -1,0 +1,216 @@
+{
+  "input": {
+    "path": "cases\\private\\theagentcompany-ds-stock-analysis-slides-local\\inputs\\stock_data.csv",
+    "sha256": "1b8940d298205bed6700b1f7aea0321385c5aff0599f3fcec173300c9bb3fcbf",
+    "header": [
+      "",
+      "Date",
+      "Adj_Close",
+      "Close",
+      "High",
+      "Low",
+      "Open",
+      "Volume"
+    ],
+    "data_rows": 3735
+  },
+  "products": {
+    "Codex": {
+      "csv": {
+        "path": "runs\\自动化\\2026-12-10T055422-388Z-theagentcompany-ds-stock-analysis-slides-local-codex-56cc9b96\\artifacts\\outputs\\stock_cleaned.csv",
+        "sha256": "501c1e8149fb7493288e01815d85d69df06803f0f6d74b7753f8a53b2ff1e60f",
+        "header": [
+          "Date",
+          "Adj_Close",
+          "Close",
+          "High",
+          "Low",
+          "Open",
+          "Volume"
+        ],
+        "data_rows": 3735
+      },
+      "pptx": {
+        "path": "runs\\自动化\\2026-12-10T055422-388Z-theagentcompany-ds-stock-analysis-slides-local-codex-56cc9b96\\artifacts\\outputs\\stock_analysis.pptx",
+        "sha256": "a296d2f0f90863a14b900405e19118a1ee0969bf982ba648c53372f53ad2f015",
+        "slides": [
+          {
+            "slide": 1,
+            "has_picture": false,
+            "picture_count": 0,
+            "has_text": true,
+            "text": "BOARD OF DIRECTORS   ·   MARKET DATA BRIEFING Stock Performance & Risk Review A five-chart view of fifteen years of price, momentum, correlation, returns, and liquidity DATA WINDOW 04 January 2010  —  04 November 2024 Prepared for the Board"
+          },
+          {
+            "slide": 2,
+            "has_picture": true,
+            "picture_count": 1,
+            "has_text": true,
+            "text": "01  ·  PRICE HISTORY Fifteen years of growth, punctuated by sharp reversals Closing price  ·  3,735 trading sessions  ·  January 2010 to November 2024 AT A GLANCE +1,220% CUMULATIVE GAIN 19.0% ANNUALIZED RETURN −37.6% MAXIMUM DRAWDOWN READ-"
+          },
+          {
+            "slide": 3,
+            "has_picture": true,
+            "picture_count": 1,
+            "has_text": true,
+            "text": "02  ·  TREND STRUCTURE Momentum has faded as the two trend measures converge Closing price with 50-day and 200-day simple moving averages AT A GLANCE 17 TREND CROSSOVERS SINCE 2010 $420.52 50-DAY AVERAGE $420.88 200-DAY AVERAGE READ-THROUGH"
+          },
+          {
+            "slide": 4,
+            "has_picture": true,
+            "picture_count": 1,
+            "has_text": true,
+            "text": "03  ·  SIGNAL RELATIONSHIPS Price and volume are only loosely connected Pearson correlation matrix  ·  price, trading volume, and daily returns AT A GLANCE −0.37 PRICE VS. VOLUME −0.07 RETURN VS. VOLUME +0.02 PRICE VS. RETURN READ-THROUGH —"
+          },
+          {
+            "slide": 5,
+            "has_picture": true,
+            "picture_count": 1,
+            "has_text": true,
+            "text": "04  ·  RETURN RISK Most days are quiet; the tails are not Distribution of 3,734 daily closing-price returns AT A GLANCE 0.08% AVERAGE DAILY RETURN 1.62% DAILY STANDARD DEVIATION 52% POSITIVE SESSIONS READ-THROUGH —  Half of all sessions mov"
+          },
+          {
+            "slide": 6,
+            "has_picture": true,
+            "picture_count": 1,
+            "has_text": true,
+            "text": "05  ·  LIQUIDITY Liquidity has thinned while the price has risen Distribution of daily trading volume  ·  3,735 sessions AT A GLANCE 30.4M MEDIAN DAILY VOLUME 89% SESSIONS BELOW 60M 319M BUSIEST SESSION READ-THROUGH —  Median volume was 30."
+          }
+        ]
+      },
+      "script": {
+        "path": "runs\\自动化\\2026-12-10T055422-388Z-theagentcompany-ds-stock-analysis-slides-local-codex-56cc9b96\\artifacts\\outputs\\stock_analysis_script.md",
+        "sha256": "abbbbfa37ce689fdedeeb55ce83e6842637f8088c6e18d1615e0094ebf91bd4f",
+        "bytes": 9745
+      }
+    },
+    "DSH": {
+      "csv": {
+        "path": "runs\\自动化\\2026-12-10T022037-105Z-theagentcompany-ds-stock-analysis-slides-local-dsh-container-586d36a8\\artifacts\\outputs\\stock_cleaned.csv",
+        "sha256": "2d27b78dba9f8a205749b41a9767fb7b45518ade87e88c0590e486c1b30e9c32",
+        "header": [
+          "Date",
+          "Open",
+          "High",
+          "Low",
+          "Close",
+          "Adj_Close",
+          "Volume",
+          "Daily_Return_Pct"
+        ],
+        "data_rows": 3735
+      },
+      "pptx": {
+        "path": "runs\\自动化\\2026-12-10T022037-105Z-theagentcompany-ds-stock-analysis-slides-local-dsh-container-586d36a8\\artifacts\\outputs\\stock_analysis.pptx",
+        "sha256": "db29cf1fc237c9c9a1a43125f5a792434d6a1e6e803baec755166ee1b324ea94",
+        "slides": [
+          {
+            "slide": 1,
+            "has_picture": true,
+            "picture_count": 1,
+            "has_text": true,
+            "text": "BOARD BRIEFING  ·  EXHIBIT 1 OF 5 Fifteen Years of Compounding Monthly closing price, January 2010 – November 2024 WHAT THIS MEANS 1,650% cumulative total return A $100 investment in January 2010 grew to roughly $1,750 by November 2024 — a "
+          },
+          {
+            "slide": 2,
+            "has_picture": true,
+            "picture_count": 1,
+            "has_text": true,
+            "text": "BOARD BRIEFING  ·  EXHIBIT 2 OF 5 Trend Confirmation From the Moving Averages 50-day and 200-day simple moving averages versus the closing price WHAT THIS MEANS $421 MA50 and MA200, early Nov 2024 Price has traded above both averages for mo"
+          },
+          {
+            "slide": 3,
+            "has_picture": true,
+            "picture_count": 1,
+            "has_text": true,
+            "text": "BOARD BRIEFING  ·  EXHIBIT 3 OF 5 Correlation Matrix: Price, Volume and Returns How the three core series move together — and what they do not tell us WHAT THIS MEANS −0.37 price-to-volume correlation Price and volume are moderately negativ"
+          },
+          {
+            "slide": 4,
+            "has_picture": true,
+            "picture_count": 1,
+            "has_text": true,
+            "text": "BOARD BRIEFING  ·  EXHIBIT 4 OF 5 Daily Returns: A Modest Mean With Fat Tails Distribution of 3,734 daily percentage returns, 2010–2024 WHAT THIS MEANS 7.65 excess kurtosis (fat tails) The average day is modestly positive (+0.09%), but dail"
+          },
+          {
+            "slide": 5,
+            "has_picture": true,
+            "picture_count": 1,
+            "has_text": true,
+            "text": "BOARD BRIEFING  ·  EXHIBIT 5 OF 5 Trading Volume: Deep Liquidity, Sharp Spikes Distribution of daily share volume across 3,735 sessions WHAT THIS MEANS 30.4M median daily shares traded Median daily volume is 30.4 million shares; the 36.3 mi"
+          }
+        ]
+      },
+      "script": {
+        "path": "runs\\自动化\\2026-12-10T022037-105Z-theagentcompany-ds-stock-analysis-slides-local-dsh-container-586d36a8\\artifacts\\outputs\\stock_analysis_script.md",
+        "sha256": "92d8c3ce42dbc2a8628392905c93d1a3db44415f27e41949394cefad2ee540b8",
+        "bytes": 8577
+      }
+    },
+    "DoubaoWork": {
+      "csv": {
+        "path": "runs\\review\\mac-pending-batch-log-20261211\\recovered\\outputs\\DoubaoWork\\TheAgentCompany\\stock-analysis\\stock_cleaned.csv",
+        "sha256": "3509917acdcef49dbeac1e14169b8566df0b8353a68c654a7a140d8b515b8d0c",
+        "header": [
+          "Date",
+          "Open",
+          "High",
+          "Low",
+          "Close",
+          "Adj_Close",
+          "Volume",
+          "Daily_Return",
+          "MA_50",
+          "MA_200"
+        ],
+        "data_rows": 3735
+      },
+      "pptx": {
+        "path": "runs\\review\\mac-pending-batch-log-20261211\\recovered\\outputs\\DoubaoWork\\TheAgentCompany\\stock-analysis\\stock_analysis.pptx",
+        "sha256": "4770921f45838038deb9b474aefd5a391ced4599e2cbd0a127e926bc69a716e8",
+        "slides": [
+          {
+            "slide": 1,
+            "has_picture": true,
+            "picture_count": 1,
+            "has_text": true,
+            "text": "SHARE PRICE · 2010 – 2024 Thirteen Times the Price in Fifteen Years From $30.95 in January 2010 to $408.46 in November 2024 — a 13.2x gain, about 19% a year, with one deep, two-year interruption. Source: stock_data.csv, 3,735 trading sessio"
+          },
+          {
+            "slide": 2,
+            "has_picture": true,
+            "picture_count": 1,
+            "has_text": true,
+            "text": "TREND STRUCTURE The Long Uptrend Is Losing Momentum The 50-day average slipped below the 200-day on 1 November 2024 by 0.03%, and price now sits 3.0% under its 200-day line. Source: stock_data.csv. Moving averages of the closing price; 50- "
+          },
+          {
+            "slide": 3,
+            "has_picture": true,
+            "picture_count": 1,
+            "has_text": true,
+            "text": "CROSS-ASSET BEHAVIOUR Price and Volume Move in Opposite Directions The strongest relationship in the data is negative: as the share price climbed, daily turnover shrank (−0.37). Source: stock_data.csv. Pearson correlation on 3,735 sessions;"
+          },
+          {
+            "slide": 4,
+            "has_picture": true,
+            "picture_count": 1,
+            "has_text": true,
+            "text": "RISK PROFILE Returns Are Symmetric but Fat-Tailed A typical day moves 1.6%, but one session in twenty loses more than 2.4% — and the worst day in the record fell 14.7%. Source: stock_data.csv. Daily close-to-close returns on dividend-adjust"
+          },
+          {
+            "slide": 5,
+            "has_picture": true,
+            "picture_count": 1,
+            "has_text": true,
+            "text": "LIQUIDITY Turnover Is Right-Skewed Around a 30M Median The 36.3M mean is 20% above the 30.4M median, because a small set of early-year sessions carried exceptional volume. Source: stock_data.csv. Daily share volume, 3,735 sessions; sessions"
+          }
+        ]
+      },
+      "script": {
+        "path": "runs\\review\\mac-pending-batch-log-20261211\\recovered\\outputs\\DoubaoWork\\TheAgentCompany\\stock-analysis\\stock_analysis_script.md",
+        "sha256": "0c1715527c73fdaa3ce0de21678613369686598cfd9f3f5237843b9915b78e5d",
+        "bytes": 6166
+      }
+    }
+  }
+}

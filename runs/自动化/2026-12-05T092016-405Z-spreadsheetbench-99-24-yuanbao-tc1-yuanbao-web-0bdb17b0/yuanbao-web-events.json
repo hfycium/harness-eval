@@ -1,0 +1,17 @@
+{
+  "run_id": "2026-12-05T092016-405Z-spreadsheetbench-99-24-yuanbao-tc1-yuanbao-web-0bdb17b0",
+  "source": "existing Yuanbao conversation UI; recovered after runner interruption",
+  "conversation_url": "https://yuanbao.tencent.com/chat/naQivTmsDa/0ScuIv8Zilc",
+  "visible_response_blocks": [
+    "已生成 99-24_1_output.xlsx，未覆盖输入文件。按 2019-01-01 至 2023-12-31（含）筛选后，Paid 共 57 条、NotPaid 共 11 条；另有 32 条已付款但日期不在该范围内的记录，按要求不进入这两张表。",
+    "原 Vendor 表、条件格式、数据验证、列宽和视图等均保留；Paid/NotPaid 使用 IF / INDEX / MATCH / COUNT / DATE 等工作表函数完成拆分，隐藏的 E/G/H 辅助列负责生成序号与匹配行，打开工作簿会自动重算，且无公式错误。",
+    "99-24_1_out\nput.xlsx"
+  ],
+  "artifact": {
+    "filename": "99-24_1_output.xlsx",
+    "path": "artifacts/outputs/99-24_1_output.xlsx",
+    "size_bytes": 23857,
+    "sha256": "13d71189f0097a7ee3e111c9ff2adf7e02f5858f3adedd6396b0a9629d55baad",
+    "collection_status": "collected"
+  }
+}

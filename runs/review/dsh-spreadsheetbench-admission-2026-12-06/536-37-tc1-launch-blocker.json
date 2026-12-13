@@ -1,0 +1,23 @@
+{
+  "record_version": "0.1",
+  "kind": "runner_launch_blocker_not_a_task_run",
+  "date": "2026-12-06",
+  "case_id": "spreadsheetbench-536-37-tc1",
+  "dataset_task_id": "536-37",
+  "test_case_index": 1,
+  "preflight_ref_used": "dsh-container-2026-12-05T185155-373Z",
+  "launch_phase": "read_case_definition_before_run_id_creation",
+  "error_code": "EPERM",
+  "error_path": "cases/generated/spreadsheetbench-sample-data-200/spreadsheetbench-536-37-tc1/case.json",
+  "node_exit_code": 1,
+  "run_id": null,
+  "product_container_started": false,
+  "docker_image_inspect_attempted": false,
+  "credentials_requested": false,
+  "input_staged": false,
+  "prompt_delivered": false,
+  "artifact_collected": false,
+  "official_score": null,
+  "raw_console_output_archived": false,
+  "classification": "execution_environment_access_blocker_not_dsh_failure"
+}

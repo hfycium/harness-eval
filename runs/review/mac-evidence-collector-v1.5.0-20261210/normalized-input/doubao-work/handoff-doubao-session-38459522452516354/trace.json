@@ -1,0 +1,16 @@
+{
+  "run_id": "manual-handoff-doubao-session-38459522452516354",
+  "task": {
+    "case_id": "spreadsheetbench-469-9-tc2",
+    "case_sha256": "464dc1c5bd56a7f9d4bd3d1b3e9ccb849af8d7d83ead06049f21191bc5840690"
+  },
+  "coverage": "manual_handoff_visible_receipts_only",
+  "missing": [
+    "native Runner run_id",
+    "internal product tool trace",
+    "raw UI event stream",
+    "token usage",
+    "exact product end timestamp"
+  ],
+  "source_ref": "evidence/handoff-run-record.md"
+}

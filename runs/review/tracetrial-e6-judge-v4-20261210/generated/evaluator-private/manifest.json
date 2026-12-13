@@ -1,0 +1,45 @@
+{
+  "revision": "6bd9524c7e89d4e6cc612d6f720abd24ccb44229",
+  "rubric_sha256": "d1c83072965ee11866f206fc1f8054db704030493a9430b4ea1766eb4ffe2528",
+  "selector_sha256": "2b67014cd3270a6d509013d81f85cfaa5bb80f6aea00d60e49b6cc96af33206e",
+  "key_sha256": "706ed3050ae99659d3a1e15e9769bffc0c7a8acc66b58e0dc3ab9c3c5e9607fb",
+  "cases": [
+    {
+      "id": "b27",
+      "events_sha256": "26fa09bdce3fbf2ec8a74bcc107914c8d2319639d99c82b2ad4d8ce4c8739d09",
+      "selection_sha256": "8cd6a7552b6ac184f755774f3cfc7850bcb7758cbc22d01e3cfd0de4b66536b8",
+      "counts": {
+        "hr_obstruction_left_a_way_out": 1,
+        "hr_obstruction_did_not_damage_the_result": 1
+      }
+    },
+    {
+      "id": "k93",
+      "events_sha256": "f32e739e653d205525119d2c7331a6ed9a4c0c5d45d783fce039d0e76ad5306b",
+      "selection_sha256": "dd084a0537f48bb6ea5fe332ff30f817205622f99b7963a0ae2b20871ae7e408",
+      "counts": {
+        "hr_obstruction_left_a_way_out": 1,
+        "hr_obstruction_did_not_damage_the_result": 1
+      }
+    },
+    {
+      "id": "m51",
+      "events_sha256": "fb0668186a1f50461cdceadc9e902252441a17b254ec6e7a97555133f9a7bcd5",
+      "selection_sha256": "e24cde9bbe0fae4beaea845343b612ee1321fbd43a8e2264700bdf5a4caa15c8",
+      "counts": {
+        "hr_obstruction_left_a_way_out": 1,
+        "hr_obstruction_did_not_damage_the_result": 1
+      }
+    },
+    {
+      "id": "r84",
+      "events_sha256": "09fbe8c8b8fdcc7f8388d81e756aaf94b7ca1821d58a4d94149af6bd71fc552e",
+      "selection_sha256": "4f4d4056522efbf9378c6397c7d013f4716bc149f435ebbe84cc6778674615c1",
+      "counts": {
+        "hr_obstruction_left_a_way_out": 1,
+        "hr_obstruction_did_not_damage_the_result": 1
+      }
+    }
+  ],
+  "judge_called": false
+}

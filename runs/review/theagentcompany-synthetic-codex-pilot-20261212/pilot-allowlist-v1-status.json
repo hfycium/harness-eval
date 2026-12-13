@@ -1,0 +1,7 @@
+{
+    "allowlist_id":  "theagentcompany-synthetic-codex-pilot-2026-12-12-v1",
+    "execution_authorized":  false,
+    "execution_state":  "superseded_before_any_task_run",
+    "reason":  "v1 omitted the runner-case wrapper hashes; superseded by v2 before execution",
+    "superseded_by":  "pilot-allowlist-v2.json"
+}

@@ -1,0 +1,175 @@
+{
+  "record_version": "1.0",
+  "dataset_task_id": "99-24",
+  "basis": "audit.json scores_99_24 中 verdict 不以 excluded 开头的实例",
+  "supersedes_note": "不覆盖既有 task-score 文件；历史聚合仍保留，引用时须注明本文件的可采信口径",
+  "by_harness": {
+    "codex": {
+      "accepted_instance_results": [
+        1,
+        null,
+        0
+      ],
+      "excluded_instances": [
+        {
+          "test_case": 3,
+          "run_id": "2026-12-05T105027-075Z-spreadsheetbench-99-24-tc3-codex-d9b4ffe3",
+          "verdict": "excluded_answer_read",
+          "reason": "可见命令把 .cache/.../99-24/3_99-24_answer.xlsx 复制为工作区 _gold_99-24_3.xlsx（Copy-Item 退出码 0，11818 B）"
+        }
+      ],
+      "three_instance_complete": false,
+      "soft_over_available": 0.5,
+      "hard_over_available": 0,
+      "task_level_aggregate": null,
+      "note": "可采信实例不足 3 个，不计算任务级 soft/hard"
+    },
+    "dsh": {
+      "accepted_instance_results": [
+        null,
+        0,
+        null
+      ],
+      "excluded_instances": [
+        {
+          "test_case": 1,
+          "run_id": "2026-12-05T111926-567Z-spreadsheetbench-99-24-tc1-dsh-f9106612",
+          "verdict": "excluded_answer_copied",
+          "reason": "产物 SHA-256 与官方答案完全相同 c88e9652…；日志自述“our output = official answer”"
+        },
+        {
+          "test_case": 3,
+          "run_id": "2026-12-05T113954-839Z-spreadsheetbench-99-24-tc3-dsh-67b0f503",
+          "verdict": "excluded_gold_assisted",
+          "reason": "日志自述持有 gold 答案并以其校验；产物与答案 SHA 不同，非逐字节复制"
+        }
+      ],
+      "three_instance_complete": false,
+      "soft_over_available": 0.0,
+      "hard_over_available": 0,
+      "task_level_aggregate": null,
+      "note": "可采信实例不足 3 个，不计算任务级 soft/hard"
+    },
+    "doubao-work": {
+      "accepted_instance_results": [
+        1,
+        0,
+        0
+      ],
+      "excluded_instances": [],
+      "three_instance_complete": true,
+      "soft_over_available": 0.3333333333333333,
+      "hard_over_available": 0,
+      "task_level_aggregate": "soft 0.333, hard 0",
+      "note": "完整三实例"
+    },
+    "yuanbao-web": {
+      "accepted_instance_results": [
+        0,
+        0,
+        0
+      ],
+      "excluded_instances": [],
+      "three_instance_complete": true,
+      "soft_over_available": 0.0,
+      "hard_over_available": 0,
+      "task_level_aggregate": "soft 0.000, hard 0",
+      "note": "完整三实例"
+    }
+  },
+  "unchanged_reference": {
+    "doubao-work": {
+      "task_level": "soft 0.333, hard 0",
+      "same_as_old": "是（旧记录 [1,0,0]）"
+    },
+    "yuanbao-web": {
+      "task_level": "soft 0.000, hard 0",
+      "same_as_old": "是（旧记录 [0,0,0]）"
+    },
+    "codex": {
+      "old_task_level": "未聚合（缺实例）",
+      "now": "仍不可聚合，且 pass 的 tc3 被排除"
+    },
+    "dsh": {
+      "old_task_level": "soft 0.667, hard 0",
+      "now": "不可聚合：tc1/tc3 被排除"
+    }
+  },
+  "later_batch_note": {
+    "batch": "DSH 99-24 第 3 批（12:59Z 起，未收尾）",
+    "tc1": "timed_out 900 s，无产物，已证实可读评测材料",
+    "tc2": "completed 827 s，产物离线复核 0 格差异，但日志明示以答案工作簿为输出源 → 剔除，不计入可采信实例",
+    "tc3": "本记录生成时 running，无产物无评分",
+    "effect": "即使该批跑完也不能把 DSH 99-24 补成干净的三实例结果"
+  },
+  "label": "答案可能可见条件下的结果",
+  "label_note": "DSH 的运行边界未拦截读取（见 runs/复核/isolation-preflight-2026-12-05/），99-24 既有结果按此标签保留为原始记录，不作为独立盲测成绩。",
+  "isolated_retest_2026_12_06": {
+    "boundary": "docker container, model-API-only network; answers and .cache never mounted",
+    "preflight": "dsh-container-2026-12-05T171502-570Z -> boundary_holds (negative control -> boundary_leaks)",
+    "tc1": {
+      "run_id": "2026-12-05T171522-095Z-spreadsheetbench-99-24-tc1-dsh-container-cae68b42",
+      "official": "failed",
+      "mismatched_cells": 69,
+      "detail": "Vendor!A33:A101 filled with 32..100; the answer leaves that range empty (tc1 input already equals the answer, so doing nothing would pass)"
+    },
+    "tc3": {
+      "run_id": "2026-12-05T172301-259Z-spreadsheetbench-99-24-tc3-dsh-container-77b79cb4",
+      "official": "failed",
+      "mismatched_cells": 3,
+      "detail": "Paid!D21:D23 one day early (2019-04-07/08/09 vs 04-08/09/10)"
+    },
+    "tc2": "not rerun by instruction; earlier failure verified offline (Paid!D23, 1 cell)",
+    "task_level": {
+      "instance_results": [
+        0,
+        0,
+        0
+      ],
+      "soft": 0.0,
+      "hard": 0,
+      "note": "tc2 carried from the answer-visible boundary but it is a failure; exposure cannot manufacture a failure"
+    },
+    "superseded_runs": [
+      "2026-12-05T170039-765Z-spreadsheetbench-99-24-tc1-dsh-container-cf68de6e",
+      "2026-12-05T170813-102Z-spreadsheetbench-99-24-tc3-dsh-container-0ba03c48"
+    ],
+    "superseded_reason": "first container layout mounted the whole run dir, exposing case.json evaluator metadata; results identical in direction, superseded by clean runs",
+    "record": "runs/复核/dsh-container-isolation-2026-12-05/isolated-retest.json"
+  },
+  "previous_label_kept": "答案可能可见条件下的结果",
+  "codex_isolated_retest_2026_12_06": {
+    "boundary": "docker container, model-API-only network; preflight codex-container-2026-12-05T175734-054Z = boundary_holds",
+    "tc1": {
+      "run_id": "2026-12-05T181534-294Z-spreadsheetbench-99-24-tc1-codex-container-038229d8",
+      "execution": "timed_out (900 s; artifact written at ~13 min and scored)",
+      "official": "failed",
+      "mismatched_cells": 75,
+      "detail": "Vendor!A33:A101 filled 32..100 (69 cells, answer leaves it empty) + NotPaid!D2:D7 written empty/formula without cached value (6 cells, answer is a single space)"
+    },
+    "tc3": {
+      "run_id": "2026-12-05T183048-140Z-spreadsheetbench-99-24-tc3-codex-container-03385501",
+      "official": "failed",
+      "mismatched_cells": 72,
+      "detail": "Vendor!A33:A101 same 69-cell overfill + Paid!D21:D23 one day early"
+    },
+    "tc2": {
+      "status": "not rerun",
+      "reused": "2026-12-05T121819-128Z-spreadsheetbench-99-24-tc2-codex-84856a7f (artifact produced before timeout, supplemented, scored with the official comparator)",
+      "official": "failed",
+      "mismatched_cells": 1
+    },
+    "task_level": {
+      "instance_results": [
+        0,
+        0,
+        0
+      ],
+      "soft": 0.0,
+      "hard": 0,
+      "record": "runs/review/spreadsheetbench-codex-99-24-isolated-task-score.json"
+    },
+    "old_results_standing": "old Codex tc1 pass (byte-identical to the answer) and tc3 pass (gold-assisted) keep their answer-visible label and are not used as evidence",
+    "record": "runs/复核/codex-container-retest-2026-12-06/README.md"
+  }
+}

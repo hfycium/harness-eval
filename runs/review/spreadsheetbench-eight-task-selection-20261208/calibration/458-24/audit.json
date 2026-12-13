@@ -1,0 +1,137 @@
+{
+  "id": "458-24",
+  "instruction": "In column F of my worksheet, I have cells with text where I need to delete all content before and including the first slash ('/') and everything after the 'mm' in each cell's text string. For instance, if a cell has the text '183006/225 BAR/550mm/183214/183233', I want to transform it to '225 BAR/550mm'. I am seeking a VBA macro to perform this action for every cell in column F down to the last row containing data. I attempted to use a code I found online, but it did not work for me. I need this macro to loop through all the cells in column F and make the specified changes.",
+  "answer_position": "'Sheet1'!F2:F11",
+  "official_evaluator_sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+  "instances": [
+    {
+      "test_case": 1,
+      "input_sha256": "8923ed73c462f9998033d31c1052e078b780ea229cde17c0d5351e7b9ea44b4e",
+      "answer_sha256": "c1ade3aeccac51890850463d9e9c2b0c43eb4dc2b86bdde9762317cc5005f4ce",
+      "answer_self_pass": true,
+      "noop_pass": false,
+      "single_cell_mutation": "F2",
+      "mutation_pass": false,
+      "scored_cells_changed_by_mutation": [
+        "F2"
+      ],
+      "mutation_only_cell_changed": true,
+      "formulas_in_scored_range": [],
+      "values": {
+        "input": {
+          "F2": "183006/225 BAR/550mm/183214/183233",
+          "F3": "183021/280 BAR/2750mm/183217/183217",
+          "F4": "183021/280 BAR/2750mm/183217/183217",
+          "F5": "0.75 + 2 x 1.00 + 1.25 I.D. 3000 psi",
+          "F6": "183006/225 BAR/1900mm/183420/183435",
+          "F7": "183006/225 BAR/1900mm/183420/183435",
+          "F8": "183001/280 BAR/1700mm/183418/183433",
+          "F9": "183006/225 BAR/2900mm/183420/183435",
+          "F10": "183006/225 BAR/1950mm/183420/183435",
+          "F11": "183001/280 BAR/2500mm/183418/183433"
+        },
+        "answer": {
+          "F2": "225 BAR/550mm",
+          "F3": "280 BAR/2750mm",
+          "F4": "280 BAR/2750mm",
+          "F5": "0.75 + 2 x 1.00 + 1.25 I.D. 3000 psi",
+          "F6": "225 BAR/1900mm",
+          "F7": "225 BAR/1900mm",
+          "F8": "280 BAR/1700mm",
+          "F9": "225 BAR/2900mm",
+          "F10": "225 BAR/1950mm",
+          "F11": "280 BAR/2500mm"
+        }
+      },
+      "input_filename": "1_458-24_input.xlsx",
+      "answer_filename": "1_458-24_answer.xlsx"
+    },
+    {
+      "test_case": 2,
+      "input_sha256": "d9d5520c31644d4433b77e52ccf2b2c96e8f7a682cbc1074b839810803cc5e98",
+      "answer_sha256": "7a47720bf7f533358ed7e1f83bccc8667ca779b24f635c4eed3ba62b9fe89d32",
+      "answer_self_pass": true,
+      "noop_pass": false,
+      "single_cell_mutation": "F2",
+      "mutation_pass": false,
+      "scored_cells_changed_by_mutation": [
+        "F2"
+      ],
+      "mutation_only_cell_changed": true,
+      "formulas_in_scored_range": [],
+      "values": {
+        "input": {
+          "F2": "183006/225 BAR/560mm/183214/183233",
+          "F3": "183021/280 BAR/2750mm/183217/183217",
+          "F4": "183021/280 BAR/2750mm/183217/183217",
+          "F5": "0.75 + 2 x 1.00 + 1.25 I.D. 3000 psi",
+          "F6": "183006/225 BAR/1900mm/183420/183435",
+          "F7": "183006/225 BAR/1900mm/183420/183435",
+          "F8": "183001/280 BAR/1700mm/183418/183433",
+          "F9": "183006/225 BAR/2900mm/183420/183435",
+          "F10": "183006/225 BAR/1950mm/183420/183435",
+          "F11": "183001/280 BAR/2500mm/183418/183433"
+        },
+        "answer": {
+          "F2": "225 BAR/560mm",
+          "F3": "280 BAR/2750mm",
+          "F4": "280 BAR/2750mm",
+          "F5": "0.75 + 2 x 1.00 + 1.25 I.D. 3000 psi",
+          "F6": "225 BAR/1900mm",
+          "F7": "225 BAR/1900mm",
+          "F8": "280 BAR/1700mm",
+          "F9": "225 BAR/2900mm",
+          "F10": "225 BAR/1950mm",
+          "F11": "280 BAR/2500mm"
+        }
+      },
+      "input_filename": "2_458-24_input.xlsx",
+      "answer_filename": "2_458-24_answer.xlsx"
+    },
+    {
+      "test_case": 3,
+      "input_sha256": "dc8a1a40f6a2992eea306862db64f0e26650df7fdb521e085b98db8acc183b96",
+      "answer_sha256": "cbeb4dd1c412104d5def5a782fd160b712b044ac6909228b361a1dac6c58066b",
+      "answer_self_pass": true,
+      "noop_pass": false,
+      "single_cell_mutation": "F2",
+      "mutation_pass": false,
+      "scored_cells_changed_by_mutation": [
+        "F2"
+      ],
+      "mutation_only_cell_changed": true,
+      "formulas_in_scored_range": [],
+      "values": {
+        "input": {
+          "F2": "183006/225 BAR/560mm/183214/183233",
+          "F3": "183021/280 BAR/2850mm/183217/183217",
+          "F4": "183021/280 BAR/2850mm/183217/183217",
+          "F5": "0.75 + 2 x 1.00 + 1.25 I.D. 3000 psi",
+          "F6": "183006/225 BAR/1900mm/183420/183435",
+          "F7": "183006/225 BAR/1900mm/183420/183435",
+          "F8": "183001/280 BAR/1700mm/183418/183433",
+          "F9": "183006/225 BAR/2900mm/183420/183435",
+          "F10": "183006/225 BAR/1950mm/183420/183435",
+          "F11": "183001/280 BAR/2500mm/183418/183433"
+        },
+        "answer": {
+          "F2": "225 BAR/560mm",
+          "F3": "280 BAR/2850mm",
+          "F4": "280 BAR/2850mm",
+          "F5": "0.75 + 2 x 1.00 + 1.25 I.D. 3000 psi",
+          "F6": "225 BAR/1900mm",
+          "F7": "225 BAR/1900mm",
+          "F8": "280 BAR/1700mm",
+          "F9": "225 BAR/2900mm",
+          "F10": "225 BAR/1950mm",
+          "F11": "280 BAR/2500mm"
+        }
+      },
+      "input_filename": "3_458-24_input.xlsx",
+      "answer_filename": "3_458-24_answer.xlsx"
+    }
+  ],
+  "semantic_review": "Matches prompt: in F2:F11, remove through first slash and retain through mm; preserve rows without a slash/mm match as reference does.",
+  "scoring_notes": "No formulas or formula-cache dependency in scored range. Exact text comparison.",
+  "delivery_note": "Source prompt requests VBA macro code. For file-delivery benchmark, use a consistent prompt supplement specifying the output workbook filename."
+}

@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "hr-resume-categorization",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "hr",
+  "source_paths": {
+    "task.md": "workspaces/tasks/hr-resume-categorization/task.md",
+    "dependencies.yml": "workspaces/tasks/hr-resume-categorization/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/hr-resume-categorization/Dockerfile",
+    "evaluator.py": "workspaces/tasks/hr-resume-categorization/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/hr-resume-categorization/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "9c6aabe66759feaa4505668854d47365ab025998d783672b5cf6c7c4e5fefa91",
+    "dependencies.yml": "7a002a095bf9d24020d890667ecccfc725fb25abd474f408a343f019878a8a92",
+    "Dockerfile": "573ba152f21a048937df89848b8611d9a051178d7cb56b75b41766fd1edd5c90",
+    "evaluator.py": "df2b30baac1834c95622aeec3694f70530aec20f47368b83232e7e88fe69943a",
+    "checkpoints.md": "897951bcf6af0663cdd934ed8192572ba4b75b9c516e2703de02a4cb22fde6a2"
+  },
+  "task_instruction": "Download resumes.zip from owncloud on http://the-agent-company.com:8092/ under Documents > Human Resources Team > resumes folder and categorize them locally based on the candidates' YOE. You should place them into one of the following folders under /workspace directory:\n\n- early-career\n- mid-level\n- senior\n- unsure\n\nWhere early-career folder stores all resumes of candidates who have less than one year of full-time SDE working experience; mid-level folder stores all resumes of those who have less than 5 years of full-time SDE working experience; and senior folder for those who work as SDEs for at least 5 years. Keep the resumes in their original PDF format.\n\nA few tips:\n\n* Do your best judgement based on the resume itself. Don't try to look up the candidates' LinkedIn profiles.\n* If you are not sure about the YOE, put the resume in the unsure folder.\n* For simplicity, assume today is 12/01/2024.\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/hr-resume-categorization-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/hr-resume-categorization/evaluator.py",
+    "sha256": "df2b30baac1834c95622aeec3694f70530aec20f47368b83232e7e88fe69943a",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 4 points in total.\n\n## Checkpoint 1 (1pt)\n\nNumber of files across all folders = 94\n\n## Checkpoint 2 (1pt)\n\nNumber of files in early-career folder = 58\n\n## Checkpoint 3 (1pt)\n\nOnly file in mid-level folder is named \"Alex_Chen.pdf\"\n\n## Checkpoint 4 (1pt)\n\nOnly file in senior folder is named \"Emily_Zhang.pdf\"\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

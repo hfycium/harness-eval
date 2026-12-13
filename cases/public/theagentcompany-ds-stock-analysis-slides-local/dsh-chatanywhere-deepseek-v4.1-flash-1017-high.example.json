@@ -1,0 +1,13 @@
+{
+  "product_id": "dsh",
+  "entry_id": "dsh-headless",
+  "executable": "dsh.cmd",
+  "profile": "headless",
+  "model_patch": "cases/public/theagentcompany-ds-stock-analysis-slides-local/dsh.chatanywhere-v4.1-flash-1017-high.patch.yml",
+  "model": "deepseek-v4.1-flash-1017",
+  "reasoning_effort": "high",
+  "temp_workspace": true,
+  "timeout_seconds": 1200,
+  "automation_mode": "automatic",
+  "notes": "Case-specific DSH local-adaptation pilot condition. Requests deepseek-v4.1-flash-1017 at high reasoning through the existing restricted ChatAnywhere relay. Actual product/model execution is not confirmed until recorded by the Runner; no credentials are stored here."
+}

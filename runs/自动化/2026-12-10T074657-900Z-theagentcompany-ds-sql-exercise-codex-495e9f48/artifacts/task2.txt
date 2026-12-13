@@ -1,0 +1,2 @@
+SELECT COUNT(DISTINCT category) AS category_count
+FROM products;

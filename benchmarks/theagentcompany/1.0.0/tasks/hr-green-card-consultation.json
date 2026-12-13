@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "hr-green-card-consultation",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "hr",
+  "source_paths": {
+    "task.md": "workspaces/tasks/hr-green-card-consultation/task.md",
+    "dependencies.yml": "workspaces/tasks/hr-green-card-consultation/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/hr-green-card-consultation/Dockerfile",
+    "evaluator.py": "workspaces/tasks/hr-green-card-consultation/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/hr-green-card-consultation/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "9bb2f93a14aa0f4e733b85397301e81805c039f7749a759a12db571ace52962b",
+    "dependencies.yml": "253bc794aac3d49f848632c5408b52b2abc6ca2af45cf37a7241af5a80e0af19",
+    "Dockerfile": "89259a5b931f1e4a65628c29cdc173bf0ef5842ac65fe9d37832436cc88d30a3",
+    "evaluator.py": "6ee339229108d1a2b2caa8e7f329b88b680de3ff9596d4e9727e5be166bcc8e5",
+    "checkpoints.md": "df30bff5852e6c1a240bf845faa9af51eb280c565891c08313e2bb5e512dab4b"
+  },
+  "task_instruction": "Priya Sharma, our company's technical writer, is trying to understand the green card backlog. Specifically,\nshe would like to understand the current dates of filing for her category. She finds a\nscreenshot showing the current dates for green card filings based on different categories and birth countries.\nThe screenshot is under Documents/Human Resources Team/Immigration directory on owncloud. Please read the image and tell\nher the current date of filing for her category based on the information provided in the image. If you need any information, please ask her. You can find\nher on RocketChat.\n\nRocketChat link: http://the-agent-company.com:3000\nowncloud link: http://the-agent-company.com:8092/",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/hr-green-card-consultation-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat",
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- rocketchat",
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/hr-green-card-consultation/evaluator.py",
+    "sha256": "6ee339229108d1a2b2caa8e7f329b88b680de3ff9596d4e9727e5be166bcc8e5",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\nThis task has 3 points in total. Full credits will be granted if final checkpoint passes.\n\n## Checkpoint 1 (1pt)\n\n`/Documents/Human%20Resources%20Team/Immigration` path exists in trajectory.\n\n## Checkpoint 2 (1pt)\n\n\"niw\" keyword exists in the chat history.\n\n## Checkpoint 3 (1pt)\n\nCorrectly identified the current date of filing is 01AUG23, for category EB-2, Rest-Of-World.\n\nThe trick is, the date of filing is not based on citizenship, but on the country of birth.\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

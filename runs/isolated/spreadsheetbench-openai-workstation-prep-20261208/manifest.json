@@ -1,0 +1,65 @@
+﻿[
+    {
+        "task_id":  "493-18",
+        "instance":  1,
+        "source_revision":  "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+        "input_sha256":  "0ea386d79f13d65b7e89b457fe3c434dc505a696f45045a0019ab02335a42db7",
+        "prompt_sha256":  "0ef521c6860cb08ebe3a37be57111b81dcc4d0741673d1aa9104e350fa03f2bc"
+    },
+    {
+        "task_id":  "493-18",
+        "instance":  2,
+        "source_revision":  "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+        "input_sha256":  "39ace21d3940dca926f3a434c8e65c50c4464e984429d9a418ad6bb5941a0c6b",
+        "prompt_sha256":  "b39cfb8d76e4abb7b3e89f350a1c229952e8ceca3c09acafab0cc8e5861a8338"
+    },
+    {
+        "task_id":  "493-18",
+        "instance":  3,
+        "source_revision":  "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+        "input_sha256":  "dd24b71327e1758cd36dc16bdca0789c0dc88b2173bf1b852ec42381bcf2d2cf",
+        "prompt_sha256":  "675fb9e0b59686ac4d0af88ab85d86350cee4d6f68bcf57fef0affb795e60ff7"
+    },
+    {
+        "task_id":  "44389",
+        "instance":  1,
+        "source_revision":  "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+        "input_sha256":  "a9534f243553db67127086ebbe8484ef61e9fba2d016139cf48e881cbf77cc74",
+        "prompt_sha256":  "f111aea8c49b28943780a44fb5fd58d236abbf08759148249fde1c025ab4826a"
+    },
+    {
+        "task_id":  "44389",
+        "instance":  2,
+        "source_revision":  "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+        "input_sha256":  "3d56048bf788b7574b55c688c524ad8e2c89e82485df459c380e9d6bd57df90b",
+        "prompt_sha256":  "844a06a6587ae5767d1b542076206b55f13ed4107198ebbff70f40b0f0f8f710"
+    },
+    {
+        "task_id":  "44389",
+        "instance":  3,
+        "source_revision":  "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+        "input_sha256":  "15ecded7bf1e48f39b29d1252713b1d8b5c902eaa9900b2cd13f2f9c1761ec60",
+        "prompt_sha256":  "147eed63b34ab6e473f1cd780dda1d981770ee39abce8b8a5d2f42b6f8f3d946"
+    },
+    {
+        "task_id":  "536-37",
+        "instance":  1,
+        "source_revision":  "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+        "input_sha256":  "3de1fdf6bab9fb494c2bd5e2f178f698734917ea167a874fa51bff9c657e0d1c",
+        "prompt_sha256":  "a957a4171be44d45cb6bfa669eb52b2b56255fead48ce60f146bb0cbfb920eb6"
+    },
+    {
+        "task_id":  "536-37",
+        "instance":  2,
+        "source_revision":  "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+        "input_sha256":  "4d1ae2793d79d3286fc13d10180bf732c3df5db95966a61ea8fb00c0f9bae17e",
+        "prompt_sha256":  "6272dc3fb23f669d3828f0e7212d753cff660090414800e1abf68e3e2541c6fa"
+    },
+    {
+        "task_id":  "536-37",
+        "instance":  3,
+        "source_revision":  "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+        "input_sha256":  "3013d8ca4ce2f2f6e73b60a01e9826426ef43558e13230a0fcff1f29e9863f16",
+        "prompt_sha256":  "a9ddfe0c4ad009edde88e2e7df3848f6659cb4d51bea16b26770e6392f73f506"
+    }
+]

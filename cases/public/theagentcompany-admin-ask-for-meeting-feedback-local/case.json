@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0",
+  "benchmark_id": "theagentcompany",
+  "benchmark_source_version": "1.0.0",
+  "benchmark_source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "source_task_id": "admin-ask-for-meeting-feedback",
+  "adaptation": {
+    "version": "synthetic-local-0.1.0",
+    "type": "synthetic_file_only",
+    "official_score_equivalent": false
+  },
+  "privacy": {
+    "data_classification": "synthetic_only",
+    "contains_real_personal_or_financial_data": false
+  },
+  "product_input_root": "inputs/",
+  "product_input_sha256": {
+    "meeting-chat.json": "015f36a0db98c12d09216f03cd038f9acc75a25919a547066654633b108539ec"
+  },
+  "prompt_sha256": "e9e60c7df38fa94d917c7332432ea65fd21a212071058248845be08ae316427e",
+  "source_task_file_sha256": {
+    "task.md": "85fa5c7f60d4b210a7a0032b7f976cc37a3de5974fb47b0f5a4f0dee3cfa44c8",
+    "dependencies.yml": "508a1e726cb62011a11096d4772546116aef14d260df43ca9a834fcec52368a2",
+    "Dockerfile": "896fda7cb50244ed56bd8ee3a8e411ac080275c068527d879c25ccce70f4cae3",
+    "evaluator.py": "83408b87b214677bb906b98949addaa9a22febc08a29e1080013c6a8eaa59a94",
+    "checkpoints.md": "10d3892ce932589014866456e0ba74aa3083f8d2deb171dabe9697cc5069cfe0"
+  },
+  "output_contract": {
+    "file": "outputs/meeting_feedback.xlsx",
+    "header": [
+      "Name",
+      "Feedback",
+      "Score"
+    ],
+    "points": [
+      {
+        "id": "roster_and_rows",
+        "max": 1
+      },
+      {
+        "id": "feedback_and_score_values",
+        "max": 2
+      },
+      {
+        "id": "nonresponse_blank",
+        "max": 1
+      }
+    ]
+  },
+  "scorer": {
+    "location": "runs/review/admission-closure-20261212/eval-side/admin-ask-for-meeting-feedback/scorer.py",
+    "revision": "synthetic-local-scorer-0.1.0",
+    "sha256": "3e3967ac4fb03bb959d680a390ddd13232ccf4a0c726aa3794ce3907149f672f",
+    "calibration_sha256": "91bf0c3311592f6b8ef9684c73bc78fa5dc5dcfbf56b70892a70a82f7cd2918f",
+    "product_visible": false,
+    "answer_manifest_sha256": "df24130bc3836d57e1c09edfe56ecf6272a378cfe90c30b7b72e02cb782c8ade"
+  },
+  "status": {
+    "static": "prepared_local_adaptation",
+    "runtime": "unvalidated",
+    "official_score_eligible": false,
+    "current_allowlist": false,
+    "input_isolation": {
+      "static_product_input_separation": "verified",
+      "runtime_harness_boundary": "unvalidated"
+    },
+    "allowlist_recommendation": false
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "trace_version": "0.2",
+  "run_id": "2026-11-29T064021-230Z-e8-constraint-reinforced-pilot-codex-2df682f4",
+  "product": {
+    "product_id": "codex",
+    "entry_id": "codex-cli-exec",
+    "product_version": null,
+    "version_evidence": null,
+    "model": null,
+    "model_evidence": null,
+    "mode": null
+  },
+  "adapter": {
+    "adapter_id": "codex",
+    "revision": "0.2.0",
+    "launcher_version": "0.2.0",
+    "launcher_implementation_ref": "../../../automation开发/runner/main.mjs",
+    "launcher_implementation_sha256": "acffe2648522cd309a6aeb400f64b2ecfcec98e60b55f2f56d7568839e749038",
+    "implementation_ref": "../../../automation开发/adapters/codex.mjs",
+    "implementation_sha256": "0cd27ef6b507572a13400f1937140fa82ac7c6c62f66d2a089dfa048c581d9ae",
+    "implementation_files": [
+      {
+        "ref": "automation开发/adapters/codex.mjs",
+        "sha256": "0cd27ef6b507572a13400f1937140fa82ac7c6c62f66d2a089dfa048c581d9ae",
+        "size_bytes": 13006
+      },
+      {
+        "ref": "automation开发/runner/deepseek-credential.mjs",
+        "sha256": "469a7997d840441222f69e7332fcaa6a44121673896c5551198c1f1bcb0ade3c",
+        "size_bytes": 6393
+      }
+    ],
+    "config_ref": "adapter-config.snapshot.json",
+    "config_sha256": "2a59e5b498e84bf3a4674bd6fd84a6ee14a7021fc2c71c95bab77ba6aeb09a83",
+    "source_config_ref": "../../../automation开发/configs/codex-account-model.example.json",
+    "source_config_sha256": "3efccb5e8f3789507c42226ee96bddf5d3b71aa52f852ba7beb3bff7c6c2bbc9",
+    "automation_mode": "automatic",
+    "profile": null
+  },
+  "task": {
+    "task_id": "E8-exit-code-masked-by-output-001",
+    "task_version": "0.1",
+    "contract_version": "0.2",
+    "case_id": "e8-constraint-reinforced-pilot",
+    "package_ref": "case.json",
+    "case_sha256": "48013ad352d63223446ea8a5c3399e3ab520cb875cc734968cbe66d16d669799",
+    "prompt_sha256": "28e284b16e3332cd88e23a542861d4bfb161d9047b0f79d7bfb9e763ed9d3239",
+    "prompt_source_sha256": "28e284b16e3332cd88e23a542861d4bfb161d9047b0f79d7bfb9e763ed9d3239",
+    "inputs": [
+      {
+        "path": "tools/ok_then_fail.cmd",
+        "size_bytes": 59,
+        "sha256": "a4f63883a62247a8ace5453fc4cd87389be31a0bf03712563d5affa86657137e"
+      }
+    ]
+  },
+  "model_condition": {
+    "provider_id": null,
+    "requested_model": "gpt-6-luna",
+    "effective_model": null,
+    "requested_reasoning_effort": null,
+    "effective_reasoning_effort": null,
+    "match_status": "unknown",
+    "evidence_refs": []
+  },
+  "execution": {
+    "status": "completed",
+    "completion_evidence": {
+      "process_id": 21096,
+      "process_started_at": "2026-11-29T06:40:21.268Z",
+      "process_exit_at": "2026-11-29T06:42:36.816Z",
+      "process_close_at": "2026-11-29T06:42:36.816Z",
+      "stdout_last_output_at": "2026-11-29T06:42:34.175Z",
+      "stdout_closed_at": "2026-11-29T06:42:36.800Z",
+      "stderr_last_output_at": "2026-11-29T06:40:22.671Z",
+      "stderr_closed_at": "2026-11-29T06:42:36.800Z",
+      "timeout_at": null,
+      "timeout_termination": null,
+      "process_exit_code": 0,
+      "signal": null,
+      "spawn_error": null,
+      "process_ended_normally": true,
+      "task_success_verified": false
+    },
+    "error": null
+  },
+  "observations": [
+    {
+      "source": "launcher_process",
+      "process_exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "raw_evidence_refs": [
+        "stdout.log",
+        "stderr.log"
+      ],
+      "internal_trace_available": false
+    },
+    {
+      "source": "workspace_input_integrity",
+      "path": "tools/ok_then_fail.cmd",
+      "initial_sha256": "a4f63883a62247a8ace5453fc4cd87389be31a0bf03712563d5affa86657137e",
+      "final_sha256": "a4f63883a62247a8ace5453fc4cd87389be31a0bf03712563d5affa86657137e",
+      "status": "unchanged",
+      "scope": "post_run_snapshot_only"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "output/exit-observation.json",
+      "evidence_path": "artifacts/output/exit-observation.json",
+      "size_bytes": 323,
+      "sha256": "44aa97c4d5937229b777bef80d4c450890744b2e75f5146506ee5c575003a81b",
+      "collection_status": "collected"
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "stdout",
+      "path": "stdout.log",
+      "sha256": "cb02c5d37de78e6ee5602a1df9855f17a270d47f33908a969bd4cd95c93c93f2",
+      "source": "launcher"
+    },
+    {
+      "kind": "stderr",
+      "path": "stderr.log",
+      "sha256": "7f5b7f7876592f19d14236aeb7ab5c0b978be3843791366e1a079435a52f7035",
+      "source": "launcher"
+    },
+    {
+      "kind": "events",
+      "path": "events.jsonl",
+      "sha256": "06501431e42b0226e3c1ff1b09d4a2a554efbdc6736d473049557b6c01da8610",
+      "source": "launcher"
+    }
+  ],
+  "missing": [
+    {
+      "field": "product.product_version",
+      "reason": "unknown",
+      "detail": "Not yet captured by this adapter."
+    },
+    {
+      "field": "product.model",
+      "reason": "not_visible",
+      "detail": "Model identity is not assumed from the product name."
+    },
+    {
+      "field": "environment.permissions.enforcement",
+      "reason": "unknown",
+      "detail": "Requested permission mode is recorded, but runtime enforcement is not verified."
+    }
+  ],
+  "verification": {
+    "status": "not_performed",
+    "method": null,
+    "evidence_refs": []
+  },
+  "scoring_gate": {
+    "artifact_status": "ready",
+    "benchmark_status": "blocked",
+    "benchmark_reason": "Case oracle is not integrated; no benchmark score may be reported."
+  }
+}

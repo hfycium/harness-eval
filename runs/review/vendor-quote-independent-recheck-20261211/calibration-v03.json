@@ -1,0 +1,38 @@
+﻿{
+  "status": "passed",
+  "synthetic_cases": {
+    "minimum_valid": {
+      "minimum_capacity": "passed",
+      "exact_capacity": "failed"
+    },
+    "minimum_reordered": {
+      "minimum_capacity": "passed",
+      "exact_capacity": "failed"
+    },
+    "exact_valid": {
+      "minimum_capacity": "failed",
+      "exact_capacity": "passed"
+    },
+    "duplicate": {
+      "minimum_capacity": "failed",
+      "exact_capacity": "failed"
+    },
+    "datacore_extra": {
+      "minimum_capacity": "failed",
+      "exact_capacity": "failed"
+    },
+    "wrong_price": {
+      "minimum_capacity": "failed",
+      "exact_capacity": "failed"
+    },
+    "empty": {
+      "minimum_capacity": "failed",
+      "exact_capacity": "failed"
+    },
+    "extra_column": {
+      "minimum_capacity": "failed",
+      "exact_capacity": "failed"
+    },
+    "missing_artifact": "blocked"
+  }
+}

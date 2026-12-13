@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "product-input staging only; not an execution allowlist",
+  "case_id": "theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0",
+  "harness_proposal": "codex-container",
+  "task_version": "synthetic-local-0.1.0",
+  "product_visible_files": [
+    {
+      "path": "prompt.md",
+      "bytes": 1064,
+      "sha256": "ed1dbf70aa3739bdfa53f7d07fbc794f4d033e9dba67dcad5c239da0f92c9baf"
+    },
+    {
+      "path": "inputs/financial_categories.csv",
+      "bytes": 146,
+      "sha256": "b4d92b4ba7a70331d5480e52f004a8a8fd84465132c7f126eb5ee3c9f5b85117"
+    },
+    {
+      "path": "inputs/financial_details.csv",
+      "bytes": 513,
+      "sha256": "5d08c2033154c2133569f324f2b1c9c18caf78ced0c59a1fb5ad8a80ad763c4a"
+    }
+  ],
+  "expected_artifacts": ["outputs/financial_report.db"],
+  "scoring": {
+    "revision": "synthetic-local-scorer-0.1.0",
+    "sha256": "52f39961a330aa585aee94e8e22e3140d93d8f34b79c83413312ceae0aed7cae",
+    "product_visible": false
+  },
+  "execution_authorized": false,
+  "current_allowlist_decision": "empty_allowlist"
+}

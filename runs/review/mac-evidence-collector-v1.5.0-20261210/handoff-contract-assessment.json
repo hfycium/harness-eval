@@ -1,0 +1,17 @@
+﻿{
+  "schema": "handoff-contract-assessment/1",
+  "collector": "build-run-evidence-record 1.5.0",
+  "source_form": ["sanitized Markdown manual run records", "case file manifest.json for input packages"],
+  "native_runner_contract_present": false,
+  "missing_fields": ["native run.json", "native trace.json", "native case.json for synthetic handoff", "native Runner run_id", "events.jsonl or equivalent raw event stream", "native score JSON before evaluation-side scoring", "Yuanbao yuanbao-web-events.json observations"],
+  "conversion": {
+    "implemented": true,
+    "script": "convert-manual-doubao-handoff.mjs",
+    "preserves_original_session_id": true,
+    "run_id": "manual-handoff-<product>-session-<session_id>",
+    "run_id_is_native": false,
+    "source_run_id": null,
+    "unknowns_preserved": true
+  },
+  "limitations": ["Collector output for converted manual runs is scoped to the derived evaluation-side correlation key.", "No complete internal trace or token usage is reconstructed from GUI summaries.", "Doubao 12:37 artifact not copied from original DoubaoWork path; SHA is only reported in sanitized handoff.", "WorkBuddy output anomaly has no confirmed run/session association."]
+}

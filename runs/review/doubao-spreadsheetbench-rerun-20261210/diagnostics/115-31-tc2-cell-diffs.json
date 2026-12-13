@@ -1,0 +1,80 @@
+﻿{
+    "record_version":  "0.1",
+    "kind":  "diagnostic_not_official_score",
+    "case_id":  "spreadsheetbench-115-31-tc2",
+    "dataset_task_id":  "115-31",
+    "test_case_index":  2,
+    "run_id":  "doubao-manual-20261210-1110-115-31-tc2",
+    "answer_position":  "\u0027CS\u0027!B1:B8,\u0027S\u0027!B1:B8",
+    "answer":  {
+                   "sha256":  "251c6af59b7aa9c644206da76a14f92c4221b10feb69492920eab57ccc56f169"
+               },
+    "output":  {
+                   "path":  "runs\\review\\doubao-spreadsheetbench-rerun-20261210\\115-31\\tc2\\115-31_2_output.xlsx",
+                   "sha256":  "d89a9ca1f251fac67415d87a0c758428e2e785976a529835fa7e3e8f6a29af45",
+                   "sha256_equals_input":  false
+               },
+    "evaluator":  {
+                      "sha256":  "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+                      "note":  "official comparator module was imported and used for every comparison below"
+                  },
+    "input":  {
+                  "sha256":  "68fe6d296591100c1bccd48c1c54fd6c67182f3c61669595780e3ed6e5c6687a"
+              },
+    "official_decision":  {
+                              "passed":  false,
+                              "detail":  "",
+                              "note":  "compare_workbooks() drops the per-range message; detail is normally empty"
+                          },
+    "artifact_present":  true,
+    "sections":  [
+                     {
+                         "sheet":  "CS",
+                         "range":  "B1:B8",
+                         "official_range_pass":  true,
+                         "official_message":  "",
+                         "mismatch_count":  0,
+                         "mismatches":  [
+
+                                        ]
+                     },
+                     {
+                         "sheet":  "S",
+                         "range":  "B1:B8",
+                         "official_range_pass":  false,
+                         "official_message":  "Value difference at cell B1: ws_gt has code,                    ws_proc has Names",
+                         "mismatch_count":  1,
+                         "mismatches":  [
+                                            {
+                                                "cell":  "B1",
+                                                "answer_value":  "\u0027code\u0027",
+                                                "product_value":  "\u0027Names\u0027",
+                                                "answer_type":  "str",
+                                                "product_type":  "str"
+                                            }
+                                        ]
+                     }
+                 ],
+    "summary":  {
+                    "cells_checked":  16,
+                    "mismatched_cells":  1,
+                    "formula_without_cached_value":  0,
+                    "verdict":  "answer_values_differ"
+                },
+    "sheets":  {
+                   "answer":  [
+                                  "CS",
+                                  "S"
+                              ],
+                   "product":  [
+                                   "CS",
+                                   "S"
+                               ],
+                   "missing_in_product":  [
+
+                                          ],
+                   "extra_in_product":  [
+
+                                        ]
+               }
+}

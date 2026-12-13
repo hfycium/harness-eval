@@ -1,0 +1,29 @@
+Cell values in the specified range are identical.
+{
+  "record_version": "0.2",
+  "scored_at": "2026-12-10T03:57:57.059356+00:00",
+  "case_id": "spreadsheetbench-160-6-tc1",
+  "dataset_task_id": "160-6",
+  "test_case_index": 1,
+  "harness_id": "doubao-desktop-manual",
+  "run_id": "doubao-manual-20261210-1120-160-6-tc1",
+  "scope": "single_test_case_result",
+  "status": "passed",
+  "reason": "official_single_case_comparison",
+  "benchmark_score": null,
+  "score_explanation": "One official task instance was compared; task-level soft/hard scores require all three instances.",
+  "evaluator": {
+    "revision": "sha256:772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+    "path": "F:\\��ѧ\\������\\Harness����-����\\public\\spreadsheetbench\\evaluation\\evaluation.py",
+    "sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8"
+  },
+  "answer": {
+    "path": "runs\\isolated\\spreadsheetbench-openai-workstation-prep-20261208\\candidate-audit\\eval-side\\answers\\160-6\\tc1\\answer.xlsx",
+    "sha256": "66339913ba87064b812d13468b0cf4e2cc19aa78b88bc9a80647daeb91638659"
+  },
+  "output": {
+    "path": "runs\\review\\doubao-spreadsheetbench-rerun-20261210\\160-6\\tc1\\160-6_1_output.xlsx",
+    "sha256": "11a3c7e7e667c5bfdf2ea9a77fdd3e5af5fa0e988c34892c33d3887199f765a9"
+  },
+  "detail": ""
+}

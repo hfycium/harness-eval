@@ -1,0 +1,49 @@
+{
+  "task_id": "581-46",
+  "answer_position": "'destination'!A1:DQ8",
+  "instruction_type": "Sheet-Level Manipulation",
+  "prompt": "I have an Excel workbook containing multiple sheets with randomly named sheets. Each sheet has the same format but different data. I need to transpose specific cells from every 22 rows (or a variable number of rows) across multiple sheets into a single sheet, placing them into multiple columns. Additionally, the data includes merged cells which I want to retain during the transposition. The cells to be transposed include C3, C4, C5, C7, C8, C11, C12, E9, E11, E12, C15, and C21 from a sheet named 'lap-1', and similarly positioned cells from other sheets with a 22-row interval. This pattern repeats for other sheets. How can I transpose this data into another sheet named 'destination' or another sheet with a different name? For clarity, I have highlighted these cells. An attached file contains the necessary details.",
+  "decision": "exclude",
+  "reason": "Prompt does not specify the output mapping of repeated 22-row blocks into destination or how merged ranges are to be preserved. The answer expands destination to 8x121 with two populated row groups (2-4 and 6-8) and no destination merges; source pages have extensive merged ranges. The missing output contract cannot be safely inferred.",
+  "calibration_note": "Official answer self-comparison passed and original-input noop failed in the fixed-version broad screen for all three instances. Single-cell mutation intentionally not run after semantic exclusion, per review instruction.",
+  "instance_evidence": [
+    {
+      "input": "1_581-46_input.xlsx",
+      "answer": "1_581-46_answer.xlsx",
+      "noop_pass": false,
+      "input_sha256": "3ae8f4993ec6c4083f46093b209e8bb369e1de058422480c77fa8621eb377300",
+      "answer_sha256": "b145e9abdd700fe247730747fe7d6a254db7f71dd0400b636ecdae6de9b449b8",
+      "answer_formula_count": 0
+    },
+    {
+      "input": "2_581-46_input.xlsx",
+      "answer": "2_581-46_answer.xlsx",
+      "noop_pass": false,
+      "input_sha256": "96b82c257834191d3cf7177745913394b9b3c6af17f279c87e448be749966f82",
+      "answer_sha256": "4c6b6ce5e79555288ef7ecd410871f00ceb3bb475a2f98e8131999dfaf8cd336",
+      "answer_formula_count": 0
+    },
+    {
+      "input": "3_581-46_input.xlsx",
+      "answer": "3_581-46_answer.xlsx",
+      "noop_pass": false,
+      "input_sha256": "9fbad8bce426bc86c1fd3c7992be6d58bc4a8bb12f4090888ef8a1b5c408a30b",
+      "answer_sha256": "9513e1e8e40f79a242889982bd5be3c81c0e0b53b90f910f42bda2fdcd3c0948",
+      "answer_formula_count": 0
+    }
+  ],
+  "observed_workbook_structure": {
+    "source_sheets": [
+      "lap-1",
+      "lap-2",
+      "lap-9"
+    ],
+    "source_dimensions_each": "439 rows x 5 columns",
+    "source_merged_ranges_each": 700,
+    "input_destination": "6x26",
+    "answer_destination": "8x121",
+    "destination_merged_ranges_in_answer": 0,
+    "observed_output_populated_groups": "destination rows 2-4 and 6-8"
+  },
+  "semantic_review": "The listed cells occur at 22-row intervals and the selected values are present in source sheets. However the prompt does not anchor which repeated blocks map to which destination row/column group. ?Retain merged cells? can mean preserve source-sheet merges or reproduce merges in destination; official answer only leaves source sheets and their merges while destination has no merged ranges. Not reliable enough for cross-product comparison."
+}

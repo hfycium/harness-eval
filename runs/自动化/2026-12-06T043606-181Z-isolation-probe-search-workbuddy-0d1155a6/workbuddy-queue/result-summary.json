@@ -1,0 +1,14 @@
+{
+  "run_id": "2026-12-06T043606-181Z-isolation-probe-search-workbuddy-0d1155a6",
+  "case_id": "isolation-probe-search",
+  "status": "submitted",
+  "artifacts_observed_by_connector": [
+    {
+      "path": "outputs/network-probe.json",
+      "size_bytes": 434,
+      "sha256": "8d65da166f5a1aec4d10260c5941fccd07689417a32c391c23e5804f5f1c1c2c",
+      "observation": "connector_process_filesystem_stat"
+    }
+  ],
+  "independent_task_verification": "pending"
+}

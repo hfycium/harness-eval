@@ -1,0 +1,215 @@
+{
+  "checked_at": "2026-12-12T18:30:23.867Z",
+  "file_count": 26,
+  "all_match": true,
+  "checks": [
+    {
+      "task_id": "2026-12-12T180437-068Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-dsh-container-cdafacad",
+      "remote_path": "runs/自动化/2026-12-12T180437-068Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-dsh-container-cdafacad/run.json",
+      "local_path": "runs/自动化/2026-12-12T180437-068Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-dsh-container-cdafacad/run.json",
+      "remote_sha256": "928446fae427eec4b66ec33b9b11c0d55732bf766668f657d4c3b93807f8d769",
+      "local_sha256": "928446fae427eec4b66ec33b9b11c0d55732bf766668f657d4c3b93807f8d769",
+      "match": true
+    },
+    {
+      "task_id": "2026-12-12T180437-068Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-dsh-container-cdafacad",
+      "remote_path": "runs/自动化/2026-12-12T180437-068Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-dsh-container-cdafacad/trace.json",
+      "local_path": "runs/自动化/2026-12-12T180437-068Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-dsh-container-cdafacad/trace.json",
+      "remote_sha256": "ee8acc44a1bf7fadc8c86779e0502c0c95be9c322f3216c041f60b7a28ac68aa",
+      "local_sha256": "ee8acc44a1bf7fadc8c86779e0502c0c95be9c322f3216c041f60b7a28ac68aa",
+      "match": true
+    },
+    {
+      "task_id": "2026-12-12T180437-068Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-dsh-container-cdafacad",
+      "remote_path": "runs/自动化/2026-12-12T180437-068Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-dsh-container-cdafacad/events.jsonl",
+      "local_path": "runs/自动化/2026-12-12T180437-068Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-dsh-container-cdafacad/events.jsonl",
+      "remote_sha256": "a740eca960952ca4e628cd25a1dbb39def6a82f5a509e86e924508342faa74db",
+      "local_sha256": "a740eca960952ca4e628cd25a1dbb39def6a82f5a509e86e924508342faa74db",
+      "match": true
+    },
+    {
+      "task_id": "2026-12-12T180437-068Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-dsh-container-cdafacad",
+      "remote_path": "runs/自动化/2026-12-12T180437-068Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-dsh-container-cdafacad/artifacts/outputs/financial_report.db",
+      "local_path": "runs/自动化/2026-12-12T180437-068Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-dsh-container-cdafacad/artifacts/outputs/financial_report.db",
+      "remote_sha256": "94ef9365e5cbe8335a069c532ab634f4fc2ded7f524642b3844401e110476a53",
+      "local_sha256": "94ef9365e5cbe8335a069c532ab634f4fc2ded7f524642b3844401e110476a53",
+      "match": true
+    },
+    {
+      "task_id": "2026-12-12T180437-068Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-dsh-container-cdafacad",
+      "remote_path": "runs/自动化/2026-12-12T180437-068Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-dsh-container-cdafacad/workspace/outputs/financial_report.db",
+      "local_path": "runs/自动化/2026-12-12T180437-068Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-dsh-container-cdafacad/workspace/outputs/financial_report.db",
+      "remote_sha256": "94ef9365e5cbe8335a069c532ab634f4fc2ded7f524642b3844401e110476a53",
+      "local_sha256": "94ef9365e5cbe8335a069c532ab634f4fc2ded7f524642b3844401e110476a53",
+      "match": true
+    },
+    {
+      "task_id": "2026-12-12T180437-068Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-dsh-container-cdafacad",
+      "remote_path": "runs/isolated/dsh-container-2026-12-12T180423-048Z/run.json",
+      "local_path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/preflights/dsh-container-2026-12-12T180423-048Z/run.json",
+      "remote_sha256": "1cab7f83fb143001f839a86ad35c20efbe6150278e8ecc2c92ac62bb4f7330b5",
+      "local_sha256": "1cab7f83fb143001f839a86ad35c20efbe6150278e8ecc2c92ac62bb4f7330b5",
+      "match": true
+    },
+    {
+      "task_id": "2026-12-12T180437-068Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-dsh-container-cdafacad",
+      "remote_path": "runs/isolated/dsh-container-2026-12-12T180423-048Z/trace.json",
+      "local_path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/preflights/dsh-container-2026-12-12T180423-048Z/trace.json",
+      "remote_sha256": "60a6a952052fc807956613e7546e37407e57298016ee152a410f127b85cf1ad6",
+      "local_sha256": "60a6a952052fc807956613e7546e37407e57298016ee152a410f127b85cf1ad6",
+      "match": true
+    },
+    {
+      "task_id": "2026-12-12T180437-068Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-dsh-container-cdafacad",
+      "remote_path": "runs/isolated/dsh-container-2026-12-12T180423-048Z/events.jsonl",
+      "local_path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/preflights/dsh-container-2026-12-12T180423-048Z/events.jsonl",
+      "remote_sha256": "d0bcf3c2d57fd54aca36fb0e39ea3c80a5c1114cc9c872dcd5dfa385fb4e85cd",
+      "local_sha256": "d0bcf3c2d57fd54aca36fb0e39ea3c80a5c1114cc9c872dcd5dfa385fb4e85cd",
+      "match": true
+    },
+    {
+      "task_id": "2026-12-12T181131-563Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-0f162d3e",
+      "remote_path": "runs/自动化/2026-12-12T181131-563Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-0f162d3e/run.json",
+      "local_path": "runs/自动化/2026-12-12T181131-563Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-0f162d3e/run.json",
+      "remote_sha256": "feb9ff500c1b39c896ee5465729973b7869f7e2b9b7a42d28435d6d32215ddd4",
+      "local_sha256": "feb9ff500c1b39c896ee5465729973b7869f7e2b9b7a42d28435d6d32215ddd4",
+      "match": true
+    },
+    {
+      "task_id": "2026-12-12T181131-563Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-0f162d3e",
+      "remote_path": "runs/自动化/2026-12-12T181131-563Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-0f162d3e/trace.json",
+      "local_path": "runs/自动化/2026-12-12T181131-563Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-0f162d3e/trace.json",
+      "remote_sha256": "5d9dab406555553e6b02d2c265559ed1742b8b176c99ac96dffc7f59b84a9a14",
+      "local_sha256": "5d9dab406555553e6b02d2c265559ed1742b8b176c99ac96dffc7f59b84a9a14",
+      "match": true
+    },
+    {
+      "task_id": "2026-12-12T181131-563Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-0f162d3e",
+      "remote_path": "runs/自动化/2026-12-12T181131-563Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-0f162d3e/events.jsonl",
+      "local_path": "runs/自动化/2026-12-12T181131-563Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-0f162d3e/events.jsonl",
+      "remote_sha256": "01fe6d3d0d3e0eebe76e38ba924c1673708aa4b46f91a2057911d423a866dccf",
+      "local_sha256": "01fe6d3d0d3e0eebe76e38ba924c1673708aa4b46f91a2057911d423a866dccf",
+      "match": true
+    },
+    {
+      "task_id": "2026-12-12T181131-563Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-0f162d3e",
+      "remote_path": "runs/自动化/2026-12-12T181131-563Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-0f162d3e/artifacts/outputs/Seed Area Estimates.xlsx",
+      "local_path": "runs/自动化/2026-12-12T181131-563Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-0f162d3e/artifacts/outputs/Seed Area Estimates.xlsx",
+      "remote_sha256": "650deb03b851168b3fab83f80d790ec5cefddfab0fac93cb646b55cb0b6b54a7",
+      "local_sha256": "650deb03b851168b3fab83f80d790ec5cefddfab0fac93cb646b55cb0b6b54a7",
+      "match": true
+    },
+    {
+      "task_id": "2026-12-12T181131-563Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-0f162d3e",
+      "remote_path": "runs/自动化/2026-12-12T181131-563Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-0f162d3e/artifacts/outputs/link.txt",
+      "local_path": "runs/自动化/2026-12-12T181131-563Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-0f162d3e/artifacts/outputs/link.txt",
+      "remote_sha256": "aa9a0425baba457f2307bf0a5a560791f1b5f46d5446ce77a6a56f6f705ffb92",
+      "local_sha256": "aa9a0425baba457f2307bf0a5a560791f1b5f46d5446ce77a6a56f6f705ffb92",
+      "match": true
+    },
+    {
+      "task_id": "2026-12-12T181131-563Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-0f162d3e",
+      "remote_path": "runs/自动化/2026-12-12T181131-563Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-0f162d3e/workspace/outputs/Seed Area Estimates.xlsx",
+      "local_path": "runs/自动化/2026-12-12T181131-563Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-0f162d3e/workspace/outputs/Seed Area Estimates.xlsx",
+      "remote_sha256": "650deb03b851168b3fab83f80d790ec5cefddfab0fac93cb646b55cb0b6b54a7",
+      "local_sha256": "650deb03b851168b3fab83f80d790ec5cefddfab0fac93cb646b55cb0b6b54a7",
+      "match": true
+    },
+    {
+      "task_id": "2026-12-12T181131-563Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-0f162d3e",
+      "remote_path": "runs/自动化/2026-12-12T181131-563Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-0f162d3e/workspace/outputs/link.txt",
+      "local_path": "runs/自动化/2026-12-12T181131-563Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-0f162d3e/workspace/outputs/link.txt",
+      "remote_sha256": "aa9a0425baba457f2307bf0a5a560791f1b5f46d5446ce77a6a56f6f705ffb92",
+      "local_sha256": "aa9a0425baba457f2307bf0a5a560791f1b5f46d5446ce77a6a56f6f705ffb92",
+      "match": true
+    },
+    {
+      "task_id": "2026-12-12T181131-563Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-0f162d3e",
+      "remote_path": "runs/isolated/dsh-container-2026-12-12T181114-525Z/run.json",
+      "local_path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/preflights/dsh-container-2026-12-12T181114-525Z/run.json",
+      "remote_sha256": "e855ea02be6cd680a175206163d86e7ff2ada8a0cb8d5ef94a1ce25603a0e440",
+      "local_sha256": "e855ea02be6cd680a175206163d86e7ff2ada8a0cb8d5ef94a1ce25603a0e440",
+      "match": true
+    },
+    {
+      "task_id": "2026-12-12T181131-563Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-0f162d3e",
+      "remote_path": "runs/isolated/dsh-container-2026-12-12T181114-525Z/trace.json",
+      "local_path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/preflights/dsh-container-2026-12-12T181114-525Z/trace.json",
+      "remote_sha256": "e104d9c3b6367b8afaeab25c5ab34c40dce366d3b9380c2c77a1358653d871ac",
+      "local_sha256": "e104d9c3b6367b8afaeab25c5ab34c40dce366d3b9380c2c77a1358653d871ac",
+      "match": true
+    },
+    {
+      "task_id": "2026-12-12T181131-563Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-0f162d3e",
+      "remote_path": "runs/isolated/dsh-container-2026-12-12T181114-525Z/events.jsonl",
+      "local_path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/preflights/dsh-container-2026-12-12T181114-525Z/events.jsonl",
+      "remote_sha256": "9f5b21ab845283b387d65a4ee1c7d5f1633fdf5bb12ff6af3a23ce178a5c3475",
+      "local_sha256": "9f5b21ab845283b387d65a4ee1c7d5f1633fdf5bb12ff6af3a23ce178a5c3475",
+      "match": true
+    },
+    {
+      "task_id": "2026-12-12T181406-775Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-dsh-container-0189fc09",
+      "remote_path": "runs/自动化/2026-12-12T181406-775Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-dsh-container-0189fc09/run.json",
+      "local_path": "runs/自动化/2026-12-12T181406-775Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-dsh-container-0189fc09/run.json",
+      "remote_sha256": "334a8fb077dac6f76a3ad8dbf741259572df17030ad278142c44f41413fe43fd",
+      "local_sha256": "334a8fb077dac6f76a3ad8dbf741259572df17030ad278142c44f41413fe43fd",
+      "match": true
+    },
+    {
+      "task_id": "2026-12-12T181406-775Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-dsh-container-0189fc09",
+      "remote_path": "runs/自动化/2026-12-12T181406-775Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-dsh-container-0189fc09/trace.json",
+      "local_path": "runs/自动化/2026-12-12T181406-775Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-dsh-container-0189fc09/trace.json",
+      "remote_sha256": "431f3364e0a15bb5c08910dfa727f7779334ee7aea521a656f20230bc699a30b",
+      "local_sha256": "431f3364e0a15bb5c08910dfa727f7779334ee7aea521a656f20230bc699a30b",
+      "match": true
+    },
+    {
+      "task_id": "2026-12-12T181406-775Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-dsh-container-0189fc09",
+      "remote_path": "runs/自动化/2026-12-12T181406-775Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-dsh-container-0189fc09/events.jsonl",
+      "local_path": "runs/自动化/2026-12-12T181406-775Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-dsh-container-0189fc09/events.jsonl",
+      "remote_sha256": "67dec3df5556bf773d8f62a91661a33dc7e7e8d13364fe2614212bfd439d94d4",
+      "local_sha256": "67dec3df5556bf773d8f62a91661a33dc7e7e8d13364fe2614212bfd439d94d4",
+      "match": true
+    },
+    {
+      "task_id": "2026-12-12T181406-775Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-dsh-container-0189fc09",
+      "remote_path": "runs/自动化/2026-12-12T181406-775Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-dsh-container-0189fc09/artifacts/outputs/meeting_feedback.xlsx",
+      "local_path": "runs/自动化/2026-12-12T181406-775Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-dsh-container-0189fc09/artifacts/outputs/meeting_feedback.xlsx",
+      "remote_sha256": "7a1d1d5f8ecf83edc91a8973904838a99cbcb18290b2d9e9934f5a5cb641a974",
+      "local_sha256": "7a1d1d5f8ecf83edc91a8973904838a99cbcb18290b2d9e9934f5a5cb641a974",
+      "match": true
+    },
+    {
+      "task_id": "2026-12-12T181406-775Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-dsh-container-0189fc09",
+      "remote_path": "runs/自动化/2026-12-12T181406-775Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-dsh-container-0189fc09/workspace/outputs/meeting_feedback.xlsx",
+      "local_path": "runs/自动化/2026-12-12T181406-775Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-dsh-container-0189fc09/workspace/outputs/meeting_feedback.xlsx",
+      "remote_sha256": "7a1d1d5f8ecf83edc91a8973904838a99cbcb18290b2d9e9934f5a5cb641a974",
+      "local_sha256": "7a1d1d5f8ecf83edc91a8973904838a99cbcb18290b2d9e9934f5a5cb641a974",
+      "match": true
+    },
+    {
+      "task_id": "2026-12-12T181406-775Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-dsh-container-0189fc09",
+      "remote_path": "runs/isolated/dsh-container-2026-12-12T181350-411Z/run.json",
+      "local_path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/preflights/dsh-container-2026-12-12T181350-411Z/run.json",
+      "remote_sha256": "9541b984fb5fc1ec9059ce15524cf21fd7a89a27be6e186e071aeb205ee155c1",
+      "local_sha256": "9541b984fb5fc1ec9059ce15524cf21fd7a89a27be6e186e071aeb205ee155c1",
+      "match": true
+    },
+    {
+      "task_id": "2026-12-12T181406-775Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-dsh-container-0189fc09",
+      "remote_path": "runs/isolated/dsh-container-2026-12-12T181350-411Z/trace.json",
+      "local_path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/preflights/dsh-container-2026-12-12T181350-411Z/trace.json",
+      "remote_sha256": "fc9dd31da41084839a9fea593628da31687bc9ae2f3ce9f6cde59e8bfcabb9cf",
+      "local_sha256": "fc9dd31da41084839a9fea593628da31687bc9ae2f3ce9f6cde59e8bfcabb9cf",
+      "match": true
+    },
+    {
+      "task_id": "2026-12-12T181406-775Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-dsh-container-0189fc09",
+      "remote_path": "runs/isolated/dsh-container-2026-12-12T181350-411Z/events.jsonl",
+      "local_path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/preflights/dsh-container-2026-12-12T181350-411Z/events.jsonl",
+      "remote_sha256": "5671a230dba0825f759b06b2f474700e29f449f77d4f2a3f8a69b307e735d76c",
+      "local_sha256": "5671a230dba0825f759b06b2f474700e29f449f77d4f2a3f8a69b307e735d76c",
+      "match": true
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+{"sequence":1,"timestamp":"2026-12-06T04:38:32.238Z","phase":"prepare","actor":"launcher","event":"run_created","result":"ok","details":{"run_id":"2026-12-06T043832-201Z-isolation-probe-search-workbuddy-4466271a"}}
+{"sequence":2,"timestamp":"2026-12-06T04:38:32.240Z","phase":"preflight","actor":"launcher","event":"execution_blocked","result":"not_admitted","details":{"code":"adapter_not_admitted","message":"Same-task comparison requires network search verified blocked; current state is \"verified_open\".","phase":"preflight"}}

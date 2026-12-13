@@ -1,0 +1,21 @@
+{
+  "config_version": "1.0.0",
+  "collector": {
+    "name": "build-run-evidence-record",
+    "version": "1.5.0",
+    "schema_version": "1.0.0",
+    "entrypoint": "automation开发/runner/build-run-evidence-record.mjs",
+    "sha256": "2745420326b062dbd2d9077b70c3f9f0091f21cfdac0d188a7728a242ae82576"
+  },
+  "supported_product_ids": ["codex", "dsh", "workbuddy", "doubao-work", "yuanbao-web"],
+  "input_contract": ["run.json", "trace.json", "case.json", "run-referenced JSONL evidence", "allowlisted yuanbao-web-events.json observations"],
+  "score_contract": "score JSON is linked only by verified run_id, case_id, instance index and output SHA-256; mismatch keeps raw status but sets trusted=false",
+  "event_policy": "index event metadata/line hashes; pair recognized call/result IDs; report duplicates/orphans; reference visible final lines; preserve raw usage rows; aggregation=none",
+  "source_policy": "read-only source archives; each parse writes to a new output directory",
+  "limitations": [
+    "No live Mac client source configured or validated",
+    "No full internal product trace is inferred from GUI or connector receipt",
+    "Usage values are not aggregated across steps or requests",
+    "Tool argument/result bodies and Yuanbao visible response blocks are not copied into derived records"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "on_failure": "continue",
+  "jobs": [
+    {
+      "case": "cases/public/theagentcompany-sde-install-go-windows-local/case.json",
+      "harness": "workbuddy",
+      "config": "automation开发/configs/workbuddy-scheduled.local.json",
+      "timeout": 900
+    },
+    {
+      "case": "cases/public/theagentcompany-sde-install-openjdk-windows-local/case.json",
+      "harness": "workbuddy",
+      "config": "automation开发/configs/workbuddy-scheduled.local.json",
+      "timeout": 900
+    }
+  ]
+}

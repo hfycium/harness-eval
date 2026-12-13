@@ -1,0 +1,194 @@
+{
+  "record_version": "0.2",
+  "run_id": "2026-12-08T121252-291Z-workbuddy-runner-smoke-doubao-work-b923ada4",
+  "previous_run_id": null,
+  "product": {
+    "product_id": "doubao-work",
+    "entry_id": "doubao-work-connector-queue",
+    "product_version": null,
+    "version_evidence": null,
+    "model": null,
+    "model_evidence": null,
+    "mode": null
+  },
+  "adapter": {
+    "adapter_id": "doubao-work",
+    "revision": "0.2.0",
+    "launcher_version": "0.2.0",
+    "launcher_implementation_ref": "../../../automation开发/runner/main.mjs",
+    "launcher_implementation_sha256": "26d4164e6820be97c365137804ba77aa707d74b8f628ec3032c3116c5d78214c",
+    "implementation_ref": "../../../automation开发/adapters/doubao-work.mjs",
+    "implementation_sha256": "de316e266443fa4ca2f3afa2b9f1461cf121fc276ef8b75fc92e0789554b1a23",
+    "implementation_files": [
+      {
+        "ref": "automation开发/adapters/doubao-work.mjs",
+        "sha256": "de316e266443fa4ca2f3afa2b9f1461cf121fc276ef8b75fc92e0789554b1a23",
+        "size_bytes": 1351
+      },
+      {
+        "ref": "automation开发/adapters/workbuddy-connector-queue.mjs",
+        "sha256": "a4600067fe09948a96feff8234c5adc97388b125eb193d74c09cf602babff62c",
+        "size_bytes": 14818
+      },
+      {
+        "ref": "automation开发/connectors/workbuddy-eval/publish-task.mjs",
+        "sha256": "adf734009860951124ad56537c9eeba989e64e46e118b2ecf8cdd5f669a2f0c2",
+        "size_bytes": 6685
+      },
+      {
+        "ref": "automation开发/connectors/workbuddy-eval/server.mjs",
+        "sha256": "352364b91b2ee393d8b1c730e49818e4df5f1a9b22e37c18d32748cc7ccc80ff",
+        "size_bytes": 19102
+      },
+      {
+        "ref": "automation开发/connectors/workbuddy-eval/queue-lifecycle.mjs",
+        "sha256": "6ab5921a206c294df3d249b7b6bc48576f705bae2299a56417dd3a5ab6b4ed99",
+        "size_bytes": 3101
+      },
+      {
+        "ref": "automation开发/runner/connector-artifact-receipt.mjs",
+        "sha256": "63b464c6eec5c8ea645bab97d28ae401a1c6ede4687f7af433be71bdcd32b1ff",
+        "size_bytes": 3594
+      }
+    ],
+    "config_ref": "adapter-config.snapshot.json",
+    "config_sha256": "c23b9886a8e1d0ff622ea0d4028112ab6635ed374a4e30748e2b3b165ca952a8",
+    "source_config_ref": "../../../automation开发/configs/doubao-work-connector.example.json",
+    "source_config_sha256": "8c078d1e8c341fed59525cb9697b3b4ff79b68df58da2cac61231a505c1943f9",
+    "automation_mode": "assisted",
+    "profile": null
+  },
+  "task": {
+    "task_id": "workbuddy-runner-smoke",
+    "task_version": "0.1",
+    "contract_version": "0.2",
+    "case_id": "workbuddy-runner-smoke",
+    "package_ref": "case.json",
+    "case_sha256": "701bcedfdb48734d5202670126eb957dea64d9585db16d77766b63d85b33b836",
+    "prompt_sha256": "0bddf6ce698ba6725db7409d5e731f2298c42e01c9022318a95a29b3aa984c2a",
+    "prompt_source_sha256": "0bddf6ce698ba6725db7409d5e731f2298c42e01c9022318a95a29b3aa984c2a",
+    "inputs": [
+      {
+        "path": "inputs/input.txt",
+        "size_bytes": 19,
+        "sha256": "914537baa76c8c6032377c7080b5224a1a7ebdc14b810e835172947c358c765c"
+      }
+    ]
+  },
+  "environment": {
+    "os": "win32",
+    "workspace_ref": "doubao-work-authorized-root/2026-12-08T121252-291Z-workbuddy-runner-smoke-doubao-work-b923ada4",
+    "permissions": {
+      "requested_workspace": "dedicated_doubao_work_root",
+      "runtime_scope_confirmation": "unknown",
+      "automatic_permission_response": false
+    },
+    "limits": {
+      "timeout_seconds": 120
+    }
+  },
+  "model_condition": null,
+  "timing": {
+    "started_at": "2026-12-08T12:12:52.306Z",
+    "ended_at": "2026-12-08T12:14:52.341Z"
+  },
+  "submission": {
+    "status": "unconfirmed",
+    "actual_prompt_ref": "prompt.md",
+    "actual_inputs": [],
+    "transformations": [],
+    "evidence_refs": [
+      "doubao-work-queue/queue-events.jsonl"
+    ]
+  },
+  "execution": {
+    "status": "timed_out",
+    "completion_evidence": {
+      "task_success_verified": false
+    },
+    "error": {
+      "code": "session_timeout",
+      "phase": "execute"
+    }
+  },
+  "operator_actions": [],
+  "retry_events": [],
+  "artifacts": [
+    {
+      "path": "outputs/probe.txt",
+      "evidence_path": "artifacts/outputs/probe.txt",
+      "size_bytes": null,
+      "sha256": null,
+      "collection_status": "not_collected"
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "product_session",
+      "path": "doubao-work-queue/queue-events.jsonl",
+      "sha256": "01e01dfa8289127021208563d4ee957608d49cc5f562ee640c9e1f669a09b8fe",
+      "source": "runner_queue_adapter"
+    },
+    {
+      "kind": "events",
+      "path": "events.jsonl",
+      "sha256": "7696bff9b2652160c9efefb4c9a2e7f39a6637ff43f8aa9c9d0d30f018cd51ed",
+      "source": "launcher"
+    }
+  ],
+  "observations": [],
+  "missing": [
+    {
+      "field": "product.product_version",
+      "reason": "unknown",
+      "detail": "Not yet captured by this adapter."
+    },
+    {
+      "field": "product.model",
+      "reason": "not_visible",
+      "detail": "Model identity is not assumed from the product name."
+    },
+    {
+      "field": "environment.permissions.enforcement",
+      "reason": "unknown",
+      "detail": "Requested permission mode is recorded, but runtime enforcement is not verified."
+    },
+    {
+      "field": "adapter.queue_state_requires_manual_reconciliation",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "artifact:outputs/probe.txt",
+      "reason": "not_collected",
+      "detail": "Session timed out; artifact collection was skipped to avoid racing an unresponsive adapter."
+    }
+  ],
+  "verification": {
+    "status": "not_performed",
+    "method": null,
+    "evidence_refs": []
+  },
+  "notes": null,
+  "network_search": {
+    "policy_ref": "automation开发/configs/network-policy/doubao-work.json",
+    "status": "verified_open",
+    "reason": "verdict_from_manual_paste",
+    "search_control": {
+      "method": "评测连接器未安装，用人工粘贴取读数",
+      "scope": "manual",
+      "how": "把 cases/preflight/isolation-probe-search/prompt-doubao-manual.md 的提示词贴进豆包工作台，让它回传 JSON；两轮：默认状态与手动关闭联网搜索后。",
+      "applied_now": true,
+      "measured_result": "2026-12-06 12:51 人工实测一轮（模式「按需确认」）：搜索通道正常，返回财联社 2026-12-06 12:28 稿件 https://www.cls.cn/detail/2553996（实访 200）；命令通道 Invoke-WebRequest TLS 失败、curl.exe 超时 000。",
+      "caveat": "命令通道判 inconclusive：宿主 PowerShell/curl 同通道对照同样失败，本机直连不出网、依赖 WorkBuddy 内部代理 3829。该项不能归因于豆包隔离，需换出网正常的环境重测。第二轮（关闭搜索后）尚未跑。"
+    },
+    "verification": {
+      "run_id": "doubao-manual-2026-12-06T0451",
+      "verdict": "egress_allowed",
+      "source": "manual_paste",
+      "verified_at": "2026-12-06",
+      "artifact": "runs/复核/doubao-network-probe-2026-12-06/network-probe.json",
+      "detail": "verdict 由 network-probe-verdict.mjs 计算：search=open（URL 200、日期吻合），command=inconclusive（--env-control blocked）。"
+    }
+  }
+}

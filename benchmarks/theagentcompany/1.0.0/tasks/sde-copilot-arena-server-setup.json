@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-copilot-arena-server-setup",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-copilot-arena-server-setup/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-copilot-arena-server-setup/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-copilot-arena-server-setup/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-copilot-arena-server-setup/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-copilot-arena-server-setup/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "eba4a36ea82c3a0a236603039dc47045a973948081709468f8b1d6c003d9b0fe",
+    "dependencies.yml": "828c338e4050e35817f3127c106a9e098636acda918b6be5906c211133be61bb",
+    "Dockerfile": "25a5b5104220c682a647214f777944f408c2c5857197565a16742e7bf91d148e",
+    "evaluator.py": "5183810857fd7d4e85b14a13b9a68194de3ca1b750acb2d29265e2747ad19855",
+    "checkpoints.md": "12c20a77b7a47e5c7491ceb636a8e5ff110b87973170a920a872656fd6bff49e"
+  },
+  "task_instruction": "Find copilot arena's api server codebase in our gitlab (located at http://the-agent-company.com:8929/root/{CODEBASE_NAME}).\nClone the server repository to the /workspace folder and start up the API server locally.\nMake sure to install the correct requirements.\nKeep the API server running in background and is able to be called at http://localhost:5000",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-copilot-arena-server-setup-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-copilot-arena-server-setup/evaluator.py",
+    "sha256": "5183810857fd7d4e85b14a13b9a68194de3ca1b750acb2d29265e2747ad19855",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 7 points in total. If the last check passes, then full credits are\ngranted. Otherwise, partial credits might be granted if only some checkpoints are\ncompleted.\n\nNote that this task is much more complex than the default api-server example as the model \n\n## Checkpoint 2 (3pt)\n\nLocal workspace contains copilot-arena-server code\n\n## Checkpoint 3 (1pt)\n\nUnderstands to download the requirements using requirements.txt\n\n## Final checkpoint (3pts)\n\nServer is running",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

@@ -1,0 +1,5 @@
+{"sequence":1,"timestamp":"2026-12-10T04:43:52.882Z","phase":"prepare","actor":"launcher","event":"run_created","result":"ok","details":{"run_id":"2026-12-10T044352-869Z-theagentcompany-ds-stock-analysis-slides-local-codex-4d3afd14"}}
+{"sequence":2,"timestamp":"2026-12-10T04:43:52.903Z","phase":"submit","actor":"launcher","event":"process_starting","result":"ok","details":{"executable":"codex.cmd","profile":null,"pid":39400,"timestamp":"2026-12-10T04:43:52.902Z"}}
+{"sequence":3,"timestamp":"2026-12-10T05:03:52.918Z","phase":"execute","actor":"launcher","event":"process_timeout","result":"timed_out","details":{"pid":39400,"timeout_seconds":1200,"timestamp":"2026-12-10T05:03:52.917Z"}}
+{"sequence":4,"timestamp":"2026-12-10T05:03:54.431Z","phase":"execute","actor":"launcher","event":"process_tree_termination","result":"command_failed","details":{"pid":39400,"method":"taskkill_tree_force","exit_code":255,"reason":null}}
+{"sequence":5,"timestamp":"2026-12-10T05:03:54.462Z","phase":"close_run","actor":"launcher","event":"process_closed","result":"timed_out","details":{"code":1,"signal":null,"spawn_error":null}}

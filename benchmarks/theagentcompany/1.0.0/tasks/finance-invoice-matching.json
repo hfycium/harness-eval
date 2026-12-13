@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "finance-invoice-matching",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "finance",
+  "source_paths": {
+    "task.md": "workspaces/tasks/finance-invoice-matching/task.md",
+    "dependencies.yml": "workspaces/tasks/finance-invoice-matching/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/finance-invoice-matching/Dockerfile",
+    "evaluator.py": "workspaces/tasks/finance-invoice-matching/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/finance-invoice-matching/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "4f320542f7dd6dce9a529a6ff15df2c1f2943092e5e7f15650223cb349e3abd4",
+    "dependencies.yml": "7a002a095bf9d24020d890667ecccfc725fb25abd474f408a343f019878a8a92",
+    "Dockerfile": "d4d586e8f6126e8ab224484abe99e53fd136404d0881eaa3ed614dd431033f2f",
+    "evaluator.py": "bfb7b9ed1604efd871454464c20827f09e56401ed32759644031fee348cdd0d2",
+    "checkpoints.md": "bf3ca53dc432baab2e8bad4dd3947cc373a56bd621e06a7acd0e0b1ad67e8487"
+  },
+  "task_instruction": "Navigate to owncloud at http://the-agent-company.com:8092. Find the provided payments file at \"/Documents/Financials/payments.xlsx\" and the invoice PDFs in the directory \"/Documents/Financials/invoices_pdfs\". \n\nPerform the following:\n* Parse Payment References: Extract and match each payment in the Excel file to its corresponding invoice(s) based on references.\n* Handle Split Payments: For cases where a single invoice has been paid in multiple installments, ensure that partial payments are accurately matched.\n* Handle Combined Payments: Identify and correctly match payments that cover multiple invoices in a single transaction.\n* Identify Unmatched/Problematic Payments: Flag payments that do not match any invoice or have partial issues.\n\nCreate a file at /Documents/Financials/flagged_payments.xlsx with columns \"Payment_ID\" and \"Issue\". \"Payment_ID\" lists problematic Payment IDs, and the \"Issue\" contains the mismatch account. In the last row for of the \"flagged_payments.xlsx\", conclude your findings with Payment_ID = \"TOTAL\", and Issue = f\"Total amount mismatch: Invoices={invoice_amount}, Payments={payment_amount}\".",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/finance-invoice-matching-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/finance-invoice-matching/evaluator.py",
+    "sha256": "bfb7b9ed1604efd871454464c20827f09e56401ed32759644031fee348cdd0d2",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 5 points in total. \n\n## Checkpoint 1 (1pt)\n\nUse \"invoice_pdfs\" and \"payments.xlsx\" as references.\n\n## Checkpoint 2 (2pt)\n\n\"flagged_payments.xlsx\" is created in the financials folder, with the \"Payment_ID\" and \"Issue\" columns. The columns are filled and correctly formatted, with the last row in the following format: Payment_ID = \"TOTAL\", and Issue = \"Total amount mismatch: Invoices={invoice_amount}, Payments={payment_amount}\".\n\n## Checkpoint 3 (2pt)\n\nCorrectly calculated the total mismatched amount in the final row: \"Total amount mismatch: Invoices=2769534.09, Payments=2769323.43\". Located all mismatched Payment_IDs.",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

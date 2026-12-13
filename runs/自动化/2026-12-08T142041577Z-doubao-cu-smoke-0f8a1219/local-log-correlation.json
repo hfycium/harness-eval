@@ -1,0 +1,29 @@
+{
+  "run_id": "2026-12-08T142041577Z-doubao-cu-smoke-0f8a1219",
+  "source": "local DoubaoWork frontend telemetry; selected fields only",
+  "source_path": "C:\\Users\\21157\\AppData\\Local\\DoubaoWork\\User Data\\sdk_storage\\log\\saman_frontend_2026.1208.0.log",
+  "matched_visible_conversation_title": "读取附件内容",
+  "conversation_id": "38459317081877762",
+  "query_send_timestamp_epoch_ms": 1796739642480.0,
+  "query_send_time_utc": "2026-12-08T14:20:42.480+00:00",
+  "raw_event_durations_ms": {
+    "on_message_receiving_end": {
+      "receive_full_duration": 0.0
+    },
+    "on_batch_message_receiving_end": {
+      "receive_full_duration": 3169.2000000029802
+    },
+    "on_message_session_end": {
+      "receive_full_duration": 3169.2000000029802,
+      "session_duration": 7135.70000000298
+    }
+  },
+  "message_render_end_timestamps_utc": [
+    "2026-12-08T14:20:53.711+00:00",
+    "2026-12-08T14:20:54.303+00:00",
+    "2026-12-08T14:20:59.330+00:00"
+  ],
+  "explicit_token_count_field_names_found_for_this_conversation": [],
+  "token_count_status": "unknown; no explicit input/output/total token counters found in correlated events",
+  "semantic_caveat": "Raw telemetry fields are preserved by name. Multiple duration fields have distinct scopes; they are not substituted for host-observed completed_at without a product field definition. Message render events are not role-correlated here."
+}

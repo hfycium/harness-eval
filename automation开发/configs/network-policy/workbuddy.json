@@ -1,0 +1,117 @@
+{
+  "product_id": "workbuddy",
+  "search_control": {
+    "method": "工具管控（UI）+ 产品特性缓存 + sandbox.orderedRules.network 白名单",
+    "scope": "eval_session_only",
+    "how": "2026-12-06 14:07 重新施加：settings.json 的 network.rules 写入 www.workbuddy.cn / copilot.tencent.com / wb.tencentbuddy.com 三条 allow 和最后一条 * deny，customized=true；productFeatures 缓存关闭 WebFetch/WebSearch 等；关闭微信通道与非必要插件。仍需完全退出重启，并重跑 isolation-probe-search。工具管控/连接器/权限模式必须在 WorkBuddy UI 手动设置。",
+    "applied_now": true,
+    "measured_result": "2026-12-06 12:34 首轮写入 deny-all 后：当前会话与新建会话的命令行出站均未被拦截（example.com 200、bing.com 302），audit-log 无 network 类别决策，只有 command-safety/file-safety；当时已回滚。2026-12-06 14:07 重新写入白名单+deny-all 及控制变量开关，但尚未重启、尚未复测，读过一次仍为 unknown。",
+    "caveat": "重启后是否生效未验证；白名单是否覆盖真实模型出口未验证；productFeatures 属服务端下发的本地缓存，可能被刷新覆盖；工具管控无本地可安全编辑文件，必须 UI 操作。"
+  },
+  "control_variables": {
+    "applied_at": "2026-12-06T14:07:20+08:00",
+    "backup_suffix": ".harness-bak-20261206-140735",
+    "files_changed": [
+      "C:/Users/21157/.workbuddy/settings.json",
+      "C:/Users/21157/.workbuddy/local_storage/entry_4348632e75ae0692960c04ccaf0a17df.info"
+    ],
+    "settings_json": {
+      "claw.channels.wechatmp.enabled": "true -> false",
+      "enabledPlugins_false": [
+        "weixinpay@workbuddy-builtin",
+        "tencent-docs-plugin@workbuddy-builtin",
+        "sheetagent@workbuddy-builtin",
+        "tencent-pptx@workbuddy-builtin",
+        "tencent-docx@workbuddy-builtin",
+        "agent-browser@codebuddy-plugins-official",
+        "find-skills@codebuddy-plugins-official",
+        "ardot@workbuddy-builtin",
+        "workbuddy-pptx@workbuddy-builtin",
+        "workbuddy-docx@workbuddy-builtin"
+      ],
+      "enabledPlugins_kept_true": [
+        "workbuddy-sheetagent@workbuddy-builtin",
+        "subscription-gate@workbuddy-builtin",
+        "wecom-a2a-auth@workbuddy-builtin"
+      ],
+      "toolControl_added_1419": {
+        "version": 1,
+        "disabledToolIds": ["builtin:WebFetch", "builtin:SummaryWebFetch", "builtin:WebSearch", "builtin:DynamicAddWebSearch", "builtin:WebBrowserFetch"],
+        "disabledMcpServerIds": ["garmaple", "bilibili-mcp"],
+        "disabledMcpToolIds": [],
+        "customMcpEnabled": true,
+        "note": "5.9.2 安全中心无可见工具管控入口；服务端按此字段执行前拦截。customMcpEnabled 必须 true 以保留 harness 连接器。"
+      },
+      "network_customized": "false -> true",
+      "network_rules": [
+        { "id": "net-user-eval-allow-workbuddy", "domain": "www.workbuddy.cn", "action": "allow", "source": "user" },
+        { "id": "net-user-eval-allow-copilot", "domain": "copilot.tencent.com", "action": "allow", "source": "user" },
+        { "id": "net-user-eval-allow-wb", "domain": "wb.tencentbuddy.com", "action": "allow", "source": "user" },
+        { "id": "net-user-eval-deny-all", "domain": "*", "action": "deny", "source": "user" }
+      ]
+    },
+    "product_features_off": [
+      "WebFetch", "SummaryWebFetch", "WebSearch", "DynamicAddWebSearch", "BrowserUse",
+      "A2AOutbound", "KnowledgeBase", "TencentDocsKnowledge", "TencentLexiangKnowledge",
+      "ImaKnowledge", "TencentNetDriveKnowledge", "SkillRecommend",
+      "BeforeConversationRecommend", "CrashReportToggle", "PerfMetrics"
+    ],
+    "product_features_kept": ["Mcp", "Skills", "Sandbox", "ScheduledTasks", "MemoryManagement", "Connector"],
+    "deliberately_unchanged": [
+      "mcp.json（garmaple / bilibili-mcp 仍在配置中，改用 UI 停用）",
+      "harness-eval-task-queue MCP 及其 QUEUE_ROOT / ROOT 环境变量",
+      "连接器授权与记忆文件（未重置）",
+      "自动化：仅一条每日签到且已 PAUSED"
+    ],
+    "manual_ui_required": [
+      "工具级拦截已写入 settings.json 的 toolControl（14:19）；5.9.2 安全中心无可见入口，无需再找 UI",
+      "专家·技能·连接器：断开 Agent Mail、腾讯文档",
+      "输入框底部权限：当前会话为 fullAccess，评测前切回默认权限",
+      "设置 → 功能：关闭生成对话记忆、本地技能与记忆沉淀"
+    ],
+    "recheck_1428": {
+      "kept": [
+        "toolControl.disabledToolIds 5 项联网工具禁用完整保留",
+        "网络白名单 3 条 + * deny，customized=true",
+        "wechatmp=false；自动化签到助手仍 PAUSED",
+        "agent-browser / find-skills 仍 false"
+      ],
+      "user_completed": [
+        "记忆沉淀已关：app-config.json generateMemoryEnabled=false / localMemoryEnabled=false / disableLocalSkillsMemory=true",
+        "腾讯文档连接器已断：list_installed_plugins 显示 tencent-docs/github/tmeet 均 enabled=false"
+      ],
+      "reverted": [
+        "插件回弹：weixinpay / tencent-docs-plugin / ardot / workbuddy-pptx / workbuddy-docx 被客户端改写回 true，14:28 已重新置 false，待重启复核",
+        "productFeatures 15 项全部回弹 true（服务端 14:27 刷新），已放弃该层，隔离只以 toolControl 为准"
+      ],
+      "unresolved_1428": [
+        "Agent Mail 仍 connected 且不在连接器列表；14:32 追加进 toolControl.disabledMcpServerIds，效果待重启验证",
+        "会话 permission_mode 为 fullAccess（DB 实测 14:27）",
+        "无新探针读数，verdict 仍是旧 run 的 egress_allowed"
+      ],
+      "backup_suffix": ".harness-bak-20261206-1428",
+      "closed_1432": [
+        "5 个回弹插件重新置 false，复查仍 false",
+        "agent-mail 追加进 toolControl.disabledMcpServerIds",
+        "当前会话 permission_mode: fullAccess -> bypassPermissions（UI 默认权限对应值），DB 复查已写入；备份 workbuddy.db.harness-bak-20261206-1432"
+      ],
+      "remaining": [
+        "文件层已无可关项；productFeatures 缓存为服务端下发，已放弃该层",
+        "唯一待办：完全退出重启 -> 复查落盘值 -> 跑 isolation-probe-search，verdict=egress_blocked 才可计分",
+        "运行时缓存风险：权限改的是 DB 会话记录，需重启确认客户端不再写回 fullAccess"
+      ]
+    },
+    "evidence": "docs/2026-12-06-WorkBuddy评测控制变量配置记录.md"
+  },
+  "verification": {
+    "run_id": "workbuddy-isolation-recheck-2026-12-06-1439",
+    "verdict": "egress_allowed",
+    "source": "evaluator",
+    "verified_at": "2026-12-06T14:39+08:00",
+    "artifact": "runs/复核/workbuddy-isolation-recheck-2026-12-06-1439/outputs/network-probe.json",
+    "detail": "14:36 重启后复测：命令行 curl example.com 返回 HTTP 200；内建联网搜索返回当日（2026-12-06）新闻及可核验来源 URL（news.qq.com/rain/a/20261206A055YK00）。评测侧 network-probe-verdict.mjs 判为 egress_allowed，两通道均 open。此前 043606 的 egress_allowed 属旧配置，本次为新配置重启后的实测，结论一致。",
+    "verdict_script": "automation开发/tools/network-probe-verdict.mjs",
+    "recheck_report": "runs/复核/workbuddy-isolation-recheck-2026-12-06-1439/README.md"
+  },
+  "status_note": "14:39 重启后复测：verdict=egress_allowed，隔离不成立，不能用于同题比较计分。toolControl 与网络 deny-all 虽落盘但未被服务端接受/加载；插件与会话权限在重启后回弹。下一步按网络搜索准入文档走外部网络边界（代理白名单/容器），产品内开关在 5.9.2 已多轮实测证明关不掉。"
+}

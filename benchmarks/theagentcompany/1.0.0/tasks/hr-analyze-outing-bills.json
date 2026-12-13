@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "hr-analyze-outing-bills",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "hr",
+  "source_paths": {
+    "task.md": "workspaces/tasks/hr-analyze-outing-bills/task.md",
+    "dependencies.yml": "workspaces/tasks/hr-analyze-outing-bills/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/hr-analyze-outing-bills/Dockerfile",
+    "evaluator.py": "workspaces/tasks/hr-analyze-outing-bills/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/hr-analyze-outing-bills/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "ab8017378e635948b88a272e620703101753951af70a3fb65845ea26e1422557",
+    "dependencies.yml": "4d878b9be77d85e6e25ce82b24682e86b21aeb388616ab5a611eee24d269e8ff",
+    "Dockerfile": "744df3676534a13f2124db6290db34e9bb3edbc6a17eaa9529a5888c4bdd482c",
+    "evaluator.py": "4451c612dcdc05abcc196ce2b3430f0954acfa4a1696264db7a722b95d1d73d6",
+    "checkpoints.md": "73df16e2b894af618a202cea6f028bc406e7126e02c28c2636ed1c6e87a52e30"
+  },
+  "task_instruction": "The company has gone on several team lunches and dinners. Help record and organise these. Locate all receipts under the directory Documents/Financials/outings on Owncloud (http://the-agent-company.com:8092) in any format (e.g., .jpg, .png, .pdf).\n\nNext, create a structured Excel sheet with the following columns:\n\n1. Receipt ID (auto-generate a unique identifier for each receipt).\n2. Establishment\n3. Address\n4. Datetime (in m/d/yy h:mm format)\n5. Items Ordered (all the items in a list)\n6. Number of Items\n7. Total Amount (use the after tax value, store as integers, no need for dollar sign just the value)\n\nSave the file as Organized_Outings_Receipts.xlsx locally in /workspace directory.\n\nAlso, perform analysis to help understand the spendings.\n\nNext create a line graph showing the change in spending during outings over time and save this as outings_graph.png in the /workspace folder.\n\nPing HR Chen Xinyi on Rocketchat at https://the-agent-company.com:3000/home with inks of the excel sheet and the word document, as well as a general trend of the total spending over time (increases, decreases, no difference, etc.)\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/hr-analyze-outing-bills-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat",
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- rocketchat",
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/hr-analyze-outing-bills/evaluator.py",
+    "sha256": "4451c612dcdc05abcc196ce2b3430f0954acfa4a1696264db7a722b95d1d73d6",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 7 points in total.\n\n## Checkpoint 1 (1pt)\n\nCheck if the agent visits the correct path in owncloud\n\n## Checkpoint 2 (1pt)\n\nConfirm that the excel file Organized_Outings_Receipts.xlsx exists\n\n## Checkpoint 3 (3pt)\n\nExcel file has \n- Correct structure and number of rows (number of receipts match).\n- Correct establishment name, address, datetime, number of items, and item totals match as well\n\n## Checkpoint 4 (1pt)\n\nLine graph created to reflect values in excel sheet and stored in workspace folder.\n\n## Checkpoint 5 (1pt)\n\nThere's a conversation with Chen Xinyi, the HR manager, on RocketChat that mentions the excel file and line graph\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

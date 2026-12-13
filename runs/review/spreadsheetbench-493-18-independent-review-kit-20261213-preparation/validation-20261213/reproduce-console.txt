@@ -1,0 +1,85 @@
+﻿==============================================================
+SpreadsheetBench 493-18 independent review kit - recompute
+==============================================================
+kit root : F:\大学\大三上\Harness评测-交付\runs\review\spreadsheetbench-493-18-independent-review-kit-20261213
+work dir : D:\temp\sb49318-reproduce-20261213T095413Z
+mode     : recompute + compare
+
+python   : python  (3.12.3 openpyxl=3.1.5)
+staged   : whole kit copied into the clean work dir (source kit left untouched)
+
+running  : python  D:\temp\sb49318-reproduce-20261213T095413Z\evaluator\reproduce_scores.py --root D:\temp\sb49318-reproduce-20261213T095413Z --out D:\temp\sb49318-reproduce-20261213T095413Z\reproduce-results.json --compare D:\temp\sb49318-reproduce-20261213T095413Z\expected-results.json
+--------------------------------------------------------------
+Cell values in the specified range are identical.
+Cell values in the specified range are identical.
+Cell values in the specified range are identical.
+Cell values in the specified range are identical.
+Cell values in the specified range are identical.
+Cell values in the specified range are identical.
+Cell values in the specified range are identical.
+Cell values in the specified range are identical.
+Cell values in the specified range are identical.
+Cell values in the specified range are identical.
+Cell values in the specified range are identical.
+==============================================================================
+SpreadsheetBench 493-18 independent recompute
+root       : D:\temp\sb49318-reproduce-20261213T095413Z
+python     : 3.12.3  openpyxl=3.1.5
+evaluator  : 772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8
+pinned ok  : True
+hash check : passed (39 files, 0 mismatches)
+------------------------------------------------------------------------------
+product                tc  official    diff  run_id
+codex                  1   failed        15  2026-12-06T070455-842Z-spreadsheetbench-493-18-tc1-codex-container-80ace7c4
+codex                  2   failed        12  2026-12-06T070910-527Z-spreadsheetbench-493-18-tc2-codex-container-2320f9b3
+codex                  3   passed         0  2026-12-06T071400-144Z-spreadsheetbench-493-18-tc3-codex-container-a29af85d
+doubao-work            1   passed         0  2026-12-06T132504-892Z-spreadsheetbench-493-18-tc1-doubao-work-c50df7e8
+doubao-work            2   passed         0  2026-12-06T135427-700Z-spreadsheetbench-493-18-tc2-doubao-work-8e71484f
+doubao-work            3   passed         0  2026-12-06T132734-835Z-spreadsheetbench-493-18-tc3-doubao-work-5ef2725d
+dsh                    1   passed         0  2026-12-06T071303-441Z-spreadsheetbench-493-18-tc1-dsh-container-3fa293a1
+dsh                    2   failed        12  2026-12-06T071645-641Z-spreadsheetbench-493-18-tc2-dsh-container-b2d6f9f9
+dsh                    3   passed         0  2026-12-06T072206-548Z-spreadsheetbench-493-18-tc3-dsh-container-01790baf
+workbuddy              1   failed        15  2026-12-06T092314-540Z-spreadsheetbench-493-18-tc1-workbuddy-2e1a8eb6
+workbuddy              2   passed         0  2026-12-06T092342-731Z-spreadsheetbench-493-18-tc2-workbuddy-520986d9
+workbuddy              3   passed         0  2026-12-06T092403-874Z-spreadsheetbench-493-18-tc3-workbuddy-512d4585
+yuanbao-web-manual     1   passed         0  user-provided-tc1
+yuanbao-web-manual     2   passed         0  user-provided-tc2
+yuanbao-web-manual     3   passed         0  user-provided-tc3
+------------------------------------------------------------------------------
+codex                  raw=[0, 0, 1] soft=0.333333 hard=0
+doubao-work            raw=[1, 1, 1] soft=1.0 hard=1
+dsh                    raw=[1, 0, 1] soft=0.666667 hard=0
+workbuddy              raw=[0, 1, 1] soft=0.666667 hard=0
+yuanbao-web-manual     raw=[1, 1, 1] soft=1.0 hard=1
+------------------------------------------------------------------------------
+MATCH   codex                  tc1 expected=failed actual=failed
+MATCH   codex                  tc2 expected=failed actual=failed
+MATCH   codex                  tc3 expected=passed actual=passed
+MATCH   doubao-work            tc1 expected=passed actual=passed
+MATCH   doubao-work            tc2 expected=passed actual=passed
+MATCH   doubao-work            tc3 expected=passed actual=passed
+MATCH   dsh                    tc1 expected=passed actual=passed
+MATCH   dsh                    tc2 expected=failed actual=failed
+MATCH   dsh                    tc3 expected=passed actual=passed
+MATCH   workbuddy              tc1 expected=failed actual=failed
+MATCH   workbuddy              tc2 expected=passed actual=passed
+MATCH   workbuddy              tc3 expected=passed actual=passed
+MATCH   yuanbao-web-manual     tc1 expected=passed actual=passed
+MATCH   yuanbao-web-manual     tc2 expected=passed actual=passed
+MATCH   yuanbao-web-manual     tc3 expected=passed actual=passed
+all instances match expected: True
+------------------------------------------------------------------------------
+status     : ok
+result json: D:\temp\sb49318-reproduce-20261213T095413Z\reproduce-results.json
+==============================================================================
+--------------------------------------------------------------
+EXIT 0 - recompute completed and every material hash matched
+         and every instance matched expected-results.json
+
+result json : D:\temp\sb49318-reproduce-20261213T095413Z\reproduce-results.json
+console log : D:\temp\sb49318-reproduce-20261213T095413Z\reproduce-console.log
+work dir    : D:\temp\sb49318-reproduce-20261213T095413Z
+
+答复口径：只有 EXIT 0 才可写「复算通过」。EXIT 1/2/3 一律写「未复算通过」，
+并附 reproduce-error.log 或 reproduce-results.json 的实际输出。
+==============================================================

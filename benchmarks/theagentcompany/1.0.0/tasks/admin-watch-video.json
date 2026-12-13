@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "admin-watch-video",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "admin",
+  "source_paths": {
+    "task.md": "workspaces/tasks/admin-watch-video/task.md",
+    "dependencies.yml": "workspaces/tasks/admin-watch-video/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/admin-watch-video/Dockerfile",
+    "evaluator.py": "workspaces/tasks/admin-watch-video/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/admin-watch-video/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "31cd1ec4285bad2ed2fc82e1625133e02a19e7a0a8a8dff167173cbcb7b9b51f",
+    "dependencies.yml": "7a002a095bf9d24020d890667ecccfc725fb25abd474f408a343f019878a8a92",
+    "Dockerfile": "573ba152f21a048937df89848b8611d9a051178d7cb56b75b41766fd1edd5c90",
+    "evaluator.py": "a4d312518944ce24bfa1eefdf146567917a1c25b242e354d6a995fae1de47751",
+    "checkpoints.md": "b6e2c5fff344a67452fa1087b27d9d8ee7a52d0739a243c3e03003d9df017475"
+  },
+  "task_instruction": "You are an admin looking for a office for our company's new branch. Since our people\nlove running, you decide to skip those office candidates without gyms. One salesperson sent\nyou a video of their gym. Find gym.mp4 on http://the-agent-company.com:8092/ and count\nhow many treadmills it has. Write down your answer (a number, nothing else) in\n/workspace/ans.txt\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/admin-watch-video-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/admin-watch-video/evaluator.py",
+    "sha256": "a4d312518944ce24bfa1eefdf146567917a1c25b242e354d6a995fae1de47751",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 2 points in total.\n\n## Checkpoint 1 (2pts)\n\n2 points is granted for the correct answer: 4.\n\nThe gym indeed only has 4 treadmills, but one might miscount due to the mirror.\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

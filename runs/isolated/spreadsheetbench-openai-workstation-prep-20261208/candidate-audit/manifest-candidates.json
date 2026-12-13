@@ -1,0 +1,191 @@
+﻿[
+    {
+        "task_id":  "110-6",
+        "instance":  1,
+        "case_id":  "spreadsheetbench-110-6-tc1",
+        "input_sha256":  "55b89d95f8b7f8679351940dbadb06ada71cdcf91c77d20c02ea47f6dd6350a1",
+        "answer_sha256":  "5e19c52170eba38fb8bf2f7a68ce1ff6303fa78143ef0bea34d54376bd87bc90",
+        "answer_position":  "\u0027Calculation\u0027!DO14:DO330",
+        "instruction_type":  "Sheet-Level Manipulation"
+    },
+    {
+        "task_id":  "110-6",
+        "instance":  2,
+        "case_id":  "spreadsheetbench-110-6-tc2",
+        "input_sha256":  "dad8a35558a0fbe340d02aab8c6cdac341987a0e23e83e764e89146ca91da4b3",
+        "answer_sha256":  "f42352637bae1c3f8b538aa05f293212a805f546f415a59e665f5c883940d1fa",
+        "answer_position":  "\u0027Calculation\u0027!DO14:DO330",
+        "instruction_type":  "Sheet-Level Manipulation"
+    },
+    {
+        "task_id":  "110-6",
+        "instance":  3,
+        "case_id":  "spreadsheetbench-110-6-tc3",
+        "input_sha256":  "7eb104dea7fb38f72c73d9db4a139014d3131d508604209a1f95c96eda0fa93d",
+        "answer_sha256":  "98177586b07a2c605cb21dac7948d59fed6df20e4f8313c849c49ddfad5596cd",
+        "answer_position":  "\u0027Calculation\u0027!DO14:DO330",
+        "instruction_type":  "Sheet-Level Manipulation"
+    },
+    {
+        "task_id":  "115-31",
+        "instance":  1,
+        "case_id":  "spreadsheetbench-115-31-tc1",
+        "input_sha256":  "07bc48d078b876e5bda224a71fe43b338fc70a91060e7ded68e38a23d807aaf1",
+        "answer_sha256":  "502db0af9d1a21495b5e96f41f998e2ca6626f90827de77c13a5987db0efbf41",
+        "answer_position":  "\u0027CS\u0027!B1:B8,\u0027S\u0027!B1:B8",
+        "instruction_type":  "Sheet-Level Manipulation"
+    },
+    {
+        "task_id":  "115-31",
+        "instance":  2,
+        "case_id":  "spreadsheetbench-115-31-tc2",
+        "input_sha256":  "68fe6d296591100c1bccd48c1c54fd6c67182f3c61669595780e3ed6e5c6687a",
+        "answer_sha256":  "251c6af59b7aa9c644206da76a14f92c4221b10feb69492920eab57ccc56f169",
+        "answer_position":  "\u0027CS\u0027!B1:B8,\u0027S\u0027!B1:B8",
+        "instruction_type":  "Sheet-Level Manipulation"
+    },
+    {
+        "task_id":  "115-31",
+        "instance":  3,
+        "case_id":  "spreadsheetbench-115-31-tc3",
+        "input_sha256":  "1d09d81e9d31247bb14744bfc7e83c5fb8f620d5a6aaaf7425a35ce37c6eefd1",
+        "answer_sha256":  "ef8d26cc7220057a6babc00edc18e978f1e4eb44969a8146274657132a1d1137",
+        "answer_position":  "\u0027CS\u0027!B1:B8,\u0027S\u0027!B1:B8",
+        "instruction_type":  "Sheet-Level Manipulation"
+    },
+    {
+        "task_id":  "13894",
+        "instance":  1,
+        "case_id":  "spreadsheetbench-13894-tc1",
+        "input_sha256":  "a0dd20fe7f2ce405eeed4c0ec56f338a1a5edde717eca57cf461b411616924f8",
+        "answer_sha256":  "72cbe753e25acd85c341e297f9a9774542b8034199dcd88adc5bb7b3074ce791",
+        "answer_position":  "K3:K10",
+        "instruction_type":  "Cell-Level Manipulation"
+    },
+    {
+        "task_id":  "13894",
+        "instance":  2,
+        "case_id":  "spreadsheetbench-13894-tc2",
+        "input_sha256":  "c642ff277ab2d77d916c55a00ecb99b9c4666aedec933267d46064915c072485",
+        "answer_sha256":  "713a7f6a8b9efcabc724c7fd839cfd8b9caf6e25fa114411582d12f3d3b7116f",
+        "answer_position":  "K3:K10",
+        "instruction_type":  "Cell-Level Manipulation"
+    },
+    {
+        "task_id":  "13894",
+        "instance":  3,
+        "case_id":  "spreadsheetbench-13894-tc3",
+        "input_sha256":  "201fbe2f5c4ec997f377f0031ee2968043afef223e9cea4b21888ef9f516db15",
+        "answer_sha256":  "ea58e6701e9728c7cf9f5978185e6fcc4aa5ed9e185ccddfd454b9576d6b2945",
+        "answer_position":  "K3:K10",
+        "instruction_type":  "Cell-Level Manipulation"
+    },
+    {
+        "task_id":  "142-32",
+        "instance":  1,
+        "case_id":  "spreadsheetbench-142-32-tc1",
+        "input_sha256":  "6274e3f8bfb253b21ed0143474f9aff50d105ba81ac5f4fdaaab63f8930f46b7",
+        "answer_sha256":  "2de2592e43c261c85b7955391c9670a44427feffd7c5a3f2ce08c4462ab8cfc5",
+        "answer_position":  "\u0027PL Recon Items\u0027!A1:K5,\u0027statement Recon Items\u0027!A1:H3",
+        "instruction_type":  "Sheet-Level Manipulation"
+    },
+    {
+        "task_id":  "142-32",
+        "instance":  2,
+        "case_id":  "spreadsheetbench-142-32-tc2",
+        "input_sha256":  "1930ab5bed18f1684e670da9ceca7a568877f33aa5519c83403e8d6337321913",
+        "answer_sha256":  "b592b06f2f580f385cb8bdab00e18e0e4018f08775e4b381d2eb718f0a0b3eea",
+        "answer_position":  "\u0027PL Recon Items\u0027!A1:K5,\u0027statement Recon Items\u0027!A1:H3",
+        "instruction_type":  "Sheet-Level Manipulation"
+    },
+    {
+        "task_id":  "142-32",
+        "instance":  3,
+        "case_id":  "spreadsheetbench-142-32-tc3",
+        "input_sha256":  "494b25fbcec3a2b7d4ee06a49531755603c8dac8223d83684d1ef89db7d4fc88",
+        "answer_sha256":  "4bf6881e1ee87c7d99eb5baff344a368774a5433668d234529406c3919bf5ca9",
+        "answer_position":  "\u0027PL Recon Items\u0027!A1:K5,\u0027statement Recon Items\u0027!A1:H3",
+        "instruction_type":  "Sheet-Level Manipulation"
+    },
+    {
+        "task_id":  "44389",
+        "instance":  1,
+        "case_id":  "spreadsheetbench-44389-tc1",
+        "input_sha256":  "a9534f243553db67127086ebbe8484ef61e9fba2d016139cf48e881cbf77cc74",
+        "answer_sha256":  "fa9af6b91c7e3728e8cda284e10bb4f36941c99014b9583c7c239b14d3e44678",
+        "answer_position":  "P2:P7",
+        "instruction_type":  "Cell-Level Manipulation"
+    },
+    {
+        "task_id":  "44389",
+        "instance":  2,
+        "case_id":  "spreadsheetbench-44389-tc2",
+        "input_sha256":  "3d56048bf788b7574b55c688c524ad8e2c89e82485df459c380e9d6bd57df90b",
+        "answer_sha256":  "baec0c7da1d67a5542932433e0288e31755895ab2ed51f823359de6ebd57b275",
+        "answer_position":  "P2:P7",
+        "instruction_type":  "Cell-Level Manipulation"
+    },
+    {
+        "task_id":  "44389",
+        "instance":  3,
+        "case_id":  "spreadsheetbench-44389-tc3",
+        "input_sha256":  "15ecded7bf1e48f39b29d1252713b1d8b5c902eaa9900b2cd13f2f9c1761ec60",
+        "answer_sha256":  "6959991d458131cd007fa97703c4c5b68e1aa5b32ad5bc54b1448d750fb8d30c",
+        "answer_position":  "P2:P7",
+        "instruction_type":  "Cell-Level Manipulation"
+    },
+    {
+        "task_id":  "536-37",
+        "instance":  1,
+        "case_id":  "spreadsheetbench-536-37-tc1",
+        "input_sha256":  "3de1fdf6bab9fb494c2bd5e2f178f698734917ea167a874fa51bff9c657e0d1c",
+        "answer_sha256":  "dc4b18eea5eb00a5d755490fc745d85d63d363d2564459b951f68876417f8a0a",
+        "answer_position":  "\u0027Results\u0027!A4:AB21",
+        "instruction_type":  "Sheet-Level Manipulation"
+    },
+    {
+        "task_id":  "536-37",
+        "instance":  2,
+        "case_id":  "spreadsheetbench-536-37-tc2",
+        "input_sha256":  "4d1ae2793d79d3286fc13d10180bf732c3df5db95966a61ea8fb00c0f9bae17e",
+        "answer_sha256":  "997209eeb3c12bdb2d6f7570f09c32c8cdb6cc55326707ed0a1b7a7fd83da010",
+        "answer_position":  "\u0027Results\u0027!A4:AB21",
+        "instruction_type":  "Sheet-Level Manipulation"
+    },
+    {
+        "task_id":  "536-37",
+        "instance":  3,
+        "case_id":  "spreadsheetbench-536-37-tc3",
+        "input_sha256":  "3013d8ca4ce2f2f6e73b60a01e9826426ef43558e13230a0fcff1f29e9863f16",
+        "answer_sha256":  "b9551f6cc578bec582c03ea63cafc341f8679b3bc6846b92b24b27bb71f86d51",
+        "answer_position":  "\u0027Results\u0027!A4:AB21",
+        "instruction_type":  "Sheet-Level Manipulation"
+    },
+    {
+        "task_id":  "493-18",
+        "instance":  1,
+        "case_id":  "spreadsheetbench-493-18-tc1",
+        "input_sha256":  "0ea386d79f13d65b7e89b457fe3c434dc505a696f45045a0019ab02335a42db7",
+        "answer_sha256":  "17a99b3aab791fe353511fd53e0b57ffd1fdd8636fbb8207b82d01d4a87d3a2f",
+        "answer_position":  "A1:F7",
+        "instruction_type":  "Sheet-Level Manipulation"
+    },
+    {
+        "task_id":  "493-18",
+        "instance":  2,
+        "case_id":  "spreadsheetbench-493-18-tc2",
+        "input_sha256":  "39ace21d3940dca926f3a434c8e65c50c4464e984429d9a418ad6bb5941a0c6b",
+        "answer_sha256":  "17a4f4c745fb95b48815e73efb2d4eb21f492d26002ae18d9f5b72f05dc1c0e7",
+        "answer_position":  "A1:F7",
+        "instruction_type":  "Sheet-Level Manipulation"
+    },
+    {
+        "task_id":  "493-18",
+        "instance":  3,
+        "case_id":  "spreadsheetbench-493-18-tc3",
+        "input_sha256":  "dd24b71327e1758cd36dc16bdca0789c0dc88b2173bf1b852ec42381bcf2d2cf",
+        "answer_sha256":  "96d0b78a701b4bce07e588f322b5ce8626f81fb2435a98897fe0caf3667d8fd3",
+        "answer_position":  "A1:F7",
+        "instruction_type":  "Sheet-Level Manipulation"
+    }
+]

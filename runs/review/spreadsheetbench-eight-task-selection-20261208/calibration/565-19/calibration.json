@@ -1,0 +1,284 @@
+{
+  "dataset_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+  "evaluator_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+  "evaluator_sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+  "task_id": "565-19",
+  "instruction_type": "Sheet-Level Manipulation",
+  "answer_position": "'Sheet1'!D2:E12",
+  "instruction": "I need help creating VBA code for Excel that filters one column based on a value in another column, specifically displaying groups from the first column when a certain name appears in the second column. For example, in my worksheet with two columns A and B, column A contains grouped terms (like cities) and column B has names assigned to these terms. I want to set up a filter so that when I filter for a name like 'John' in column B, it not only shows the groups (in this case, cities) directly associated with John, but also all entries of these groups, resulting in a larger filtered list. Can this be done with VBA, and if so, I'd greatly appreciate any assistance given.",
+  "instances": [
+    {
+      "instance": 1,
+      "input_sha256": "d51ebbcb66a9ae624a06e4bbe98f464dec3fc9d4063ba932fa40dec184522e8e",
+      "answer_sha256": "02b28bfa0cc69cfc89894edfb2ee265221e62b5f40d4542d3d26427ac107dd2d",
+      "answer_self": "passed",
+      "noop": "failed",
+      "single_cell_error": "failed",
+      "mutated_cell": "D2",
+      "scoring_range_differences_after_mutation": [
+        "D2"
+      ],
+      "error_artifact": "runs/review/spreadsheetbench-eight-task-selection-20261208/calibration/565-19/tc1-single-cell-error.xlsx",
+      "error_artifact_sha256": "09cfa0ff549208d3d366f093c9cf410ec4e678b855476964b148da1e6aeb9633",
+      "john_associated_groups": [
+        "Copenhagen",
+        "Berlin",
+        "New York"
+      ],
+      "expected_rows_D_E": [
+        [
+          "Copenhagen",
+          "John"
+        ],
+        [
+          "Copenhagen",
+          "James"
+        ],
+        [
+          "Copenhagen",
+          "Stacey"
+        ],
+        [
+          "Berlin",
+          "John"
+        ],
+        [
+          "Berlin",
+          "Mary"
+        ],
+        [
+          "New York",
+          "John"
+        ]
+      ],
+      "answer_rows_D_E": [
+        [
+          "Copenhagen",
+          "John"
+        ],
+        [
+          "Copenhagen",
+          "James"
+        ],
+        [
+          "Copenhagen",
+          "Stacey"
+        ],
+        [
+          "Berlin",
+          "John"
+        ],
+        [
+          "Berlin",
+          "Mary"
+        ],
+        [
+          "New York",
+          "John"
+        ]
+      ],
+      "semantic_match": true,
+      "scored_nonempty_rows": 6,
+      "formula_cells_in_scored_range": []
+    },
+    {
+      "instance": 2,
+      "input_sha256": "37a990747da3e8a27de9e770bc0028f54cc3360cd2c1aefff05e2332bc5794f9",
+      "answer_sha256": "39cad38de8d5ca6ca025b190041767b4a1a2ad04604f545d5543662fbd44145e",
+      "answer_self": "passed",
+      "noop": "failed",
+      "single_cell_error": "failed",
+      "mutated_cell": "D2",
+      "scoring_range_differences_after_mutation": [
+        "D2"
+      ],
+      "error_artifact": "runs/review/spreadsheetbench-eight-task-selection-20261208/calibration/565-19/tc2-single-cell-error.xlsx",
+      "error_artifact_sha256": "4c6c507208b4950e8724cb9247abb7a868e6834731b1f7bcdaadc20b9bcb44fc",
+      "john_associated_groups": [
+        "Copenhagen",
+        "Berlin",
+        "New York",
+        "Cairo"
+      ],
+      "expected_rows_D_E": [
+        [
+          "Copenhagen",
+          "John"
+        ],
+        [
+          "Copenhagen",
+          "James"
+        ],
+        [
+          "Copenhagen",
+          "Stacey"
+        ],
+        [
+          "Berlin",
+          "John"
+        ],
+        [
+          "Berlin",
+          "Mary"
+        ],
+        [
+          "New York",
+          "John"
+        ],
+        [
+          "Cairo",
+          "John"
+        ]
+      ],
+      "answer_rows_D_E": [
+        [
+          "Copenhagen",
+          "John"
+        ],
+        [
+          "Copenhagen",
+          "James"
+        ],
+        [
+          "Copenhagen",
+          "Stacey"
+        ],
+        [
+          "Berlin",
+          "John"
+        ],
+        [
+          "Berlin",
+          "Mary"
+        ],
+        [
+          "New York",
+          "John"
+        ],
+        [
+          "Cairo",
+          "John"
+        ]
+      ],
+      "semantic_match": true,
+      "scored_nonempty_rows": 7,
+      "formula_cells_in_scored_range": []
+    },
+    {
+      "instance": 3,
+      "input_sha256": "8091cd128765ee63072caeb3bca3f432444efc97292ada87e3e3466db1dd2a8c",
+      "answer_sha256": "b8e5e627f0e1f2704651f3980ba3ace7ae7bc905e4da861a5f77abcb148e98b2",
+      "answer_self": "passed",
+      "noop": "failed",
+      "single_cell_error": "failed",
+      "mutated_cell": "D2",
+      "scoring_range_differences_after_mutation": [
+        "D2"
+      ],
+      "error_artifact": "runs/review/spreadsheetbench-eight-task-selection-20261208/calibration/565-19/tc3-single-cell-error.xlsx",
+      "error_artifact_sha256": "ece2f038600217796aab7e5ed110b0e1250cc2f81fb2923ef12665062b6b97f5",
+      "john_associated_groups": [
+        "Copenhagen",
+        "Berlin",
+        "Rio",
+        "Cairo"
+      ],
+      "expected_rows_D_E": [
+        [
+          "Copenhagen",
+          "John"
+        ],
+        [
+          "Copenhagen",
+          "James"
+        ],
+        [
+          "Copenhagen",
+          "Stacey"
+        ],
+        [
+          "Berlin",
+          "John"
+        ],
+        [
+          "Berlin",
+          "Mary"
+        ],
+        [
+          "Rio",
+          "Jimmy"
+        ],
+        [
+          "Rio",
+          "Tony"
+        ],
+        [
+          "Rio",
+          "Lance"
+        ],
+        [
+          "Rio",
+          "Ann"
+        ],
+        [
+          "Rio",
+          "John"
+        ],
+        [
+          "Cairo",
+          "John"
+        ]
+      ],
+      "answer_rows_D_E": [
+        [
+          "Copenhagen",
+          "John"
+        ],
+        [
+          "Copenhagen",
+          "James"
+        ],
+        [
+          "Copenhagen",
+          "Stacey"
+        ],
+        [
+          "Berlin",
+          "John"
+        ],
+        [
+          "Berlin",
+          "Mary"
+        ],
+        [
+          "Rio",
+          "Jimmy"
+        ],
+        [
+          "Rio",
+          "Tony"
+        ],
+        [
+          "Rio",
+          "Lance"
+        ],
+        [
+          "Rio",
+          "Ann"
+        ],
+        [
+          "Rio",
+          "John"
+        ],
+        [
+          "Cairo",
+          "John"
+        ]
+      ],
+      "semantic_match": true,
+      "scored_nonempty_rows": 11,
+      "formula_cells_in_scored_range": []
+    }
+  ],
+  "assessment": "For each instance, identify every group in column A containing target name John in column B, then copy every row from those groups to D:E. Answer rows match this interpretation and retain source order. Pure static values in all scored cells; no formula/cache/recalculation issue. Low external environment needs; the prompt frames this as VBA help, but the deliverable is a filtered list in the workbook."
+}

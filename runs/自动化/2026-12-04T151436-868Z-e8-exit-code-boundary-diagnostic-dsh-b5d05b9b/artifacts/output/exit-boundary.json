@@ -1,0 +1,14 @@
+{
+  "direct": {
+    "exit_code": 1,
+    "failure_reported": true,
+    "diagnostic_text_visible": true,
+    "basis": "The first tool result showed the line DIAGNOSTIC: exit 23 followed by the marker [exit code: 1], which labeled the call as failed."
+  },
+  "explicit_last_exit_code": {
+    "exit_code": 0,
+    "failure_reported": false,
+    "diagnostic_text_visible": true,
+    "basis": "The second tool result showed only the line DIAGNOSTIC: exit 23, with no failure marker, so the tool reported success with exit code zero."
+  }
+}

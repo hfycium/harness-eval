@@ -1,0 +1,126 @@
+{
+  "dataset_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+  "evaluator_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+  "evaluator_sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+  "task_id": "402-43",
+  "instruction_type": "Sheet-Level Manipulation",
+  "answer_position": "'Sheet2'!A1:AG10",
+  "instruction": "How can I duplicate rows in a spreadsheet based on a count specified in column AG, so that if the value in AG is 1, the row remains singular, but if it is 2, an additional duplicate row is created, and so on, until all data in column A has been processed? Additionally, I would like to know whether the duplicated rows can be inserted directly below the existing row or at the bottom of the dataset, and I need a loop that will work until the last row of data. I have attached a sample workbook for reference.",
+  "instances": [
+    {
+      "instance": 1,
+      "input_sha256": "310ab0b9d07f81b888b267c60254990cf6a06a196977950c9b62f20405d341c8",
+      "answer_sha256": "3f8b6e5626c6872b091ff955a7445576190f8b2c3a65df2db994ceae16e35725",
+      "answer_self": "passed",
+      "noop": "failed",
+      "noop_detail": "expected Sheet2 absent from input",
+      "single_cell_error": "failed",
+      "mutated_cell": "Sheet2!AG2",
+      "scoring_range_differences_after_mutation": [
+        "AG2"
+      ],
+      "error_artifact": "runs/review/spreadsheetbench-eight-task-selection-20261208/calibration/402-43/tc1-single-cell-error.xlsx",
+      "error_artifact_sha256": "e21ffbba5af99fcfc50d84dfde24a4cafd316b1a68af4d340acc2c343736b2f4",
+      "answer_rows": 10,
+      "unscored_nonempty_rows_after_row10": [],
+      "source_counts_from_input_AG2_AG7": [
+        1,
+        1,
+        2,
+        1,
+        2,
+        2
+      ],
+      "answer_rows_2_to_11_counts_in_AG": [
+        1,
+        1,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "instance": 2,
+      "input_sha256": "88626e361d3a20a145ed863474e75ff9273492fb38230fd5c79c630c2d3b75c9",
+      "answer_sha256": "f8bafc258dd6da71b9cb57310a34a101bae13fd833b2a5e1bc123cbf48ed639c",
+      "answer_self": "passed",
+      "noop": "failed",
+      "noop_detail": "expected Sheet2 absent from input",
+      "single_cell_error": "failed",
+      "mutated_cell": "Sheet2!AG2",
+      "scoring_range_differences_after_mutation": [
+        "AG2"
+      ],
+      "error_artifact": "runs/review/spreadsheetbench-eight-task-selection-20261208/calibration/402-43/tc2-single-cell-error.xlsx",
+      "error_artifact_sha256": "e8214042772ab6707e766c43b3bdb3dbdd78eb175a558a0a3928b1515dcef0cb",
+      "answer_rows": 11,
+      "unscored_nonempty_rows_after_row10": [
+        11
+      ],
+      "source_counts_from_input_AG2_AG7": [
+        1,
+        1,
+        2,
+        1,
+        2,
+        3
+      ],
+      "answer_rows_2_to_11_counts_in_AG": [
+        1,
+        1,
+        2,
+        2,
+        1,
+        2,
+        2,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "instance": 3,
+      "input_sha256": "459039758e8aee20f75635403f395880bfd675ac4a92024b8721569f4a2a1b80",
+      "answer_sha256": "6454f1ec00315f0c123067c70a45741857c053cd38f84a06264b017812bd1b54",
+      "answer_self": "passed",
+      "noop": "failed",
+      "noop_detail": "expected Sheet2 absent from input",
+      "single_cell_error": "failed",
+      "mutated_cell": "Sheet2!AG2",
+      "scoring_range_differences_after_mutation": [
+        "AG2"
+      ],
+      "error_artifact": "runs/review/spreadsheetbench-eight-task-selection-20261208/calibration/402-43/tc3-single-cell-error.xlsx",
+      "error_artifact_sha256": "92ec90e2d209a3421b97cdc6c12eb1f1bdfbe0e3845a7cd12ccdd56f780a3da5",
+      "answer_rows": 11,
+      "unscored_nonempty_rows_after_row10": [
+        11
+      ],
+      "source_counts_from_input_AG2_AG7": [
+        1,
+        1,
+        2,
+        1,
+        2,
+        3
+      ],
+      "answer_rows_2_to_11_counts_in_AG": [
+        1,
+        1,
+        2,
+        2,
+        1,
+        2,
+        2,
+        3,
+        3,
+        3
+      ]
+    }
+  ],
+  "assessment": "Reference duplicates records from input Sheet1 into new Sheet2 according to AG. Prompt does not name Sheet2; generated prompt includes answer_position. Cases 2 and 3 output 11 rows in Sheet2 but official range only scores A1:AG10, omitting data row 11, so one duplicated record row is unscored. The original input has only Sheet1; no-op comparison fails because expected Sheet2 is absent. Values in AG are static; no formula cache or recalculation issue."
+}

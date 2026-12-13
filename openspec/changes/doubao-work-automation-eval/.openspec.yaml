@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-06
+goal: 验证非周期豆包工作自动化能否在独立运行上下文中调用本机 stdio MCP，并在 Runner 回收后执行固定评分；如果产品入口无法访问本机
+  Connector，记录真实边界和替代方案。

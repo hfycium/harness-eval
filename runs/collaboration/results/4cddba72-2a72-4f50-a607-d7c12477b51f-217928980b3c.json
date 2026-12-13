@@ -1,0 +1,42 @@
+﻿{
+  "task_id": "4cddba72-2a72-4f50-a607-d7c12477b51f",
+  "execution_status": "completed",
+  "completed": "实现了统一主对话待办只读投影：个人/协作事项来自共享 SQLite，评测事项从 runs/review 下的工作项批次文件读取；保留 source/batch/task ID，并对同一 case/version/product/instance 的冲突逐条展示，不自动选择胜出来源。OpenSpec 已建立并通过严格校验。",
+  "modified_files": [
+    "automation开发/collaboration/todo-projection.mjs",
+    "automation开发/collaboration/local-service.mjs",
+    "automation开发/collaboration/collaboration-service.test.mjs",
+    "automation开发/collaboration/browser-smoke.mjs",
+    "automation开发/collaboration/actual-live-entry-read-smoke.mjs",
+    "dashboard/collaboration.html",
+    "dashboard/collaboration.js",
+    "dashboard/collaboration-api-store.js",
+    "dashboard/collaboration-store.js",
+    "openspec/changes/unified-primary-todo-list/proposal.md",
+    "openspec/changes/unified-primary-todo-list/design.md",
+    "openspec/changes/unified-primary-todo-list/tasks.md",
+    "openspec/changes/unified-primary-todo-list/specs/primary-todo/spec.md",
+    "runs/collaboration/results/4cddba72-2a72-4f50-a607-d7c12477b51f-217928980b3c.json"
+  ],
+  "validation_results": [
+    "真实 8000 与 8787 浏览器入口均显示同一 SQLite revision 38；7 条协作任务一致。待办投影：个人 0、开放协作 3、评测工作项 21、跨批冲突组 9。页面渲染冲突提醒与来源路径。实际只读浏览器复核未写入 SQLite。",
+    "隔离 Edge 浏览器 smoke 通过：通过个人类型创建临时协作事项，读取合成评测工作项批次，检查待办列表与来源展示；数据仅写入临时 SQLite。",
+    "focused node tests：29 passed，0 failed；包括跨批冲突保留、已排除/完全关闭事项过滤、API 认证以及旧任务文档安全再生成。",
+    "OpenSpec strict validation passed；JavaScript 语法检查通过。",
+    "8787 服务 PID 24936 的健康响应表明其为项目本机 SQLite 协作服务；检查时无活动派发及已建立连接。按已有授权以 SIGTERM 平滑关闭并启动新 PID 26388。重启后健康状态 ready；真实入口复核 revision 保持 38。"
+  ],
+  "evidence_paths": [
+    "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/work-items.json",
+    "runs/review/theagentcompany-mac-gui-candidate-pilot-20261213/work-items.json",
+    "automation开发/collaboration/actual-live-entry-read-smoke.mjs",
+    "automation开发/collaboration/browser-smoke.mjs",
+    "automation开发/collaboration/collaboration-service.test.mjs",
+    "openspec/changes/unified-primary-todo-list/specs/primary-todo/spec.md"
+  ],
+  "remaining_blockers": [
+    "9 组跨批重复项存在状态或下一动作差异，已保留并在看板标为待核；需要评测负责人确认每组的有效批次/记录，系统不猜测或合并源数据。",
+    "个人待办当前为 0；新建 SQLite 协作任务时可明确标为个人或协作，旧记录缺省归为协作。",
+    "此前已生成的任务 Markdown 是历史快照，仍含旧的只读边界；为保护历史文件未覆盖它们。模板回归测试确认再次生成时会产生新版文件且不会改写旧快照。"
+  ],
+  "suggested_next_step": "主对话验收本结果。用户打开 http://localhost:8000/dashboard/collaboration.html 后点“待办清单”即可查看；普通刷新会加载新的资源版本。先人工核对9组跨批冲突，再决定是否在源 work-item 中完成显式协调。"
+}

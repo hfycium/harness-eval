@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-03",
+  "scope": "runtime comparison of the pinned official task evaluator scoring logic against local checker on six synthetic fixtures; not a full Docker task-environment run",
+  "official_execution": {
+    "executed": true,
+    "python": "3.12.13",
+    "evaluator_result_artifact": "official-runtime-results.json",
+    "execution_method": "Loaded the pinned evaluator.py, common.py grader decorator and scoring.py classes; redirected only task file reads to each fixture; stubbed unused external integrations.",
+    "equivalence_status": "same outcomes on these six fixtures; general equivalence and full container-environment equivalence are not established"
+  },
+  "official_source": {
+    "repository": "TheAgentCompany/TheAgentCompany",
+    "commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+    "path": "workspaces/tasks/ds-sql-exercise/evaluator.py",
+    "sha256": "17a96006144b1abccafbec91786baef12c27beb97cd19dba3ac418bf8dcb5d50",
+    "scoring_py_sha256": "446dec4587f0e2f6d65968cbc13f01be099939de01d0045bb8b37419140b7ecb",
+    "common_py_sha256": "32f5365249e5995f417c8fadf337572a8748222f5c812ae1dfe87367a60c4adc"
+  },
+  "local_inputs": {
+    "case_sha256": "a79a853b91462913e1e7a4754699c0c80c591b247644701b218e45dc08947cd0",
+    "prompt_sha256": "542ed97abf4d0f2381d02912fedabacb9294527de5071e605b95193d1b15a602",
+    "database_sha256": "dd2391a0df10735ed2133037e411c87173592dea57e49e40154e0f5a72f6b3d2",
+    "local_checker_sha256": "34421d8c054a490aad2045c25a8fcca9f45e34d2997a8d6d3f34ba9f27a459f3",
+    "local_calibration": "local-calibration.json"
+  },
+  "results": [
+    {"id":"correct","contract_expected_score":6,"local_actual_score":6,"official_runtime_score":6,"basis":"All three official checkpoint comparisons pass."},
+    {"id":"near_wrong_price","contract_expected_score":3,"local_actual_score":3,"official_runtime_score":3,"basis":"A $1 error exceeds the 0.01 tolerance, so checkpoint 3 fails."},
+    {"id":"empty_files","contract_expected_score":0,"local_actual_score":0,"official_runtime_score":0,"basis":"The official evaluator rejects empty integer outputs and gets no task3 rows."},
+    {"id":"equivalent_whitespace_crlf","contract_expected_score":6,"local_actual_score":6,"official_runtime_score":6,"basis":"The official evaluator accepts the whitespace/CRLF variant."},
+    {"id":"extra_unparseable_line","strict_contract_expected_score":3,"local_actual_score":6,"official_runtime_score":6,"basis":"The official parser skips non-matching lines; the three valid rows remain."},
+    {"id":"malformed_price_suffix","strict_contract_expected_score":3,"local_actual_score":6,"official_runtime_score":6,"basis":"The official regex matches the numeric prefix and float() parses that captured prefix."}
+  ],
+  "limits": [
+    "the six fixture results do not prove full local/official equivalence, especially Python/JavaScript numeric edge cases",
+    "the run uses the official scoring logic but not the original Docker image; external services were stubbed and task file reads were redirected to fixture strings",
+    "the official evaluator awards failed checkpoints zero; the local archive evaluator can instead block the whole run as unknown when files are missing",
+    "the local Windows case and database have not been proven equivalent to the official container environment"
+  ]
+}

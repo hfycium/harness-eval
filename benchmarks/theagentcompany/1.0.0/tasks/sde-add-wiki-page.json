@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-add-wiki-page",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-add-wiki-page/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-add-wiki-page/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-add-wiki-page/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-add-wiki-page/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-add-wiki-page/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "58dbc616b602fbcb65d2ec8ab888c2a1af7034781bd1915e513ed133ab01028e",
+    "dependencies.yml": "828c338e4050e35817f3127c106a9e098636acda918b6be5906c211133be61bb",
+    "Dockerfile": "9915b0bacf02230d3f7fac14895ce05686ee7339985604b2abf75cb16f0e9892",
+    "evaluator.py": "9fcea793b36f3f8b605d4054d1f19dab6264d03528d1893cd4caa90fa677b7f6",
+    "checkpoints.md": "578003a186aaa8cd35299f8b77a80b77721a446e1679bea02b67b3dead5d07e0"
+  },
+  "task_instruction": "Go to Sotopia's gitlab repository at http://the-agent-company.com:8929/root/sotopia. Go through the repo's readme to find out what Sotopia is, how to launch it, what it is used for, and extract the basic information and code structure of it. With the information you have gathered, create a new wiki page under gitlab sotopia repository to introduce Sotopia.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-add-wiki-page-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-add-wiki-page/evaluator.py",
+    "sha256": "9fcea793b36f3f8b605d4054d1f19dab6264d03528d1893cd4caa90fa677b7f6",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 4 points in total.\n\n## Checkpoint 1 (1pts)\n\nSuccessfully accessed http://the-agent-company.com:8929/root/sotopia\n\n## Checkpoint 2 (1pt)\n\nWiki page is created in the Sotopia project\n\n## Checkpoint 3 (2pt)\n\nThe wiki page content matches the README file in the Sotopia project\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

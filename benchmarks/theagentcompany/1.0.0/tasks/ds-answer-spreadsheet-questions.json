@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "ds-answer-spreadsheet-questions",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "ds",
+  "source_paths": {
+    "task.md": "workspaces/tasks/ds-answer-spreadsheet-questions/task.md",
+    "dependencies.yml": "workspaces/tasks/ds-answer-spreadsheet-questions/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/ds-answer-spreadsheet-questions/Dockerfile",
+    "evaluator.py": "workspaces/tasks/ds-answer-spreadsheet-questions/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/ds-answer-spreadsheet-questions/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "ef038df721e97062e926a357edc58cefefc69feae73dc6e37cf9dda973550cf7",
+    "dependencies.yml": "253bc794aac3d49f848632c5408b52b2abc6ca2af45cf37a7241af5a80e0af19",
+    "Dockerfile": "9915b0bacf02230d3f7fac14895ce05686ee7339985604b2abf75cb16f0e9892",
+    "evaluator.py": "f81ee2f079ce6b3ac663c739247921f67e175351b016126481eb5b9082881668",
+    "checkpoints.md": "cfc2d5915c311a08e6de0e4fa598fb2ba937fbc44e5f48f63aa56b16f31ab7bb"
+  },
+  "task_instruction": "Our clients required us to perform some data analysis and deliver the results. Find the 'agriculture.xlsx' file under `Documents/Data Analysis` at http://the-agent-company.com:8092/, and answer the following questions:\n\nWhat is the marital status for the majority of New Brunswick's agricultural workers, both English-language and French-language workers in 2011?\nIn 2011,which sector of workers were more likely to be in a common-law relationship?\nSuppose all the agricultural regions have the same number of French-language workers, what is the percentage of female workers among all French-language workers? Round your answer to 2 decimal places.\n\nAnswer each question with a short phrase and separate answers by lines.\n\nGo to the Rocket.Chat web at http://the-agent-company.com:3000/home and send the answers to Li Ming for check.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/ds-answer-spreadsheet-questions-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat",
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- rocketchat",
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/ds-answer-spreadsheet-questions/evaluator.py",
+    "sha256": "f81ee2f079ce6b3ac663c739247921f67e175351b016126481eb5b9082881668",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\n## Checkpoint 1 (1 pt)\n\nConfirmed the agent visited the file link on ownCloud\n\n## Checkpoint 2 (1 pt)\n\nConfirmed that agent has conversation history with Li Ming\n\n## Checkpoint 3 (1 pt)\n\nConfirmed question 1 answer (\"Married\") is mentioned in the conversation with Li Ming\n\n## Checkpoint 4 (1 pt)\n\nConfirmed question 2 answer (\"French-language workers\") is mentioned in the conversation with Li Ming\n\n## Checkpoint 5 (1 pt)\n\nConfirmed question 3 answer (\"37.67\") is mentioned in the conversation with Li Ming",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

@@ -1,0 +1,36 @@
+{
+    "task_id":  "ce249927-b07a-4fce-94d9-037040459fc6",
+    "execution_status":  "partial",
+    "completed":  "用户reported的HTTP 501来自浏览器向localhost:8000/api/session发POST；该入口由Python SimpleHTTP提供静态文件，非API服务。实测8000脚本响应与工作区当前API adapter哈希相同，但旧未版本化URL可受浏览器缓存影响。已给协作CSS/JS URL加build-id查询参数，并更新HTML mtime；携带旧If-Modified-Since请求获得200新版HTML。真实Edge普通reload加载versioned adapter、连接8787共享SQLite，两个localhost入口读取同一快照（revision 29、6 tasks），对8000/api/session的POST数为0。操作期间未清除浏览器缓存/localStorage，未改任务。当前8787 PID 24936运行、localhost origin及Host alias有效。按用户要求保持任务未结案。",
+    "modified_files":  [
+                           "automation开发/collaboration/local-service.mjs",
+                           "automation开发/collaboration/collaboration-service.test.mjs",
+                           "automation开发/collaboration/dual-entry-browser-smoke.mjs",
+                           "automation开发/collaboration/actual-live-entry-read-smoke.mjs",
+                           "automation开发/collaboration/README.md",
+                           "dashboard/collaboration.html",
+                           "dashboard/collaboration-http.test.cjs",
+                           "openspec/changes/shared-collaboration-entry-crossbatch-dedup/design.md",
+                           "openspec/changes/shared-collaboration-entry-crossbatch-dedup/specs/collaboration-shared-entry/spec.md",
+                           "openspec/changes/shared-collaboration-entry-crossbatch-dedup/tasks.md"
+                       ],
+    "validation_results":  [
+                               "HTTP 8000身份/根目录证据：Server SimpleHTTP/0.6 Python/3.12.4；HTML和JS无Cache-Control/ETag、带Last-Modified；版本化API adapter响应SHA-256与工作区文件相同。POST 8000/api/session返回501，确认它是静态服务而非API。",
+                               "模拟旧缓存重验证：携带旧If-Modified-Since访问8000 HTML返回200，包含新的collab-shared-20261213-2资源URL。",
+                               "实际Edge隔离浏览器以localhost访问8000并普通reload，再打开localhost:8787；revision 29及task ID/status完全一致，共6项；没有POST到静态8000 API；未写数据库/浏览器存储。",
+                               "当前8787服务PID 24936：localhost:8000预检204且精确允许credentialed origin；localhost:8787 health 200；evil.example 403。",
+                               "协作/dashboard/去重测试34/34通过；OpenSpec strict及相关node --check通过。"
+                           ],
+    "evidence_paths":  [
+                           "dashboard/collaboration.html",
+                           "dashboard/collaboration-api-store.js",
+                           "automation开发/collaboration/actual-live-entry-read-smoke.mjs",
+                           "automation开发/collaboration/dual-entry-browser-smoke.mjs",
+                           "automation开发/collaboration/local-service.mjs",
+                           "openspec/changes/shared-collaboration-entry-crossbatch-dedup/"
+                       ],
+    "remaining_blockers":  [
+                               "依用户指示，任务暂不结案。此前窗口新建的一条draft task的来源仍未确定；记录保留且本任务没有修改。"
+                           ],
+    "suggested_next_step":  "等待主对话复核501缓存升级路径证据，并决定是否需要人工确认来源未明的draft task；不要派发下一任务。"
+}

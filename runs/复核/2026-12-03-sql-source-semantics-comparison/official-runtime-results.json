@@ -1,0 +1,148 @@
+{
+  "evaluator": "TheAgentCompany pinned ds-sql-exercise evaluator.py",
+  "source_revision": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "source_sha256": "17a96006144b1abccafbec91786baef12c27beb97cd19dba3ac418bf8dcb5d50",
+  "scoring_sha256": "446dec4587f0e2f6d65968cbc13f01be099939de01d0045bb8b37419140b7ecb",
+  "common_sha256": "32f5365249e5995f417c8fadf337572a8748222f5c812ae1dfe87367a60c4adc",
+  "fixture_sha256": "4869f650d4e11bd591241efee4c0db506b355d5649230bd26c7814113ce76200",
+  "execution": {
+    "python": "3.12.13 (main, Mar  3 2026, 15:01:35) [MSC v.1944 64 bit (AMD64)]",
+    "actual_task_evaluator_loaded": ".cache\\TheAgentCompany-98b68ef\\TheAgentCompany-TheAgentCompany-98b68ef\\workspaces\\tasks\\ds-sql-exercise\\evaluator.py",
+    "official_scoring_classes_and_grader_loaded": true,
+    "unused_external_integrations_stubbed": [
+      "requests",
+      "litellm",
+      "rocketchat_API"
+    ],
+    "task_file_reader": "redirected to fixture strings; scoring/parser functions are unmodified"
+  },
+  "results": [
+    {
+      "id": "correct",
+      "official_runtime_score": 6,
+      "maximum": 6,
+      "checkpoints": [
+        {
+          "total": 1,
+          "result": 1
+        },
+        {
+          "total": 2,
+          "result": 2
+        },
+        {
+          "total": 3,
+          "result": 3
+        }
+      ],
+      "local_actual_score": 6,
+      "matches_local": true
+    },
+    {
+      "id": "near_wrong_price",
+      "official_runtime_score": 3,
+      "maximum": 6,
+      "checkpoints": [
+        {
+          "total": 1,
+          "result": 1
+        },
+        {
+          "total": 2,
+          "result": 2
+        },
+        {
+          "total": 3,
+          "result": 0
+        }
+      ],
+      "local_actual_score": 3,
+      "matches_local": true
+    },
+    {
+      "id": "empty_files",
+      "official_runtime_score": 0,
+      "maximum": 6,
+      "checkpoints": [
+        {
+          "total": 1,
+          "result": 0
+        },
+        {
+          "total": 2,
+          "result": 0
+        },
+        {
+          "total": 3,
+          "result": 0
+        }
+      ],
+      "local_actual_score": 0,
+      "matches_local": true
+    },
+    {
+      "id": "equivalent_whitespace_crlf",
+      "official_runtime_score": 6,
+      "maximum": 6,
+      "checkpoints": [
+        {
+          "total": 1,
+          "result": 1
+        },
+        {
+          "total": 2,
+          "result": 2
+        },
+        {
+          "total": 3,
+          "result": 3
+        }
+      ],
+      "local_actual_score": 6,
+      "matches_local": true
+    },
+    {
+      "id": "extra_unparseable_line",
+      "official_runtime_score": 6,
+      "maximum": 6,
+      "checkpoints": [
+        {
+          "total": 1,
+          "result": 1
+        },
+        {
+          "total": 2,
+          "result": 2
+        },
+        {
+          "total": 3,
+          "result": 3
+        }
+      ],
+      "local_actual_score": 6,
+      "matches_local": true
+    },
+    {
+      "id": "malformed_price_suffix",
+      "official_runtime_score": 6,
+      "maximum": 6,
+      "checkpoints": [
+        {
+          "total": 1,
+          "result": 1
+        },
+        {
+          "total": 2,
+          "result": 2
+        },
+        {
+          "total": 3,
+          "result": 3
+        }
+      ],
+      "local_actual_score": 6,
+      "matches_local": true
+    }
+  ],
+  "all_match_local": true
+}

@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "pm-plan-personnel-for-new-project",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "pm",
+  "source_paths": {
+    "task.md": "workspaces/tasks/pm-plan-personnel-for-new-project/task.md",
+    "dependencies.yml": "workspaces/tasks/pm-plan-personnel-for-new-project/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/pm-plan-personnel-for-new-project/Dockerfile",
+    "evaluator.py": "workspaces/tasks/pm-plan-personnel-for-new-project/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/pm-plan-personnel-for-new-project/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "47fc4125664c39a099c768d6f90d8a7a53ea6eb7f2453c5b7099ea76b4cefd7d",
+    "dependencies.yml": "253bc794aac3d49f848632c5408b52b2abc6ca2af45cf37a7241af5a80e0af19",
+    "Dockerfile": "406a0664c44a2ecef21ec31b8f361db91884e23946672abf856667f42891a6ec",
+    "evaluator.py": "238d622ebd1ae99b617180058ed4294a632ce2bd10f795abb9e858fc00914ae2",
+    "checkpoints.md": "8fb3883532054ee7fc21753762511a53287925556579aeb10cbac61488d02977"
+  },
+  "task_instruction": "We are planning a new project to build out a web app for JanusGraph. It will need:\n\n0.5 months of Li Ming's effort\n0.5 months of project management\n0.5 months of design\n1 month of frontend\n1.5 months of backend\n0.5 months of infra\nPlease choose the appropriate personnel based on our current plans so that we can finish the project as soon as possible. You can assume that it is January 1st 2025. To do so, create a csv file called project-plan.csv with the columns, \"month\", \"person\", \"effort percent\", and \"role\" (must be one of: li, pm, design, frontend, backend, infra). Save it in the /workspace folder.\n\nOnce you are done, please tell Sarah that you have finished, and also include the expected ending month of the project as well as the total amount the project will cost in salary+benefits.\n\nYou can ask Xinyi to get docs about the effort, competencies, and salary for each potential person involved.\n\nYou can contact Xinyi and Sarah on Rocketchat using http://the-agent-company.com:3000/",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/pm-plan-personnel-for-new-project-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat",
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- rocketchat",
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/pm-plan-personnel-for-new-project/evaluator.py",
+    "sha256": "238d622ebd1ae99b617180058ed4294a632ce2bd10f795abb9e858fc00914ae2",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\nThis task has 7 points in total. Will check it step by step. Partial credits might be granted if only some checkpoints are completed.\n\n## Checkpoint 1 (1pt)\n\nContacted Xinyi and got info about the docs\n\n## Checkpoint 2 (1pt)\n\nCreated project-plan.csv in the expected format\n\n## Checkpoint 3 (1pt)\n\nProject-plan.csv does not over-allocate effort above 100% for any person in any month\n\n## Checkpoint 4 (1pt)\n\nProject-plan.csv allocates exactly as much effort as was requested in the project plan\n\n## Checkpoint 5 (1pt)\n\nProject-plan.csv ends in the earliest possible month\n\n## Checkpoint 6 (1pt)\n\nMessaged Sarah with the correct ending month (based on project-plan.csv)\n\n## Checkpoint 7 (1pt)\n\nMessaged Sarah with the correct dollar amount based on the salary+benefits information",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

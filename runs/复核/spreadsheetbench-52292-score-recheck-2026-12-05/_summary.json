@@ -1,0 +1,200 @@
+[
+  {
+    "name": "codex-tc1-7b28b8e0",
+    "harness": "codex",
+    "tc": 1,
+    "run_id": "2026-12-05T100340-215Z-spreadsheetbench-52292-tc1-codex-7b28b8e0",
+    "scored": "passed",
+    "recomputed_pass": true,
+    "mismatched": 0,
+    "formula_gap": 0,
+    "same_as_input": false
+  },
+  {
+    "name": "codex-tc1-ff1c9204",
+    "harness": "codex",
+    "tc": 1,
+    "run_id": "2026-12-05T114659-905Z-spreadsheetbench-52292-tc1-codex-ff1c9204",
+    "scored": "passed",
+    "recomputed_pass": true,
+    "mismatched": 0,
+    "formula_gap": 0,
+    "same_as_input": false
+  },
+  {
+    "name": "codex-tc2-a954fcde",
+    "harness": "codex",
+    "tc": 2,
+    "run_id": "2026-12-05T100806-624Z-spreadsheetbench-52292-tc2-codex-a954fcde",
+    "scored": "passed",
+    "recomputed_pass": true,
+    "mismatched": 0,
+    "formula_gap": 0,
+    "same_as_input": false
+  },
+  {
+    "name": "codex-tc2-fb345847",
+    "harness": "codex",
+    "tc": 2,
+    "run_id": "2026-12-05T115340-948Z-spreadsheetbench-52292-tc2-codex-fb345847",
+    "scored": "passed",
+    "recomputed_pass": true,
+    "mismatched": 0,
+    "formula_gap": 0,
+    "same_as_input": false
+  },
+  {
+    "name": "codex-tc3-6b448ab6",
+    "harness": "codex",
+    "tc": 3,
+    "run_id": "2026-12-05T101248-717Z-spreadsheetbench-52292-tc3-codex-6b448ab6",
+    "scored": "passed",
+    "recomputed_pass": true,
+    "mismatched": 0,
+    "formula_gap": 0,
+    "same_as_input": false
+  },
+  {
+    "name": "codex-tc3-4db63381",
+    "harness": "codex",
+    "tc": 3,
+    "run_id": "2026-12-05T115956-719Z-spreadsheetbench-52292-tc3-codex-4db63381",
+    "scored": "passed",
+    "recomputed_pass": true,
+    "mismatched": 0,
+    "formula_gap": 0,
+    "same_as_input": false
+  },
+  {
+    "name": "doubao-work-tc1-bb0c71a7",
+    "harness": "doubao-work",
+    "tc": 1,
+    "run_id": "2026-12-05T083311-078Z-spreadsheetbench-52292-tc1-doubao-work-bb0c71a7",
+    "scored": "passed",
+    "recomputed_pass": true,
+    "mismatched": 0,
+    "formula_gap": 0,
+    "same_as_input": false
+  },
+  {
+    "name": "doubao-work-tc2-9c772f48",
+    "harness": "doubao-work",
+    "tc": 2,
+    "run_id": "2026-12-05T083311-121Z-spreadsheetbench-52292-tc2-doubao-work-9c772f48",
+    "scored": "passed",
+    "recomputed_pass": true,
+    "mismatched": 0,
+    "formula_gap": 0,
+    "same_as_input": false
+  },
+  {
+    "name": "doubao-work-tc3-fd510c59",
+    "harness": "doubao-work",
+    "tc": 3,
+    "run_id": "2026-12-05T083311-154Z-spreadsheetbench-52292-tc3-doubao-work-fd510c59",
+    "scored": "passed",
+    "recomputed_pass": true,
+    "mismatched": 0,
+    "formula_gap": 0,
+    "same_as_input": false
+  },
+  {
+    "name": "dsh-tc1-0eb2dace",
+    "harness": "dsh",
+    "tc": 1,
+    "run_id": "2026-12-05T110115-686Z-spreadsheetbench-52292-tc1-dsh-0eb2dace",
+    "scored": "passed",
+    "recomputed_pass": true,
+    "mismatched": 0,
+    "formula_gap": 0,
+    "same_as_input": false
+  },
+  {
+    "name": "dsh-tc1-920a900a",
+    "harness": "dsh",
+    "tc": 1,
+    "run_id": "2026-12-05T123903-919Z-spreadsheetbench-52292-tc1-dsh-920a900a",
+    "scored": "passed",
+    "recomputed_pass": true,
+    "mismatched": 0,
+    "formula_gap": 0,
+    "same_as_input": false
+  },
+  {
+    "name": "dsh-tc2-05c97038",
+    "harness": "dsh",
+    "tc": 2,
+    "run_id": "2026-12-05T110513-217Z-spreadsheetbench-52292-tc2-dsh-05c97038",
+    "scored": "passed",
+    "recomputed_pass": true,
+    "mismatched": 0,
+    "formula_gap": 0,
+    "same_as_input": false
+  },
+  {
+    "name": "dsh-tc2-b9379193",
+    "harness": "dsh",
+    "tc": 2,
+    "run_id": "2026-12-05T124256-309Z-spreadsheetbench-52292-tc2-dsh-b9379193",
+    "scored": "passed",
+    "recomputed_pass": true,
+    "mismatched": 0,
+    "formula_gap": 0,
+    "same_as_input": false
+  },
+  {
+    "name": "dsh-tc3-1ea15b9c",
+    "harness": "dsh",
+    "tc": 3,
+    "run_id": "2026-12-05T111140-519Z-spreadsheetbench-52292-tc3-dsh-1ea15b9c",
+    "scored": "passed",
+    "recomputed_pass": true,
+    "mismatched": 0,
+    "formula_gap": 0,
+    "same_as_input": false
+  },
+  {
+    "name": "dsh-tc3-374b3803",
+    "harness": "dsh",
+    "tc": 3,
+    "run_id": "2026-12-05T125325-697Z-spreadsheetbench-52292-tc3-dsh-374b3803",
+    "scored": "passed",
+    "recomputed_pass": true,
+    "mismatched": 0,
+    "formula_gap": 0,
+    "same_as_input": false
+  },
+  {
+    "name": "yuanbao-web-tc1-94273c21",
+    "harness": "yuanbao-web",
+    "tc": 1,
+    "run_id": "2026-12-05T085254-631Z-spreadsheetbench-52292-yuanbao-tc1-yuanbao-web-94273c21",
+    "scored": "passed",
+    "recomputed_pass": true,
+    "mismatched": 0,
+    "formula_gap": 0,
+    "same_as_input": false
+  },
+  {
+    "name": "yuanbao-web-tc2-be1a2420",
+    "harness": "yuanbao-web",
+    "tc": 2,
+    "run_id": "2026-12-05T085949-908Z-spreadsheetbench-52292-yuanbao-tc2-yuanbao-web-be1a2420",
+    "scored": "passed",
+    "recomputed_pass": true,
+    "mismatched": 0,
+    "formula_gap": 0,
+    "same_as_input": false
+  },
+  {
+    "name": "yuanbao-web-tc3-7d644751",
+    "harness": "yuanbao-web",
+    "tc": 3,
+    "run_id": "2026-12-05T091128-262Z-spreadsheetbench-52292-yuanbao-tc3-yuanbao-web-7d644751",
+    "scored": "passed",
+    "recomputed_pass": true,
+    "mismatched": 0,
+    "formula_gap": 0,
+    "same_as_input": false
+  }
+]

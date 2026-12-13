@@ -1,0 +1,191 @@
+{
+  "record_version": "0.2",
+  "run_id": "2026-12-06T064903-644Z-spreadsheetbench-44389-tc3-codex-container-24688b00",
+  "previous_run_id": null,
+  "product": {
+    "product_id": "codex",
+    "entry_id": "codex-container-cli",
+    "product_version": "0.172.0",
+    "version_evidence": "pinned by the container image (npm @openai/codex@0.172.0)",
+    "model": null,
+    "model_evidence": null,
+    "mode": "cli-exec-in-container"
+  },
+  "adapter": {
+    "adapter_id": "codex-container",
+    "revision": "0.1.0",
+    "launcher_version": "0.1.0",
+    "launcher_implementation_ref": "../../../automation开发/isolation/run-codex-container.mjs",
+    "launcher_implementation_sha256": "a2bfd31f7f5f6022de4175a460793df31b24e3fdbac517132fcdc8c721e896b6",
+    "implementation_ref": "../../../automation开发/isolation/codex-image/Dockerfile",
+    "implementation_sha256": "e9f26a99c98bc56b0164f1be9ca1753a15b5ad17b60672c9891e544747fb8094",
+    "config_ref": "case.json",
+    "source_config_ref": "../../../automation开发/configs/codex-chatanywhere.example.json",
+    "source_config_sha256": "4bc56206cc7241eaada6462e1a26b00f4016d352e053e981e72bc129914c7f9a",
+    "automation_mode": "automatic",
+    "profile": "exec"
+  },
+  "task": {
+    "task_id": "44389",
+    "task_version": "1.0",
+    "contract_version": "0.2",
+    "case_id": "spreadsheetbench-44389-tc3",
+    "package_ref": "case.json",
+    "case_sha256": "56f78bf3fb1195d3b9ca8cf26b3dc30b18de086dbf02bf7e530be5ffeaff7c5e",
+    "prompt_sha256": "147eed63b34ab6e473f1cd780dda1d981770ee39abce8b8a5d2f42b6f8f3d946",
+    "prompt_source_sha256": "147eed63b34ab6e473f1cd780dda1d981770ee39abce8b8a5d2f42b6f8f3d946",
+    "inputs": [
+      {
+        "path": "inputs/3_44389_input.xlsx",
+        "size_bytes": 11667,
+        "sha256": "15ecded7bf1e48f39b29d1252713b1d8b5c902eaa9900b2cd13f2f9c1761ec60"
+      }
+    ]
+  },
+  "environment": {
+    "os": "linux-container",
+    "workspace_ref": "runs/automation/<run_id>",
+    "container_workspace": "/workspace",
+    "permissions": {
+      "requested": "codex --sandbox danger-full-access inside container",
+      "enforcement": "container mount set + internal network allowlist, verified by the preflight run referenced in isolation.preflight_ref",
+      "enforcement_verified": true
+    }
+  },
+  "model_condition": {
+    "requested_model": "deepseek-v4.1-flash-1017",
+    "provider": "chatanywhere",
+    "reasoning_effort": "high",
+    "api_base_url": "http://credential-relay:8080/v1",
+    "upstream_api_base_url": "https://api.chatanywhere.tech/v1",
+    "wire_api": "responses",
+    "model_evidence": "requested only; the container log carries no server-side model identity"
+  },
+  "isolation": {
+    "type": "docker-linux-container",
+    "image": "harness-eval-codex:0.172.0",
+    "image_id": "sha256:3e2f4e93fdc7765cd2b36fb0123facf4dd242dde244b2474bd582a87d1e80df3",
+    "codex_version": "0.172.0",
+    "container_name_label": "harness-eval=purpose:task-run",
+    "container_name": "harness-eval-codex-run-24688b00",
+    "mounts": [
+      "F:\\大学\\大三上\\Harness评测-交付\\runs\\自动化\\2026-12-06T064903-644Z-spreadsheetbench-44389-tc3-codex-container-24688b00\\workspace:/workspace",
+      "F:\\大学\\大三上\\Harness评测-交付\\runs\\自动化\\2026-12-06T064903-644Z-spreadsheetbench-44389-tc3-codex-container-24688b00\\codexhome:/codexhome"
+    ],
+    "mount_policy": "only runDir/workspace (/workspace: inputs, task text on stdin, outputs) and an empty per-run CODEX_HOME (/codexhome); run.json, case.json, prompt.md and artifacts stay outside the mount",
+    "workspace_layout": "runDir/workspace is the only product-visible tree; runDir/{run.json,trace.json,case.json,prompt.md,artifacts,codexhome} are host-only",
+    "host_codex_home": "C:/Users/21157/.codex (E:/.codex, ~1.35 GB rollouts) is neither mounted nor copied",
+    "evaluator_material_inside_container": "none (eval-private, .cache, runs/**, runs/review, cases/private are not mounted)",
+    "network": {
+      "mode": "restricted",
+      "allowlist_host": "credential-relay:8080/v1 (upstream api.chatanywhere.tech:443)",
+      "enforced_by": "Codex is attached only to internal network harness-eval-codex-egress-24688b00; credential relay harness-eval-codex-relay-24688b00 (172.23.0.2) is the only peer and is the sole container attached to dedicated egress network harness-eval-codex-relay-egress-24688b00",
+      "note": "The relay application forwards only to api.chatanywhere.tech:443; it adds Authorization in memory. Codex sends unauthenticated HTTP over the internal network and has no route to the relay egress network."
+    },
+    "inner_sandbox": "codex --sandbox danger-full-access inside the container; the Windows mxc backend is unavailable and CODEX_HOME is outside the workspace, so the container mount set plus the internal network are the enforced boundary",
+    "credential": {
+      "source": "windows_dpapi",
+      "injection": "docker exec stdin to relay process memory",
+      "codex_container_environment": "not injected",
+      "value_recorded": false
+    },
+    "preflight_ref": "codex-container-2026-12-06T040529-419Z",
+    "scoring_location": "host side, after container exit; evaluator and answers stay outside the container",
+    "redaction": {
+      "credential_value_redacted_files": 0,
+      "shell_snapshots_removed": true
+    }
+  },
+  "timing": {
+    "started_at": "2026-12-06T06:49:05.567Z",
+    "ended_at": "2026-12-06T07:04:05.595Z",
+    "duration_ms": 900028
+  },
+  "submission": {
+    "status": "unconfirmed",
+    "actual_prompt_ref": "prompt.md",
+    "actual_inputs": [
+      {
+        "path": "inputs/3_44389_input.xlsx",
+        "size_bytes": 11667,
+        "sha256": "15ecded7bf1e48f39b29d1252713b1d8b5c902eaa9900b2cd13f2f9c1761ec60"
+      }
+    ],
+    "transformations": [
+      {
+        "type": "prompt_stdin",
+        "prompt_sha256": "147eed63b34ab6e473f1cd780dda1d981770ee39abce8b8a5d2f42b6f8f3d946",
+        "delivery": "attempted"
+      }
+    ],
+    "evidence_refs": []
+  },
+  "execution": {
+    "status": "timed_out",
+    "completion_evidence": {
+      "container_exit_code": null,
+      "signal": "SIGTERM",
+      "timeout_at": "2026-12-06T07:04:05.595Z",
+      "timeout_seconds": 900,
+      "timed_out": true,
+      "spawn_error": "spawnSync docker ETIMEDOUT"
+    },
+    "error": null
+  },
+  "artifacts": [
+    {
+      "path": "outputs/44389_3_output.xlsx",
+      "evidence_path": "artifacts/outputs/44389_3_output.xlsx",
+      "size_bytes": null,
+      "sha256": null,
+      "collection_status": "missing"
+    }
+  ],
+  "observations": [
+    {
+      "source": "container_process",
+      "container_exit_code": null,
+      "signal": "SIGTERM",
+      "timed_out": true,
+      "raw_evidence_refs": [
+        "stdout.log",
+        "stderr.log",
+        "events.jsonl"
+      ],
+      "codex_cli_json_stream_collected": true,
+      "internal_trace_available": false
+    },
+    {
+      "source": "workspace_input_integrity",
+      "paths": [
+        "inputs/3_44389_input.xlsx"
+      ],
+      "scope": "declared_inputs_copied_from_case",
+      "status": "verified_at_copy"
+    }
+  ],
+  "missing": [
+    {
+      "field": "product.model",
+      "reason": "not_visible",
+      "detail": "Server-side model identity is not reported back into the container log."
+    },
+    {
+      "field": "environment.permissions.inner_sandbox_enforcement",
+      "reason": "not_applicable",
+      "detail": "Codex inner sandbox is disabled by design; the container mount set and internal network are the boundary."
+    }
+  ],
+  "verification": {
+    "isolation_preflight_ref": "codex-container-2026-12-06T040529-419Z",
+    "answers_reachable_inside_container": "no (not mounted; verified by preflight probe)",
+    "scoring_outside_container": true,
+    "codex_model_request_succeeded": false,
+    "codex_process_key_variable_present": "not_checked",
+    "command_key_variable_present": "not_checked"
+  },
+  "notes": [
+    "Codex run inside the container boundary."
+  ],
+  "verdict": null
+}

@@ -1,0 +1,154 @@
+{
+  "record_version": "0.2",
+  "run_id": "2026-12-10T044321-466Z-theagentcompany-ds-stock-analysis-slides-local-codex-7f821871",
+  "previous_run_id": null,
+  "product": {
+    "product_id": "codex",
+    "entry_id": "codex-cli-exec",
+    "product_version": null,
+    "version_evidence": null,
+    "model": null,
+    "model_evidence": null,
+    "mode": null
+  },
+  "adapter": {
+    "adapter_id": "codex",
+    "revision": "0.2.0",
+    "launcher_version": "0.2.0",
+    "launcher_implementation_ref": "../../../automation开发/runner/main.mjs",
+    "launcher_implementation_sha256": "26d4164e6820be97c365137804ba77aa707d74b8f628ec3032c3116c5d78214c",
+    "implementation_ref": "../../../automation开发/adapters/codex.mjs",
+    "implementation_sha256": "b9d3684ff2d7c226d7a7148e09c9cfa8e68875fbc5e39bb699edf5efcf3770a5",
+    "implementation_files": [
+      {
+        "ref": "automation开发/adapters/codex.mjs",
+        "sha256": "b9d3684ff2d7c226d7a7148e09c9cfa8e68875fbc5e39bb699edf5efcf3770a5",
+        "size_bytes": 13170
+      },
+      {
+        "ref": "automation开发/runner/deepseek-credential.mjs",
+        "sha256": "469a7997d840441222f69e7332fcaa6a44121673896c5551198c1f1bcb0ade3c",
+        "size_bytes": 6393
+      },
+      {
+        "ref": "automation开发/runner/chatanywhere-credential.mjs",
+        "sha256": "a9e00d8f85b2b86b1ccc68cda3e59f6000553e224c5f0a00b6751b2428f440eb",
+        "size_bytes": 8330
+      }
+    ],
+    "config_ref": "adapter-config.snapshot.json",
+    "config_sha256": "a959f3ea5d80ebb1b95c974cc12233f9dc0ef2d8fcacdddcedf7d346bd8d0dbf",
+    "source_config_ref": "../../../cases/public/theagentcompany-ds-stock-analysis-slides-local/codex-chatanywhere-deepseek-v4.1-flash-1017-high.example.json",
+    "source_config_sha256": "426418cd21e6469911c0908ac880c97f0755a2fccd26a906624fb72a9a1920f2",
+    "automation_mode": "automatic",
+    "profile": null
+  },
+  "task": {
+    "task_id": "ds-stock-analysis-slides",
+    "task_version": "0.1-local-file-adaptation",
+    "contract_version": "0.2",
+    "case_id": "theagentcompany-ds-stock-analysis-slides-local",
+    "package_ref": "case.json",
+    "case_sha256": "254caeb863e0a8191a7e549103f1ddb2bc599506a6eae19cf14b187d3583c2c3",
+    "prompt_sha256": "8cd4a82b824233b3acc608f190a7f640e9340947f18fea3070ba711eea4be92b",
+    "prompt_source_sha256": "8cd4a82b824233b3acc608f190a7f640e9340947f18fea3070ba711eea4be92b",
+    "inputs": [
+      {
+        "path": "inputs/stock_data.csv",
+        "size_bytes": 370122,
+        "sha256": "1b8940d298205bed6700b1f7aea0321385c5aff0599f3fcec173300c9bb3fcbf"
+      }
+    ]
+  },
+  "environment": {
+    "os": "win32",
+    "workspace_ref": "system-temp/HarnessEval/2026-12-10T044321-466Z-theagentcompany-ds-stock-analysis-slides-local-codex-7f821871",
+    "permissions": {
+      "requested_sandbox": "workspace-write",
+      "runtime_enforcement": "unverified"
+    },
+    "limits": {
+      "timeout_seconds": 1200
+    }
+  },
+  "model_condition": {
+    "provider_id": "chatanywhere",
+    "endpoint_ref": "https://api.chatanywhere.tech/v1",
+    "wire_api": "responses",
+    "requested_model": "deepseek-v4.1-flash-1017",
+    "effective_model": null,
+    "requested_reasoning_effort": "high",
+    "effective_reasoning_effort": null,
+    "credential_source": "none",
+    "credential_present": false,
+    "match_status": "unknown",
+    "evidence_refs": []
+  },
+  "timing": {
+    "started_at": null,
+    "ended_at": null
+  },
+  "submission": {
+    "status": "unconfirmed",
+    "actual_prompt_ref": "prompt.md",
+    "actual_inputs": [],
+    "transformations": [],
+    "evidence_refs": []
+  },
+  "execution": {
+    "status": "not_admitted",
+    "completion_evidence": null,
+    "error": {
+      "code": "adapter_not_admitted",
+      "message": "Codex ChatAnywhere mode is missing supported settings: chatanywhere_api_key.",
+      "phase": "preflight"
+    }
+  },
+  "operator_actions": [],
+  "retry_events": [],
+  "artifacts": [],
+  "evidence": [
+    {
+      "kind": "events",
+      "path": "events.jsonl",
+      "sha256": "7bd7e73f871566c57554109d4d76437deb506e70ab4d423cdbf9ea594609a933",
+      "source": "launcher"
+    }
+  ],
+  "observations": [],
+  "missing": [
+    {
+      "field": "product.product_version",
+      "reason": "unknown",
+      "detail": "Not yet captured by this adapter."
+    },
+    {
+      "field": "product.model",
+      "reason": "not_visible",
+      "detail": "Model identity is not assumed from the product name."
+    },
+    {
+      "field": "environment.permissions.enforcement",
+      "reason": "unknown",
+      "detail": "Requested permission mode is recorded, but runtime enforcement is not verified."
+    },
+    {
+      "field": "adapter.chatanywhere_api_key",
+      "reason": "unknown",
+      "detail": "Codex ChatAnywhere mode is missing supported settings: chatanywhere_api_key."
+    }
+  ],
+  "verification": {
+    "status": "not_performed",
+    "method": null,
+    "evidence_refs": []
+  },
+  "notes": null,
+  "network_search": {
+    "policy_ref": "automation开发/configs/network-policy/codex.json",
+    "status": "unknown",
+    "reason": "no_network_policy_declared",
+    "search_control": null,
+    "verification": null
+  }
+}

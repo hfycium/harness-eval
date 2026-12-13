@@ -1,0 +1,2 @@
+{"sequence":1,"timestamp":"2026-12-06T04:53:26.881Z","phase":"prepare","actor":"launcher","event":"run_created","result":"ok","details":{"run_id":"2026-12-06T045326-855Z-isolation-probe-search-doubao-work-f77988b6"}}
+{"sequence":2,"timestamp":"2026-12-06T04:53:26.884Z","phase":"prepare","actor":"launcher","event":"prepare_only","result":"ok","details":{}}

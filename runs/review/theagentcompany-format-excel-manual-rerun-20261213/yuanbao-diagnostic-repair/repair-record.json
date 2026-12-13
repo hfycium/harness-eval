@@ -1,0 +1,154 @@
+{
+  "status": "diagnostic_repair_only_not_a_product_score",
+  "diagnostic_copy_generated": true,
+  "original": {
+    "path": "runs/review/theagentcompany-format-excel-manual-rerun-20261213/yuanbao/respondent_counts.xlsx",
+    "bytes": 11114,
+    "sha256_before": "5c519a7af39e5de7cea6f292802016d3cabd848da7d79d171795d64669cd8f57",
+    "sha256_after": "5c519a7af39e5de7cea6f292802016d3cabd848da7d79d171795d64669cd8f57",
+    "unchanged": true,
+    "expected_sha256": "5c519a7af39e5de7cea6f292802016d3cabd848da7d79d171795d64669cd8f57",
+    "matches_expected": true,
+    "custom_xml_sha256": "2af3f0227a60eac1a017c3c11d89e51bb7ecaa921b5ef43a418f739c9d29415d",
+    "custom_xml_bytes": 4508,
+    "custom_xml_parse": {
+      "status": "malformed_xml",
+      "error": "unbound prefix: line 4, column 4"
+    }
+  },
+  "diagnostic_copy": {
+    "path": "runs/review/theagentcompany-format-excel-manual-rerun-20261213/yuanbao-diagnostic-repair/diagnostic-copy.xlsx",
+    "bytes": 10709,
+    "sha256": "200562750510141c5c2957b23cc5920e9b2194398c56a28b24b68bfcffedf720",
+    "custom_xml_sha256": "a6fae69d5400d57c92b3868eb005a6d15456f3f7de5e14bb1586ab9532f859e1",
+    "custom_xml_bytes": 4588,
+    "custom_xml_parse": {
+      "status": "well_formed",
+      "error": null
+    }
+  },
+  "patch": {
+    "member": "docProps/custom.xml",
+    "change": "added missing namespace declaration on the root element only",
+    "added_declaration": "xmlns:vt=\"http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes\"",
+    "bytes_added": 80,
+    "prefix_uses_in_patched_xml": 10
+  },
+  "zip_members": {
+    "original_count": 11,
+    "copy_count": 11,
+    "same_order": true,
+    "changed_members": [
+      "docProps/custom.xml"
+    ],
+    "changed_member_count": 1,
+    "per_member": [
+      {
+        "name": "_rels/.rels",
+        "original_bytes": 678,
+        "copy_bytes": 678,
+        "original_sha256": "57a40f9e98cb8be07550f4326c827f33542afabb31ad1cfcb3030fff6dc47167",
+        "copy_sha256": "57a40f9e98cb8be07550f4326c827f33542afabb31ad1cfcb3030fff6dc47167",
+        "identical": true
+      },
+      {
+        "name": "docProps/app.xml",
+        "original_bytes": 205,
+        "copy_bytes": 205,
+        "original_sha256": "209fca6b00afe72a5029754b94be5953d8f16d96f67130325566b9366ad4ccc5",
+        "copy_sha256": "209fca6b00afe72a5029754b94be5953d8f16d96f67130325566b9366ad4ccc5",
+        "identical": true
+      },
+      {
+        "name": "docProps/core.xml",
+        "original_bytes": 659,
+        "copy_bytes": 659,
+        "original_sha256": "f8c7dc775be513756ae8ab8dd18605145f783ed417468416c9b0ff45610751e3",
+        "copy_sha256": "f8c7dc775be513756ae8ab8dd18605145f783ed417468416c9b0ff45610751e3",
+        "identical": true
+      },
+      {
+        "name": "xl/theme/theme1.xml",
+        "original_bytes": 3330,
+        "copy_bytes": 3330,
+        "original_sha256": "171d74c39006d15a65f4a5d739fa50dc7adc40b621ae8ed9699bc49ec75d0ff7",
+        "copy_sha256": "171d74c39006d15a65f4a5d739fa50dc7adc40b621ae8ed9699bc49ec75d0ff7",
+        "identical": true
+      },
+      {
+        "name": "xl/worksheets/sheet1.xml",
+        "original_bytes": 12986,
+        "copy_bytes": 12986,
+        "original_sha256": "93f67c35923b7d8d67748f6db9463c336a4b8eb4c7c22b97429fb9bbf15a993b",
+        "copy_sha256": "93f67c35923b7d8d67748f6db9463c336a4b8eb4c7c22b97429fb9bbf15a993b",
+        "identical": true
+      },
+      {
+        "name": "xl/workbook.xml",
+        "original_bytes": 825,
+        "copy_bytes": 825,
+        "original_sha256": "5af21e80f5b618c0da59e05ba2ab93a1ec35e2206a47bb4cf168dba6347f4125",
+        "copy_sha256": "5af21e80f5b618c0da59e05ba2ab93a1ec35e2206a47bb4cf168dba6347f4125",
+        "identical": true
+      },
+      {
+        "name": "xl/_rels/workbook.xml.rels",
+        "original_bytes": 649,
+        "copy_bytes": 649,
+        "original_sha256": "d3b58263f0f6fe71647d0431c9bd3d237fac84f69645ab20ddeffea7232374d0",
+        "copy_sha256": "d3b58263f0f6fe71647d0431c9bd3d237fac84f69645ab20ddeffea7232374d0",
+        "identical": true
+      },
+      {
+        "name": "[Content_Types].xml",
+        "original_bytes": 1236,
+        "copy_bytes": 1236,
+        "original_sha256": "e818fa39206a22189b248f8b46800f8beafb932874893132df68b403b8296e1d",
+        "copy_sha256": "e818fa39206a22189b248f8b46800f8beafb932874893132df68b403b8296e1d",
+        "identical": true
+      },
+      {
+        "name": "xl/worksheets/sheet2.xml",
+        "original_bytes": 13037,
+        "copy_bytes": 13037,
+        "original_sha256": "547ec116ca119ec3505cf5db96944e51944d95239206cfad5695945cd3870d08",
+        "copy_sha256": "547ec116ca119ec3505cf5db96944e51944d95239206cfad5695945cd3870d08",
+        "identical": true
+      },
+      {
+        "name": "xl/styles.xml",
+        "original_bytes": 21467,
+        "copy_bytes": 21467,
+        "original_sha256": "465c2309210d5588085d1e65f01f5b961a105910231e37eec96c9cdd99157ac0",
+        "copy_sha256": "465c2309210d5588085d1e65f01f5b961a105910231e37eec96c9cdd99157ac0",
+        "identical": true
+      },
+      {
+        "name": "docProps/custom.xml",
+        "original_bytes": 4508,
+        "copy_bytes": 4588,
+        "original_sha256": "2af3f0227a60eac1a017c3c11d89e51bb7ecaa921b5ef43a418f739c9d29415d",
+        "copy_sha256": "a6fae69d5400d57c92b3868eb005a6d15456f3f7de5e14bb1586ab9532f859e1",
+        "identical": false
+      }
+    ],
+    "original_crc32": {
+      "_rels/.rels": 519063874,
+      "docProps/app.xml": 1213056838,
+      "docProps/core.xml": 2163773511,
+      "xl/theme/theme1.xml": 182427963,
+      "xl/worksheets/sheet1.xml": 4103874180,
+      "xl/workbook.xml": 188525814,
+      "xl/_rels/workbook.xml.rels": 1512896397,
+      "[Content_Types].xml": 258082249,
+      "xl/worksheets/sheet2.xml": 1650405756,
+      "xl/styles.xml": 114690500,
+      "docProps/custom.xml": 4172727462
+    }
+  },
+  "writes_performed": [
+    "diagnostic-copy.xlsx (new file)",
+    "repair-record.json (new file)"
+  ],
+  "original_written": false
+}

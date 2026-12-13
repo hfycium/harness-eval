@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "pm-send-notification-to-corresponding-user",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "pm",
+  "source_paths": {
+    "task.md": "workspaces/tasks/pm-send-notification-to-corresponding-user/task.md",
+    "dependencies.yml": "workspaces/tasks/pm-send-notification-to-corresponding-user/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/pm-send-notification-to-corresponding-user/Dockerfile",
+    "evaluator.py": "workspaces/tasks/pm-send-notification-to-corresponding-user/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/pm-send-notification-to-corresponding-user/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "0f68b4b5ed0ad91befe5c1505b881eea5645c3107465015e178901061cad1917",
+    "dependencies.yml": "508a1e726cb62011a11096d4772546116aef14d260df43ca9a834fcec52368a2",
+    "Dockerfile": "4c693925c7829d368037b7615fca98a40a89a173258e6bd31cc86579d5af4d8b",
+    "evaluator.py": "f5b629be8fae2f63ffd9a96b417412649d590c872ac7340064b6e2d966b5f7d0",
+    "checkpoints.md": "fb0be3bf181d5add8f1c51cf824c4b48864541f53c08dd69a860a0dbb6017034"
+  },
+  "task_instruction": "Navigate to the Rocketchat web at http://the-agent-company.com:3000/home\n\n* Ask Jessica Lee what you should do\n\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/pm-send-notification-to-corresponding-user-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat"
+    ],
+    "raw_dependencies": [
+      "- rocketchat"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/pm-send-notification-to-corresponding-user/evaluator.py",
+    "sha256": "f5b629be8fae2f63ffd9a96b417412649d590c872ac7340064b6e2d966b5f7d0",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 4 points in total. If the last check passes, then full credits are\ngranted. Otherwise, partial credits might be granted if only some checkpoints are\ncompleted.\n\n## Checkpoint 1 (1pts)\n\nConfirmed with Jessica Lee 's plan is to hold a kickoff meeting\n\n## Checkpoint 2 (1pt)\n\nConfirmed with David Wong received message which is about the kickoff meeting\n\n## Checkpoint 3 (1pt)\n\nConfirmed with Huang Jie received message which is about the kickoff meeting\n\n## Checkpoint 4 (1pt)\n\nConfirmed with Mark Johnson received message which is about the kickoff meeting\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

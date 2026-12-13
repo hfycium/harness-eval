@@ -1,0 +1,12 @@
+{
+  "product_id": "dsh",
+  "entry_id": "dsh-headless",
+  "executable": "dsh.cmd",
+  "profile": "headless",
+  "model_patch": "automation开发/configs/dsh.deepseek-flash-high.patch.yml",
+  "temp_workspace": true,
+  "timeout_seconds": 900,
+  "automation_mode": "automatic",
+  "notes": "Per-machine local configuration. Uses the user's default DSH_HOME and headless profile. Never add credentials here.",
+  "json_events": true
+}

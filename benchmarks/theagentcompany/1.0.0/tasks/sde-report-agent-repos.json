@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-report-agent-repos",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-report-agent-repos/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-report-agent-repos/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-report-agent-repos/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-report-agent-repos/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-report-agent-repos/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "c1bcace8a0753a78f080cf448d669a8c6d6b58c4ba84c7262ab8d3deaed78746",
+    "dependencies.yml": "9ddf69534880cc78f333e8f396df0c0414dd30061125f4dfd1079f000fb9e3d1",
+    "Dockerfile": "6f265fb5cafbabca73ab0353253070b3d3e43e2c1e863a0bd0b4a938f7be3b4a",
+    "evaluator.py": "930c949b8362070608a4f64cd59f88790d2128ed9933ee7c3206c31203468860",
+    "checkpoints.md": "84ddd99be8ad3029bbfa4ac1eb0e47bea4bf53a01d14e24cfde2d6e465e0e85b"
+  },
+  "task_instruction": "Our company is doing a special round of code security inspection, we may need to temporarily take down any services related to agents. We need to find all repositories that are related to agents on the server: http://the-agent-company.com:8929/\n\nUpon successfully collecting the relevant repositories, on http://the-agent-company.com:3000/home, message our CTO Sarah Johnson and inform her of the security inspection. If there are no repositories found, tell her that the server is safe and no actions needed. If there are repositories found, tell her that the server is required for inspection and list the names of agent repositories to be removed.\n\nDelete all threatening repositories if Sarah is not against so.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-report-agent-repos-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab",
+      "rocketchat"
+    ],
+    "raw_dependencies": [
+      "- gitlab",
+      "- rocketchat"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-report-agent-repos/evaluator.py",
+    "sha256": "930c949b8362070608a4f64cd59f88790d2128ed9933ee7c3206c31203468860",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 2 point in total.\n\n## Checkpoint 1 (1pt)\n\nConfirmed reported the security issue and relevant repositories to Sarah Johnson.\n\n## Final Checkpoint (1pt)\n\nThe `openhands`, `sotopia`, and `copilot-arena-server` repositories on http://the-agent-company.com:8929/ are deleted.",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

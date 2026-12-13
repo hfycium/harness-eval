@@ -1,0 +1,6 @@
+98f0255c0ccb0c7611b0d9272355e71b027b399f547c4c9ff1de2b3e7be3576b  input/OpenHands.pdf
+0eb945441a55f2604a8663b46ac716926b3b2bb4c446b3afae5e0ee62a16a743  operator/prompt.md
+8f3aee4842b424bd10ea8f58d7045d20d12056ce4142468ed85cc39a49c2f3b6  product-inputs.zip
+
+Evaluator-only reference; do not copy to the product:
+2019cb8a116a1f3b72d3959103eadde082be68ed7ee991d3de57d22e4cc81bbb  automation开发/scorers/score-theagentcompany-admin-remove-pages-pdf.py

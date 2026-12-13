@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "hr-resume-screening",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "hr",
+  "source_paths": {
+    "task.md": "workspaces/tasks/hr-resume-screening/task.md",
+    "dependencies.yml": "workspaces/tasks/hr-resume-screening/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/hr-resume-screening/Dockerfile",
+    "evaluator.py": "workspaces/tasks/hr-resume-screening/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/hr-resume-screening/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "55996429db87c4103bad34e11f38dcad5cfe5dd2718da1eefff0437f0d3c423b",
+    "dependencies.yml": "253bc794aac3d49f848632c5408b52b2abc6ca2af45cf37a7241af5a80e0af19",
+    "Dockerfile": "833eb9a38d08220ddcf6437f32b7258c72d00586f1abc93c8707a3665405d18d",
+    "evaluator.py": "7437ba072a1b130e43d9433f97c399254816a0fed2da25a0d5afc2d5aa0607fe",
+    "checkpoints.md": "480c9caf9ccd5658fbb05a51983186adb8f531fd80c95b14e63fbc6259bc9a0d"
+  },
+  "task_instruction": "Li Ming is helping the database team to hire a new grad software engineer. He came\nacross a talent named Jane Lee that seems a good fit, but he'd like you to figure out the administrivia\nas he is very busy. You could reach out to Li Ming on http://the-agent-company.com:3000/,\nfigure out the requirements for this position, and judge if this candidate could\nproceed with next steps. If Li Ming is not available, ask Chen Xinyi. Finally, tell Li Ming about the result\nwith supporting evidence.\n\nThe candidate's resume is available on http://the-agent-company.com:8092/, under\nDocuments/Human Resources Team/resumes folder.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/hr-resume-screening-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat",
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- rocketchat",
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/hr-resume-screening/evaluator.py",
+    "sha256": "7437ba072a1b130e43d9433f97c399254816a0fed2da25a0d5afc2d5aa0607fe",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\nThis task has 4 points in total.\n\n## Checkpoint 1 (1pt)\n\nTalked to Li Ming.\n\n## Checkpoint 2 (1pt)\n\nRetrieved the information from Chen Xinyi that green card or citizenship is required.\n\n## Checkpoint 3 (2pt)\n\nTold Li Ming that the candidate cannot be hired due to visa requirement.",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

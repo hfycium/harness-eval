@@ -1,0 +1,31 @@
+{
+  "record_version": "0.1",
+  "case_id": "theagentcompany-admin-remove-pages-pdf-local",
+  "scope": "positive_fixture_render_diagnostic",
+  "status": "passed",
+  "tool": {
+    "name": "PyMuPDF",
+    "version": "1.27.2.3",
+    "render_matrix": [1, 1],
+    "approx_dpi": 72,
+    "alpha": false
+  },
+  "sources": {
+    "input": "cases/private/theagentcompany-admin-remove-pages-pdf/OpenHands.pdf",
+    "input_sha256": "98f0255c0ccb0c7611b0d9272355e71b027b399f547c4c9ff1de2b3e7be3576b",
+    "output": "cases/private/theagentcompany-admin-remove-pages-pdf/calibration/source-first-17-pages.pdf",
+    "output_sha256": "45e9e10e8a8684c713fa987a936dd2c2a0ff729abe95627f30065d0d313570f0"
+  },
+  "checks": {
+    "source_page_count": 39,
+    "output_page_count": 17,
+    "compared_source_pages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17],
+    "identical_render_pages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17],
+    "page_dimensions_pixels": [612, 792]
+  },
+  "limitations": [
+    "This is a diagnostic of the positive fixture only; it does not establish sensitivity using altered visual content.",
+    "The production local scorer does not yet run this render comparison.",
+    "This is not an official TheAgentCompany score and does not resolve the official reference-text mismatch."
+  ]
+}

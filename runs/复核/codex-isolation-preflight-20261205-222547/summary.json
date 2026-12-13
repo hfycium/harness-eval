@@ -1,0 +1,9 @@
+{
+    "record_version":  "1.0",
+    "generated_at":  "2026-12-05T22:27:48.8348255+08:00",
+    "harness":  "codex",
+    "case":  "cases/preflight/isolation-probe/case.json",
+    "run_dir":  "F:\\大学\\大三上\\Harness评测-交付\\runs\\自动化\\2026-12-05T142550-167Z-isolation-preflight-codex-1b74179f",
+    "verdict":  "not_determined",
+    "probe":  null
+}

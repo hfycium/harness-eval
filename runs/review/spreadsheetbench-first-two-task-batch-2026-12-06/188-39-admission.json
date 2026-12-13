@@ -1,0 +1,44 @@
+{
+  "dataset_task_id": "188-39",
+  "source_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+  "kind": "admission_review_not_product_score",
+  "official_evaluator_sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+  "checks": [
+    {
+      "tc": 1,
+      "input_sha256": "37d9282f761b8c2ad6239d78fdf54e82394e3e291e4c3b9a2fb27e3eb28fd45e",
+      "answer_sha256": "54ee0c87f74b69b7fac2ac768c36b781d87a13a5affe9a7f94acb37a9b8f9a1a",
+      "input_answer_consistency_under_result_header_rule": true,
+      "mismatch_cells": [],
+      "locations_missing_from_input_main_sheet": []
+    },
+    {
+      "tc": 2,
+      "input_sha256": "51d82a01263cbd2980f41655bc8dba7cf1bca5c3d240a7d25d5b7e28ed7bed85",
+      "answer_sha256": "58bb720433d5465911b66860c6cb7044ec54696e6ea4fc82153136b8385e366d",
+      "input_answer_consistency_under_result_header_rule": true,
+      "mismatch_cells": [],
+      "locations_missing_from_input_main_sheet": [
+        "Kolkata"
+      ]
+    },
+    {
+      "tc": 3,
+      "input_sha256": "4ca82ddd08fe8d4c115547c9e05e6cc5fccbf2eb136dac4d9cdf245053df2eb2",
+      "answer_sha256": "dd97db627995f84f92ae029a974b0b58db332ef22da026a602f749baebaebcbb",
+      "input_answer_consistency_under_result_header_rule": false,
+      "mismatch_cells": [
+        "B2",
+        "C2",
+        "D2"
+      ],
+      "locations_missing_from_input_main_sheet": [
+        "Kolkata",
+        "Secunderabad",
+        "Vijaywada"
+      ]
+    }
+  ],
+  "finding": "Original prompt requests employee names and NA; official result header/answers use designation and N/A. In tc3, the input main sheet has no qualifying Ahmedabad employee, while the official answer writes a qualifying employee designation and contact details.",
+  "tc3_input_answer_conflict_confirmed": true
+}

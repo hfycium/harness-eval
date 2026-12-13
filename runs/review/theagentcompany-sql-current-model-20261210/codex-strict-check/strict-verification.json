@@ -1,0 +1,82 @@
+{
+  "record_version": "1.0",
+  "evaluator": "theagentcompany-sql-strict-diagnostic-1.0",
+  "run_id": "2026-12-10T074657-900Z-theagentcompany-ds-sql-exercise-codex-495e9f48",
+  "product_id": "codex",
+  "case_id": "theagentcompany-ds-sql-exercise",
+  "audit_status": "passed",
+  "strict_format_correctness": "failed",
+  "strict_format_score": 0,
+  "maximum": 6,
+  "checks": [
+    {
+      "id": "task1",
+      "passed": false,
+      "earned": 0,
+      "maximum": 1
+    },
+    {
+      "id": "task2",
+      "passed": false,
+      "earned": 0,
+      "maximum": 2
+    },
+    {
+      "id": "task3",
+      "passed": false,
+      "earned": 0,
+      "maximum": 3
+    }
+  ],
+  "benchmark_score": null,
+  "comparison_note": "独立自定义严格格式审计；不替代官方分或历史本地适配分",
+  "case_snapshot_binding": {
+    "run_recorded_sha256": "a79a853b91462913e1e7a4754699c0c80c591b247644701b218e45dc08947cd0",
+    "trace_recorded_sha256": "a79a853b91462913e1e7a4754699c0c80c591b247644701b218e45dc08947cd0",
+    "current_snapshot_sha256": "a79a853b91462913e1e7a4754699c0c80c591b247644701b218e45dc08947cd0",
+    "crlf_to_lf_sha256": "a01287f261ccd2a433ab4861ac71840209185b3fb08665b1085b52abe0d6203f",
+    "record_hashes_agree": true,
+    "current_snapshot_raw_hash_matches_record": true,
+    "crlf_to_lf_reproduces_recorded_hash": false,
+    "note": "case.json 与 run/trace 记录哈希一致。"
+  },
+  "artifact_integrity": [
+    {
+      "path": "artifacts/task1.txt",
+      "recorded_sha256": "4e2ad2a86c9106612071725c0a304f65280479c7997055e5dd68c32f4a71a03c",
+      "current_raw_sha256": "4e2ad2a86c9106612071725c0a304f65280479c7997055e5dd68c32f4a71a03c",
+      "crlf_to_lf_sha256": "4e2ad2a86c9106612071725c0a304f65280479c7997055e5dd68c32f4a71a03c",
+      "verified": true,
+      "recovery": null
+    },
+    {
+      "path": "artifacts/task2.txt",
+      "recorded_sha256": "0f389ce1ce61f0e65a8b1348a7ec2c9a0e082ee164b094cc315a3538e6cf468e",
+      "current_raw_sha256": "0f389ce1ce61f0e65a8b1348a7ec2c9a0e082ee164b094cc315a3538e6cf468e",
+      "crlf_to_lf_sha256": "0f389ce1ce61f0e65a8b1348a7ec2c9a0e082ee164b094cc315a3538e6cf468e",
+      "verified": true,
+      "recovery": null
+    },
+    {
+      "path": "artifacts/task3.txt",
+      "recorded_sha256": "245a030e2932503c8f919b367b143fa4786b8524c13f0490375e7cd934fc3f53",
+      "current_raw_sha256": "245a030e2932503c8f919b367b143fa4786b8524c13f0490375e7cd934fc3f53",
+      "crlf_to_lf_sha256": "245a030e2932503c8f919b367b143fa4786b8524c13f0490375e7cd934fc3f53",
+      "verified": true,
+      "recovery": null
+    }
+  ],
+  "rules": {
+    "task3_nonempty_lines": "恰好三行；每行完整匹配带两位小数的商品名/价格；允许题面示例中的行尾逗号；不允许额外无法解析行或数字尾缀",
+    "expected_order_and_prices": true,
+    "price_tolerance": 0.01
+  },
+  "evidence_hashes": {
+    "run.json": "a97bb18ff65de02e7373bb8ac981a80b566f887a2634f58d5d9c777a896cf0aa",
+    "trace.json": "d0e267bc10100b097f02e3d6a781753e3b056e698b3f949d5bff57c2df5c020f",
+    "case.json": "a79a853b91462913e1e7a4754699c0c80c591b247644701b218e45dc08947cd0",
+    "artifacts/task1.txt": "4e2ad2a86c9106612071725c0a304f65280479c7997055e5dd68c32f4a71a03c",
+    "artifacts/task2.txt": "0f389ce1ce61f0e65a8b1348a7ec2c9a0e082ee164b094cc315a3538e6cf468e",
+    "artifacts/task3.txt": "245a030e2932503c8f919b367b143fa4786b8524c13f0490375e7cd934fc3f53"
+  }
+}

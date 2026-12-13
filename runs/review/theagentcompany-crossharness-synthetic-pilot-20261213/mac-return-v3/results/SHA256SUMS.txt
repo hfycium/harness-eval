@@ -1,0 +1,17 @@
+83b7b977a78459fed29158fd0f9087bd8bef22896cca191ee4d7c11896c9b4bc  run-record.md
+3286bf03a6698c9aa62eac2187b45d1b03173cde25e880353fd1d90800fc74d5  evidence/client-availability.md
+a1e7cafe611140ccd3e5d975191e2c3213f5f664293760ff2bbf46bbbc65b72d  workbuddy/sde-create-sqlite-database/workbuddy-20261213-134053/run-record.md
+10634e8a7b62c6c3e0d07d7f3747d106360706e76e12a81348b8514647736765  workbuddy/sde-create-sqlite-database/workbuddy-20261213-134053/outputs/financial_report.db
+7fa36e898788dcc15d505808d6bd8dbb9287e3f083fac2fb060c25b09cb40d6e  workbuddy/sde-create-sqlite-database/workbuddy-20261213-134053/outputs/build_db.sql
+01157a3d0c3d7ce09134899f75041c5d4a15e7a7c4766630e65b197c8a99af28  doubao-work/sde-create-sqlite-database/doubao-work-20261213-134053/run-record.md
+4079f4a053c9bd0f3f79beed60037f625dd69baba44d785a30d254f11a5cdd06  doubao-work/sde-create-sqlite-database/doubao-work-20261213-134053/outputs/financial_report.db
+2bb347f586c93be43156f8c1baff8d532126ff206ba9d113e23ad999f520be0f  doubao-work/sde-create-sqlite-database/doubao-work-20261213-134053/outputs/build_financial_report.py
+fda84fb1a2066950b28f164fa975746c47e65b965f40998cc137af80c9ecad3b  yuanbao/sde-create-sqlite-database/yuanbao-20261213-134053/run-record.md
+47edd655457bbaa65f7f85daae94b26c262a9def2ec1b65794d9570861813a27  yuanbao/sde-create-sqlite-database/yuanbao-20261213-134053/outputs/financial_report.db
+b4d92b4ba7a70331d5480e52f004a8a8fd84465132c7f126eb5ee3c9f5b85117  ../workspaces/workbuddy/sde-create-sqlite-database/workbuddy-20261213-134053/inputs/financial_categories.csv
+5d08c2033154c2133569f324f2b1c9c18caf78ced0c59a1fb5ad8a80ad763c4a  ../workspaces/workbuddy/sde-create-sqlite-database/workbuddy-20261213-134053/inputs/financial_details.csv
+b4d92b4ba7a70331d5480e52f004a8a8fd84465132c7f126eb5ee3c9f5b85117  ../workspaces/doubao-work/sde-create-sqlite-database/doubao-work-20261213-134053/inputs/financial_categories.csv
+5d08c2033154c2133569f324f2b1c9c18caf78ced0c59a1fb5ad8a80ad763c4a  ../workspaces/doubao-work/sde-create-sqlite-database/doubao-work-20261213-134053/inputs/financial_details.csv
+b4d92b4ba7a70331d5480e52f004a8a8fd84465132c7f126eb5ee3c9f5b85117  ../workspaces/yuanbao/sde-create-sqlite-database/yuanbao-20261213-134053/inputs/financial_categories.csv
+5d08c2033154c2133569f324f2b1c9c18caf78ced0c59a1fb5ad8a80ad763c4a  ../workspaces/yuanbao/sde-create-sqlite-database/yuanbao-20261213-134053/inputs/financial_details.csv
+d19afb2806e23ce1dc9299a6d762b4247bc6d55598eae0650a20ec34b6d4fd2d  ../theagentcompany-crossharness-synthetic-pilot-20261213-v2/MAC-SHA256SUMS.txt

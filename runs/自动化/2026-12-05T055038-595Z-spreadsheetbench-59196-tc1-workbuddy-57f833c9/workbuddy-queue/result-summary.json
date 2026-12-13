@@ -1,0 +1,14 @@
+{
+  "run_id": "2026-12-05T055038-595Z-spreadsheetbench-59196-tc1-workbuddy-57f833c9",
+  "case_id": "spreadsheetbench-59196-tc1",
+  "status": "submitted",
+  "artifacts_observed_by_connector": [
+    {
+      "path": "outputs/59196_1_output.xlsx",
+      "size_bytes": 9577,
+      "sha256": "d1f010df712d83ae73f1a59f0018cb4bbfb93816a535fc8422c4c2ac46287cdb",
+      "observation": "connector_process_filesystem_stat"
+    }
+  ],
+  "independent_task_verification": "pending"
+}

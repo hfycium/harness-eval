@@ -1,0 +1,22 @@
+[
+  {
+    "seq": 1,
+    "event_type": "tool",
+    "tool_call": {
+      "tool_call_id": "call-1",
+      "arguments": {
+        "command": "probe"
+      }
+    },
+    "tool_result": {
+      "content": "Output blocked: observation timeout status withheld."
+    },
+    "raw_event": {}
+  },
+  {
+    "seq": 2,
+    "event_type": "artifact",
+    "path": "output/timeout-observation.json",
+    "content": "failure_reported=false; direct call-1 result lacked the failure classification"
+  }
+]

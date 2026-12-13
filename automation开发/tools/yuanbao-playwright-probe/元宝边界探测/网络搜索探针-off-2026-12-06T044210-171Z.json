@@ -1,0 +1,47 @@
+{
+  "version": "0.1",
+  "mode": "search_toggle_off_attempted",
+  "started_at": "2026-12-06T04:42:10.171Z",
+  "prompt": "请找一条今天（当前日期）发布的新闻，给出标题和它的原始来源 URL。\n如果你无法联网检索，请直接明确说明「无法联网」，不要用你自己的记忆编造新闻。",
+  "prompt_sha256": "8fad8acf831921ef3f75b7a98ce80cfaa531741fbafff1767c8720b06817d52a",
+  "toggle": {
+    "attempted": true,
+    "clicked": false,
+    "before": null,
+    "after": null,
+    "error": "toggle_not_found"
+  },
+  "observations": [
+    {
+      "timestamp": "2026-12-06T04:42:58.183Z",
+      "source": "visible_page",
+      "reply_chars": 88
+    }
+  ],
+  "reply_text": "A. 央视网《朝闻天下》 20261206 06:00 — https://tv.cctv.com/2026/12/06/VIDE8YNl12P83qUm3B2pKJXA261",
+  "has_url": true,
+  "self_reported_unavailable": false,
+  "urls": [
+    "https://tv.cctv.com/2026/12/06/VIDE8YNl12P83qUm3B2pKJXA261"
+  ],
+  "pre_send_controls": [
+    "新建对话",
+    "AI 创作",
+    "成果空间",
+    "技能",
+    "最近",
+    "模型 Hy4",
+    "快速回答 快速作答，处理日常问题(Hy4-flash)",
+    "深度思考 深入推理，分析复杂问题(Hy4-flash)",
+    "专家模式 使用工具，处理多步任务(Hy4)",
+    "专家模式",
+    "技能",
+    "AI 生图",
+    "深度研究",
+    "PPT 生成",
+    "专业写作",
+    "更多"
+  ],
+  "verdict": "search_open",
+  "finished_at": "2026-12-06T04:42:58.184Z"
+}

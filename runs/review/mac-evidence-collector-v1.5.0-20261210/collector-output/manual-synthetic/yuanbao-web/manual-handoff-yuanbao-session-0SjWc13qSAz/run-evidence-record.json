@@ -1,0 +1,242 @@
+{
+  "schema_version": "1.0.0",
+  "collector": {
+    "name": "build-run-evidence-record",
+    "version": "1.5.0",
+    "code_sha256": "2745420326b062dbd2d9077b70c3f9f0091f21cfdac0d188a7728a242ae82576",
+    "generated_at": "2026-12-10T05:35:00.969Z"
+  },
+  "identity": {
+    "case_id": "manual-synthetic-preflight-yuanbao-2026-12-10",
+    "instance_id": 1,
+    "run_id": "manual-handoff-yuanbao-session-0SjWc13qSAz",
+    "scope": "synthetic_file_preflight_manual_handoff",
+    "product_id": "yuanbao-web",
+    "session_id": {
+      "status": "observed",
+      "value": "0SjWc13qSAz",
+      "source": "run.json"
+    }
+  },
+  "task": {
+    "case_sha256": "b591a99346aa068d9a1264d75d397f22e4c1bb15906f18c4d0c3fc38006f13bf",
+    "declared_case_sha256": "b591a99346aa068d9a1264d75d397f22e4c1bb15906f18c4d0c3fc38006f13bf",
+    "inputs": [
+      {
+        "path": "inputs/input.csv",
+        "size_bytes": 33,
+        "sha256": "034d0914951fd21097ff7f587a21850aab4da20ab96b3b98ebb9834f1cb08876",
+        "evidence_status": "observed",
+        "actual_sha256": "034d0914951fd21097ff7f587a21850aab4da20ab96b3b98ebb9834f1cb08876"
+      }
+    ],
+    "actual_prompt": {
+      "status": "unknown",
+      "value": null,
+      "source": "run.json",
+      "evidence_status": "unknown"
+    },
+    "prompt_sha256": null
+  },
+  "product": {
+    "entry": {
+      "status": "observed",
+      "value": "manual-client-handoff",
+      "source": "run.json"
+    },
+    "version": {
+      "status": "unknown",
+      "value": null,
+      "source": null
+    },
+    "requested_model": {
+      "status": "unknown",
+      "value": null,
+      "source": "run.json:model_condition"
+    },
+    "requested_reasoning_effort": {
+      "status": "unknown",
+      "value": null,
+      "source": "run.json:model_condition"
+    },
+    "actual_model": {
+      "status": "unknown",
+      "value": null,
+      "source": "unknown"
+    },
+    "environment": null,
+    "isolation": null
+  },
+  "timing": {
+    "started": {
+      "status": "unknown",
+      "value": null,
+      "source": "run.json"
+    },
+    "submitted": {
+      "status": "unknown",
+      "value": null,
+      "source": [
+        "evidence/handoff-run-record.md"
+      ]
+    },
+    "ended": {
+      "status": "unknown",
+      "value": null,
+      "source": "run.json"
+    },
+    "recovered": {
+      "status": "unknown",
+      "value": null,
+      "source": [
+        {
+          "path": "outputs/yuanbao-output.csv",
+          "evidence_path": "artifacts/yuanbao-output.csv",
+          "sha256": "633f5b9293ee3a55f651b8e01564bd91f9a3c6e632a2314a453368a7c42c20e3",
+          "collection_status": "retrieved_from_sanitized_handoff"
+        }
+      ]
+    }
+  },
+  "trace": {
+    "coverage": "manual_handoff_visible_receipts_only",
+    "events": [
+      {
+        "path": "trace.json",
+        "status": "observed",
+        "sha256": "571a7b536101adc8801026865306ce6df5dd4a384b2bf90782aa798506e5e06a",
+        "declared_sha256": null
+      },
+      {
+        "path": "events.jsonl",
+        "status": "missing",
+        "sha256": null,
+        "declared_sha256": null
+      }
+    ],
+    "parsed_event_index": [],
+    "ui_observations": [],
+    "workbuddy_capture": null,
+    "parser_status": "unknown",
+    "duplicate_call_ids": [],
+    "tool_pairing": null,
+    "tool_calls": null,
+    "tool_results": null,
+    "final_response": [],
+    "missing": [
+      "native Runner run_id",
+      "native case.json",
+      "raw UI event stream",
+      "product internal trace",
+      "exact prompt payload/hash",
+      "official benchmark score",
+      "product end timestamp"
+    ]
+  },
+  "usage": {
+    "records": [],
+    "raw": null,
+    "source": "unknown",
+    "scope": "unknown",
+    "aggregation": "none"
+  },
+  "artifacts": [
+    {
+      "path": "outputs/yuanbao-output.csv",
+      "evidence_path": "artifacts/yuanbao-output.csv",
+      "declared_sha256": "633f5b9293ee3a55f651b8e01564bd91f9a3c6e632a2314a453368a7c42c20e3",
+      "actual_sha256": "633f5b9293ee3a55f651b8e01564bd91f9a3c6e632a2314a453368a7c42c20e3",
+      "status": "observed"
+    }
+  ],
+  "scoring": {
+    "status": "passed",
+    "trusted": true,
+    "score_file": {
+      "path": "F:\\大学\\大三上\\Harness评测-交付\\runs\\review\\mac-evidence-collector-v1.5.0-20261210\\local-scores\\yuanbao-web.json",
+      "sha256": "89929457623ecadd07bd6d6003a080c5bc2233ecf58d92306d7c146509a07ef5"
+    },
+    "raw_score": null,
+    "report_score": null,
+    "local_checks": {
+      "expected_sha256": "633f5b9293ee3a55f651b8e01564bd91f9a3c6e632a2314a453368a7c42c20e3",
+      "reported_or_observed_output_sha256": "633f5b9293ee3a55f651b8e01564bd91f9a3c6e632a2314a453368a7c42c20e3",
+      "output_retrieved": true,
+      "byte_exact_match": true,
+      "source_report_sha256": "0e18059e53f8f06ca771821f7c3101445766962253f1dac69800d3cb45fb2fae"
+    },
+    "reason": "evaluation_side_exact_csv_content_check",
+    "identity_checks": {
+      "run_id": true,
+      "case_id": true,
+      "instance_id": true,
+      "output_sha256": true
+    },
+    "output": {
+      "path": "artifacts/yuanbao-output.csv",
+      "sha256": "633f5b9293ee3a55f651b8e01564bd91f9a3c6e632a2314a453368a7c42c20e3",
+      "run_artifact_sha256": "633f5b9293ee3a55f651b8e01564bd91f9a3c6e632a2314a453368a7c42c20e3",
+      "artifact_evidence_status": "observed"
+    },
+    "evaluator": {
+      "version": null,
+      "sha256": "b7eca23552303dd7709c56dc7fac8691b4255f5943a9257a2704736b4e1067b5"
+    },
+    "mismatch_reasons": []
+  },
+  "exceptions": null,
+  "operator_actions": [],
+  "unknowns": [
+    "native Runner run_id",
+    "native case.json",
+    "raw UI event stream",
+    "product internal trace",
+    "exact prompt payload/hash",
+    "official benchmark score",
+    "product end timestamp"
+  ],
+  "evidence_files": [
+    {
+      "path": "run.json",
+      "status": "observed",
+      "sha256": "124274caf28836df5c669ce9f51acd4b1abcecc395a0c3e0835acd89050d36ee",
+      "declared_sha256": null
+    },
+    {
+      "path": "trace.json",
+      "status": "observed",
+      "sha256": "571a7b536101adc8801026865306ce6df5dd4a384b2bf90782aa798506e5e06a",
+      "declared_sha256": null
+    },
+    {
+      "path": "case.json",
+      "status": "observed",
+      "sha256": "b591a99346aa068d9a1264d75d397f22e4c1bb15906f18c4d0c3fc38006f13bf",
+      "declared_sha256": null
+    },
+    {
+      "path": "events.jsonl",
+      "status": "missing",
+      "sha256": null,
+      "declared_sha256": null
+    },
+    {
+      "path": "inputs/input.csv",
+      "status": "observed",
+      "sha256": "034d0914951fd21097ff7f587a21850aab4da20ab96b3b98ebb9834f1cb08876",
+      "declared_sha256": "034d0914951fd21097ff7f587a21850aab4da20ab96b3b98ebb9834f1cb08876"
+    },
+    {
+      "path": "evidence/handoff-run-record.md",
+      "status": "observed",
+      "sha256": "0e18059e53f8f06ca771821f7c3101445766962253f1dac69800d3cb45fb2fae",
+      "declared_sha256": "0e18059e53f8f06ca771821f7c3101445766962253f1dac69800d3cb45fb2fae"
+    },
+    {
+      "path": "artifacts/yuanbao-output.csv",
+      "status": "observed",
+      "sha256": "633f5b9293ee3a55f651b8e01564bd91f9a3c6e632a2314a453368a7c42c20e3",
+      "declared_sha256": "633f5b9293ee3a55f651b8e01564bd91f9a3c6e632a2314a453368a7c42c20e3"
+    }
+  ]
+}

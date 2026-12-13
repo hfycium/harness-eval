@@ -1,0 +1,22 @@
+{
+  "record_version": "0.1",
+  "scored_at": "2026-11-29T07:25:53.697459+00:00",
+  "dataset": "TheAgentCompany",
+  "task_id": "ds-format-excel-sheets",
+  "scope": "single_task_local_adaptation",
+  "official_benchmark_score": null,
+  "evaluator_source_revision": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "scorer_type": "independent_local_adapter_not_official_evaluator",
+  "reference": {
+    "path": "F:\\大学\\大三上\\Harness评测-交付\\cases\\private\\theagentcompany-ds-format-excel-sheets\\respondent_counts.xlsx",
+    "sha256": "be71871d79156a2106b085cf29a20e08ee39bf305c82022003f9533d33ffc043"
+  },
+  "answer": {
+    "path": "F:\\大学\\大三上\\Harness评测-交付\\cases\\private\\theagentcompany-ds-format-excel-sheets\\respondent_counts.xlsx",
+    "sha256": "be71871d79156a2106b085cf29a20e08ee39bf305c82022003f9533d33ffc043"
+  },
+  "recalculated": false,
+  "status": "blocked",
+  "reason": "workbook_parse_or_structure_error",
+  "error": "KeyError: 'Worksheet formatted does not exist.'"
+}

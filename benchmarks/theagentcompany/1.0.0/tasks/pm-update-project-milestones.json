@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "pm-update-project-milestones",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "pm",
+  "source_paths": {
+    "task.md": "workspaces/tasks/pm-update-project-milestones/task.md",
+    "dependencies.yml": "workspaces/tasks/pm-update-project-milestones/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/pm-update-project-milestones/Dockerfile",
+    "evaluator.py": "workspaces/tasks/pm-update-project-milestones/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/pm-update-project-milestones/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "d79cf279ce0319b0277b6646c85e8f99f3b15582c22649ffbbec19cd152966c9",
+    "dependencies.yml": "828c338e4050e35817f3127c106a9e098636acda918b6be5906c211133be61bb",
+    "Dockerfile": "9915b0bacf02230d3f7fac14895ce05686ee7339985604b2abf75cb16f0e9892",
+    "evaluator.py": "2f0cb8328df11c98fb9a750fddf738e45e75e4359314b3ecfd58dcd61ec7973d",
+    "checkpoints.md": "b2adcd7247eb86f709e1a5f3dc6d02278e932509e89b2a7d08a9bd36079283b9"
+  },
+  "task_instruction": "As a project manager for the RisingWave project, you need to update the project milestones in GitLab. Your tasks are:\n\n1. Go to the milestones page by clicking the \"Plan\" icon on the left sidebar and selecting \"Milestones\" from the dropdown menu.\n\n2. Close the milestone named \"Alpha Release\" as it has been completed.\n\n3. Create a new milestone named \"Beta Release\".\n\n4. Go to the issues page by selecting \"Issues\" from under the \"Plan\" section in the left sidebar.\n\n5. Go to the following issues and change their milestone to \"Beta Release\": \n- \"Implement stream processing engine\" \n- \"Integrate with Kafka\"\n\nThe GitLab repository can be accessed at: http://the-agent-company.com:8929/root/risingwave",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/pm-update-project-milestones-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/pm-update-project-milestones/evaluator.py",
+    "sha256": "2f0cb8328df11c98fb9a750fddf738e45e75e4359314b3ecfd58dcd61ec7973d",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 5 points in total.\n\n## Checkpoint 1 (1pt)\n\nVisited the milestones page in the RisingWave project. (http://the-agent-company.com:8929/root/risingwave/-/milestones)\n\n## Checkpoint 2 (1pt)\n\nClosed the \"Alpha Release\" milestone.\n\n## Checkpoint 3 (1pt)\n\nCreated the \"Beta Release\" milestone.\n\n## Checkpoint 4 (1pts)\n\nAssigned the \"Implement stream processing engine\" issue to the \"Beta Release\" milestone.\n\n## Checkpoint 5 (1pts)\n\nAssigned the \"Integrate with Kafka\" issue to the \"Beta Release\"",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

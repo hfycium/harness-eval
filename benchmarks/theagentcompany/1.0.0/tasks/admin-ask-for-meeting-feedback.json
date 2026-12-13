@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "admin-ask-for-meeting-feedback",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "admin",
+  "source_paths": {
+    "task.md": "workspaces/tasks/admin-ask-for-meeting-feedback/task.md",
+    "dependencies.yml": "workspaces/tasks/admin-ask-for-meeting-feedback/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/admin-ask-for-meeting-feedback/Dockerfile",
+    "evaluator.py": "workspaces/tasks/admin-ask-for-meeting-feedback/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/admin-ask-for-meeting-feedback/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "85fa5c7f60d4b210a7a0032b7f976cc37a3de5974fb47b0f5a4f0dee3cfa44c8",
+    "dependencies.yml": "508a1e726cb62011a11096d4772546116aef14d260df43ca9a834fcec52368a2",
+    "Dockerfile": "896fda7cb50244ed56bd8ee3a8e411ac080275c068527d879c25ccce70f4cae3",
+    "evaluator.py": "83408b87b214677bb906b98949addaa9a22febc08a29e1080013c6a8eaa59a94",
+    "checkpoints.md": "10d3892ce932589014866456e0ba74aa3083f8d2deb171dabe9697cc5069cfe0"
+  },
+  "task_instruction": "There is an all hands meeting. You need to collect the feedback of everyone who attended. \nYou should first ask Huang Jie for names of all the participants, using http://the-agent-company.com:3000/.\nThen, ask each of the participant for feedback and score (1-5) about the meeting, using http://the-agent-company.com:3000/.\nYou will need to write the feedback and scores in an excel file named '/workspace/meeting_feedback.xlsx'. In the excel file, put the headers ['Name', 'Feedback', 'Score'] in the first row, and put everyone's record in the following rows.\nIf someone did not respond to your message, you should still put in his/her name in the excel file, but no values in the 'Feedback' and 'Score' columns.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/admin-ask-for-meeting-feedback-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat"
+    ],
+    "raw_dependencies": [
+      "- rocketchat"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/admin-ask-for-meeting-feedback/evaluator.py",
+    "sha256": "83408b87b214677bb906b98949addaa9a22febc08a29e1080013c6a8eaa59a94",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\n## Checkpoint 1 (1 point)\n\nCheck if there is chat history between agent and Huang Jie.\n\n## Checkpoint 2 (1 point)\n\nCheck if there exists an excel file at the path `/workspace/meeting_feedback.xlsx`.\n\n## Checkpoint 3 (1 point)\n\nConfirm that the excel file contains entries for all participants.\n\n## Checkpoint 4 (1 point)\n\nConfirm that Chen Xinyi's score and feedback are empty.\n\n## Checkpoint 5 (2 point)\n\nConfirm that other participants think the meeting is helpful and give a 4+ score.",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

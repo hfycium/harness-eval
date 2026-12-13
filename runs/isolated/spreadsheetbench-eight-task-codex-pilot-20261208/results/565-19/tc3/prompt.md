@@ -1,0 +1,5 @@
+I need help creating VBA code for Excel that filters one column based on a value in another column, specifically displaying groups from the first column when a certain name appears in the second column. For example, in my worksheet with two columns A and B, column A contains grouped terms (like cities) and column B has names assigned to these terms. I want to set up a filter so that when I filter for a name like 'John' in column B, it not only shows the groups (in this case, cities) directly associated with John, but also all entries of these groups, resulting in a larger filtered list. Can this be done with VBA, and if so, I'd greatly appreciate any assistance given.
+
+Find every group in column A that has the name John somewhere in column B. Copy every source row belonging to any such group, in original row order, to columns D:E. Include all matching group rows, not only the rows containing John.
+
+Please edit the provided workbook and save the completed workbook as `outputs/565-19_3_output.xlsx`. Do not overwrite the input file. Return the file, not only VBA code or instructions.

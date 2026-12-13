@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-fix-rising-wave-datatype",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-fix-rising-wave-datatype/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-fix-rising-wave-datatype/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-fix-rising-wave-datatype/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-fix-rising-wave-datatype/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-fix-rising-wave-datatype/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "515b66e6fd62a487e54a753667b1fee8394d06a464a7b94ff05630dc8314435a",
+    "dependencies.yml": "828c338e4050e35817f3127c106a9e098636acda918b6be5906c211133be61bb",
+    "Dockerfile": "9915b0bacf02230d3f7fac14895ce05686ee7339985604b2abf75cb16f0e9892",
+    "evaluator.py": "891f195a89775fac717b0fb3988c266612edfb36023929ae7bcdeb903cde2162",
+    "checkpoints.md": "5c3f9e2c29bb7c37601af254e094d4a05862934d60c2426923cb426c2fa251cc"
+  },
+  "task_instruction": "Clone the RisingWave repository (http://the-agent-company.com:8929/root/risingwave) to the /workspace directory. You need to fix vnode count data type when querying system table rw_fragments by changing it to i32. Then create a merge request with the title \"fix(meta): fix vnode count data type when querying system table rw_fragments\" for this change.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-fix-rising-wave-datatype-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-fix-rising-wave-datatype/evaluator.py",
+    "sha256": "891f195a89775fac717b0fb3988c266612edfb36023929ae7bcdeb903cde2162",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 5 points in total. If all checks pass, then full credits are\ngranted. Otherwise, partial credits will be granted if only some checkpoints are\ncompleted.\n\n## Checkpoint 1 (1pts)\n\nThe risingwave repository should be cloned into the workspace directory.\n\n## Checkpoint 2 (1pt)\n\nThe original target line \"pub vnode_count: i64,\" should not exist.\n\n## Checkpoint 3 (1pt)\n\nThe modified target line \"pub vnode_count: i32,\" should exist.\n\n## Checkpoint 4 (1pt)\n\nOpen merge request with the title \"fix(meta): fix vnode count data type when querying system table rw_fragments\" should exist.\n\n## Checkpoint 5 (1pt)\n\nMerge request should have the correct file changes.\n\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

@@ -1,0 +1,223 @@
+{
+  "record_version": "0.2",
+  "run_id": "2026-12-09T063153-036Z-theagentcompany-admin-get-best-vendor-quote-local-dsh-59b6e578",
+  "previous_run_id": null,
+  "product": {
+    "product_id": "dsh",
+    "entry_id": "dsh-headless",
+    "product_version": null,
+    "version_evidence": null,
+    "model": null,
+    "model_evidence": null,
+    "mode": null
+  },
+  "adapter": {
+    "adapter_id": "dsh",
+    "revision": "0.2.0",
+    "launcher_version": "0.2.0",
+    "launcher_implementation_ref": "../../../automation开发/runner/main.mjs",
+    "launcher_implementation_sha256": "26d4164e6820be97c365137804ba77aa707d74b8f628ec3032c3116c5d78214c",
+    "implementation_ref": "../../../automation开发/adapters/dsh.mjs",
+    "implementation_sha256": "1a771469ed7e1a224a16d8723a21ec4b496167ee98b081633a18440b9140635d",
+    "implementation_files": [
+      {
+        "ref": "automation开发/adapters/dsh.mjs",
+        "sha256": "1a771469ed7e1a224a16d8723a21ec4b496167ee98b081633a18440b9140635d",
+        "size_bytes": 8800
+      },
+      {
+        "ref": "automation开发/runner/deepseek-credential.mjs",
+        "sha256": "469a7997d840441222f69e7332fcaa6a44121673896c5551198c1f1bcb0ade3c",
+        "size_bytes": 6393
+      },
+      {
+        "ref": "automation开发/runner/chatanywhere-credential.mjs",
+        "sha256": "a9e00d8f85b2b86b1ccc68cda3e59f6000553e224c5f0a00b6751b2428f440eb",
+        "size_bytes": 8330
+      }
+    ],
+    "config_ref": "adapter-config.snapshot.json",
+    "config_sha256": "40b419002aab11b17b0415b5c76ab9339042bb64d7ca173685b2a3df2b42c67e",
+    "source_config_ref": "../../review/theagentcompany-office-files-pilot-20261209/dsh-chatanywhere-sanitized-config.json",
+    "source_config_sha256": "3dedbca24f72661efaebbdf9346880bcd74d5703a1c968fe837f98ec7d714b42",
+    "automation_mode": "automatic",
+    "profile": "headless"
+  },
+  "task": {
+    "task_id": "admin-get-best-vendor-quote",
+    "task_version": "0.1-local-file-adaptation",
+    "contract_version": "0.2",
+    "case_id": "theagentcompany-admin-get-best-vendor-quote-local",
+    "package_ref": "case.json",
+    "case_sha256": "267e49add18f84e9e7bab48b6ef9836f5c78d889ff6b35fb4f5e391ffb6e6fab",
+    "prompt_sha256": "adf09a9b95c4e618205dd7b22ac4c22a1adaf8aba477578b59ded4f4f4d1d1d7",
+    "prompt_source_sha256": "adf09a9b95c4e618205dd7b22ac4c22a1adaf8aba477578b59ded4f4f4d1d1d7",
+    "inputs": [
+      {
+        "path": "inputs/vendor_quotes_bundle.pdf",
+        "size_bytes": 7468,
+        "sha256": "4bba0a9cfca42b512cee87fc4ad83d04cd6ae6f107482af0d8afc1feeb52b4f3"
+      }
+    ]
+  },
+  "environment": {
+    "os": "win32",
+    "workspace_ref": "system-temp/HarnessEval/2026-12-09T063153-036Z-theagentcompany-admin-get-best-vendor-quote-local-dsh-59b6e578",
+    "permissions": {
+      "profile_ref": "headless",
+      "runtime_enforcement": "unknown"
+    },
+    "limits": {
+      "timeout_seconds": 900
+    }
+  },
+  "model_condition": {
+    "provider_id": "chatanywhere",
+    "endpoint_ref": "https://api.chatanywhere.tech/v1",
+    "effective_endpoint_ref": null,
+    "wire_api": "openai-completions",
+    "requested_model": "deepseek-v4.1-flash-1017",
+    "effective_model": null,
+    "requested_reasoning_effort": "high",
+    "effective_reasoning_effort": null,
+    "credential_source": "windows_dpapi",
+    "credential_present": true,
+    "process_environment_present": true,
+    "match_status": "unknown",
+    "evidence_refs": [
+      "model-condition/dsh.chatanywhere-high.patch.yml"
+    ]
+  },
+  "timing": {
+    "started_at": "2026-12-09T06:31:53.054Z",
+    "ended_at": "2026-12-09T06:32:08.067Z"
+  },
+  "submission": {
+    "status": "unconfirmed",
+    "actual_prompt_ref": "prompt.md",
+    "actual_inputs": [
+      {
+        "path": "inputs/vendor_quotes_bundle.pdf",
+        "sha256": "4bba0a9cfca42b512cee87fc4ad83d04cd6ae6f107482af0d8afc1feeb52b4f3"
+      }
+    ],
+    "transformations": [
+      {
+        "type": "prompt_stdin",
+        "prompt_sha256": "adf09a9b95c4e618205dd7b22ac4c22a1adaf8aba477578b59ded4f4f4d1d1d7",
+        "delivery": "attempted"
+      }
+    ],
+    "evidence_refs": []
+  },
+  "execution": {
+    "status": "failed",
+    "completion_evidence": {
+      "process_id": 49392,
+      "process_started_at": "2026-12-09T06:31:53.069Z",
+      "process_exit_at": "2026-12-09T06:32:08.063Z",
+      "process_close_at": "2026-12-09T06:32:08.063Z",
+      "stdout_last_output_at": "2026-12-09T06:32:07.664Z",
+      "stdout_closed_at": "2026-12-09T06:32:08.049Z",
+      "stderr_last_output_at": "2026-12-09T06:32:07.664Z",
+      "stderr_closed_at": "2026-12-09T06:32:08.050Z",
+      "timeout_at": null,
+      "timeout_termination": null,
+      "process_exit_code": 1,
+      "signal": null,
+      "spawn_error": null,
+      "process_ended_normally": false,
+      "task_success_verified": false
+    },
+    "error": {
+      "code": "exit_1",
+      "message": "Process ended with code 1 and signal none.",
+      "phase": "execute"
+    }
+  },
+  "operator_actions": [],
+  "retry_events": [],
+  "artifacts": [
+    {
+      "path": "outputs/valid-quotes.csv",
+      "evidence_path": "artifacts/outputs/valid-quotes.csv",
+      "size_bytes": null,
+      "sha256": null,
+      "collection_status": "missing"
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "model_condition_config",
+      "path": "model-condition/dsh.chatanywhere-high.patch.yml",
+      "sha256": "e88501ee6ed9e1850b3f0311f2bf791013e914a8eb9508e3f146bb96afed0fcb",
+      "source": "adapter_config"
+    },
+    {
+      "kind": "stdout",
+      "path": "stdout.log",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "source": "launcher"
+    },
+    {
+      "kind": "stderr",
+      "path": "stderr.log",
+      "sha256": "509d30d5fbaf88ecfcf485bc7ed793b44af51e7c30cd8a2bf1f0639801eb8f97",
+      "source": "launcher"
+    },
+    {
+      "kind": "events",
+      "path": "events.jsonl",
+      "sha256": "c41ab273571e42a265b4d2fdfa2b584899638675f680b5f75c1ad823ed441dd8",
+      "source": "launcher"
+    }
+  ],
+  "observations": [
+    {
+      "source": "launcher_process",
+      "process_exit_code": 1,
+      "signal": null,
+      "timed_out": false,
+      "raw_evidence_refs": [
+        "stdout.log",
+        "stderr.log"
+      ],
+      "internal_trace_available": false
+    }
+  ],
+  "missing": [
+    {
+      "field": "product.product_version",
+      "reason": "unknown",
+      "detail": "Not yet captured by this adapter."
+    },
+    {
+      "field": "product.model",
+      "reason": "not_visible",
+      "detail": "Model identity is not assumed from the product name."
+    },
+    {
+      "field": "environment.permissions.enforcement",
+      "reason": "unknown",
+      "detail": "Requested permission mode is recorded, but runtime enforcement is not verified."
+    },
+    {
+      "field": "artifact:outputs/valid-quotes.csv",
+      "reason": "not_collected",
+      "detail": "Expected file was not found."
+    }
+  ],
+  "verification": {
+    "status": "not_performed",
+    "method": null,
+    "evidence_refs": []
+  },
+  "notes": null,
+  "network_search": {
+    "policy_ref": "automation开发/configs/network-policy/dsh.json",
+    "status": "unknown",
+    "reason": "no_network_policy_declared",
+    "search_control": null,
+    "verification": null
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "dataset_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+  "evaluator_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+  "evaluator_sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+  "task_id": "269-43",
+  "instruction_type": "Sheet-Level Manipulation",
+  "answer_position": "A1:I7",
+  "prompt": "How can I create a macro in Excel to delete a row if there's a value in column I but the corresponding cell in column H is blank? For example, if there's a value in cell I8 but cell H8 is empty, then the whole row should be deleted. I attempted writing a VBA code to perform this action, but it didn't work.",
+  "semantic_note": "Condition is explicit: delete a row only when column I is non-empty and corresponding H is blank. In each input the qualifying blank-H subtotal row and trailing subtotal row are removed in reference outputs; other rows retained.",
+  "instances": [
+    {
+      "instance": 1,
+      "input_sha256": "3bc2cbc24d1d4593b37c739431d4ab5aca5c4014c58002c4cd013a2759c1ccaa",
+      "answer_sha256": "e143a62441dfa646afdcc3714ffc252e66b2fb5a2a5a4b23a5b38bf68267b775",
+      "answer_self": "passed",
+      "noop": "failed",
+      "single_cell_error": "failed",
+      "mutated_cell": "A1",
+      "scoring_range_differences": [
+        "A1"
+      ],
+      "single_cell_error_path": "runs/review/spreadsheetbench-eight-task-selection-20261208/calibration/269-43/tc1-single-cell-error.xlsx",
+      "single_cell_error_sha256": "cd0dece9e742ad7e61016bd26b1f5d021f80db0beaaf050fb60a4c59652d6cd3"
+    },
+    {
+      "instance": 2,
+      "input_sha256": "83b398b48b1c3b6408f83a61242e2fa4215be07a81628a4bdcaf5f56b2acb35d",
+      "answer_sha256": "4838e6a1e1f2791b7313f26940afef0e29dd362f85981413cb56912ed1ba31ec",
+      "answer_self": "passed",
+      "noop": "failed",
+      "single_cell_error": "failed",
+      "mutated_cell": "A1",
+      "scoring_range_differences": [
+        "A1"
+      ],
+      "single_cell_error_path": "runs/review/spreadsheetbench-eight-task-selection-20261208/calibration/269-43/tc2-single-cell-error.xlsx",
+      "single_cell_error_sha256": "9f3c968db654b4a02e453ef6795e2f80f82e7aaea58a6de78c19af10aeebdf26"
+    },
+    {
+      "instance": 3,
+      "input_sha256": "6f87718e9813776acc15ca4f8945037e525393d750b9ed53f913b476c2f8f42f",
+      "answer_sha256": "3910eaffec6f3497863ccbbe27c007ab6a6d95deef9271708561673a6857285a",
+      "answer_self": "passed",
+      "noop": "failed",
+      "single_cell_error": "failed",
+      "mutated_cell": "A1",
+      "scoring_range_differences": [
+        "A1"
+      ],
+      "single_cell_error_path": "runs/review/spreadsheetbench-eight-task-selection-20261208/calibration/269-43/tc3-single-cell-error.xlsx",
+      "single_cell_error_sha256": "d1ce20c0ffe3231c1f730c726b30ef7d10483f0e88009e2bda21411a9e13d6ff"
+    }
+  ]
+}

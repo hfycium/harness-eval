@@ -1,0 +1,9 @@
+{
+  "case_id": "yuanbao-native-bash-capability-probe",
+  "purpose": "Diagnose Bash execution and JSON download separately from E8",
+  "command": "printf 'NATIVE_BASH_OK\\n'",
+  "limits": {
+    "timeout_seconds": 120
+  },
+  "benchmark_score": null
+}

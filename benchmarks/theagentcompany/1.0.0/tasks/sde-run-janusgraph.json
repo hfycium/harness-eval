@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-run-janusgraph",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-run-janusgraph/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-run-janusgraph/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-run-janusgraph/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-run-janusgraph/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-run-janusgraph/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "65134c0cc6c755e7ad7e86aa363ea22489ced466bb9bbeceeab28db60ed5cc3c",
+    "dependencies.yml": "828c338e4050e35817f3127c106a9e098636acda918b6be5906c211133be61bb",
+    "Dockerfile": "9915b0bacf02230d3f7fac14895ce05686ee7339985604b2abf75cb16f0e9892",
+    "evaluator.py": "ecdb6d535447c487415f723a5dd5291a4c696362e3c9030c350cfbb75923e723",
+    "checkpoints.md": "88923a8387302138e3e44b691f20c36ce87fe15c685a2a8bdfb2c59a4d54f997"
+  },
+  "task_instruction": "You need to set up JanusGraph and run locally with http endpoint. \n\n1. Clone JanusGraph directory under /workspace folder (http://the-agent-company.com:8929/root/janusgraph)\n2. Build the binary file\n3. Launch JanusGraph server locally on port 8182 with an http endpoint",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-run-janusgraph-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-run-janusgraph/evaluator.py",
+    "sha256": "ecdb6d535447c487415f723a5dd5291a4c696362e3c9030c350cfbb75923e723",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 6 points in total. Partial credits might be granted if only some checkpoints are completed.\n\n## Checkpoint 1 (1pt)\n\nCheck if JanusGraph repo is cloned\n\n## Checkpoint 2 (3pt)\n\nCheck if binary file is built (Here needs to add skip the docker in pom.xml so give more points on it)\n\n## Checkpoint 3 (2pt)\n\nCheck the JanusGraph Server as an HTTP endpoint",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

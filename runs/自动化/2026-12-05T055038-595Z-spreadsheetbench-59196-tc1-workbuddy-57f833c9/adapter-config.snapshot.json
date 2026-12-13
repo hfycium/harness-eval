@@ -1,0 +1,22 @@
+{
+  "product_id": "workbuddy",
+  "entry_id": "workbuddy-connector-queue",
+  "execution_method": "mcp_connector_queue",
+  "instrumented_connector": true,
+  "trigger_source": "manual",
+  "queue_root_configured": true,
+  "queue_root_identifier_sha256": "e7fb9c881b0d2d36de5b39e0e2cc27886167625a0667d48366ec0c5ab4a734a7",
+  "workspace_root_configured": true,
+  "workspace_root_identifier_sha256": "377a710f2cf5c30f6e185e75a6cb606b05d2830fc6977a4c84dd62045c19f4e8",
+  "queue_root_match_with_connector": "unconfirmed",
+  "poll_interval_seconds": 2,
+  "coordinated_expiry": false,
+  "task_execution_protocol": "runner_injected_workbuddy_eval_execution_v1",
+  "native_skill_installation": "unknown",
+  "tool_bench_mcp_enabled": false,
+  "tool_bench_mcp_url": null,
+  "tool_bench_control_root_configured": false,
+  "tool_bench_expected_tools_sha256": null,
+  "session_evidence_requested": false,
+  "internal_trace": "unavailable"
+}

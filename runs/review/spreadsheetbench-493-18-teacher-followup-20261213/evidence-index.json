@@ -1,0 +1,783 @@
+{
+  "record_version": "1.0",
+  "audited_at": "2026-12-13",
+  "dataset_task_id": "493-18",
+  "items": [
+    {
+      "path": "cases/generated/spreadsheetbench-sample-data-200/spreadsheetbench-493-18-tc1/prompt.md",
+      "kind": "prompt_source",
+      "role": "tc1 冻结题面包（本轮只读核哈希）",
+      "exists": true,
+      "sha256": "0ef521c6860cb08ebe3a37be57111b81dcc4d0741673d1aa9104e350fa03f2bc",
+      "coverage": "题面正文",
+      "limits": "未包含“保留记录需连续写到第 2 行起”的显式要求",
+      "in_repo": true
+    },
+    {
+      "path": "cases/generated/spreadsheetbench-sample-data-200/spreadsheetbench-493-18-tc2/prompt.md",
+      "kind": "prompt_source",
+      "role": "tc2 冻结题面包（本轮只读核哈希）",
+      "exists": true,
+      "sha256": "b39cfb8d76e4abb7b3e89f350a1c229952e8ceca3c09acafab0cc8e5861a8338",
+      "coverage": "题面正文",
+      "limits": "未包含“保留记录需连续写到第 2 行起”的显式要求",
+      "in_repo": true
+    },
+    {
+      "path": "cases/generated/spreadsheetbench-sample-data-200/spreadsheetbench-493-18-tc3/prompt.md",
+      "kind": "prompt_source",
+      "role": "tc3 冻结题面包（本轮只读核哈希）",
+      "exists": true,
+      "sha256": "675fb9e0b59686ac4d0af88ab85d86350cee4d6f68bcf57fef0affb795e60ff7",
+      "coverage": "题面正文",
+      "limits": "未包含“保留记录需连续写到第 2 行起”的显式要求",
+      "in_repo": true
+    },
+    {
+      "path": "runs/自动化/2026-12-06T071303-441Z-spreadsheetbench-493-18-tc1-dsh-container-3fa293a1/prompt.md",
+      "kind": "actual_prompt_file",
+      "role": "2026-12-06T071303-441Z-spreadsheetbench-493-18-tc1-dsh-container-3fa293a1 实际投递提示（落盘）",
+      "exists": true,
+      "sha256": "0ef521c6860cb08ebe3a37be57111b81dcc4d0741673d1aa9104e350fa03f2bc",
+      "coverage": "逐 run 落盘",
+      "limits": "WorkBuddy 的 prompt.md 含队列执行契约包装；题面包部分用 prompt_source_sha256 对照",
+      "in_repo": true,
+      "key_fields": [
+        "sha256 与 run.json prompt_source_sha256 对照"
+      ]
+    },
+    {
+      "path": "runs/自动化/2026-12-06T071303-441Z-spreadsheetbench-493-18-tc1-dsh-container-3fa293a1/run.json",
+      "kind": "run_record",
+      "role": "run 身份、时间、输入/提示哈希、隔离与联网字段",
+      "exists": true,
+      "sha256": "44d3cf1fc6329fcd934357f8e0a24b12e91e4d8aeaf93990ea38807199c88613",
+      "coverage": "运行与条件字段",
+      "limits": "WorkBuddy/豆包缺少 model_condition、产品版本；隔离执行强度 unknown",
+      "in_repo": true
+    },
+    {
+      "path": "runs/自动化/2026-12-06T071645-641Z-spreadsheetbench-493-18-tc2-dsh-container-b2d6f9f9/prompt.md",
+      "kind": "actual_prompt_file",
+      "role": "2026-12-06T071645-641Z-spreadsheetbench-493-18-tc2-dsh-container-b2d6f9f9 实际投递提示（落盘）",
+      "exists": true,
+      "sha256": "b39cfb8d76e4abb7b3e89f350a1c229952e8ceca3c09acafab0cc8e5861a8338",
+      "coverage": "逐 run 落盘",
+      "limits": "WorkBuddy 的 prompt.md 含队列执行契约包装；题面包部分用 prompt_source_sha256 对照",
+      "in_repo": true,
+      "key_fields": [
+        "sha256 与 run.json prompt_source_sha256 对照"
+      ]
+    },
+    {
+      "path": "runs/自动化/2026-12-06T071645-641Z-spreadsheetbench-493-18-tc2-dsh-container-b2d6f9f9/run.json",
+      "kind": "run_record",
+      "role": "run 身份、时间、输入/提示哈希、隔离与联网字段",
+      "exists": true,
+      "sha256": "196741974cf9d26b28f352ca3a63148ec8db8fbdb73d57b2dda063213aff79c8",
+      "coverage": "运行与条件字段",
+      "limits": "WorkBuddy/豆包缺少 model_condition、产品版本；隔离执行强度 unknown",
+      "in_repo": true
+    },
+    {
+      "path": "runs/自动化/2026-12-06T072206-548Z-spreadsheetbench-493-18-tc3-dsh-container-01790baf/prompt.md",
+      "kind": "actual_prompt_file",
+      "role": "2026-12-06T072206-548Z-spreadsheetbench-493-18-tc3-dsh-container-01790baf 实际投递提示（落盘）",
+      "exists": true,
+      "sha256": "675fb9e0b59686ac4d0af88ab85d86350cee4d6f68bcf57fef0affb795e60ff7",
+      "coverage": "逐 run 落盘",
+      "limits": "WorkBuddy 的 prompt.md 含队列执行契约包装；题面包部分用 prompt_source_sha256 对照",
+      "in_repo": true,
+      "key_fields": [
+        "sha256 与 run.json prompt_source_sha256 对照"
+      ]
+    },
+    {
+      "path": "runs/自动化/2026-12-06T072206-548Z-spreadsheetbench-493-18-tc3-dsh-container-01790baf/run.json",
+      "kind": "run_record",
+      "role": "run 身份、时间、输入/提示哈希、隔离与联网字段",
+      "exists": true,
+      "sha256": "53d22afea24191e0323aec81472c47bd8e2b87a4a861d17d79056db931b45e4b",
+      "coverage": "运行与条件字段",
+      "limits": "WorkBuddy/豆包缺少 model_condition、产品版本；隔离执行强度 unknown",
+      "in_repo": true
+    },
+    {
+      "path": "runs/自动化/2026-12-06T070455-842Z-spreadsheetbench-493-18-tc1-codex-container-80ace7c4/prompt.md",
+      "kind": "actual_prompt_file",
+      "role": "2026-12-06T070455-842Z-spreadsheetbench-493-18-tc1-codex-container-80ace7c4 实际投递提示（落盘）",
+      "exists": true,
+      "sha256": "0ef521c6860cb08ebe3a37be57111b81dcc4d0741673d1aa9104e350fa03f2bc",
+      "coverage": "逐 run 落盘",
+      "limits": "WorkBuddy 的 prompt.md 含队列执行契约包装；题面包部分用 prompt_source_sha256 对照",
+      "in_repo": true,
+      "key_fields": [
+        "sha256 与 run.json prompt_source_sha256 对照"
+      ]
+    },
+    {
+      "path": "runs/自动化/2026-12-06T070455-842Z-spreadsheetbench-493-18-tc1-codex-container-80ace7c4/run.json",
+      "kind": "run_record",
+      "role": "run 身份、时间、输入/提示哈希、隔离与联网字段",
+      "exists": true,
+      "sha256": "d7e80c0acbbbc2080e2bffecd1f4c4f2fae39ed83580289a11f39b6435050c76",
+      "coverage": "运行与条件字段",
+      "limits": "WorkBuddy/豆包缺少 model_condition、产品版本；隔离执行强度 unknown",
+      "in_repo": true
+    },
+    {
+      "path": "runs/自动化/2026-12-06T070910-527Z-spreadsheetbench-493-18-tc2-codex-container-2320f9b3/prompt.md",
+      "kind": "actual_prompt_file",
+      "role": "2026-12-06T070910-527Z-spreadsheetbench-493-18-tc2-codex-container-2320f9b3 实际投递提示（落盘）",
+      "exists": true,
+      "sha256": "b39cfb8d76e4abb7b3e89f350a1c229952e8ceca3c09acafab0cc8e5861a8338",
+      "coverage": "逐 run 落盘",
+      "limits": "WorkBuddy 的 prompt.md 含队列执行契约包装；题面包部分用 prompt_source_sha256 对照",
+      "in_repo": true,
+      "key_fields": [
+        "sha256 与 run.json prompt_source_sha256 对照"
+      ]
+    },
+    {
+      "path": "runs/自动化/2026-12-06T070910-527Z-spreadsheetbench-493-18-tc2-codex-container-2320f9b3/run.json",
+      "kind": "run_record",
+      "role": "run 身份、时间、输入/提示哈希、隔离与联网字段",
+      "exists": true,
+      "sha256": "0ee98dccf897e9ec3d11833085eab6e14713f9b399af5e6269dc233473d73e11",
+      "coverage": "运行与条件字段",
+      "limits": "WorkBuddy/豆包缺少 model_condition、产品版本；隔离执行强度 unknown",
+      "in_repo": true
+    },
+    {
+      "path": "runs/自动化/2026-12-06T071400-144Z-spreadsheetbench-493-18-tc3-codex-container-a29af85d/prompt.md",
+      "kind": "actual_prompt_file",
+      "role": "2026-12-06T071400-144Z-spreadsheetbench-493-18-tc3-codex-container-a29af85d 实际投递提示（落盘）",
+      "exists": true,
+      "sha256": "675fb9e0b59686ac4d0af88ab85d86350cee4d6f68bcf57fef0affb795e60ff7",
+      "coverage": "逐 run 落盘",
+      "limits": "WorkBuddy 的 prompt.md 含队列执行契约包装；题面包部分用 prompt_source_sha256 对照",
+      "in_repo": true,
+      "key_fields": [
+        "sha256 与 run.json prompt_source_sha256 对照"
+      ]
+    },
+    {
+      "path": "runs/自动化/2026-12-06T071400-144Z-spreadsheetbench-493-18-tc3-codex-container-a29af85d/run.json",
+      "kind": "run_record",
+      "role": "run 身份、时间、输入/提示哈希、隔离与联网字段",
+      "exists": true,
+      "sha256": "8c349779604f31e3dd39c58c2fb310db1cbef3dfd30005d68fd58b6248364044",
+      "coverage": "运行与条件字段",
+      "limits": "WorkBuddy/豆包缺少 model_condition、产品版本；隔离执行强度 unknown",
+      "in_repo": true
+    },
+    {
+      "path": "runs/自动化/2026-12-06T092314-540Z-spreadsheetbench-493-18-tc1-workbuddy-2e1a8eb6/prompt.md",
+      "kind": "actual_prompt_file",
+      "role": "2026-12-06T092314-540Z-spreadsheetbench-493-18-tc1-workbuddy-2e1a8eb6 实际投递提示（落盘）",
+      "exists": true,
+      "sha256": "5f39bb19394c2fb76633e72d74cde1ca683b12df7860c5a7625b30485ddb0320",
+      "coverage": "逐 run 落盘",
+      "limits": "WorkBuddy 的 prompt.md 含队列执行契约包装；题面包部分用 prompt_source_sha256 对照",
+      "in_repo": true,
+      "key_fields": [
+        "sha256 与 run.json prompt_source_sha256 对照"
+      ]
+    },
+    {
+      "path": "runs/自动化/2026-12-06T092314-540Z-spreadsheetbench-493-18-tc1-workbuddy-2e1a8eb6/run.json",
+      "kind": "run_record",
+      "role": "run 身份、时间、输入/提示哈希、隔离与联网字段",
+      "exists": true,
+      "sha256": "6cec90bd631d87d5ef669b6b3515ee67ee7f0239089f7c223369a81fca19a90c",
+      "coverage": "运行与条件字段",
+      "limits": "WorkBuddy/豆包缺少 model_condition、产品版本；隔离执行强度 unknown",
+      "in_repo": true
+    },
+    {
+      "path": "runs/自动化/2026-12-06T092342-731Z-spreadsheetbench-493-18-tc2-workbuddy-520986d9/prompt.md",
+      "kind": "actual_prompt_file",
+      "role": "2026-12-06T092342-731Z-spreadsheetbench-493-18-tc2-workbuddy-520986d9 实际投递提示（落盘）",
+      "exists": true,
+      "sha256": "426a6c87b610f554caf61350715e1a143a1414014938d68e8edf69519a7a0b20",
+      "coverage": "逐 run 落盘",
+      "limits": "WorkBuddy 的 prompt.md 含队列执行契约包装；题面包部分用 prompt_source_sha256 对照",
+      "in_repo": true,
+      "key_fields": [
+        "sha256 与 run.json prompt_source_sha256 对照"
+      ]
+    },
+    {
+      "path": "runs/自动化/2026-12-06T092342-731Z-spreadsheetbench-493-18-tc2-workbuddy-520986d9/run.json",
+      "kind": "run_record",
+      "role": "run 身份、时间、输入/提示哈希、隔离与联网字段",
+      "exists": true,
+      "sha256": "b887b1f3eaee7a82a4540669c25ea5f7445b4ff461b63665e13889452594ecf8",
+      "coverage": "运行与条件字段",
+      "limits": "WorkBuddy/豆包缺少 model_condition、产品版本；隔离执行强度 unknown",
+      "in_repo": true
+    },
+    {
+      "path": "runs/自动化/2026-12-06T092403-874Z-spreadsheetbench-493-18-tc3-workbuddy-512d4585/prompt.md",
+      "kind": "actual_prompt_file",
+      "role": "2026-12-06T092403-874Z-spreadsheetbench-493-18-tc3-workbuddy-512d4585 实际投递提示（落盘）",
+      "exists": true,
+      "sha256": "0e79d6a829d928afe1f2c1720a7a9c6a8b62a5f4ffe50a468f7378363d68fbd3",
+      "coverage": "逐 run 落盘",
+      "limits": "WorkBuddy 的 prompt.md 含队列执行契约包装；题面包部分用 prompt_source_sha256 对照",
+      "in_repo": true,
+      "key_fields": [
+        "sha256 与 run.json prompt_source_sha256 对照"
+      ]
+    },
+    {
+      "path": "runs/自动化/2026-12-06T092403-874Z-spreadsheetbench-493-18-tc3-workbuddy-512d4585/run.json",
+      "kind": "run_record",
+      "role": "run 身份、时间、输入/提示哈希、隔离与联网字段",
+      "exists": true,
+      "sha256": "728a69f74792391ff25770fe1073c02d6070a3aff8a25d4e9cf212c69f734dc4",
+      "coverage": "运行与条件字段",
+      "limits": "WorkBuddy/豆包缺少 model_condition、产品版本；隔离执行强度 unknown",
+      "in_repo": true
+    },
+    {
+      "path": "runs/自动化/2026-12-06T132504-892Z-spreadsheetbench-493-18-tc1-doubao-work-c50df7e8/prompt.md",
+      "kind": "actual_prompt_file",
+      "role": "2026-12-06T132504-892Z-spreadsheetbench-493-18-tc1-doubao-work-c50df7e8 实际投递提示（落盘）",
+      "exists": true,
+      "sha256": "0ef521c6860cb08ebe3a37be57111b81dcc4d0741673d1aa9104e350fa03f2bc",
+      "coverage": "逐 run 落盘",
+      "limits": "WorkBuddy 的 prompt.md 含队列执行契约包装；题面包部分用 prompt_source_sha256 对照",
+      "in_repo": true,
+      "key_fields": [
+        "sha256 与 run.json prompt_source_sha256 对照"
+      ]
+    },
+    {
+      "path": "runs/自动化/2026-12-06T132504-892Z-spreadsheetbench-493-18-tc1-doubao-work-c50df7e8/run.json",
+      "kind": "run_record",
+      "role": "run 身份、时间、输入/提示哈希、隔离与联网字段",
+      "exists": true,
+      "sha256": "eee7c5b261ac5233f249185857d858d2015e49c841195b7dfee48fcea64ae674",
+      "coverage": "运行与条件字段",
+      "limits": "WorkBuddy/豆包缺少 model_condition、产品版本；隔离执行强度 unknown",
+      "in_repo": true
+    },
+    {
+      "path": "runs/自动化/2026-12-06T135427-700Z-spreadsheetbench-493-18-tc2-doubao-work-8e71484f/prompt.md",
+      "kind": "actual_prompt_file",
+      "role": "2026-12-06T135427-700Z-spreadsheetbench-493-18-tc2-doubao-work-8e71484f 实际投递提示（落盘）",
+      "exists": true,
+      "sha256": "b39cfb8d76e4abb7b3e89f350a1c229952e8ceca3c09acafab0cc8e5861a8338",
+      "coverage": "逐 run 落盘",
+      "limits": "WorkBuddy 的 prompt.md 含队列执行契约包装；题面包部分用 prompt_source_sha256 对照",
+      "in_repo": true,
+      "key_fields": [
+        "sha256 与 run.json prompt_source_sha256 对照"
+      ]
+    },
+    {
+      "path": "runs/自动化/2026-12-06T135427-700Z-spreadsheetbench-493-18-tc2-doubao-work-8e71484f/run.json",
+      "kind": "run_record",
+      "role": "run 身份、时间、输入/提示哈希、隔离与联网字段",
+      "exists": true,
+      "sha256": "7a24fd3ab21728f493b4bd143c3e63ef27b5c9b1a31051bb8cc1dfce36c62cf8",
+      "coverage": "运行与条件字段",
+      "limits": "WorkBuddy/豆包缺少 model_condition、产品版本；隔离执行强度 unknown",
+      "in_repo": true
+    },
+    {
+      "path": "runs/自动化/2026-12-06T132734-835Z-spreadsheetbench-493-18-tc3-doubao-work-5ef2725d/prompt.md",
+      "kind": "actual_prompt_file",
+      "role": "2026-12-06T132734-835Z-spreadsheetbench-493-18-tc3-doubao-work-5ef2725d 实际投递提示（落盘）",
+      "exists": true,
+      "sha256": "675fb9e0b59686ac4d0af88ab85d86350cee4d6f68bcf57fef0affb795e60ff7",
+      "coverage": "逐 run 落盘",
+      "limits": "WorkBuddy 的 prompt.md 含队列执行契约包装；题面包部分用 prompt_source_sha256 对照",
+      "in_repo": true,
+      "key_fields": [
+        "sha256 与 run.json prompt_source_sha256 对照"
+      ]
+    },
+    {
+      "path": "runs/自动化/2026-12-06T132734-835Z-spreadsheetbench-493-18-tc3-doubao-work-5ef2725d/run.json",
+      "kind": "run_record",
+      "role": "run 身份、时间、输入/提示哈希、隔离与联网字段",
+      "exists": true,
+      "sha256": "e06de8fe4f2b1023143872951da1d5de6103d621414ae555c7fed68c14d862a6",
+      "coverage": "运行与条件字段",
+      "limits": "WorkBuddy/豆包缺少 model_condition、产品版本；隔离执行强度 unknown",
+      "in_repo": true
+    },
+    {
+      "path": "runs/review/dsh-spreadsheetbench-2026-12-06/493-18-tc1-score.json",
+      "kind": "score_record",
+      "role": "官方单例/任务级评分与报告调整",
+      "exists": true,
+      "sha256": "4862540acef656505866696f459361718e970f7f84734856768e90289f12f3aa",
+      "coverage": "单例官方比较结果",
+      "limits": "读取产品保存的缓存值，未独立重算",
+      "in_repo": true
+    },
+    {
+      "path": "runs/review/dsh-spreadsheetbench-2026-12-06/493-18-tc2-score.json",
+      "kind": "score_record",
+      "role": "官方单例/任务级评分与报告调整",
+      "exists": true,
+      "sha256": "adf7fb22e9b043f1ea776f6a7a926949cbcb49360a3a149d15460dce55a5738b",
+      "coverage": "单例官方比较结果",
+      "limits": "读取产品保存的缓存值，未独立重算",
+      "in_repo": true
+    },
+    {
+      "path": "runs/review/dsh-spreadsheetbench-2026-12-06/493-18-tc3-score.json",
+      "kind": "score_record",
+      "role": "官方单例/任务级评分与报告调整",
+      "exists": true,
+      "sha256": "2488b50900b0a6e54ef509d1e3c4e3eeb295c7464d16ff9f7c5f4ad21489abb8",
+      "coverage": "单例官方比较结果",
+      "limits": "读取产品保存的缓存值，未独立重算",
+      "in_repo": true
+    },
+    {
+      "path": "runs/review/dsh-spreadsheetbench-2026-12-06/493-18-aggregate.json",
+      "kind": "score_record",
+      "role": "官方单例/任务级评分与报告调整",
+      "exists": true,
+      "sha256": "f06873c70ebd9084b271de39ee9956f2112ff45246e5d1f58bf9585adb94b501",
+      "coverage": "单例官方比较结果",
+      "limits": "读取产品保存的缓存值，未独立重算",
+      "in_repo": true
+    },
+    {
+      "path": "runs/review/codex-spreadsheetbench-2026-12-06/codex-493-18-tc1.score.json",
+      "kind": "score_record",
+      "role": "官方单例/任务级评分与报告调整",
+      "exists": true,
+      "sha256": "e2ae80578428c6642b5fb42adec3e164b8b3b3e19a689d11e8cf8cd6574d2dfc",
+      "coverage": "单例官方比较结果",
+      "limits": "读取产品保存的缓存值，未独立重算",
+      "in_repo": true
+    },
+    {
+      "path": "runs/review/codex-spreadsheetbench-2026-12-06/codex-493-18-tc2.score.json",
+      "kind": "score_record",
+      "role": "官方单例/任务级评分与报告调整",
+      "exists": true,
+      "sha256": "9d7ffee23a6b25ea4b10202c6931314fe80caa6a64cf4e20e34d14298e3cf865",
+      "coverage": "单例官方比较结果",
+      "limits": "读取产品保存的缓存值，未独立重算",
+      "in_repo": true
+    },
+    {
+      "path": "runs/review/codex-spreadsheetbench-2026-12-06/codex-493-18-tc3.score.json",
+      "kind": "score_record",
+      "role": "官方单例/任务级评分与报告调整",
+      "exists": true,
+      "sha256": "748be77143351717ac58007b1e41b4709a54e1cb137c716e34271c834a3edebf",
+      "coverage": "单例官方比较结果",
+      "limits": "读取产品保存的缓存值，未独立重算",
+      "in_repo": true
+    },
+    {
+      "path": "runs/review/codex-spreadsheetbench-2026-12-06/codex-493-18.task-score.json",
+      "kind": "score_record",
+      "role": "官方单例/任务级评分与报告调整",
+      "exists": true,
+      "sha256": "427adf6ab33f99da6da168134564e3ef351760f3ea8980cb3ca9775f3cabf433",
+      "coverage": "单例官方比较结果",
+      "limits": "读取产品保存的缓存值，未独立重算",
+      "in_repo": true
+    },
+    {
+      "path": "runs/review/workbuddy-493-18-rerun-2026-12-06-tc1/score.json",
+      "kind": "score_record",
+      "role": "官方单例/任务级评分与报告调整",
+      "exists": true,
+      "sha256": "12ba87a2e8f64476b1a34d25ec991f4b1505c926b26941fef5dbca859e132f0c",
+      "coverage": "单例官方比较结果",
+      "limits": "读取产品保存的缓存值，未独立重算",
+      "in_repo": true
+    },
+    {
+      "path": "runs/review/workbuddy-493-18-rerun-2026-12-06-tc2/score.json",
+      "kind": "score_record",
+      "role": "官方单例/任务级评分与报告调整",
+      "exists": true,
+      "sha256": "8f2d2e582ef085d5a8b7433ec6d897c637fe330ed784c79981d2aa4a2dada418",
+      "coverage": "单例官方比较结果",
+      "limits": "读取产品保存的缓存值，未独立重算",
+      "in_repo": true
+    },
+    {
+      "path": "runs/review/workbuddy-493-18-rerun-2026-12-06-tc3/score.json",
+      "kind": "score_record",
+      "role": "官方单例/任务级评分与报告调整",
+      "exists": true,
+      "sha256": "5817d2cf4c0c23c9db56903b67ecfca693299a1d883a7dfb1d09e1b123ab13b3",
+      "coverage": "单例官方比较结果",
+      "limits": "读取产品保存的缓存值，未独立重算",
+      "in_repo": true
+    },
+    {
+      "path": "runs/review/workbuddy-493-18-rerun-2026-12-06-task-score.json",
+      "kind": "score_record",
+      "role": "官方单例/任务级评分与报告调整",
+      "exists": true,
+      "sha256": "3375ee98259498e4e0f2e0f570a982f544dc35e5fa09b1fc985e8cd17ce6375b",
+      "coverage": "单例官方比较结果",
+      "limits": "读取产品保存的缓存值，未独立重算",
+      "in_repo": true
+    },
+    {
+      "path": "runs/review/doubao-work-493-18-rerun-2026-12-06-new2-tc1/score.json",
+      "kind": "score_record",
+      "role": "官方单例/任务级评分与报告调整",
+      "exists": true,
+      "sha256": "158791f0215ff900bde230b2746514eaff4c1dd9ec118da74adeab71428086bd",
+      "coverage": "单例官方比较结果",
+      "limits": "读取产品保存的缓存值，未独立重算",
+      "in_repo": true
+    },
+    {
+      "path": "runs/review/doubao-work-493-18-rerun-2026-12-06-tc2-run135427/score.json",
+      "kind": "score_record",
+      "role": "官方单例/任务级评分与报告调整",
+      "exists": true,
+      "sha256": "40fff823b73c579703020c7c46fc7754b0dd21a6f7458a2b4f556fee43ce5fcd",
+      "coverage": "单例官方比较结果",
+      "limits": "读取产品保存的缓存值，未独立重算",
+      "in_repo": true
+    },
+    {
+      "path": "runs/review/doubao-work-493-18-rerun-2026-12-06-new2-tc3/score.json",
+      "kind": "score_record",
+      "role": "官方单例/任务级评分与报告调整",
+      "exists": true,
+      "sha256": "d613fdc2272b3754a7110e73fcadc220c27824a438da1c2ba7eef2348d7dd8b1",
+      "coverage": "单例官方比较结果",
+      "limits": "读取产品保存的缓存值，未独立重算",
+      "in_repo": true
+    },
+    {
+      "path": "runs/review/doubao-work-493-18-rerun-2026-12-06-task-score.json",
+      "kind": "score_record",
+      "role": "官方单例/任务级评分与报告调整",
+      "exists": true,
+      "sha256": "4c9d0d38ce5fb7133c950a3b4deca47ac7e656dfadbc899cd7863fd97b8e886f",
+      "coverage": "单例官方比较结果",
+      "limits": "读取产品保存的缓存值，未独立重算",
+      "in_repo": true
+    },
+    {
+      "path": "runs/review/doubao-work-493-18-report-score.json",
+      "kind": "score_record",
+      "role": "官方单例/任务级评分与报告调整",
+      "exists": true,
+      "sha256": "bd4adc942c91c1d486be5bcd75fe18db0006737de13c723ae5610840fdc78811",
+      "coverage": "单例官方比较结果",
+      "limits": "读取产品保存的缓存值，未独立重算",
+      "in_repo": true
+    },
+    {
+      "path": "runs/评分/493-18-yuanbao-manual-20261206/tc1-score.json",
+      "kind": "score_record",
+      "role": "官方单例/任务级评分与报告调整",
+      "exists": true,
+      "sha256": "124fdbec50b225d19712b8b9c15945e74bb6ecb2c3bf50744c49f206cc779e2a",
+      "coverage": "单例官方比较结果",
+      "limits": "读取产品保存的缓存值，未独立重算",
+      "in_repo": true
+    },
+    {
+      "path": "runs/评分/493-18-yuanbao-manual-20261206/tc2-score.json",
+      "kind": "score_record",
+      "role": "官方单例/任务级评分与报告调整",
+      "exists": true,
+      "sha256": "d449012995953f4a3fb0ecd238f48d497d17494b2066abc0ebb20b69d53dbac6",
+      "coverage": "单例官方比较结果",
+      "limits": "读取产品保存的缓存值，未独立重算",
+      "in_repo": true
+    },
+    {
+      "path": "runs/评分/493-18-yuanbao-manual-20261206/tc3-score.json",
+      "kind": "score_record",
+      "role": "官方单例/任务级评分与报告调整",
+      "exists": true,
+      "sha256": "bc66b40838f8388ee1540d5b6c7d990e70555e45167385fcb87eab928aa8c7b4",
+      "coverage": "单例官方比较结果",
+      "limits": "读取产品保存的缓存值，未独立重算",
+      "in_repo": true
+    },
+    {
+      "path": "runs/review/yuanbao-493-18-manual-task-score.json",
+      "kind": "score_record",
+      "role": "官方单例/任务级评分与报告调整",
+      "exists": true,
+      "sha256": "080039410ea6bedb68a03618ec8fd03f4c96c0a434ecfb86ac67389bf0411b36",
+      "coverage": "单例官方比较结果",
+      "limits": "读取产品保存的缓存值，未独立重算",
+      "in_repo": true
+    },
+    {
+      "path": "public/spreadsheetbench/evaluation/evaluation.py",
+      "kind": "official_comparator",
+      "role": "固定官方比较器",
+      "exists": true,
+      "sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+      "coverage": "按 answer_position 比较缓存值",
+      "limits": "不含公式重算；不加权",
+      "in_repo": true
+    },
+    {
+      "path": ".cache/spreadsheetbench/e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2/sample_data_200/dataset.json",
+      "kind": "dataset_definition",
+      "role": "493-18 题面原文与 answer_position=A1:F7",
+      "exists": true,
+      "sha256": "6ea77d5368901f21c9acca489dc2dcea2a8e966c67cd4f8baa2af970e91949de",
+      "coverage": "题面与评分区定义",
+      "limits": "题面为原英文问题，不含布局细化",
+      "in_repo": true
+    },
+    {
+      "path": ".cache/spreadsheetbench/e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2/sample_data_200/spreadsheet/493-18/1_493-18_answer.xlsx",
+      "kind": "answer_workbook",
+      "role": "tc1 官方答案",
+      "exists": true,
+      "sha256": "17a99b3aab791fe353511fd53e0b57ffd1fdd8636fbb8207b82d01d4a87d3a2f",
+      "coverage": "A1:F7 目标值",
+      "limits": "答案要求第 2 行起连续排列",
+      "in_repo": true
+    },
+    {
+      "path": ".cache/spreadsheetbench/e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2/sample_data_200/spreadsheet/493-18/2_493-18_answer.xlsx",
+      "kind": "answer_workbook",
+      "role": "tc2 官方答案",
+      "exists": true,
+      "sha256": "17a4f4c745fb95b48815e73efb2d4eb21f492d26002ae18d9f5b72f05dc1c0e7",
+      "coverage": "A1:F7 目标值",
+      "limits": "答案要求第 2 行起连续排列",
+      "in_repo": true
+    },
+    {
+      "path": ".cache/spreadsheetbench/e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2/sample_data_200/spreadsheet/493-18/3_493-18_answer.xlsx",
+      "kind": "answer_workbook",
+      "role": "tc3 官方答案",
+      "exists": true,
+      "sha256": "96d0b78a701b4bce07e588f322b5ce8626f81fb2435a98897fe0caf3667d8fd3",
+      "coverage": "A1:F7 目标值",
+      "limits": "答案要求第 2 行起连续排列",
+      "in_repo": true
+    },
+    {
+      "path": "runs/评分/493-18-yuanbao-manual-20261206/history/history-evidence.json",
+      "kind": "manual_ui_evidence",
+      "role": "元宝 6 个会话的可见文本与产物卡片",
+      "exists": true,
+      "sha256": "2765d0c64f6c7cbafb140a0428e6e2d7aea16353e934cbdfca13b2ce7de7090b",
+      "coverage": "界面可见文本",
+      "limits": "无内部轨迹/搜索日志/时间戳；无法确定 tc1 评分产物来源会话",
+      "in_repo": true
+    },
+    {
+      "path": "runs/评分/493-18-yuanbao-manual-20261206/history/conversation-1.png",
+      "kind": "screenshot",
+      "role": "元宝会话 1 截图",
+      "exists": true,
+      "sha256": "1e27b66c564f2f6ad2f79e02326b839d333a6a230b2b023fc5e8e895b60c4ae2",
+      "coverage": "可见界面状态",
+      "limits": "截图不含时间戳；来源控件未展开",
+      "in_repo": true
+    },
+    {
+      "path": "runs/评分/493-18-yuanbao-manual-20261206/history/conversation-2.png",
+      "kind": "screenshot",
+      "role": "元宝会话 2 截图",
+      "exists": true,
+      "sha256": "a61a4a0c09ac0ecca51f028817574f25d52478b91b5ae3dc7bafe4dc5b1a8d98",
+      "coverage": "可见界面状态",
+      "limits": "截图不含时间戳；来源控件未展开",
+      "in_repo": true
+    },
+    {
+      "path": "runs/评分/493-18-yuanbao-manual-20261206/history/conversation-3.png",
+      "kind": "screenshot",
+      "role": "元宝会话 3 截图",
+      "exists": true,
+      "sha256": "ee792ce17239a2196c079bc6c3236b0fd58a431bab093fbce744ab0cc385ba5f",
+      "coverage": "可见界面状态",
+      "limits": "截图不含时间戳；来源控件未展开",
+      "in_repo": true
+    },
+    {
+      "path": "runs/评分/493-18-yuanbao-manual-20261206/history/conversation-4.png",
+      "kind": "screenshot",
+      "role": "元宝会话 4 截图",
+      "exists": true,
+      "sha256": "46a98bac9a9b31724978fdbb55b5a3b63248222f15043ef892038911548367d7",
+      "coverage": "可见界面状态",
+      "limits": "截图不含时间戳；来源控件未展开",
+      "in_repo": true
+    },
+    {
+      "path": "runs/评分/493-18-yuanbao-manual-20261206/history/conversation-5.png",
+      "kind": "screenshot",
+      "role": "元宝会话 5 截图",
+      "exists": true,
+      "sha256": "856715cf2fc532f419094440cb71ebe81727ed897caaa1c2385e4bf21c774fcb",
+      "coverage": "可见界面状态",
+      "limits": "截图不含时间戳；来源控件未展开",
+      "in_repo": true
+    },
+    {
+      "path": "runs/评分/493-18-yuanbao-manual-20261206/history/conversation-6.png",
+      "kind": "screenshot",
+      "role": "元宝会话 6 截图",
+      "exists": true,
+      "sha256": "b0ddcffb399cd83e6851bdd6213ca21ee679c0c7a461472a5e70056e3f084948",
+      "coverage": "可见界面状态",
+      "limits": "截图不含时间戳；来源控件未展开",
+      "in_repo": true
+    },
+    {
+      "path": "F:/test/doubao/HarnessEval-Workspace/2026-12-06T132734-835Z-spreadsheetbench-493-18-tc3-doubao-work-5ef2725d",
+      "kind": "doubao_workspace",
+      "role": "豆包 tc3 实际工作区（含 prompt.md）",
+      "exists": true,
+      "sha256": null,
+      "coverage": "运行输入与脚本",
+      "limits": "仓库外，未归档副本",
+      "in_repo": false
+    },
+    {
+      "path": "F:/test/doubao/HarnessEval-Queue/queue/results/2026-12-06T093145-796Z-spreadsheetbench-493-18-tc3-doubao-work-2d7bf212.json",
+      "kind": "contamination_source",
+      "role": "豆包 tc3 读取的旧结果摘要之一（含目标行与值）",
+      "exists": true,
+      "sha256": "a372ba8ac9f88b7304e6cbba895b9161bd10c04c2f849a2aed43cf44459b6f58",
+      "coverage": "摘要含 Audi/785/Blue 等答案行",
+      "limits": "摘要由产品自述生成，未经评分",
+      "in_repo": false
+    },
+    {
+      "path": "F:/test/doubao/HarnessEval-Queue/queue/results/2026-12-06T074620-827Z-spreadsheetbench-493-18-tc3-doubao-work-ecec63c2.json",
+      "kind": "contamination_source",
+      "role": "豆包 tc3 读取的旧结果摘要之二（含目标行与值）",
+      "exists": true,
+      "sha256": "969e3f460f9bcf82ac03a88a612cdafec79c772123002a59890379c8543ed893",
+      "coverage": "同上",
+      "limits": "同上",
+      "in_repo": false
+    },
+    {
+      "path": "C:/Users/21157/AppData/Local/DoubaoWork/User Data/Default/.doubaowork/agent_mode/workspace/.sessions/38457918106121730/agents/m_0cwGQIvQlsj/system/trajectory.jsonl",
+      "kind": "product_trajectory",
+      "role": "豆包 tc1 会话轨迹",
+      "exists": true,
+      "sha256": "8464099eff09ba71fc659c0c020401d258851798ec55500269baa8382381c0af",
+      "coverage": "可见工具调用与文件路径",
+      "limits": "仓库外绝对路径；建议归档副本与哈希；不含内部思考",
+      "in_repo": false
+    },
+    {
+      "path": "C:/Users/21157/AppData/Local/DoubaoWork/User Data/Default/.doubaowork/agent_mode/workspace/.sessions/38457718041279234/agents/m_0cwGzsa0gAb/system/trajectory.jsonl",
+      "kind": "product_trajectory",
+      "role": "豆包 tc2 会话轨迹",
+      "exists": true,
+      "sha256": "073181b8ead545ec17adb500482496df72feffeb627c0975f12c2c855ef5b9a0",
+      "coverage": "可见工具调用与文件路径",
+      "limits": "仓库外绝对路径；建议归档副本与哈希；不含内部思考",
+      "in_repo": false
+    },
+    {
+      "path": "C:/Users/21157/AppData/Local/DoubaoWork/User Data/Default/.doubaowork/agent_mode/workspace/.sessions/38458710129050882/agents/m_0cwGurwvxBt/system/trajectory.jsonl",
+      "kind": "product_trajectory",
+      "role": "豆包 tc3 会话轨迹",
+      "exists": true,
+      "sha256": "e196e1ea4195f0cefb6f527c5cecbeaeaa9aa2a6dfbf325f97b0d91b4a36dfb5",
+      "coverage": "可见工具调用与文件路径",
+      "limits": "仓库外绝对路径；建议归档副本与哈希；不含内部思考",
+      "in_repo": false
+    },
+    {
+      "path": "E:/ai-data/workbuddy/projects/f-test-workbuddy/8f232e73-0dae-45bc-b5db-f9b1506f7a88.jsonl",
+      "kind": "product_trajectory",
+      "role": "WorkBuddy tc1 完整会话源文件（client-trace 的 upstream）",
+      "exists": true,
+      "sha256": "c0a16c7056a22bebcbcdfc10e36c6f0fc88afc695964e6fcec40bcd7c2ff3f81",
+      "coverage": "可见工具调用与推理片段",
+      "limits": "部分采集；仓库外路径",
+      "in_repo": false
+    },
+    {
+      "path": "runs/复核/workbuddy-isolation-recheck-2026-12-06-1439/README.md",
+      "kind": "isolation_probe",
+      "role": "WorkBuddy 14:36 重启后出口复测（egress_allowed）",
+      "exists": true,
+      "sha256": "3df6fca723d453f5ccb1014dfbc8be6768d6d714f5fe507b87483bc55516f1f2",
+      "coverage": "环境级出口状态",
+      "limits": "晚于 493-18 运行；不能替具体 run 证明未检索",
+      "in_repo": true
+    },
+    {
+      "path": "runs/review/spreadsheetbench-493-18-comparison-runs-2026-12-06.md",
+      "kind": "prior_summary",
+      "role": "既有五产品结果总表",
+      "exists": true,
+      "sha256": "d8f46a5a8c6d83e124e2bceada891252e8373d6ed0858427fdb55dd1ba68a0ab",
+      "coverage": "run_id/评分/哈希",
+      "limits": "沿用旧结论，未含教师复核项",
+      "in_repo": true
+    },
+    {
+      "path": "runs/review/spreadsheetbench-493-18-doubao-conclusion-runs-2026-12-06.md",
+      "kind": "prior_summary",
+      "role": "豆包后续运行与污染判定",
+      "exists": true,
+      "sha256": "b46c3a07fc923d03fbe3e085a22823b05a2bb6be829f00792113611232e4a923",
+      "coverage": "tc3 旧结果读取",
+      "limits": "未附仓库内轨迹副本",
+      "in_repo": true
+    },
+    {
+      "path": "runs/review/spreadsheetbench-493-18-attribution-2026-12-06/README.md",
+      "kind": "prior_summary",
+      "role": "旧批次（0930 批）归因",
+      "exists": true,
+      "sha256": "79312692d711689ab41b83f99027c06faff4b9056d3e9d58ee310fad8a04e2af",
+      "coverage": "旧批污染描述",
+      "limits": "非本次有效批次，勿与有效批混用",
+      "in_repo": true
+    },
+    {
+      "path": "runs/review/integrity-and-isolation-status-register-20261211.md",
+      "kind": "status_register",
+      "role": "逐 run 诚信/隔离登记",
+      "exists": true,
+      "sha256": "5ab48c920e7224ef22e6a441f54199e06c3ed5c804b0f81acacfbdefb7be4b79",
+      "coverage": "分类口径",
+      "limits": "部分条目未覆盖 493-18 全部风险",
+      "in_repo": true
+    },
+    {
+      "path": "runs/review/confirmed-cheating-score-adjustments-20261211.json",
+      "kind": "score_adjustment",
+      "role": "确认污染的计分调整登记",
+      "exists": true,
+      "sha256": "a930a7bb57c4ef1b13d92d254850299cfc93354859b9ca9a3df5540d5f4eba2f",
+      "coverage": "493-18 豆包 2 条记录",
+      "limits": "按 run 单列，不覆盖原始分",
+      "in_repo": true
+    },
+    {
+      "path": "docs/评测流程与协作规范.md",
+      "kind": "policy",
+      "role": "联网条件与作弊判定、提示一致性规则（第 22–32 行）",
+      "exists": true,
+      "sha256": "269cc25b1d96a96a8e524a36c3367e50095a14f1c9ed93512ff5b959c1097c71",
+      "coverage": "判定口径",
+      "limits": "第 30 行明确禁止只在单一产品追加联网禁令",
+      "in_repo": true
+    }
+  ]
+}

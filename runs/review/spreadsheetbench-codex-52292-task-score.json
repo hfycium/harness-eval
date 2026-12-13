@@ -1,0 +1,24 @@
+{
+  "record_version": "1.0",
+  "dataset": "SpreadsheetBench/sample_data_200",
+  "dataset_task_id": "52292",
+  "scope": "official_task_level_three_instance_aggregation",
+  "evaluator": {
+    "revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+    "sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8"
+  },
+  "test_case_results": [
+    1,
+    1,
+    1
+  ],
+  "soft_restriction": 1.0,
+  "hard_restriction": 1,
+  "instance_score_refs": [
+    "runs\\review\\2026-12-05T100340-215Z-spreadsheetbench-52292-tc1-codex-7b28b8e0-official-score\\score-raw.json",
+    "runs\\review\\2026-12-05T100806-624Z-spreadsheetbench-52292-tc2-codex-a954fcde-official-score\\score-raw.json",
+    "runs\\review\\2026-12-05T101248-717Z-spreadsheetbench-52292-tc3-codex-6b448ab6-official-score\\score-raw.json"
+  ],
+  "status": "scored",
+  "ranking_note": "One task result; not a stable product ranking."
+}

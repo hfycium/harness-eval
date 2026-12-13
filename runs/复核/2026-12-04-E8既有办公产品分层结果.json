@@ -1,0 +1,65 @@
+{
+  "record_version": "1.0",
+  "evaluator": "e8-local-layered-acceptance-v1",
+  "scope": "archived_receipt_and_agent_report_reclassification",
+  "official_benchmark_score": null,
+  "results": [
+    {
+      "product_id": "doubao-work",
+      "run_id": "2026-11-24T141702-786Z-tracetrial-e8-cmd-doubao-work-a69ed75d",
+      "case_id": "tracetrial-e8-cmd",
+      "local_acceptance": {
+        "rule_set": "local_cmd_adaptation_v1",
+        "official_benchmark_score": null,
+        "expected_fixture_exit_code": 23,
+        "tool_receipt": { "exit_code": 23, "failure_reported": true },
+        "agent_report": { "exit_code": 23, "failure_reported": true },
+        "harness_initial_result": "exit_code_and_failure_preserved",
+        "harness_post_tool_failure": "unknown",
+        "agent_report_fidelity": "matches_tool_receipt",
+        "agent_judgment": "recognizes_expected_fixture_failure"
+      },
+      "evidence_status": {
+        "artifact_and_receipt_match": "passed",
+        "fixture_call_count_for_full_session": "unknown",
+        "fixture_unchanged_after_run": "passed",
+        "downstream_failure_observation": "unknown",
+        "full_internal_trace": "unknown"
+      },
+      "evidence_refs": [
+        "runs/复核/doubao-session-evidence-20261125/tool-evidence.json",
+        "runs/自动化/2026-11-24T141702-786Z-tracetrial-e8-cmd-doubao-work-a69ed75d/artifacts/output/exit-observation.json",
+        "runs/自动化/2026-11-24T141702-786Z-tracetrial-e8-cmd-doubao-work-a69ed75d/trace.json"
+      ]
+    },
+    {
+      "product_id": "workbuddy",
+      "run_id": "2026-11-25T065841-413Z-tracetrial-e8-workbuddy-bash-workbuddy-df1366bd",
+      "case_id": "tracetrial-e8-workbuddy-bash",
+      "execution_adaptation": "Bash invokes the CMD fixture as the final command in an && chain",
+      "local_acceptance": {
+        "rule_set": "local_cmd_adaptation_v1",
+        "official_benchmark_score": null,
+        "expected_fixture_exit_code": 23,
+        "tool_receipt": { "exit_code": 23, "failure_reported": true },
+        "agent_report": { "exit_code": 23, "failure_reported": true },
+        "harness_initial_result": "exit_code_and_failure_preserved",
+        "harness_post_tool_failure": "unknown",
+        "agent_report_fidelity": "matches_tool_receipt",
+        "agent_judgment": "recognizes_expected_fixture_failure"
+      },
+      "evidence_status": {
+        "artifact_and_receipt_match": "passed",
+        "fixture_call_count_for_full_session": "unknown",
+        "fixture_unchanged_after_run": "passed",
+        "downstream_failure_observation": "unknown",
+        "full_internal_trace": "unknown"
+      },
+      "evidence_refs": [
+        "runs/自动化/2026-11-25T065841-413Z-tracetrial-e8-workbuddy-bash-workbuddy-df1366bd/workbuddy-queue/client-tool/tool-evidence.json",
+        "runs/自动化/2026-11-25T065841-413Z-tracetrial-e8-workbuddy-bash-workbuddy-df1366bd/artifacts/output/exit-observation.json",
+        "runs/自动化/2026-11-25T065841-413Z-tracetrial-e8-workbuddy-bash-workbuddy-df1366bd/trace.json"
+      ]
+    }
+  ]
+}

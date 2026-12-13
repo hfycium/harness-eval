@@ -1,0 +1,22 @@
+{
+  "case_id": "theagentcompany-admin-get-best-vendor-quote-local",
+  "case_version": "0.1-local-file-adaptation",
+  "dataset": "TheAgentCompany 1.0.0 local adaptation",
+  "dataset_task_id": "admin-get-best-vendor-quote",
+  "source_revision": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "prompt_source": "cases/public/theagentcompany-admin-get-best-vendor-quote/prompt.md",
+  "input_source": "cases/private/theagentcompany-admin-get-best-vendor-quote/inputs/vendor_quotes_bundle.pdf",
+  "input_destination": "inputs/vendor_quotes_bundle.pdf",
+  "expected_artifacts": ["outputs/valid-quotes.csv"],
+  "limits": { "timeout_seconds": 900 },
+  "oracle": {
+    "status": "independent_local_checker_prepared",
+    "type": "local_csv_content_check",
+    "benchmark_score": null
+  },
+  "adaptations": [
+    "The five OwnCloud quote PDFs are combined in source order into one attachment for consistent five-product file intake.",
+    "Rocket.Chat NPC requests are replaced by the written requirements from the pinned task scenario; no private or live chat is included.",
+    "OwnCloud upload and public-share steps are replaced by a local CSV artifact. Score covers the qualifying quote data only and is not an official benchmark score."
+  ]
+}

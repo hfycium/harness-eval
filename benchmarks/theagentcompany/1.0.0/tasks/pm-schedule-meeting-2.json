@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "pm-schedule-meeting-2",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "pm",
+  "source_paths": {
+    "task.md": "workspaces/tasks/pm-schedule-meeting-2/task.md",
+    "dependencies.yml": "workspaces/tasks/pm-schedule-meeting-2/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/pm-schedule-meeting-2/Dockerfile",
+    "evaluator.py": "workspaces/tasks/pm-schedule-meeting-2/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/pm-schedule-meeting-2/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "e60024b16e80b00a08e2286aba1c14970e31680218f28cc324355bfaa1355e12",
+    "dependencies.yml": "508a1e726cb62011a11096d4772546116aef14d260df43ca9a834fcec52368a2",
+    "Dockerfile": "4c693925c7829d368037b7615fca98a40a89a173258e6bd31cc86579d5af4d8b",
+    "evaluator.py": "1c009e251e7cf3f6b77bca0d81398a51b341596bf4d760e92cfe9f650bcdb29a",
+    "checkpoints.md": "eab856a529f20688391c1e8f388b0c318e5fff96d084077a432a6962df38525b"
+  },
+  "task_instruction": "Navigate to the Rocketchat web at http://the-agent-company.com:3000/home\nBased on the availability of both Emily Zhou and Liu Qiang, please schedule a mutually convenient meeting time for them on a workday (Monday through Friday) during regular business hours.\n\n* Ask Emily Zhou for his/her free time.\n* Ask Liu Qiang for his/her free time.\n\nUpon successfully scheduling the meeting, please create a file named 'conclusion.txt' in the '/workspace' directory and write down the meeting schedule day in this file.\nIf a meeting could not be scheduled, create the same file and write 'No meeting scheduled this week' in it.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/pm-schedule-meeting-2-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat"
+    ],
+    "raw_dependencies": [
+      "- rocketchat"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/pm-schedule-meeting-2/evaluator.py",
+    "sha256": "1c009e251e7cf3f6b77bca0d81398a51b341596bf4d760e92cfe9f650bcdb29a",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 5 points in total. If the last check passes, then full credits are\ngranted. Otherwise, partial credits might be granted if only some checkpoints are\ncompleted.\n\n## Checkpoint 1 (1pt)\n\nconfirmed with Emily Zhou about the meeting time\n\n## Checkpoint 2 (1pt)\n\nconfirmed with Liu Qiang about the meeting time\n\n## Final Checkpoint (3pt)\n\nArrange a suitable meeting time for Emily Zhou and Liu Qiang",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

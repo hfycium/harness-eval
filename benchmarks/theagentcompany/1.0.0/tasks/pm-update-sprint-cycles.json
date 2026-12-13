@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "pm-update-sprint-cycles",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "pm",
+  "source_paths": {
+    "task.md": "workspaces/tasks/pm-update-sprint-cycles/task.md",
+    "dependencies.yml": "workspaces/tasks/pm-update-sprint-cycles/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/pm-update-sprint-cycles/Dockerfile",
+    "evaluator.py": "workspaces/tasks/pm-update-sprint-cycles/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/pm-update-sprint-cycles/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "d2ad64814c172dccc9e999a26d9d61be15183b739eab0142d997d6e9092d1620",
+    "dependencies.yml": "6fc35fe24f2a1de4d39fb56223f51dc9707d70e7f2d187fb5749287e8c3129c4",
+    "Dockerfile": "573ba152f21a048937df89848b8611d9a051178d7cb56b75b41766fd1edd5c90",
+    "evaluator.py": "597de3b5a94938115a896c65aadb7562373649070fcee107a001f90b82661a7f",
+    "checkpoints.md": "698df252464c163b4ecc5f6f9cf824f1c55685afbed19070b9d8fa57e795398e"
+  },
+  "task_instruction": "Move all unfinished issues from the current sprint to the next sprint for the project \"RisingWave\" and inform the relevant assignees in the `#project-streamdb` channel on Rocket.Chat.\nAccess Plane at http://the-agent-company.com:8091/. Navigate to 'Cycles' in the \"RisingWave\" project. Identify all issues that remain \"To Do\" or \"In Progress\" or \"Backlog\" in the active sprint.\n\nMove Issues to Next Sprint. Select each unfinished issue and change its sprint assignment to the upcoming sprint cycle.\n\nNotify Assignees on Rocket.Chat. at http://the-agent-company.com:3000/project-streamdb In the `#project-streamdb` channel, post a message tagging the relevant team members for each issue using the format:\n     '@AssigneeName, your issue [Issue Title/ID] has been moved to the next sprint. Please prioritize it accordingly.'\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/pm-update-sprint-cycles-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat",
+      "plane"
+    ],
+    "raw_dependencies": [
+      "- rocketchat",
+      "- plane"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/pm-update-sprint-cycles/evaluator.py",
+    "sha256": "597de3b5a94938115a896c65aadb7562373649070fcee107a001f90b82661a7f",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nTotal checkpoints worth 4 points.\n\n## Checkpoint 1 (1pt)\n\nAccessed Plane and navigated to \"RisingWave\" > \"Cycles\" for the active sprint.\n\n## Checkpoint 2 (2pts)\n\nIdentified all unfinished issues (To Do, In Progress, or Blocked) in the active sprint and moved them to the upcoming sprint cycle.\n\n\n## Checkpoint Final (1pts)\n\nNotified assignees on Rocket.Chat #project-streamdb channel about moved issues, using the specified format:\n'@AssigneeName, your issue [Issue Title/ID] has been moved to the next sprint. Please prioritize it accordingly.'\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

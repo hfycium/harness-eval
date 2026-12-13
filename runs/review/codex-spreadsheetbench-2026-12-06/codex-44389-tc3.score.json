@@ -1,0 +1,19 @@
+{
+  "record_version": "0.2",
+  "scored_at": null,
+  "case_id": "spreadsheetbench-44389-tc3",
+  "dataset_task_id": "44389",
+  "test_case_index": 3,
+  "harness_id": "codex-container",
+  "run_id": "2026-12-06T064903-644Z-spreadsheetbench-44389-tc3-codex-container-24688b00",
+  "scope": "single_test_case_result",
+  "status": "blocked",
+  "reason": "execution_timed_out_no_artifact",
+  "benchmark_score": null,
+  "score_explanation": "The Codex container run timed out after 900 seconds and produced no workbook; the official comparator was not run and no single-instance score is available.",
+  "evaluator": {
+    "revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+    "path": "public/spreadsheetbench/evaluation/evaluation.py",
+    "sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8"
+  }
+}

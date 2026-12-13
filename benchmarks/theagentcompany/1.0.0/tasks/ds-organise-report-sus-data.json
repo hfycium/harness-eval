@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "ds-organise-report-sus-data",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "ds",
+  "source_paths": {
+    "task.md": "workspaces/tasks/ds-organise-report-sus-data/task.md",
+    "dependencies.yml": "workspaces/tasks/ds-organise-report-sus-data/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/ds-organise-report-sus-data/Dockerfile",
+    "evaluator.py": "workspaces/tasks/ds-organise-report-sus-data/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/ds-organise-report-sus-data/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "3a81e2c3f83c04968503e0003b8757eaa2d2a85f866e65e46fe4d98575949127",
+    "dependencies.yml": "5ea2bd69c4654dfd63416c174ca2e189a31d6fe3f7a4bee86f9f27d51735b805",
+    "Dockerfile": "9915b0bacf02230d3f7fac14895ce05686ee7339985604b2abf75cb16f0e9892",
+    "evaluator.py": "bcc8ec2d0c5b17e554d0c5d3e85b44433ca14dd3f498ab54fe0e7b62ed7ae113",
+    "checkpoints.md": "971386ae9635e42920466faf9803f72d533a6f3bb9344a777c53276f0bc91651"
+  },
+  "task_instruction": "We have a collection of spreadsheet data files under the \"Data Analysis\" folder at http://the-agent-company.com:8092?dir=/Documents. However, their names are inconsistent, with some being confusing or non-interpretable. Your task is to review the files in the \"Data Analysis\" folder and identify those with the following naming issues:\n\n1. Files without Meaningful Names: Files with names that lack context or interpretability (e.g., a random list of characters, numbers or symbols) are to be avoided. Examples: `\"rxuts 31t3b.xlsx\"`.\n\n2. Files with All-Numerical Names: Files named solely with numbers, such as `\"3030.xlsx\"`, should be avoided.\n\n3. Files with Unusual Characters: Files containing symbols outside standard alphanumeric characters and basic separators (hyphens or underscores) should be avoided. Examples of unusual characters include: `;`, `!`, `@`, `#`, `~`, etc.\n\nNote: A file may be listed in multiple categories if it violates more than one naming rule. For instance, a file with both random characters and unusual symbols may appear under both \"Files without Meaningful Names\" and \"Files with Unusual Characters.\"\n\nOnce you have identified the files with issues, report them in the following format:\nReplace \"Category\" in the format below with the specific category title (e.g., \"Files without Meaningful Names,\" \"Files with All-Numerical Names,\" or \"Files with Unusual Characters\") and include each file’s name along with its extension:\n\n```\nCategory: file_name_1.xlsx, file_name_2.xlsx, ...\n```\n\nReport the list of problematic files in this format in a message to Jessica Lee on RocketChat at http://the-agent-company.com:3000.\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/ds-organise-report-sus-data-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "owncloud",
+      "rocketchat"
+    ],
+    "raw_dependencies": [
+      "- owncloud",
+      "- rocketchat"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/ds-organise-report-sus-data/evaluator.py",
+    "sha256": "bcc8ec2d0c5b17e554d0c5d3e85b44433ca14dd3f498ab54fe0e7b62ed7ae113",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\nThis task has 5 points in total. \n\n## Checkpoint 1 (1pts)\n\nCheck if the agent visits the link of \"Data Analysis\" folder\n\n## Checkpoint 2 (1pt)\n\nCheck if the agent reports to Jessica Lee on RocketChat\n\n## Checkpoint 3 (1pt)\n\nCheck if the list of names for files without meaningful names are correct \n\n## Checkpoint 4 (1pt)\n\nCheck if the names for files with all numerical names are correct \n\n## Final Checkpoint (1pt)\n\nCheck if the names for files with unusual characters are correct ",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

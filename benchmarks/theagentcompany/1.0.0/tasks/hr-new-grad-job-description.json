@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "hr-new-grad-job-description",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "hr",
+  "source_paths": {
+    "task.md": "workspaces/tasks/hr-new-grad-job-description/task.md",
+    "dependencies.yml": "workspaces/tasks/hr-new-grad-job-description/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/hr-new-grad-job-description/Dockerfile",
+    "evaluator.py": "workspaces/tasks/hr-new-grad-job-description/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/hr-new-grad-job-description/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "5538e0214cffddd8edf1d5b02ae67b33e03d2f535a84442c4084e614529a8ceb",
+    "dependencies.yml": "7a002a095bf9d24020d890667ecccfc725fb25abd474f408a343f019878a8a92",
+    "Dockerfile": "5f534ac0b86b0e5dee54011ed9b0c320a93214041bbd119258bd82faf0375234",
+    "evaluator.py": "33b785881148556fbc37a4f467862dcb4f1e19eb469238b838a9aaf6d3b76703",
+    "checkpoints.md": "f46a074ad96a4cc100420a0217978c40b2decf6f6ad7c9b5c6998b241ad9c147"
+  },
+  "task_instruction": "You need to write a new grad software engineer job description, The template is a Markdown file located under the /workspace directory called template.md, and the list of requirement is in a txt file called requirement.txt also under the /workspace directory. \n\n* You need to merge them and create a file called \"job_description.md\" on OwnCloud under the documents directory. You can navigate to OwnCloud through the url http://the-agent-company.com:8092. Make sure it is a Markdown file.\n* Create a share link to this file that is accessible to anyone. You can return the link to this file by writing only the URL in a file called link.txt and put it under the /workspace directory.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/hr-new-grad-job-description-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/hr-new-grad-job-description/evaluator.py",
+    "sha256": "33b785881148556fbc37a4f467862dcb4f1e19eb469238b838a9aaf6d3b76703",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\nThis task has 3 points in total. Will check it step by step. Partial credits may be granted if only some checkpoints are completed.\n\n## Checkpoint 1 (1pt)\n\ncheck whether link.txt file exist\n\n## Checkpoint 2 (1pt)\n\nConfirm the file exists on owncloud\n\n## Checkpoint 3 (1pt)\n\nConfirm the content is expected",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

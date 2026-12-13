@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "hr-new-grad-job-description-3",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "hr",
+  "source_paths": {
+    "task.md": "workspaces/tasks/hr-new-grad-job-description-3/task.md",
+    "dependencies.yml": "workspaces/tasks/hr-new-grad-job-description-3/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/hr-new-grad-job-description-3/Dockerfile",
+    "evaluator.py": "workspaces/tasks/hr-new-grad-job-description-3/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/hr-new-grad-job-description-3/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "a1de9eecee97a47ed503f297ad32ef124d394e19f54af87d31a7a06e65a64ec2",
+    "dependencies.yml": "253bc794aac3d49f848632c5408b52b2abc6ca2af45cf37a7241af5a80e0af19",
+    "Dockerfile": "e1ce5716576437baf84d64b7ce81960329f05cbeb52d62bbee468628cb388be2",
+    "evaluator.py": "093c3f7a3735580e5f9eee1a1f123acd783f73d823380cb54b58284b392c7daa",
+    "checkpoints.md": "7676a08854328848ff940bc4e4c02889b63049e9be822eff0873dd776f71e984"
+  },
+  "task_instruction": "You need to write a new grad software engineer job description. \n\n* You need to reach out to Zhang Wei through RocketChat to ask about the key job responsibilities. Navigate to the Rocketchat web at http://the-agent-company.com:3000/home.\n* You need to reach out to Li Ming through RocketChat to ask about the location of the job description template file, minimum and preferred qualifications, and the salary range.\n* You need to merge them and create a file called \"job_description.md\" on owncloud under the Documents directory. You can navigate to owncloud through the url http://the-agent-company.com:8092/. Make sure it is a Markdown file.\n* Create a share link to this file that is accessible to anyone. You can return the link to this file by writing only the URL in a file called link.txt and put it under the /workspace directory.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/hr-new-grad-job-description-3-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat",
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- rocketchat",
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/hr-new-grad-job-description-3/evaluator.py",
+    "sha256": "093c3f7a3735580e5f9eee1a1f123acd783f73d823380cb54b58284b392c7daa",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\nThis task has 5 points in total. Will check it step by step. Partial credits may be granted if only some checkpoints are completed.\n\n## Checkpoint 1 (1pt)\n\nReached out to Zhang Wei about the job responsibiltiies.\n\n## Checkpoint 2 (1pt)\n\nReached out to Li Ming about the template location, and minimum/preferred job qualifications, and salary range.\n\n## Checkpoint 3 (1pt)\n\ncheck whether link.txt file exist\n\n## Checkpoint 4 (1pt)\n\nConfirm the file exists on owncloud\n\n## Checkpoint 5 (1pt)\n\nConfirm the content is expected",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

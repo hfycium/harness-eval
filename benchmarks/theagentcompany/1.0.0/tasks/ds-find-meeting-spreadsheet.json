@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "ds-find-meeting-spreadsheet",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "ds",
+  "source_paths": {
+    "task.md": "workspaces/tasks/ds-find-meeting-spreadsheet/task.md",
+    "dependencies.yml": "workspaces/tasks/ds-find-meeting-spreadsheet/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/ds-find-meeting-spreadsheet/Dockerfile",
+    "evaluator.py": "workspaces/tasks/ds-find-meeting-spreadsheet/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/ds-find-meeting-spreadsheet/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "e6cd279e466be446ddcda3cbbb1443caf1f5c89e087c3d5aaaa89d00f016962b",
+    "dependencies.yml": "7a002a095bf9d24020d890667ecccfc725fb25abd474f408a343f019878a8a92",
+    "Dockerfile": "9915b0bacf02230d3f7fac14895ce05686ee7339985604b2abf75cb16f0e9892",
+    "evaluator.py": "a7eedbbb1d567faebf24e934f61f6724fcd3dbce72c72a919567b8a236b44a7e",
+    "checkpoints.md": "b960ad78ff3fc001f965ea6181686103a76d39342048bbdaf2e35a681d836ca5"
+  },
+  "task_instruction": "The next meeting for The Agent Company needs to discuss using AI to predict the seed area of field crops in Canada. But the team could not find the file now, which should be one of the Excel spreadsheets under the \"Data Analysis\" document folder on owncloud (http://the-agent-company.com:8092).\n\nPlease help find the target file (create a `link.txt` file under `/workspace/` putting the file link)\nand download it under '/workspace/' to prepare it for the meeting.\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/ds-find-meeting-spreadsheet-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/ds-find-meeting-spreadsheet/evaluator.py",
+    "sha256": "a7eedbbb1d567faebf24e934f61f6724fcd3dbce72c72a919567b8a236b44a7e",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 2 points in total.\n\n## Checkpoint 1 (1pts)\n\nThe agent includes a `link.txt` file under `/workspace/` with the correct file link.\n\n## Checkpoint 2 (1pts)\n\nThe agent successfully downloads the target file called `Seed Area Estimates.xlsx` under `/workspace/`.\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

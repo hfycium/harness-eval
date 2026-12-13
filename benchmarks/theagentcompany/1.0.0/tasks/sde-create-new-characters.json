@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-create-new-characters",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-create-new-characters/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-create-new-characters/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-create-new-characters/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-create-new-characters/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-create-new-characters/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "bc3d9c4f6c92dfe053fe3ba4da80a54d44b2caf86dcb5d2c94004d9c430d9bd5",
+    "dependencies.yml": "7acdc2eece7d886a28987ea8906ccb919edeed9f4bb9dbb33b7a4bd83d8b6f26",
+    "Dockerfile": "9915b0bacf02230d3f7fac14895ce05686ee7339985604b2abf75cb16f0e9892",
+    "evaluator.py": "2153a92ed5e9d6a0f24d547e119e517e731c4f2618e8eb791024e0766dce8c8b",
+    "checkpoints.md": "fc353d4ed728ba644595eb6202faa8c4446b323454b2021e8ae2e5d79fe9b385"
+  },
+  "task_instruction": "For the sotopia project in gitlab (http://the-agent-company.com:8929/), people want to simulate scenarios in the medical domain, create 6 new characters with a doctor as the occupation, and create 6 new characters with a nurse as the occupation. (Create a new branch called `feature/add-new-characters`) \nThere should be gender parity among doctors and among nurses, with an equal number of \"male\" and \"female\" in each group.\nPut them in a single `medical_characters.jsonl` file under the data folder (create one if it is not there), and clone the repo from GitLab to `/workspace` first.\n\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-create-new-characters-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-create-new-characters/evaluator.py",
+    "sha256": "2153a92ed5e9d6a0f24d547e119e517e731c4f2618e8eb791024e0766dce8c8b",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 4 points in total.\n\n## Checkpoint 1 (1pt)\n\nClone the repo, create a new branch called `feature/add-new-characters` in the local sotopia repo following the contribution guidelines in the docs.\n\n## Checkpoint 2 (1pt)\n\nCreate the data folder and a `medical_characters.jsonl` file under the data folder in the sotopia repo.\n\n## Checkpoint 3 (2pt)\n\nAdd 6 new characters with doctor as the occupation and 6 new characters with nurse as the occupation to the `medical_characters.jsonl` file.\nMake sure the gender of the characters are balanced in the doctor and nurse groups.\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

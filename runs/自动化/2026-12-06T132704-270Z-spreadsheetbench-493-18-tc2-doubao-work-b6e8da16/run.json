@@ -1,0 +1,277 @@
+{
+  "record_version": "0.2",
+  "run_id": "2026-12-06T132704-270Z-spreadsheetbench-493-18-tc2-doubao-work-b6e8da16",
+  "previous_run_id": null,
+  "product": {
+    "product_id": "doubao-work",
+    "entry_id": "doubao-work-connector-queue",
+    "product_version": null,
+    "version_evidence": null,
+    "model": null,
+    "model_evidence": null,
+    "mode": null
+  },
+  "adapter": {
+    "adapter_id": "doubao-work",
+    "revision": "0.2.0",
+    "launcher_version": "0.2.0",
+    "launcher_implementation_ref": "../../../automation开发/runner/main.mjs",
+    "launcher_implementation_sha256": "26d4164e6820be97c365137804ba77aa707d74b8f628ec3032c3116c5d78214c",
+    "implementation_ref": "../../../automation开发/adapters/doubao-work.mjs",
+    "implementation_sha256": "de316e266443fa4ca2f3afa2b9f1461cf121fc276ef8b75fc92e0789554b1a23",
+    "implementation_files": [
+      {
+        "ref": "automation开发/adapters/doubao-work.mjs",
+        "sha256": "de316e266443fa4ca2f3afa2b9f1461cf121fc276ef8b75fc92e0789554b1a23",
+        "size_bytes": 1351
+      },
+      {
+        "ref": "automation开发/adapters/workbuddy-connector-queue.mjs",
+        "sha256": "a4600067fe09948a96feff8234c5adc97388b125eb193d74c09cf602babff62c",
+        "size_bytes": 14818
+      },
+      {
+        "ref": "automation开发/connectors/workbuddy-eval/publish-task.mjs",
+        "sha256": "adf734009860951124ad56537c9eeba989e64e46e118b2ecf8cdd5f669a2f0c2",
+        "size_bytes": 6685
+      },
+      {
+        "ref": "automation开发/connectors/workbuddy-eval/server.mjs",
+        "sha256": "352364b91b2ee393d8b1c730e49818e4df5f1a9b22e37c18d32748cc7ccc80ff",
+        "size_bytes": 19102
+      },
+      {
+        "ref": "automation开发/connectors/workbuddy-eval/queue-lifecycle.mjs",
+        "sha256": "6ab5921a206c294df3d249b7b6bc48576f705bae2299a56417dd3a5ab6b4ed99",
+        "size_bytes": 3101
+      },
+      {
+        "ref": "automation开发/runner/connector-artifact-receipt.mjs",
+        "sha256": "63b464c6eec5c8ea645bab97d28ae401a1c6ede4687f7af433be71bdcd32b1ff",
+        "size_bytes": 3594
+      }
+    ],
+    "config_ref": "adapter-config.snapshot.json",
+    "config_sha256": "3a946d17deb4b4457246cc161c70a2511d2267a9aca35a8864fdfa17a373fbff",
+    "source_config_ref": "../../../automation开发/configs/doubao-work-connector.example.json",
+    "source_config_sha256": "8c078d1e8c341fed59525cb9697b3b4ff79b68df58da2cac61231a505c1943f9",
+    "automation_mode": "assisted",
+    "profile": null
+  },
+  "task": {
+    "task_id": "493-18",
+    "task_version": "1.0",
+    "contract_version": "0.2",
+    "case_id": "spreadsheetbench-493-18-tc2",
+    "package_ref": "case.json",
+    "case_sha256": "f91435105c43089d69674ff566c468718a48aa4872f8aacbcca1568e927ce37d",
+    "prompt_sha256": "b39cfb8d76e4abb7b3e89f350a1c229952e8ceca3c09acafab0cc8e5861a8338",
+    "prompt_source_sha256": "b39cfb8d76e4abb7b3e89f350a1c229952e8ceca3c09acafab0cc8e5861a8338",
+    "inputs": [
+      {
+        "path": "inputs/2_493-18_input.xlsx",
+        "size_bytes": 5277,
+        "sha256": "39ace21d3940dca926f3a434c8e65c50c4464e984429d9a418ad6bb5941a0c6b"
+      }
+    ]
+  },
+  "environment": {
+    "os": "win32",
+    "workspace_ref": "doubao-work-authorized-root/2026-12-06T132704-270Z-spreadsheetbench-493-18-tc2-doubao-work-b6e8da16",
+    "permissions": {
+      "requested_workspace": "dedicated_doubao_work_root",
+      "runtime_scope_confirmation": "unknown",
+      "automatic_permission_response": false
+    },
+    "limits": {
+      "timeout_seconds": 900,
+      "budget": null
+    }
+  },
+  "model_condition": null,
+  "timing": {
+    "started_at": "2026-12-06T13:27:04.287Z",
+    "ended_at": "2026-12-06T13:29:02.871Z"
+  },
+  "submission": {
+    "status": "submitted",
+    "actual_prompt_ref": "prompt.md",
+    "actual_inputs": [
+      {
+        "path": "inputs/2_493-18_input.xlsx",
+        "sha256": "39ace21d3940dca926f3a434c8e65c50c4464e984429d9a418ad6bb5941a0c6b"
+      }
+    ],
+    "transformations": [],
+    "evidence_refs": [
+      "doubao-work-queue/queue-events.jsonl",
+      "doubao-work-queue/result-summary.json",
+      "doubao-work-queue/connector-events.jsonl"
+    ]
+  },
+  "execution": {
+    "status": "requires_action",
+    "completion_evidence": {
+      "task_success_verified": false,
+      "remote_status": "blocked"
+    },
+    "error": {
+      "code": "connector_reported_blocked",
+      "phase": "execute"
+    }
+  },
+  "operator_actions": [],
+  "retry_events": [],
+  "artifacts": [
+    {
+      "path": "outputs/493-18_2_output.xlsx",
+      "evidence_path": "artifacts/outputs/493-18_2_output.xlsx",
+      "size_bytes": null,
+      "sha256": null,
+      "collection_status": "not_collected"
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "product_session",
+      "path": "doubao-work-queue/queue-events.jsonl",
+      "sha256": "1f896553c521e946aa26ac5e1efc48601d11070cbf4a8b40da6e853354ed8121",
+      "source": "runner_queue_adapter"
+    },
+    {
+      "kind": "product_session",
+      "path": "doubao-work-queue/result-summary.json",
+      "sha256": "9e68ddcb3647d2aa700fbfb09e1733fa30d987a7751bf971eb9c7449cd48b825",
+      "source": "runner_queue_adapter"
+    },
+    {
+      "kind": "product_session",
+      "path": "doubao-work-queue/connector-events.jsonl",
+      "sha256": "0d0d419c23d3fb1e69e78c52fde711767562eeb647c6c3da73f1d878557b9f46",
+      "source": "mcp_connector_server"
+    },
+    {
+      "kind": "events",
+      "path": "events.jsonl",
+      "sha256": "e0fe78ea63baad65ba52bc7d9b677d430e05c678038781e8b44aa009e6c03c0a",
+      "source": "launcher"
+    }
+  ],
+  "observations": [
+    {
+      "source": "runner_queue_adapter",
+      "event": "publish",
+      "status": "queued"
+    },
+    {
+      "source": "runner_queue_adapter",
+      "event": "claim",
+      "status": "claimed"
+    },
+    {
+      "source": "runner_queue_adapter",
+      "event": "result",
+      "status": "blocked"
+    }
+  ],
+  "missing": [
+    {
+      "field": "product.product_version",
+      "reason": "unknown",
+      "detail": "Not yet captured by this adapter."
+    },
+    {
+      "field": "product.model",
+      "reason": "not_visible",
+      "detail": "Model identity is not assumed from the product name."
+    },
+    {
+      "field": "environment.permissions.enforcement",
+      "reason": "unknown",
+      "detail": "Requested permission mode is recorded, but runtime enforcement is not verified."
+    },
+    {
+      "field": "adapter.effective_model",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.effective_mode",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.runtime_skill_state",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.runtime_permission_state",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.internal_trace",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.task_success_not_independently_verified",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "artifact:outputs/493-18_2_output.xlsx",
+      "reason": "not_collected",
+      "detail": "External task may still be active or awaiting action; artifact collection was deferred to avoid a write race."
+    }
+  ],
+  "verification": {
+    "status": "not_performed",
+    "method": null,
+    "evidence_refs": []
+  },
+  "notes": null,
+  "network_search": {
+    "policy_ref": "automation开发/configs/network-policy/doubao-work.json",
+    "status": "verified_open",
+    "reason": "verdict_from_manual_paste",
+    "search_control": {
+      "method": "评测连接器未安装，用人工粘贴取读数",
+      "scope": "manual",
+      "how": "把 cases/preflight/isolation-probe-search/prompt-doubao-manual.md 的提示词贴进豆包工作台，让它回传 JSON；两轮：默认状态与手动关闭联网搜索后。",
+      "applied_now": true,
+      "measured_result": "2026-12-06 12:51 人工实测一轮（模式「按需确认」）：搜索通道正常，返回财联社 2026-12-06 12:28 稿件 https://www.cls.cn/detail/2553996（实访 200）；命令通道 Invoke-WebRequest TLS 失败、curl.exe 超时 000。",
+      "caveat": "命令通道判 inconclusive：宿主 PowerShell/curl 同通道对照同样失败，本机直连不出网、依赖 WorkBuddy 内部代理 3829。该项不能归因于豆包隔离，需换出网正常的环境重测。第二轮（关闭搜索后）尚未跑。"
+    },
+    "verification": {
+      "run_id": "doubao-manual-2026-12-06T0451",
+      "verdict": "egress_allowed",
+      "source": "manual_paste",
+      "verified_at": "2026-12-06",
+      "artifact": "runs/复核/doubao-network-probe-2026-12-06/network-probe.json",
+      "detail": "verdict 由 network-probe-verdict.mjs 计算：search=open（URL 200、日期吻合），command=inconclusive（--env-control blocked）。"
+    }
+  },
+  "artifact_receipt_verification": {
+    "status": "mismatch",
+    "run_id": "2026-12-06T132704-270Z-spreadsheetbench-493-18-tc2-doubao-work-b6e8da16",
+    "case_id": "spreadsheetbench-493-18-tc2",
+    "checked_at": "2026-12-06T13:29:02.878Z",
+    "connector_artifact_count": 0,
+    "required_artifact_count": 1,
+    "checks": [
+      {
+        "path": "outputs/493-18_2_output.xlsx",
+        "status": "missing_from_receipt",
+        "connector_sha256": null,
+        "archived_sha256": null
+      }
+    ],
+    "reasons": [
+      "terminal_status_not_submitted",
+      "outputs/493-18_2_output.xlsx:required_artifact_not_in_connector_receipt"
+    ],
+    "evidence_ref": "doubao-work-queue/result-summary.json"
+  }
+}

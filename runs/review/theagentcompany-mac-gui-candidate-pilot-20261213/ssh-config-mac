@@ -1,0 +1,9 @@
+Host harness-eval-mac
+  HostName 10.151.8.205
+  User dlp--test
+  IdentityFile D:/temp/harness-eval-mac-ssh-20261209
+  IdentitiesOnly yes
+  BatchMode yes
+  StrictHostKeyChecking yes
+  UserKnownHostsFile runs/review/theagentcompany-mac-gui-candidate-pilot-20261213/mac-known_hosts
+  ConnectTimeout 10

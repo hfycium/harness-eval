@@ -1,0 +1,206 @@
+{
+  "record_version": "0.1",
+  "kind": "diagnostic_not_official_score",
+  "case_id": "spreadsheetbench-188-39-tc1",
+  "dataset_task_id": "188-39",
+  "test_case_index": 1,
+  "run_id": "2026-12-06T045448-367Z-spreadsheetbench-188-39-tc1-dsh-container-3877b0df",
+  "answer_position": "'result'!B2:D12",
+  "answer": {
+    "sha256": "54ee0c87f74b69b7fac2ac768c36b781d87a13a5affe9a7f94acb37a9b8f9a1a"
+  },
+  "output": {
+    "path": "runs\\自动化\\2026-12-06T045448-367Z-spreadsheetbench-188-39-tc1-dsh-container-3877b0df\\artifacts\\outputs\\188-39_1_output.xlsx",
+    "sha256": "3250c8c56357d2a68c69c01225eb230dfa9f0380c6d0e91c6ffe922a2445083e",
+    "sha256_equals_input": false
+  },
+  "evaluator": {
+    "sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+    "note": "official comparator module was imported and used for every comparison below"
+  },
+  "input": {
+    "sha256": "37d9282f761b8c2ad6239d78fdf54e82394e3e291e4c3b9a2fb27e3eb28fd45e"
+  },
+  "official_decision": {
+    "passed": false,
+    "detail": "",
+    "note": "compare_workbooks() drops the per-range message; detail is normally empty"
+  },
+  "artifact_present": true,
+  "sections": [
+    {
+      "sheet": "result",
+      "range": "B2:D12",
+      "official_range_pass": false,
+      "official_message": "Value difference at cell B2: ws_gt has N/A,                    ws_proc has NA",
+      "mismatch_count": 21,
+      "mismatches": [
+        {
+          "cell": "B2",
+          "answer_value": "'N/A'",
+          "product_value": "'NA'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "B3",
+          "answer_value": "'Branch Manager'",
+          "product_value": "'Vidhya Nalawade'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "B4",
+          "answer_value": "'Branch Credit Manager'",
+          "product_value": "'Priya Patil'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "B5",
+          "answer_value": "'N/A'",
+          "product_value": "'NA'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "B6",
+          "answer_value": "'N/A'",
+          "product_value": "'NA'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "B7",
+          "answer_value": "'Branch Manager'",
+          "product_value": "'Vivek Govekar'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "B8",
+          "answer_value": "'Branch Manager'",
+          "product_value": "'Nagaraju Pokala'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "B9",
+          "answer_value": "'N/A'",
+          "product_value": "'NA'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "B10",
+          "answer_value": "'Branch Credit Manager'",
+          "product_value": "'Krishna Kiran P'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "B11",
+          "answer_value": "'N/A'",
+          "product_value": "'NA'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "B12",
+          "answer_value": "'Branch Credit Manager'",
+          "product_value": "'Hari Gunimini'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "C2",
+          "answer_value": "'N/A'",
+          "product_value": "'NA'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "C5",
+          "answer_value": "'N/A'",
+          "product_value": "'NA'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "C6",
+          "answer_value": "'N/A'",
+          "product_value": "'NA'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "C9",
+          "answer_value": "'N/A'",
+          "product_value": "'NA'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "C11",
+          "answer_value": "'N/A'",
+          "product_value": "'NA'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "D2",
+          "answer_value": "'N/A'",
+          "product_value": "'NA'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "D5",
+          "answer_value": "'N/A'",
+          "product_value": "'NA'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "D6",
+          "answer_value": "'N/A'",
+          "product_value": "'NA'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "D9",
+          "answer_value": "'N/A'",
+          "product_value": "'NA'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "D11",
+          "answer_value": "'N/A'",
+          "product_value": "'NA'",
+          "answer_type": "str",
+          "product_type": "str"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cells_checked": 33,
+    "mismatched_cells": 21,
+    "formula_without_cached_value": 0,
+    "verdict": "answer_values_differ"
+  },
+  "sheets": {
+    "answer": [
+      "main sheet",
+      "result"
+    ],
+    "product": [
+      "main sheet",
+      "result"
+    ],
+    "missing_in_product": [],
+    "extra_in_product": []
+  }
+}

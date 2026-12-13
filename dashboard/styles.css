@@ -41,6 +41,10 @@ button:focus-visible, select:focus-visible, a:focus-visible, input:focus-visible
 .records-count { margin:12px 0 8px; font-size:12px; }
 .records-list { display:grid; gap:10px; }
 .record-group,.records-index { min-width:0; padding:12px; border:1px solid var(--line); border-radius:9px; background:#fff; }
+.records-excluded-history { min-width:0; padding:12px; border:1px solid var(--line); border-radius:9px; background:#f8faf9; }
+.records-excluded-history > summary { cursor:pointer; color:var(--ink); font-size:13px; font-weight:700; }
+.records-excluded-groups { display:grid; gap:10px; margin-top:12px; }
+.record-exclusion-reason { margin:0 0 9px; color:var(--muted); font-size:12px; line-height:1.5; }
 .record-group-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; }
 .record-group-heading h3 { margin:2px 0; font-size:15px; }
 .matrix-run-count { color:var(--muted); font-size:11px; white-space:nowrap; }

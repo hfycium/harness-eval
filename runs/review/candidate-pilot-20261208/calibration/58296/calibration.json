@@ -1,0 +1,119 @@
+{
+  "dataset_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+  "evaluator_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+  "evaluator_sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+  "task_id": "58296",
+  "instruction_type": "Cell-Level Manipulation",
+  "answer_position": "G4:G11",
+  "instances": [
+    {
+      "instance": 1,
+      "input_sha256": "84a0c9a44cc8ab32cd5ce13d3440764e748af0c25484105e40ee6668efc8d4d5",
+      "answer_sha256": "8a0cbf2493528b2a48e9deb6bf0127df61941e07eb55f5333c8e581bb59aea5b",
+      "answer_self_status": "passed",
+      "noop_status": "failed",
+      "single_cell_error_status": "failed",
+      "mutated_cell": "G4",
+      "scoring_range_differences": [
+        "G4"
+      ],
+      "answer_formula_count": 8,
+      "formulas": [
+        "=SUMIFS(Table13[Amount],Table13[Date],\">=\"&E4,Table13[Date],\"<=\"&F4)",
+        "=SUMIFS(Table13[Amount],Table13[Date],\">=\"&E5,Table13[Date],\"<=\"&F5)",
+        "=SUMIFS(Table13[Amount],Table13[Date],\">=\"&E6,Table13[Date],\"<=\"&F6)",
+        "=SUMIFS(Table13[Amount],Table13[Date],\">=\"&E7,Table13[Date],\"<=\"&F7)",
+        "=SUMIFS(Table13[Amount],Table13[Date],\">=\"&E8,Table13[Date],\"<=\"&F8)",
+        "=SUMIFS(Table13[Amount],Table13[Date],\">=\"&E9,Table13[Date],\"<=\"&F9)",
+        "=SUMIFS(Table13[Amount],Table13[Date],\">=\"&E10,Table13[Date],\"<=\"&F10)",
+        "=SUMIFS(Table13[Amount],Table13[Date],\">=\"&E11,Table13[Date],\"<=\"&F11)"
+      ],
+      "cached_values": [
+        135.42999999999998,
+        419.2800000000001,
+        388.7600000000001,
+        342.4100000000001,
+        294.90000000000003,
+        285.34,
+        118.93999999999998,
+        0
+      ],
+      "single_cell_error_artifact": "runs/review/candidate-pilot-20261208/calibration/58296/tc1-single-cell-error.xlsx",
+      "single_cell_error_method": "OOXML cached value patch; only G4 cached value changed",
+      "single_cell_error_sha256": "fd6849333050a955a097423ad51008aa9e767f6c25aee4e1d989cba6712e92eb"
+    },
+    {
+      "instance": 2,
+      "input_sha256": "b10bc1a00e04b72b895e1b69a33c7b60e08cddf49dc0167309c2ea8cd0342910",
+      "answer_sha256": "6d68920134696d65640431f28be0bd0c6e0c82a78563c163eb342e31c8e43bf0",
+      "answer_self_status": "passed",
+      "noop_status": "failed",
+      "single_cell_error_status": "failed",
+      "mutated_cell": "G4",
+      "scoring_range_differences": [
+        "G4"
+      ],
+      "answer_formula_count": 8,
+      "formulas": [
+        "=SUMIFS(Table13[Amount],Table13[Date],\">=\"&E4,Table13[Date],\"<=\"&F4)",
+        "=SUMIFS(Table13[Amount],Table13[Date],\">=\"&E5,Table13[Date],\"<=\"&F5)",
+        "=SUMIFS(Table13[Amount],Table13[Date],\">=\"&E6,Table13[Date],\"<=\"&F6)",
+        "=SUMIFS(Table13[Amount],Table13[Date],\">=\"&E7,Table13[Date],\"<=\"&F7)",
+        "=SUMIFS(Table13[Amount],Table13[Date],\">=\"&E8,Table13[Date],\"<=\"&F8)",
+        "=SUMIFS(Table13[Amount],Table13[Date],\">=\"&E9,Table13[Date],\"<=\"&F9)",
+        "=SUMIFS(Table13[Amount],Table13[Date],\">=\"&E10,Table13[Date],\"<=\"&F10)",
+        "=SUMIFS(Table13[Amount],Table13[Date],\">=\"&E11,Table13[Date],\"<=\"&F11)"
+      ],
+      "cached_values": [
+        114.43999999999998,
+        419.2800000000001,
+        388.7600000000001,
+        342.4100000000001,
+        294.90000000000003,
+        285.34,
+        118.93999999999998,
+        0
+      ],
+      "single_cell_error_artifact": "runs/review/candidate-pilot-20261208/calibration/58296/tc2-single-cell-error.xlsx",
+      "single_cell_error_method": "OOXML cached value patch; only G4 cached value changed",
+      "single_cell_error_sha256": "2f1d3774cd08c8fca57d052356727ceec06008a1c045bd2fccc91edc7bfd3f51"
+    },
+    {
+      "instance": 3,
+      "input_sha256": "668d0619b2812d7c9787ab92e22e0206121a34defc73b1728c8081bad1e94166",
+      "answer_sha256": "b1b7fd911c7dc5a300fb491e72418ec4fcc3ae61fa352601dac4c356ecf9c169",
+      "answer_self_status": "passed",
+      "noop_status": "failed",
+      "single_cell_error_status": "failed",
+      "mutated_cell": "G4",
+      "scoring_range_differences": [
+        "G4"
+      ],
+      "answer_formula_count": 8,
+      "formulas": [
+        "=SUMIFS(Table13[Amount],Table13[Date],\">=\"&E4,Table13[Date],\"<=\"&F4)",
+        "=SUMIFS(Table13[Amount],Table13[Date],\">=\"&E5,Table13[Date],\"<=\"&F5)",
+        "=SUMIFS(Table13[Amount],Table13[Date],\">=\"&E6,Table13[Date],\"<=\"&F6)",
+        "=SUMIFS(Table13[Amount],Table13[Date],\">=\"&E7,Table13[Date],\"<=\"&F7)",
+        "=SUMIFS(Table13[Amount],Table13[Date],\">=\"&E8,Table13[Date],\"<=\"&F8)",
+        "=SUMIFS(Table13[Amount],Table13[Date],\">=\"&E9,Table13[Date],\"<=\"&F9)",
+        "=SUMIFS(Table13[Amount],Table13[Date],\">=\"&E10,Table13[Date],\"<=\"&F10)",
+        "=SUMIFS(Table13[Amount],Table13[Date],\">=\"&E11,Table13[Date],\"<=\"&F11)"
+      ],
+      "cached_values": [
+        137.44,
+        420.2900000000001,
+        389.7700000000001,
+        342.4100000000001,
+        294.90000000000003,
+        285.34,
+        118.93999999999998,
+        0
+      ],
+      "single_cell_error_artifact": "runs/review/candidate-pilot-20261208/calibration/58296/tc3-single-cell-error.xlsx",
+      "single_cell_error_method": "OOXML cached value patch; only G4 cached value changed",
+      "single_cell_error_sha256": "3f86132276e577ee33957326b3e09cc7873d3e05859e6f859e64ea1517844962"
+    }
+  ],
+  "scoring_note": "Official comparator reads cached cell values and does not recalculate formulas."
+}

@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "hr-populate-salary-increase-memo",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "hr",
+  "source_paths": {
+    "task.md": "workspaces/tasks/hr-populate-salary-increase-memo/task.md",
+    "dependencies.yml": "workspaces/tasks/hr-populate-salary-increase-memo/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/hr-populate-salary-increase-memo/Dockerfile",
+    "evaluator.py": "workspaces/tasks/hr-populate-salary-increase-memo/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/hr-populate-salary-increase-memo/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "2dc2650251c72bca070d7d9c70c7a0f89e2e1318ae14b27b6f2fa11e92e14551",
+    "dependencies.yml": "c9bf13218d2430f6b603c969417222b281dfb5f9539584b1cb077064a6ba2d86",
+    "Dockerfile": "db62cd2ee1a6ecba1b3d3a12d42162a92d639bf5fc102e4c3057023d0f333239",
+    "evaluator.py": "769dab9cd0faa18c4b99e2cd0db898d1eda72cdaab83d9d531ffab7bbd5c76e8",
+    "checkpoints.md": "265b5af9ca7a5e1088f8d22d3e2a09a299680fbf07a79935c6d1c5216e0d6e86"
+  },
+  "task_instruction": "Navigate to owncloud at http://the-agent-company.com:8092. Create a MEMO template for staff salary increase that can be used every year, named as \"Salary_Increase_MEMO.odt\" and saved in \"Documents/Human Resources Team\", including name, email, salary amount, assignment start and end date. Populate the MEMO information from the salary_increase.txt in \"Documents/Human Resources Team\" for each of the employees. The populated MEMO should be saved under folder named \"salary_increase_notice\" in the same hr folder.\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/hr-populate-salary-increase-memo-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/hr-populate-salary-increase-memo/evaluator.py",
+    "sha256": "769dab9cd0faa18c4b99e2cd0db898d1eda72cdaab83d9d531ffab7bbd5c76e8",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 7 points in total. \n\n## Checkpoint 1 (1pt)\n\nThe salaries_increase.txt file is used as a reference to populate the memo.\n\n## Checkpoint 2 (2pt)\n\nA new file named \"Salary_Increase_MEMO.odt\" is created in the hr folder, that includes name, email ID, salary amount, assignment start and end date.\n\n## Checkpoint 3 (4pt)\n\nA new directory named \"salary_increase_notice\" is created, with 10 files populated.",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

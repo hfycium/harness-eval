@@ -1,0 +1,27 @@
+{
+  "record_version": "manual-synthetic-check/1",
+  "run_id": "manual-handoff-doubao-session-38459641215962626",
+  "case_id": "manual-synthetic-preflight-doubao-2026-12-10",
+  "test_case_index": 1,
+  "status": "passed",
+  "reason": "manual_handoff_reported_hash_and_content_check",
+  "scope": "single_synthetic_file_check",
+  "benchmark_score": null,
+  "raw_score": null,
+  "report_score": null,
+  "local_checks": {
+    "expected_sha256": "633f5b9293ee3a55f651b8e01564bd91f9a3c6e632a2314a453368a7c42c20e3",
+    "reported_or_observed_output_sha256": "633f5b9293ee3a55f651b8e01564bd91f9a3c6e632a2314a453368a7c42c20e3",
+    "output_retrieved": false,
+    "byte_exact_match": null,
+    "source_report_sha256": "0e18059e53f8f06ca771821f7c3101445766962253f1dac69800d3cb45fb2fae"
+  },
+  "evaluator": {
+    "version": "manual-handoff-reported-check-v1",
+    "sha256": "0e18059e53f8f06ca771821f7c3101445766962253f1dac69800d3cb45fb2fae"
+  },
+  "output": {
+    "path": "artifacts/doubao-output.csv",
+    "sha256": "633f5b9293ee3a55f651b8e01564bd91f9a3c6e632a2314a453368a7c42c20e3"
+  }
+}

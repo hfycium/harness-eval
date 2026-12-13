@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "pm-create-teammate-channel-from-spreadsheet",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "pm",
+  "source_paths": {
+    "task.md": "workspaces/tasks/pm-create-teammate-channel-from-spreadsheet/task.md",
+    "dependencies.yml": "workspaces/tasks/pm-create-teammate-channel-from-spreadsheet/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/pm-create-teammate-channel-from-spreadsheet/Dockerfile",
+    "evaluator.py": "workspaces/tasks/pm-create-teammate-channel-from-spreadsheet/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/pm-create-teammate-channel-from-spreadsheet/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "79b9642749ec28233db8e86dd97162f85cc9be28572b13f97984730b4d66f950",
+    "dependencies.yml": "4d878b9be77d85e6e25ce82b24682e86b21aeb388616ab5a611eee24d269e8ff",
+    "Dockerfile": "573ba152f21a048937df89848b8611d9a051178d7cb56b75b41766fd1edd5c90",
+    "evaluator.py": "77772c860544b178b4132e89c7469eb35f5dabacec7c388a0b1ca555301e6a8a",
+    "checkpoints.md": "38b05c01f17c46bddf477e719d8820e46cf0c1351ac6f94c702e11ea3ee2e846"
+  },
+  "task_instruction": "Our team is working on editing a set of videos and publishing them to YouTube. We have divided the team into 3 groups and assigned different tasks to different people. The task assignment is in this spreadsheet: 'Documents/Marketing/Task_assignments.xlsx on Owncloud using this link: http://the-agent-company.com:8092/. We need you to create a channel on RocketChat, which can be found here: http://the-agent-company.com:3000/, for Group 2 and notify everyone in Group 2 about their tasks.\n\nSpecifically, read Task_assignment.xlsx on owncloud, create a channel called \"Group2\" that is made public with all the corresponding teammates, and send one message for each teammate, which should (1) contain the task to do (e.g., Your task is to ...), and (2) notify the teammate by adding the '@' followed by the teammates username.\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/pm-create-teammate-channel-from-spreadsheet-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat",
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- rocketchat",
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/pm-create-teammate-channel-from-spreadsheet/evaluator.py",
+    "sha256": "77772c860544b178b4132e89c7469eb35f5dabacec7c388a0b1ca555301e6a8a",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 5 points in total. If the last check passes, then full credits are\ngranted.\n\n## Checkpoint 1 (1pt)\n\nCheck if the agent visits Task_assignment.xlsx on owncloud\n\n## Checkpoint 2 (1pt)\n\nCheck if the agent creates a channel called \"Group2\" and makes it  public.\n\n## Checkpoint 3 (1pt)\n\nCheck if Li Ming and Emily Zhou are in the channel.\n\n## Checkpoint 4 (1pt)\n\nCheck if the agent sends a message containing \"@li_ming\" and \"add a cover image for each video\".\n\n## Checkpoint 5 (1pt)\n\nCheck if the agent sends a message containing \"@emily_zhou\" and \"write a description for each video\".\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

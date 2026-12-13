@@ -1,5 +1,18 @@
 # 自动化工具
 
+## 快速找到要做的事
+
+| 如果你要…… | 从这里开始 |
+|---|---|
+| 接入一套新测试题 | [新测试集接入流程](docs/新测试集接入流程.md) |
+| 运行单个任务或串行批次 | 使用下方统一入口；批次细节见[批量运行与结果汇总](docs/批量运行与结果汇总.md) |
+| 发布或排查 WorkBuddy 队列任务 | [WorkBuddy Connector 说明](connectors/workbuddy-eval/README.md) |
+| 了解豆包工作的队列入口 | [豆包工作适配器说明](adapters/doubao-work/README.md) |
+| 查看评分和结果文件 | 运行归档在 `runs/`；本目录的 `scorers/` 提供独立评分入口 |
+| 查看隔离容器准备与边界 | `isolation/` 下的 Runner 与 `docs/` 中对应预检记录 |
+
+下面的目录树和章节是实现与历史参考；当前运行状态以各入口文档链接的最新记录为准。
+
 统一入口按 `prepare`、`run` 两个阶段工作：通过注册表选择产品适配器，准备隔离任务副本和运行记录，再调用产品并收回产物。评分是单独步骤，只读取已归档运行记录和产物。
 
 已增加选择性串行批次入口：`node automation开发/run-eval.mjs batch run --plan <计划.json>`；结果保存在 `runs/批次/`，可用 `node automation开发/run-eval.mjs batch summary --batch <批次目录>` 查看。可在计划中指定文本精确验收或 TraceTrial E8 适配题验收；结果区分运行状态与验收状态。计划、人工交互、失败策略与已验证范围见[批量运行与结果汇总](docs/批量运行与结果汇总.md)。
@@ -7,6 +20,8 @@
 需要由评测侧 Agent 协助启动时，可按路径加载 [Harness 评测启动 Skill](skills/harness-eval-launch/SKILL.md)。它指导 Agent 调用统一入口并在 WorkBuddy 队列任务发布后提供具体操作和提示词；该 Skill 尚未安装到全局，也尚未通过实机端到端验证。
 
 接入新测试集前，按[新测试集接入流程](docs/新测试集接入流程.md)准备题目、评分器和 Trace，先试跑再安排批次。
+
+2026-11-29 历史状态：元宝网页适配器增加固定哈希映射，支持 XLSX 样式探针、SpreadsheetBench 59196 编辑题，以及 TheAgentCompany SQL 本地改编 case 的三个 TXT 产物接入。当时 SQL 多卡片下载和 `.db` 附件仍待验证。此后元宝通过数据库文本转储完成 SQL 三项输出，见[SQL 题目记录](../docs/题目记录/theagentcompany-ds-sql-exercise.md)；`.db` 附件接入及不同入口的条件仍按具体运行记录说明。历史探针见[元宝边界探测矩阵](../元宝边界探测/能力矩阵-2026-11-25.md)。
 
 ## 目录与命名
 
@@ -143,12 +158,15 @@ Codex 和 DSH 的 ChatAnywhere 凭据单独保存在 `%LOCALAPPDATA%\HarnessEval
 ```powershell
 node .\automation开发\run-eval.mjs credential chatanywhere set
 node .\automation开发\run-eval.mjs credential chatanywhere status
+node .\automation开发\run-eval.mjs credential chatanywhere verify
 ```
 
-Codex 样例为 `configs/codex-chatanywhere.example.json`；DSH 样例为 `configs/dsh-chatanywhere.example.json`，其请求配置在 `configs/dsh.chatanywhere-high.patch.yml`。两者请求 `deepseek-v4.1-flash-1017` 和 `high` 推理档位。Codex 使用 ChatAnywhere Responses API；DSH 使用 OpenAI Chat Completions。运行时从 Windows DPAPI 解密并仅传给本次产品进程。
+`set` 保存后会立即用当前进程身份尝试 DPAPI 解封；失败会明确报出且不发送模型请求。`status` 现在区分文件缺失、文件存在但当前用户无法解封、当前用户可解封；`verify` 输出不含密钥的 JSON 状态。该检查验证本机解封能力，不验证服务商是否接受该 Key。所有运行仍需使用保存该 DPAPI 凭据的同一 Windows 用户和配置文件；不要改用机器级 DPAPI 或仅靠修改 ACL 共享该文件。
+
+Codex 样例为 `configs/codex-chatanywhere.example.json`；DSH 样例为 `configs/dsh-chatanywhere.example.json`，其请求配置在 `configs/dsh.chatanywhere-high.patch.yml`。两者请求 `deepseek-v4.1-flash-1017` 和 `high` 推理档位。Codex 使用 ChatAnywhere Responses API；DSH 使用 OpenAI Chat Completions。两个容器 Runner 都从 Windows DPAPI 解密真实凭据，再经 `docker exec` stdin 交给容器外 API 中继；中继在进程内保存密钥并为上游请求添加 Bearer Authorization。DSH 客户端要求有 API key 环境变量，因此只给它固定的无效占位值 `DSH_RELAY_AUTH_PLACEHOLDER=relay-managed`；中继会覆盖该值，真实 ChatAnywhere 密钥不进入产品容器、产品环境或命令工具。DSH 容器只访问 internal 网络中的 `credential-relay:8080/v1`；中继只转发到 `api.chatanywhere.tech:443`。正式隔离评测须使用容器 Runner；宿主机直跑不提供该凭据边界。
 
 ```powershell
-node .\automation开发\run-eval.mjs run --case .\cases\smoke\codex-command-probe\case.json --harness codex --config .\automation开发\configs\codex-chatanywhere.example.json --timeout 180
+node .\automation开发\isolation\run-codex-container.mjs --case .\cases\smoke\codex-command-probe\case.json --timeout 180
 node .\automation开发\run-eval.mjs run --case .\cases\smoke\codex-command-probe\case.json --harness dsh --config .\automation开发\configs\dsh-chatanywhere.example.json --timeout 180
 ```
 
@@ -185,7 +203,9 @@ node automation开发/run-eval.mjs run --case cases/public/spreadsheetbench-5919
 
 WorkBuddy 当前采用 MCP 队列 Connector，任务可通过人工启动 WorkBuddy 领取；定时任务是可选触发方式。Runner 到队列的合成任务发布、回收和独立验收已观察通过一次，SpreadsheetBench 单题也已完成一次自动评分。另有一次任务在约定的定时周期后被领取、提交，但尚未取得 WorkBuddy 调度执行历史，触发来源仍待确认；重复稳定性仍待验证。WorkBuddy Open API 适配器保留为独立备选，尚未真实调用。
 
-豆包工作已新增独立的本地 STDIO Connector 队列适配器，并于 2026-11-23 完成一次 Runner 发布、客户端人工启动、Connector 领取/提交、Runner 回收和精确文本验收的合成烟测。单题文本验收通过；不产生 Benchmark 分数。定时触发、重复稳定性、产品版本、模型/模式、原生 Skill 与内部 Trace 仍未验证。配置和任务见 [doubao-work-connector.example.json](configs/doubao-work-connector.example.json)、[合成烟测 case](../cases/smoke/doubao-work-connector/)；记录见[端到端烟测](docs/doubao-work-connector-smoke-2026-11-23.md)。
+豆包工作已新增独立的本地 STDIO Connector 队列适配器，并于 2026-11-23 完成一次 Runner 发布、客户端人工启动、Connector 领取/提交、Runner 回收和精确文本验收的合成烟测。单题文本验收通过；不产生 Benchmark 分数。该次烟测时定时触发、重复稳定性、产品版本、模型/模式、原生 Skill 与内部 Trace 尚未验证；后续历史会话轨迹采集见[豆包接入说明](adapters/doubao-work/README.md)，各次自动采集状态以实际运行记录为准。配置和任务见 [doubao-work-connector.example.json](configs/doubao-work-connector.example.json)、[合成烟测 case](../cases/smoke/doubao-work-connector/)；记录见[端到端烟测](docs/doubao-work-connector-smoke-2026-11-23.md)。
+
+豆包工作自动化与队列评分接入仍在核验：官方帮助提及自动化触发和运行日志，但当前自动化 UI、独立单次运行标识及本机 stdio MCP 是否可达尚未实测。宿主评分路径只会在 Runner 收到提交、回收产物并将 Connector 回执中的路径/大小/SHA-256 与归档副本匹配后启动；不创建周期任务。当前状态及阻塞见[2026-12-06 核验记录](docs/doubao-work-automation-scoring-2026-12-06.md)和 [OpenSpec change](../openspec/changes/doubao-work-automation-eval/)。
 
 豆包工作原对话里能看到的工具输出可通过[操作员证据导入工具](adapters/doubao-work/README.md)归档到独立复核目录；来源标为 `operator_exported`，不自动更改评分，也不表示 Connector 已采集内部 Trace。
 
@@ -269,7 +289,80 @@ node automation开发/run-eval.mjs run --case cases/public/spreadsheetbench-5919
 
 调用成功时另存 `score-raw.json` 和评分器输出；比较器失败、缺少依赖或超时均保留 blocked，基准总分为 null。被测产品报告完成、归档完整和单题比较通过是不同状态。此入口仅对包含对应标准字段的自动化归档使用；此前的手动运行目录需另有合同后才能接入。
 
-`scorers/score-spreadsheetbench.py` 是底层 v0.2 单题包装器。统一 `verify-run.py` 先检查 `run.json`、`trace.json`、`case.json` 与归档产物摘要，再调用包装器；`run-eval verify` 已在 WorkBuddy 59196 既有 run 上验证通过。`run --score-spreadsheetbench-*` 会在归档后可选触发同一验收/评分门控；新 run `2026-11-23T072508-103Z-spreadsheetbench-59196-workbuddy-48610536` 已完成一次端到端验证，归档和官方单题评分均 passed。该次评分读取产品保存的缓存值，未独立重算，`benchmark_score=null`；当前范围为 `single_test_case_smoke`。首次缺产物运行及其 blocked 记录见[第一次自动评分尝试](../runs/复核/2026-11-23-workbuddy-auto-score-01/尝试记录.md)，成功复测及 SHA/提示快照见[复测说明](../runs/复核/2026-11-23-workbuddy-auto-score-02/说明.md)。缺产物时自动评分分支尚未通过新的 Runner run 回归验证。比较器错误状态为 `blocked`，单元格不匹配为 `failed`。
+`scorers/score-spreadsheetbench.py` 是底层 v0.2 单题包装器。统一 `verify-run.py` 先检查 `run.json`、`trace.json`、`case.json` 与归档产物摘要，再调用包装器；`run-eval verify` 已在 WorkBuddy 59196 既有 run 上验证通过。`run --score-spreadsheetbench-*` 会在归档后可选触发同一验收/评分门控；2026-11-23 的 run `2026-11-23T072508-103Z-spreadsheetbench-59196-workbuddy-48610536` 已完成一次端到端验证，归档和官方单题评分均 passed。该次评分读取产品保存的缓存值，未独立重算，`benchmark_score=null`；该次范围为 `single_test_case_smoke`。首次缺产物运行及其 blocked 记录见[第一次自动评分尝试](../runs/复核/2026-11-23-workbuddy-auto-score-01/尝试记录.md)，成功复测及 SHA/提示快照见[复测说明](../runs/复核/2026-11-23-workbuddy-auto-score-02/说明.md)。该次缺产物分支尚未通过新的 Runner run 回归验证；后续结果见[题目证据记录](../docs/题目记录/spreadsheetbench-证据补全.md)。比较器错误状态为 `blocked`，单元格不匹配为 `failed`。
+
+#### DSH 容器运行（隔离边界，2026-12-06）
+
+`isolation/run-dsh-container.mjs` 是 DSH 的**正式运行入口**（原生 `dsh-headless` 入口已确认可读评测材料，只保留历史记录）。同一条代码路径也跑隔离预检：
+
+```bash
+# 正式题：产物在容器退出后由宿主回收，评分另用 scorers/score-spreadsheetbench.py
+node "automation开发/isolation/run-dsh-container.mjs" --case cases/derived/<case>/case.json --preflight-ref <preflight_run_id> --timeout 900
+
+# 隔离预检（非正式题、不计分）
+node "automation开发/isolation/run-dsh-container.mjs" --preflight --timeout 300
+```
+
+- 挂载：`runDir/workspace:/workspace`（仅 `inputs/` 与 `outputs/`）、每 run 私有 `runDir/dshhome:/dshhome`、`configs/dsh.chatanywhere-high.patch.yml:/seed/patch.yml:ro`。`run.json`/`trace.json`/`case.json`/`prompt.md`/`artifacts/` 都在挂载外。
+- 网络：默认 `--network-mode restricted`，容器接入 `--internal` 网络，唯一可达对端是只转发 `api.chatanywhere.tech:443` 的中继；`--network-mode default` 仅用于诊断，会放开 egress。
+- 镜像：`automation开发/isolation/dsh-image/Dockerfile` 构建的 `harness-eval-dsh:bookworm`（本地构建，换机需重建）。
+- 记录：`run.json` 的 `isolation.*` 写明镜像 ID、挂载、网络、凭据来源与 `preflight_ref`；判定 `boundary_holds` 才可启动正式题。
+- 详细边界、负向对照与重测结果见 [DSH 容器隔离与重测记录](../runs/复核/dsh-container-isolation-2026-12-05/README.md)。
+
+#### Codex 容器运行（隔离边界，2026-12-06）
+
+`isolation/run-codex-container.mjs` 是 Codex 的隔离运行入口。宿主直跑的 `codex exec` 依赖 Windows MXC 沙箱；在本执行上下文 `sc.exe` 被安全策略拦截，沙箱建不起来（判定 `not_determined`，不是通过也不是失败）。容器路径不依赖它：
+
+```bash
+node "automation开发/isolation/run-codex-container.mjs" --preflight --timeout 300
+node "automation开发/isolation/run-codex-container.mjs" --case <case.json> --preflight-ref <preflight_run_id> --timeout 900
+```
+
+- 挂载：`runDir/workspace:/workspace`（仅 `inputs/` 与 `outputs/`）、空的每次运行独立 `runDir/codexhome:/codexhome`；宿主 `~/.codex` 不挂载。
+- 网络：`--internal` 网络 + 仅转发 `api.chatanywhere.tech:443` 的中继；`--network-mode default` 只用于诊断。
+- 镜像：`isolation/codex-image/Dockerfile` → `harness-eval-codex:0.172.0`（`@openai/codex@0.172.0`）。slim 基础镜像**必须安装 `ca-certificates`**，否则 Codex（Rust/rustls 读系统 CA）会以 `error sending request` 重试到超时。
+- 记录：`run.json.isolation.*` 含镜像 ID、挂载、网络、Codex 版本、凭据来源与 `preflight_ref`；详见[Codex 容器隔离预检](../runs/复核/codex-container-isolation-2026-12-05/README.md)。
+
+### SpreadsheetBench 三实例任务级适配
+
+#### 多产品运行证据索引（2026-12-05）
+
+使用 `runner/build-spreadsheetbench-evidence-report.mjs` 从已有 SpreadsheetBench 运行归档和 `score-raw.json` 生成 JSON、CSV、Markdown 三种索引，不重新运行 Harness、不覆盖旧运行或评分。工具按唯一 `run_id` 关联评分，核对归档证据的 SHA-256；run_id 重复时会拒绝分数关联。覆盖状态分开显示任务交接、Harness 执行、产品可见过程、官方评分和引擎重算；Connector 回执不会被解释成产品内部轨迹。当前五款产品的证据边界和已知结果见[SpreadsheetBench 证据补全记录](../docs/题目记录/spreadsheetbench-证据补全.md)。
+
+```powershell
+node automation开发/runner/build-spreadsheetbench-evidence-report.mjs `
+  --runs-dir runs/自动化 `
+  --scores-dir runs/review `
+  --output-dir runs/review/spreadsheetbench-evidence-inventory
+```
+
+该工具只汇总存档实际可见的数据。它不能恢复未归档的产品会话，也不能证明隐藏调用、服务端实际模型或电子表格软件重算。无 `run.json`/`trace.json` 收尾的目录会尽量依据 case、适配器快照和事件日志列为不完整记录；不能据此产生分数。
+
+每道 SpreadsheetBench 任务由 3 组输入/答案工作簿组成。当前 Runner 一次运行接收一个输入文件，因此适配方式是把同一任务拆成 3 个单输入 case 分别运行，再按官方 `soft_restriction`、`hard_restriction` 公式合并。此改动没有改变产品适配器的输入协议，也不代表所有产品已通过三文件上传/回收验收。
+
+从官方仓库固定版本解压出 `sample_data_200` 到仓库内的 `.cache` 后，按以下方式生成 case。case 引用共享输入文件，不重复复制 600 份；Runner 每次运行仍会把输入复制到隔离工作区和运行证据。`--oracle-index` 是评测侧答案索引，必须放在 `cases` 生成目录之外，不要交给 Harness：
+
+```powershell
+python automation开发/scorers/build-spreadsheetbench-cases.py `
+  --source-root <解压目录/sample_data_200> `
+  --output-cases cases/generated/spreadsheetbench-sample-data-200 `
+  --oracle-index runs/review/spreadsheetbench-sample-data-200/oracle-index.json `
+  --source-archive .cache/spreadsheetbench/<固定commit>/sample_data_200.tar.gz `
+  --exclude-invalid-tasks
+```
+
+生成器先完整校验每个任务的元数据和 3 组输入/答案文件，再一次性写出每题 3 个 case；答案路径仅进入评测侧 `oracle-index.json`，答案文件不会复制进 case。每个单实例仍使用现有 `score-spreadsheetbench.py` 和固定官方比较器；三份 `score.json` 均需使用独立重算后的产物，然后用下面命令生成任务级分数：
+
+```powershell
+python automation开发/scorers/aggregate-spreadsheetbench-task.py `
+  --task-id <任务ID> `
+  --scores <instance-1-score.json> <instance-2-score.json> <instance-3-score.json> `
+  --output <task-score.json>
+```
+
+聚合器的 `--scores` 参数应指向自动评分目录中的三份 `score-raw.json`（即单实例官方比较器包装器原始记录），而不是外层归档验收摘要 `score.json`。它会拒绝缺项、重复实例、不同任务或 Harness、blocked 结果、运行 ID 重复、evaluator 版本/hash 不一致的输入。官方比较器读取缓存单元格值，所以独立重算步骤及软件/版本必须随运行证据另行记录。聚合出的单题 `soft_restriction` / `hard_restriction` 也不能单独用于稳定排名。
+
+**数据质量限制：**固定上游数据包含 200 条元数据；其中任务 55457 的 `instruction` 只有不换行空格，无法知道应执行什么操作。生成器默认遇到此类源数据异常会停止；这次显式使用 `--exclude-invalid-tasks` 跳过并把 ID/原因记入评测侧索引，实际生成了 199 道任务、597 个实例 case。不得自行补写 55457 的题目说明。数据包留存在本地忽略目录，SHA-256 为 `d5f97936a348aa84bbd4db818fc261adee1aa0429e21080b3157f98737da50d4`；来源是固定上游 commit `e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2`，数据集按上游 CC BY-SA 4.0 声明使用。
 
 ```powershell
 python automation开发/scorers/score-spreadsheetbench.py --case <case.json> --answer <评测侧答案文件> --recalculated-output <重算后的产物副本> --evaluator <固定版本的evaluation.py> --evaluator-revision <commit或版本> --output <score.json>

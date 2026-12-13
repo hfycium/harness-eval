@@ -1,0 +1,34 @@
+{
+  "scope": "direct data audit for claims in the existing Codex stock-analysis slide deck and script; not a scorer",
+  "input": {
+    "path": "cases/private/theagentcompany-ds-stock-analysis-slides-local/inputs/stock_data.csv",
+    "sha256": "1b8940d298205bed6700b1f7aea0321385c5aff0599f3fcec173300c9bb3fcbf",
+    "rows": 3735
+  },
+  "return_calculation": "Close[t] / Close[t-1] - 1",
+  "claims_checked": {
+    "daily_return_observations": 3734,
+    "mean_return_pct": 0.08217703317307978,
+    "sample_standard_deviation_pct": 1.616140580656521,
+    "annualized_volatility_pct_252_sessions": 25.655436360820076,
+    "positive_sessions": 1941,
+    "negative_sessions": 1766,
+    "zero_sessions": 27,
+    "median_absolute_return_pct": 0.8193851382248152,
+    "sessions_within_2pct_pct": 84.30637386181039,
+    "volume_20m_to_40m_pct": 54.35073627844712,
+    "sessions_below_60m_pct": 89.37081659973227,
+    "top_five_volume_sessions": [
+      { "date": "2011-04-29", "volume": 319317900 },
+      { "date": "2013-07-19", "volume": 248428500 },
+      { "date": "2013-08-23", "volume": 225493800 },
+      { "date": "2014-09-19", "volume": 202522400 },
+      { "date": "2010-01-29", "volume": 193888500 }
+    ],
+    "recovery_after_2022_drawdown": "2023-06-15"
+  },
+  "limitations": [
+    "Checks whether listed claims agree with the frozen input; does not establish causal business explanations.",
+    "Does not score chart readability, presentation layout, or script quality."
+  ]
+}

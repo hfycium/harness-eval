@@ -1,0 +1,3 @@
+{"sequence":1,"timestamp":"2026-12-04T17:17:38.609Z","phase":"prepare","actor":"launcher","event":"run_created","result":"ok","details":{"run_id":"2026-12-04T171738-595Z-theagentcompany-ds-format-excel-sheets-local-workbuddy-f90657f3"}}
+{"sequence":2,"timestamp":"2026-12-04T17:17:38.611Z","phase":"submit","actor":"launcher","event":"session_starting","result":"ok","details":{"profile":null}}
+{"sequence":3,"timestamp":"2026-12-04T17:32:38.622Z","phase":"close_run","actor":"launcher","event":"session_closed","result":"timed_out","details":{"execution_status":"timed_out","submission_status":"unconfirmed"}}

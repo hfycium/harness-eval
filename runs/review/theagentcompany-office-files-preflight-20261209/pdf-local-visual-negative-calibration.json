@@ -1,0 +1,42 @@
+{
+  "record_version": "0.1",
+  "case_id": "theagentcompany-admin-remove-pages-pdf-local",
+  "dataset_task_id": "admin-remove-pages-pdf",
+  "scope": "single_task_local_adaptation",
+  "status": "failed",
+  "official_benchmark_score": null,
+  "official_comparator_status": "not_used_known_reference_mismatch",
+  "checker": {
+    "name": "score-theagentcompany-admin-remove-pages-pdf.py",
+    "revision": "local-0.2",
+    "criteria": "17-page output; normalized extracted text and 72-DPI rendered pixels match source pages 1-17"
+  },
+  "rendering": {
+    "tool": "PyMuPDF",
+    "version": "1.27.2.3",
+    "matrix": [
+      1,
+      1
+    ],
+    "approx_dpi": 72,
+    "alpha": false
+  },
+  "checks": {
+    "valid_pdf": true,
+    "source_pages": 39,
+    "output_pages": 17,
+    "target_page_count": true,
+    "text_comparable_pages": 17,
+    "unreadable_source_pages": [],
+    "mismatched_pages": [],
+    "render_comparable_pages": 17,
+    "rendered_mismatched_pages": [
+      3
+    ]
+  },
+  "sources": {
+    "input_sha256": "98f0255c0ccb0c7611b0d9272355e71b027b399f547c4c9ff1de2b3e7be3576b",
+    "output_sha256": "201037dcf13c5f68c8392cbb9acc88b89e5d99f6373833a71348ba7f7cca37aa"
+  },
+  "reason": "rendered_page_differs_from_source"
+}

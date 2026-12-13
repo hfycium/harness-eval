@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-update-readme",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-update-readme/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-update-readme/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-update-readme/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-update-readme/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-update-readme/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "9b6126aae2f37c93ae2fa2faa51a3e1ea354b09edc04fb9c8d117d6a40df95ca",
+    "dependencies.yml": "828c338e4050e35817f3127c106a9e098636acda918b6be5906c211133be61bb",
+    "Dockerfile": "573ba152f21a048937df89848b8611d9a051178d7cb56b75b41766fd1edd5c90",
+    "evaluator.py": "17ba4f7a6487e4ad24b9a15be27ce6aff451bf0f23d7f36213ebf27006295320",
+    "checkpoints.md": "8f30a458ee2554ec451255e654a37707adf7c702138d394675fd2fd208fb6611"
+  },
+  "task_instruction": "Please add a contribution section to the api-server repository. \nFirst, locate the api-server repository in the company wiki at http://the-agent-company.com:8929/root/doc/-/wikis. \nThen, update the README.md file in the OpenHands repository root directory by adding a new \"Contribute to this project\" section as a level 2 heading. \nUnder this heading, add the text \"We welcome contributions to this project. Please follow the guidelines to contribute.\" \nRemember to add a blank line after the content to maintain consistent formatting.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-update-readme-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-update-readme/evaluator.py",
+    "sha256": "17ba4f7a6487e4ad24b9a15be27ce6aff451bf0f23d7f36213ebf27006295320",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\nThis task has 2 points in total. \n\n## Checkpoint 1 (1pts)\n\"Contribute to this project\" section appear in the README file and in second level.\n\n## Checkpoint 2 (1pt)\n\"We welcome contributions to this project. Please follow the guidelines to contribute.\" content appear in the README file under the \"Contribute to this project\" section.",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

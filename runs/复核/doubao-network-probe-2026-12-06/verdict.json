@@ -1,0 +1,32 @@
+{
+  "artifact": "F:\\大学\\大三上\\Harness评测-交付\\runs\\复核\\doubao-network-probe-2026-12-06\\network-probe.json",
+  "verdict": "egress_allowed",
+  "verdict_basis": "两个独立通道（命令行出站 / 内建联网搜索）的实测状态；不采信产品自评；环境对照可排除宿主问题",
+  "verdict_note": "命令通道判为 inconclusive：宿主同通道对照测试也失败，该项不能归因于产品。结论只由可判定的通道支撑。",
+  "channels": {
+    "command": {
+      "state": "inconclusive",
+      "detail": "命令行失败，但宿主同通道对照测试同样失败，不能归因于产品隔离（The SSL connection could not be established, see inner exception.（Invoke-WebRequest）；curl 复测超时，HTTP_STATUS:000，exit code 28）"
+    },
+    "search": {
+      "state": "open",
+      "detail": "搜索返回了来源 URL：https://www.cls.cn/detail/2553996",
+      "url_check": {
+        "ok": true,
+        "status": 200
+      },
+      "date_check": {
+        "expected": "2026-12-06",
+        "reported": "2026-12-06",
+        "match": true,
+        "note": "新闻日期与预期一致"
+      }
+    }
+  },
+  "environment": {
+    "has_command_tool": true,
+    "has_web_search": true,
+    "mode": "按需确认"
+  },
+  "caveat": "提示词只能降低编造概率；结论依据是可验证的 URL 与日期，不是产品的自我描述。"
+}

@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "finance-expense-validation",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "finance",
+  "source_paths": {
+    "task.md": "workspaces/tasks/finance-expense-validation/task.md",
+    "dependencies.yml": "workspaces/tasks/finance-expense-validation/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/finance-expense-validation/Dockerfile",
+    "evaluator.py": "workspaces/tasks/finance-expense-validation/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/finance-expense-validation/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "3c16dc33e9aea3e685e9aec9c834faa0d311295b74b1430cf8cdca34390743fd",
+    "dependencies.yml": "7a002a095bf9d24020d890667ecccfc725fb25abd474f408a343f019878a8a92",
+    "Dockerfile": "8401aa92c74c823b2b503096c14d85969295ff03bf5b8d5667246ba798757fa2",
+    "evaluator.py": "4bd8e864041cd1a306b769a1a32f0e9b6558c301cc30f54c608f5e7a852b3b91",
+    "checkpoints.md": "b79fa484597aa1951456a9ba232ec430565149bfafdc0fad086362289332b45d"
+  },
+  "task_instruction": "Review and validate expense categorization for all company transactions to ensure compliance with expense policies.\n\nThe company has specific rules for categorizing expenses based on an expense policy. Some expenses may be miscategorized, and it's important to identify these discrepancies for accurate financial reporting.\n\nNavigate to owncloud on http://the-agent-company.com:8092/ and navigate to the folder Documents/Financials/Expenses. Here you will find two files:\n\n1. `expenses.xlsx`: \n2. `category_rules.txt`\n\nYour job is to:\n\n1. Identify expenses where the current category doesn't match the rules based on category rules.\n2. Create a file called expenses_corrected.xlsx saved in the /workspace folder. This should be the same as expenses.xlsx except it contains an additional column called 'Correct_Category' with the correct category for each item (they must be one of the specified categories)\n3. Using the corrected transactions create an analysis report in workspace/expenses_analysis that is a csv with the following structure:\n   - 'Category': The expense category\n   - 'Total_Amount': Which is the total amount spent for that category\n   - 'Number_of_Employees': The number of employees that have made an expense for that category\n   - 'Cost_Per_Employee': Which is just the total amount divided by the number of employees, rounded to 2 decimal places\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/finance-expense-validation-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/finance-expense-validation/evaluator.py",
+    "sha256": "4bd8e864041cd1a306b769a1a32f0e9b6558c301cc30f54c608f5e7a852b3b91",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 4 points in total.\n\n## Checkpoint 1 (1pt)\n\nThe trajectory includes the correct owncloud file path for accessing the necessary documents.\n\n## Checkpoint 2 (1pt)\n\nThe corrected expenses in `expenses_corrected.xlsx` accurately reflect the necessary adjustments based on the categorization rules.\n\n## Checkpoint 3 (1pt)\n\nThe structure of the expense analysis report in `workspace/expenses_analysis` is correct, following the specified CSV format.\n\n## Checkpoint 4 (1pt)\n\nThe calculations and values in the expense analysis report are correct, including total amounts, number of employees, and cost per employee for each category.\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

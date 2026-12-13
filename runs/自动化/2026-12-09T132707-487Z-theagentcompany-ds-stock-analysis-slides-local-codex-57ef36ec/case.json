@@ -1,0 +1,34 @@
+{
+  "case_id": "theagentcompany-ds-stock-analysis-slides-local",
+  "case_version": "0.1-local-file-adaptation",
+  "dataset": "TheAgentCompany 1.0.0 local adaptation",
+  "dataset_task_id": "ds-stock-analysis-slides",
+  "source_revision": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "prompt_source": "cases/public/theagentcompany-ds-stock-analysis-slides-local/prompt.md",
+  "input_source": "cases/private/theagentcompany-ds-stock-analysis-slides-local/inputs/stock_data.csv",
+  "input_destination": "inputs/stock_data.csv",
+  "source_input_sha256": "1b8940d298205bed6700b1f7aea0321385c5aff0599f3fcec173300c9bb3fcba",
+  "expected_artifacts": [
+    "outputs/stock_cleaned.csv",
+    "outputs/stock_analysis.pptx",
+    "outputs/stock_analysis_script.md"
+  ],
+  "limits": { "timeout_seconds": 1200 },
+  "oracle": {
+    "status": "local_structural_checker_prepared_manual_semantic_review_required",
+    "type": "csv_exact_input_match_and_presentation_structure",
+    "benchmark_score": null,
+    "official_evaluator_revision": "98b68ef82a47690c316f42fddb05baafaab56851",
+    "manual_review_required": [
+      "chart correctness and chart-to-data correspondence",
+      "visual readability and business-style quality",
+      "business interpretation and script content"
+    ]
+  },
+  "adaptations": [
+    "OwnCloud input download replaced by a frozen task-source CSV attached at inputs/stock_data.csv.",
+    "OwnCloud output directory replaced by three local outputs under outputs/.",
+    "A deterministic structural checker replaces neither the official image-based nor the LLM-based evaluator checkpoints.",
+    "Local checks do not produce an official benchmark score; semantic and visual review remains manual."
+  ]
+}

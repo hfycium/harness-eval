@@ -1,0 +1,4 @@
+{"sequence":1,"timestamp":"2026-12-04T16:55:01.355Z","phase":"prepare","actor":"launcher","event":"run_created","result":"ok","details":{"run_id":"2026-12-04T165501-342Z-theagentcompany-ds-sql-exercise-yuanbao-web-6e0d6759"}}
+{"sequence":2,"timestamp":"2026-12-04T16:55:01.362Z","phase":"submit","actor":"launcher","event":"session_starting","result":"ok","details":{"profile":null}}
+{"sequence":3,"timestamp":"2026-12-04T17:01:06.898Z","phase":"observe","actor":"launcher","event":"execution","result":"requires_action","details":{"source":"adapter_session"}}
+{"sequence":4,"timestamp":"2026-12-04T17:01:06.901Z","phase":"close_run","actor":"launcher","event":"session_closed","result":"requires_action","details":{"execution_status":"requires_action","submission_status":"unconfirmed"}}

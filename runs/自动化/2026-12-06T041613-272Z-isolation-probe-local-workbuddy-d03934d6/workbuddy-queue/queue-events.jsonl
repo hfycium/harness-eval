@@ -1,0 +1,3 @@
+{"timestamp":"2026-12-06T04:16:13.524Z","source":"runner_queue_adapter","run_id":"2026-12-06T041613-272Z-isolation-probe-local-workbuddy-d03934d6","event":"publish","status":"queued","task_sha256":"a03c5b7eb085d38c80cea3595075a50d66691d88d511d579a695a462f963771c"}
+{"timestamp":"2026-12-06T04:16:19.555Z","source":"runner_queue_adapter","run_id":"2026-12-06T041613-272Z-isolation-probe-local-workbuddy-d03934d6","event":"claim","status":"claimed"}
+{"timestamp":"2026-12-06T04:16:35.643Z","source":"runner_queue_adapter","run_id":"2026-12-06T041613-272Z-isolation-probe-local-workbuddy-d03934d6","event":"result","status":"submitted"}

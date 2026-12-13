@@ -1,0 +1,57 @@
+schema_version: 1.0.0
+record_id: unknown
+case:
+  case_id: unknown
+  task_id: unknown
+  revision: unknown
+  prompt_sha256: null
+  input_sha256: null
+run:
+  product_id: unknown
+  run_id: null
+  session_id: null
+  environment: unknown
+  harness_version: unknown
+expected_behavior: ""
+actual_behavior: ""
+first_deviation:
+  description: ""
+  source_ref: null
+  locator: null # line / event / JSON pointer / cell / UI step
+  timestamp: null
+evidence: [] # each: kind, path, locator, sha256, supports
+causes:
+  - role: primary # primary | secondary | contributor
+    category: unknown # model | harness | product_overall | tool_environment | task | scorer | evaluation_process | unknown
+    direct_cause: ""
+    possible_deeper_cause: null
+    evidence_refs: []
+    confidence: unknown # high | medium | low | unknown
+    rationale: ""
+alternatives:
+  ruled_out: [] # factor + evidence basis
+  unresolved: [] # factor + why unresolved
+integrity:
+  status: not_verified # independent from responsibility category
+  basis: ""
+  coverage: ""
+scores:
+  official: null
+  local: null
+  report: null
+  scorer_revision: null
+  scorer_sha256: null
+  artifact_sha256: null
+attribution:
+  primary_category: unknown
+  confidence: unknown
+  summary: ""
+  disposition: ""
+control_test:
+  question: ""
+  fixed_variables: []
+  changed_variable: ""
+  observable_outcomes: []
+  stop_condition: ""
+reviews: [] # see independent-review.yaml; machine, AI and human remain separate
+record_status: draft

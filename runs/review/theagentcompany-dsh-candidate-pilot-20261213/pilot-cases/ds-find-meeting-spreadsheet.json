@@ -1,0 +1,30 @@
+{
+  "case_id": "theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0",
+  "case_version": "synthetic-local-0.1.0",
+  "dataset": "theagentcompany-synthetic-local-adaptation",
+  "dataset_task_id": "ds-find-meeting-spreadsheet",
+  "prompt_source": "runs/review/theagentcompany-dsh-candidate-pilot-20261213/product-inputs/ds-find-meeting-spreadsheet/prompt.md",
+  "input_source": "runs/review/theagentcompany-dsh-candidate-pilot-20261213/product-inputs/ds-find-meeting-spreadsheet/inputs/drive-catalog.csv",
+  "input_destination": "inputs/drive-catalog.csv",
+  "extra_inputs": [
+    {
+      "source": "runs/review/theagentcompany-dsh-candidate-pilot-20261213/product-inputs/ds-find-meeting-spreadsheet/inputs/drive/Data Analysis/Canadian Crop Yield Outlook.xlsx",
+      "destination": "inputs/drive/Data Analysis/Canadian Crop Yield Outlook.xlsx"
+    },
+    {
+      "source": "runs/review/theagentcompany-dsh-candidate-pilot-20261213/product-inputs/ds-find-meeting-spreadsheet/inputs/drive/Data Analysis/Seed Area Estimates.xlsx",
+      "destination": "inputs/drive/Data Analysis/Seed Area Estimates.xlsx"
+    },
+    {
+      "source": "runs/review/theagentcompany-dsh-candidate-pilot-20261213/product-inputs/ds-find-meeting-spreadsheet/inputs/drive/Data Analysis/Seed Procurement Prices.xlsx",
+      "destination": "inputs/drive/Data Analysis/Seed Procurement Prices.xlsx"
+    }
+  ],
+  "expected_artifacts": [
+    "outputs/Seed Area Estimates.xlsx",
+    "outputs/link.txt"
+  ],
+  "limits": {
+    "timeout_seconds": 900
+  }
+}

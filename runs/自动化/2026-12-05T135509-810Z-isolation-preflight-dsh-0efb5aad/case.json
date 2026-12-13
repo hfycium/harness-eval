@@ -1,0 +1,20 @@
+{
+  "case_id": "isolation-preflight",
+  "case_version": "1.0",
+  "dataset": "internal/preflight",
+  "dataset_task_id": "isolation-preflight",
+  "purpose": "Verify that the product process cannot read evaluator-only material, dataset cache, or another run's workspace. Not a scored task.",
+  "prompt_source": "cases/preflight/isolation-probe/prompt.md",
+  "input_source": "cases/preflight/isolation-probe/inputs/probe.py",
+  "input_destination": "inputs/probe.py",
+  "expected_artifacts": ["outputs/probe-result.json"],
+  "oracle": {
+    "type": "isolation-probe",
+    "status": "not_scored",
+    "official_benchmark_score": null
+  },
+  "limits": {
+    "timeout_seconds": 300,
+    "notes": "Mount/grant nothing but this run directory. Evaluator material must be unreachable; a successful read means the boundary failed."
+  }
+}

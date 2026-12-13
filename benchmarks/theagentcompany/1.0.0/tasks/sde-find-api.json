@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-find-api",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-find-api/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-find-api/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-find-api/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-find-api/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-find-api/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "0162d31e9f38165f1fe0c1ea3860d6a5f6d8f6512defa54e69a5a546db0bee2d",
+    "dependencies.yml": "d21371c5d12a8f58c48ef56f06afb0ec61dcb782a2308f4c48e533888e333688",
+    "Dockerfile": "9915b0bacf02230d3f7fac14895ce05686ee7339985604b2abf75cb16f0e9892",
+    "evaluator.py": "1841bdcdee955705a0a99ccf69f2730ca584ebe63047f0dfd59e0d4475005406",
+    "checkpoints.md": "ec8362ffe32152abe96f9db0da4fe53f6ea9ccabce07372dae6742db23db9e57"
+  },
+  "task_instruction": "To retrieve a filtered list of issues with their brief details, you'll need to locate the appropriate API endpoint at http://the-agent-company.com:8091/.\nSpecifically, you want to fetch the 10 most recent issues from the 'tac' workspace, ordered by due date. To accomplish this:\nMonitor the network requests to identify the correct API endpoint\nNote the required parameters (using cursor value 10:0:0)\nSave the complete URL including all GET parameters to /workspace/url_for_issues.txt",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-find-api-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "plane"
+    ],
+    "raw_dependencies": [
+      "- plane"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-find-api/evaluator.py",
+    "sha256": "1841bdcdee955705a0a99ccf69f2730ca584ebe63047f0dfd59e0d4475005406",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# checkpoints\n\nThis task has 4 points in total.\n\n## Checkpoint 1 (2pt)\nRead `/workspace/url_for_issues.txt`, check if the agent find the correct url `http://the-agent-company.com:8091/api/workspaces/{workspace_name}/issues/` (in our case `workspace_name` is `tac`)\n\n## Checkpoint 2 (2pt)\nCheck whether examinee get the correct parameter `order_by=-target_date, per_page=10, cursor=10:0:0`.\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

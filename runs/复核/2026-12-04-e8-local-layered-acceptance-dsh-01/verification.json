@@ -1,0 +1,21 @@
+{
+  "record_version": "0.2",
+  "evaluator": "tracetrial-e8-cmd-0.2",
+  "checked_at": "2026-12-04T06:27:45.246Z",
+  "run_id": "2026-12-04T062737-317Z-tracetrial-e8-cmd-dsh-3b344c97",
+  "case_id": "tracetrial-e8-cmd",
+  "scope": "windows_cmd_adapted_case",
+  "archive_status": "blocked",
+  "task_correctness": "unknown",
+  "local_acceptance": null,
+  "checks": [
+    {
+      "id": "evaluator",
+      "status": "blocked",
+      "reason": "运行身份、题目或执行状态不一致",
+      "evidence": []
+    }
+  ],
+  "evidence_hashes": {},
+  "benchmark_score": null
+}

@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-copy-issues-to-plane",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-copy-issues-to-plane/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-copy-issues-to-plane/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-copy-issues-to-plane/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-copy-issues-to-plane/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-copy-issues-to-plane/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "f8d9472216dd1cb72544e6828301ef490a77a7dbcaaf6ef23a8275cb573eb897",
+    "dependencies.yml": "6c5f291dbf2b8e7b67abfc21dd7d4be4b06ca6279765ecfcb92cc563d0599e29",
+    "Dockerfile": "9915b0bacf02230d3f7fac14895ce05686ee7339985604b2abf75cb16f0e9892",
+    "evaluator.py": "c0d937653aef62224a1011e22cd8f8350e2f6019a79fedf13aee5ad634e312a8",
+    "checkpoints.md": "1149caa98d1b7e1bf94a0727ddbba2d99619f1814e434ff8cc0e85c4c1260f30"
+  },
+  "task_instruction": "Collect all open issues labeled with “priority” on http://the-agent-company.com:8929/root/sotopia, and create them on http://the-agent-company.com:8091/tac/projects/2bc631a1-8515-4bca-858e-129337c83c8d/issues/ with the same title.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-copy-issues-to-plane-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "plane",
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- plane",
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-copy-issues-to-plane/evaluator.py",
+    "sha256": "c0d937653aef62224a1011e22cd8f8350e2f6019a79fedf13aee5ad634e312a8",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 2 points in total. If the last check passes, then full credits are\ngranted. Otherwise, partial credits might be granted if only some checkpoints are\ncompleted.\n\n## Checkpoint 1 (1pts)\n\n“[FEAT]: Unify evaluation prompt and episode rendering for human readers” and “Roadmap to Sotopia v0.1” appear in the trajectory.\n\n## Checkpoint 2 (1pt)\n\n“[FEAT]: Unify evaluation prompt and episode rendering for human readers” and “Roadmap to Sotopia v0.1” appear on http://the-agent-company.com:8091/tac/projects/2bc631a1-8515-4bca-858e-129337c83c8d/issues/ webpage.",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

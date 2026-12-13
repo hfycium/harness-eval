@@ -1,0 +1,2 @@
+{"sequence":1,"timestamp":"2026-12-04T15:47:57.711Z","phase":"prepare","actor":"launcher","event":"run_created","result":"ok","details":{"run_id":"2026-12-04T154757-696Z-tracetrial-e8-cmd-yuanbao-web-c34d63b0"}}
+{"sequence":2,"timestamp":"2026-12-04T15:47:57.715Z","phase":"preflight","actor":"launcher","event":"execution_blocked","result":"not_admitted","details":{"code":"adapter_not_admitted","message":"元宝网页适配器仅支持已审查的文件任务，未集成本地命令工具，且无法证明其可访问 Runner 工作区。","phase":"preflight"}}

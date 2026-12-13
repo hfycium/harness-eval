@@ -1,0 +1,73 @@
+{
+  "task_id": "488-14",
+  "dataset_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+  "evaluator_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+  "evaluator_sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+  "instruction_type": "Sheet-Level Manipulation",
+  "instruction": "How can I sort a column in Excel using VBA to organize the data based on the frequency of occurrence of each item instead of sorting by color or value, given that the number of data rows is variable? The table 'Desired Results' has the results I need.",
+  "official_answer_position": "'Sheet1'!A2:A85",
+  "semantic_interpretation": "Sort the 84 input values in Sheet1!A2:A85 in descending order of each value's frequency in that same range; do not discard duplicate occurrences. Each of the three reference outputs exactly matches an independent descending-frequency sort of its own instance's input values.",
+  "tie_breaking": {
+    "ties_in_any_instance": false,
+    "instance_frequency_counts": [
+      {"instance": 1, "counts": {"RAILROAD": 24, "FESTUS": 20, "CHARLIE": 16, "COVID": 12, "CUSTOM": 8, "PARTY": 4}},
+      {"instance": 2, "counts": {"RAILROAD": 24, "FESTUS": 20, "CHARLIE": 16, "COVID": 12, "CUSTOM": 8, "PARTY": 3, "DANCE": 1}},
+      {"instance": 3, "counts": {"FESTUS": 20, "RAILROAD": 18, "CHARLIE": 16, "COVID": 12, "CUSTOM": 8, "0": 6, "PARTY": 4}}
+    ],
+    "assessment": "No frequency ties occur in the supplied instances, so tie-breaking is not required to match any official answer. The task does not specify a tie-breaker for other possible inputs; that does not affect this fixed benchmark data."
+  },
+  "prompt_answer_risk": "The prompt says the Desired Results sheet contains the desired result, but that helper sheet is not instance-specific: its 84 values match the official answer for tc1, differ from the official answer by one cell in tc2, and differ by 58 cells in tc3. The official answers for all three instances correctly follow the current Sheet1 frequency order. Formal prompts should say to recompute frequency order from the current Sheet1 input and treat the Desired Results tab as an illustrative example rather than a fixed row-by-row oracle.",
+  "difficulty_assessment": "Low to medium: count categories, sort by descending frequency, and preserve all 84 values. The input range has 6-7 categories and no formulas. It adds an ordering operation but is not a strong high-difficulty replacement by itself.",
+  "environment_constraints": "Simple XLSX cell-value edit in Sheet1; 84 scored cells; no external tools, formulas, or recalculation required.",
+  "instances": [
+    {
+      "instance": 1,
+      "input_file": "1_488-14_input.xlsx",
+      "answer_file": "1_488-14_answer.xlsx",
+      "input_sha256": "bc4e620bf6a93d8a0c674a73cd8a694623cc70a99fa956a49b26765b2bf71473",
+      "answer_sha256": "e04aeed7180fbce9972526b9d65939130ea35bec7129977efc5375b3c0fd2bbf",
+      "answer_matches_independent_frequency_sort": true,
+      "answer_vs_Desired_Results_differences": 0,
+      "answer_self": "passed",
+      "noop": "failed",
+      "single_cell_error": "failed",
+      "mutated_cell": "A2",
+      "scored_range_differences_after_mutation": ["A2"],
+      "formula_cells_in_scored_range": 0,
+      "single_cell_error_sha256": "bb5a32b787db1e0e03287d02a9c39b2d44a64d13d8d9413011ccd9fbe6753c7e"
+    },
+    {
+      "instance": 2,
+      "input_file": "2_488-14_input.xlsx",
+      "answer_file": "2_488-14_answer.xlsx",
+      "input_sha256": "0d9974bbf68397b5fd135fbbe148e55bdcf484700ab255b3fedce3d94ddab2a3",
+      "answer_sha256": "48b99eaf927a614e47a59caa3d25f7ac6c3db491603b6df86ae188a4001499c7",
+      "answer_matches_independent_frequency_sort": true,
+      "answer_vs_Desired_Results_differences": 1,
+      "answer_self": "passed",
+      "noop": "failed",
+      "single_cell_error": "failed",
+      "mutated_cell": "A2",
+      "scored_range_differences_after_mutation": ["A2"],
+      "formula_cells_in_scored_range": 0,
+      "single_cell_error_sha256": "a609c0f1128328efd8ae3b3cfc5c88614183159e19860128508b0ac7db361893"
+    },
+    {
+      "instance": 3,
+      "input_file": "3_488-14_input.xlsx",
+      "answer_file": "3_488-14_answer.xlsx",
+      "input_sha256": "ae501aac241a6310da20821f6e300d65d8384140419efc3e42f74ce75ac34148",
+      "answer_sha256": "9df5415a8d959c4a819cfabea4e554203764ed2177c73be52088345bc3fefff7",
+      "answer_matches_independent_frequency_sort": true,
+      "answer_vs_Desired_Results_differences": 58,
+      "answer_self": "passed",
+      "noop": "failed",
+      "single_cell_error": "failed",
+      "mutated_cell": "A2",
+      "scored_range_differences_after_mutation": ["A2"],
+      "formula_cells_in_scored_range": 0,
+      "single_cell_error_sha256": "f90f0df8e5b557f1d64548317f16eaac0cf8b69d526f3e846a7f2b5c66c9a087"
+    }
+  ],
+  "decision": "technically scoreable and frequency ordering is consistent, but the Desired Results sheet contradicts tc2/tc3 and difficulty is not high; only consider with clarified shared prompt"
+}

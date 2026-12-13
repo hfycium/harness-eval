@@ -1,0 +1,86 @@
+{
+  "source": {
+    "path": "F:\\大学\\大三上\\Harness评测-交付\\runs\\自动化\\2026-12-10T055422-388Z-theagentcompany-ds-stock-analysis-slides-local-codex-56cc9b96\\artifacts\\outputs\\stock_analysis.pptx",
+    "sha256": "a296d2f0f90863a14b900405e19118a1ee0969bf982ba648c53372f53ad2f015"
+  },
+  "slide_count": 6,
+  "slides": [
+    {
+      "position": 1,
+      "package_part": "ppt/slides/slide1.xml",
+      "title": "BOARD OF DIRECTORS   ·   MARKET DATA BRIEFING Stock Performance & Risk Review A five-chart view of fifteen years of price,",
+      "text": "BOARD OF DIRECTORS   ·   MARKET DATA BRIEFING Stock Performance & Risk Review A five-chart view of fifteen years of price, momentum, correlation, returns, and liquidity DATA WINDOW 04 January 2010  —  04 November 2024 Prepared for the Board of Directors AT A GLANCE +1,220% CUMULATIVE PRICE GAIN January 2010 to November 2024 19.0% COMPOUND ANNUAL RETURN 14.8-year measurement period 25.7% ANNUALIZED VOLATILITY Daily returns, 252-day basis 3,735 trading sessions analyzed",
+      "images": []
+    },
+    {
+      "position": 2,
+      "package_part": "ppt/slides/slide2.xml",
+      "title": "01  ·  PRICE HISTORY Fifteen years of growth, punctuated by sharp reversals Closing price  ·  3,735 trading sessions  ·  January 2010 to November 2024 AT A GLANCE",
+      "text": "01  ·  PRICE HISTORY Fifteen years of growth, punctuated by sharp reversals Closing price  ·  3,735 trading sessions  ·  January 2010 to November 2024 AT A GLANCE +1,220% CUMULATIVE GAIN 19.0% ANNUALIZED RETURN −37.6% MAXIMUM DRAWDOWN READ-THROUGH —  The stock compounded at 19.0% a year, turning $30.95 into $408.46. —  The 2022 selloff cut the price 37.6% peak to trough; recovery took until June 2023. —  The latest close is 12.6% below the July 2024 high — a reminder that drawdown risk persists. Source: supplied daily stock data  ·  Closing prices in USD  ·  04 Jan 2010–04 Nov 2024 Board briefing   ·   01",
+      "images": [
+        {
+          "path": "runs\\review\\stock-analysis-scorer-v02-20261212\\codex-media\\slide-02-image-1.png",
+          "package_part": "ppt/media/image1.png",
+          "sha256": "8f29961a8698e44b7fb0480b6283c4b45cd05d9e846480f32b4f8138c9440fc6",
+          "bytes": 142508
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "package_part": "ppt/slides/slide3.xml",
+      "title": "02  ·  TREND STRUCTURE Momentum has faded as the two trend measures converge Closing price with 50-day and 200-day simple moving averages AT A GLANCE",
+      "text": "02  ·  TREND STRUCTURE Momentum has faded as the two trend measures converge Closing price with 50-day and 200-day simple moving averages AT A GLANCE 17 TREND CROSSOVERS SINCE 2010 $420.52 50-DAY AVERAGE $420.88 200-DAY AVERAGE READ-THROUGH —  The 50-day average sits fractionally below the 200-day — a near-death-cross signal. —  At $408.46, the latest close is below both averages, confirming softer near-term momentum. —  Seventeen crossovers since 2010 make this a prompt to watch, not a standalone sell discipline. Source: supplied daily stock data  ·  Simple moving averages calculated over 50 and 200 sessions Board briefing   ·   02",
+      "images": [
+        {
+          "path": "runs\\review\\stock-analysis-scorer-v02-20261212\\codex-media\\slide-03-image-1.png",
+          "package_part": "ppt/media/image2.png",
+          "sha256": "24a9aa71574414eaa3f3d64c7f50380dd1cfa58d85092bca52496a89f6363ff8",
+          "bytes": 165633
+        }
+      ]
+    },
+    {
+      "position": 4,
+      "package_part": "ppt/slides/slide4.xml",
+      "title": "03  ·  SIGNAL RELATIONSHIPS Price and volume are only loosely connected Pearson correlation matrix  ·  price, trading volume, and daily returns AT A GLANCE",
+      "text": "03  ·  SIGNAL RELATIONSHIPS Price and volume are only loosely connected Pearson correlation matrix  ·  price, trading volume, and daily returns AT A GLANCE −0.37 PRICE VS. VOLUME −0.07 RETURN VS. VOLUME +0.02 PRICE VS. RETURN READ-THROUGH —  Higher-price periods tended to see lighter participation, a moderate −0.37 relationship. —  Return vs. volume is −0.07: volume carries almost no short-term directional signal. —  Correlation describes co-movement, not causation; use volume for liquidity and execution context. Source: supplied daily stock data  ·  Pearson correlations  ·  3,734 daily return observations Board briefing   ·   03",
+      "images": [
+        {
+          "path": "runs\\review\\stock-analysis-scorer-v02-20261212\\codex-media\\slide-04-image-1.png",
+          "package_part": "ppt/media/image3.png",
+          "sha256": "83b9d0324795dcf369d28f38cc003b39d8cb1b20b44dece8b26eed4d7a3be8e9",
+          "bytes": 94760
+        }
+      ]
+    },
+    {
+      "position": 5,
+      "package_part": "ppt/slides/slide5.xml",
+      "title": "04  ·  RETURN RISK Most days are quiet; the tails are not Distribution of 3,734 daily closing-price returns AT A GLANCE",
+      "text": "04  ·  RETURN RISK Most days are quiet; the tails are not Distribution of 3,734 daily closing-price returns AT A GLANCE 0.08% AVERAGE DAILY RETURN 1.62% DAILY STANDARD DEVIATION 52% POSITIVE SESSIONS READ-THROUGH —  Half of all sessions moved less than 0.8%; 84% stayed within ±2%. —  The middle 90% ranged from −2.4% to +2.4%, yet extremes reached roughly ±15%. —  At 25.7% annualized volatility, tail scenarios belong in risk and disclosure planning. Source: supplied daily stock data  ·  Returns computed from closing prices  ·  Extremes: Mar 2020 Board briefing   ·   04",
+      "images": [
+        {
+          "path": "runs\\review\\stock-analysis-scorer-v02-20261212\\codex-media\\slide-05-image-1.png",
+          "package_part": "ppt/media/image4.png",
+          "sha256": "f9134b008346f28aab2a67b60ef58cc4f628773323d85db59e9745497b8daeb1",
+          "bytes": 97013
+        }
+      ]
+    },
+    {
+      "position": 6,
+      "package_part": "ppt/slides/slide6.xml",
+      "title": "05  ·  LIQUIDITY Liquidity has thinned while the price has risen Distribution of daily trading volume  ·  3,735 sessions AT A GLANCE",
+      "text": "05  ·  LIQUIDITY Liquidity has thinned while the price has risen Distribution of daily trading volume  ·  3,735 sessions AT A GLANCE 30.4M MEDIAN DAILY VOLUME 89% SESSIONS BELOW 60M 319M BUSIEST SESSION READ-THROUGH —  Median volume was 30.4M shares; 89% of sessions traded below 60M. —  Average annual volume fell from 63.1M in 2010 to 20.4M in 2024. —  The top 5% of days drew outsized participation; large orders should be sized to current depth. Source: supplied daily stock data  ·  Volume in shares  ·  Busiest session: 29 Apr 2011 Board briefing   ·   05",
+      "images": [
+        {
+          "path": "runs\\review\\stock-analysis-scorer-v02-20261212\\codex-media\\slide-06-image-1.png",
+          "package_part": "ppt/media/image5.png",
+          "sha256": "7e35e7dd8da2c5d2a5813de4eb40d3242883defb1abb22effb6fb035b1dc4111",
+          "bytes": 100269
+        }
+      ]
+    }
+  ]
+}

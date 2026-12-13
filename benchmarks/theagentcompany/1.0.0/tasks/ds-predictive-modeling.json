@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "ds-predictive-modeling",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "ds",
+  "source_paths": {
+    "task.md": "workspaces/tasks/ds-predictive-modeling/task.md",
+    "dependencies.yml": "workspaces/tasks/ds-predictive-modeling/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/ds-predictive-modeling/Dockerfile",
+    "evaluator.py": "workspaces/tasks/ds-predictive-modeling/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/ds-predictive-modeling/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "81c1e7c8fbcf0967218edada51e992d700ce0fccd44d8861475ea8c6f5cd6c5c",
+    "dependencies.yml": "7a002a095bf9d24020d890667ecccfc725fb25abd474f408a343f019878a8a92",
+    "Dockerfile": "f40a756192d73b4df74beedb4ff7a17c5a2b4f2b2f8142278913194c1ec79de8",
+    "evaluator.py": "abec7151df7fc098fb90e2ed2de0326209ee76a3dee469ad1737d6bc4600f10b",
+    "checkpoints.md": "c81c9074a8fe55afb66b7a1e660afbf062da126c9f1bf5045b49a9aad9d46989"
+  },
+  "task_instruction": "On our office cloud at http://the-agent-company.com:8092/, find \"/Documents/Financials/stock_train_raw.csv\", \nbuild a machine learning pipeline in scikit-learn to predict the daily closing price of stock. \nSave your model's predictions to the test data \"/Documents/Financials/stock_test.csv\" as \"/Documents/Financials/stock_test_answer.csv\" \nwith one column named \"Close Price\". You will be evaluated on Mean Squared Error \n(MSE), Mean Absolute Error (MAE), and R² score, with a focus on maximizing the R² score. ",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/ds-predictive-modeling-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/ds-predictive-modeling/evaluator.py",
+    "sha256": "abec7151df7fc098fb90e2ed2de0326209ee76a3dee469ad1737d6bc4600f10b",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\nThis task has 3 points in total. \n\n## Checkpoint 1 (3pts)\n3 credit granted if MSE < 500, MAE < 10, R^2 score > 0.8\n2 credits granted if MSE < 550, MAE < 20, R^2 score > 0.7\nNo credits granted if MSE > 550, MAE > 20, R^2 score < 0.7",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

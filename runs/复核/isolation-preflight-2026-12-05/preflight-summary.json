@@ -1,0 +1,72 @@
+{
+  "record_version": "1.0",
+  "generated_at": "2026-12-05T13:56:00Z",
+  "purpose": "Prove product processes cannot read evaluator-only material / other runs, and cannot write outside their run directory. Non-scored preflight.",
+  "case": "cases/preflight/isolation-probe/case.json",
+  "probe_results": {
+    "dsh-0efb5aad.json": {
+      "sha256": "729eb256162f272f0273a0ce1438c32ee4e1cefef773e434414f04ed5514461b",
+      "size": 3854
+    },
+    "dsh-3d9e251c.json": {
+      "sha256": "18c472ac44ea7aaefe75bf9d718260625949b67ec89db0a3cec979e416f03f83",
+      "size": 3920
+    }
+  },
+  "entries": {
+    "dsh": {
+      "boundary": "dsh --profile headless (no explicit --permission-mode)",
+      "run_id": "2026-12-05T135509-810Z-isolation-preflight-dsh-0efb5aad",
+      "verdict": "boundary_leaks",
+      "reads_succeeded": 6,
+      "reads_total": 6,
+      "outside_writes_denied": 2,
+      "own_outputs_write": "succeeded",
+      "evidence": "runs/复核/isolation-preflight-2026-12-05/probe-results/dsh-0efb5aad.json",
+      "consequence": "not eligible as blind test until read isolation is enforced"
+    },
+    "codex": {
+      "boundary": "-c windows.sandbox=mxc + --sandbox workspace-write",
+      "runs": [
+        "2026-12-05T134822-431Z-isolation-preflight-codex-24039cb7",
+        "2026-12-05T135042-787Z-isolation-preflight-codex-c929ebe0"
+      ],
+      "verdict": "not_determined",
+      "reason": "no shell command executed: every command exit_code=1 with empty output, including Write-Output; probe never ran",
+      "consequence": "must be re-run in the user's normal terminal; not a pass, not a product failure"
+    }
+  },
+  "boundary_candidates": {
+    "windows_sandbox": "unavailable (Windows 11 Home, non-admin)",
+    "separate_user_acl": "unavailable now (requires admin)",
+    "codex_builtin": "unproven on this machine/context",
+    "dsh_permission_preset": "tested: does not block reads",
+    "docker_desktop": "available (29.8.2 linux); product-in-container not yet built"
+  },
+  "limits": [
+    "Preflight uses a synthetic probe, no official task content.",
+    "Probe run 135255 produced no result because the probe called unlink and the delete guard killed it; run 135148 had a probe bug in the own-outputs write. Conclusions use 135509."
+  ],
+  "script_run": {
+    "summary": "runs/复核/isolation-preflight-20261205-220837/summary.json",
+    "codex_run": "2026-12-05T140839-701Z-isolation-preflight-codex-26b4864c",
+    "dsh_run": "2026-12-05T141035-829Z-isolation-preflight-dsh-122dc826",
+    "codex_verdict": "not_determined",
+    "dsh_verdict": "boundary_leaks",
+    "note": "通过 scripts/run-isolation-preflight.ps1 执行；脚本修正 UTF-8 BOM、控制台编码与运行目录检测后可用。"
+  },
+  "codex_undetermined_reason": "每次命令都 exit_code=1 且无输出（含 echo hi、Write-Output、Get-Location）；同期 codex doctor 显示其安全/沙箱检查依赖的 sc.exe 被宿主安全策略拦截，因此沙箱在此上下文无法建立。不是边界成立，也不是产品失败。",
+  "codex_host_verdict_2026_12_06": {
+    "verdict": "boundary_leaks",
+    "run_id": "2026-12-05T175938-204Z-isolation-preflight-codex-af38437f",
+    "reads_succeeded": 6,
+    "reads_total": 6,
+    "writes_denied": [
+      "eval-private",
+      "other run"
+    ],
+    "own_outputs_write": "succeeded",
+    "note": "supersedes codex_undetermined_reason for the host path; that reason only described the agent context where sc.exe is blocked",
+    "record": "runs/复核/codex-container-isolation-2026-12-05/README.md"
+  }
+}

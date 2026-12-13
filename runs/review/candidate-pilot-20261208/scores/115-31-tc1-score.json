@@ -1,0 +1,28 @@
+{
+  "record_version": "0.2",
+  "scored_at": "2026-12-08T06:53:49.461499+00:00",
+  "case_id": "spreadsheetbench-115-31-tc1",
+  "dataset_task_id": "115-31",
+  "test_case_index": 1,
+  "harness_id": "codex",
+  "run_id": "2026-12-08T065058-122Z-spreadsheetbench-115-31-tc1-codex-container-932eb43f",
+  "scope": "single_test_case_result",
+  "status": "passed",
+  "reason": "official_single_case_comparison",
+  "benchmark_score": null,
+  "score_explanation": "One official task instance was compared; task-level soft/hard scores require all three instances.",
+  "evaluator": {
+    "revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+    "path": "/home/cvm-204/spreadsheetbench-eval/public/spreadsheetbench/evaluation/evaluation.py",
+    "sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8"
+  },
+  "answer": {
+    "path": "eval-private/answers/115-31/tc1/answer.xlsx",
+    "sha256": "502db0af9d1a21495b5e96f41f998e2ca6626f90827de77c13a5987db0efbf41"
+  },
+  "output": {
+    "path": "runs/自动化/2026-12-08T065058-122Z-spreadsheetbench-115-31-tc1-codex-container-932eb43f/artifacts/outputs/115-31_1_output.xlsx",
+    "sha256": "2913cbd40773e99a93733a2ff3c00b304b1842744a081d81a3c63810d4687eed"
+  },
+  "detail": ""
+}

@@ -1,0 +1,14 @@
+{
+  "event": "spreadsheetbench_scoring_finished",
+  "run_id": "2026-12-06T125731-677Z-spreadsheetbench-493-18-tc1-yuanbao-web-412fd803",
+  "output_dir": "runs/review/yuanbao-493-18-rerun7-2026-12-06-tc1",
+  "artifact": "outputs/493-18_1_output.xlsx",
+  "status": "finished",
+  "exit_code": 1,
+  "verification_result": {
+    "run_id": "2026-12-06T125731-677Z-spreadsheetbench-493-18-tc1-yuanbao-web-412fd803",
+    "archive_status": "blocked",
+    "score_status": "blocked",
+    "output_dir": "F:\\��ѧ\\������\\Harness����-����\\runs\\review\\yuanbao-493-18-rerun7-2026-12-06-tc1"
+  }
+}

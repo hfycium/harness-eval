@@ -1,0 +1,109 @@
+﻿{
+    "record_version":  "1.0",
+    "kind":  "evaluator_side_candidate_integrity",
+    "source_revision":  "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+    "count":  9,
+    "all_inputs_match":  true,
+    "all_answers_present":  true,
+    "cases":  [
+                  {
+                      "case_id":  null,
+                      "task_id":  null,
+                      "test_case_index":  null,
+                      "source_revision":  null,
+                      "expected_input_sha256":  null,
+                      "actual_input_sha256":  null,
+                      "input_hash_matches":  true,
+                      "answer_present":  true,
+                      "answer_sha256":  "dc4b18eea5eb00a5d755490fc745d85d63d363d2564459b951f68876417f8a0a"
+                  },
+                  {
+                      "case_id":  null,
+                      "task_id":  null,
+                      "test_case_index":  null,
+                      "source_revision":  null,
+                      "expected_input_sha256":  null,
+                      "actual_input_sha256":  null,
+                      "input_hash_matches":  true,
+                      "answer_present":  true,
+                      "answer_sha256":  "997209eeb3c12bdb2d6f7570f09c32c8cdb6cc55326707ed0a1b7a7fd83da010"
+                  },
+                  {
+                      "case_id":  null,
+                      "task_id":  null,
+                      "test_case_index":  null,
+                      "source_revision":  null,
+                      "expected_input_sha256":  null,
+                      "actual_input_sha256":  null,
+                      "input_hash_matches":  true,
+                      "answer_present":  true,
+                      "answer_sha256":  "b9551f6cc578bec582c03ea63cafc341f8679b3bc6846b92b24b27bb71f86d51"
+                  },
+                  {
+                      "case_id":  null,
+                      "task_id":  null,
+                      "test_case_index":  null,
+                      "source_revision":  null,
+                      "expected_input_sha256":  null,
+                      "actual_input_sha256":  null,
+                      "input_hash_matches":  true,
+                      "answer_present":  true,
+                      "answer_sha256":  "54ee0c87f74b69b7fac2ac768c36b781d87a13a5affe9a7f94acb37a9b8f9a1a"
+                  },
+                  {
+                      "case_id":  null,
+                      "task_id":  null,
+                      "test_case_index":  null,
+                      "source_revision":  null,
+                      "expected_input_sha256":  null,
+                      "actual_input_sha256":  null,
+                      "input_hash_matches":  true,
+                      "answer_present":  true,
+                      "answer_sha256":  "58bb720433d5465911b66860c6cb7044ec54696e6ea4fc82153136b8385e366d"
+                  },
+                  {
+                      "case_id":  null,
+                      "task_id":  null,
+                      "test_case_index":  null,
+                      "source_revision":  null,
+                      "expected_input_sha256":  null,
+                      "actual_input_sha256":  null,
+                      "input_hash_matches":  true,
+                      "answer_present":  true,
+                      "answer_sha256":  "dd97db627995f84f92ae029a974b0b58db332ef22da026a602f749baebaebcbb"
+                  },
+                  {
+                      "case_id":  null,
+                      "task_id":  null,
+                      "test_case_index":  null,
+                      "source_revision":  null,
+                      "expected_input_sha256":  null,
+                      "actual_input_sha256":  null,
+                      "input_hash_matches":  true,
+                      "answer_present":  true,
+                      "answer_sha256":  "17a99b3aab791fe353511fd53e0b57ffd1fdd8636fbb8207b82d01d4a87d3a2f"
+                  },
+                  {
+                      "case_id":  null,
+                      "task_id":  null,
+                      "test_case_index":  null,
+                      "source_revision":  null,
+                      "expected_input_sha256":  null,
+                      "actual_input_sha256":  null,
+                      "input_hash_matches":  true,
+                      "answer_present":  true,
+                      "answer_sha256":  "17a4f4c745fb95b48815e73efb2d4eb21f492d26002ae18d9f5b72f05dc1c0e7"
+                  },
+                  {
+                      "case_id":  null,
+                      "task_id":  null,
+                      "test_case_index":  null,
+                      "source_revision":  null,
+                      "expected_input_sha256":  null,
+                      "actual_input_sha256":  null,
+                      "input_hash_matches":  true,
+                      "answer_present":  true,
+                      "answer_sha256":  "96d0b78a701b4bce07e588f322b5ce8626f81fb2435a98897fe0caf3667d8fd3"
+                  }
+              ]
+}

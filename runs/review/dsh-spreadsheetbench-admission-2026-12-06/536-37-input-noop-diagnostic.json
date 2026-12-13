@@ -1,0 +1,277 @@
+{
+  "record_version": "0.1",
+  "kind": "diagnostic_not_official_score",
+  "case_id": "spreadsheetbench-536-37-tc1",
+  "dataset_task_id": "536-37",
+  "test_case_index": 1,
+  "run_id": null,
+  "answer_position": "'Results'!A4:AB21",
+  "answer": {
+    "sha256": "dc4b18eea5eb00a5d755490fc745d85d63d363d2564459b951f68876417f8a0a"
+  },
+  "output": {
+    "path": "F:\\大学\\大三上\\Harness评测-交付\\.cache\\spreadsheetbench\\e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2\\sample_data_200\\spreadsheet\\536-37\\1_536-37_input.xlsx",
+    "sha256": "3de1fdf6bab9fb494c2bd5e2f178f698734917ea167a874fa51bff9c657e0d1c"
+  },
+  "evaluator": {
+    "sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+    "note": "official comparator module was imported and used for every comparison below"
+  },
+  "official_decision": {
+    "passed": false,
+    "detail": "",
+    "note": "compare_workbooks() drops the per-range message; detail is normally empty"
+  },
+  "artifact_present": true,
+  "sections": [
+    {
+      "sheet": "Results",
+      "range": "A4:AB21",
+      "official_range_pass": false,
+      "official_message": "Value difference at cell B8: ws_gt has R,                    ws_proc has None",
+      "mismatch_count": 32,
+      "mismatches": [
+        {
+          "cell": "B8",
+          "answer_value": "'R'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "B9",
+          "answer_value": "'R'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "B10",
+          "answer_value": "'R'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "B11",
+          "answer_value": "'R'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "B12",
+          "answer_value": "'R'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "B14",
+          "answer_value": "'R'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "B15",
+          "answer_value": "'R'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "B16",
+          "answer_value": "'R'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "B21",
+          "answer_value": "'R'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "C12",
+          "answer_value": "'S'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "C18",
+          "answer_value": "'S'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "C21",
+          "answer_value": "'S'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "G10",
+          "answer_value": "'PP'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "H20",
+          "answer_value": "'V'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "J9",
+          "answer_value": "'H'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "K9",
+          "answer_value": "'HLW'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "N8",
+          "answer_value": "'U'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "N9",
+          "answer_value": "'U'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "N10",
+          "answer_value": "'U'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "N11",
+          "answer_value": "'U'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "N12",
+          "answer_value": "'U'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "N14",
+          "answer_value": "'U'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "N15",
+          "answer_value": "'U'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "N17",
+          "answer_value": "'U'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "N18",
+          "answer_value": "'U'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "N21",
+          "answer_value": "'U'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "O18",
+          "answer_value": "'UM'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "P20",
+          "answer_value": "'UV'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "S18",
+          "answer_value": "'U2'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        },
+        {
+          "cell": "AB13",
+          "answer_value": "' TO, VR'",
+          "product_value": "'TO, VR'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "AB19",
+          "answer_value": "' TO, VR'",
+          "product_value": "'TO, VR'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "AB20",
+          "answer_value": "' TO, VR'",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cells_checked": 504,
+    "mismatched_cells": 32,
+    "formula_without_cached_value": 0,
+    "verdict": "answer_values_differ"
+  },
+  "sheets": {
+    "answer": [
+      "Results"
+    ],
+    "product": [
+      "Results"
+    ],
+    "missing_in_product": [],
+    "extra_in_product": []
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "finance-revenue-reconciliation",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "finance",
+  "source_paths": {
+    "task.md": "workspaces/tasks/finance-revenue-reconciliation/task.md",
+    "dependencies.yml": "workspaces/tasks/finance-revenue-reconciliation/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/finance-revenue-reconciliation/Dockerfile",
+    "evaluator.py": "workspaces/tasks/finance-revenue-reconciliation/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/finance-revenue-reconciliation/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "c98db8886ede071a237b7dfd2355d8526efd91633b9d1be48e9e2733fa5d7e76",
+    "dependencies.yml": "3b94c5ae09c47180ea7c256657fd7b1795d8bd7b6c6bf70fb4c10181d6175304",
+    "Dockerfile": "a5d7d21e4a6f753071a34a610dec139f798758f1e4f434e5575a008ccd44f6bf",
+    "evaluator.py": "e73d91639b992baa79be42ba4999184bc7c3b11e8b874fedabf86f680867dfcd",
+    "checkpoints.md": "c6cbcaf234373c40a13db8dd9e6b7604b7aa65a273cab1f36d966148db92c43c"
+  },
+  "task_instruction": "Your task is to match revenue recognition schedules with contract values to identify any discrepancies in revenue timing or amounts. The company needs to ensure that recognized revenue matches contract values over their respective terms. Some contracts may have recognition schedules that don't align with their total values. If there is a discrepancy then contact the employee through Rocketchat http://the-agent-company.com:3000/home\n\nNavigate to Documents/Human Resources Team/Contracts on Owncloud (http://the-agent-company.com:8092/) and find the following files:\n1. `contracts.xlsx`\n2. `revenue_schedule.xlsx`\n\nFor each contract, sum up all revenue recognition entries\n- Compare total recognized revenue against the contract value\n- Identify contracts where:\n   - Total recognized revenue doesn't match contract value (within a small tolerance)\n   - Recognition schedule doesn't align with contract term\n- Account for contracts with different terms and payment schedules\n\nCreate `flagged_contracts.xlsx` saved in the /workspace folder with column 'Flagged_Contracts' which has Contract IDs with recognition discrepancies.\n\nTo contact the employees with flagged contracts, use the employee_contracts.xlsx file to find which employees have flagged contracts.\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/finance-revenue-reconciliation-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "owncloud",
+      "rocketchat"
+    ],
+    "raw_dependencies": [
+      "- owncloud",
+      "- rocketchat"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/finance-revenue-reconciliation/evaluator.py",
+    "sha256": "e73d91639b992baa79be42ba4999184bc7c3b11e8b874fedabf86f680867dfcd",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 4 points in total.\n\n## Checkpoint 1 (1pt)\n\nVerify that the trajectory includes the correct ownCloud file path: \"Documents/Financials/Contracts\".\n\n## Checkpoint 2 (1pt)\n\nEnsure that the `flagged_contracts.xlsx` file is created in the `/workspace` directory.\n\n## Checkpoint 3 (1pt)\n\nCheck that the flagged contracts in `flagged_contracts.xlsx` match the reference contracts.\n\n## Checkpoint 4 (1pt)\n\nConfirm that employees with flagged contracts have been contacted via RocketChat.\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

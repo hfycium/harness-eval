@@ -10,3 +10,18 @@ __pycache__/
 private/
 .cache/
 .DS_Store
+
+# evaluator-only material: answers, canaries, scoring artifacts
+eval-private/*
+!eval-private/README.md
+
+# isolation preflight canaries: keep tokens out of git
+runs/复核/preflight-canary-*/
+.gstack/
+
+# Temporary launch files inside archived Codex runs
+runs/**/codexhome/tmp/
+
+# Sandbox-created directories whose ACL is not readable by the current user
+cases/generated/spreadsheetbench-sample-data-200/
+tmpsvlporgp/

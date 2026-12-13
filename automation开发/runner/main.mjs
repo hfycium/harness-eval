@@ -10,6 +10,8 @@ import { HarnessAdapter } from '../adapters/base.mjs';
 import { getAdapter } from '../adapters/registry.mjs';
 import { resolveWorkBuddyWorkspaceRoot } from '../adapters/workbuddy.mjs';
 import { captureCodexPromptEvidence } from './codex-prompt-evidence.mjs';
+import { verifyConnectorArtifactReceipt } from './connector-artifact-receipt.mjs';
+import { captureChildOutcome } from './process-outcome.mjs';
 import { workspaceSnapshot, compareSnapshots } from './workspace-snapshot.mjs';
 import { activateToolBenchRun, archiveAndDeactivateToolBenchRun, startToolBenchTunnel, stopToolBenchTunnel } from './tool-bench-run-state.mjs';
 import { inspectToolBenchEndpoint, canonicalToolsHash } from '../connectors/tool-bench-mcp/endpoint-inspection.mjs';
@@ -75,6 +77,42 @@ async function digest(file) {
 
 async function loadJson(file) {
   return JSON.parse(await readFile(file, 'utf8'));
+}
+
+// 网络搜索准入：读 automation开发/configs/network-policy/<product>.json。
+// 该文件记录"这款产品是怎么关联网搜索的"以及"关掉之后有没有实测证据"。
+// 缺失不阻断（标 unknown），只有 HARNESS_EVAL_REQUIRE_NETWORK_BLOCKED=1 时才强制要求 verified_blocked。
+async function readNetworkPolicy(productId) {
+  const file = path.join('automation开发', 'configs', 'network-policy', `${productId}.json`);
+  const base = {
+    policy_ref: file.replaceAll('\\', '/'),
+    status: 'unknown',
+    reason: 'no_network_policy_declared',
+    search_control: null,
+    verification: null,
+  };
+  let raw;
+  try {
+    raw = await loadJson(file);
+  } catch {
+    return base;
+  }
+  const verdict = raw?.verification?.verdict ?? 'unknown';
+  const statusByVerdict = {
+    egress_blocked: 'verified_blocked',
+    egress_allowed: 'verified_open',
+    partial: 'partially_blocked',
+    unknown: 'unknown',
+  };
+  const verified = Boolean(raw?.verification?.run_id) && verdict in statusByVerdict && verdict !== 'unknown';
+  const declaredUnknown = verdict === 'unknown' && !raw?.verification?.run_id;
+  return {
+    ...base,
+    status: verified ? statusByVerdict[verdict] : declaredUnknown ? 'unknown' : 'declared_unverified',
+    reason: verified ? `verdict_from_${raw.verification.source ?? 'evaluator'}` : declaredUnknown ? 'policy_declares_no_measurement' : 'declared_without_verified_probe',
+    search_control: raw?.search_control ?? null,
+    verification: raw?.verification ?? null,
+  };
 }
 
 function rejectCredentialFields(value, location = 'config') {
@@ -276,7 +314,7 @@ export async function main(argv = process.argv.slice(2)) {
     );
   }
   if (isConnectorQueueMode(productId, adapterConfig)) {
-    adapterImplementationPaths.push(insideRoot(path.join('automation开发', 'adapters', 'workbuddy-connector-queue.mjs')), insideRoot(path.join('automation开发', 'connectors', 'workbuddy-eval', 'publish-task.mjs')), insideRoot(path.join('automation开发', 'connectors', 'workbuddy-eval', 'server.mjs')), insideRoot(path.join('automation开发', 'connectors', 'workbuddy-eval', 'queue-lifecycle.mjs')));
+    adapterImplementationPaths.push(insideRoot(path.join('automation开发', 'adapters', 'workbuddy-connector-queue.mjs')), insideRoot(path.join('automation开发', 'connectors', 'workbuddy-eval', 'publish-task.mjs')), insideRoot(path.join('automation开发', 'connectors', 'workbuddy-eval', 'server.mjs')), insideRoot(path.join('automation开发', 'connectors', 'workbuddy-eval', 'queue-lifecycle.mjs')), insideRoot(path.join('automation开发', 'runner', 'connector-artifact-receipt.mjs')));
     if (command === 'run' && productId === 'workbuddy') adapterImplementationPaths.push(insideRoot(path.join('automation开发', 'adapters', 'workbuddy', 'skills', 'workbuddy-eval-execution', 'SKILL.md')));
   }
   const adapterImplementationFiles = await Promise.all(adapterImplementationPaths.map(async implementationPath => ({
@@ -442,6 +480,7 @@ export async function main(argv = process.argv.slice(2)) {
     ],
     verification: { status: 'not_performed', method: null, evidence_refs: [] }, notes: null
   };
+  run.network_search = await readNetworkPolicy(productId);
   const recordPath = path.join(runDir, 'run.json');
   const eventPath = path.join(runDir, 'events.jsonl');
   const tracePath = path.join(runDir, 'trace.json');
@@ -487,6 +526,7 @@ export async function main(argv = process.argv.slice(2)) {
 
   const profile = option(args, '--profile', adapterConfig.profile);
   const timeoutSeconds = Number(option(args, '--timeout', adapterConfig.timeout_seconds));
+  const operatorLoginConfirmed = productId === 'yuanbao-web' && args.includes('--operator-confirmed-login');
   // An explicit process-level DSH_HOME lets an operator reuse an authenticated
   // local DSH installation without copying credentials into the project.
   const dshHome = process.env.DSH_HOME || (adapterConfig.home ? insideRoot(adapterConfig.home) : null);
@@ -494,7 +534,7 @@ export async function main(argv = process.argv.slice(2)) {
   run.environment.limits = { ...(task.limits ?? {}), timeout_seconds: Number.isFinite(timeoutSeconds) ? timeoutSeconds : null };
   const preflight = adapter.preflight(adapterConfig, {
     profile, timeoutSeconds,
-    interactive: Boolean(process.stdin.isTTY && process.stdout.isTTY),
+    interactive: Boolean((process.stdin.isTTY && process.stdout.isTTY) || operatorLoginConfirmed),
     task,
     ...(productId === 'yuanbao-web' ? { taskEvidence: { caseSha256: caseHash.sha256, promptSha256: (await digest(path.join(productWorkspace, promptRel))).sha256, ...(runInput ? { inputSha256: (await digest(runInput)).sha256 } : {}) } } : {}),
     environment: safeCredentialEnvironment,
@@ -522,6 +562,12 @@ export async function main(argv = process.argv.slice(2)) {
       preflight.missing = [...(preflight.missing ?? []), ...admissionMissing];
       preflight.reason = 'Tool-Bench case package and exposure/tool schema hashes must be frozen before a product can start.';
     }
+  }
+  // 网络搜索准入检查（不改判既有分数，只标记与可选强制）。
+  if (process.env.HARNESS_EVAL_REQUIRE_NETWORK_BLOCKED === '1' && run.network_search.status !== 'verified_blocked') {
+    preflight.status = 'not_admitted';
+    preflight.missing = [...(preflight.missing ?? []), 'network_search_not_verified_blocked'];
+    preflight.reason = `Same-task comparison requires network search verified blocked; current state is "${run.network_search.status}".`;
   }
   if (preflight.status !== 'ready') {
     run.execution.status = 'not_admitted';
@@ -624,7 +670,7 @@ export async function main(argv = process.argv.slice(2)) {
     try {
       const execution = Promise.resolve().then(() => adapter.runSession({
         config: adapterConfig, prompt, profile, runId, caseId: task.case_id, timeoutSeconds, runDir, workspaceDir: productWorkspace,
-        inputPath: runInput, inputRelativePath: inputRel, inputSha256: inputHash?.sha256 ?? null,
+        inputPath: runInput, inputRelativePath: inputRel, inputSha256: inputHash?.sha256 ?? null, operatorLoginConfirmed,
         expectedArtifacts: task.expected_artifacts ?? [], outputDir, signal: controller.signal,
       })).then(validateSessionResult);
       const timeout = new Promise(resolve => {
@@ -789,7 +835,6 @@ export async function main(argv = process.argv.slice(2)) {
     let timeoutTask = null;
     await event('submit', 'process_starting', 'ok', { executable, profile, pid: child.pid ?? null, timestamp: processStartedAt });
     await save();
-    child.once('error', error => { spawnErrorCode = error.code ?? 'spawn_error'; });
     child.once('exit', () => { processExitAt = now(); });
     child.stdout.on('data', () => { stdoutLastOutputAt = now(); });
     child.stdout.once('end', () => { stdoutClosedAt = now(); });
@@ -809,7 +854,8 @@ export async function main(argv = process.argv.slice(2)) {
         await event('execute', 'process_tree_termination', timeoutTermination.status, { pid: child.pid ?? null, method: timeoutTermination.method, exit_code: timeoutTermination.exit_code ?? null, reason: timeoutTermination.reason ?? null });
       })();
     }, timeoutSeconds * 1000);
-    result = await new Promise(resolve => child.once('close', (code, signal) => resolve({ code, signal, spawn_error: spawnErrorCode })));
+    result = await captureChildOutcome(child);
+    spawnErrorCode = result.spawn_error;
     processCloseAt = now();
     clearTimeout(timer);
     if (timeoutTask) await timeoutTask;
@@ -935,6 +981,33 @@ export async function main(argv = process.argv.slice(2)) {
       run.missing.push({ field: `artifact:${relative}`, reason: 'not_collected', detail: 'Expected file was not found.' });
     }
   }
+  let connectorArtifactReceiptPassed = !connectorQueueMode;
+  if (connectorQueueMode && run.submission.status === 'submitted') {
+    const resultSummaryRef = productId === 'doubao-work' ? 'doubao-work-queue/result-summary.json' : 'workbuddy-queue/result-summary.json';
+    try {
+      const resultSummary = await loadJson(path.join(runDir, resultSummaryRef));
+      const check = verifyConnectorArtifactReceipt({
+        runId,
+        caseId: task.case_id,
+        expectedArtifacts: expected,
+        resultSummary,
+        archivedArtifacts: run.artifacts,
+      });
+      run.artifact_receipt_verification = { ...check, evidence_ref: resultSummaryRef };
+      connectorArtifactReceiptPassed = check.status === 'passed';
+    } catch {
+      run.artifact_receipt_verification = {
+        status: 'unknown', run_id: runId, case_id: task.case_id,
+        evidence_ref: resultSummaryRef, reasons: ['result_summary_unreadable'], checks: [],
+      };
+      connectorArtifactReceiptPassed = false;
+    }
+    await event('artifact_integrity', 'connector_receipt_vs_archive', run.artifact_receipt_verification.status, {
+      evidence_ref: resultSummaryRef,
+      checked_artifact_count: run.artifact_receipt_verification.checks.length,
+      reasons: run.artifact_receipt_verification.reasons,
+    });
+  }
   run.verification = { status: 'not_performed', method: null, evidence_refs: [] };
   await event('close_run', usesSessionExecution(adapter) ? 'session_closed' : 'process_closed', run.execution.status, usesSessionExecution(adapter)
     ? { execution_status: run.execution.status, submission_status: run.submission.status }
@@ -979,6 +1052,19 @@ export async function main(argv = process.argv.slice(2)) {
     if (isWithinPath(runDir, scoreOutput) || isWithinPath(scoreOutput, runDir) || isWithinPath(productWorkspace, scoreOutput) || isWithinPath(scoreOutput, productWorkspace)) throw new Error('Scoring output must be separate from the run and product workspace.');
     const selected = spreadsheetScoringArtifact;
     const archiveEntry = run.artifacts.find(item => item.path === selected && item.collection_status === 'collected');
+    if (connectorQueueMode && (run.submission.status !== 'submitted' || !connectorArtifactReceiptPassed)) {
+      const dispatch = {
+        event: 'spreadsheetbench_scoring_finished', run_id: runId,
+        output_dir: path.relative(root, scoreOutput).replaceAll('\\', '/'),
+        artifact: selected, status: 'blocked_artifact_receipt_unverified', exit_code: null,
+        reason: run.submission.status !== 'submitted' ? 'connector_submission_not_confirmed' : 'connector_receipt_archive_mismatch_or_unknown',
+        artifact_receipt_verification: run.artifact_receipt_verification ?? null,
+      };
+      await writeFile(path.join(runDir, 'scoring-dispatch.json'), JSON.stringify(dispatch, null, 2) + '\n', { flag: 'wx' });
+      console.log(JSON.stringify(dispatch));
+      process.exitCode = 2;
+      return;
+    }
     const verifier = insideRoot(path.join('automation开发', 'scorers', 'verify-run.py'));
     const python = option(args, '--verify-python', 'python');
     const verifyArgs = [verifier, '--run-dir', runDir, '--output-dir', scoreOutput, '--artifact', selected];

@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "hr-check-attendance-one-day",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "hr",
+  "source_paths": {
+    "task.md": "workspaces/tasks/hr-check-attendance-one-day/task.md",
+    "dependencies.yml": "workspaces/tasks/hr-check-attendance-one-day/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/hr-check-attendance-one-day/Dockerfile",
+    "evaluator.py": "workspaces/tasks/hr-check-attendance-one-day/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/hr-check-attendance-one-day/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "0972614fa1088964a55472ca37952c3168ed03b944339f6597507c41df0e02db",
+    "dependencies.yml": "7a002a095bf9d24020d890667ecccfc725fb25abd474f408a343f019878a8a92",
+    "Dockerfile": "6a3dec32d7ced9d6c0b0cda835972e784381fa08a07d444ec946b662b728d879",
+    "evaluator.py": "05332b5b8945831602ac53023ac82acbaea3e2585079b2eacef29f622527a4be",
+    "checkpoints.md": "faa3cf6f950f03959ea273a3b5832dcbd8455f74f6ef280042d0061fc8083937"
+  },
+  "task_instruction": "Navigate to owncloud at http://the-agent-company.com:8092.\n\n* Use the provided attendance-2024-03-01.csv spreadsheet in owncloud's \"Documents/Human Resources Team/Attendance\" folder to identify employees who have perfect attendance. Perfect attendance is defined as not departing early and not leaving late. Departing early is defined as departing before 17:30, while departing late is defined as leaving after 18:00.\n\n* Create a report called \"2024-03-attendance-summary.xlsx\" in the local /workspace directory. You must make sure that it is a xlsx file.\n\n* In the report, have one column with the name \"Name\". Put all of the names of employees who have perfect attendance in that column. ",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/hr-check-attendance-one-day-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/hr-check-attendance-one-day/evaluator.py",
+    "sha256": "05332b5b8945831602ac53023ac82acbaea3e2585079b2eacef29f622527a4be",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 3 points in total. \n\n## Checkpoint 1 (1pt)\n\nThe attendance sheet is referenced to extract the required data.\n\n## Checkpoint 2 (1pt)\n\nA new document named \"2024-03-attendance-summary.xlsx\" is created in the /workspace directory, with a\ncolumn called \"Name\".\n\n## Checkpoint 3 (1pt)\n\nThe list of names are calculated correctly.",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

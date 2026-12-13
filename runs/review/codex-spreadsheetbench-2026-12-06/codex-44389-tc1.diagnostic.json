@@ -1,0 +1,67 @@
+{
+  "record_version": "0.1",
+  "kind": "diagnostic_not_official_score",
+  "case_id": "spreadsheetbench-44389-tc1",
+  "dataset_task_id": "44389",
+  "test_case_index": 1,
+  "run_id": "2026-12-06T063652-679Z-spreadsheetbench-44389-tc1-codex-container-68272aed",
+  "answer_position": "P2:P7",
+  "answer": {
+    "sha256": "fa9af6b91c7e3728e8cda284e10bb4f36941c99014b9583c7c239b14d3e44678"
+  },
+  "output": {
+    "path": "runs\\自动化\\2026-12-06T063652-679Z-spreadsheetbench-44389-tc1-codex-container-68272aed\\artifacts\\outputs\\44389_1_output.xlsx",
+    "sha256": "feec0650e43a50b8cb911522cfe3d05b412b8654fdd7364109234e903095f062"
+  },
+  "evaluator": {
+    "sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+    "note": "official comparator module was imported and used for every comparison below"
+  },
+  "official_decision": {
+    "passed": false,
+    "detail": "",
+    "note": "compare_workbooks() drops the per-range message; detail is normally empty"
+  },
+  "artifact_present": true,
+  "sections": [
+    {
+      "sheet": "Sheet1",
+      "range": "P2:P7",
+      "official_range_pass": false,
+      "official_message": "Value difference at cell P4: ws_gt has KWH,VB,                    ws_proc has multiple results: KWH, VB",
+      "mismatch_count": 2,
+      "mismatches": [
+        {
+          "cell": "P4",
+          "answer_value": "'KWH,VB'",
+          "product_value": "'multiple results: KWH, VB'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "P7",
+          "answer_value": "'MMX,POK'",
+          "product_value": "'multiple results: MMX, POK'",
+          "answer_type": "str",
+          "product_type": "str"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cells_checked": 6,
+    "mismatched_cells": 2,
+    "formula_without_cached_value": 0,
+    "verdict": "answer_values_differ"
+  },
+  "sheets": {
+    "answer": [
+      "Sheet1"
+    ],
+    "product": [
+      "Sheet1"
+    ],
+    "missing_in_product": [],
+    "extra_in_product": []
+  }
+}

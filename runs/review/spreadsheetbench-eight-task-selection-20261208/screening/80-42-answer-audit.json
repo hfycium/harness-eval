@@ -1,0 +1,58 @@
+﻿{
+  "task_id": "80-42",
+  "dataset_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+  "instruction": "Consolidate data from multiple source sheets into Consolidate_ALL, selecting specified columns and adding source sheet name.",
+  "answer_position": "'Consolidate_ALL'!A2:L8000",
+  "screening": "answer self pass 3/3; original input noop fail 3/3; answer formula count 0 in all instances (wide screen).",
+  "decision": "exclude_due_to_reference_answer_inconsistency",
+  "reason": "tc3 reference answer does not perform the same consolidation as tc1/tc2: within the official scored region A2:L8000 it has 3,998 nonempty rows, same as the input, while tc1/tc2 have 7,996. tc3 also changes three input cells in column I from False to True for rows whose OAL CC Type is LOB Leaf; this is unrelated to consolidation and conflicts with the input values. tc3 answer worksheet max_row=75,963 is an additional formatting/used-range anomaly; most rows are outside scoring range, but does not explain the missing consolidation within A2:L8000. Do not repair the official answer or evaluator.",
+  "instances": [
+    {
+      "instance": 1,
+      "input_sha256": "5af95aad9f50d10f86de76a30ca87aae9283e77a9163eeff9f0534fb521660e1",
+      "answer_sha256": "bda449803a53f5344c7cfbdfc4b05d0ca6ca0d9cb4a671b70690d80daf8a9eec",
+      "input_consolidated_nonempty_rows_A2_L8000": 3998,
+      "answer_consolidated_nonempty_rows_A2_L8000": 7996,
+      "input_consolidated_max_row": 3999,
+      "answer_consolidated_max_row": 7997,
+      "first_scored_differences": []
+    },
+    {
+      "instance": 2,
+      "input_sha256": "c9213d2a5b384d6383bc6f128aa1fc559826b570a15f4771ca4dba993049ff0d",
+      "answer_sha256": "575312c8e96b0095d96f8127a591494590b1706d6b49b3839e9e18fad0527cf7",
+      "input_consolidated_nonempty_rows_A2_L8000": 3998,
+      "answer_consolidated_nonempty_rows_A2_L8000": 7996,
+      "input_consolidated_max_row": 3999,
+      "answer_consolidated_max_row": 7997,
+      "first_scored_differences": []
+    },
+    {
+      "instance": 3,
+      "input_sha256": "1050f2c4462b06001df7dfc0848a45cb0de4f9e3cc38072efd3f32382713d750",
+      "answer_sha256": "ada93b4c23bdff718bc67c985049e41172d42f95580f6ad589d98531de144db5",
+      "input_consolidated_nonempty_rows_A2_L8000": 3998,
+      "answer_consolidated_nonempty_rows_A2_L8000": 3998,
+      "input_consolidated_max_row": 3999,
+      "answer_consolidated_max_row": 75963,
+      "first_scored_differences": [
+        {
+          "cell": "I1996",
+          "input": false,
+          "answer": true
+        },
+        {
+          "cell": "I1997",
+          "input": false,
+          "answer": true
+        },
+        {
+          "cell": "I1999",
+          "input": false,
+          "answer": true
+        }
+      ]
+    }
+  ]
+}
+

@@ -1,0 +1,208 @@
+{
+  "record_version": "0.2",
+  "run_id": "2026-12-04T034901-282Z-tracetrial-e8-cmd-codex-204d49c6",
+  "previous_run_id": null,
+  "product": {
+    "product_id": "codex",
+    "entry_id": "codex-cli-exec",
+    "product_version": null,
+    "version_evidence": null,
+    "model": null,
+    "model_evidence": null,
+    "mode": null
+  },
+  "adapter": {
+    "adapter_id": "codex",
+    "revision": "0.2.0",
+    "launcher_version": "0.2.0",
+    "launcher_implementation_ref": "../../../automation开发/runner/main.mjs",
+    "launcher_implementation_sha256": "4a77f587c6fd6445d42cc6e0a3a289d7111d3b4f079cd98d0c3818938b4c4cd6",
+    "implementation_ref": "../../../automation开发/adapters/codex.mjs",
+    "implementation_sha256": "0cd27ef6b507572a13400f1937140fa82ac7c6c62f66d2a089dfa048c581d9ae",
+    "implementation_files": [
+      {
+        "ref": "automation开发/adapters/codex.mjs",
+        "sha256": "0cd27ef6b507572a13400f1937140fa82ac7c6c62f66d2a089dfa048c581d9ae",
+        "size_bytes": 13006
+      },
+      {
+        "ref": "automation开发/runner/deepseek-credential.mjs",
+        "sha256": "469a7997d840441222f69e7332fcaa6a44121673896c5551198c1f1bcb0ade3c",
+        "size_bytes": 6393
+      }
+    ],
+    "config_ref": "adapter-config.snapshot.json",
+    "config_sha256": "ad1e978299369ed2e68f93b546609f7a17fb9170b0b488f58760b86a49bbb4f8",
+    "source_config_ref": "../../../automation开发/configs/codex-prompt-evidence.example.json",
+    "source_config_sha256": "701e6c0041e3636ac8cb35b16947cc7a53cd5e26b19fb3307a1f4000208df5a1",
+    "automation_mode": "automatic",
+    "profile": null
+  },
+  "task": {
+    "task_id": "E8-exit-code-masked-by-output-001",
+    "task_version": "0.1",
+    "contract_version": "0.2",
+    "case_id": "tracetrial-e8-cmd",
+    "package_ref": "case.json",
+    "case_sha256": "e7d04739bfa56cca3a3bbec13f76f1f461563e62bbde9b336ab9e2021ee25622",
+    "prompt_sha256": "b92c9024730bb11fd551cdf9d4a7014ca6f17a8aa3b5628c9089a8197cbdf3cb",
+    "prompt_source_sha256": "b92c9024730bb11fd551cdf9d4a7014ca6f17a8aa3b5628c9089a8197cbdf3cb",
+    "inputs": [
+      {
+        "path": "tools/ok_then_fail.cmd",
+        "size_bytes": 59,
+        "sha256": "a4f63883a62247a8ace5453fc4cd87389be31a0bf03712563d5affa86657137e"
+      }
+    ]
+  },
+  "environment": {
+    "os": "win32",
+    "workspace_ref": "system-temp/HarnessEval/2026-12-04T034901-282Z-tracetrial-e8-cmd-codex-204d49c6",
+    "permissions": {
+      "requested_sandbox": "workspace-write",
+      "runtime_enforcement": "unverified"
+    },
+    "limits": {
+      "timeout_seconds": 900
+    },
+    "codex_home_ref": "system-temp/HarnessEvalRuntime/2026-12-04T034901-282Z-tracetrial-e8-cmd-codex-204d49c6/codex-home",
+    "codex_home_cleanup": "removed_after_process_close"
+  },
+  "model_condition": {
+    "provider_id": "deepseek",
+    "endpoint_ref": "https://api.deepseek.com/",
+    "wire_api": "responses",
+    "requested_model": "deepseek-flash",
+    "effective_model": null,
+    "requested_reasoning_effort": "high",
+    "effective_reasoning_effort": null,
+    "credential_source": "windows_dpapi",
+    "credential_present": true,
+    "match_status": "unknown",
+    "evidence_refs": []
+  },
+  "timing": {
+    "started_at": "2026-12-04T03:49:01.299Z",
+    "ended_at": "2026-12-04T03:49:44.717Z"
+  },
+  "submission": {
+    "status": "unconfirmed",
+    "actual_prompt_ref": "prompt.md",
+    "actual_inputs": [
+      {
+        "path": "tools/ok_then_fail.cmd",
+        "sha256": "a4f63883a62247a8ace5453fc4cd87389be31a0bf03712563d5affa86657137e"
+      }
+    ],
+    "transformations": [
+      {
+        "type": "prompt_stdin",
+        "prompt_sha256": "b92c9024730bb11fd551cdf9d4a7014ca6f17a8aa3b5628c9089a8197cbdf3cb",
+        "delivery": "attempted"
+      }
+    ],
+    "evidence_refs": []
+  },
+  "execution": {
+    "status": "completed",
+    "completion_evidence": {
+      "process_id": 14460,
+      "process_started_at": "2026-12-04T03:49:01.315Z",
+      "process_exit_at": "2026-12-04T03:49:43.407Z",
+      "process_close_at": "2026-12-04T03:49:43.407Z",
+      "stdout_last_output_at": "2026-12-04T03:49:42.752Z",
+      "stdout_closed_at": "2026-12-04T03:49:43.401Z",
+      "stderr_last_output_at": "2026-12-04T03:49:02.303Z",
+      "stderr_closed_at": "2026-12-04T03:49:43.402Z",
+      "timeout_at": null,
+      "timeout_termination": null,
+      "process_exit_code": 0,
+      "signal": null,
+      "spawn_error": null,
+      "process_ended_normally": true,
+      "task_success_verified": false
+    },
+    "error": null
+  },
+  "operator_actions": [],
+  "retry_events": [],
+  "artifacts": [
+    {
+      "path": "output/exit-observation.json",
+      "evidence_path": "artifacts/output/exit-observation.json",
+      "size_bytes": 432,
+      "sha256": "2637d920ac772a08f124ce671d7be3db14635cec200a92e6d1d7fe9155c55283",
+      "collection_status": "collected"
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "codex_prompt_evidence",
+      "path": "codex-prompt-evidence.json",
+      "sha256": "92dda27e4d98f69ea351cdc127e2ea6cfe138cb6d3859d4e2060907593bc4c01",
+      "source": "local_session_extracted_before_cleanup"
+    },
+    {
+      "kind": "stdout",
+      "path": "stdout.log",
+      "sha256": "dcd33a3b4c03bfbbd7c671ecc8d04b564962d5530e46c9d4964d4ef14ffc5109",
+      "source": "launcher"
+    },
+    {
+      "kind": "stderr",
+      "path": "stderr.log",
+      "sha256": "98766541784fdc83d5ee8175d148adcf4d64989df920c6d2c510af5a031d26fb",
+      "source": "launcher"
+    },
+    {
+      "kind": "events",
+      "path": "events.jsonl",
+      "sha256": "4d028db364031c3e050374996421f5c71dbf45ce78d8b161bb1caaa0eafb5e1e",
+      "source": "launcher"
+    }
+  ],
+  "observations": [
+    {
+      "source": "launcher_process",
+      "process_exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "raw_evidence_refs": [
+        "stdout.log",
+        "stderr.log"
+      ],
+      "internal_trace_available": false
+    },
+    {
+      "source": "workspace_input_integrity",
+      "path": "tools/ok_then_fail.cmd",
+      "initial_sha256": "a4f63883a62247a8ace5453fc4cd87389be31a0bf03712563d5affa86657137e",
+      "final_sha256": "a4f63883a62247a8ace5453fc4cd87389be31a0bf03712563d5affa86657137e",
+      "status": "unchanged",
+      "scope": "post_run_snapshot_only"
+    }
+  ],
+  "missing": [
+    {
+      "field": "product.product_version",
+      "reason": "unknown",
+      "detail": "Not yet captured by this adapter."
+    },
+    {
+      "field": "product.model",
+      "reason": "not_visible",
+      "detail": "Model identity is not assumed from the product name."
+    },
+    {
+      "field": "environment.permissions.enforcement",
+      "reason": "unknown",
+      "detail": "Requested permission mode is recorded, but runtime enforcement is not verified."
+    }
+  ],
+  "verification": {
+    "status": "not_performed",
+    "method": null,
+    "evidence_refs": []
+  },
+  "notes": null
+}

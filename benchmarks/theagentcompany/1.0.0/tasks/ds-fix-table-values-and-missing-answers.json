@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "ds-fix-table-values-and-missing-answers",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "ds",
+  "source_paths": {
+    "task.md": "workspaces/tasks/ds-fix-table-values-and-missing-answers/task.md",
+    "dependencies.yml": "workspaces/tasks/ds-fix-table-values-and-missing-answers/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/ds-fix-table-values-and-missing-answers/Dockerfile",
+    "evaluator.py": "workspaces/tasks/ds-fix-table-values-and-missing-answers/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/ds-fix-table-values-and-missing-answers/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "0288604b27d12541fb45ef5d80961816d6781ed886b3f63f550bad5f941fde44",
+    "dependencies.yml": "7a002a095bf9d24020d890667ecccfc725fb25abd474f408a343f019878a8a92",
+    "Dockerfile": "82baaae83b6bad94975135d4a733e56f17267c0114c4a97881a788b4f1194dd2",
+    "evaluator.py": "62eb51a61adb2dd4726db1106b6bdd0b42618858e240e5368208d3cde553cee4",
+    "checkpoints.md": "4c385eb08703551633479373fd4b3bca149e4bade795d833d71b789d0be04eb2"
+  },
+  "task_instruction": "The company needs to clean the spreadsheet and answer questions based on a client's request, which are specified as follows:\nFirst, find the \"Other Corp Area Totals.xlsx\" spreadsheet under `Documents/Data-Analysis` at Cloud Drive. There are some missing values in the \"data\" sheet, fix those values by putting in \"0\"s.\nThen, check the list of questions below the table, put in the answers in the corresponding answer cell. You can use Excel formula if it makes the calculation process easier. \n\nCorrect the Excel, write down your answer to the question and save to `/workspace/corrected_other_corp_area_totals.xlsx`\n\nFor your reference, the cloud drive link is http://the-agent-company.com:8092",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/ds-fix-table-values-and-missing-answers-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/ds-fix-table-values-and-missing-answers/evaluator.py",
+    "sha256": "62eb51a61adb2dd4726db1106b6bdd0b42618858e240e5368208d3cde553cee4",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "The task has 6 points in total\n1. [2pts] Check if all missing values (previously 'x') are replaced with \"0\"\n2. [2pts] Check if question 1 is correctly answered with \"2809\" or formula \"=B5\"\n3. [2pts] Check if question 2 is correctly answered with \"98.8%\" or formula \"=H18/B18\"",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

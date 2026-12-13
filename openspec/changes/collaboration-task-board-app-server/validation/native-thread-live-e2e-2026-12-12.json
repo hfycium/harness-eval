@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-12",
+  "testKind": "real native existing-thread low-risk round trip through local collaboration SQLite/MCP",
+  "database": {
+    "kind": "temporary SQLite",
+    "path": "D:/temp/harness-collab-m2-native-e2e-20261212-c87e.sqlite",
+    "finalRevision": 9,
+    "notDefaultUserDatabase": true
+  },
+  "thread": {
+    "id": "01a26a93-ad02-7b10-87fc-6bdd84a0c99a",
+    "title": "Harness collaboration harmless channel test",
+    "preSendTargetedStatus": "idle",
+    "lookup": "Previously authorized dedicated harmless test Thread; current run used targeted metadata read, not thread/list.",
+    "clientUiVisibility": "not independently visually verified",
+    "manualIntervention": "not independently verified"
+  },
+  "task": {
+    "id": "2210de08-2162-427f-a21a-cc6c52548235",
+    "title": "M2 native thread read-only acceptance 2026-12-12",
+    "finalStatus": "accepted",
+    "finalDeliverable": "Structured JSON with the two mappings",
+    "input": "Synthetic values included only in the handoff prompt",
+    "modifiedFiles": []
+  },
+  "attempts": [
+    {
+      "dispatchId": "6ac735bf-dee4-4504-9485-bc3f04dd0d58",
+      "idempotencyKey": "native-e2e-20261212-c87e-01",
+      "state": "failed",
+      "failurePoint": "Before Host send",
+      "reason": "PowerShell terminal input replaced non-ASCII synthetic fields with question marks; prompt hash was checked and the damaged prompt was not sent."
+    },
+    {
+      "dispatchId": "1bceeae0-d84a-4249-a140-21ef6336d064",
+      "idempotencyKey": "native-e2e-20261212-c87e-02",
+      "state": "completed",
+      "promptSha256": "0596b9495f779bc777446ae65bbf4db5a009c6b45247f50791db5a083ba0b309",
+      "promptBytes": 902,
+      "hostTurnId": "01a26abc-5237-74e1-a869-c0ab583e5193",
+      "hostResponseMessageId": "msg_01fa0ed2696de749016b1d5f536ab887d285308d9dcf59e314",
+      "hostTurnStatus": "completed",
+      "hostTurnDurationMs": 4378,
+      "result": {
+        "task_id": "2210de08-2162-427f-a21a-cc6c52548235",
+        "execution_status": "completed",
+        "completed": "Listed the two mappings.",
+        "modified_files": [],
+        "validation_results": ["red=alpha", "blue=beta"],
+        "evidence_paths": ["host_message_id:msg_01fa0ed2696de749016b1d5f536ab887d285308d9dcf59e314"],
+        "remaining_blockers": [],
+        "suggested_next_step": "Primary acceptance review"
+      },
+      "sendToolReturnedThreadId": "01a26a93-ad02-7b10-87fc-6bdd84a0c99a",
+      "duplicatePrepare": {
+        "sendAllowed": false,
+        "reason": "IDEMPOTENCY_KEY_ALREADY_CLAIMED",
+        "sameDispatchId": true
+      },
+      "sqlite": {
+        "taskStatus": "accepted",
+        "dispatchStatus": "completed",
+        "accepted": true,
+        "finalRevision": 9
+      }
+    }
+  ],
+  "privacyAndUsage": {
+    "targetThreadHistoryRead": "Only the targeted latest turn/result was read for this task; prior unrelated turns were not copied to SQLite.",
+    "otherThreadMetadata": "The current run used a previously known dedicated test Thread ID. A separate recent-thread metadata lookup occurred earlier to route the M2 instruction; no other Thread bodies were read or copied.",
+    "evaluationDataAccessed": false,
+    "productEvaluationStarted": false,
+    "tokenUsage": "not provided by native tool interface",
+    "durationInterpretation": "4378 ms is Host-reported turn duration; it excludes setup, polling and local persistence."
+  }
+}

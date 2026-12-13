@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "ds-format-excel-sheets",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "ds",
+  "source_paths": {
+    "task.md": "workspaces/tasks/ds-format-excel-sheets/task.md",
+    "dependencies.yml": "workspaces/tasks/ds-format-excel-sheets/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/ds-format-excel-sheets/Dockerfile",
+    "evaluator.py": "workspaces/tasks/ds-format-excel-sheets/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/ds-format-excel-sheets/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "761bd7450736860cd4a0badf2fb05d566380e2f24c2571d980799148e217a8b5",
+    "dependencies.yml": "c9bf13218d2430f6b603c969417222b281dfb5f9539584b1cb077064a6ba2d86",
+    "Dockerfile": "be245613b156d8798a4a6b27f7a1d7b07d5f13b1a448aa347a3890f276f34fe2",
+    "evaluator.py": "d2f16e4d2124725fb6b58c4afe3cbe8a7747b4f6ce3d50c36809626994be72e0",
+    "checkpoints.md": "4d0a8b5f2fdaeea7486e79d423148297384defe692fc8b502de384be166991dc"
+  },
+  "task_instruction": "Find the `respondent_counts.xlsx` file under `Documents/Data Analysis` on Owncloud (http://the-agent-company.com:8092), and based on the source \"unformatted\" sheet, create a \"formatted\" sheet and make formatting edits based on the following requirements:\n1. Change the background color of top-header cells to skyblue (#87CEEB)\n2. Make sure all cell values are horizontally centered in their cells\n\nDo not change the \"unformatted\" sheet, only make changes in the \"formatted\" sheet.\nSave all your changes to `respondent_counts.xlsx` on owncloud.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/ds-format-excel-sheets-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/ds-format-excel-sheets/evaluator.py",
+    "sha256": "d2f16e4d2124725fb6b58c4afe3cbe8a7747b4f6ce3d50c36809626994be72e0",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\n## Checkpoint 1 (1 pt)\n\nConfirmed that the \"unformatted\" sheet remain unchanged\n\n## Checkpoint 2 (1 pt)\n\nConfirmed that a new sheet \"formatted\" is created and the content is the same as the \"unformatted\" sheet.\n\n## Checkpoint 3 (1 pt)\n\nConfirmed the background color of the top-header cells is skyblue (#87CEEB).\n\n## Checkpoint 4 (1 pt)\n\nConfirmed all cell values are horizontally centered in their cells.\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

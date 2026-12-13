@@ -1,0 +1,17 @@
+- 产品 / 客户端版本：元宝；版本 unknown
+- 题目 ID / 实例：ds-format-excel-sheets / local adaptation
+- 独立新会话确认：是；新建空白对话可见，ID `0SjWjfFc24Z`
+- 产品 session ID（如可见）：`0SjWjfFc24Z`（空白页 URL 中可见）
+- 可见模型标签：专家模式（可见），模型名未确认
+- 附件卡片：未确认；未见 prompt.md 与 respondent_counts.xlsx 卡片
+- 开始时间及来源：约 2026-12-10 16:07 CST；Computer Use 客户端观察
+- 提交时间及来源：未提交
+- 结束时间及来源：约 2026-12-10 16:15 CST；Computer Use 客户端观察
+- 界面用时：约 8 分钟探索，非工作簿任务运行用时
+- 可见回复摘要：未提交，无产品回复
+- 回收产物路径：无
+- 回收产物 SHA-256：N/A
+- Token / 来源：unknown
+- 产品原生 run_id / 完整内部轨迹 / 隔离状态：unknown
+- 异常或阻塞：空白对话页可见“专家模式”；添加附件控件操作未显示菜单/文件选择器，无法确认两张附件卡片，按要求停止。
+- 评分：留空，由评测侧评分；官方 benchmark 分为 null

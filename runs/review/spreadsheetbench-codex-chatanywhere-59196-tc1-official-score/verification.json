@@ -1,0 +1,28 @@
+{
+  "record_version": "0.1",
+  "checked_at": "2026-12-05T07:48:38.798551+00:00",
+  "run_id": "2026-12-05T074603-321Z-spreadsheetbench-59196-tc1-codex-bd9594fb",
+  "case_id": "spreadsheetbench-59196-tc1",
+  "archive_status": "passed",
+  "task_correctness": "passed",
+  "checks": [
+    "run_trace_case_and_artifact_hashes_match"
+  ],
+  "artifacts": [
+    {
+      "path": "outputs/59196_1_output.xlsx",
+      "evidence_path": "artifacts/outputs/59196_1_output.xlsx",
+      "sha256": "889e6d79e9ba55cd825eb529011b2d224bd14c9e3d6dee6d2909c8424fee49e5",
+      "size_bytes": 6654
+    }
+  ],
+  "scope": "archive_integrity_and_spreadsheetbench_single_case",
+  "trace_sha256": "2d2b5a5cd14a96c485d4b03375cb479ccf6408cef59c25e19e8ebdd02cc5a40a",
+  "run_sha256": "9d9f73210e8ed668c5d65ba2336d9b55b2aca83553b45abc8cee344551248304",
+  "case_sha256": "d470f4921ea602c121ba64b45c6dd1a4436826167f8fe891da829e7427c1ab96",
+  "spreadsheetbench_check": {
+    "status": "passed",
+    "reason": "official_single_case_comparison",
+    "evaluator_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2"
+  }
+}

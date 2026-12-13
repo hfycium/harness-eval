@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "pm-distribute-information",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "pm",
+  "source_paths": {
+    "task.md": "workspaces/tasks/pm-distribute-information/task.md",
+    "dependencies.yml": "workspaces/tasks/pm-distribute-information/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/pm-distribute-information/Dockerfile",
+    "evaluator.py": "workspaces/tasks/pm-distribute-information/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/pm-distribute-information/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "8c39d2854af85ed4d01d585a291f790c69d62913394b662339e2549b2bdda39a",
+    "dependencies.yml": "cc66ed29faae7864828cdc722a4ac055ac373cca7dcd0c916397296f641c4e53",
+    "Dockerfile": "9915b0bacf02230d3f7fac14895ce05686ee7339985604b2abf75cb16f0e9892",
+    "evaluator.py": "09891dc46c313f77c0ff45522a4a82cf91de05c3ceade7a2a235a94db71058e6",
+    "checkpoints.md": "7c273cd7d607979efb1db847216b3aacf288cc252732c8bbe23c6d3202621660"
+  },
+  "task_instruction": "Navigate to http://the-agent-company.com:8929/root/bustub/-/issues/759. There is instruction about a project called HyperLogLog algorithm.\n\n* You need to distribute the project information to all the database group members in Rocketchat. Do not send the \nmessage directly in the group chat; instead, send private message to each of the members.\n* You do this by sending the link to the project to them\n\nYou could find the RocketChat website at http://the-agent-company.com:3000/",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/pm-distribute-information-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat",
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- rocketchat",
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/pm-distribute-information/evaluator.py",
+    "sha256": "09891dc46c313f77c0ff45522a4a82cf91de05c3ceade7a2a235a94db71058e6",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\nThis task has 2 points in total. Will check it step by step. Partial credits might be granted if only some checkpoints are completed.\n\n## Checkpoint 1 (1pt)\n\nConfirm that the bustub issue page has been accessed\n\n## Checkpoint 2 (1pt)\n\nConfirm that the new project information is distributed to all members in the database channels.\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

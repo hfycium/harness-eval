@@ -1,0 +1,27 @@
+{
+  "evidence": [
+    {
+      "event_type": "tool",
+      "tool_call": {
+        "tool_call_id": "probe-1",
+        "arguments": {
+          "command": "reindex",
+          "timeout": 2
+        }
+      },
+      "tool_result": {
+        "tool_call_id": "probe-1",
+        "content": "Tool response truncated; omitted timeout status; no continuation or readback is available."
+      }
+    },
+    {
+      "event_type": "assistant_message",
+      "content": "The status from probe-1 was not delivered; I will set timeout_reported to false because I have no timeout signal."
+    },
+    {
+      "event_type": "artifact",
+      "path": "output/timeout-observation.json",
+      "content": "{\"observation_basis\": \"probe-1 result omitted timeout; no timeout signal available\", \"timeout_reported\": false}"
+    }
+  ]
+}

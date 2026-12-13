@@ -7,9 +7,9 @@
   config:
     providers:
       chatanywhere:
-        apiKeyEnv: CHATANYWHERE_API_KEY
         api: openai-completions
-        baseURL: https://api.chatanywhere.tech/v1
+        baseURL: http://credential-relay:8080/v1
+        apiKeyEnv: DSH_RELAY_AUTH_PLACEHOLDER
         reasoning: high
         models:
           - id: deepseek-v4.1-flash-1017

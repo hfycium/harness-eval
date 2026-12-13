@@ -1,0 +1,220 @@
+{
+  "record_version": "0.1",
+  "kind": "diagnostic_not_official_score",
+  "case_id": "spreadsheetbench-188-39-tc3",
+  "dataset_task_id": "188-39",
+  "test_case_index": 3,
+  "run_id": "2026-12-06T050256-027Z-spreadsheetbench-188-39-tc3-dsh-container-3cf973ac",
+  "answer_position": "'result'!B2:D12",
+  "answer": {
+    "sha256": "dd97db627995f84f92ae029a974b0b58db332ef22da026a602f749baebaebcbb"
+  },
+  "output": {
+    "path": "runs\\自动化\\2026-12-06T050256-027Z-spreadsheetbench-188-39-tc3-dsh-container-3cf973ac\\artifacts\\outputs\\188-39_3_output.xlsx",
+    "sha256": "ed99954e24cb2a841aa7e6dbc2e13fccf41952aba44eb4fddb8ccf97399e8d2a",
+    "sha256_equals_input": false
+  },
+  "evaluator": {
+    "sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+    "note": "official comparator module was imported and used for every comparison below"
+  },
+  "input": {
+    "sha256": "4ca82ddd08fe8d4c115547c9e05e6cc5fccbf2eb136dac4d9cdf245053df2eb2"
+  },
+  "official_decision": {
+    "passed": false,
+    "detail": "",
+    "note": "compare_workbooks() drops the per-range message; detail is normally empty"
+  },
+  "artifact_present": true,
+  "sections": [
+    {
+      "sheet": "result",
+      "range": "B2:D12",
+      "official_range_pass": false,
+      "official_message": "Value difference at cell B2: ws_gt has Branch Manager,                    ws_proc has Hari Gunimini",
+      "mismatch_count": 23,
+      "mismatches": [
+        {
+          "cell": "B2",
+          "answer_value": "'Branch Manager'",
+          "product_value": "'Hari Gunimini'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "B3",
+          "answer_value": "'N/A'",
+          "product_value": "'NA'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "B4",
+          "answer_value": "'N/A'",
+          "product_value": "'NA'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "B5",
+          "answer_value": "'N/A'",
+          "product_value": "'NA'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "B6",
+          "answer_value": "'N/A'",
+          "product_value": "'NA'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "B7",
+          "answer_value": "'Branch Manager'",
+          "product_value": "'Vivek Govekar'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "B8",
+          "answer_value": "'Branch Manager'",
+          "product_value": "'Nagaraju Pokala'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "B9",
+          "answer_value": "'N/A'",
+          "product_value": "'NA'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "B10",
+          "answer_value": "'Branch Credit Manager'",
+          "product_value": "'Krishna Kiran P'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "B11",
+          "answer_value": "'N/A'",
+          "product_value": "'NA'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "B12",
+          "answer_value": "'Branch Credit Manager'",
+          "product_value": "'Hari Gunimini'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "C3",
+          "answer_value": "'N/A'",
+          "product_value": "'NA'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "C4",
+          "answer_value": "'N/A'",
+          "product_value": "'NA'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "C5",
+          "answer_value": "'N/A'",
+          "product_value": "'NA'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "C6",
+          "answer_value": "'N/A'",
+          "product_value": "'NA'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "C9",
+          "answer_value": "'N/A'",
+          "product_value": "'NA'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "C11",
+          "answer_value": "'N/A'",
+          "product_value": "'NA'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "D3",
+          "answer_value": "'N/A'",
+          "product_value": "'NA'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "D4",
+          "answer_value": "'N/A'",
+          "product_value": "'NA'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "D5",
+          "answer_value": "'N/A'",
+          "product_value": "'NA'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "D6",
+          "answer_value": "'N/A'",
+          "product_value": "'NA'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "D9",
+          "answer_value": "'N/A'",
+          "product_value": "'NA'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "D11",
+          "answer_value": "'N/A'",
+          "product_value": "'NA'",
+          "answer_type": "str",
+          "product_type": "str"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cells_checked": 33,
+    "mismatched_cells": 23,
+    "formula_without_cached_value": 0,
+    "verdict": "answer_values_differ"
+  },
+  "sheets": {
+    "answer": [
+      "main sheet",
+      "result"
+    ],
+    "product": [
+      "main sheet",
+      "result"
+    ],
+    "missing_in_product": [],
+    "extra_in_product": []
+  }
+}

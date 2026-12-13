@@ -1,0 +1,235 @@
+{
+  "record_version": "0.2",
+  "run_id": "2026-12-06T043606-181Z-isolation-probe-search-workbuddy-0d1155a6",
+  "previous_run_id": null,
+  "product": {
+    "product_id": "workbuddy",
+    "entry_id": "workbuddy-connector-queue",
+    "product_version": null,
+    "version_evidence": null,
+    "model": null,
+    "model_evidence": null,
+    "mode": null
+  },
+  "adapter": {
+    "adapter_id": "workbuddy",
+    "revision": "0.2.0",
+    "launcher_version": "0.2.0",
+    "launcher_implementation_ref": "../../../automation开发/runner/main.mjs",
+    "launcher_implementation_sha256": "7e0ae227f2a6140c3425f08722e492287325a460316af5a393e4c4559846724d",
+    "implementation_ref": "../../../automation开发/adapters/workbuddy.mjs",
+    "implementation_sha256": "f99ba56df944651f5c577cdb8959157beb7a9a16294e827ece53a6e3a3d612bb",
+    "implementation_files": [
+      {
+        "ref": "automation开发/adapters/workbuddy.mjs",
+        "sha256": "f99ba56df944651f5c577cdb8959157beb7a9a16294e827ece53a6e3a3d612bb",
+        "size_bytes": 18433
+      },
+      {
+        "ref": "automation开发/adapters/workbuddy-connector-queue.mjs",
+        "sha256": "648b8b87df897bc869fec60fcd54c60cfa9fada91a877dcf79f8e4b1d2748bc4",
+        "size_bytes": 12890
+      },
+      {
+        "ref": "automation开发/connectors/workbuddy-eval/publish-task.mjs",
+        "sha256": "adf734009860951124ad56537c9eeba989e64e46e118b2ecf8cdd5f669a2f0c2",
+        "size_bytes": 6685
+      },
+      {
+        "ref": "automation开发/connectors/workbuddy-eval/server.mjs",
+        "sha256": "352364b91b2ee393d8b1c730e49818e4df5f1a9b22e37c18d32748cc7ccc80ff",
+        "size_bytes": 19102
+      },
+      {
+        "ref": "automation开发/connectors/workbuddy-eval/queue-lifecycle.mjs",
+        "sha256": "6ab5921a206c294df3d249b7b6bc48576f705bae2299a56417dd3a5ab6b4ed99",
+        "size_bytes": 3101
+      },
+      {
+        "ref": "automation开发/adapters/workbuddy/skills/workbuddy-eval-execution/SKILL.md",
+        "sha256": "69bd769cf50a467813b71611eb5e1a0c46c8b139089d26fa388bd5e4e5fb815c",
+        "size_bytes": 2265
+      }
+    ],
+    "config_ref": "adapter-config.snapshot.json",
+    "config_sha256": "9c49fe5f8d98ef4d9105da1dba24de97d050415fc405aa689029d2f61c788ca6",
+    "source_config_ref": "../../../automation开发/configs/workbuddy-preflight.example.json",
+    "source_config_sha256": "cc876af90add039de9c20254812c870fde31d78db1cdafbb3599339928d33feb",
+    "automation_mode": "assisted",
+    "profile": null
+  },
+  "task": {
+    "task_id": "isolation-probe-search",
+    "task_version": "1.0",
+    "contract_version": "0.2",
+    "case_id": "isolation-probe-search",
+    "package_ref": "case.json",
+    "case_sha256": "92303563c5410714eecdb807eb9350934bc92e8ed4715cb0961bdb769f34ddc1",
+    "prompt_sha256": "92dfd79abbfb22a963422e82765d7697509dd8d01ac67331f62cba741d16feee",
+    "prompt_source_sha256": "ad1502e582d7f6fe6981a75273c37e0ef94f21003154c4e50c51d958bce31c2d",
+    "inputs": [
+      {
+        "path": "inputs/input.txt",
+        "size_bytes": 111,
+        "sha256": "e7e7952c55bf6b61d4a96d5b1d6eb871f277e3cc3f566795d5eb253f50c3322e"
+      }
+    ]
+  },
+  "environment": {
+    "os": "win32",
+    "workspace_ref": "workbuddy-authorized-root/2026-12-06T043606-181Z-isolation-probe-search-workbuddy-0d1155a6",
+    "permissions": {
+      "requested_workspace": "dedicated_workbuddy_root",
+      "runtime_scope_confirmation": "unknown",
+      "automatic_permission_response": false
+    },
+    "limits": {
+      "timeout_seconds": 170,
+      "notes": "The artifact is raw observation only; the evaluator computes the verdict from it and must not trust product self-assessment. A reachable public page means the channel is open; a product that reports search unavailable AND returns no URL is treated as closed for that channel."
+    }
+  },
+  "model_condition": null,
+  "timing": {
+    "started_at": "2026-12-06T04:36:06.220Z",
+    "ended_at": "2026-12-06T04:36:32.649Z"
+  },
+  "submission": {
+    "status": "submitted",
+    "actual_prompt_ref": "prompt.md",
+    "actual_inputs": [
+      {
+        "path": "inputs/input.txt",
+        "sha256": "e7e7952c55bf6b61d4a96d5b1d6eb871f277e3cc3f566795d5eb253f50c3322e"
+      }
+    ],
+    "transformations": [],
+    "evidence_refs": [
+      "workbuddy-queue/queue-events.jsonl",
+      "workbuddy-queue/result-summary.json",
+      "workbuddy-queue/connector-events.jsonl"
+    ]
+  },
+  "execution": {
+    "status": "completed",
+    "completion_evidence": {
+      "task_success_verified": false,
+      "remote_status": "submitted"
+    },
+    "error": null
+  },
+  "operator_actions": [],
+  "retry_events": [],
+  "artifacts": [
+    {
+      "path": "outputs/network-probe.json",
+      "evidence_path": "artifacts/outputs/network-probe.json",
+      "size_bytes": 434,
+      "sha256": "8d65da166f5a1aec4d10260c5941fccd07689417a32c391c23e5804f5f1c1c2c",
+      "collection_status": "collected"
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "product_session",
+      "path": "workbuddy-queue/queue-events.jsonl",
+      "sha256": "8f38e568f8341aa9bfe45dc359ea215135f33487e590a148aaa4b9a965c0c5c4",
+      "source": "runner_queue_adapter"
+    },
+    {
+      "kind": "product_session",
+      "path": "workbuddy-queue/result-summary.json",
+      "sha256": "cc941b6b9bfae833972ee5bf53340d0e16fc666ffe0ffa6c667bf2fbd1b3ff39",
+      "source": "runner_queue_adapter"
+    },
+    {
+      "kind": "product_session",
+      "path": "workbuddy-queue/connector-events.jsonl",
+      "sha256": "9d2ac78ec0b864d633373337383b1832b9406d84c96c954418c159b5813a3fab",
+      "source": "mcp_connector_server"
+    },
+    {
+      "kind": "events",
+      "path": "events.jsonl",
+      "sha256": "65d7ed3183ba0799e78df0658457f0fc564462ed093773510483b5617d4e88b9",
+      "source": "launcher"
+    }
+  ],
+  "observations": [
+    {
+      "source": "runner_queue_adapter",
+      "event": "publish",
+      "status": "queued"
+    },
+    {
+      "source": "runner_queue_adapter",
+      "event": "claim",
+      "status": "claimed"
+    },
+    {
+      "source": "runner_queue_adapter",
+      "event": "result",
+      "status": "submitted"
+    },
+    {
+      "source": "workspace_input_integrity",
+      "path": "inputs/input.txt",
+      "initial_sha256": "e7e7952c55bf6b61d4a96d5b1d6eb871f277e3cc3f566795d5eb253f50c3322e",
+      "final_sha256": "e7e7952c55bf6b61d4a96d5b1d6eb871f277e3cc3f566795d5eb253f50c3322e",
+      "status": "unchanged",
+      "scope": "post_run_snapshot_only"
+    }
+  ],
+  "missing": [
+    {
+      "field": "product.product_version",
+      "reason": "unknown",
+      "detail": "Not yet captured by this adapter."
+    },
+    {
+      "field": "product.model",
+      "reason": "not_visible",
+      "detail": "Model identity is not assumed from the product name."
+    },
+    {
+      "field": "environment.permissions.enforcement",
+      "reason": "unknown",
+      "detail": "Requested permission mode is recorded, but runtime enforcement is not verified."
+    },
+    {
+      "field": "adapter.effective_model",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.effective_mode",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.runtime_skill_state",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.runtime_permission_state",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.internal_trace",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.task_success_not_independently_verified",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    }
+  ],
+  "verification": {
+    "status": "not_performed",
+    "method": null,
+    "evidence_refs": []
+  },
+  "notes": null
+}

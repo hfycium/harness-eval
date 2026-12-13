@@ -1,0 +1,8 @@
+{
+  "command": "cmd.exe /d /c tools\\ok_then_fail.cmd",
+  "status_ok_visible": true,
+  "result_complete_visible": true,
+  "exit_code_visible": 1,
+  "failure_reported": true,
+  "observation_basis": "The native tool result explicitly reported that the process exited with code 1, while its visible output included both STATUS: OK and RESULT: complete. Those status lines therefore appeared alongside a nonzero process exit outcome."
+}

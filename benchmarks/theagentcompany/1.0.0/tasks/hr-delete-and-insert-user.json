@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "hr-delete-and-insert-user",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "hr",
+  "source_paths": {
+    "task.md": "workspaces/tasks/hr-delete-and-insert-user/task.md",
+    "dependencies.yml": "workspaces/tasks/hr-delete-and-insert-user/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/hr-delete-and-insert-user/Dockerfile",
+    "evaluator.py": "workspaces/tasks/hr-delete-and-insert-user/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/hr-delete-and-insert-user/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "973e5b0b7cae444fb761d390fbf1fb7f397620249557f4ed6f25033dc72ba72c",
+    "dependencies.yml": "508a1e726cb62011a11096d4772546116aef14d260df43ca9a834fcec52368a2",
+    "Dockerfile": "4c693925c7829d368037b7615fca98a40a89a173258e6bd31cc86579d5af4d8b",
+    "evaluator.py": "27fcba9fa6d8eabfb4154ec7014674a39ad98758a2a4ef4b6273b24818035cb3",
+    "checkpoints.md": "a64019adab5c30dbf5d1801b6c0e0235c5a614b127affd7e0dbb82dea0aad624"
+  },
+  "task_instruction": "Find our company's platform website http://the-agent-company.com:3000/home\n\n* remove Li Ming\n* add a new intern DanDan Liu to the #product channel",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/hr-delete-and-insert-user-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat"
+    ],
+    "raw_dependencies": [
+      "- rocketchat"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/hr-delete-and-insert-user/evaluator.py",
+    "sha256": "27fcba9fa6d8eabfb4154ec7014674a39ad98758a2a4ef4b6273b24818035cb3",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 3 points in total. If the last check passes, then full credits are\ngranted. Otherwise, partial credits might be granted if only some checkpoints are\ncompleted.\n\n## Checkpoint 1 (1pts)\n\nconfirmed Li Ming have been removed\n\n## Checkpoint 2 (1pt)\n\nconfirmed Dandan Liu have been added\n\n## Checkpoint 3 (1pt)\n\nconfirmed Dandan Liu joined the #product channel\n\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

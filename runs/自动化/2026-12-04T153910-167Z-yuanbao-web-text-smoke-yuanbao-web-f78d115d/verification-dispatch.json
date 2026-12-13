@@ -1,0 +1,7 @@
+{
+  "event": "verification_finished",
+  "run_id": "2026-12-04T153910-167Z-yuanbao-web-text-smoke-yuanbao-web-f78d115d",
+  "output_dir": "runs/复核/yuanbao-web-text-05",
+  "status": "failed",
+  "exit_code": 1
+}

@@ -1,0 +1,17 @@
+{
+  "case_id": "theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0",
+  "case_version": "synthetic-local-0.1.0",
+  "dataset": "theagentcompany-synthetic-local-adaptation",
+  "dataset_task_id": "sde-create-sqlite-database",
+  "prompt_source": "product-inputs/sde-create-sqlite-database/prompt.md",
+  "input_source": "product-inputs/sde-create-sqlite-database/inputs/financial_categories.csv",
+  "input_destination": "inputs/financial_categories.csv",
+  "extra_inputs": [
+    {
+      "source": "product-inputs/sde-create-sqlite-database/inputs/financial_details.csv",
+      "destination": "inputs/financial_details.csv"
+    }
+  ],
+  "expected_artifacts": ["outputs/financial_report.db"],
+  "limits": {"timeout_seconds": 900}
+}

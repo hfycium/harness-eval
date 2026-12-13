@@ -5,6 +5,7 @@
   "workspace_root_env": "HARNESS_EVAL_WORKBUDDY_ROOT",
   "trigger_source": "manual",
   "coordinated_expiry": false,
+  "session_evidence": true,
   "timeout_seconds": 900,
   "poll_interval_seconds": 2
 }

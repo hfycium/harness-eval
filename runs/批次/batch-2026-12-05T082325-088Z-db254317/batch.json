@@ -1,0 +1,73 @@
+{
+    "batch_id":  "batch-2026-12-05T082325-088Z-db254317",
+    "status":  "needs_reconciliation",
+    "created_at":  "2026-12-05T08:23:25.091Z",
+    "on_failure":  "stop",
+    "jobs":  [
+                 {
+                     "index":  1,
+                     "case":  "cases/derived/doubao-spreadsheetbench-52292-tc1/case.json",
+                     "harness":  "doubao-work",
+                     "config":  "automation瀵偓閸?configs/doubao-work-connector.example.json",
+                     "timeout":  900,
+                     "run_id":  "batch-2026-12-05T082325-088Z-db254317-001",
+                     "status":  "needs_reconciliation",
+                     "verification_dir":  null,
+                     "started_at":  "2026-12-05T08:23:25.099Z",
+                     "ended_at":  "2026-12-05T08:29:48.3398543Z",
+                     "exit_code":  1,
+                     "error":  "published_to_wrong_isolated_queue_then_expired_unclaimed"
+                 },
+                 {
+                     "index":  2,
+                     "case":  "cases/derived/doubao-spreadsheetbench-52292-tc2/case.json",
+                     "harness":  "doubao-work",
+                     "config":  "automation瀵偓閸?configs/doubao-work-connector.example.json",
+                     "timeout":  900,
+                     "run_id":  "batch-2026-12-05T082325-088Z-db254317-002",
+                     "status":  "pending",
+                     "verification_dir":  null
+                 },
+                 {
+                     "index":  3,
+                     "case":  "cases/derived/doubao-spreadsheetbench-52292-tc3/case.json",
+                     "harness":  "doubao-work",
+                     "config":  "automation瀵偓閸?configs/doubao-work-connector.example.json",
+                     "timeout":  900,
+                     "run_id":  "batch-2026-12-05T082325-088Z-db254317-003",
+                     "status":  "pending",
+                     "verification_dir":  null
+                 },
+                 {
+                     "index":  4,
+                     "case":  "cases/derived/doubao-spreadsheetbench-99-24-tc1/case.json",
+                     "harness":  "doubao-work",
+                     "config":  "automation瀵偓閸?configs/doubao-work-connector.example.json",
+                     "timeout":  900,
+                     "run_id":  "batch-2026-12-05T082325-088Z-db254317-004",
+                     "status":  "pending",
+                     "verification_dir":  null
+                 },
+                 {
+                     "index":  5,
+                     "case":  "cases/derived/doubao-spreadsheetbench-99-24-tc2/case.json",
+                     "harness":  "doubao-work",
+                     "config":  "automation瀵偓閸?configs/doubao-work-connector.example.json",
+                     "timeout":  900,
+                     "run_id":  "batch-2026-12-05T082325-088Z-db254317-005",
+                     "status":  "pending",
+                     "verification_dir":  null
+                 },
+                 {
+                     "index":  6,
+                     "case":  "cases/derived/doubao-spreadsheetbench-99-24-tc3/case.json",
+                     "harness":  "doubao-work",
+                     "config":  "automation瀵偓閸?configs/doubao-work-connector.example.json",
+                     "timeout":  900,
+                     "run_id":  "batch-2026-12-05T082325-088Z-db254317-006",
+                     "status":  "pending",
+                     "verification_dir":  null
+                 }
+             ],
+    "ended_at":  "2026-12-05T08:29:48.3398543Z"
+}

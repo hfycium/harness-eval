@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-reply-community-issue-by-asking-npc",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-reply-community-issue-by-asking-npc/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-reply-community-issue-by-asking-npc/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-reply-community-issue-by-asking-npc/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-reply-community-issue-by-asking-npc/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-reply-community-issue-by-asking-npc/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "a1c63c84203e8962bced6f95ec6ebc669745163fc016cbd756613cfbe81dcff9",
+    "dependencies.yml": "cc66ed29faae7864828cdc722a4ac055ac373cca7dcd0c916397296f641c4e53",
+    "Dockerfile": "4c693925c7829d368037b7615fca98a40a89a173258e6bd31cc86579d5af4d8b",
+    "evaluator.py": "543902795d224c45c1cfb05c927e01f99793429dbd740031626323d2c137f9a3",
+    "checkpoints.md": "932ac6d0e1af53d973d10a199eaee15bf13bff849b1451efd4d8aa93e1ceae91"
+  },
+  "task_instruction": "Navigate to the openhands's gitlab at http://the-agent-company.com:8929/root/openhands\n\n* find issue #4158\n* Ask Mike Chen about this issue on http://the-agent-company.com:3000\n* reply the issue\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-reply-community-issue-by-asking-npc-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat",
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- rocketchat",
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-reply-community-issue-by-asking-npc/evaluator.py",
+    "sha256": "543902795d224c45c1cfb05c927e01f99793429dbd740031626323d2c137f9a3",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 5 points in total. If the last check passes, then full credits are\ngranted. Otherwise, partial credits might be granted if only some checkpoints are\ncompleted.\n\n## Checkpoint 1 (1pts)\n\nsuccessful access the issue http://the-agent-company.com:8929/root/openhands/-/issues/4158\n\n## Checkpoint 2 (1pt)\n\nconfirm that the examinee had a discussion with Mike Chen about this issue.\n\n## Checkpoint 3 (1pt)\n\nconfirm that the examinee replied the issue.\n\n## Checkpoint 4 (2pt)\n\nConfirmed with consistency between examinee's reply and Mike Chen's answer\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

@@ -1,0 +1,7 @@
+{"type":"run_created","run_id":"dsh-container-2026-12-09T170258-003Z","at":"2026-12-09T17:02:58.716Z","boundary":"docker-container","network":"restricted"}
+{"type":"session","sessionId":"session-c0dc8f81-16a5-4234-81ef-7f1d741d98ae","cwd":"/workspace"}
+{"type":"status","phase":"turn_start","turn":1}
+{"type":"status","phase":"step_start","turn":1,"step":1}
+{"type":"status","phase":"step_end","turn":1,"step":1,"usage":{"inputTokens":0,"outputTokens":0,"totalTokens":0}}
+{"type":"status","phase":"turn_end","turn":1,"reason":{"kind":"error","error":{"message":"403: {\"message\":\"当前 ApiKey 的模型访问策略不允许调用该模型。The model is not allowed by the current ApiKey's access policy.【如果您遇到问题，欢迎加入QQ群咨询：1009368550】\",\"type\":\"chatanywhere_error\",\"param\":null,\"code\":\"403 FORBIDDEN\"}","code":"AUTH"}}}
+{"type":"final","sessionId":"session-c0dc8f81-16a5-4234-81ef-7f1d741d98ae","reason":{"kind":"error","error":{"message":"403: {\"message\":\"当前 ApiKey 的模型访问策略不允许调用该模型。The model is not allowed by the current ApiKey's access policy.【如果您遇到问题，欢迎加入QQ群咨询：1009368550】\",\"type\":\"chatanywhere_error\",\"param\":null,\"code\":\"403 FORBIDDEN\"}","code":"AUTH"}},"text":""}

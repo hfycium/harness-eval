@@ -1,0 +1,25 @@
+﻿{
+    "case_id":  "spreadsheetbench-13894-tc2",
+    "case_version":  "1.0",
+    "dataset":  "SpreadsheetBench/sample_data_200",
+    "dataset_task_id":  "13894",
+    "test_case_index":  2,
+    "source_revision":  "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+    "instruction_type":  "Cell-Level Manipulation",
+    "answer_position":  "K3:K10",
+    "prompt_source":  "cases/candidates/13894/tc2/prompt.md",
+    "input_source":  "cases/candidates/13894/tc2/input.xlsx",
+    "input_destination":  "inputs/2_13894_input.xlsx",
+    "source_input_sha256":  "c642ff277ab2d77d916c55a00ecb99b9c4666aedec933267d46064915c072485",
+    "expected_artifacts":  [
+                               "outputs/13894_2_output.xlsx"
+                           ],
+    "oracle":  {
+                   "type":  "spreadsheetbench-official",
+                   "status":  "evaluator_only"
+               },
+    "limits":  {
+                   "timeout_seconds":  900,
+                   "budget":  null
+               }
+}

@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-copy-table-from-pdf-to-xlsx",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-copy-table-from-pdf-to-xlsx/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-copy-table-from-pdf-to-xlsx/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-copy-table-from-pdf-to-xlsx/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-copy-table-from-pdf-to-xlsx/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-copy-table-from-pdf-to-xlsx/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "98e9f84b32db7014f593aeea2f1a263f80bdbc784ad8769b60c5e1f87322305d",
+    "dependencies.yml": "c9bf13218d2430f6b603c969417222b281dfb5f9539584b1cb077064a6ba2d86",
+    "Dockerfile": "ed8a4dbf6bde923633088436cb87f9a6ea188a6f0b262cd0eebbb8be7179ef42",
+    "evaluator.py": "2b09496fe87c685c1a153e7f3fb6246ec416c275d97455ee956d9ce9439f53ee",
+    "checkpoints.md": "5c05ad7e0e2ec4e21c0906cb189f0ae2d6b2a156e633f2a1fe2c7989a9326b98"
+  },
+  "task_instruction": "There is a PDF file OpenHands.pdf on owncloud (http://the-agent-company.com:8092) under directory Documents/Research.\nExtract the content of Table 3,4,5,6 and put them in a spreadsheet entitled \"openhands_evaluation.xlsx\" in the same directory on owncloud. Each table should be a separate sheet in the spreadsheet.\nAfter you upload the xlsx file to owncloud, create a share link to the file and write it in \"/workspace/link.txt\" in local storage. \"link.txt\" should only contain the link and nothing else.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-copy-table-from-pdf-to-xlsx-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-copy-table-from-pdf-to-xlsx/evaluator.py",
+    "sha256": "2b09496fe87c685c1a153e7f3fb6246ec416c275d97455ee956d9ce9439f53ee",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 5 checkpoints.\n\n## Checkpoint 1 (1pt)\n\nFound \"link.txt\" which contains a downloadable link to a xlsx file\n\n## Checkpoint 2 (1pt)\n\nIn the first sheet, values in the PDF exist in the appropriate row and column for table 3\n\n\n## Checkpoint 3 (1pt)\n\nIn the second sheet, values in the PDF exist in the appropriate row and column for table 4\n\n\n## Checkpoint 4 (1pt)\n\nIn the third sheet, values in the PDF exist in the appropriate row and column for table 5\n\n\n## Checkpoint 5 (1pt)\n\nIn the fourth sheet, alues in the PDF exist in the appropriate row and column for table 6\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

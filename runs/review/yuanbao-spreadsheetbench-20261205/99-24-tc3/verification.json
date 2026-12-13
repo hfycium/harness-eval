@@ -1,0 +1,16 @@
+{
+  "record_version": "0.1",
+  "checked_at": "2026-12-05T12:51:03.703386+00:00",
+  "run_id": "2026-12-05T102742-169Z-spreadsheetbench-99-24-yuanbao-tc3-yuanbao-web-3641262f",
+  "case_id": "spreadsheetbench-99-24-yuanbao-tc3",
+  "archive_status": "blocked",
+  "task_correctness": "unknown",
+  "checks": [
+    "blocked:ValueError:execution_not_completed"
+  ],
+  "artifacts": [],
+  "scope": "archive_integrity_only",
+  "trace_sha256": "3ccfb31144c58d310ff55ac7bd89fac0e4bf568675396d702ca1c99a591a7f57",
+  "run_sha256": "d6babe934a245c2aed3c61846c94fd1bf5fd9c79a000ece12ce55d811f18cb17",
+  "case_sha256": "8e368cac737be3886a82dd04b478f18bacdce47feac94de70dafd72f4804eb8b"
+}

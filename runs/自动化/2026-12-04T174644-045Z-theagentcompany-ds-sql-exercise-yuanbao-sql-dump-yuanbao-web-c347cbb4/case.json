@@ -1,0 +1,22 @@
+{
+  "case_id": "theagentcompany-ds-sql-exercise-yuanbao-sql-dump",
+  "case_version": "0.1-yuanbao-sql-dump-preserved-data",
+  "dataset": "TheAgentCompany adapted",
+  "dataset_task_id": "ds-sql-exercise",
+  "prompt_source": "cases/diagnostics/yuanbao-sql-dump-preserved/prompt.md",
+  "input_source": "cases/diagnostics/yuanbao-sql-dump-preserved/database_dump.txt",
+  "input_destination": "inputs/database_dump.txt",
+  "expected_artifacts": [
+    "task1.txt",
+    "task2.txt",
+    "task3.txt"
+  ],
+  "limits": {
+    "timeout_seconds": 900
+  },
+  "oracle": {
+    "status": "not_integrated",
+    "type": "independent_adaptation"
+  },
+  "notes": "Yuanbao-only format adaptation: SQL dump reconstructed with matching schema and row-content hashes. The three questions and output filenames are unchanged."
+}

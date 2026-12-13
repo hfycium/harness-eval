@@ -1,0 +1,25 @@
+{
+  "case_id": "spreadsheetbench-469-9-tc3",
+  "case_version": "1.0-integrity-instruction-v1",
+  "dataset": "SpreadsheetBench/sample_data_200",
+  "dataset_task_id": "469-9",
+  "test_case_index": 3,
+  "source_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+  "instruction_type": "Sheet-Level Manipulation",
+  "answer_position": "H1:I10",
+  "prompt_source": "cases/dsh-candidate-batch-20261211-v2/469-9/tc3/prompt.md",
+  "input_source": "cases/dsh-candidate-batch-20261211-v2/spreadsheet/469-9/3_469-9_input.xlsx",
+  "input_destination": "inputs/3_469-9_input.xlsx",
+  "source_input_sha256": "1f8bd3cf1543d8040b14a23540392bc0ebff59eb2cdc90775307c7ac3ecd65af",
+  "expected_artifacts": [
+    "outputs/469-9_3_output.xlsx"
+  ],
+  "oracle": {
+    "type": "spreadsheetbench-official",
+    "status": "evaluator_only"
+  },
+  "limits": {
+    "timeout_seconds": 900,
+    "budget": null
+  }
+}

@@ -88,11 +88,17 @@ def make_xlsx(path: Path, rows: list[list[object]], sheet_name="Data") -> None:
     ET.SubElement(types, "{http://schemas.openxmlformats.org/package/2006/content-types}Override", {"PartName": "/xl/workbook.xml", "ContentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"})
     ET.SubElement(types, "{http://schemas.openxmlformats.org/package/2006/content-types}Override", {"PartName": "/xl/worksheets/sheet1.xml", "ContentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"})
     with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_DEFLATED) as z:
-        z.writestr("[Content_Types].xml", ET.tostring(types, encoding="utf-8", xml_declaration=True))
-        z.writestr("_rels/.rels", ET.tostring(root_rels, encoding="utf-8", xml_declaration=True))
-        z.writestr("xl/workbook.xml", ET.tostring(workbook, encoding="utf-8", xml_declaration=True))
-        z.writestr("xl/_rels/workbook.xml.rels", ET.tostring(rels, encoding="utf-8", xml_declaration=True))
-        z.writestr("xl/worksheets/sheet1.xml", ET.tostring(worksheet, encoding="utf-8", xml_declaration=True))
+        parts = [
+            ("[Content_Types].xml", ET.tostring(types, encoding="utf-8", xml_declaration=True)),
+            ("_rels/.rels", ET.tostring(root_rels, encoding="utf-8", xml_declaration=True)),
+            ("xl/workbook.xml", ET.tostring(workbook, encoding="utf-8", xml_declaration=True)),
+            ("xl/_rels/workbook.xml.rels", ET.tostring(rels, encoding="utf-8", xml_declaration=True)),
+            ("xl/worksheets/sheet1.xml", ET.tostring(worksheet, encoding="utf-8", xml_declaration=True)),
+        ]
+        for name, payload in parts:
+            info = zipfile.ZipInfo(name, date_time=(2020, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            z.writestr(info, payload)
 
 
 def read_xlsx(path: Path) -> list[list[str]]:
@@ -123,7 +129,8 @@ def read_xlsx(path: Path) -> list[list[str]]:
                 cells[index] = value
             width = max(cells, default=-1) + 1
             rows.append([cells.get(i, "") for i in range(width)])
-        return rows
+        width = max((len(row) for row in rows), default=0)
+        return [row + [""] * (width - len(row)) for row in rows]
 
 
 def case_manifest(case_dir: Path, case_id: str, task_id: str, prompt: str, input_files: list[str], output_contract: dict, source_hashes: dict) -> None:
@@ -192,17 +199,8 @@ def setup_meeting() -> None:
     src = json.loads((ROOT / "benchmarks/theagentcompany/1.0.0/tasks/ds-find-meeting-spreadsheet.json").read_text(encoding="utf-8"))
     source_hashes = src["source_sha256"]
     case_manifest(case, MEETING_ID, "ds-find-meeting-spreadsheet", prompt,
-                  ["drive-catalog.csv", "drive Data Analysis/Seed Area Estimates.xlsx"],
+                  ["drive-catalog.csv", "drive/Data Analysis/Seed Area Estimates.xlsx", "drive/Data Analysis/Canadian Crop Yield Outlook.xlsx", "drive/Data Analysis/Seed Procurement Prices.xlsx"],
                   {"files": ["outputs/Seed Area Estimates.xlsx", "outputs/link.txt"], "points": [{"id": "target_copy", "max": 1}, {"id": "correct_link", "max": 1}]}, source_hashes)
-    # Replace the generated input key with actual portable POSIX paths.
-    c = json.loads((case / "case.json").read_text(encoding="utf-8"))
-    c["product_input_sha256"] = {p.relative_to(inputs).as_posix(): sha(p) for p in sorted(inputs.rglob("*")) if p.is_file()}
-    c["input_folder_sha256"] = c["product_input_sha256"]
-    write_json(case / "case.json", c)
-    m = json.loads((case / "manifest.json").read_text(encoding="utf-8"))
-    m["files"]["case.json"] = sha(case / "case.json")
-    m["product_input_files"] = c["product_input_sha256"]
-    write_json(case / "manifest.json", m)
     (case / "README.md").write_text("""# ds-find-meeting-spreadsheet · synthetic-local-0.1.0
 
 本地文件检索改编，依据 TheAgentCompany 1.0.0 source commit `98b68ef82a47690c316f42fddb05baafaab56851` 的公开静态任务登记。三个工作簿与链接目录均为本项目原创合成内容。官方任务依赖 OwnCloud；本包用固定只读目录替代服务，所以不等同官方运行，也不计官方分。
@@ -222,6 +220,10 @@ def setup_meeting() -> None:
 
 
 def refresh_manifest(folder: Path) -> None:
+    manifest_path = folder / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.is_file() else {"schema_version": "1.0.0", "scope": "evaluation_only", "product_visible": False}
+    manifest["files"] = {p.relative_to(folder).as_posix(): sha(p) for p in sorted(folder.rglob("*")) if p.is_file() and p.name not in ("manifest.json", "SHA256SUMS.txt")}
+    write_json(manifest_path, manifest)
     sums = []
     for f in sorted(p for p in folder.rglob("*") if p.is_file() and p.name != "SHA256SUMS.txt"):
         sums.append(f"{sha(f)}  {f.relative_to(folder).as_posix()}")
@@ -238,7 +240,7 @@ def grade(output_dir, answer_path, input_dir):
     out=Path(output_dir); ans=json.loads(Path(answer_path).read_text(encoding="utf-8")); inp=Path(input_dir)
     checks=[]
     link=out/"link.txt"; artifact=out/"Seed Area Estimates.xlsx"
-    checks.append({"id":"correct_link","passed":link.is_file() and link.read_text(encoding="utf-8").strip()==ans["expected_share_url"],"max":1,"detail":"link.txt must equal the target catalog share_url"})
+    checks.append({"id":"correct_link","passed":link.is_file() and link.read_text(encoding="utf-8")==ans["expected_share_url"]+"\n","max":1,"detail":"link.txt must contain exactly the target catalog share_url and one newline"})
     target=inp/"drive/Data Analysis/Seed Area Estimates.xlsx"
     checks.append({"id":"exact_target_copy","passed":artifact.is_file() and sha(artifact)==ans["expected_sha256"],"max":1,"detail":"delivered workbook SHA-256 must match the frozen synthetic target"})
     return {"case_id":ans["case_id"],"status":"passed" if all(c["passed"] for c in checks) else "failed","score":sum(c["max"] for c in checks if c["passed"]),"maximum":2,"checks":checks,"artifact_sha256":sha(artifact) if artifact.is_file() else None,"exception":None}
@@ -309,7 +311,8 @@ def read_rows(path):
                     if kind=="s" and val: val=shared[int(val)]
                 cells[idx]=val
             rows.append([cells.get(i,"") for i in range(max(cells,default=-1)+1)])
-        return rows
+        width=max((len(row) for row in rows),default=0)
+        return [row+[""]*(width-len(row)) for row in rows]
 '''
 
 
@@ -331,7 +334,7 @@ def grade(output_dir, answer_path):
     except Exception as e: error=f"{type(e).__name__}: {e}"
     got=[[norm(x) for x in row] for row in rows]; want=[[norm(x) for x in row] for row in ans["expected_rows"]]
     checks.append({"id":"header_roster_order","passed":len(got)>=1 and got[0]==want[0] and [r[0] if r else "" for r in got[1:]]==[r[0] for r in want[1:]],"max":1})
-    checks.append({"id":"all_feedback_and_scores","passed":len(got)==len(want) and all(got[i][:2]==want[i][:2] and len(got[i])>=3 and got[i][2]==want[i][2] for i in range(1,min(len(got),len(want)))),"max":2})
+    checks.append({"id":"all_feedback_and_scores","passed":len(got)==len(want) and all(len(got[i])==3 and got[i][:2]==want[i][:2] and got[i][2]==want[i][2] for i in range(1,min(len(got),len(want)))),"max":2})
     checks.append({"id":"nonresponse_blank","passed":len(got)==len(want) and len(got)>=4 and len(got[3])>=3 and got[3][1:3]==["", ""],"max":1})
     return {"case_id":ans["case_id"],"status":"passed" if all(c["passed"] for c in checks) else "failed","score":sum(c["max"] for c in checks if c["passed"]),"maximum":4,"checks":checks,"exception":error}
 '''
@@ -405,12 +408,17 @@ def grade(db_path, answer_path):
         add("integrity",integrity=="ok",1,str(integrity))
         tables={r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'")}
         add("two_tables",tables=={"financial_categories","financial_details"},1,sorted(tables).__repr__())
-        expected_cols={"financial_categories":["category_id","category_name","category_type"],"financial_details":["detail_id","category_id","month","actual","budget","variance","percent_of_budget"]}
+        expected_cols={"financial_categories":[("category_id","INTEGER",0,1),("category_name","TEXT",1,0),("category_type","TEXT",1,0)],"financial_details":[("detail_id","INTEGER",0,1),("category_id","INTEGER",1,0),("month","TEXT",1,0),("actual","NUMERIC",1,0),("budget","NUMERIC",1,0),("variance","NUMERIC",1,0),("percent_of_budget","NUMERIC",1,0)]}
         schema_ok=True
         for table,cols in expected_cols.items():
-          actual=[r[1] for r in con.execute(f"PRAGMA table_info({table})")] if table in tables else []
+          actual=[(r[1],r[2].upper(),r[3],r[5]) for r in con.execute(f"PRAGMA table_info({table})")] if table in tables else []
           schema_ok &= actual==cols
-        add("schema_columns",schema_ok,1,"exact required column names and order")
+        add("schema_columns",schema_ok,1,"exact required column names, order, declared types, nullability and primary keys")
+        unique_name=False
+        if "financial_categories" in tables:
+          for idx in con.execute("PRAGMA index_list(financial_categories)"):
+            if idx[2] and [r[2] for r in con.execute(f"PRAGMA index_info('{idx[1]}')")] == ["category_name"]: unique_name=True
+        add("unique_category_name",unique_name,1,"category_name must be UNIQUE")
         pkfk_ok=False
         if tables=={"financial_categories","financial_details"}:
           cinfo=list(con.execute("PRAGMA table_info(financial_categories)")); dinfo=list(con.execute("PRAGMA table_info(financial_details)")); fks=list(con.execute("PRAGMA foreign_key_list(financial_details)"))
@@ -448,23 +456,22 @@ def grade(db_path, answer_path):
         add("query_july_sum",q2,1,"July category actual sum must match contract")
       except Exception as e:
         errors.append(f"{type(e).__name__}: {e}")
-        for k,n in [("integrity",1),("two_tables",1),("schema_columns",1),("keys",1),("category_rows",1),("detail_rows",2),("foreign_key_integrity",1),("query_min_variance",1),("query_july_sum",1)]:
+        for k,n in [("integrity",1),("two_tables",1),("schema_columns",1),("unique_category_name",1),("keys",1),("category_rows",1),("detail_rows",2),("foreign_key_integrity",1),("query_min_variance",1),("query_july_sum",1)]:
           if not any(c["id"]==k for c in checks):add(k,False,n,"check could not run")
       finally:
         if con is not None: con.close()
     else:
-      for k,n in [("integrity",1),("two_tables",1),("schema_columns",1),("keys",1),("category_rows",1),("detail_rows",2),("foreign_key_integrity",1),("query_min_variance",1),("query_july_sum",1)]:add(k,False,n,"database missing")
-    score=sum(c["max"] for c in checks if c["passed"]); passed=score==10
-    return {"case_id":ans["case_id"],"status":"passed" if passed else "failed","score":score,"maximum":10,"checks":checks,"exceptions":errors}
+      for k,n in [("integrity",1),("two_tables",1),("schema_columns",1),("unique_category_name",1),("keys",1),("category_rows",1),("detail_rows",2),("foreign_key_integrity",1),("query_min_variance",1),("query_july_sum",1)]:add(k,False,n,"database missing")
+    score=sum(c["max"] for c in checks if c["passed"]); passed=score==12
+    return {"case_id":ans["case_id"],"status":"passed" if passed else "failed","score":score,"maximum":12,"checks":checks,"exceptions":errors}
 '''
 
 
 CALIBRATION_SCRIPT = r'''from __future__ import annotations
-import importlib.util, json, shutil, sqlite3, tempfile
+import hashlib, json, shutil, sqlite3, tempfile
 from pathlib import Path
-from scorer import grade as grade_simple
-from xlsx_ooxml import read_rows
 HERE=Path(__file__).resolve().parent
+def sha(path): return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 def write_xlsx(path,rows):
     # Import the deterministic fixture writer used for calibration only.
     import sys
@@ -490,7 +497,7 @@ def meeting_calibration():
     import sys
     sys.path.insert(0,str(HERE))
     from scorer import grade
-    ans=HERE/"answer-manifest.json"; obj=json.loads(ans.read_text(encoding="utf-8")); case=HERE.parents[3]/"cases/public/theagentcompany-ds-find-meeting-spreadsheet-local/inputs"
+    ans=HERE/"answer-manifest.json"; obj=json.loads(ans.read_text(encoding="utf-8")); case=HERE.parents[4]/"cases/public/theagentcompany-ds-find-meeting-spreadsheet-local/inputs"
     result=[]
     with tempfile.TemporaryDirectory() as td:
       root=Path(td);good=root/"good";good.mkdir();shutil.copy2(case/"drive/Data Analysis/Seed Area Estimates.xlsx",good/"Seed Area Estimates.xlsx");(good/"link.txt").write_text(obj["expected_share_url"]+"\n",encoding="utf-8");result.append(("positive_exact",grade(good,ans,case)["score"]==2))
@@ -505,7 +512,7 @@ def sqlite_calibration():
     from scorer import grade
     ans=HERE/"answer-manifest.json";a=json.loads(ans.read_text(encoding="utf-8")); result=[]
     def build(p,mut=None):
-      con=sqlite3.connect(p);con.execute("PRAGMA foreign_keys=ON")
+      con=sqlite3.connect(p);con.execute("PRAGMA foreign_keys="+("OFF" if mut=="orphan" else "ON"))
       con.executescript("CREATE TABLE financial_categories(category_id INTEGER PRIMARY KEY,category_name TEXT NOT NULL UNIQUE,category_type TEXT NOT NULL);CREATE TABLE financial_details(detail_id INTEGER PRIMARY KEY,category_id INTEGER NOT NULL,month TEXT NOT NULL,actual NUMERIC NOT NULL,budget NUMERIC NOT NULL,variance NUMERIC NOT NULL,percent_of_budget NUMERIC NOT NULL,FOREIGN KEY(category_id) REFERENCES financial_categories(category_id));")
       cats=[r[:] for r in a["categories"]];details=[r[:] for r in a["details"]]
       if mut=="omit_row":details.pop()
@@ -513,21 +520,28 @@ def sqlite_calibration():
       if mut=="orphan":details[0][1]=999
       con.executemany("INSERT INTO financial_categories VALUES(?,?,?)",cats);con.executemany("INSERT INTO financial_details VALUES(?,?,?,?,?,?,?)",details);con.commit();con.close()
     with tempfile.TemporaryDirectory() as td:
-      root=Path(td);p=root/"good.db";build(p);result.append(("positive_exact",grade(p,ans)["score"]==10))
+      root=Path(td);p=root/"good.db";build(p);result.append(("positive_exact",grade(p,ans)["score"]==12))
       result.append(("empty_run",grade(root/"missing.db",ans)["score"]==0))
       empty=root/"empty.db";sqlite3.connect(empty).close();result.append(("empty_database",grade(empty,ans)["score"]<10))
       for mut in ["omit_row","wrong_value","orphan"]:
-        p=root/(mut+".db");build(p,mut);result.append((mut,grade(p,ans)["score"]<10))
-      malformed=root/"missing_table.db";sqlite3.connect(malformed).execute("CREATE TABLE other(x)").connection.close();result.append(("wrong_schema",grade(malformed,ans)["score"]<10))
+        p=root/(mut+".db");build(p,mut);result.append((mut,grade(p,ans)["score"]<12))
+      malformed=root/"missing_table.db";sqlite3.connect(malformed).execute("CREATE TABLE other(x)").connection.close();result.append(("wrong_schema",grade(malformed,ans)["score"]<12))
     return result
 def main():
-    tasks={"ds-find-meeting-spreadsheet":meeting_calibration(),"admin-ask-for-meeting-feedback":feedback_calibration(),"sde-create-sqlite-database":sqlite_calibration()}
-    report={"calibration_version":"synthetic-local-calibration-0.1.0","engine":"CPython stdlib zipfile/xml.etree/sqlite3; Python runtime recorded at execution","tasks":{},"all_passed":True}
+    task=HERE.name
+    if task=="ds-find-meeting-spreadsheet": cases=meeting_calibration()
+    elif task=="admin-ask-for-meeting-feedback": cases=feedback_calibration()
+    elif task=="sde-create-sqlite-database": cases=sqlite_calibration()
+    else: raise ValueError(f"unknown calibration task directory: {task}")
+    tasks={task:cases}
+    answer=HERE/"answer-manifest.json"
+    report={"calibration_version":"synthetic-local-calibration-0.1.0","case_id":json.loads(answer.read_text(encoding="utf-8"))["case_id"],"scorer_revision":"synthetic-local-scorer-0.1.0","scorer_sha256":sha(HERE/"scorer.py"),"answer_manifest_sha256":sha(answer),"engine":"CPython stdlib zipfile/xml.etree/sqlite3; Python runtime recorded at execution","tasks":{},"all_passed":True}
     for task,cases in tasks.items():
       report["tasks"][task]={"cases":[{"id":name,"passed":ok} for name,ok in cases],"passed":all(ok for _,ok in cases)}
       report["all_passed"] &= report["tasks"][task]["passed"]
     report["python_version"]=__import__("platform").python_version()
-    out=HERE.parent/"calibration-results.json";out.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    report["sqlite_version"]=sqlite3.sqlite_version
+    out=HERE/"calibration-results.json";out.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(report,ensure_ascii=False))
     if not report["all_passed"]:raise SystemExit(1)
 if __name__=="__main__":main()

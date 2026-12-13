@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "scope": "evaluation_only",
+  "product_visible": false,
+  "files": {
+    "__pycache__/scorer.cpython-314.pyc": "8e2624a48e9f8be338b6f087899ba5e1a44948bf6151da85dd21dd740aa5df8a",
+    "__pycache__/xlsx_ooxml.cpython-314.pyc": "cba10bd77eb12637928b934ef43a9a432e32e9b7edb45326abb28a4d61f15aa6",
+    "answer-manifest.json": "df24130bc3836d57e1c09edfe56ecf6272a378cfe90c30b7b72e02cb782c8ade",
+    "calibrate.py": "9aa040ef60a5d859f753570f25604bf17c94816c902198b961543dcedf874e71",
+    "calibration-results.json": "91bf0c3311592f6b8ef9684c73bc78fa5dc5dcfbf56b70892a70a82f7cd2918f",
+    "README.md": "7542ceef7f2c58688b6b774622b70ab200af5bdec9bd4cdbd91758eb2084c063",
+    "scorer.py": "3e3967ac4fb03bb959d680a390ddd13232ccf4a0c726aa3794ce3907149f672f",
+    "xlsx_ooxml.py": "0bbca1713ce5f629ddcb98ceaa790bd1579ac599c5123a6170a3065c0ac2d4a1"
+  }
+}

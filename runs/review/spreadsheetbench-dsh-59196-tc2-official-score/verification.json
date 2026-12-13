@@ -1,0 +1,28 @@
+{
+  "record_version": "0.1",
+  "checked_at": "2026-12-05T07:13:07.539207+00:00",
+  "run_id": "2026-12-05T071056-874Z-spreadsheetbench-59196-tc2-dsh-521d2c2a",
+  "case_id": "spreadsheetbench-59196-tc2",
+  "archive_status": "passed",
+  "task_correctness": "passed",
+  "checks": [
+    "run_trace_case_and_artifact_hashes_match"
+  ],
+  "artifacts": [
+    {
+      "path": "outputs/59196_2_output.xlsx",
+      "evidence_path": "artifacts/outputs/59196_2_output.xlsx",
+      "sha256": "3e0a6e27122ea5b028219e0120a3d930a98e3aa9449df10258eb771fac41d3c2",
+      "size_bytes": 6634
+    }
+  ],
+  "scope": "archive_integrity_and_spreadsheetbench_single_case",
+  "trace_sha256": "8bf27b0601f24eb1d0a85d084bd3aa58fb6512eabe2a0e2fec0d3236b7a18886",
+  "run_sha256": "dd397998bc9b903294db713d6fe3cbaa1ea9a7699a3fd79e0d36655b25a94dcd",
+  "case_sha256": "7ba5fd6c5404bf67989b3a30bf10e538c379623ddc9245ee9be391347f5867a8",
+  "spreadsheetbench_check": {
+    "status": "passed",
+    "reason": "official_single_case_comparison",
+    "evaluator_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2"
+  }
+}

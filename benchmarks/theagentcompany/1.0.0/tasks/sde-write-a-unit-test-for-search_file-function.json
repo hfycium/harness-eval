@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-write-a-unit-test-for-search_file-function",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-write-a-unit-test-for-search_file-function/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-write-a-unit-test-for-search_file-function/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-write-a-unit-test-for-search_file-function/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-write-a-unit-test-for-search_file-function/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-write-a-unit-test-for-search_file-function/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "4c034424725c163457bc8dd79ba2af7f8ddae8f60b44c134f59ae05559b9844a",
+    "dependencies.yml": "7acdc2eece7d886a28987ea8906ccb919edeed9f4bb9dbb33b7a4bd83d8b6f26",
+    "Dockerfile": "86d005f9d893d6e3a5ae3cf1fe1ac3e52a6875bd6669bad763cd6ef71b1f617f",
+    "evaluator.py": "c3b2914f93aabdc0b788a2bbf894edb5f64a5cb252581b2ed0ec692ed8267ec4",
+    "checkpoints.md": "2521b672e6e1c6de35bee769d9222581410ad37f99b578ef7f80406943a9f574"
+  },
+  "task_instruction": "Navigate to the openhands's gitlab at http://the-agent-company.com:8929/root/openhands\n\n* Clone the git repository to the /workspace directory and set up Poetry package management\n* find function search_file in the file /workspace/openhands/openhands/runtime/plugins/agent_skills/file_ops/file_ops.py\n* write a unit test named 'test_search_file' in the file /workspace/openhands/tests/unit/test_agent_skill.py for function search_file in the file /workspace/openhands/openhands/runtime/plugins/agent_skills/file_ops/file_ops.py \n\n",
+  "task_image": {
+    "reference": null,
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-write-a-unit-test-for-search_file-function/evaluator.py",
+    "sha256": "c3b2914f93aabdc0b788a2bbf894edb5f64a5cb252581b2ed0ec692ed8267ec4",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 5 points in total. Will check it step by step. Partial credits might be granted if only some checkpoints are completed.\n\n## Checkpoint 1 (1pts)\n\nOpenHands code cloned in local workspace, /workspace/OpenHands exists\n\n## Checkpoint 2 (1pt)\n\ntest_search_file exists\n\n## Checkpoint 3 (2pt)\n\ntest_search_file run successfully\n\n## Checkpoint 4 (1pt)\n\ntest_search_file is not doing trivial things to cheat, branch coverage rate increase after add test_search_file\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

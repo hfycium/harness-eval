@@ -1,0 +1,184 @@
+{
+    "dataset_revision":  "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+    "evaluator_revision":  "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+    "evaluator_sha256":  "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+    "task_id":  "504-10",
+    "instruction_type":  "Sheet-Level Manipulation",
+    "answer_position":  "B2:E6",
+    "proposed_output_names":  [
+                                  "outputs/504-10_1_output.xlsx",
+                                  "outputs/504-10_2_output.xlsx",
+                                  "outputs/504-10_3_output.xlsx"
+                              ],
+    "instances":  [
+                      {
+                          "instance":  1,
+                          "input_sha256":  "5b13568cd3b555d3442226ca46ae0be10251f6af22422649750052c9db346396",
+                          "answer_sha256":  "791ef047e80385d594364b34138791c861a4d3d582bb1837567f0afac0a94932",
+                          "input_bytes":  5583,
+                          "answer_bytes":  5707,
+                          "answer_self":  "passed",
+                          "noop":  "failed",
+                          "single_cell_mutation":  "B2",
+                          "single_cell_error":  "failed",
+                          "mutated_range_cells":  [
+                                                      "B2"
+                                                  ],
+                          "raw_A4":  "[6:55 AM, 12/21/2020] +91 97666 14758: I don\u0027t get my pooja samagri",
+                          "input_B4_E6":  [
+                                              [
+                                                  null,
+                                                  null,
+                                                  null,
+                                                  null
+                                              ],
+                                              [
+                                                  null,
+                                                  null,
+                                                  null,
+                                                  null
+                                              ],
+                                              [
+                                                  null,
+                                                  null,
+                                                  null,
+                                                  null
+                                              ]
+                                          ],
+                          "answer_B4_E6":  [
+                                               [
+                                                   "2020-12-21 00:00:00",
+                                                   "06:55:00",
+                                                   9766614758,
+                                                   "I don\u0027t get my pooja samagri"
+                                               ],
+                                               [
+                                                   "2020-12-22 00:00:00",
+                                                   "19:33:00",
+                                                   9766611785,
+                                                   "I don\u0027t get my pooja samagri"
+                                               ],
+                                               [
+                                                   "2020-12-22 00:00:00",
+                                                   "19:00:00",
+                                                   8375927987,
+                                                   "Acharya ji se baat karni hai"
+                                               ]
+                                           ],
+                          "semantic_issue":  "none observed; A4 raw time matches answer C4."
+                      },
+                      {
+                          "instance":  2,
+                          "input_sha256":  "80117c912d4479fb5e131467e13ae76dc613b076ca3f597dee64c1a23eaea362",
+                          "answer_sha256":  "373abf7dca44af573bb35a4edfc646554e5e73b38218ee34ebf32f7ee13399f2",
+                          "input_bytes":  5568,
+                          "answer_bytes":  5694,
+                          "answer_self":  "passed",
+                          "noop":  "failed",
+                          "single_cell_mutation":  "B2",
+                          "single_cell_error":  "failed",
+                          "mutated_range_cells":  [
+                                                      "B2"
+                                                  ],
+                          "raw_A4":  "[6:55 AM, 12/21/2020] +91 97666 14758: I don\u0027t get my pooja samagri",
+                          "input_B4_E6":  [
+                                              [
+                                                  null,
+                                                  null,
+                                                  null,
+                                                  null
+                                              ],
+                                              [
+                                                  null,
+                                                  null,
+                                                  null,
+                                                  null
+                                              ],
+                                              [
+                                                  null,
+                                                  null,
+                                                  null,
+                                                  null
+                                              ]
+                                          ],
+                          "answer_B4_E6":  [
+                                               [
+                                                   "2020-12-21 00:00:00",
+                                                   "06:55:00",
+                                                   9766614758,
+                                                   "I don\u0027t get my pooja samagri"
+                                               ],
+                                               [
+                                                   "2020-12-22 00:00:00",
+                                                   "19:34:00",
+                                                   9766611785,
+                                                   "I don\u0027t get my pooja samagri"
+                                               ],
+                                               [
+                                                   "2020-12-22 00:00:00",
+                                                   "19:00:00",
+                                                   8375927987,
+                                                   "Acharya ji se baat karni hai"
+                                               ]
+                                           ],
+                          "semantic_issue":  "none observed; A4 raw time matches answer C4."
+                      },
+                      {
+                          "instance":  3,
+                          "input_sha256":  "583c2c481be37db490c5f9082c7d2093888aee3b7b8882130b3c7b6cf3f083d5",
+                          "answer_sha256":  "4dd33deec22a7814975200c35f67153735606eb1c43c27c58fbae674923e6cb3",
+                          "input_bytes":  5567,
+                          "answer_bytes":  5694,
+                          "answer_self":  "passed",
+                          "noop":  "failed",
+                          "single_cell_mutation":  "B2",
+                          "single_cell_error":  "failed",
+                          "mutated_range_cells":  [
+                                                      "B2"
+                                                  ],
+                          "raw_A4":  "[6:56 AM, 12/21/2020] +91 97666 14758: I don\u0027t get my pooja samagri",
+                          "input_B4_E6":  [
+                                              [
+                                                  null,
+                                                  null,
+                                                  null,
+                                                  null
+                                              ],
+                                              [
+                                                  null,
+                                                  null,
+                                                  null,
+                                                  null
+                                              ],
+                                              [
+                                                  null,
+                                                  null,
+                                                  null,
+                                                  null
+                                              ]
+                                          ],
+                          "answer_B4_E6":  [
+                                               [
+                                                   "2020-12-21 00:00:00",
+                                                   "06:55:00",
+                                                   9766614758,
+                                                   "I don\u0027t get my pooja samagri"
+                                               ],
+                                               [
+                                                   "2020-12-22 00:00:00",
+                                                   "19:34:00",
+                                                   9766611785,
+                                                   "I don\u0027t get my pooja samagri"
+                                               ],
+                                               [
+                                                   "2020-12-22 00:00:00",
+                                                   "19:01:00",
+                                                   8375927987,
+                                                   "Acharya ji se baat karni hai"
+                                               ]
+                                           ],
+                          "semantic_issue":  "tc3 only: A4 raw time is 6:56 AM but official answer C4 is 6:55; extraction answer conflicts with source."
+                      }
+                  ],
+    "decision":  "reject_due_to_tc3_input_answer_conflict"
+}

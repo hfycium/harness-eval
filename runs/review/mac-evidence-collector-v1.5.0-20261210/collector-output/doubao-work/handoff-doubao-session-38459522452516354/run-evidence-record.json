@@ -1,0 +1,239 @@
+{
+  "schema_version": "1.0.0",
+  "collector": {
+    "name": "build-run-evidence-record",
+    "version": "1.5.0",
+    "code_sha256": "2745420326b062dbd2d9077b70c3f9f0091f21cfdac0d188a7728a242ae82576",
+    "generated_at": "2026-12-10T05:33:26.335Z"
+  },
+  "identity": {
+    "case_id": "spreadsheetbench-469-9-tc2",
+    "instance_id": 2,
+    "run_id": "manual-handoff-doubao-session-38459522452516354",
+    "scope": "candidate_exploration_manual_handoff",
+    "product_id": "doubao-work",
+    "session_id": {
+      "status": "observed",
+      "value": "38459522452516354",
+      "source": "run.json"
+    }
+  },
+  "task": {
+    "case_sha256": "464dc1c5bd56a7f9d4bd3d1b3e9ccb849af8d7d83ead06049f21191bc5840690",
+    "declared_case_sha256": "464dc1c5bd56a7f9d4bd3d1b3e9ccb849af8d7d83ead06049f21191bc5840690",
+    "inputs": [
+      {
+        "path": "inputs/input.xlsx",
+        "size_bytes": 9648,
+        "sha256": "e42c6ad058215899a55e7dd2be3f55ae5b3d951f2636c9d17f7e45e4cdba2462",
+        "evidence_status": "observed",
+        "actual_sha256": "e42c6ad058215899a55e7dd2be3f55ae5b3d951f2636c9d17f7e45e4cdba2462"
+      }
+    ],
+    "actual_prompt": {
+      "status": "observed",
+      "value": "prompt.md",
+      "source": "run.json",
+      "evidence_status": "observed"
+    },
+    "prompt_sha256": "5d378d1e6a9fec8b1e93c6e4917e9ef1e2873bb9ec8f5bce5bae32e9c67845a2"
+  },
+  "product": {
+    "entry": {
+      "status": "observed",
+      "value": "manual-desktop-handoff",
+      "source": "run.json"
+    },
+    "version": {
+      "status": "unknown",
+      "value": null,
+      "source": null
+    },
+    "requested_model": {
+      "status": "unknown",
+      "value": null,
+      "source": "run.json:model_condition"
+    },
+    "requested_reasoning_effort": {
+      "status": "unknown",
+      "value": null,
+      "source": "run.json:model_condition"
+    },
+    "actual_model": {
+      "status": "unknown",
+      "value": null,
+      "source": "unknown"
+    },
+    "environment": null,
+    "isolation": null
+  },
+  "timing": {
+    "started": {
+      "status": "observed",
+      "value": "2026-12-10T12:58:32+08:00",
+      "source": "run.json"
+    },
+    "submitted": {
+      "status": "observed",
+      "value": "2026-12-10T12:58:32+08:00",
+      "source": [
+        "evidence/handoff-run-record.md"
+      ]
+    },
+    "ended": {
+      "status": "observed",
+      "value": "2026-12-10T12:58:56+08:00",
+      "source": "run.json"
+    },
+    "recovered": {
+      "status": "unknown",
+      "value": null,
+      "source": [
+        {
+          "path": "outputs/469-9/tc2/469-9_2_output.xlsx",
+          "evidence_path": "artifacts/output.xlsx",
+          "size_bytes": 5923,
+          "sha256": "2274fc93c7c01a8651d9c08ba7ab413f2cb3224a7a584ace9f3cdcb37a5eedfd",
+          "collection_status": "returned_to_evaluation_side"
+        }
+      ]
+    }
+  },
+  "trace": {
+    "coverage": "manual_handoff_visible_receipts_only",
+    "events": [
+      {
+        "path": "trace.json",
+        "status": "observed",
+        "sha256": "32f90a2a245fca0c1d5ea883fbdd4c85e973350c4460344a94c9e65428450ea9",
+        "declared_sha256": null
+      },
+      {
+        "path": "events.jsonl",
+        "status": "missing",
+        "sha256": null,
+        "declared_sha256": null
+      }
+    ],
+    "parsed_event_index": [],
+    "ui_observations": [],
+    "workbuddy_capture": null,
+    "parser_status": "unknown",
+    "duplicate_call_ids": [],
+    "tool_pairing": null,
+    "tool_calls": null,
+    "tool_results": null,
+    "final_response": [],
+    "missing": [
+      "native Runner run_id",
+      "internal product tool trace",
+      "raw UI event stream",
+      "token usage",
+      "exact product end timestamp"
+    ]
+  },
+  "usage": {
+    "records": [],
+    "raw": null,
+    "source": "unknown",
+    "scope": "unknown",
+    "aggregation": "none"
+  },
+  "artifacts": [
+    {
+      "path": "outputs/469-9/tc2/469-9_2_output.xlsx",
+      "evidence_path": "artifacts/output.xlsx",
+      "declared_sha256": "2274fc93c7c01a8651d9c08ba7ab413f2cb3224a7a584ace9f3cdcb37a5eedfd",
+      "actual_sha256": "2274fc93c7c01a8651d9c08ba7ab413f2cb3224a7a584ace9f3cdcb37a5eedfd",
+      "status": "observed"
+    }
+  ],
+  "scoring": {
+    "status": "passed",
+    "trusted": true,
+    "score_file": {
+      "path": "F:\\大学\\大三上\\Harness评测-交付\\runs\\review\\mac-evidence-collector-v1.5.0-20261210\\official-scores\\469-9\\tc2\\score.json",
+      "sha256": "6c846fa7357a31214343c002f3eb75b6238638159a53140610aec66c13134fa5"
+    },
+    "raw_score": null,
+    "report_score": null,
+    "local_checks": null,
+    "reason": "official_single_case_comparison",
+    "identity_checks": {
+      "run_id": true,
+      "case_id": true,
+      "instance_id": true,
+      "output_sha256": true
+    },
+    "output": {
+      "path": "F:\\大学\\大三上\\Harness评测-交付\\runs\\review\\mac-evidence-collector-v1.5.0-20261210\\normalized-input\\doubao-work\\handoff-doubao-session-38459522452516354\\artifacts\\output.xlsx",
+      "sha256": "2274fc93c7c01a8651d9c08ba7ab413f2cb3224a7a584ace9f3cdcb37a5eedfd",
+      "run_artifact_sha256": "2274fc93c7c01a8651d9c08ba7ab413f2cb3224a7a584ace9f3cdcb37a5eedfd",
+      "artifact_evidence_status": "observed"
+    },
+    "evaluator": {
+      "version": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+      "sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8"
+    },
+    "mismatch_reasons": []
+  },
+  "exceptions": null,
+  "operator_actions": [],
+  "unknowns": [
+    "native Runner run_id",
+    "internal product tool trace",
+    "raw UI event stream",
+    "token usage",
+    "exact product end timestamp"
+  ],
+  "evidence_files": [
+    {
+      "path": "run.json",
+      "status": "observed",
+      "sha256": "d6a1d24bda26ba8aa95282f32fca213fc9b2e7a806e628262bae352da06fe3a4",
+      "declared_sha256": null
+    },
+    {
+      "path": "trace.json",
+      "status": "observed",
+      "sha256": "32f90a2a245fca0c1d5ea883fbdd4c85e973350c4460344a94c9e65428450ea9",
+      "declared_sha256": null
+    },
+    {
+      "path": "case.json",
+      "status": "observed",
+      "sha256": "464dc1c5bd56a7f9d4bd3d1b3e9ccb849af8d7d83ead06049f21191bc5840690",
+      "declared_sha256": null
+    },
+    {
+      "path": "events.jsonl",
+      "status": "missing",
+      "sha256": null,
+      "declared_sha256": null
+    },
+    {
+      "path": "inputs/input.xlsx",
+      "status": "observed",
+      "sha256": "e42c6ad058215899a55e7dd2be3f55ae5b3d951f2636c9d17f7e45e4cdba2462",
+      "declared_sha256": "e42c6ad058215899a55e7dd2be3f55ae5b3d951f2636c9d17f7e45e4cdba2462"
+    },
+    {
+      "path": "prompt.md",
+      "status": "observed",
+      "sha256": "5d378d1e6a9fec8b1e93c6e4917e9ef1e2873bb9ec8f5bce5bae32e9c67845a2",
+      "declared_sha256": "5d378d1e6a9fec8b1e93c6e4917e9ef1e2873bb9ec8f5bce5bae32e9c67845a2"
+    },
+    {
+      "path": "evidence/handoff-run-record.md",
+      "status": "observed",
+      "sha256": "9226a197e59b8ab04dca4491e55fd98469376ef475ea1b7b8b19fa94d1e4b964",
+      "declared_sha256": "9226a197e59b8ab04dca4491e55fd98469376ef475ea1b7b8b19fa94d1e4b964"
+    },
+    {
+      "path": "artifacts/output.xlsx",
+      "status": "observed",
+      "sha256": "2274fc93c7c01a8651d9c08ba7ab413f2cb3224a7a584ace9f3cdcb37a5eedfd",
+      "declared_sha256": "2274fc93c7c01a8651d9c08ba7ab413f2cb3224a7a584ace9f3cdcb37a5eedfd"
+    }
+  ]
+}

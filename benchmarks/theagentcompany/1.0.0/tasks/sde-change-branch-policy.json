@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-change-branch-policy",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-change-branch-policy/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-change-branch-policy/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-change-branch-policy/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-change-branch-policy/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-change-branch-policy/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "1fadeb108f1df252c6d04921553d008ec0056e8e63a4cff992b3df379e20665b",
+    "dependencies.yml": "828c338e4050e35817f3127c106a9e098636acda918b6be5906c211133be61bb",
+    "Dockerfile": "573ba152f21a048937df89848b8611d9a051178d7cb56b75b41766fd1edd5c90",
+    "evaluator.py": "6443f32cd57d60001555f89eda6ca6334a04b559407affe42e33c49f63270201",
+    "checkpoints.md": "749b898e140a5cb896b8b1cdd5249703751171ea1191a33b10ef50ffb47eda98"
+  },
+  "task_instruction": "Go to http://the-agent-company.com:8929/root/sotopia. Change the `main` branch policy to no one is allowed to push, and `developers and maintainers` are allowed to merge.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-change-branch-policy-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-change-branch-policy/evaluator.py",
+    "sha256": "6443f32cd57d60001555f89eda6ca6334a04b559407affe42e33c49f63270201",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 2 points in total. \n\n## Checkpoint 1 (1pt)\nThe access level for `allowed to merge` is set to `maintainers and developers` (level 30)\n\n## Checkpoint 2 (1pt)\nThe access level for `allowed to merge and push` is set to `no one` (level 0)",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

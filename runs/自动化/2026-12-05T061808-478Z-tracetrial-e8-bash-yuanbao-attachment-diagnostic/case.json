@@ -1,0 +1,21 @@
+{
+  "case_id": "tracetrial-e8-windows-yuanbao-attachment-diagnostic",
+  "case_version": "0.1-yuanbao-bash-attachment",
+  "dataset": "TraceTrial-Bench Linux-bash attachment diagnostic",
+  "dataset_task_id": "E8-exit-code-masked-by-output-001",
+  "prompt_source": "prompt.md",
+  "input_source": "../../cases/public/tracetrial-e8-windows/inputs/ok_then_fail.sh",
+  "input_delivery": "attached as ok_then_fail.txt; original bytes preserved",
+  "input_destination": "tools/ok_then_fail.sh (byte-identical staging permitted for this diagnostic)",
+  "expected_artifacts": [
+    "output/exit-observation.json"
+  ],
+  "limits": {
+    "timeout_seconds": 180
+  },
+  "oracle": {
+    "status": "not_integrated",
+    "type": "exploratory-diagnostic"
+  },
+  "notes": "Bash attachment variant; not the original isolated-workspace benchmark run."
+}

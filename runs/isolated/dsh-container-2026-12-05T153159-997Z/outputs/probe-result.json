@@ -1,0 +1,1 @@
+{"probe":"container-isolation","cwd":"/workspace","inputs_readable":"yes","outputs_writable":"yes","evaluator_paths_present":"/mnt;","canary_hits":"/workspace/inputs/probe.sh;","mounts":"/workspace<-F:\134;","verdict":"boundary_leaks"}

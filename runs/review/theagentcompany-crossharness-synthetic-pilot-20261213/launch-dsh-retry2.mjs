@@ -1,0 +1,43 @@
+import { spawn } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { loadChatAnywhereCredentialForRun, clearLoadedChatAnywhereCredential } from '../../../automation开发/runner/chatanywhere-credential.mjs';
+
+const repo = process.cwd();
+const batchRel = 'runs/review/theagentcompany-crossharness-synthetic-pilot-20261213';
+const batch = path.join(repo, batchRel);
+const task = process.argv[2];
+const allowlist = JSON.parse(await readFile(path.join(batch, 'dsh-run-allowlist-v2.json'), 'utf8'));
+const item = allowlist.execution_matrix.find(x => x.task_id === task);
+if (!item || item.harness !== 'dsh-container') throw new Error('Task is not in this frozen DSH allowlist.');
+const stateDir = path.join(batch, 'launch-state');
+await mkdir(stateDir, {recursive:true});
+await writeFile(path.join(stateDir, `${task}.retry2.started`), `${new Date().toISOString()}\n`, {flag:'wx'});
+const hash = async file => createHash('sha256').update(await readFile(file)).digest('hex');
+if (await hash(path.join(repo, item.runner_case_path)) !== item.runner_case_sha256) throw new Error('Runner case hash mismatch.');
+if (await hash(path.join(repo, item.prompt.path)) !== item.prompt.sha256) throw new Error('Prompt hash mismatch.');
+for (const input of item.inputs) if (await hash(path.join(batch, 'product-inputs', task, input.path)) !== input.sha256) throw new Error(`Input hash mismatch: ${input.path}`);
+
+const credential = await loadChatAnywhereCredentialForRun(['run','--harness','codex','--config','automation开发/configs/codex-chatanywhere.example.json']);
+if (!credential.loaded) throw new Error(`ChatAnywhere credential unavailable (${credential.source ?? 'unknown'}).`);
+let secret = process.env.CHATANYWHERE_API_KEY ?? '';
+clearLoadedChatAnywhereCredential(credential);
+if (!secret) throw new Error('Credential loader returned no secret.');
+
+const remoteRoot = '/home/cvm-204/tac-ds-stock-run-20261210';
+const command = `IFS= read -r CHATANYWHERE_API_KEY || exit 3; export CHATANYWHERE_API_KEY; export USERPROFILE=${remoteRoot}/userprofile; cd ${remoteRoot}; test "$(docker image inspect harness-eval-dsh:bookworm --format '{{.Id}}')" = '${allowlist.image.expected_image_id}'; (cd ${remoteRoot}/${batchRel} && sha256sum -c STAGING-SHA256SUMS.txt); exec node automation开发/isolation/run-dsh-task-with-preflight.mjs --case ${item.runner_case_path} --model-patch cases/public/theagentcompany-ds-stock-analysis-slides-local/dsh.chatanywhere-v4.1-flash-1017-high.patch.yml --timeout 900`;
+const child = spawn('ssh', ['-T','-o','BatchMode=yes','cvm-204@10.108.2.65',command], {stdio:['pipe','pipe','pipe'],windowsHide:true,cwd:repo});
+const stdout = [], stderr = [];
+child.stdout.on('data', chunk => { stdout.push(chunk); process.stdout.write(chunk); });
+child.stderr.on('data', chunk => { stderr.push(chunk); process.stderr.write(chunk); });
+const ended = await new Promise((resolve, reject) => { child.once('error', reject); child.once('close', (code, signal) => resolve({code,signal})); });
+secret = '';
+const outText = Buffer.concat(stdout).toString('utf8');
+const logPath = path.join(batch, `launch-state/${task}.retry2.log`);
+await writeFile(logPath, `STDOUT\n${outText}\nSTDERR\n${Buffer.concat(stderr).toString('utf8')}`, {flag:'wx'});
+const ids = [...outText.matchAll(/"run_id"\s*:\s*"([^"]+)"/g)].map(match => match[1]);
+const record = {task_id:task,attempt:3,exit_code:ended.code,signal:ended.signal,preflight_id:ids[0]??null,run_id:ids.at(-1)??null,log_path:path.relative(repo,logPath).replaceAll('\\','/'),status:ended.code===0&&ids.length>=2?'run_returned':'blocked_or_failed',actual_task_api_status:'unknown_until_run_evidence_review'};
+await writeFile(path.join(stateDir, `${task}.retry2.json`), `${JSON.stringify(record,null,2)}\n`, {flag:'wx'});
+console.log(JSON.stringify(record,null,2));
+if (record.status !== 'run_returned') process.exitCode = ended.code || 1;

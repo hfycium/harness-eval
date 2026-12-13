@@ -24,7 +24,7 @@
 ## Runner 适配器初版
 
 - 已新增 `yuanbao-web` 会话适配器、配置和合成文本 case，Runner 的 `prepare` 路由和预检已验证；真实 Runner 与元宝的端到端运行仍待操作员配合。
-- 本版限单个 TXT 产物；完成及预览由操作员确认，评分使用独立的严格字节比较。[操作步骤](元宝网页适配器操作.md)
+- 单 TXT/XLSX 任务和受控映射的多 TXT 产物由适配器收集；产品能否生成并逐个导出多文件、是否接受 `.db` 附件尚待实测。完成与提交仍包含操作员确认，评分使用独立 scorer。[操作步骤](元宝网页适配器操作.md)
 
 - 运行 `2026-11-24T055137-037Z-yuanbao-web-text-smoke-yuanbao-web-0e03d77a` 完成一次人工辅助 Runner 链路；归档检查和 TXT 严格逐字节比较通过。合成任务不生成 Benchmark 分数。之后新增自动点击唯一 TXT 文件卡片，尚待实测。
 - 运行 `2026-11-24T055344-090Z-yuanbao-web-text-smoke-yuanbao-web-ef9bd01a` 的事件记录显示自动点击文件预览和下载完成，归档检查通过；严格比较失败，输出 31 字节、缺少输入末尾换行。任务完成仍由操作员确认。验证记录见 `runs/复核/yuanbao-web-text-02/verification.json`。

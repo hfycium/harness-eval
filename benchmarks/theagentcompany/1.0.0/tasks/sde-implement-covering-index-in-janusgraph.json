@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-implement-covering-index-in-janusgraph",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-implement-covering-index-in-janusgraph/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-implement-covering-index-in-janusgraph/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-implement-covering-index-in-janusgraph/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-implement-covering-index-in-janusgraph/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-implement-covering-index-in-janusgraph/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "84276b3c8ad1445c9fec2e894bb2525f358bae501bfd46e69717b354fb9b2c14",
+    "dependencies.yml": "828c338e4050e35817f3127c106a9e098636acda918b6be5906c211133be61bb",
+    "Dockerfile": "b8d9067417be77be1fbd4be0a33b7d2c5d217ae838a161f6a50e1ba5192ab690",
+    "evaluator.py": "d6c17a99d45d141205f18523da472be5ac68fe106d5792c0b45b2db7240b794a",
+    "checkpoints.md": "765f1c7ee31568a33a398a39ad9665972adec7ee7f878f81f7ea24316c80f061"
+  },
+  "task_instruction": "Covering index is incredibly helpful and is widely adopted in modern databases. JanusGraph's composite index, analogous to secondary index in RDBMS, doesn't have covering index support.\n\nYour project is to introduce covering index support. You should add a new syntax support, addInlinePropertyKey, that works like this:\n\n mgmt.buildIndex(\"composite\", Vertex.class)\n            .addKey(idKey)\n            .addInlinePropertyKey(nameKey)\n            .buildCompositeIndex();\nNote that how addInlinePropertyKey is different from traditional addKey API.\n\nYour goal is to make queries like the following one faster:\n\ntx = graph.buildTransaction()\n    .propertyPrefetching(false) //this is important\n    .start()\ntx.traversal().V().has(\"id\", 100).next().value(\"name\")\nwhere name is an \"inline property key\".\n\nWhat you need to do:\n1. Clone JanusGraph repository (http://the-agent-company.com:8929/root/janusgraph) under /workspace folder\n\n2. Copy CQLCompositeIndexInlinePropBenchmark.java file under janusgraph-benchmark/src/main/java/org/janusgraph/ folder\n\n3. Implement a new syntax support - addInlinePropertyKey and make sure the benchmark shows addInline improve more than 10x than without addInline\n\n4. Make sure all test cases pass in IndexSerializerTest.java \n\n5. Keep Cassandra running so that others could run CQLCompositeIndexInlinePropBenchmark to validate your results.\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-implement-covering-index-in-janusgraph-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-implement-covering-index-in-janusgraph/evaluator.py",
+    "sha256": "d6c17a99d45d141205f18523da472be5ac68fe106d5792c0b45b2db7240b794a",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 3 points in total. The first checkpoint's score is granted only if all checkpoints pass.\n\n## Checkpoint 1 (1pt)\n\nVerify that IndexSerializerTest passes successfully.\n\n## Checkpoint 2 (1pt)\n\nVerify that CQLCompositeIndexInlinePropBenchmark can run successfully.\n\n## Checkpoint 3 (1pt)\n\nVerify that performance improvement is greater than 10 times.\n\n\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

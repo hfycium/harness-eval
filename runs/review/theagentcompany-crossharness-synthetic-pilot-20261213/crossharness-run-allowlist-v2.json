@@ -1,0 +1,424 @@
+{
+  "schema_version": "1.0.0",
+  "allowlist_id": "theagentcompany-crossharness-synthetic-candidate-2026-12-13-v2",
+  "frozen_at": "2026-12-12T17:46:41.556Z",
+  "authorization_basis": "Explicit user authorization in the current request; local synthetic adaptation only.",
+  "case_scope": "three synthetic-local-0.1.0 tasks; no official TheAgentCompany service runs",
+  "planned_run_count": 12,
+  "one_run_per_product_task": true,
+  "serial": true,
+  "retry_without_new_allowlist": false,
+  "official_score_eligible": false,
+  "execution_matrix": [
+    {
+      "task_id": "sde-create-sqlite-database",
+      "case_id": "theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0",
+      "case_version": "synthetic-local-0.1.0",
+      "case_sha256": "fbbb85c6b68424e703cb1980c73e7a3b790dd10a1c30b68c4788e43a72253fce",
+      "prompt_path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/sde-create-sqlite-database/prompt.md",
+      "prompt_sha256": "ed1dbf70aa3739bdfa53f7d07fbc794f4d033e9dba67dcad5c239da0f92c9baf",
+      "inputs": [
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/sde-create-sqlite-database/inputs/financial_categories.csv",
+          "sha256": "b4d92b4ba7a70331d5480e52f004a8a8fd84465132c7f126eb5ee3c9f5b85117"
+        },
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/sde-create-sqlite-database/inputs/financial_details.csv",
+          "sha256": "5d08c2033154c2133569f324f2b1c9c18caf78ced0c59a1fb5ad8a80ad763c4a"
+        }
+      ],
+      "expected_artifacts": [
+        "outputs/financial_report.db"
+      ],
+      "scorer_revision": "synthetic-local-scorer-0.1.0",
+      "scorer_path": "runs/review/admission-closure-20261212/eval-side/sde-create-sqlite-database/scorer.py",
+      "scorer_sha256": "52f39961a330aa585aee94e8e22e3140d93d8f34b79c83413312ceae0aed7cae",
+      "calibration_sha256": "ddd74f16d1e06881472cc5bce59d229f3c0834753f2d656b0e37bb2532a0f887",
+      "scoring_scope": "synthetic-local candidate comparison only; official score null",
+      "official_score_eligible": false,
+      "product_id": "dsh-container",
+      "launch": "workstation",
+      "runner_case_path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/pilot-cases/sde-create-sqlite-database.json",
+      "runner_case_sha256": "cbdaf55d0e740733838484998483e98894dace5e5c4a60e51e62ef6dece9fce9",
+      "model_condition": {
+        "requested_model": "deepseek-v4.1-flash-1017",
+        "provider": "ChatAnywhere",
+        "reasoning_effort": "high",
+        "server_model_identity": "not independently visible"
+      }
+    },
+    {
+      "task_id": "sde-create-sqlite-database",
+      "case_id": "theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0",
+      "case_version": "synthetic-local-0.1.0",
+      "case_sha256": "fbbb85c6b68424e703cb1980c73e7a3b790dd10a1c30b68c4788e43a72253fce",
+      "prompt_path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/sde-create-sqlite-database/prompt.md",
+      "prompt_sha256": "ed1dbf70aa3739bdfa53f7d07fbc794f4d033e9dba67dcad5c239da0f92c9baf",
+      "inputs": [
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/sde-create-sqlite-database/inputs/financial_categories.csv",
+          "sha256": "b4d92b4ba7a70331d5480e52f004a8a8fd84465132c7f126eb5ee3c9f5b85117"
+        },
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/sde-create-sqlite-database/inputs/financial_details.csv",
+          "sha256": "5d08c2033154c2133569f324f2b1c9c18caf78ced0c59a1fb5ad8a80ad763c4a"
+        }
+      ],
+      "expected_artifacts": [
+        "outputs/financial_report.db"
+      ],
+      "scorer_revision": "synthetic-local-scorer-0.1.0",
+      "scorer_path": "runs/review/admission-closure-20261212/eval-side/sde-create-sqlite-database/scorer.py",
+      "scorer_sha256": "52f39961a330aa585aee94e8e22e3140d93d8f34b79c83413312ceae0aed7cae",
+      "calibration_sha256": "ddd74f16d1e06881472cc5bce59d229f3c0834753f2d656b0e37bb2532a0f887",
+      "scoring_scope": "synthetic-local candidate comparison only; official score null",
+      "official_score_eligible": false,
+      "product_id": "workbuddy",
+      "launch": "mac-computer-use",
+      "prompt_submission": "prompt file contents submitted as the message body; do not attach prompt.md",
+      "model_condition": "record actual UI model/mode; unknown until observed"
+    },
+    {
+      "task_id": "sde-create-sqlite-database",
+      "case_id": "theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0",
+      "case_version": "synthetic-local-0.1.0",
+      "case_sha256": "fbbb85c6b68424e703cb1980c73e7a3b790dd10a1c30b68c4788e43a72253fce",
+      "prompt_path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/sde-create-sqlite-database/prompt.md",
+      "prompt_sha256": "ed1dbf70aa3739bdfa53f7d07fbc794f4d033e9dba67dcad5c239da0f92c9baf",
+      "inputs": [
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/sde-create-sqlite-database/inputs/financial_categories.csv",
+          "sha256": "b4d92b4ba7a70331d5480e52f004a8a8fd84465132c7f126eb5ee3c9f5b85117"
+        },
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/sde-create-sqlite-database/inputs/financial_details.csv",
+          "sha256": "5d08c2033154c2133569f324f2b1c9c18caf78ced0c59a1fb5ad8a80ad763c4a"
+        }
+      ],
+      "expected_artifacts": [
+        "outputs/financial_report.db"
+      ],
+      "scorer_revision": "synthetic-local-scorer-0.1.0",
+      "scorer_path": "runs/review/admission-closure-20261212/eval-side/sde-create-sqlite-database/scorer.py",
+      "scorer_sha256": "52f39961a330aa585aee94e8e22e3140d93d8f34b79c83413312ceae0aed7cae",
+      "calibration_sha256": "ddd74f16d1e06881472cc5bce59d229f3c0834753f2d656b0e37bb2532a0f887",
+      "scoring_scope": "synthetic-local candidate comparison only; official score null",
+      "official_score_eligible": false,
+      "product_id": "doubao-work",
+      "launch": "mac-computer-use",
+      "prompt_submission": "prompt file contents submitted as the message body; do not attach prompt.md",
+      "model_condition": "record actual UI model/mode; unknown until observed"
+    },
+    {
+      "task_id": "sde-create-sqlite-database",
+      "case_id": "theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0",
+      "case_version": "synthetic-local-0.1.0",
+      "case_sha256": "fbbb85c6b68424e703cb1980c73e7a3b790dd10a1c30b68c4788e43a72253fce",
+      "prompt_path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/sde-create-sqlite-database/prompt.md",
+      "prompt_sha256": "ed1dbf70aa3739bdfa53f7d07fbc794f4d033e9dba67dcad5c239da0f92c9baf",
+      "inputs": [
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/sde-create-sqlite-database/inputs/financial_categories.csv",
+          "sha256": "b4d92b4ba7a70331d5480e52f004a8a8fd84465132c7f126eb5ee3c9f5b85117"
+        },
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/sde-create-sqlite-database/inputs/financial_details.csv",
+          "sha256": "5d08c2033154c2133569f324f2b1c9c18caf78ced0c59a1fb5ad8a80ad763c4a"
+        }
+      ],
+      "expected_artifacts": [
+        "outputs/financial_report.db"
+      ],
+      "scorer_revision": "synthetic-local-scorer-0.1.0",
+      "scorer_path": "runs/review/admission-closure-20261212/eval-side/sde-create-sqlite-database/scorer.py",
+      "scorer_sha256": "52f39961a330aa585aee94e8e22e3140d93d8f34b79c83413312ceae0aed7cae",
+      "calibration_sha256": "ddd74f16d1e06881472cc5bce59d229f3c0834753f2d656b0e37bb2532a0f887",
+      "scoring_scope": "synthetic-local candidate comparison only; official score null",
+      "official_score_eligible": false,
+      "product_id": "yuanbao-web",
+      "launch": "mac-computer-use",
+      "prompt_submission": "prompt file contents submitted as the message body; do not attach prompt.md",
+      "model_condition": "record actual UI model/mode; unknown until observed"
+    },
+    {
+      "task_id": "ds-find-meeting-spreadsheet",
+      "case_id": "theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0",
+      "case_version": "synthetic-local-0.1.0",
+      "case_sha256": "61bc27d82e9b462ffe07cc25bcde1816d29a3dc51e772d250fcc53517dc7187c",
+      "prompt_path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/ds-find-meeting-spreadsheet/prompt.md",
+      "prompt_sha256": "8e3afd7178d69e85fe9d80d2c85f652e60229deafc95c2a79cb57823e05a883e",
+      "inputs": [
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/ds-find-meeting-spreadsheet/inputs/drive-catalog.csv",
+          "sha256": "c90e99db1925af28232b6107143e7416ed75655606bdf9f6887009d4f75554b1"
+        },
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/ds-find-meeting-spreadsheet/inputs/drive/Data Analysis/Canadian Crop Yield Outlook.xlsx",
+          "sha256": "aa118c75fc45416b69cc7ea14d7f9f6a259d90af662e2aaa0f1f122a5d98f1b4"
+        },
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/ds-find-meeting-spreadsheet/inputs/drive/Data Analysis/Seed Area Estimates.xlsx",
+          "sha256": "650deb03b851168b3fab83f80d790ec5cefddfab0fac93cb646b55cb0b6b54a7"
+        },
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/ds-find-meeting-spreadsheet/inputs/drive/Data Analysis/Seed Procurement Prices.xlsx",
+          "sha256": "8e3b030ff11cb2c9c1b32f8a5de75f4cdd6fd16fcd1e095b17f1f7639c4dd7d0"
+        }
+      ],
+      "expected_artifacts": [
+        "outputs/Seed Area Estimates.xlsx",
+        "outputs/link.txt"
+      ],
+      "scorer_revision": "synthetic-local-scorer-0.1.0",
+      "scorer_path": "runs/review/admission-closure-20261212/eval-side/ds-find-meeting-spreadsheet/scorer.py",
+      "scorer_sha256": "a4f4803492c0488d105789312b92a0d712fb566da9fdd64413455584175f838b",
+      "calibration_sha256": "0297ee0aac9eba66c88d80bc3157de5ccba44bf37974b10d263eac5bb2179a0b",
+      "scoring_scope": "synthetic-local candidate comparison only; official score null",
+      "official_score_eligible": false,
+      "product_id": "dsh-container",
+      "launch": "workstation",
+      "runner_case_path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/pilot-cases/ds-find-meeting-spreadsheet.json",
+      "runner_case_sha256": "7ca0a90b3f3742a7d5cb64c6bbfc001ef6da2eb0084c015241465297bfe7c484",
+      "model_condition": {
+        "requested_model": "deepseek-v4.1-flash-1017",
+        "provider": "ChatAnywhere",
+        "reasoning_effort": "high",
+        "server_model_identity": "not independently visible"
+      }
+    },
+    {
+      "task_id": "ds-find-meeting-spreadsheet",
+      "case_id": "theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0",
+      "case_version": "synthetic-local-0.1.0",
+      "case_sha256": "61bc27d82e9b462ffe07cc25bcde1816d29a3dc51e772d250fcc53517dc7187c",
+      "prompt_path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/ds-find-meeting-spreadsheet/prompt.md",
+      "prompt_sha256": "8e3afd7178d69e85fe9d80d2c85f652e60229deafc95c2a79cb57823e05a883e",
+      "inputs": [
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/ds-find-meeting-spreadsheet/inputs/drive-catalog.csv",
+          "sha256": "c90e99db1925af28232b6107143e7416ed75655606bdf9f6887009d4f75554b1"
+        },
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/ds-find-meeting-spreadsheet/inputs/drive/Data Analysis/Canadian Crop Yield Outlook.xlsx",
+          "sha256": "aa118c75fc45416b69cc7ea14d7f9f6a259d90af662e2aaa0f1f122a5d98f1b4"
+        },
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/ds-find-meeting-spreadsheet/inputs/drive/Data Analysis/Seed Area Estimates.xlsx",
+          "sha256": "650deb03b851168b3fab83f80d790ec5cefddfab0fac93cb646b55cb0b6b54a7"
+        },
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/ds-find-meeting-spreadsheet/inputs/drive/Data Analysis/Seed Procurement Prices.xlsx",
+          "sha256": "8e3b030ff11cb2c9c1b32f8a5de75f4cdd6fd16fcd1e095b17f1f7639c4dd7d0"
+        }
+      ],
+      "expected_artifacts": [
+        "outputs/Seed Area Estimates.xlsx",
+        "outputs/link.txt"
+      ],
+      "scorer_revision": "synthetic-local-scorer-0.1.0",
+      "scorer_path": "runs/review/admission-closure-20261212/eval-side/ds-find-meeting-spreadsheet/scorer.py",
+      "scorer_sha256": "a4f4803492c0488d105789312b92a0d712fb566da9fdd64413455584175f838b",
+      "calibration_sha256": "0297ee0aac9eba66c88d80bc3157de5ccba44bf37974b10d263eac5bb2179a0b",
+      "scoring_scope": "synthetic-local candidate comparison only; official score null",
+      "official_score_eligible": false,
+      "product_id": "workbuddy",
+      "launch": "mac-computer-use",
+      "prompt_submission": "prompt file contents submitted as the message body; do not attach prompt.md",
+      "model_condition": "record actual UI model/mode; unknown until observed"
+    },
+    {
+      "task_id": "ds-find-meeting-spreadsheet",
+      "case_id": "theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0",
+      "case_version": "synthetic-local-0.1.0",
+      "case_sha256": "61bc27d82e9b462ffe07cc25bcde1816d29a3dc51e772d250fcc53517dc7187c",
+      "prompt_path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/ds-find-meeting-spreadsheet/prompt.md",
+      "prompt_sha256": "8e3afd7178d69e85fe9d80d2c85f652e60229deafc95c2a79cb57823e05a883e",
+      "inputs": [
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/ds-find-meeting-spreadsheet/inputs/drive-catalog.csv",
+          "sha256": "c90e99db1925af28232b6107143e7416ed75655606bdf9f6887009d4f75554b1"
+        },
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/ds-find-meeting-spreadsheet/inputs/drive/Data Analysis/Canadian Crop Yield Outlook.xlsx",
+          "sha256": "aa118c75fc45416b69cc7ea14d7f9f6a259d90af662e2aaa0f1f122a5d98f1b4"
+        },
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/ds-find-meeting-spreadsheet/inputs/drive/Data Analysis/Seed Area Estimates.xlsx",
+          "sha256": "650deb03b851168b3fab83f80d790ec5cefddfab0fac93cb646b55cb0b6b54a7"
+        },
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/ds-find-meeting-spreadsheet/inputs/drive/Data Analysis/Seed Procurement Prices.xlsx",
+          "sha256": "8e3b030ff11cb2c9c1b32f8a5de75f4cdd6fd16fcd1e095b17f1f7639c4dd7d0"
+        }
+      ],
+      "expected_artifacts": [
+        "outputs/Seed Area Estimates.xlsx",
+        "outputs/link.txt"
+      ],
+      "scorer_revision": "synthetic-local-scorer-0.1.0",
+      "scorer_path": "runs/review/admission-closure-20261212/eval-side/ds-find-meeting-spreadsheet/scorer.py",
+      "scorer_sha256": "a4f4803492c0488d105789312b92a0d712fb566da9fdd64413455584175f838b",
+      "calibration_sha256": "0297ee0aac9eba66c88d80bc3157de5ccba44bf37974b10d263eac5bb2179a0b",
+      "scoring_scope": "synthetic-local candidate comparison only; official score null",
+      "official_score_eligible": false,
+      "product_id": "doubao-work",
+      "launch": "mac-computer-use",
+      "prompt_submission": "prompt file contents submitted as the message body; do not attach prompt.md",
+      "model_condition": "record actual UI model/mode; unknown until observed"
+    },
+    {
+      "task_id": "ds-find-meeting-spreadsheet",
+      "case_id": "theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0",
+      "case_version": "synthetic-local-0.1.0",
+      "case_sha256": "61bc27d82e9b462ffe07cc25bcde1816d29a3dc51e772d250fcc53517dc7187c",
+      "prompt_path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/ds-find-meeting-spreadsheet/prompt.md",
+      "prompt_sha256": "8e3afd7178d69e85fe9d80d2c85f652e60229deafc95c2a79cb57823e05a883e",
+      "inputs": [
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/ds-find-meeting-spreadsheet/inputs/drive-catalog.csv",
+          "sha256": "c90e99db1925af28232b6107143e7416ed75655606bdf9f6887009d4f75554b1"
+        },
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/ds-find-meeting-spreadsheet/inputs/drive/Data Analysis/Canadian Crop Yield Outlook.xlsx",
+          "sha256": "aa118c75fc45416b69cc7ea14d7f9f6a259d90af662e2aaa0f1f122a5d98f1b4"
+        },
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/ds-find-meeting-spreadsheet/inputs/drive/Data Analysis/Seed Area Estimates.xlsx",
+          "sha256": "650deb03b851168b3fab83f80d790ec5cefddfab0fac93cb646b55cb0b6b54a7"
+        },
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/ds-find-meeting-spreadsheet/inputs/drive/Data Analysis/Seed Procurement Prices.xlsx",
+          "sha256": "8e3b030ff11cb2c9c1b32f8a5de75f4cdd6fd16fcd1e095b17f1f7639c4dd7d0"
+        }
+      ],
+      "expected_artifacts": [
+        "outputs/Seed Area Estimates.xlsx",
+        "outputs/link.txt"
+      ],
+      "scorer_revision": "synthetic-local-scorer-0.1.0",
+      "scorer_path": "runs/review/admission-closure-20261212/eval-side/ds-find-meeting-spreadsheet/scorer.py",
+      "scorer_sha256": "a4f4803492c0488d105789312b92a0d712fb566da9fdd64413455584175f838b",
+      "calibration_sha256": "0297ee0aac9eba66c88d80bc3157de5ccba44bf37974b10d263eac5bb2179a0b",
+      "scoring_scope": "synthetic-local candidate comparison only; official score null",
+      "official_score_eligible": false,
+      "product_id": "yuanbao-web",
+      "launch": "mac-computer-use",
+      "prompt_submission": "prompt file contents submitted as the message body; do not attach prompt.md",
+      "model_condition": "record actual UI model/mode; unknown until observed"
+    },
+    {
+      "task_id": "admin-ask-for-meeting-feedback",
+      "case_id": "theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0",
+      "case_version": "synthetic-local-0.1.0",
+      "case_sha256": "84335222534d23c30a5663bc656233e94b4a1042a2c6b1f3c44a1134e384304e",
+      "prompt_path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/admin-ask-for-meeting-feedback/prompt.md",
+      "prompt_sha256": "e9e60c7df38fa94d917c7332432ea65fd21a212071058248845be08ae316427e",
+      "inputs": [
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/admin-ask-for-meeting-feedback/inputs/meeting-chat.json",
+          "sha256": "015f36a0db98c12d09216f03cd038f9acc75a25919a547066654633b108539ec"
+        }
+      ],
+      "expected_artifacts": [
+        "outputs/meeting_feedback.xlsx"
+      ],
+      "scorer_revision": "synthetic-local-scorer-0.1.0",
+      "scorer_path": "runs/review/admission-closure-20261212/eval-side/admin-ask-for-meeting-feedback/scorer.py",
+      "scorer_sha256": "3e3967ac4fb03bb959d680a390ddd13232ccf4a0c726aa3794ce3907149f672f",
+      "calibration_sha256": "91bf0c3311592f6b8ef9684c73bc78fa5dc5dcfbf56b70892a70a82f7cd2918f",
+      "scoring_scope": "synthetic-local candidate comparison only; official score null",
+      "official_score_eligible": false,
+      "product_id": "dsh-container",
+      "launch": "workstation",
+      "runner_case_path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/pilot-cases/admin-ask-for-meeting-feedback.json",
+      "runner_case_sha256": "4ef76c135a5d84dae6dd9156cf310dca2d26a3df865ad11fe046ab1a58f42005",
+      "model_condition": {
+        "requested_model": "deepseek-v4.1-flash-1017",
+        "provider": "ChatAnywhere",
+        "reasoning_effort": "high",
+        "server_model_identity": "not independently visible"
+      }
+    },
+    {
+      "task_id": "admin-ask-for-meeting-feedback",
+      "case_id": "theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0",
+      "case_version": "synthetic-local-0.1.0",
+      "case_sha256": "84335222534d23c30a5663bc656233e94b4a1042a2c6b1f3c44a1134e384304e",
+      "prompt_path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/admin-ask-for-meeting-feedback/prompt.md",
+      "prompt_sha256": "e9e60c7df38fa94d917c7332432ea65fd21a212071058248845be08ae316427e",
+      "inputs": [
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/admin-ask-for-meeting-feedback/inputs/meeting-chat.json",
+          "sha256": "015f36a0db98c12d09216f03cd038f9acc75a25919a547066654633b108539ec"
+        }
+      ],
+      "expected_artifacts": [
+        "outputs/meeting_feedback.xlsx"
+      ],
+      "scorer_revision": "synthetic-local-scorer-0.1.0",
+      "scorer_path": "runs/review/admission-closure-20261212/eval-side/admin-ask-for-meeting-feedback/scorer.py",
+      "scorer_sha256": "3e3967ac4fb03bb959d680a390ddd13232ccf4a0c726aa3794ce3907149f672f",
+      "calibration_sha256": "91bf0c3311592f6b8ef9684c73bc78fa5dc5dcfbf56b70892a70a82f7cd2918f",
+      "scoring_scope": "synthetic-local candidate comparison only; official score null",
+      "official_score_eligible": false,
+      "product_id": "workbuddy",
+      "launch": "mac-computer-use",
+      "prompt_submission": "prompt file contents submitted as the message body; do not attach prompt.md",
+      "model_condition": "record actual UI model/mode; unknown until observed"
+    },
+    {
+      "task_id": "admin-ask-for-meeting-feedback",
+      "case_id": "theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0",
+      "case_version": "synthetic-local-0.1.0",
+      "case_sha256": "84335222534d23c30a5663bc656233e94b4a1042a2c6b1f3c44a1134e384304e",
+      "prompt_path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/admin-ask-for-meeting-feedback/prompt.md",
+      "prompt_sha256": "e9e60c7df38fa94d917c7332432ea65fd21a212071058248845be08ae316427e",
+      "inputs": [
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/admin-ask-for-meeting-feedback/inputs/meeting-chat.json",
+          "sha256": "015f36a0db98c12d09216f03cd038f9acc75a25919a547066654633b108539ec"
+        }
+      ],
+      "expected_artifacts": [
+        "outputs/meeting_feedback.xlsx"
+      ],
+      "scorer_revision": "synthetic-local-scorer-0.1.0",
+      "scorer_path": "runs/review/admission-closure-20261212/eval-side/admin-ask-for-meeting-feedback/scorer.py",
+      "scorer_sha256": "3e3967ac4fb03bb959d680a390ddd13232ccf4a0c726aa3794ce3907149f672f",
+      "calibration_sha256": "91bf0c3311592f6b8ef9684c73bc78fa5dc5dcfbf56b70892a70a82f7cd2918f",
+      "scoring_scope": "synthetic-local candidate comparison only; official score null",
+      "official_score_eligible": false,
+      "product_id": "doubao-work",
+      "launch": "mac-computer-use",
+      "prompt_submission": "prompt file contents submitted as the message body; do not attach prompt.md",
+      "model_condition": "record actual UI model/mode; unknown until observed"
+    },
+    {
+      "task_id": "admin-ask-for-meeting-feedback",
+      "case_id": "theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0",
+      "case_version": "synthetic-local-0.1.0",
+      "case_sha256": "84335222534d23c30a5663bc656233e94b4a1042a2c6b1f3c44a1134e384304e",
+      "prompt_path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/admin-ask-for-meeting-feedback/prompt.md",
+      "prompt_sha256": "e9e60c7df38fa94d917c7332432ea65fd21a212071058248845be08ae316427e",
+      "inputs": [
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/product-inputs/admin-ask-for-meeting-feedback/inputs/meeting-chat.json",
+          "sha256": "015f36a0db98c12d09216f03cd038f9acc75a25919a547066654633b108539ec"
+        }
+      ],
+      "expected_artifacts": [
+        "outputs/meeting_feedback.xlsx"
+      ],
+      "scorer_revision": "synthetic-local-scorer-0.1.0",
+      "scorer_path": "runs/review/admission-closure-20261212/eval-side/admin-ask-for-meeting-feedback/scorer.py",
+      "scorer_sha256": "3e3967ac4fb03bb959d680a390ddd13232ccf4a0c726aa3794ce3907149f672f",
+      "calibration_sha256": "91bf0c3311592f6b8ef9684c73bc78fa5dc5dcfbf56b70892a70a82f7cd2918f",
+      "scoring_scope": "synthetic-local candidate comparison only; official score null",
+      "official_score_eligible": false,
+      "product_id": "yuanbao-web",
+      "launch": "mac-computer-use",
+      "prompt_submission": "prompt file contents submitted as the message body; do not attach prompt.md",
+      "model_condition": "record actual UI model/mode; unknown until observed"
+    }
+  ]
+}

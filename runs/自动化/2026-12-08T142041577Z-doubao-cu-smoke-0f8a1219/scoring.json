@@ -1,0 +1,12 @@
+{
+  "kind": "synthetic_host_exact_match",
+  "score": 1,
+  "passed": true,
+  "expected": "HARNESS_EVAL_DOUBAO_INPUT",
+  "actual": "HARNESS_EVAL_DOUBAO_INPUT",
+  "official_score": null,
+  "official_score_status": "not_run; synthetic smoke only",
+  "supplemental_checks": [],
+  "errors": [],
+  "exceptions": []
+}

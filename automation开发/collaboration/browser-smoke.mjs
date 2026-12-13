@@ -1,0 +1,110 @@
+import assert from 'node:assert/strict';
+import { mkdtempSync, rmSync, mkdirSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { createRequire } from 'node:module';
+import { openCollaborationRepository } from './sqlite-repository.mjs';
+import { createCollaborationHttpService } from './local-service.mjs';
+import { createMcpProtocolHandler } from './mcp-server.mjs';
+
+const require = createRequire(import.meta.url);
+const { chromium } = require('../tools/yuanbao-playwright-probe/node_modules/playwright');
+const edgePath = process.env.EDGE_PATH || 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
+const temp = mkdtempSync(join(tmpdir(), 'harness-collab-browser-'));
+const reviewFixture = join(temp, 'runs', 'review', 'synthetic-batch');
+mkdirSync(reviewFixture, { recursive: true });
+const evaluationItem = { schema_version: '1.0.0', task_id: 'smoke-eval', case_id: 'synthetic-case', case_version: 'v1', product_id: 'codex', instance_id: 'candidate-01', owner: 'Synthetic', current_stage: 'execution', next_action: 'synthetic next action', blocker: null, resolution_attempts: [], evidence_paths: [], source_records: [], package_status: 'prepared', admission_status: 'admitted', run_authorized: false, run_status: 'not_run', artifact_status: 'awaiting', failure_class: null, scorer_calibrated: false, scoring_status: 'not_scored', integrity_status: 'not_verified', attribution_status: 'not_started', review_status: 'pending', dashboard_sync_status: 'pending', acceptance_status: 'not_submitted', report_adjustment_status: 'not_applicable', task_ambiguous: false, score_conflict: false, cheating_confirmed: false, current_effective_run_id: null, attempts: [], requires_user_action: false };
+writeFileSync(join(reviewFixture, 'work-items.json'), JSON.stringify({ batch_id: 'synthetic-browser-batch', work_items: [evaluationItem] }));
+const repository = openCollaborationRepository(join(temp, 'browser.sqlite'));
+const service = await createCollaborationHttpService({ repository, taskDocumentRoot: temp, workItemRoot: temp, port: 0, host: '127.0.0.1' });
+let browser;
+try {
+  browser = await chromium.launch({
+    headless: true,
+    executablePath: edgePath,
+    args: ['--disable-gpu', '--disable-software-rasterizer', '--disable-gpu-compositing', '--disable-gpu-rasterization', '--in-process-gpu']
+  });
+  const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
+  page.on('pageerror', error => console.error('browser pageerror:', error.message));
+  page.on('requestfailed', request => console.error('browser requestfailed:', request.url(), request.failure()?.errorText));
+  page.on('console', message => { if (message.type() === 'error') console.error('browser console:', message.text()); });
+  await page.goto(`${service.origin}/collaboration.html`, { waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => window.HARNESS_COLLAB_API_MODE && !document.querySelector('#new-task')?.disabled, { timeout: 10000 });
+  await page.click('#new-task');
+  await page.locator('#task-title').fill('M2 Browser Smoke');
+  await page.locator('#task-goal').fill('Synthetic task created through the browser UI');
+  await page.locator('#task-owner').fill('Synthetic executor');
+  await page.locator('#task-category').selectOption('personal');
+  await page.locator('#task-deliverables').fill('Synthetic output');
+  await page.locator('#task-criteria').fill('Summary exists');
+  await page.locator('#task-allowed-scope').fill('Only create the stated result file');
+  await page.locator('#task-forbidden-scope').fill('Do not edit source files');
+  await page.locator('#task-form').evaluate(form => form.requestSubmit());
+  await page.waitForFunction(async () => {
+    const response = await fetch('/api/state', { cache: 'no-store' });
+    if (!response.ok) return false;
+    const data = await response.json();
+    return data.snapshot.tasks.some(task => task.title === 'M2 Browser Smoke') && document.querySelector('#task-list').textContent.includes('M2 Browser Smoke');
+  }, { timeout: 10000 });
+  await page.getByRole('button', { name: '标记待执行' }).click();
+  await page.getByRole('button', { name: '绑定已有对话' }).click();
+  await page.locator('#thread-binding-id').fill('browser-smoke-thread-1');
+  await page.locator('#thread-binding-profile').fill('synthetic browser smoke profile');
+  await page.locator('#thread-binding-confirm').check();
+  await page.locator('#thread-binding-form').evaluate(form => form.requestSubmit());
+  await page.waitForFunction(async () => {
+    const response = await fetch('/api/state', { cache: 'no-store' });
+    if (!response.ok) return false;
+    const data = await response.json();
+    return data.snapshot.tasks.some(task => task.executorThread === 'browser-smoke-thread-1') && document.querySelector('#task-detail').textContent.includes('browser-smoke-thread-1');
+  }, { timeout: 10000 });
+  const categories = await page.locator('#status-filter option').allTextContents();
+  for (const category of ['待分配', '执行中', '阻塞', '待验收', '已完成', '退回修改']) assert.ok(categories.includes(category), `missing board category ${category}`);
+  await page.click('#show-todos');
+  await page.waitForFunction(() => document.querySelector('#todo-summary')?.textContent.includes('个人 1') && document.querySelector('#todo-list')?.textContent.includes('synthetic-case'));
+  const todoText = await page.locator('#todo-list').innerText();
+  assert.match(todoText, /个人 · ready/);
+  assert.ok(todoText.includes('synthetic-case') && todoText.includes('synthetic-browser-batch'));
+  await page.getByRole('button', { name: '生成短交接提示词' }).click();
+  await page.waitForFunction(() => document.querySelector('#handoff-prompt')?.value.includes('任务入口: '), { timeout: 10000 });
+  const handoff = await page.locator('#handoff-prompt').inputValue();
+  assert.ok(Buffer.byteLength(handoff, 'utf8') <= 1000);
+  assert.match(handoff, /任务入口: .*task.*\.md/);
+  assert.match(handoff, /结果文件:/);
+  assert.doesNotMatch(handoff, /Synthetic task created through the browser UI/);
+  await page.getByRole('button', { name: '关闭' }).last().click();
+  const primaryActor = { role: 'primary', name: 'browser smoke' };
+  const originalTask = repository.getSnapshot().tasks.find(task => task.title === 'M2 Browser Smoke');
+  const firstAssigned = await repository.assignTask(originalTask.id, 'Synthetic executor', primaryActor, repository.getSnapshot().revision);
+  const firstTaskId = firstAssigned.result.id;
+  await repository.bindExistingThread(firstTaskId, 'browser-smoke-thread-1', 'synthetic browser smoke', primaryActor, repository.getSnapshot().revision);
+  const mcp = createMcpProtocolHandler({ repository, taskDocumentRoot: temp });
+  const call = (taskId, key, id) => mcp({ jsonrpc: '2.0', id, method: 'tools/call', params: { name: 'collab_prepare_native_dispatch', arguments: { taskId, threadId: 'browser-smoke-thread-1', idempotencyKey: key, observedState: 'idle', observedAt: new Date().toISOString() } } });
+  const activeDispatch = await call(firstTaskId, 'browser-smoke-gate-owner', 1);
+  assert.equal(JSON.parse(activeDispatch.result.content[0].text).sendAllowed, true);
+  const created = await repository.createTask({ title: 'Thread gate smoke candidate', goal: 'Synthetic blocked task detail.', owner: 'Synthetic executor', inputs: [], outputs: [], deliverables: [], acceptanceCriteria: [], dependencies: [] }, primaryActor, repository.getSnapshot().revision);
+  const ready = await repository.transition(created.result.id, 'ready', primaryActor, created.snapshot.revision);
+  const assigned = await repository.assignTask(created.result.id, 'Synthetic executor', primaryActor, ready.snapshot.revision);
+  await repository.bindExistingThread(created.result.id, 'browser-smoke-thread-1', 'synthetic browser smoke', primaryActor, assigned.snapshot.revision);
+  const denied = await call(created.result.id, 'browser-smoke-gate-candidate', 2);
+  assert.equal(denied.result.isError, true);
+  assert.equal(repository.getTask(created.result.id).status, 'blocked');
+  assert.match(repository.getTask(created.result.id).blockedReason, new RegExp(firstTaskId));
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => !document.querySelector('#new-task')?.disabled, { timeout: 10000 });
+  await page.getByRole('button', { name: /Thread gate smoke candidate/ }).click();
+  const blockedDetail = await page.locator('#task-detail').innerText();
+  assert.match(blockedDetail, /阻塞原因/);
+  assert.ok(blockedDetail.includes(firstTaskId));
+  const snapshot = repository.getSnapshot();
+  assert.equal(snapshot.tasks[0].title, 'M2 Browser Smoke');
+  assert.equal(snapshot.tasks[0].todoCategory, 'personal');
+  assert.equal(snapshot.tasks[0].executorThread, 'browser-smoke-thread-1');
+  assert.equal(repository.getThreadBinding(snapshot.tasks[0].id).state, 'verified');
+  console.log(JSON.stringify({ status: 'browser-smoke-passed', browser: 'Microsoft Edge headless', viewport: '1365x900', storage: 'SQLite API', revision: snapshot.revision, task: snapshot.tasks[0].title, binding: repository.getThreadBinding(snapshot.tasks[0].id).state, threadGateReasonRendered: true }));
+} finally {
+  if (browser) await browser.close();
+  await service.close();
+  repository.close();
+  rmSync(temp, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+}

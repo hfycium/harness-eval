@@ -1,0 +1,17 @@
+{
+  "task_id": "115-31",
+  "instance": "tc3",
+  "official_comparison": "failed",
+  "compared_cell_count": 2,
+  "mismatch_count": 1,
+  "mismatches": [
+    {
+      "sheet": "S",
+      "cell": "B1",
+      "expected": "code",
+      "actual": "Names",
+      "expected_type": "str",
+      "actual_type": "str"
+    }
+  ]
+}

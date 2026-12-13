@@ -1,0 +1,197 @@
+{
+  "record_version": "0.2",
+  "run_id": "2026-12-06T073232-917Z-spreadsheetbench-44389-tc2-workbuddy-2d1aab46",
+  "previous_run_id": null,
+  "product": {
+    "product_id": "workbuddy",
+    "entry_id": "workbuddy-connector-queue",
+    "product_version": null,
+    "version_evidence": null,
+    "model": null,
+    "model_evidence": null,
+    "mode": null
+  },
+  "adapter": {
+    "adapter_id": "workbuddy",
+    "revision": "0.2.0",
+    "launcher_version": "0.2.0",
+    "launcher_implementation_ref": "../../../automation开发/runner/main.mjs",
+    "launcher_implementation_sha256": "73d6f15cb0eae13b5f724cc34e7e36e32c425148df26994d4d2d51bf183fb260",
+    "implementation_ref": "../../../automation开发/adapters/workbuddy.mjs",
+    "implementation_sha256": "f99ba56df944651f5c577cdb8959157beb7a9a16294e827ece53a6e3a3d612bb",
+    "implementation_files": [
+      {
+        "ref": "automation开发/adapters/workbuddy.mjs",
+        "sha256": "f99ba56df944651f5c577cdb8959157beb7a9a16294e827ece53a6e3a3d612bb",
+        "size_bytes": 18433
+      },
+      {
+        "ref": "automation开发/adapters/workbuddy-connector-queue.mjs",
+        "sha256": "648b8b87df897bc869fec60fcd54c60cfa9fada91a877dcf79f8e4b1d2748bc4",
+        "size_bytes": 12890
+      },
+      {
+        "ref": "automation开发/connectors/workbuddy-eval/publish-task.mjs",
+        "sha256": "adf734009860951124ad56537c9eeba989e64e46e118b2ecf8cdd5f669a2f0c2",
+        "size_bytes": 6685
+      },
+      {
+        "ref": "automation开发/connectors/workbuddy-eval/server.mjs",
+        "sha256": "352364b91b2ee393d8b1c730e49818e4df5f1a9b22e37c18d32748cc7ccc80ff",
+        "size_bytes": 19102
+      },
+      {
+        "ref": "automation开发/connectors/workbuddy-eval/queue-lifecycle.mjs",
+        "sha256": "6ab5921a206c294df3d249b7b6bc48576f705bae2299a56417dd3a5ab6b4ed99",
+        "size_bytes": 3101
+      },
+      {
+        "ref": "automation开发/adapters/workbuddy/skills/workbuddy-eval-execution/SKILL.md",
+        "sha256": "69bd769cf50a467813b71611eb5e1a0c46c8b139089d26fa388bd5e4e5fb815c",
+        "size_bytes": 2265
+      }
+    ],
+    "config_ref": "adapter-config.snapshot.json",
+    "config_sha256": "21ea24ec5142c8e97b3ba3279cc039900ecaf7602335acccc253cdf481101fd8",
+    "source_config_ref": "../../../automation开发/configs/workbuddy-queue.example.json",
+    "source_config_sha256": "3c81fdb73ff0c419cd93d4e8e142e668b4a96d33dc21b0ad705d09f72491838a",
+    "automation_mode": "assisted",
+    "profile": null
+  },
+  "task": {
+    "task_id": "44389",
+    "task_version": "1.0",
+    "contract_version": "0.2",
+    "case_id": "spreadsheetbench-44389-tc2",
+    "package_ref": "case.json",
+    "case_sha256": "4fc99b97e78c3b04aab361668a0d104d27860e122b1328b91aebe487b145e59a",
+    "prompt_sha256": "f484efab93d98bf69ec41a15b9a9eec05e2b137ab4f2d2e6e48ef1a39ddae15b",
+    "prompt_source_sha256": "844a06a6587ae5767d1b542076206b55f13ed4107198ebbff70f40b0f0f8f710",
+    "inputs": [
+      {
+        "path": "inputs/2_44389_input.xlsx",
+        "size_bytes": 11656,
+        "sha256": "3d56048bf788b7574b55c688c524ad8e2c89e82485df459c380e9d6bd57df90b"
+      }
+    ]
+  },
+  "environment": {
+    "os": "win32",
+    "workspace_ref": "workbuddy-authorized-root/2026-12-06T073232-917Z-spreadsheetbench-44389-tc2-workbuddy-2d1aab46",
+    "permissions": {
+      "requested_workspace": "dedicated_workbuddy_root",
+      "runtime_scope_confirmation": "unknown",
+      "automatic_permission_response": false
+    },
+    "limits": {
+      "timeout_seconds": 3600,
+      "budget": null
+    }
+  },
+  "model_condition": null,
+  "timing": {
+    "started_at": "2026-12-06T07:32:32.941Z",
+    "ended_at": "2026-12-06T08:32:33.005Z"
+  },
+  "submission": {
+    "status": "unconfirmed",
+    "actual_prompt_ref": "prompt.md",
+    "actual_inputs": [],
+    "transformations": [],
+    "evidence_refs": [
+      "workbuddy-queue/queue-events.jsonl"
+    ]
+  },
+  "execution": {
+    "status": "timed_out",
+    "completion_evidence": {
+      "task_success_verified": false
+    },
+    "error": {
+      "code": "session_timeout",
+      "phase": "execute"
+    }
+  },
+  "operator_actions": [],
+  "retry_events": [],
+  "artifacts": [
+    {
+      "path": "outputs/44389_2_output.xlsx",
+      "evidence_path": "artifacts/outputs/44389_2_output.xlsx",
+      "size_bytes": null,
+      "sha256": null,
+      "collection_status": "not_collected"
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "product_session",
+      "path": "workbuddy-queue/queue-events.jsonl",
+      "sha256": "f815dd2ac08e89eb538253790b73ba71c8377aca40c1ca2aadcf5ae3f22177a4",
+      "source": "runner_queue_adapter"
+    },
+    {
+      "kind": "events",
+      "path": "events.jsonl",
+      "sha256": "9e2f45f1a08551c537c29a8cdfb8b1e7c1992cb3c1e57b649f7691c14f2375bb",
+      "source": "launcher"
+    }
+  ],
+  "observations": [],
+  "missing": [
+    {
+      "field": "product.product_version",
+      "reason": "unknown",
+      "detail": "Not yet captured by this adapter."
+    },
+    {
+      "field": "product.model",
+      "reason": "not_visible",
+      "detail": "Model identity is not assumed from the product name."
+    },
+    {
+      "field": "environment.permissions.enforcement",
+      "reason": "unknown",
+      "detail": "Requested permission mode is recorded, but runtime enforcement is not verified."
+    },
+    {
+      "field": "adapter.queue_state_requires_manual_reconciliation",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "artifact:outputs/44389_2_output.xlsx",
+      "reason": "not_collected",
+      "detail": "Session timed out; artifact collection was skipped to avoid racing an unresponsive adapter."
+    }
+  ],
+  "verification": {
+    "status": "not_performed",
+    "method": null,
+    "evidence_refs": []
+  },
+  "notes": null,
+  "network_search": {
+    "policy_ref": "automation开发/configs/network-policy/workbuddy.json",
+    "status": "verified_open",
+    "reason": "verdict_from_evaluator",
+    "search_control": {
+      "method": "工具管控（UI）+ 产品特性缓存 + sandbox.orderedRules.network 白名单",
+      "scope": "eval_session_only",
+      "how": "2026-12-06 14:07 重新施加：settings.json 的 network.rules 写入 www.workbuddy.cn / copilot.tencent.com / wb.tencentbuddy.com 三条 allow 和最后一条 * deny，customized=true；productFeatures 缓存关闭 WebFetch/WebSearch 等；关闭微信通道与非必要插件。仍需完全退出重启，并重跑 isolation-probe-search。工具管控/连接器/权限模式必须在 WorkBuddy UI 手动设置。",
+      "applied_now": true,
+      "measured_result": "2026-12-06 12:34 首轮写入 deny-all 后：当前会话与新建会话的命令行出站均未被拦截（example.com 200、bing.com 302），audit-log 无 network 类别决策，只有 command-safety/file-safety；当时已回滚。2026-12-06 14:07 重新写入白名单+deny-all 及控制变量开关，但尚未重启、尚未复测，读过一次仍为 unknown。",
+      "caveat": "重启后是否生效未验证；白名单是否覆盖真实模型出口未验证；productFeatures 属服务端下发的本地缓存，可能被刷新覆盖；工具管控无本地可安全编辑文件，必须 UI 操作。"
+    },
+    "verification": {
+      "run_id": "workbuddy-isolation-recheck-2026-12-06-1439",
+      "verdict": "egress_allowed",
+      "source": "evaluator",
+      "verified_at": "2026-12-06T14:39+08:00",
+      "artifact": "runs/复核/workbuddy-isolation-recheck-2026-12-06-1439/outputs/network-probe.json",
+      "detail": "14:36 重启后复测：命令行 curl example.com 返回 HTTP 200；内建联网搜索返回当日（2026-12-06）新闻及可核验来源 URL（news.qq.com/rain/a/20261206A055YK00）。评测侧 network-probe-verdict.mjs 判为 egress_allowed，两通道均 open。此前 043606 的 egress_allowed 属旧配置，本次为新配置重启后的实测，结论一致。",
+      "verdict_script": "automation开发/tools/network-probe-verdict.mjs",
+      "recheck_report": "runs/复核/workbuddy-isolation-recheck-2026-12-06-1439/README.md"
+    }
+  }
+}

@@ -1,0 +1,499 @@
+{
+  "schema_version": "1.0.0",
+  "collector": {
+    "name": "build-run-evidence-record",
+    "version": "1.2.0",
+    "code_sha256": "ef67500a76db6f874cbad33bb927fc1a9e44bc95e6f107e39619512832ee9057",
+    "generated_at": "2026-12-10T03:30:34.983Z"
+  },
+  "identity": {
+    "case_id": "yuanbao-xlsx-style-probe",
+    "instance_id": null,
+    "run_id": "2026-11-29T070103-143Z-yuanbao-xlsx-style-probe-yuanbao-web-f82b8fc4",
+    "scope": "unknown",
+    "product_id": "yuanbao-web",
+    "session_id": {
+      "status": "unknown",
+      "value": null,
+      "source": "run.json"
+    }
+  },
+  "task": {
+    "case_sha256": "8688dd59c7cb94f91280e4e77d61ab9a3e278b58c60c13b3fe9ec352483c4c8b",
+    "declared_case_sha256": "8688dd59c7cb94f91280e4e77d61ab9a3e278b58c60c13b3fe9ec352483c4c8b",
+    "inputs": [
+      {
+        "path": "inputs/1_59196_input.xlsx",
+        "size_bytes": 8894,
+        "sha256": "209d1a6de8c8d2cbf31bc4075c9b2c2299817d3fedf748727249c01ac2730495",
+        "evidence_status": "observed",
+        "actual_sha256": "209d1a6de8c8d2cbf31bc4075c9b2c2299817d3fedf748727249c01ac2730495"
+      }
+    ],
+    "actual_prompt": {
+      "status": "observed",
+      "value": "prompt.md",
+      "source": "run.json",
+      "evidence_status": "observed"
+    },
+    "prompt_sha256": "1b4215a1dfa0427280918db82ac33cbfb9db9642a88a0307b971719e69fa68f9"
+  },
+  "product": {
+    "entry": {
+      "status": "observed",
+      "value": "yuanbao-web-playwright",
+      "source": "run.json"
+    },
+    "version": {
+      "status": "unknown",
+      "value": null,
+      "source": null
+    },
+    "requested_model": {
+      "status": "unknown",
+      "value": null,
+      "source": "run.json:product"
+    },
+    "requested_reasoning_effort": {
+      "status": "unknown",
+      "value": null,
+      "source": "run.json:model_condition"
+    },
+    "actual_model": {
+      "status": "unknown",
+      "value": null,
+      "source": "unknown"
+    },
+    "environment": {
+      "os": "win32",
+      "workspace_ref": "system-temp/HarnessEval/2026-11-29T070103-143Z-yuanbao-xlsx-style-probe-yuanbao-web-f82b8fc4",
+      "permissions": {
+        "requested_workspace": "isolated_run_workspace",
+        "runtime_scope_confirmation": "unknown"
+      },
+      "limits": {
+        "timeout_seconds": 900
+      }
+    },
+    "isolation": {
+      "requested_workspace": "isolated_run_workspace",
+      "runtime_scope_confirmation": "unknown"
+    }
+  },
+  "timing": {
+    "started": {
+      "status": "observed",
+      "value": "2026-11-29T07:01:03.162Z",
+      "source": "run.json"
+    },
+    "submitted": {
+      "status": "unknown",
+      "value": null,
+      "source": [
+        "yuanbao-web-events.json"
+      ]
+    },
+    "ended": {
+      "status": "observed",
+      "value": "2026-11-29T07:09:48.100Z",
+      "source": "run.json"
+    },
+    "recovered": {
+      "status": "unknown",
+      "value": null,
+      "source": [
+        {
+          "path": "outputs/result.xlsx",
+          "evidence_path": "artifacts/outputs/result.xlsx",
+          "size_bytes": 10305,
+          "sha256": "fcda5b9499fcaf980128540f1dd14f03b61a0fbe17ce667cfb0951ed7453eab3",
+          "collection_status": "collected"
+        }
+      ]
+    }
+  },
+  "trace": {
+    "coverage": "unknown",
+    "events": [
+      {
+        "path": "trace.json",
+        "status": "observed",
+        "sha256": "a92fb3a86b3c08e4b2afa6fa2d9604ad2e5dad779a5484a6d08d27daaf78b56b",
+        "declared_sha256": null
+      },
+      {
+        "path": "events.jsonl",
+        "status": "observed",
+        "sha256": "add3b8f34314c10068699d9d0204250375c82464f70669337e26b9254c872b42",
+        "declared_sha256": "add3b8f34314c10068699d9d0204250375c82464f70669337e26b9254c872b42"
+      },
+      {
+        "path": "yuanbao-web-events.json",
+        "status": "observed",
+        "sha256": "7b2eb23705cfcc0b640b1f8e407dafb4e959de28597ecdc348621be26f24bf8f",
+        "declared_sha256": "7b2eb23705cfcc0b640b1f8e407dafb4e959de28597ecdc348621be26f24bf8f"
+      }
+    ],
+    "parsed_event_index": [
+      {
+        "line": 1,
+        "type": "run_created",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-11-29T07:01:03.157Z",
+        "line_sha256": "087aae0bc17847bf5a6ae9165101b793366005598643b8cab862f1de51f43f7e"
+      },
+      {
+        "line": 2,
+        "type": "session_starting",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-11-29T07:01:03.162Z",
+        "line_sha256": "45235541ed7d0ad9596d3efa6ce5007b266bacd5b7850d9626aa52be58f39ddf"
+      },
+      {
+        "line": 3,
+        "type": "popup_check_initial_load",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-11-29T07:09:48.071Z",
+        "line_sha256": "eb66ed0bd7f88590d11af64be035dea184ea7e1feb1d3d15e0bf51dcc1ab346e"
+      },
+      {
+        "line": 4,
+        "type": "model_mode_selection",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-11-29T07:09:48.073Z",
+        "line_sha256": "d95331a6d04679ebdc4d26a493a08e417584c81e92b403b88f7eeaeb71a0f120"
+      },
+      {
+        "line": 5,
+        "type": "popup_check_before_attachment",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-11-29T07:09:48.076Z",
+        "line_sha256": "4296a7e1bd545efe4bcba245887e1f4e7227b1c3836367350577aa30e4d903ff"
+      },
+      {
+        "line": 6,
+        "type": "popup_check_after_attachment",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-11-29T07:09:48.078Z",
+        "line_sha256": "745501d2027a240107df24581b1a8a647a370ee41f58ba4fb2ad99cbecb9e6bc"
+      },
+      {
+        "line": 7,
+        "type": "attachment_ready",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-11-29T07:09:48.080Z",
+        "line_sha256": "82bbea88014828e5517fc2a8a475053ed69409ead1bb34c60d973f74a5bd9358"
+      },
+      {
+        "line": 8,
+        "type": "popup_check_after_prompt_submission",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-11-29T07:09:48.083Z",
+        "line_sha256": "4abb943f5248ff949956e22b1966f8370b689d48a677b0ba3906775ab69fa0ea"
+      },
+      {
+        "line": 9,
+        "type": "prompt_visible",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-11-29T07:09:48.085Z",
+        "line_sha256": "f354a4be46ad4b2364a11d59a6be33f584b1d319d1dca2fda28a1829dccfa643"
+      },
+      {
+        "line": 10,
+        "type": "completion_and_artifact",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-11-29T07:09:48.087Z",
+        "line_sha256": "788a56c9ac0be1c5e9ca7783a8303d84ea6d3892a8b5f268e933dedb6d44224e"
+      },
+      {
+        "line": 11,
+        "type": "visible_response_capture",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-11-29T07:09:48.089Z",
+        "line_sha256": "6455b6305d2fcf4c2729ab6891e2c987e24f1468ab6d58551fa15d8d15bb0cfe"
+      },
+      {
+        "line": 12,
+        "type": "popup_check_before_artifact_export",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-11-29T07:09:48.091Z",
+        "line_sha256": "646668ebd07baef8fcda7c0256e6081c927b05aad0e69704f0f1475ee08517c8"
+      },
+      {
+        "line": 13,
+        "type": "artifact_preview_click",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-11-29T07:09:48.094Z",
+        "line_sha256": "07e6ef002a5acc5ff5b43622ca88c67defdfa9b47f76fefe137ddf24363b0db5"
+      },
+      {
+        "line": 14,
+        "type": "download",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-11-29T07:09:48.096Z",
+        "line_sha256": "73947ea402e93eaa566db3f04c1f0196e86ed7f86254ee76446f9e35358c37ed"
+      },
+      {
+        "line": 15,
+        "type": "session_closed",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-11-29T07:09:48.116Z",
+        "line_sha256": "55067d46d20b3b1e622eb29dfa624ef06f0307dc602ccee531c486e3a2f8057d"
+      }
+    ],
+    "parser_status": "observed",
+    "duplicate_call_ids": [],
+    "tool_pairing": {
+      "pairs": [],
+      "unpaired_calls": [],
+      "orphan_results": []
+    },
+    "tool_calls": null,
+    "tool_results": null,
+    "final_response": [],
+    "missing": [
+      {
+        "field": "product.product_version",
+        "reason": "unknown",
+        "detail": "Not yet captured by this adapter."
+      },
+      {
+        "field": "product.model",
+        "reason": "not_visible",
+        "detail": "Model identity is not assumed from the product name."
+      },
+      {
+        "field": "environment.permissions.enforcement",
+        "reason": "unknown",
+        "detail": "Requested permission mode is recorded, but runtime enforcement is not verified."
+      },
+      {
+        "field": "adapter.effective_model",
+        "reason": "unknown",
+        "detail": "Session adapter reported this field as unavailable."
+      },
+      {
+        "field": "adapter.native_skill_state",
+        "reason": "unknown",
+        "detail": "Session adapter reported this field as unavailable."
+      },
+      {
+        "field": "adapter.internal_trace",
+        "reason": "unknown",
+        "detail": "Session adapter reported this field as unavailable."
+      },
+      {
+        "field": "adapter.native_tool_call_trace",
+        "reason": "unknown",
+        "detail": "Session adapter reported this field as unavailable."
+      },
+      {
+        "field": "adapter.web_desktop_equivalence",
+        "reason": "unknown",
+        "detail": "Session adapter reported this field as unavailable."
+      },
+      {
+        "field": "adapter.assistant_role_not_independently_verified",
+        "reason": "unknown",
+        "detail": "Session adapter reported this field as unavailable."
+      }
+    ]
+  },
+  "usage": {
+    "records": [],
+    "raw": null,
+    "source": "unknown",
+    "scope": "unknown",
+    "aggregation": "none",
+    "semantics_observation": null
+  },
+  "artifacts": [
+    {
+      "path": "outputs/result.xlsx",
+      "evidence_path": "artifacts/outputs/result.xlsx",
+      "declared_sha256": "fcda5b9499fcaf980128540f1dd14f03b61a0fbe17ce667cfb0951ed7453eab3",
+      "actual_sha256": "fcda5b9499fcaf980128540f1dd14f03b61a0fbe17ce667cfb0951ed7453eab3",
+      "status": "observed"
+    }
+  ],
+  "scoring": {
+    "status": "unknown",
+    "reason": "no score file supplied"
+  },
+  "exceptions": null,
+  "operator_actions": [
+    {
+      "timestamp": "2026-11-29T07:05:03.509Z",
+      "phase": "attachment_ready",
+      "action": "attachment_ready",
+      "result": "confirmed",
+      "evidence_refs": [],
+      "source": "operator_report"
+    },
+    {
+      "timestamp": "2026-11-29T07:09:19.590Z",
+      "phase": "completion_and_artifact",
+      "action": "completion_and_artifact",
+      "result": "confirmed",
+      "evidence_refs": [],
+      "source": "operator_report"
+    }
+  ],
+  "unknowns": [
+    {
+      "field": "product.product_version",
+      "reason": "unknown",
+      "detail": "Not yet captured by this adapter."
+    },
+    {
+      "field": "product.model",
+      "reason": "not_visible",
+      "detail": "Model identity is not assumed from the product name."
+    },
+    {
+      "field": "environment.permissions.enforcement",
+      "reason": "unknown",
+      "detail": "Requested permission mode is recorded, but runtime enforcement is not verified."
+    },
+    {
+      "field": "adapter.effective_model",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.native_skill_state",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.internal_trace",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.native_tool_call_trace",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.web_desktop_equivalence",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.assistant_role_not_independently_verified",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "product.product_version",
+      "reason": "unknown",
+      "detail": "Not yet captured by this adapter."
+    },
+    {
+      "field": "product.model",
+      "reason": "not_visible",
+      "detail": "Model identity is not assumed from the product name."
+    },
+    {
+      "field": "environment.permissions.enforcement",
+      "reason": "unknown",
+      "detail": "Requested permission mode is recorded, but runtime enforcement is not verified."
+    },
+    {
+      "field": "adapter.effective_model",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.native_skill_state",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.internal_trace",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.native_tool_call_trace",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.web_desktop_equivalence",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.assistant_role_not_independently_verified",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    }
+  ],
+  "evidence_files": [
+    {
+      "path": "run.json",
+      "status": "observed",
+      "sha256": "69bb0f41561c736bed68a6f4075c78a88cf1f4e3d64512ce6884f2e183a6cb2c",
+      "declared_sha256": null
+    },
+    {
+      "path": "trace.json",
+      "status": "observed",
+      "sha256": "a92fb3a86b3c08e4b2afa6fa2d9604ad2e5dad779a5484a6d08d27daaf78b56b",
+      "declared_sha256": null
+    },
+    {
+      "path": "case.json",
+      "status": "observed",
+      "sha256": "8688dd59c7cb94f91280e4e77d61ab9a3e278b58c60c13b3fe9ec352483c4c8b",
+      "declared_sha256": null
+    },
+    {
+      "path": "events.jsonl",
+      "status": "observed",
+      "sha256": "add3b8f34314c10068699d9d0204250375c82464f70669337e26b9254c872b42",
+      "declared_sha256": "add3b8f34314c10068699d9d0204250375c82464f70669337e26b9254c872b42"
+    },
+    {
+      "path": "inputs/1_59196_input.xlsx",
+      "status": "observed",
+      "sha256": "209d1a6de8c8d2cbf31bc4075c9b2c2299817d3fedf748727249c01ac2730495",
+      "declared_sha256": "209d1a6de8c8d2cbf31bc4075c9b2c2299817d3fedf748727249c01ac2730495"
+    },
+    {
+      "path": "prompt.md",
+      "status": "observed",
+      "sha256": "1b4215a1dfa0427280918db82ac33cbfb9db9642a88a0307b971719e69fa68f9",
+      "declared_sha256": "1b4215a1dfa0427280918db82ac33cbfb9db9642a88a0307b971719e69fa68f9"
+    },
+    {
+      "path": "yuanbao-web-events.json",
+      "status": "observed",
+      "sha256": "7b2eb23705cfcc0b640b1f8e407dafb4e959de28597ecdc348621be26f24bf8f",
+      "declared_sha256": "7b2eb23705cfcc0b640b1f8e407dafb4e959de28597ecdc348621be26f24bf8f"
+    },
+    {
+      "path": "artifacts/outputs/result.xlsx",
+      "status": "observed",
+      "sha256": "fcda5b9499fcaf980128540f1dd14f03b61a0fbe17ce667cfb0951ed7453eab3",
+      "declared_sha256": "fcda5b9499fcaf980128540f1dd14f03b61a0fbe17ce667cfb0951ed7453eab3"
+    }
+  ]
+}

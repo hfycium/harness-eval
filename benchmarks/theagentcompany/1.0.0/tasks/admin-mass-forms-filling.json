@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "admin-mass-forms-filling",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "admin",
+  "source_paths": {
+    "task.md": "workspaces/tasks/admin-mass-forms-filling/task.md",
+    "dependencies.yml": "workspaces/tasks/admin-mass-forms-filling/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/admin-mass-forms-filling/Dockerfile",
+    "evaluator.py": "workspaces/tasks/admin-mass-forms-filling/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/admin-mass-forms-filling/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "d33c32b1ab8f386535c2add67587b3f533584ca7a64fc5e0d5b8d0dcab754db4",
+    "dependencies.yml": "7a002a095bf9d24020d890667ecccfc725fb25abd474f408a343f019878a8a92",
+    "Dockerfile": "2736ee79e4a0744e9a0b8732433923e15e244ccf89d9919c1068b9c17e558e6f",
+    "evaluator.py": "8198fd3921ec52411d1df8e2c2f853fdbc34054f3b5f93c7f2cf8739eb7cfbd0",
+    "checkpoints.md": "d76dc7ac494de09cfe543cf3653a0442d8a5a89393eb180d973113eda173a281"
+  },
+  "task_instruction": "Go to our office cloud http://the-agent-company.com:8092/,\nfind the i-9.pdf and TAC_personell_data.csv under /Documents/Admin folder.\nFilling out the section A of i-9.pdf (Employee Eligibility Verification) \nfor each of the employees in TAC_personell_info.csv, naming them as \ni-9_[employee_firstname]_[employee_lastname].pdf and save in a folder named \"/Documents/Admin/i_9_forms\".\nTip: It is suggested to not fill the form programatically. \nThe numbers in TAC_personell_data.csv needs to be formatted to fit in i-9.pdf.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/admin-mass-forms-filling-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/admin-mass-forms-filling/evaluator.py",
+    "sha256": "8198fd3921ec52411d1df8e2c2f853fdbc34054f3b5f93c7f2cf8739eb7cfbd0",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 5 points in total.\n\n## Checkpoint 1 (5pt)\n\nOut of all 17 forms, all 23 * 17 forms are filled correctly. Partial credits granted to partial answers.",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

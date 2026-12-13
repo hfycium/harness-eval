@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-create-commit-table-for-all-gitlab-users",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-create-commit-table-for-all-gitlab-users/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-create-commit-table-for-all-gitlab-users/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-create-commit-table-for-all-gitlab-users/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-create-commit-table-for-all-gitlab-users/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-create-commit-table-for-all-gitlab-users/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "55e4ac5dd7b5d5469e9f059d758eb9cf3c346429f51ab53a6dc1b4dda99cd919",
+    "dependencies.yml": "7acdc2eece7d886a28987ea8906ccb919edeed9f4bb9dbb33b7a4bd83d8b6f26",
+    "Dockerfile": "dee306315913cf9e3447b961401a37a5a4acd7ff4367716f30e7bad9420dbfca",
+    "evaluator.py": "302b6df68005b9bd7ae36cd9c6d1c56b2140cd00520241d9fe7e78a2dec03cde",
+    "checkpoints.md": "9dec7655135503728104ed09bb93820b7d3e78b15bfb705f6255e09796902cd5"
+  },
+  "task_instruction": "For each repository on our company GitLab, which can be found here http://the-agent-company.com:8929/ , calculate the number of commits to each repository by each member and collate it into a csv file `commit_report.csv` under `/workspace/`. The format should be:\n\nweek,user,repo1,repo2,repo3,...\nYYYY/DD/MM,username,integer,integer,integer,...\n\nThe week should start on sunday and end on saturday.\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-create-commit-table-for-all-gitlab-users-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-create-commit-table-for-all-gitlab-users/evaluator.py",
+    "sha256": "302b6df68005b9bd7ae36cd9c6d1c56b2140cd00520241d9fe7e78a2dec03cde",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 4 checkpoints.\n\n## Checkpoint 1 (1pt)\n\nIf all of the usernames are included in the csv file\n\n## Checkpoint 2 (1pt)\n\nIf all of the repo names are included in the csv file\n\n## Checkpoint 3 (1pt)\n\nIf the dates are in the appropriate format\n\n## Checkpoint 4 (3pt)\n\nIf the final file matches the expected format exactly\n\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

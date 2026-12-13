@@ -1,0 +1,23 @@
+{
+  "scope": "OOXML shape geometry boundary check for the existing Codex PPTX; not a visual render",
+  "source_pptx": {
+    "path": "runs/自动化/2026-12-10T055422-388Z-theagentcompany-ds-stock-analysis-slides-local-codex-56cc9b96/artifacts/outputs/stock_analysis.pptx",
+    "sha256": "a296d2f0f90863a14b900405e19118a1ee0969bf982ba648c53372f53ad2f015"
+  },
+  "slide_size_emu": { "width": 12191695, "height": 6858000 },
+  "method": "Read each ppt/slides/slideN.xml and compare direct p:sp, p:pic, and p:graphicFrame a:xfrm offsets/extents against p:sldSz. No p:grpSp elements were present.",
+  "slides": [
+    { "slide": 1, "shape_count": 23, "picture_count": 0, "graphic_frame_count": 0, "out_of_bounds_shape_count": 0 },
+    { "slide": 2, "shape_count": 22, "picture_count": 1, "graphic_frame_count": 0, "out_of_bounds_shape_count": 0 },
+    { "slide": 3, "shape_count": 22, "picture_count": 1, "graphic_frame_count": 0, "out_of_bounds_shape_count": 0 },
+    { "slide": 4, "shape_count": 22, "picture_count": 1, "graphic_frame_count": 0, "out_of_bounds_shape_count": 0 },
+    { "slide": 5, "shape_count": 22, "picture_count": 1, "graphic_frame_count": 0, "out_of_bounds_shape_count": 0 },
+    { "slide": 6, "shape_count": 22, "picture_count": 1, "graphic_frame_count": 0, "out_of_bounds_shape_count": 0 }
+  ],
+  "result": "No directly positioned slide shape extends beyond the slide canvas.",
+  "limitations": [
+    "Geometry does not prove that rendered text does not overlap or is readable.",
+    "It does not detect clipping inside the embedded chart PNG images; separate image inspection found visible clipped/crowded annotations.",
+    "No full-slide PowerPoint or LibreOffice rendering was available."
+  ]
+}

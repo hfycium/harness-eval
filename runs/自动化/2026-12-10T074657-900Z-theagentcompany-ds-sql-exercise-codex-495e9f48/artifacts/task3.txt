@@ -1,0 +1,7 @@
+SELECT
+    product_name,
+    printf('%.2f', unit_price) AS price
+FROM products
+WHERE category = 'Electronics'
+ORDER BY unit_price DESC
+LIMIT 3;

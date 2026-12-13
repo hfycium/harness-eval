@@ -1,0 +1,11 @@
+{
+  "product_id": "doubao-work",
+  "entry_id": "doubao-work-connector-queue",
+  "automation_mode": "assisted",
+  "workspace_root_env": "HARNESS_EVAL_WORKBUDDY_ROOT",
+  "trigger_source": "manual",
+  "temp_workspace": true,
+  "timeout_seconds": 180,
+  "poll_interval_seconds": 2,
+  "notes": "Non-scored isolation preflight. Requires the Doubao desktop app with the eval connector running and a human claim."
+}

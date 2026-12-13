@@ -1,0 +1,6 @@
+{"sequence":1,"timestamp":"2026-12-05T06:15:41.573Z","phase":"prepare","actor":"launcher","event":"run_created","result":"ok","details":{"run_id":"2026-12-05T061541-555Z-spreadsheetbench-59196-tc3-workbuddy-88e1dbc2"}}
+{"sequence":2,"timestamp":"2026-12-05T06:15:41.575Z","phase":"submit","actor":"launcher","event":"session_starting","result":"ok","details":{"profile":null}}
+{"sequence":3,"timestamp":"2026-12-05T06:17:18.041Z","phase":"observe","actor":"launcher","event":"publish","result":"queued","details":{"source":"runner_queue_adapter"}}
+{"sequence":4,"timestamp":"2026-12-05T06:17:18.047Z","phase":"observe","actor":"launcher","event":"claim","result":"claimed","details":{"source":"runner_queue_adapter"}}
+{"sequence":5,"timestamp":"2026-12-05T06:17:18.053Z","phase":"observe","actor":"launcher","event":"result","result":"blocked","details":{"source":"runner_queue_adapter"}}
+{"sequence":6,"timestamp":"2026-12-05T06:17:18.072Z","phase":"close_run","actor":"launcher","event":"session_closed","result":"requires_action","details":{"execution_status":"requires_action","submission_status":"submitted"}}

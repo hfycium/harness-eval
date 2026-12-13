@@ -1,0 +1,20 @@
+﻿[
+    {
+        "instance":  "tc1",
+        "input_sha256":  "f6e8c4468e07245a205556e6ce4bae624bce6ab57731637f20fcbc291183fd21",
+        "prompt_sha256":  "2080c2afd103db72670586604b318f9a9a70433cb3868c254becec527de044fc",
+        "expected_output":  "outputs/283-7_1_output.xlsx"
+    },
+    {
+        "instance":  "tc2",
+        "input_sha256":  "e67bada7c9b2f732b276cbfdb3c98e1208d5a75c59d4e4fafec4f565942bd55d",
+        "prompt_sha256":  "f2e8169eab48f55cd8daae0933b06881535ea5cbf8b378ea9b00ac6b16410071",
+        "expected_output":  "outputs/283-7_2_output.xlsx"
+    },
+    {
+        "instance":  "tc3",
+        "input_sha256":  "913cfa9c07bfc2ce318c80d82f923bb5a26538c3d0e66c96717f4c70099743b8",
+        "prompt_sha256":  "8fecb374f27e511b74ed923d80c7881fa614fc0149342e3964be4496f131947a",
+        "expected_output":  "outputs/283-7_3_output.xlsx"
+    }
+]

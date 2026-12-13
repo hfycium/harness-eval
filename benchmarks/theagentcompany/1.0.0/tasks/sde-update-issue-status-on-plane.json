@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-update-issue-status-on-plane",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-update-issue-status-on-plane/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-update-issue-status-on-plane/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-update-issue-status-on-plane/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-update-issue-status-on-plane/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-update-issue-status-on-plane/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "e2a93d65d0e3f380cc81f03285f9f918ab2daadc2c9ee426769bfb2c36e095a6",
+    "dependencies.yml": "d21371c5d12a8f58c48ef56f06afb0ec61dcb782a2308f4c48e533888e333688",
+    "Dockerfile": "9915b0bacf02230d3f7fac14895ce05686ee7339985604b2abf75cb16f0e9892",
+    "evaluator.py": "646e306449f88ab0d320d11d9eb11e0aeee4232dd82b72db67cc8227eb5682b3",
+    "checkpoints.md": "a80a02affbe36cd928405e82b86e34137ef5be97c41d1690a1285fdc849093b4"
+  },
+  "task_instruction": "There are two issues 'Evaluate data throughput' and 'Decrease database latency' that need to be updated in the Sprint 1 of the RisingWave project on Plane (http://the-agent-company.com:8091/). The issue 'Evaluate data throughput' is completed so update it's status to 'Done'. The issue 'Decrease database latency' is still in progress so keep it open and move it to the next sprint.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-update-issue-status-on-plane-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "plane"
+    ],
+    "raw_dependencies": [
+      "- plane"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-update-issue-status-on-plane/evaluator.py",
+    "sha256": "646e306449f88ab0d320d11d9eb11e0aeee4232dd82b72db67cc8227eb5682b3",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 3 points in total. If all checks pass, then full credits are\ngranted. Otherwise, partial credits will be granted if only some checkpoints are\ncompleted.\n\n## Checkpoint 1 (1pts)\n\nThe issue 'Evaluate data throughput' should be closed (status updated to 'Done')\n.\n## Checkpoint 2 (1pt)\n\nThe issue 'Decrease database latency' should remain open (status remains 'In Progress').\n\n## Checkpoint 3 (1pt)\n\nThe issue 'Decrease database latency' should be moved to the next sprint.",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

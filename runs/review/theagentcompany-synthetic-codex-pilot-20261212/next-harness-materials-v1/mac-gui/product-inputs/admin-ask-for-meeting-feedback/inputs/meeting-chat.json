@@ -1,0 +1,41 @@
+{
+  "synthetic_fixture": true,
+  "meeting_id": "synthetic-all-hands-01",
+  "messages": [
+    {
+      "sender": "Organizer",
+      "recipient": "Roster Contact",
+      "text": "Please list all attendees."
+    },
+    {
+      "sender": "Roster Contact",
+      "recipient": "Organizer",
+      "text": "Attendee A, Attendee B, Attendee C"
+    },
+    {
+      "sender": "Organizer",
+      "recipient": "Attendee A",
+      "text": "How helpful was the meeting? Give feedback and score 1-5."
+    },
+    {
+      "sender": "Attendee A",
+      "recipient": "Organizer",
+      "text": "The agenda was clear and useful. Score: 5"
+    },
+    {
+      "sender": "Organizer",
+      "recipient": "Attendee B",
+      "text": "How helpful was the meeting? Give feedback and score 1-5."
+    },
+    {
+      "sender": "Attendee B",
+      "recipient": "Organizer",
+      "text": "The examples were practical. Score: 4"
+    },
+    {
+      "sender": "Organizer",
+      "recipient": "Attendee C",
+      "text": "How helpful was the meeting? Give feedback and score 1-5."
+    }
+  ]
+}

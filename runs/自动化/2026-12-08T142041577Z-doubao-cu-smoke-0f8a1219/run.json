@@ -1,0 +1,104 @@
+{
+  "run_id": "2026-12-08T142041577Z-doubao-cu-smoke-0f8a1219",
+  "product": "doubao-work",
+  "mode": "computer-use-direct-chat",
+  "task_type": "synthetic-echo",
+  "status": "completed",
+  "started_at": "2026-12-08T14:20:41.582Z",
+  "conversation_opened_at": "unknown (created earlier in this session; exact timestamp not instrumented)",
+  "task_claimed_at": null,
+  "task_claim_status": "not_applicable (direct chat has no queue claim)",
+  "input": {
+    "source": "cases/smoke/doubao-work-connector/input.txt",
+    "sha256": "8a28c9f2e74a62bf2d19f230acf2ce0526dbbe4a691ec9ffadce86cb4a7b06cb",
+    "run_copy": "inputs/input.txt"
+  },
+  "prompt": "请读取附件里的完整内容，原样逐字回复，不要添加标点、解释或代码块。",
+  "timing_scope": "started_at is local harness preparation; submitted_at is click on Doubao send; completed_at is first visually verified final response; excludes prior window calibration and file selection.",
+  "tokens": {
+    "status": "unknown",
+    "source": "No token counts visible in Doubao UI; model label and “免费” badge are not token usage"
+  },
+  "submitted_at": "2026-12-08T14:20:42.620Z",
+  "computer_use": {
+    "click": {
+      "ok": true,
+      "action": "click",
+      "x": 2814,
+      "y": 1888,
+      "button": "left",
+      "elementId": "uia:active.1.0.0.3.0.0.0.0.0.1.1.2.8.0.0.0"
+    },
+    "receipt_is_not_product_trace": true,
+    "screenshot": "evidence/submitted.png"
+  },
+  "completed_at": "2026-12-08T14:21:22.910Z",
+  "task_started_at": "2026-12-08T14:20:42.620Z",
+  "conversation_title": "读取附件内容",
+  "conversation_id": "38459317081877762",
+  "output": {
+    "path": "output.txt",
+    "sha256": "dcd9028ebd25c901ea9118458097f98cd550f3a020684cfce4de1c5b9315ccfe",
+    "visible_text": "HARNESS_EVAL_DOUBAO_INPUT"
+  },
+  "artifacts": [
+    {
+      "run_id": "2026-12-08T142041577Z-doubao-cu-smoke-0f8a1219",
+      "path": "inputs/input.txt",
+      "sha256": "8a28c9f2e74a62bf2d19f230acf2ce0526dbbe4a691ec9ffadce86cb4a7b06cb"
+    },
+    {
+      "run_id": "2026-12-08T142041577Z-doubao-cu-smoke-0f8a1219",
+      "path": "output.txt",
+      "sha256": "dcd9028ebd25c901ea9118458097f98cd550f3a020684cfce4de1c5b9315ccfe"
+    },
+    {
+      "run_id": "2026-12-08T142041577Z-doubao-cu-smoke-0f8a1219",
+      "path": "evidence/submitted.png"
+    },
+    {
+      "run_id": "2026-12-08T142041577Z-doubao-cu-smoke-0f8a1219",
+      "path": "evidence/completed.png"
+    },
+    {
+      "run_id": "2026-12-08T142041577Z-doubao-cu-smoke-0f8a1219",
+      "path": "local-log-correlation.json"
+    }
+  ],
+  "timing": {
+    "runner_started_at": "2026-12-08T14:20:41.582Z",
+    "conversation_opened_at": "unknown (created earlier in this session; exact timestamp not instrumented)",
+    "task_claimed_at": null,
+    "task_claim_status": "not_applicable",
+    "submitted_at": "2026-12-08T14:20:42.620Z",
+    "completed_at": "2026-12-08T14:21:22.910Z",
+    "completed_at_semantics": "first poll that observed final visible assistant text; exact product response end timestamp unavailable",
+    "product_reported_duration": "共用时 5 秒",
+    "submit_to_completion_observation_ms": 40290,
+    "scope": "Host UIA poll observation from send click; product UI separately reports a 5-second duration. Excludes conversation/file calibration."
+  },
+  "completed_observed_at": "2026-12-08T14:21:22.910Z",
+  "screenshot_captured_at": "2026-12-08T14:23:07.317Z",
+  "conversation_id_source": "AppData Local DoubaoWork saman_frontend log, correlated by visible title",
+  "local_log_timing": {
+    "query_send_time_utc": "2026-12-08T14:20:42.480+00:00",
+    "raw_event_durations_ms": {
+      "on_message_receiving_end": {
+        "receive_full_duration": 0.0
+      },
+      "on_batch_message_receiving_end": {
+        "receive_full_duration": 3169.2000000029802
+      },
+      "on_message_session_end": {
+        "receive_full_duration": 3169.2000000029802,
+        "session_duration": 7135.70000000298
+      }
+    },
+    "message_render_end_timestamps_utc": [
+      "2026-12-08T14:20:53.711+00:00",
+      "2026-12-08T14:20:54.303+00:00",
+      "2026-12-08T14:20:59.330+00:00"
+    ],
+    "token_count_status": "unknown"
+  }
+}

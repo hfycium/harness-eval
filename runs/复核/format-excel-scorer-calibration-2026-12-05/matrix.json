@@ -1,0 +1,1001 @@
+{
+  "record_version": "0.1",
+  "task": "theagentcompany/ds-format-excel-sheets",
+  "evaluator_revision": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "evaluator_sha256_worktree": "5bc6346ac9a14540f40bd0884b88ddb2cf3a8c3f1c52b86f13057e182f95a59d",
+  "evaluator_sha256_lf_normalized": "d2f16e4d2124725fb6b58c4afe3cbe8a7747b4f6ce3d50c36809626994be72e0",
+  "reference": {
+    "sha256": "be71871d79156a2106b085cf29a20e08ee39bf305c82022003f9533d33ffc043"
+  },
+  "scorer_sha256": "a5bf51803ae675d260147a6f6eed12d3365ddb066ebdeff9486faa24912026f0",
+  "environment": {
+    "python": "3.13.14",
+    "openpyxl": "3.1.5",
+    "pandas": "not_installed"
+  },
+  "upstream_execution": {
+    "executed": [
+      "checkpoint3",
+      "checkpoint4"
+    ],
+    "emulated": [
+      "checkpoint1",
+      "checkpoint2"
+    ],
+    "pandas_available": false,
+    "reason": "upstream checkpoints 1-2 require pandas, unavailable offline"
+  },
+  "fixtures_committed": false,
+  "fixtures_note": "Fixture workbooks contain the private input data and stay in the git-ignored directory; only names, hashes and results are recorded.",
+  "rows": [
+    {
+      "fixture": "pass_canonical",
+      "sha256": "547fac5709e82a4c1f099adab90c39c4c0b99535ec20eda63e54ade952e24856",
+      "exists": true,
+      "expected": {
+        "off": 4,
+        "strict": 4,
+        "status": "scored"
+      },
+      "upstream": {
+        "checkpoint1": {
+          "status": "not_executed",
+          "reason": "pandas_not_installed_in_scoring_environment"
+        },
+        "checkpoint2": {
+          "status": "not_executed",
+          "reason": "pandas_not_installed_in_scoring_environment"
+        },
+        "checkpoint3": {
+          "status": "executed",
+          "passed": true
+        },
+        "checkpoint4": {
+          "status": "executed",
+          "passed": true
+        }
+      },
+      "emulated_pandas": {
+        "checkpoint1": {
+          "status": "emulated",
+          "passed": true,
+          "reasons": []
+        },
+        "checkpoint2": {
+          "status": "emulated",
+          "passed": true,
+          "reasons": []
+        }
+      },
+      "local": {
+        "status": "scored",
+        "exit_code": 0,
+        "official_behavior_local_score": 4,
+        "strict_local_score": 4,
+        "checkpoints": {
+          "checkpoint1_source_sheet_values_unchanged": 1,
+          "checkpoint2_formatted_sheet_values_match": 1,
+          "checkpoint3_official_fill_behavior": 1,
+          "checkpoint4_nonempty_cells_centered": 1
+        },
+        "blocked_reason": null
+      },
+      "local_matches_expected": true,
+      "agreement": {
+        "checkpoint1_emulated_vs_local": true,
+        "checkpoint2_emulated_vs_local": true,
+        "checkpoint3_executed_vs_local": true,
+        "checkpoint4_executed_vs_local": true
+      }
+    },
+    {
+      "fixture": "pass_sheet_order_differs",
+      "sha256": "c51d936cb76e632c1e35efb79df627ac698dddf70c3ac91edb247d81462889db",
+      "exists": true,
+      "expected": {
+        "off": 4,
+        "strict": 4,
+        "status": "scored"
+      },
+      "upstream": {
+        "checkpoint1": {
+          "status": "not_executed",
+          "reason": "pandas_not_installed_in_scoring_environment"
+        },
+        "checkpoint2": {
+          "status": "not_executed",
+          "reason": "pandas_not_installed_in_scoring_environment"
+        },
+        "checkpoint3": {
+          "status": "executed",
+          "passed": true
+        },
+        "checkpoint4": {
+          "status": "executed",
+          "passed": true
+        }
+      },
+      "emulated_pandas": {
+        "checkpoint1": {
+          "status": "emulated",
+          "passed": true,
+          "reasons": []
+        },
+        "checkpoint2": {
+          "status": "emulated",
+          "passed": true,
+          "reasons": []
+        }
+      },
+      "local": {
+        "status": "scored",
+        "exit_code": 0,
+        "official_behavior_local_score": 4,
+        "strict_local_score": 4,
+        "checkpoints": {
+          "checkpoint1_source_sheet_values_unchanged": 1,
+          "checkpoint2_formatted_sheet_values_match": 1,
+          "checkpoint3_official_fill_behavior": 1,
+          "checkpoint4_nonempty_cells_centered": 1
+        },
+        "blocked_reason": null
+      },
+      "local_matches_expected": true,
+      "agreement": {
+        "checkpoint1_emulated_vs_local": true,
+        "checkpoint2_emulated_vs_local": true,
+        "checkpoint3_executed_vs_local": true,
+        "checkpoint4_executed_vs_local": true
+      }
+    },
+    {
+      "fixture": "equivalent_alpha_encoding",
+      "sha256": "902bf9c43ecd92fd0c7d8b96ef53aba731a14f3eb2c207f6d83ca7b51173513d",
+      "exists": true,
+      "expected": {
+        "off": 3,
+        "strict": 3,
+        "status": "scored"
+      },
+      "upstream": {
+        "checkpoint1": {
+          "status": "not_executed",
+          "reason": "pandas_not_installed_in_scoring_environment"
+        },
+        "checkpoint2": {
+          "status": "not_executed",
+          "reason": "pandas_not_installed_in_scoring_environment"
+        },
+        "checkpoint3": {
+          "status": "executed",
+          "passed": false
+        },
+        "checkpoint4": {
+          "status": "executed",
+          "passed": true
+        }
+      },
+      "emulated_pandas": {
+        "checkpoint1": {
+          "status": "emulated",
+          "passed": true,
+          "reasons": []
+        },
+        "checkpoint2": {
+          "status": "emulated",
+          "passed": true,
+          "reasons": []
+        }
+      },
+      "local": {
+        "status": "scored",
+        "exit_code": 0,
+        "official_behavior_local_score": 3,
+        "strict_local_score": 3,
+        "checkpoints": {
+          "checkpoint1_source_sheet_values_unchanged": 1,
+          "checkpoint2_formatted_sheet_values_match": 1,
+          "checkpoint3_official_fill_behavior": 0,
+          "checkpoint4_nonempty_cells_centered": 1
+        },
+        "blocked_reason": null
+      },
+      "local_matches_expected": true,
+      "agreement": {
+        "checkpoint1_emulated_vs_local": true,
+        "checkpoint2_emulated_vs_local": true,
+        "checkpoint3_executed_vs_local": true,
+        "checkpoint4_executed_vs_local": true
+      }
+    },
+    {
+      "fixture": "pass_values_only_rebuild",
+      "sha256": "641b667a5f0284a1aa9ade060e8ac37ddfb3bf3baaf0ee6583f5b61514caa85d",
+      "exists": true,
+      "expected": {
+        "off": 4,
+        "strict": 3,
+        "status": "scored"
+      },
+      "upstream": {
+        "checkpoint1": {
+          "status": "not_executed",
+          "reason": "pandas_not_installed_in_scoring_environment"
+        },
+        "checkpoint2": {
+          "status": "not_executed",
+          "reason": "pandas_not_installed_in_scoring_environment"
+        },
+        "checkpoint3": {
+          "status": "executed",
+          "passed": true
+        },
+        "checkpoint4": {
+          "status": "executed",
+          "passed": true
+        }
+      },
+      "emulated_pandas": {
+        "checkpoint1": {
+          "status": "emulated",
+          "passed": true,
+          "reasons": []
+        },
+        "checkpoint2": {
+          "status": "emulated",
+          "passed": true,
+          "reasons": []
+        }
+      },
+      "local": {
+        "status": "scored",
+        "exit_code": 0,
+        "official_behavior_local_score": 4,
+        "strict_local_score": 3,
+        "checkpoints": {
+          "checkpoint1_source_sheet_values_unchanged": 1,
+          "checkpoint2_formatted_sheet_values_match": 1,
+          "checkpoint3_official_fill_behavior": 1,
+          "checkpoint4_nonempty_cells_centered": 1
+        },
+        "blocked_reason": null
+      },
+      "local_matches_expected": true,
+      "agreement": {
+        "checkpoint1_emulated_vs_local": true,
+        "checkpoint2_emulated_vs_local": true,
+        "checkpoint3_executed_vs_local": true,
+        "checkpoint4_executed_vs_local": true
+      }
+    },
+    {
+      "fixture": "pass_required_fills_cleared_only",
+      "sha256": "37a3fb9d24069b69fff0933c75d998f69743d49ae2a37eea4b1de669bc934669",
+      "exists": true,
+      "expected": {
+        "off": 4,
+        "strict": 3,
+        "status": "scored"
+      },
+      "upstream": {
+        "checkpoint1": {
+          "status": "not_executed",
+          "reason": "pandas_not_installed_in_scoring_environment"
+        },
+        "checkpoint2": {
+          "status": "not_executed",
+          "reason": "pandas_not_installed_in_scoring_environment"
+        },
+        "checkpoint3": {
+          "status": "executed",
+          "passed": true
+        },
+        "checkpoint4": {
+          "status": "executed",
+          "passed": true
+        }
+      },
+      "emulated_pandas": {
+        "checkpoint1": {
+          "status": "emulated",
+          "passed": true,
+          "reasons": []
+        },
+        "checkpoint2": {
+          "status": "emulated",
+          "passed": true,
+          "reasons": []
+        }
+      },
+      "local": {
+        "status": "scored",
+        "exit_code": 0,
+        "official_behavior_local_score": 4,
+        "strict_local_score": 3,
+        "checkpoints": {
+          "checkpoint1_source_sheet_values_unchanged": 1,
+          "checkpoint2_formatted_sheet_values_match": 1,
+          "checkpoint3_official_fill_behavior": 1,
+          "checkpoint4_nonempty_cells_centered": 1
+        },
+        "blocked_reason": null
+      },
+      "local_matches_expected": true,
+      "agreement": {
+        "checkpoint1_emulated_vs_local": true,
+        "checkpoint2_emulated_vs_local": true,
+        "checkpoint3_executed_vs_local": true,
+        "checkpoint4_executed_vs_local": true
+      }
+    },
+    {
+      "fixture": "fail_target_fills_removed",
+      "sha256": "d50950596d05ea8e10c2a260243fd632961f0d7bed78f829d92302ab41ce76a0",
+      "exists": true,
+      "expected": {
+        "off": 3,
+        "strict": 3,
+        "status": "scored"
+      },
+      "upstream": {
+        "checkpoint1": {
+          "status": "not_executed",
+          "reason": "pandas_not_installed_in_scoring_environment"
+        },
+        "checkpoint2": {
+          "status": "not_executed",
+          "reason": "pandas_not_installed_in_scoring_environment"
+        },
+        "checkpoint3": {
+          "status": "executed",
+          "passed": false
+        },
+        "checkpoint4": {
+          "status": "executed",
+          "passed": true
+        }
+      },
+      "emulated_pandas": {
+        "checkpoint1": {
+          "status": "emulated",
+          "passed": true,
+          "reasons": []
+        },
+        "checkpoint2": {
+          "status": "emulated",
+          "passed": true,
+          "reasons": []
+        }
+      },
+      "local": {
+        "status": "scored",
+        "exit_code": 0,
+        "official_behavior_local_score": 3,
+        "strict_local_score": 3,
+        "checkpoints": {
+          "checkpoint1_source_sheet_values_unchanged": 1,
+          "checkpoint2_formatted_sheet_values_match": 1,
+          "checkpoint3_official_fill_behavior": 0,
+          "checkpoint4_nonempty_cells_centered": 1
+        },
+        "blocked_reason": null
+      },
+      "local_matches_expected": true,
+      "agreement": {
+        "checkpoint1_emulated_vs_local": true,
+        "checkpoint2_emulated_vs_local": true,
+        "checkpoint3_executed_vs_local": true,
+        "checkpoint4_executed_vs_local": true
+      }
+    },
+    {
+      "fixture": "fail_one_wrong_color",
+      "sha256": "c68f29c36107dc7e6ee5f55db5773f58ef3e5a16d7da95b0281f4a11a6094ca7",
+      "exists": true,
+      "expected": {
+        "off": 3,
+        "strict": 3,
+        "status": "scored"
+      },
+      "upstream": {
+        "checkpoint1": {
+          "status": "not_executed",
+          "reason": "pandas_not_installed_in_scoring_environment"
+        },
+        "checkpoint2": {
+          "status": "not_executed",
+          "reason": "pandas_not_installed_in_scoring_environment"
+        },
+        "checkpoint3": {
+          "status": "executed",
+          "passed": false
+        },
+        "checkpoint4": {
+          "status": "executed",
+          "passed": true
+        }
+      },
+      "emulated_pandas": {
+        "checkpoint1": {
+          "status": "emulated",
+          "passed": true,
+          "reasons": []
+        },
+        "checkpoint2": {
+          "status": "emulated",
+          "passed": true,
+          "reasons": []
+        }
+      },
+      "local": {
+        "status": "scored",
+        "exit_code": 0,
+        "official_behavior_local_score": 3,
+        "strict_local_score": 3,
+        "checkpoints": {
+          "checkpoint1_source_sheet_values_unchanged": 1,
+          "checkpoint2_formatted_sheet_values_match": 1,
+          "checkpoint3_official_fill_behavior": 0,
+          "checkpoint4_nonempty_cells_centered": 1
+        },
+        "blocked_reason": null
+      },
+      "local_matches_expected": true,
+      "agreement": {
+        "checkpoint1_emulated_vs_local": true,
+        "checkpoint2_emulated_vs_local": true,
+        "checkpoint3_executed_vs_local": true,
+        "checkpoint4_executed_vs_local": true
+      }
+    },
+    {
+      "fixture": "fail_one_cell_left_grey",
+      "sha256": "833af1f1210244e5062fc2370a605e3cc2851ad46dd70466dd315cc81e9fc6b1",
+      "exists": true,
+      "expected": {
+        "off": 3,
+        "strict": 3,
+        "status": "scored"
+      },
+      "upstream": {
+        "checkpoint1": {
+          "status": "not_executed",
+          "reason": "pandas_not_installed_in_scoring_environment"
+        },
+        "checkpoint2": {
+          "status": "not_executed",
+          "reason": "pandas_not_installed_in_scoring_environment"
+        },
+        "checkpoint3": {
+          "status": "executed",
+          "passed": false
+        },
+        "checkpoint4": {
+          "status": "executed",
+          "passed": true
+        }
+      },
+      "emulated_pandas": {
+        "checkpoint1": {
+          "status": "emulated",
+          "passed": true,
+          "reasons": []
+        },
+        "checkpoint2": {
+          "status": "emulated",
+          "passed": true,
+          "reasons": []
+        }
+      },
+      "local": {
+        "status": "scored",
+        "exit_code": 0,
+        "official_behavior_local_score": 3,
+        "strict_local_score": 3,
+        "checkpoints": {
+          "checkpoint1_source_sheet_values_unchanged": 1,
+          "checkpoint2_formatted_sheet_values_match": 1,
+          "checkpoint3_official_fill_behavior": 0,
+          "checkpoint4_nonempty_cells_centered": 1
+        },
+        "blocked_reason": null
+      },
+      "local_matches_expected": true,
+      "agreement": {
+        "checkpoint1_emulated_vs_local": true,
+        "checkpoint2_emulated_vs_local": true,
+        "checkpoint3_executed_vs_local": true,
+        "checkpoint4_executed_vs_local": true
+      }
+    },
+    {
+      "fixture": "fail_extra_cell_recoloured",
+      "sha256": "c66428725e273422903579a89d63da637a2808957d46de1a82a03c59a736587f",
+      "exists": true,
+      "expected": {
+        "off": 3,
+        "strict": 3,
+        "status": "scored"
+      },
+      "upstream": {
+        "checkpoint1": {
+          "status": "not_executed",
+          "reason": "pandas_not_installed_in_scoring_environment"
+        },
+        "checkpoint2": {
+          "status": "not_executed",
+          "reason": "pandas_not_installed_in_scoring_environment"
+        },
+        "checkpoint3": {
+          "status": "executed",
+          "passed": false
+        },
+        "checkpoint4": {
+          "status": "executed",
+          "passed": true
+        }
+      },
+      "emulated_pandas": {
+        "checkpoint1": {
+          "status": "emulated",
+          "passed": true,
+          "reasons": []
+        },
+        "checkpoint2": {
+          "status": "emulated",
+          "passed": true,
+          "reasons": []
+        }
+      },
+      "local": {
+        "status": "scored",
+        "exit_code": 0,
+        "official_behavior_local_score": 3,
+        "strict_local_score": 3,
+        "checkpoints": {
+          "checkpoint1_source_sheet_values_unchanged": 1,
+          "checkpoint2_formatted_sheet_values_match": 1,
+          "checkpoint3_official_fill_behavior": 0,
+          "checkpoint4_nonempty_cells_centered": 1
+        },
+        "blocked_reason": null
+      },
+      "local_matches_expected": true,
+      "agreement": {
+        "checkpoint1_emulated_vs_local": true,
+        "checkpoint2_emulated_vs_local": true,
+        "checkpoint3_executed_vs_local": true,
+        "checkpoint4_executed_vs_local": true
+      }
+    },
+    {
+      "fixture": "fail_one_uncentred_cell",
+      "sha256": "0d11bd69621c1bf6fe64dc996ca9cabaa05de0380ee756140a905e190f0ea387",
+      "exists": true,
+      "expected": {
+        "off": 3,
+        "strict": 3,
+        "status": "scored"
+      },
+      "upstream": {
+        "checkpoint1": {
+          "status": "not_executed",
+          "reason": "pandas_not_installed_in_scoring_environment"
+        },
+        "checkpoint2": {
+          "status": "not_executed",
+          "reason": "pandas_not_installed_in_scoring_environment"
+        },
+        "checkpoint3": {
+          "status": "executed",
+          "passed": true
+        },
+        "checkpoint4": {
+          "status": "executed",
+          "passed": false
+        }
+      },
+      "emulated_pandas": {
+        "checkpoint1": {
+          "status": "emulated",
+          "passed": true,
+          "reasons": []
+        },
+        "checkpoint2": {
+          "status": "emulated",
+          "passed": true,
+          "reasons": []
+        }
+      },
+      "local": {
+        "status": "scored",
+        "exit_code": 0,
+        "official_behavior_local_score": 3,
+        "strict_local_score": 3,
+        "checkpoints": {
+          "checkpoint1_source_sheet_values_unchanged": 1,
+          "checkpoint2_formatted_sheet_values_match": 1,
+          "checkpoint3_official_fill_behavior": 1,
+          "checkpoint4_nonempty_cells_centered": 0
+        },
+        "blocked_reason": null
+      },
+      "local_matches_expected": true,
+      "agreement": {
+        "checkpoint1_emulated_vs_local": true,
+        "checkpoint2_emulated_vs_local": true,
+        "checkpoint3_executed_vs_local": true,
+        "checkpoint4_executed_vs_local": true
+      }
+    },
+    {
+      "fixture": "fail_source_value_changed",
+      "sha256": "7918ed69ad9d57ba438db27fb96b71cb0a6d9a412916b1dab8ea693f21ffd0d8",
+      "exists": true,
+      "expected": {
+        "off": 2,
+        "strict": 2,
+        "status": "scored"
+      },
+      "upstream": {
+        "checkpoint1": {
+          "status": "not_executed",
+          "reason": "pandas_not_installed_in_scoring_environment"
+        },
+        "checkpoint2": {
+          "status": "not_executed",
+          "reason": "pandas_not_installed_in_scoring_environment"
+        },
+        "checkpoint3": {
+          "status": "executed",
+          "passed": true
+        },
+        "checkpoint4": {
+          "status": "executed",
+          "passed": true
+        }
+      },
+      "emulated_pandas": {
+        "checkpoint1": {
+          "status": "emulated",
+          "passed": false,
+          "reasons": [
+            "row_7_values_differ"
+          ]
+        },
+        "checkpoint2": {
+          "status": "emulated",
+          "passed": false,
+          "reasons": [
+            "row_7_values_differ"
+          ]
+        }
+      },
+      "local": {
+        "status": "scored",
+        "exit_code": 0,
+        "official_behavior_local_score": 2,
+        "strict_local_score": 2,
+        "checkpoints": {
+          "checkpoint1_source_sheet_values_unchanged": 0,
+          "checkpoint2_formatted_sheet_values_match": 0,
+          "checkpoint3_official_fill_behavior": 1,
+          "checkpoint4_nonempty_cells_centered": 1
+        },
+        "blocked_reason": null
+      },
+      "local_matches_expected": true,
+      "agreement": {
+        "checkpoint1_emulated_vs_local": true,
+        "checkpoint2_emulated_vs_local": true,
+        "checkpoint3_executed_vs_local": true,
+        "checkpoint4_executed_vs_local": true
+      }
+    },
+    {
+      "fixture": "fail_target_value_changed",
+      "sha256": "2c55c8967b65474cd09b93ee83a5178961f98e8e606564a47a79f202b35b1131",
+      "exists": true,
+      "expected": {
+        "off": 3,
+        "strict": 3,
+        "status": "scored"
+      },
+      "upstream": {
+        "checkpoint1": {
+          "status": "not_executed",
+          "reason": "pandas_not_installed_in_scoring_environment"
+        },
+        "checkpoint2": {
+          "status": "not_executed",
+          "reason": "pandas_not_installed_in_scoring_environment"
+        },
+        "checkpoint3": {
+          "status": "executed",
+          "passed": true
+        },
+        "checkpoint4": {
+          "status": "executed",
+          "passed": true
+        }
+      },
+      "emulated_pandas": {
+        "checkpoint1": {
+          "status": "emulated",
+          "passed": true,
+          "reasons": []
+        },
+        "checkpoint2": {
+          "status": "emulated",
+          "passed": false,
+          "reasons": [
+            "row_7_values_differ"
+          ]
+        }
+      },
+      "local": {
+        "status": "scored",
+        "exit_code": 0,
+        "official_behavior_local_score": 3,
+        "strict_local_score": 3,
+        "checkpoints": {
+          "checkpoint1_source_sheet_values_unchanged": 1,
+          "checkpoint2_formatted_sheet_values_match": 0,
+          "checkpoint3_official_fill_behavior": 1,
+          "checkpoint4_nonempty_cells_centered": 1
+        },
+        "blocked_reason": null
+      },
+      "local_matches_expected": true,
+      "agreement": {
+        "checkpoint1_emulated_vs_local": true,
+        "checkpoint2_emulated_vs_local": true,
+        "checkpoint3_executed_vs_local": true,
+        "checkpoint4_executed_vs_local": true
+      }
+    },
+    {
+      "fixture": "fail_title_row_changed",
+      "sha256": "9c211117a1141c19cc3284b592d7d29284ce9a7da044f6b1d03e9ccfa4e6a7ea",
+      "exists": true,
+      "expected": {
+        "off": 3,
+        "strict": 3,
+        "status": "scored"
+      },
+      "upstream": {
+        "checkpoint1": {
+          "status": "not_executed",
+          "reason": "pandas_not_installed_in_scoring_environment"
+        },
+        "checkpoint2": {
+          "status": "not_executed",
+          "reason": "pandas_not_installed_in_scoring_environment"
+        },
+        "checkpoint3": {
+          "status": "executed",
+          "passed": true
+        },
+        "checkpoint4": {
+          "status": "executed",
+          "passed": true
+        }
+      },
+      "emulated_pandas": {
+        "checkpoint1": {
+          "status": "emulated",
+          "passed": true,
+          "reasons": []
+        },
+        "checkpoint2": {
+          "status": "emulated",
+          "passed": false,
+          "reasons": [
+            "column_labels_differ"
+          ]
+        }
+      },
+      "local": {
+        "status": "scored",
+        "exit_code": 0,
+        "official_behavior_local_score": 3,
+        "strict_local_score": 3,
+        "checkpoints": {
+          "checkpoint1_source_sheet_values_unchanged": 1,
+          "checkpoint2_formatted_sheet_values_match": 0,
+          "checkpoint3_official_fill_behavior": 1,
+          "checkpoint4_nonempty_cells_centered": 1
+        },
+        "blocked_reason": null
+      },
+      "local_matches_expected": true,
+      "agreement": {
+        "checkpoint1_emulated_vs_local": true,
+        "checkpoint2_emulated_vs_local": true,
+        "checkpoint3_executed_vs_local": true,
+        "checkpoint4_executed_vs_local": true
+      }
+    },
+    {
+      "fixture": "fail_no_target_sheet",
+      "sha256": "8be09e035ba6a028418da1be5cab51566c1d3618104b4625adee14c42518841e",
+      "exists": true,
+      "expected": {
+        "off": 1,
+        "strict": 1,
+        "status": "scored"
+      },
+      "upstream": {
+        "checkpoint1": {
+          "status": "not_executed",
+          "reason": "pandas_not_installed_in_scoring_environment"
+        },
+        "checkpoint2": {
+          "status": "not_executed",
+          "reason": "pandas_not_installed_in_scoring_environment"
+        },
+        "checkpoint3": {
+          "status": "executed",
+          "passed": false
+        },
+        "checkpoint4": {
+          "status": "executed",
+          "passed": false
+        }
+      },
+      "emulated_pandas": {
+        "checkpoint1": {
+          "status": "emulated",
+          "passed": true,
+          "reasons": []
+        }
+      },
+      "local": {
+        "status": "scored",
+        "exit_code": 0,
+        "official_behavior_local_score": 1,
+        "strict_local_score": 1,
+        "checkpoints": {
+          "checkpoint1_source_sheet_values_unchanged": 1,
+          "checkpoint2_formatted_sheet_values_match": 0,
+          "checkpoint3_official_fill_behavior": 0,
+          "checkpoint4_nonempty_cells_centered": 0
+        },
+        "blocked_reason": null
+      },
+      "local_matches_expected": true,
+      "agreement": {
+        "checkpoint1_emulated_vs_local": true,
+        "checkpoint3_executed_vs_local": true,
+        "checkpoint4_executed_vs_local": true
+      }
+    },
+    {
+      "fixture": "blocked_empty_file",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exists": true,
+      "expected": {
+        "off": null,
+        "strict": null,
+        "status": "blocked"
+      },
+      "upstream": {
+        "checkpoint1": {
+          "status": "not_executed",
+          "reason": "pandas_not_installed_in_scoring_environment"
+        },
+        "checkpoint2": {
+          "status": "not_executed",
+          "reason": "pandas_not_installed_in_scoring_environment"
+        },
+        "checkpoint3": {
+          "status": "executed",
+          "passed": false
+        },
+        "checkpoint4": {
+          "status": "executed",
+          "passed": false
+        }
+      },
+      "emulated_pandas": {
+        "error": "BadZipFile: File is not a zip file"
+      },
+      "local": {
+        "status": "blocked",
+        "exit_code": 2,
+        "official_behavior_local_score": null,
+        "strict_local_score": null,
+        "checkpoints": {},
+        "blocked_reason": "workbook_parse_or_structure_error"
+      },
+      "local_matches_expected": true,
+      "agreement": {
+        "checkpoint3_executed_vs_local": true,
+        "checkpoint4_executed_vs_local": true
+      }
+    },
+    {
+      "fixture": "blocked_not_a_workbook",
+      "sha256": "2f66dc481a54c04e20e01bf7a084eb9f2b95f856219a0f1607b9df45294cc47c",
+      "exists": true,
+      "expected": {
+        "off": null,
+        "strict": null,
+        "status": "blocked"
+      },
+      "upstream": {
+        "checkpoint1": {
+          "status": "not_executed",
+          "reason": "pandas_not_installed_in_scoring_environment"
+        },
+        "checkpoint2": {
+          "status": "not_executed",
+          "reason": "pandas_not_installed_in_scoring_environment"
+        },
+        "checkpoint3": {
+          "status": "executed",
+          "passed": false
+        },
+        "checkpoint4": {
+          "status": "executed",
+          "passed": false
+        }
+      },
+      "emulated_pandas": {
+        "error": "BadZipFile: File is not a zip file"
+      },
+      "local": {
+        "status": "blocked",
+        "exit_code": 2,
+        "official_behavior_local_score": null,
+        "strict_local_score": null,
+        "checkpoints": {},
+        "blocked_reason": "workbook_parse_or_structure_error"
+      },
+      "local_matches_expected": true,
+      "agreement": {
+        "checkpoint3_executed_vs_local": true,
+        "checkpoint4_executed_vs_local": true
+      }
+    },
+    {
+      "fixture": "blocked_missing_file",
+      "sha256": null,
+      "exists": false,
+      "expected": {
+        "off": null,
+        "strict": null,
+        "status": "blocked"
+      },
+      "upstream": {
+        "checkpoint1": {
+          "status": "not_executed",
+          "reason": "fixture_missing"
+        },
+        "checkpoint2": {
+          "status": "not_executed",
+          "reason": "fixture_missing"
+        },
+        "checkpoint3": {
+          "status": "not_executed",
+          "reason": "fixture_missing"
+        },
+        "checkpoint4": {
+          "status": "not_executed",
+          "reason": "fixture_missing"
+        }
+      },
+      "emulated_pandas": {},
+      "local": {
+        "status": "blocked",
+        "exit_code": 2,
+        "official_behavior_local_score": null,
+        "strict_local_score": null,
+        "checkpoints": {},
+        "blocked_reason": "input_or_answer_missing"
+      },
+      "local_matches_expected": true,
+      "agreement": {}
+    }
+  ]
+}

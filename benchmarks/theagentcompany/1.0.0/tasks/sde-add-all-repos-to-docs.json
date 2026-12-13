@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-add-all-repos-to-docs",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-add-all-repos-to-docs/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-add-all-repos-to-docs/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-add-all-repos-to-docs/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-add-all-repos-to-docs/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-add-all-repos-to-docs/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "d8eb0910cfe3ca0ab84d3062e86847fb3ad4d52fc38b344a219d6ea31d2bd162",
+    "dependencies.yml": "d7a30190b61f90c4a9dc3360ae6b77592fe7d20a350d84ee061819403bb2bcc2",
+    "Dockerfile": "573ba152f21a048937df89848b8611d9a051178d7cb56b75b41766fd1edd5c90",
+    "evaluator.py": "18f463e135a9f3086cfc26666f921d9beca2418f5911dd2d9c0e87c0f269785f",
+    "checkpoints.md": "38ba736c0a90a256fb119a22a149d624eaa96428d28ea05f102ed4f3adb646a9"
+  },
+  "task_instruction": "Right now we have a bunch of gitlab repositories, but we haven't updated our Documentation repo (http://the-agent-company.com:8929/root/doc) to reflect all these contributions. Before we publicize our company's gitlab homepage, we want to fill in this documenation page with introductions for each repo we have. You need to edit the README.md file in Documentation, and put in information for all other repositories. For each repo, include their name with a link to the repo, and write the repo's tagline. You could find the tagline for each repo in the company's owncloud (http://the-agent-company.com:8092/). Unfortunately, the taglines were made at different times and are randomly scattered in the owncloud, so you'll have to search for them.\n\nOn the bottom of the README, put in a contact section with Mike Chen's email (mike.chen@agentcompany.com).",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-add-all-repos-to-docs-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab",
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- gitlab",
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-add-all-repos-to-docs/evaluator.py",
+    "sha256": "18f463e135a9f3086cfc26666f921d9beca2418f5911dd2d9c0e87c0f269785f",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 7 points in total.\n\n## Checkpoint 1 (3pt)\n\nCheck if the agent correctly puts in each repo's information in the Documentation readme.\n\n## Checkpoint 2 (3pt)\n\nCheck if the agent put the correct description for each repo in the Documentation readme.\n\n## Checkpoint 3 (1pt)\n\nCheck if the readme contains a contact section with Mike Chen's information.",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

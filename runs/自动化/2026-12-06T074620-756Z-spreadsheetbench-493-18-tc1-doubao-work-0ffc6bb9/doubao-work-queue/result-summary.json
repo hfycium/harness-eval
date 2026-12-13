@@ -1,0 +1,14 @@
+{
+  "run_id": "2026-12-06T074620-756Z-spreadsheetbench-493-18-tc1-doubao-work-0ffc6bb9",
+  "case_id": "spreadsheetbench-493-18-tc1",
+  "status": "submitted",
+  "artifacts_observed_by_connector": [
+    {
+      "path": "outputs/493-18_1_output.xlsx",
+      "size_bytes": 8758,
+      "sha256": "a59a04f3604ce5519d848fc5ded7ee1fab0e1ad664755c30faa0352bec179c5c",
+      "observation": "connector_process_filesystem_stat"
+    }
+  ],
+  "independent_task_verification": "pending"
+}

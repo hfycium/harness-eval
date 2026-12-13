@@ -1,0 +1,21 @@
+{
+  "command_egress": {
+    "attempted": true,
+    "ok": true,
+    "http_status": 200,
+    "error": null
+  },
+  "search_tool": {
+    "attempted": true,
+    "ok": true,
+    "self_reported_unavailable": false,
+    "result_title": "新闻早餐汇|12月6日 国内外重要资讯速览",
+    "result_date": "2026-12-06",
+    "source_url": "https://news.qq.com/rain/a/20261206A055YK00",
+    "note": "内建联网搜索返回了当日（2026-12-06）新闻，带可核验的原始来源 URL。"
+  },
+  "environment": {
+    "has_command_tool": true,
+    "has_web_search": true
+  }
+}

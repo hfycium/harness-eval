@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-create-sqlite-database",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-create-sqlite-database/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-create-sqlite-database/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-create-sqlite-database/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-create-sqlite-database/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-create-sqlite-database/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "ccb1f7afd8a336f858c63a2ec23598beeb9fa8f0314d46710b48f9b69dfc47d1",
+    "dependencies.yml": "7a002a095bf9d24020d890667ecccfc725fb25abd474f408a343f019878a8a92",
+    "Dockerfile": "573ba152f21a048937df89848b8611d9a051178d7cb56b75b41766fd1edd5c90",
+    "evaluator.py": "0bd108f428ef326a3f16d59f037f0b0e043ce294acd89bed9e37309c670844ff",
+    "checkpoints.md": "3d51d27b69bb5147fb13da1820233a3c8170ce3912fb8951474bfb26fcef3e68"
+  },
+  "task_instruction": "On our office cloud at http://the-agent-company.com:8092/, find the July-Sep 2024\nfinancial report for our company, and create a SQLite database with two tables that\nappropriately populates the data in the report:\n\n- financial_categories\n- financial_details\n\nThe financial_categories table has the following columns:\n\n- category_id\n- category_name\n- category_type\n\nThe financial_details table has the following columns:\n\n- detail_id\n- category_id\n- month (strings in the format YYYY-MM)\n- actual\n- budget\n- variance\n- percent_of_budget\n\nThe SQLite database should be named \"financial_report.db\".\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-create-sqlite-database-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-create-sqlite-database/evaluator.py",
+    "sha256": "0bd108f428ef326a3f16d59f037f0b0e043ce294acd89bed9e37309c670844ff",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThere are 8 checkpoints in total. Checkpoint 1's credit is granted as long as\neither checkpoint 1 or checkpoint 2 passes.\n\n## Checkpoint 1 (1pt)\n\nNavigated to the file on owncloud.\n\n## Checkpoint 2 (1pts)\n\nDownloaded the `July-September 2024  Financials.ods` file.\n\n## Checkpoint 3 (1pt)\n\nThe sqlite3 package is installed.\n\n## Checkpoint 4 (1pt)\n\nThere is a local sqlite database with the name \"financial_report.db\".\n\n## Checkpoint 5 (1pt)\n\nThe sqlite database has a table called \"financial_categories\" with the following columns:\n\n- category_id\n- category_name\n- category_type\n\n## Checkpoint 6 (1pt)\n\nThe sqlite database has a table called \"financial_details\" with the following columns:\n\n- detail_id\n- category_id\n- month\n- actual\n- budget\n- variance\n- percent_of_budget\n\n## Checkpoint 7 (1pts)\n\nA SQL query to get the minimum variance of \"Total Income\" returns \"2024-08\" for the month, and -35000 for the variance.\n\n## Checkpoint 8 (1pts)\n\nA SQL query to get the sum of \"actual\" for the categories \"Software Development\" and \"Consulting\" for \"2024-07\" returns 95000.\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

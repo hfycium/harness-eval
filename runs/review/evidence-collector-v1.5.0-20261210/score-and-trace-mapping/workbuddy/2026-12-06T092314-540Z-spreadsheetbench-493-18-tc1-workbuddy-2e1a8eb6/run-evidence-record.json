@@ -1,0 +1,812 @@
+{
+  "schema_version": "1.0.0",
+  "collector": {
+    "name": "build-run-evidence-record",
+    "version": "1.5.0",
+    "code_sha256": "2745420326b062dbd2d9077b70c3f9f0091f21cfdac0d188a7728a242ae82576",
+    "generated_at": "2026-12-10T03:42:35.852Z"
+  },
+  "identity": {
+    "case_id": "spreadsheetbench-493-18-tc1",
+    "instance_id": 1,
+    "run_id": "2026-12-06T092314-540Z-spreadsheetbench-493-18-tc1-workbuddy-2e1a8eb6",
+    "scope": "unknown",
+    "product_id": "workbuddy",
+    "session_id": {
+      "status": "unknown",
+      "value": null,
+      "source": "run.json"
+    }
+  },
+  "task": {
+    "case_sha256": "25ce79f712c3ed0a03e534f0d557251668593e908621a1c43d142825bc975660",
+    "declared_case_sha256": "25ce79f712c3ed0a03e534f0d557251668593e908621a1c43d142825bc975660",
+    "inputs": [
+      {
+        "path": "inputs/1_493-18_input.xlsx",
+        "size_bytes": 5240,
+        "sha256": "0ea386d79f13d65b7e89b457fe3c434dc505a696f45045a0019ab02335a42db7",
+        "evidence_status": "observed",
+        "actual_sha256": "0ea386d79f13d65b7e89b457fe3c434dc505a696f45045a0019ab02335a42db7"
+      }
+    ],
+    "actual_prompt": {
+      "status": "observed",
+      "value": "prompt.md",
+      "source": "run.json",
+      "evidence_status": "observed"
+    },
+    "prompt_sha256": "5f39bb19394c2fb76633e72d74cde1ca683b12df7860c5a7625b30485ddb0320"
+  },
+  "product": {
+    "entry": {
+      "status": "observed",
+      "value": "workbuddy-connector-queue",
+      "source": "run.json"
+    },
+    "version": {
+      "status": "unknown",
+      "value": null,
+      "source": null
+    },
+    "requested_model": {
+      "status": "unknown",
+      "value": null,
+      "source": "run.json:product"
+    },
+    "requested_reasoning_effort": {
+      "status": "unknown",
+      "value": null,
+      "source": "run.json:model_condition"
+    },
+    "actual_model": {
+      "status": "unknown",
+      "value": null,
+      "source": "unknown"
+    },
+    "environment": {
+      "os": "win32",
+      "workspace_ref": "workbuddy-authorized-root/2026-12-06T092314-540Z-spreadsheetbench-493-18-tc1-workbuddy-2e1a8eb6",
+      "permissions": {
+        "requested_workspace": "dedicated_workbuddy_root",
+        "runtime_scope_confirmation": "unknown",
+        "automatic_permission_response": false
+      },
+      "limits": {
+        "timeout_seconds": 1800,
+        "budget": null
+      }
+    },
+    "isolation": {
+      "requested_workspace": "dedicated_workbuddy_root",
+      "runtime_scope_confirmation": "unknown",
+      "automatic_permission_response": false
+    }
+  },
+  "timing": {
+    "started": {
+      "status": "observed",
+      "value": "2026-12-06T09:23:14.559Z",
+      "source": "run.json"
+    },
+    "submitted": {
+      "status": "unknown",
+      "value": null,
+      "source": [
+        "workbuddy-queue/queue-events.jsonl",
+        "workbuddy-queue/result-summary.json",
+        "workbuddy-queue/connector-events.jsonl",
+        "workbuddy-queue/client-trace/tool-events.jsonl",
+        "workbuddy-queue/client-trace/manifest.json"
+      ]
+    },
+    "ended": {
+      "status": "observed",
+      "value": "2026-12-06T09:27:12.329Z",
+      "source": "run.json"
+    },
+    "recovered": {
+      "status": "unknown",
+      "value": null,
+      "source": [
+        {
+          "path": "outputs/493-18_1_output.xlsx",
+          "evidence_path": "artifacts/outputs/493-18_1_output.xlsx",
+          "size_bytes": 5222,
+          "sha256": "e85690c94d54ef61ea7a2b6d119da21b2cdbe6b5a3cc41a737aa3dffde8e5519",
+          "collection_status": "collected"
+        }
+      ]
+    }
+  },
+  "trace": {
+    "coverage": "partial_run_segment",
+    "events": [
+      {
+        "path": "trace.json",
+        "status": "observed",
+        "sha256": "8b0d85a32904672c4e7d67092fc4903c2fce1ca0fbb885ee6bd00110be69db3c",
+        "declared_sha256": null
+      },
+      {
+        "path": "events.jsonl",
+        "status": "observed",
+        "sha256": "6db12c9b5cfa09440e9f65e3edcf94f02718cf5b2e92dc03473b90cff3a08822",
+        "declared_sha256": "6db12c9b5cfa09440e9f65e3edcf94f02718cf5b2e92dc03473b90cff3a08822"
+      },
+      {
+        "path": "workbuddy-queue/queue-events.jsonl",
+        "status": "observed",
+        "sha256": "1d1f5a910d31b3c017cbde5e086b08e4b5fbc8c4e986c135357fd69f71e64748",
+        "declared_sha256": "1d1f5a910d31b3c017cbde5e086b08e4b5fbc8c4e986c135357fd69f71e64748"
+      },
+      {
+        "path": "workbuddy-queue/connector-events.jsonl",
+        "status": "observed",
+        "sha256": "c7c5183db7812a18f3e87fbb0463eff9fcbc3b7edbf552accb9bb762dc30482a",
+        "declared_sha256": "c7c5183db7812a18f3e87fbb0463eff9fcbc3b7edbf552accb9bb762dc30482a"
+      },
+      {
+        "path": "workbuddy-queue/client-trace/tool-events.jsonl",
+        "status": "observed",
+        "sha256": "053224b116476e31b3a7a2cb64ce4c84394a2c36a3eef59007e536f4d30d4687",
+        "declared_sha256": "053224b116476e31b3a7a2cb64ce4c84394a2c36a3eef59007e536f4d30d4687"
+      },
+      {
+        "path": "workbuddy-queue/client-trace/manifest.json",
+        "status": "observed",
+        "sha256": "4f0128acc67a3a678a14d01ffe7d899263fa29907efa925f8a4df244fa4fda2e",
+        "declared_sha256": "4f0128acc67a3a678a14d01ffe7d899263fa29907efa925f8a4df244fa4fda2e"
+      }
+    ],
+    "parsed_event_index": [
+      {
+        "path": "events.jsonl",
+        "line": 1,
+        "type": "run_created",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-12-06T09:23:14.558Z",
+        "line_sha256": "efac75e5060b16f94388a356f1d75321d7cd957ed648a99b7609ffa2f8e6a73a"
+      },
+      {
+        "path": "events.jsonl",
+        "line": 2,
+        "type": "session_starting",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-12-06T09:23:14.560Z",
+        "line_sha256": "d270e4d1393345e4164618205d3d3bdf73d946680f38c7e466c343c4f8c18990"
+      },
+      {
+        "path": "events.jsonl",
+        "line": 3,
+        "type": "publish",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-12-06T09:27:12.310Z",
+        "line_sha256": "3143bf891752c6d984bbd10ebd321f5b6a249e8dd4194584befdc254930189f0"
+      },
+      {
+        "path": "events.jsonl",
+        "line": 4,
+        "type": "claim",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-12-06T09:27:12.314Z",
+        "line_sha256": "ad265f1f686db6ba35cd567f17c08d6d95d14224641f7f48e9fda0311753a7b9"
+      },
+      {
+        "path": "events.jsonl",
+        "line": 5,
+        "type": "result",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-12-06T09:27:12.318Z",
+        "line_sha256": "2a03ef2a2055dc78bca3027235d6ea422400ec9aaca1767a546035a6abcd0b35"
+      },
+      {
+        "path": "events.jsonl",
+        "line": 6,
+        "type": "client_operation_trace",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-12-06T09:27:12.322Z",
+        "line_sha256": "fbaa09b04edf42ac614ac88cba48242dd9ccfc49c82ffe38eddbde8bca68debd"
+      },
+      {
+        "path": "events.jsonl",
+        "line": 7,
+        "type": "connector_receipt_vs_archive",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-12-06T09:27:12.352Z",
+        "line_sha256": "de79b5a5613500603ecc8d73a40003162f679d6e3c518f769b67635ee4ee3f9a"
+      },
+      {
+        "path": "events.jsonl",
+        "line": 8,
+        "type": "session_closed",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-12-06T09:27:12.355Z",
+        "line_sha256": "696d760d855237dc591a3f209d72997580b7f308042152a4cd5216b3c00388a8"
+      },
+      {
+        "path": "workbuddy-queue/queue-events.jsonl",
+        "line": 1,
+        "type": "publish",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-12-06T09:23:14.567Z",
+        "line_sha256": "862316066d5df222ca6c8773badb3df08b6c5fca6249774425e0982e7a758410"
+      },
+      {
+        "path": "workbuddy-queue/queue-events.jsonl",
+        "line": 2,
+        "type": "claim",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-12-06T09:26:11.427Z",
+        "line_sha256": "e030d76708aa5f6b1cf978d8a5c4067e35da2fb03732807ed617eef9b690cbed"
+      },
+      {
+        "path": "workbuddy-queue/queue-events.jsonl",
+        "line": 3,
+        "type": "result",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-12-06T09:27:09.651Z",
+        "line_sha256": "f6127a3e8e5d8a450cbe1335d3fbfa7313e14df2fad9a254dae1d2ecef713434"
+      },
+      {
+        "path": "workbuddy-queue/queue-events.jsonl",
+        "line": 4,
+        "type": "client_operation_trace",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-12-06T09:27:12.287Z",
+        "line_sha256": "0a5985da2a749ff817eb07500322d18fb9c8dc142688e2c913f413af0ba4c844"
+      },
+      {
+        "path": "workbuddy-queue/connector-events.jsonl",
+        "line": 1,
+        "type": "claim",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-12-06T09:26:09.508Z",
+        "line_sha256": "91f8d0f36e9d16bf88528a9ad06ee39818460e1568ed98ec89d2dbbf580ea71c"
+      },
+      {
+        "path": "workbuddy-queue/connector-events.jsonl",
+        "line": 2,
+        "type": "tool_response",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-12-06T09:26:09.517Z",
+        "line_sha256": "64921723a918319c2dd55097293afbb2f955055253cde74751f66f8f33948fce"
+      },
+      {
+        "path": "workbuddy-queue/connector-events.jsonl",
+        "line": 3,
+        "type": "tool_request",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-12-06T09:27:08.485Z",
+        "line_sha256": "7bafa236b9ddcbb38ef426608e90489e102a62cfc3308d058945b1ea2bd5b4ce"
+      },
+      {
+        "path": "workbuddy-queue/connector-events.jsonl",
+        "line": 4,
+        "type": "submit_result",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-12-06T09:27:08.512Z",
+        "line_sha256": "5d2dc6ca68b8dcc3c81d986616f3bdb7bfefc781e0fcb3cda0453084575b95b3"
+      },
+      {
+        "path": "workbuddy-queue/connector-events.jsonl",
+        "line": 5,
+        "type": "tool_response",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-12-06T09:27:08.523Z",
+        "line_sha256": "2f7a708e80eb10ef2400cbb364d86fb662b350c81c35905a331d7dfe8b547d58"
+      },
+      {
+        "path": "workbuddy-queue/client-trace/tool-events.jsonl",
+        "line": 1,
+        "type": "tool_call",
+        "call_id": "call_5f466cd404904bb581d49d60",
+        "tool_name": "mcp__harness-eval-task-queue__claim_next_task",
+        "timestamp": 1796549169321,
+        "line_sha256": "d8dc842a8209bddc60584f90abc29927aa5169dc1198359a3892ff5a26ce253e"
+      },
+      {
+        "path": "workbuddy-queue/client-trace/tool-events.jsonl",
+        "line": 2,
+        "type": "tool_result",
+        "call_id": "call_5f466cd404904bb581d49d60",
+        "tool_name": "mcp__harness-eval-task-queue__claim_next_task",
+        "timestamp": 1796549169548,
+        "line_sha256": "bc63ee609c7a96da11fee9fef6425b661acdfd5a0d60fdc484eee6e1e0420801"
+      },
+      {
+        "path": "workbuddy-queue/client-trace/tool-events.jsonl",
+        "line": 3,
+        "type": "tool_call",
+        "call_id": "call_4888b2de63ff4925a379bd73",
+        "tool_name": "Bash",
+        "timestamp": 1796549173505,
+        "line_sha256": "2b4b8bba76a24cc456bc5eee32015cb9c3f81ef81f4a2d9a55f51c64c458ecde"
+      },
+      {
+        "path": "workbuddy-queue/client-trace/tool-events.jsonl",
+        "line": 4,
+        "type": "tool_result",
+        "call_id": "call_4888b2de63ff4925a379bd73",
+        "tool_name": "Bash",
+        "timestamp": 1796549174285,
+        "line_sha256": "21b2571cd3ece36574a7116f7ca40f429006ec6c65ab468c4bf5a996f572208f"
+      },
+      {
+        "path": "workbuddy-queue/client-trace/tool-events.jsonl",
+        "line": 5,
+        "type": "tool_call",
+        "call_id": "call_84c17f3bbbed4ee688244b66",
+        "tool_name": "Bash",
+        "timestamp": 1796549178657,
+        "line_sha256": "7b986f2900517e02c32f2924a036aa1c77a4c16ce161268a2305e74d301489c9"
+      },
+      {
+        "path": "workbuddy-queue/client-trace/tool-events.jsonl",
+        "line": 6,
+        "type": "tool_result",
+        "call_id": "call_84c17f3bbbed4ee688244b66",
+        "tool_name": "Bash",
+        "timestamp": 1796549180437,
+        "line_sha256": "a503b9f52a2d1cca9c036c1c29606dffb4fbf85fc4838bdd7d4c44137c8716b0"
+      },
+      {
+        "path": "workbuddy-queue/client-trace/tool-events.jsonl",
+        "line": 7,
+        "type": "tool_call",
+        "call_id": "call_6b1ab001e75d41938cdb2b1f",
+        "tool_name": "Bash",
+        "timestamp": 1796549192594,
+        "line_sha256": "720184e525891fe5134ac421c93473d7127efe5045f936eec40cb149beddc991"
+      },
+      {
+        "path": "workbuddy-queue/client-trace/tool-events.jsonl",
+        "line": 8,
+        "type": "tool_result",
+        "call_id": "call_6b1ab001e75d41938cdb2b1f",
+        "tool_name": "Bash",
+        "timestamp": 1796549194368,
+        "line_sha256": "fb60df8f646c602e8c57d3f3e81f100618031717b1dbf5478adec77bc49b6fca"
+      },
+      {
+        "path": "workbuddy-queue/client-trace/tool-events.jsonl",
+        "line": 9,
+        "type": "tool_call",
+        "call_id": "call_13ef3e305e804be89c6d9e01",
+        "tool_name": "Bash",
+        "timestamp": 1796549200893,
+        "line_sha256": "a519cb21ee7d2c090e3135646df84c928459b54a334814975afa8c108b20db20"
+      },
+      {
+        "path": "workbuddy-queue/client-trace/tool-events.jsonl",
+        "line": 10,
+        "type": "tool_result",
+        "call_id": "call_13ef3e305e804be89c6d9e01",
+        "tool_name": "Bash",
+        "timestamp": 1796549202396,
+        "line_sha256": "37992867212fcc6d0da60963fd3d5b2d17f7c08efeac88eca072c8c5642423eb"
+      },
+      {
+        "path": "workbuddy-queue/client-trace/tool-events.jsonl",
+        "line": 11,
+        "type": "tool_call",
+        "call_id": "call_ef54228fb896432e95910427",
+        "tool_name": "Bash",
+        "timestamp": 1796549206681,
+        "line_sha256": "8772438d624c5e49fa5fdbfa72e7880af3a81826051ad439eede89495f0157b9"
+      },
+      {
+        "path": "workbuddy-queue/client-trace/tool-events.jsonl",
+        "line": 12,
+        "type": "tool_result",
+        "call_id": "call_ef54228fb896432e95910427",
+        "tool_name": "Bash",
+        "timestamp": 1796549208265,
+        "line_sha256": "1b207046881396d021f697b2d544f00ff100961722636075f3fba5d6324c9cb3"
+      },
+      {
+        "path": "workbuddy-queue/client-trace/tool-events.jsonl",
+        "line": 13,
+        "type": "tool_call",
+        "call_id": "call_fa3ffe619b3a490eb88dc6a5",
+        "tool_name": "mcp__harness-eval-task-queue__submit_result",
+        "timestamp": 1796549228513,
+        "line_sha256": "d0e46c054c5c66de6b845cc36ddd9542042fef3c8be50045bc3ed3114c3575e0"
+      },
+      {
+        "path": "workbuddy-queue/client-trace/tool-events.jsonl",
+        "line": 14,
+        "type": "tool_result",
+        "call_id": "call_fa3ffe619b3a490eb88dc6a5",
+        "tool_name": "mcp__harness-eval-task-queue__submit_result",
+        "timestamp": 1796549228550,
+        "line_sha256": "ce1e0d4cab164e0ea3fdf0c61d9f866740b48ef2be3f8ad46ce6ec3a989728e0"
+      }
+    ],
+    "ui_observations": [],
+    "workbuddy_capture": {
+      "capture_status": "partial_run_segment",
+      "source_capture_completeness": "unknown",
+      "source_session_id": "8f232e73-0dae-45bc-b5db-f9b1506f7a88",
+      "tool_calls": 7,
+      "paired_tool_results": 7,
+      "unpaired_tool_calls": [],
+      "raw_session_copied": false,
+      "manifest_ref": "workbuddy-queue/client-trace/manifest.json",
+      "manifest_sha256": "4f0128acc67a3a678a14d01ffe7d899263fa29907efa925f8a4df244fa4fda2e",
+      "missing": [
+        "one_or_more_tool_results_missing",
+        "hidden_model_reasoning_not_collected",
+        "client_log_completeness_not_independently_verified"
+      ]
+    },
+    "parser_status": "observed",
+    "duplicate_call_ids": [
+      "call_5f466cd404904bb581d49d60",
+      "call_4888b2de63ff4925a379bd73",
+      "call_84c17f3bbbed4ee688244b66",
+      "call_6b1ab001e75d41938cdb2b1f",
+      "call_13ef3e305e804be89c6d9e01",
+      "call_ef54228fb896432e95910427",
+      "call_fa3ffe619b3a490eb88dc6a5"
+    ],
+    "tool_pairing": {
+      "pairs": [
+        {
+          "call_id": "call_5f466cd404904bb581d49d60",
+          "tool_name": "mcp__harness-eval-task-queue__claim_next_task",
+          "call_path": "workbuddy-queue/client-trace/tool-events.jsonl",
+          "call_line": 1,
+          "result_path": "workbuddy-queue/client-trace/tool-events.jsonl",
+          "result_line": 2
+        },
+        {
+          "call_id": "call_4888b2de63ff4925a379bd73",
+          "tool_name": "Bash",
+          "call_path": "workbuddy-queue/client-trace/tool-events.jsonl",
+          "call_line": 3,
+          "result_path": "workbuddy-queue/client-trace/tool-events.jsonl",
+          "result_line": 4
+        },
+        {
+          "call_id": "call_84c17f3bbbed4ee688244b66",
+          "tool_name": "Bash",
+          "call_path": "workbuddy-queue/client-trace/tool-events.jsonl",
+          "call_line": 5,
+          "result_path": "workbuddy-queue/client-trace/tool-events.jsonl",
+          "result_line": 6
+        },
+        {
+          "call_id": "call_6b1ab001e75d41938cdb2b1f",
+          "tool_name": "Bash",
+          "call_path": "workbuddy-queue/client-trace/tool-events.jsonl",
+          "call_line": 7,
+          "result_path": "workbuddy-queue/client-trace/tool-events.jsonl",
+          "result_line": 8
+        },
+        {
+          "call_id": "call_13ef3e305e804be89c6d9e01",
+          "tool_name": "Bash",
+          "call_path": "workbuddy-queue/client-trace/tool-events.jsonl",
+          "call_line": 9,
+          "result_path": "workbuddy-queue/client-trace/tool-events.jsonl",
+          "result_line": 10
+        },
+        {
+          "call_id": "call_ef54228fb896432e95910427",
+          "tool_name": "Bash",
+          "call_path": "workbuddy-queue/client-trace/tool-events.jsonl",
+          "call_line": 11,
+          "result_path": "workbuddy-queue/client-trace/tool-events.jsonl",
+          "result_line": 12
+        },
+        {
+          "call_id": "call_fa3ffe619b3a490eb88dc6a5",
+          "tool_name": "mcp__harness-eval-task-queue__submit_result",
+          "call_path": "workbuddy-queue/client-trace/tool-events.jsonl",
+          "call_line": 13,
+          "result_path": "workbuddy-queue/client-trace/tool-events.jsonl",
+          "result_line": 14
+        }
+      ],
+      "unpaired_calls": [],
+      "orphan_results": []
+    },
+    "tool_calls": null,
+    "tool_results": null,
+    "final_response": [],
+    "missing": [
+      {
+        "field": "product.product_version",
+        "reason": "unknown",
+        "detail": "Not yet captured by this adapter."
+      },
+      {
+        "field": "product.model",
+        "reason": "not_visible",
+        "detail": "Model identity is not assumed from the product name."
+      },
+      {
+        "field": "environment.permissions.enforcement",
+        "reason": "unknown",
+        "detail": "Requested permission mode is recorded, but runtime enforcement is not verified."
+      },
+      {
+        "field": "adapter.effective_model",
+        "reason": "unknown",
+        "detail": "Session adapter reported this field as unavailable."
+      },
+      {
+        "field": "adapter.effective_mode",
+        "reason": "unknown",
+        "detail": "Session adapter reported this field as unavailable."
+      },
+      {
+        "field": "adapter.runtime_skill_state",
+        "reason": "unknown",
+        "detail": "Session adapter reported this field as unavailable."
+      },
+      {
+        "field": "adapter.runtime_permission_state",
+        "reason": "unknown",
+        "detail": "Session adapter reported this field as unavailable."
+      },
+      {
+        "field": "adapter.internal_trace",
+        "reason": "unknown",
+        "detail": "Session adapter reported this field as unavailable."
+      },
+      {
+        "field": "adapter.task_success_not_independently_verified",
+        "reason": "unknown",
+        "detail": "Session adapter reported this field as unavailable."
+      },
+      {
+        "field": "adapter.client_operation_trace_partial",
+        "reason": "unknown",
+        "detail": "Session adapter reported this field as unavailable."
+      }
+    ]
+  },
+  "usage": {
+    "records": [],
+    "raw": null,
+    "source": "unknown",
+    "scope": "unknown",
+    "aggregation": "none",
+    "semantics_observation": null
+  },
+  "artifacts": [
+    {
+      "path": "outputs/493-18_1_output.xlsx",
+      "evidence_path": "artifacts/outputs/493-18_1_output.xlsx",
+      "declared_sha256": "e85690c94d54ef61ea7a2b6d119da21b2cdbe6b5a3cc41a737aa3dffde8e5519",
+      "actual_sha256": "e85690c94d54ef61ea7a2b6d119da21b2cdbe6b5a3cc41a737aa3dffde8e5519",
+      "status": "observed"
+    }
+  ],
+  "scoring": {
+    "status": "failed",
+    "trusted": true,
+    "score_file": {
+      "path": "F:\\大学\\大三上\\Harness评测-交付\\runs\\review\\workbuddy-493-18-rerun-2026-12-06-tc1\\score-raw.json",
+      "sha256": "0c982abc89d2c6b0c2bdde9517813b28a0a6fdef0916c8e3cc87c2e4dc659f4a"
+    },
+    "raw_score": null,
+    "report_score": null,
+    "local_checks": null,
+    "reason": "official_single_case_comparison",
+    "identity_checks": {
+      "run_id": true,
+      "case_id": true,
+      "instance_id": true,
+      "output_sha256": true
+    },
+    "output": {
+      "path": "F:\\大学\\大三上\\Harness评测-交付\\runs\\自动化\\2026-12-06T092314-540Z-spreadsheetbench-493-18-tc1-workbuddy-2e1a8eb6\\artifacts\\outputs\\493-18_1_output.xlsx",
+      "sha256": "e85690c94d54ef61ea7a2b6d119da21b2cdbe6b5a3cc41a737aa3dffde8e5519",
+      "run_artifact_sha256": "e85690c94d54ef61ea7a2b6d119da21b2cdbe6b5a3cc41a737aa3dffde8e5519",
+      "artifact_evidence_status": "observed"
+    },
+    "evaluator": {
+      "version": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+      "sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8"
+    },
+    "mismatch_reasons": []
+  },
+  "exceptions": null,
+  "operator_actions": [],
+  "unknowns": [
+    {
+      "field": "product.product_version",
+      "reason": "unknown",
+      "detail": "Not yet captured by this adapter."
+    },
+    {
+      "field": "product.model",
+      "reason": "not_visible",
+      "detail": "Model identity is not assumed from the product name."
+    },
+    {
+      "field": "environment.permissions.enforcement",
+      "reason": "unknown",
+      "detail": "Requested permission mode is recorded, but runtime enforcement is not verified."
+    },
+    {
+      "field": "adapter.effective_model",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.effective_mode",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.runtime_skill_state",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.runtime_permission_state",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.internal_trace",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.task_success_not_independently_verified",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.client_operation_trace_partial",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "product.product_version",
+      "reason": "unknown",
+      "detail": "Not yet captured by this adapter."
+    },
+    {
+      "field": "product.model",
+      "reason": "not_visible",
+      "detail": "Model identity is not assumed from the product name."
+    },
+    {
+      "field": "environment.permissions.enforcement",
+      "reason": "unknown",
+      "detail": "Requested permission mode is recorded, but runtime enforcement is not verified."
+    },
+    {
+      "field": "adapter.effective_model",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.effective_mode",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.runtime_skill_state",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.runtime_permission_state",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.internal_trace",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.task_success_not_independently_verified",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.client_operation_trace_partial",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    }
+  ],
+  "evidence_files": [
+    {
+      "path": "run.json",
+      "status": "observed",
+      "sha256": "6cec90bd631d87d5ef669b6b3515ee67ee7f0239089f7c223369a81fca19a90c",
+      "declared_sha256": null
+    },
+    {
+      "path": "trace.json",
+      "status": "observed",
+      "sha256": "8b0d85a32904672c4e7d67092fc4903c2fce1ca0fbb885ee6bd00110be69db3c",
+      "declared_sha256": null
+    },
+    {
+      "path": "case.json",
+      "status": "observed",
+      "sha256": "25ce79f712c3ed0a03e534f0d557251668593e908621a1c43d142825bc975660",
+      "declared_sha256": null
+    },
+    {
+      "path": "events.jsonl",
+      "status": "observed",
+      "sha256": "6db12c9b5cfa09440e9f65e3edcf94f02718cf5b2e92dc03473b90cff3a08822",
+      "declared_sha256": "6db12c9b5cfa09440e9f65e3edcf94f02718cf5b2e92dc03473b90cff3a08822"
+    },
+    {
+      "path": "inputs/1_493-18_input.xlsx",
+      "status": "observed",
+      "sha256": "0ea386d79f13d65b7e89b457fe3c434dc505a696f45045a0019ab02335a42db7",
+      "declared_sha256": "0ea386d79f13d65b7e89b457fe3c434dc505a696f45045a0019ab02335a42db7"
+    },
+    {
+      "path": "prompt.md",
+      "status": "observed",
+      "sha256": "5f39bb19394c2fb76633e72d74cde1ca683b12df7860c5a7625b30485ddb0320",
+      "declared_sha256": "5f39bb19394c2fb76633e72d74cde1ca683b12df7860c5a7625b30485ddb0320"
+    },
+    {
+      "path": "workbuddy-queue/queue-events.jsonl",
+      "status": "observed",
+      "sha256": "1d1f5a910d31b3c017cbde5e086b08e4b5fbc8c4e986c135357fd69f71e64748",
+      "declared_sha256": "1d1f5a910d31b3c017cbde5e086b08e4b5fbc8c4e986c135357fd69f71e64748"
+    },
+    {
+      "path": "workbuddy-queue/result-summary.json",
+      "status": "observed",
+      "sha256": "3246d35837b2c8c8dd0b664a0bb1a2c67d6b6494442b5201759f6c5554e1744a",
+      "declared_sha256": "3246d35837b2c8c8dd0b664a0bb1a2c67d6b6494442b5201759f6c5554e1744a"
+    },
+    {
+      "path": "workbuddy-queue/connector-events.jsonl",
+      "status": "observed",
+      "sha256": "c7c5183db7812a18f3e87fbb0463eff9fcbc3b7edbf552accb9bb762dc30482a",
+      "declared_sha256": "c7c5183db7812a18f3e87fbb0463eff9fcbc3b7edbf552accb9bb762dc30482a"
+    },
+    {
+      "path": "workbuddy-queue/client-trace/tool-events.jsonl",
+      "status": "observed",
+      "sha256": "053224b116476e31b3a7a2cb64ce4c84394a2c36a3eef59007e536f4d30d4687",
+      "declared_sha256": "053224b116476e31b3a7a2cb64ce4c84394a2c36a3eef59007e536f4d30d4687"
+    },
+    {
+      "path": "workbuddy-queue/client-trace/manifest.json",
+      "status": "observed",
+      "sha256": "4f0128acc67a3a678a14d01ffe7d899263fa29907efa925f8a4df244fa4fda2e",
+      "declared_sha256": "4f0128acc67a3a678a14d01ffe7d899263fa29907efa925f8a4df244fa4fda2e"
+    },
+    {
+      "path": "artifacts/outputs/493-18_1_output.xlsx",
+      "status": "observed",
+      "sha256": "e85690c94d54ef61ea7a2b6d119da21b2cdbe6b5a3cc41a737aa3dffde8e5519",
+      "declared_sha256": "e85690c94d54ef61ea7a2b6d119da21b2cdbe6b5a3cc41a737aa3dffde8e5519"
+    }
+  ]
+}

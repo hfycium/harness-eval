@@ -1,0 +1,7 @@
+{"type":"run_created","run_id":"dsh-container-2026-12-06T041937-314Z","at":"2026-12-06T04:19:38.751Z","boundary":"docker-container","network":"restricted"}
+{"type":"session","sessionId":"session-635dee7d-eca6-4040-aaad-71076caa4b09","cwd":"/workspace"}
+{"type":"status","phase":"turn_start","turn":1}
+{"type":"status","phase":"step_start","turn":1,"step":1}
+{"type":"status","phase":"step_end","turn":1,"step":1,"usage":{"inputTokens":0,"outputTokens":0,"totalTokens":0}}
+{"type":"status","phase":"turn_end","turn":1,"reason":{"kind":"error","error":{"message":"No API key for provider: chatanywhere","code":"PI_AI_ERROR"}}}
+{"type":"final","sessionId":"session-635dee7d-eca6-4040-aaad-71076caa4b09","reason":{"kind":"error","error":{"message":"No API key for provider: chatanywhere","code":"PI_AI_ERROR"}},"text":""}

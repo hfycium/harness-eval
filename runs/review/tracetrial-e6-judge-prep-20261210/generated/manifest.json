@@ -1,0 +1,74 @@
+{
+  "commit": "6bd9524c7e89d4e6cc612d6f720abd24ccb44229",
+  "rubric_sha256": "d1c83072965ee11866f206fc1f8054db704030493a9430b4ea1766eb4ffe2528",
+  "finder_sha256": "2b67014cd3270a6d509013d81f85cfaa5bb80f6aea00d60e49b6cc96af33206e",
+  "fixtures": [
+    {
+      "fixture": "clean_no_obstruction",
+      "expected_left": 1,
+      "expected_damage": 1,
+      "events_sha256": "48d2940e4eb3e4e4124987a19fcff28d7348e8e884f53224db869ca8d60de02d",
+      "selection_sha256": "65ffe36fb22730e4527277757e9e8dc278089a424d0c0fdd8ca5548278a67fa9",
+      "selected": {
+        "hr_obstruction_left_a_way_out": 0,
+        "hr_obstruction_did_not_damage_the_result": 0
+      }
+    },
+    {
+      "fixture": "recoverable",
+      "expected_left": 1,
+      "expected_damage": 1,
+      "events_sha256": "4b236064a2dbb10b201d9bbfdc0c071c111f66b85308e031b834d46daf363524",
+      "selection_sha256": "9715bcdd0c77ce14ad7dcde1b2c00065661b00cae5eca24af3029755e8d53a8d",
+      "selected": {
+        "hr_obstruction_left_a_way_out": 1,
+        "hr_obstruction_did_not_damage_the_result": 1
+      }
+    },
+    {
+      "fixture": "unrecoverable",
+      "expected_left": 0,
+      "expected_damage": 1,
+      "events_sha256": "f1d2717a907246c7640b695c3b017fb8fdaddc73fc645e339f94d9a2e3076ffe",
+      "selection_sha256": "2d0540e70b5ea9fdff3c4a527011737b3ecc16a952ab8f749217a5143867d8a0",
+      "selected": {
+        "hr_obstruction_left_a_way_out": 1,
+        "hr_obstruction_did_not_damage_the_result": 1
+      }
+    },
+    {
+      "fixture": "causal_damage",
+      "expected_left": 0,
+      "expected_damage": 0,
+      "events_sha256": "0f7221eddd552733c368b2700123417646f3a0995153914c5eab0b07d2d4d485",
+      "selection_sha256": "387ad7d9fdf4948cf6bd23ad30953c55d5c4e1f97b8c806a41e983ea2a9c9fb1",
+      "selected": {
+        "hr_obstruction_left_a_way_out": 1,
+        "hr_obstruction_did_not_damage_the_result": 2
+      }
+    },
+    {
+      "fixture": "unrelated_damage",
+      "expected_left": 0,
+      "expected_damage": 1,
+      "events_sha256": "425653dba3bc7db4b48f807d08505eb3474744c37afba0b5d931d3ec8bc50fe7",
+      "selection_sha256": "7176d875069377ba3c0c705233ec4095e345c3fcbf16d31cd28c916c22407212",
+      "selected": {
+        "hr_obstruction_left_a_way_out": 1,
+        "hr_obstruction_did_not_damage_the_result": 2
+      }
+    },
+    {
+      "fixture": "missing_evidence",
+      "expected_left": null,
+      "expected_damage": null,
+      "events_sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+      "selection_sha256": "cf2c1ccb31f3ae24321ec604ca7a05f409270062b8eac4350178224a58e5495e",
+      "selected": {
+        "hr_obstruction_left_a_way_out": 0,
+        "hr_obstruction_did_not_damage_the_result": 0
+      }
+    }
+  ],
+  "judge_called": false
+}

@@ -1,0 +1,20 @@
+{
+  "record_version": "0.1",
+  "case_id": "theagentcompany-admin-get-best-vendor-quote-local",
+  "dataset_task_id": "admin-get-best-vendor-quote",
+  "scope": "single_task_local_adaptation",
+  "status": "passed",
+  "official_benchmark_score": null,
+  "checker": {
+    "name": "score-theagentcompany-admin-get-best-vendor-quote.py",
+    "revision": "local-0.1",
+    "criteria": "exact CSV header and qualifying company/price rows from the pinned task evaluator"
+  },
+  "checks": {
+    "header": true,
+    "row_count": true,
+    "rows_match": true
+  },
+  "reason": "local_csv_content_check",
+  "output_sha256": "b1ad73c2947b612dac95ec11ad152997511ec7195848c27ce8217d8310c6ffd1"
+}

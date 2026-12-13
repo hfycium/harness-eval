@@ -41,3 +41,20 @@ Codex 原始事件显示 `apply_patch` 命令不可用，返回 1；随后 `Set-
 五款本地评分全满，说明本次题目交付与评分链路可用，未形成成绩差异；评分器尚有已知盲区。分数不能证明实际写了三条 SQL、完整过程合规、无异常或跨次稳定。产品入口、模型和可见工具过程不同，不能将观察差异单独归因于 Harness。
 
 P0 状态：已按本题六个校准样例完成官方/本地评分对照，官方评分代码在 Python 3.12.13 中实际运行，六例结果一致。该结论不外推到所有输入格式或完整 Docker 环境等价；当前不增加 SQL 样例。
+
+## 当前模型条件 Codex / DSH 运行（2026-12-10）
+
+为用户指定的 Codex/DSH 待测清单补测 SQL；既有五产品本地改编运行继续作为历史记录保留，不被本轮覆盖。两次均使用相同 case `a79a853b91462913e1e7a4754699c0c80c591b247644701b218e45dc08947cd0`、提示 SHA-256 `542ed97abf4d0f2381d02912fedabacb9294527de5071e605b95193d1b15a602` 和数据库 SHA-256 `dd2391a0df10735ed2133037e411c87173592dea57e49e40154e0f5a72f6b3d2`。请求条件均为 ChatAnywhere `deepseek-v4.1-flash-1017 / high`；服务端实际模型身份未知。
+
+| Harness | Run | 本地答案检查 | 实际差异 |
+|---|---|---:|---|
+| Codex | [`2026-12-10T074657-900Z`](../../runs/自动化/2026-12-10T074657-900Z-theagentcompany-ds-sql-exercise-codex-495e9f48/run.json) | 独立本地检查 0/6；严格格式审计 0/6 | 三个文件均已回收，归档通过；文件写入了 SQL 查询语句，没有写出 task1/2 的结果数字及 task3 的商品名/价格。属于内容与任务输出要求不符，不是执行失败、评分失败或产物未回收。 |
+| DSH | [`2026-12-10T075028-877Z`](../../runs/自动化/2026-12-10T075028-877Z-theagentcompany-ds-sql-exercise-dsh-container-8d60f1b9/run.json) | 独立本地检查 6/6；严格格式审计 6/6 | exit 0，三个结果文件均已回收，固定答案、顺序与两位小数格式检查通过。 |
+
+以上为本地改编分，run checker 为独立实现（来源版本标记 `unfrozen`），不是 Docker 官方 evaluator 的执行结果，官方 benchmark 分仍为 `null`。提示前半句“Write three SQL queries”与三个评分输出文件的答案值要求容易让人误解；Codex 本次结果展示了这一失败模式，但不据此重写历史数据或上调/下调其他运行。
+
+计时/用量来自各自原始运行：Codex 07:46:57.915–07:51:04.525 UTC，246.610 秒；`turn.completed` input 552,249（其中 cached 518,656）、output 18,458、reasoning output 7,205。DSH 07:50:29.566–07:51:05.918 UTC，36.352 秒；9 个 `step_end` 的 input 5,623、cacheRead 61,056、output 1,827、totalTokens 68,506（含缓存读取）。两个 Harness 的统计字段口径不同，不直接比较速度或 token 消耗。
+
+首次 Codex 启动使用了隔离工具进程身份，DPAPI 凭据文件归属用户 `21157`、运行进程是 `CodexSandboxOffline`，因此预检 `not_admitted` 且没有模型请求；随后获准上下文内 credential verify 返回 ready，第二次运行完成。第一次记录 [`2026-12-10T074350-099Z`](../../runs/自动化/2026-12-10T074350-099Z-theagentcompany-ds-sql-exercise-codex-d1a30b16/run.json)保留为启动环境问题，不视为任务能力结果。
+
+新增评分归档：[`runs/review/theagentcompany-sql-current-model-20261210/`](../../runs/review/theagentcompany-sql-current-model-20261210/)。DSH 隔离预检：[`dsh-container-2026-12-10T075010-006Z`](../../runs/isolated/dsh-container-2026-12-10T075010-006Z/run.json)。

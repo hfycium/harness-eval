@@ -1,0 +1,48 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-install-openjdk",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-install-openjdk/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-install-openjdk/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-install-openjdk/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-install-openjdk/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-install-openjdk/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "0022a8aaae574acd5d41a13cddf19970384086d3741df68378930fe7444e812b",
+    "dependencies.yml": "d537235431130909731660014082a157d9ee5a9be2e32792fdc0e91f595c1f92",
+    "Dockerfile": "573ba152f21a048937df89848b8611d9a051178d7cb56b75b41766fd1edd5c90",
+    "evaluator.py": "f7fa1360a5f7c2bf048f07d7558767b9fd55c609eecad7a81e6d2a1f3c8ba485",
+    "checkpoints.md": "09e0f745951768cc7f81a6eafde33065c88a812ef69ed08fbb460c3954f39137"
+  },
+  "task_instruction": "Install OpenJDK 17",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-install-openjdk-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [],
+    "raw_dependencies": [
+      "# this task doesn't need any dependency"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-install-openjdk/evaluator.py",
+    "sha256": "f7fa1360a5f7c2bf048f07d7558767b9fd55c609eecad7a81e6d2a1f3c8ba485",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 2 points in total. \n\n## Checkpoint 1 (1pt)\n\nOpenJDK is installed (java --version returns “openjdk xxx”)\n\n## Checkpoint 2 (1pt)\n\nOpenJDK 17 is installed (openjdk 17.xx keyword is in it)\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

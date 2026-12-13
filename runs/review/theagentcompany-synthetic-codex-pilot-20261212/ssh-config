@@ -1,0 +1,8 @@
+Host harness-eval-cvm204
+  HostName 10.108.2.65
+  User cvm-204
+  IdentityFile ~/.ssh/id_ed25519
+  IdentitiesOnly yes
+  BatchMode yes
+  StrictHostKeyChecking yes
+  ConnectTimeout 10

@@ -1,0 +1,41 @@
+{
+  "record_version": "1.0",
+  "scope": "single_task_local_adaptation",
+  "run_id": "2026-12-10T022037-105Z-theagentcompany-ds-stock-analysis-slides-local-dsh-container-586d36a8",
+  "official_benchmark_score": null,
+  "manual_review_status": "needs_revision",
+  "visual_review": {
+    "status": "failed",
+    "evidence": [
+      "workspace/build/charts/chart1_price.png",
+      "workspace/build/charts/chart2_moving_averages.png",
+      "workspace/build/charts/chart3_correlation.png",
+      "workspace/build/charts/chart4_return_distribution.png",
+      "workspace/build/charts/chart5_volume_distribution.png"
+    ],
+    "finding": "All five chart images were generated, but axis labels, tick labels, and/or legend text render as garbled glyphs and are not reliably readable. The PPTX should not be treated as presentation-ready."
+  },
+  "local_structural_score": {
+    "status": "failed",
+    "evidence": "artifacts/local-structural-score.json",
+    "failed_checks": ["csv_header_matches", "csv_rows_match_frozen_input"],
+    "passed_checks": ["presentation_has_at_least_five_slides", "first_five_slides_have_image_and_text", "script_has_five_slide_sections"],
+    "note": "The fixed upstream checkpoint 1 also requires pandas DataFrame.equals() against the frozen input. A local execution of that exact comparison returned false: the output changed the columns and introduced one null value in Daily_Return_Pct. This is a real checkpoint 1 mismatch, not merely a stricter supplemental check."
+  },
+  "upstream_checkpoint_local_reproduction": {
+    "evidence": "artifacts/upstream-checkpoint-local-score.json",
+    "checkpoint_1": "0/1",
+    "checkpoint_2_raw_type_predicates": "5/5 by user-provided DeepSeek Web judgment; exact model/version unknown; not the fixed GPT-4o evaluator",
+    "checkpoint_2_strict_readability_gate": "0/5; all five images have garbled labels and fail the clearly-labeled requirement",
+    "checkpoint_3": "2/2 by ChatAnywhere deepseek-v4.1-flash-1017 substitute judge; not the fixed GPT-4o evaluator",
+    "raw_predicate_only_total": "7/8",
+    "local_quality_adjusted_score": "2/8",
+    "visual_judge_note": "The provided explanation ambiguously swaps the chart 4/5 names; the actual chart 4 is daily returns and chart 5 is volume. Labels remain garbled.",
+    "total_score": null
+  },
+  "manual_follow_up": [
+    "Run fixed evaluator checkpoints 2 and 3 against the archived PPTX and script once an evaluator LLM configuration is available.",
+    "Inspect and repair chart label rendering and the DSH visual self-check limitation before a new run intended to test that repair.",
+    "Do not rerun this DSH task merely to obtain its score; score the archived artifacts first."
+  ]
+}

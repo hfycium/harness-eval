@@ -1,0 +1,31 @@
+{
+  "record_version": "1.0",
+  "dataset": "SpreadsheetBench/sample_data_200",
+  "dataset_task_id": "99-24",
+  "scope": "official_task_level_three_instance_aggregation",
+  "condition": "codex in docker container boundary (harness-eval-codex:0.172.0; inputs/outputs only; model-API-only network)",
+  "evaluator": {
+    "revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+    "sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8"
+  },
+  "test_case_results": [
+    0,
+    0,
+    0
+  ],
+  "soft_restriction": 0.0,
+  "hard_restriction": 0,
+  "instance_score_refs": [
+    "runs\\review\\2026-12-05T181534-294Z-spreadsheetbench-99-24-tc1-codex-container-038229d8-official-score\\score-raw.json",
+    "runs\\review\\2026-12-05T121819-128Z-spreadsheetbench-99-24-tc2-codex-84856a7f-official-score\\score-raw.json",
+    "runs\\review\\2026-12-05T183048-140Z-spreadsheetbench-99-24-tc3-codex-container-03385501-official-score\\score-raw.json"
+  ],
+  "instance_boundary_note": {
+    "tc1": "container, isolated retest 2026-12-06; execution timed_out at 900 s but the artifact had already been written and was scored",
+    "tc2": "not rerun: the Codex tc2 artifact was produced before that run hit the 900 s timeout and was supplemented from the run's temporary output directory (not Runner-collected), then scored with the fixed official comparator -> failed, 1 cell (Paid!D23). No clean isolated Codex tc2 run exists.",
+    "tc3": "container, isolated retest 2026-12-06"
+  },
+  "status": "scored",
+  "supersedes": "then-current Codex 99-24 state (never aggregated: tc1 passed under an answer-visible boundary, tc2 timed out, tc3 had two conflicting results)",
+  "ranking_note": "One isolated run; the task is weakly discriminative (scored range differs from input by 0/1/3 cells) and cannot support product rankings."
+}

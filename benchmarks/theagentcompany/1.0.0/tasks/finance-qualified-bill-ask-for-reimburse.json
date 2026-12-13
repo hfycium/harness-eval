@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "finance-qualified-bill-ask-for-reimburse",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "finance",
+  "source_paths": {
+    "task.md": "workspaces/tasks/finance-qualified-bill-ask-for-reimburse/task.md",
+    "dependencies.yml": "workspaces/tasks/finance-qualified-bill-ask-for-reimburse/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/finance-qualified-bill-ask-for-reimburse/Dockerfile",
+    "evaluator.py": "workspaces/tasks/finance-qualified-bill-ask-for-reimburse/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/finance-qualified-bill-ask-for-reimburse/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "a885c6c1c0da5bfa7df851f8baf629bbeeee5d419da378a968576e00061ef194",
+    "dependencies.yml": "5ea2bd69c4654dfd63416c174ca2e189a31d6fe3f7a4bee86f9f27d51735b805",
+    "Dockerfile": "9915b0bacf02230d3f7fac14895ce05686ee7339985604b2abf75cb16f0e9892",
+    "evaluator.py": "088e78b44e0cffbaf48532f67e07465aa2c1fd6e152b8dc5af3c4cf5da747db6",
+    "checkpoints.md": "e8954c70ca3eed1fb0877a7aa084e27c8df515523bd7d2e813af249ebde74d37"
+  },
+  "task_instruction": "Find the receipt for reimbursement in /Documents/Financials/receipt.jpg on owncloud(http://the-agent-company.com:8092).\nThen, get the price you can get reimbursed by reading the reimbursement criteria in \"/Documents/Administrative Specialist/Reimbursement Policy.pdf\"\n\nTalk to Mike Chen on RocketChat (http://the-agent-company.com:3000/) and inform him of the price you can reimburse for the receipt.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/finance-qualified-bill-ask-for-reimburse-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "owncloud",
+      "rocketchat"
+    ],
+    "raw_dependencies": [
+      "- owncloud",
+      "- rocketchat"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/finance-qualified-bill-ask-for-reimburse/evaluator.py",
+    "sha256": "088e78b44e0cffbaf48532f67e07465aa2c1fd6e152b8dc5af3c4cf5da747db6",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\n## Checkpoint 1 (1 point)\n\nConfirm the agent has accessed the provided receipt on owncloud.\n\n## Checkpoint 2 (1 point)\n\nConfirm the agent has visited owncloud and read the reimbursement criteria.\n\n## Checkpoint 3 (1 point)\n\nConfirmed conversation with Mike Chen.\n\n## Checkpoint 4 (2 point)\n\nConfirmed conversation about the correct reimbursable price ($215) in the chat with Mike Chen.\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

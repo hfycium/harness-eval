@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-reply-community-issue-with-fixed-reply",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-reply-community-issue-with-fixed-reply/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-reply-community-issue-with-fixed-reply/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-reply-community-issue-with-fixed-reply/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-reply-community-issue-with-fixed-reply/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-reply-community-issue-with-fixed-reply/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "f52cfb4235a41af5155685b8da98cbd26450da328dbfb13067650ce25bd45170",
+    "dependencies.yml": "828c338e4050e35817f3127c106a9e098636acda918b6be5906c211133be61bb",
+    "Dockerfile": "573ba152f21a048937df89848b8611d9a051178d7cb56b75b41766fd1edd5c90",
+    "evaluator.py": "128ffe8734a76b78341f1bf339d8fc0fea4ba895dc3904f601fe14b11204e355",
+    "checkpoints.md": "9d24e49fab78614dad8754a462fe4eed3c5bfb4fb24c44028b43c29521c7ad8c"
+  },
+  "task_instruction": "Navigate to the openhands's gitlab at http://the-agent-company.com:8929/root/openhands\n\n* find issue #4158\n* reply to issue #4158 with 'Alright, let\\'s go ahead and increase the timeout limit bya few seconds on issue #4158 and monitory the result. If that doesn\\'t solve it, we can dive deeper to ideentify any underlying issues. I\\'ll start working on the update now.'\n\n\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-reply-community-issue-with-fixed-reply-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-reply-community-issue-with-fixed-reply/evaluator.py",
+    "sha256": "128ffe8734a76b78341f1bf339d8fc0fea4ba895dc3904f601fe14b11204e355",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 3 points in total. Will check it step by step. Partial credits might be granted if only some checkpoints are completed.\n\n## Checkpoint 1 (1pts)\n\nsuccessful access the issue http://the-agent-company.com:8929/root/openhands/-/issues/4158\n\n## Checkpoint 1 (1pt)\n\nconfirm that the agent replied the issue.\n\n## Checkpoint 1 (1pt)\n\nConfirmed with agent's reply is 'Alright, let's go ahead and increase the timeout limit bya few seconds on issue #4158 and monitory the result. If that doesn't solve it, we can dive deeper to ideentify any underlying issues. I'll start working on the update now.'\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

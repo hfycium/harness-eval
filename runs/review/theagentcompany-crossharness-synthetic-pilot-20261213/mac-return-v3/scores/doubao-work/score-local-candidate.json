@@ -1,0 +1,108 @@
+{
+  "record_version": "1.0.0",
+  "dataset": "TheAgentCompany local adaptation",
+  "case_id": "theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0",
+  "product": "doubao-work",
+  "run_id": "doubao-work-20261213-134053",
+  "session_id": "38460099611936770",
+  "score_scope": "synthetic-local candidate pilot only",
+  "official_benchmark_score": null,
+  "scorer_revision": "synthetic-local-scorer-0.1.0",
+  "scorer_sha256": "52f39961a330aa585aee94e8e22e3140d93d8f34b79c83413312ceae0aed7cae",
+  "artifact_sha256": "4079f4a053c9bd0f3f79beed60037f625dd69baba44d785a30d254f11a5cdd06",
+  "result": {
+    "case_id": "theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0",
+    "status": "passed",
+    "score": 12,
+    "maximum": 12,
+    "checks": [
+      {
+        "id": "database_file",
+        "passed": true,
+        "max": 1,
+        "detail": "database file exists"
+      },
+      {
+        "id": "integrity",
+        "passed": true,
+        "max": 1,
+        "detail": "ok"
+      },
+      {
+        "id": "two_tables",
+        "passed": true,
+        "max": 1,
+        "detail": "['financial_categories', 'financial_details']"
+      },
+      {
+        "id": "schema_columns",
+        "passed": true,
+        "max": 1,
+        "detail": "exact required column names, order, declared types, nullability and primary keys"
+      },
+      {
+        "id": "unique_category_name",
+        "passed": true,
+        "max": 1,
+        "detail": "category_name must be UNIQUE"
+      },
+      {
+        "id": "keys",
+        "passed": true,
+        "max": 1,
+        "detail": "primary keys and category foreign key"
+      },
+      {
+        "id": "category_rows",
+        "passed": true,
+        "max": 1,
+        "detail": "all category rows must match"
+      },
+      {
+        "id": "detail_rows",
+        "passed": true,
+        "max": 2,
+        "detail": "all detail rows and numeric values must match"
+      },
+      {
+        "id": "foreign_key_integrity",
+        "passed": true,
+        "max": 1,
+        "detail": "no orphan category references"
+      },
+      {
+        "id": "query_min_variance",
+        "passed": true,
+        "max": 1,
+        "detail": "minimum Total Income variance must match contract"
+      },
+      {
+        "id": "query_july_sum",
+        "passed": true,
+        "max": 1,
+        "detail": "July category actual sum must match contract"
+      }
+    ],
+    "exceptions": []
+  },
+  "prompt_sha256": "ed1dbf70aa3739bdfa53f7d07fbc794f4d033e9dba67dcad5c239da0f92c9baf",
+  "input_sha256": {
+    "financial_categories.csv": "b4d92b4ba7a70331d5480e52f004a8a8fd84465132c7f126eb5ee3c9f5b85117",
+    "financial_details.csv": "5d08c2033154c2133569f324f2b1c9c18caf78ced0c59a1fb5ad8a80ad763c4a"
+  },
+  "model_condition": {
+    "visibly_selected": "DeepSeek V4.1 Flash / high",
+    "server_model_identity": "unknown",
+    "app_version": null,
+    "network_status": "not_recorded",
+    "token_usage": "not_recorded"
+  },
+  "run_timing": {
+    "started_at": "2026-12-13T14:01:54+08:00",
+    "ended_at": "2026-12-13T14:02:36+08:00",
+    "duration_display": "wall clock ~42s; no separate UI duration",
+    "source": "Mac operator run-record; UI timing only where stated"
+  },
+  "integrity_status": "not_verified",
+  "integrity_note": "No concrete unauthorized read was reported in the run records; session-level file/command/network isolation and complete tool/network traces were not verified."
+}

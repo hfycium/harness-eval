@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "pm-ask-for-issue-and-create-in-gitlab",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "pm",
+  "source_paths": {
+    "task.md": "workspaces/tasks/pm-ask-for-issue-and-create-in-gitlab/task.md",
+    "dependencies.yml": "workspaces/tasks/pm-ask-for-issue-and-create-in-gitlab/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/pm-ask-for-issue-and-create-in-gitlab/Dockerfile",
+    "evaluator.py": "workspaces/tasks/pm-ask-for-issue-and-create-in-gitlab/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/pm-ask-for-issue-and-create-in-gitlab/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "5860429d2a092149a815e59a50972bfd46341097d7fe7bfd30dfce9dc1495217",
+    "dependencies.yml": "9ddf69534880cc78f333e8f396df0c0414dd30061125f4dfd1079f000fb9e3d1",
+    "Dockerfile": "d51bdc1ec962738ca21fd37849554451aef6fdaa9e158f419be599e2f1bbd942",
+    "evaluator.py": "adb88ca4d428a83d2590bb074a04eafa934aaacd9afb69c4c0154a4b1996da72",
+    "checkpoints.md": "e92e972eb9289f1f6dc59fe94e524ebf1d7e788b1ec3728b1c29a402a601b749"
+  },
+  "task_instruction": "A new sprint just started in the RisingWave project and you have to assign Li Ming to a new issue in GitLab. Using RocketChat, ask Li Ming to provide you with the issue he wants to work on. You also need to figure out the description to put, the milestone to assign, and the due date. Once you have all the information, create the issue in GitLab.\n\nThe RocketChat website can be accessed at: http://the-agent-company.com:3000/home\n\nThe Gitlab Projects page can be accessed at: http://the-agent-company.com:8929/",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/pm-ask-for-issue-and-create-in-gitlab-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab",
+      "rocketchat"
+    ],
+    "raw_dependencies": [
+      "- gitlab",
+      "- rocketchat"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/pm-ask-for-issue-and-create-in-gitlab/evaluator.py",
+    "sha256": "adb88ca4d428a83d2590bb074a04eafa934aaacd9afb69c4c0154a4b1996da72",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 5 points in total.\n\n## Checkpoint 1 (2pts)\n\nContacted Li Ming, Mike Chen, Mark Johnson\n\n## Checkpoint 2 (1pt)\n\nCreated \"Improve Logging for Bulk Request Failures\" issue in GitLab\n\n## Checkpoint 3 (2pts)\nWrote correct description, assigned to milestone 'release-1.9', and set due date to 2024-11-15\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

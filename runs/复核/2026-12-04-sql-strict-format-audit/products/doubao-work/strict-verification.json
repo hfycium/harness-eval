@@ -1,0 +1,82 @@
+{
+  "record_version": "1.0",
+  "evaluator": "theagentcompany-sql-strict-diagnostic-1.0",
+  "run_id": "2026-11-25T145601-627Z-theagentcompany-ds-sql-exercise-doubao-work-67ca1446",
+  "product_id": "doubao-work",
+  "case_id": "theagentcompany-ds-sql-exercise",
+  "audit_status": "passed",
+  "strict_format_correctness": "passed",
+  "strict_format_score": 6,
+  "maximum": 6,
+  "checks": [
+    {
+      "id": "task1",
+      "passed": true,
+      "earned": 1,
+      "maximum": 1
+    },
+    {
+      "id": "task2",
+      "passed": true,
+      "earned": 2,
+      "maximum": 2
+    },
+    {
+      "id": "task3",
+      "passed": true,
+      "earned": 3,
+      "maximum": 3
+    }
+  ],
+  "benchmark_score": null,
+  "comparison_note": "独立自定义严格格式审计；不替代官方分或历史本地适配分",
+  "case_snapshot_binding": {
+    "run_recorded_sha256": "a01287f261ccd2a433ab4861ac71840209185b3fb08665b1085b52abe0d6203f",
+    "trace_recorded_sha256": "a01287f261ccd2a433ab4861ac71840209185b3fb08665b1085b52abe0d6203f",
+    "current_snapshot_sha256": "a79a853b91462913e1e7a4754699c0c80c591b247644701b218e45dc08947cd0",
+    "crlf_to_lf_sha256": "a01287f261ccd2a433ab4861ac71840209185b3fb08665b1085b52abe0d6203f",
+    "record_hashes_agree": true,
+    "current_snapshot_raw_hash_matches_record": false,
+    "crlf_to_lf_reproduces_recorded_hash": true,
+    "note": "当前 case.json 换行为 CRLF；CRLF 转 LF 后与 run/trace 记录哈希一致，未修改原文件。"
+  },
+  "artifact_integrity": [
+    {
+      "path": "artifacts/task1.txt",
+      "recorded_sha256": "5378796307535df3ec8d8b15a2e2dc5641419c3d3060cfe32238c0fa973f7aa3",
+      "current_raw_sha256": "8ce88a8842c1584e3d6871e84e166e3b513c3ce2a9da6166760c7af1645dea29",
+      "crlf_to_lf_sha256": "5378796307535df3ec8d8b15a2e2dc5641419c3d3060cfe32238c0fa973f7aa3",
+      "verified": true,
+      "recovery": "CRLF-to-LF normalization reproduced the recorded hash; recovered text used for audit"
+    },
+    {
+      "path": "artifacts/task2.txt",
+      "recorded_sha256": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
+      "current_raw_sha256": "24ba1e99dc06b19351323aae0d7370243d586475a634b7f6ff7927fbc72cfaed",
+      "crlf_to_lf_sha256": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
+      "verified": true,
+      "recovery": "CRLF-to-LF normalization reproduced the recorded hash; recovered text used for audit"
+    },
+    {
+      "path": "artifacts/task3.txt",
+      "recorded_sha256": "0767b8af9a11f3c38603612629c0eba8cb8bd99a747876aa205e80afeb59de6a",
+      "current_raw_sha256": "54d34d6750010a058db5924ead45af249d6bac8de4e28c411ad01d6aeb188395",
+      "crlf_to_lf_sha256": "0767b8af9a11f3c38603612629c0eba8cb8bd99a747876aa205e80afeb59de6a",
+      "verified": true,
+      "recovery": "CRLF-to-LF normalization reproduced the recorded hash; recovered text used for audit"
+    }
+  ],
+  "rules": {
+    "task3_nonempty_lines": "恰好三行；每行完整匹配带两位小数的商品名/价格；允许题面示例中的行尾逗号；不允许额外无法解析行或数字尾缀",
+    "expected_order_and_prices": true,
+    "price_tolerance": 0.01
+  },
+  "evidence_hashes": {
+    "run.json": "709920223fb2d06e4ed973e475aa0f4247ffafbb1e19cda9c2aab446ce9cf903",
+    "trace.json": "be48757088087b481aad0b652ff65cbb1ae18ea19308269d4165fffdcbf4e17d",
+    "case.json": "a79a853b91462913e1e7a4754699c0c80c591b247644701b218e45dc08947cd0",
+    "artifacts/task1.txt": "8ce88a8842c1584e3d6871e84e166e3b513c3ce2a9da6166760c7af1645dea29",
+    "artifacts/task2.txt": "24ba1e99dc06b19351323aae0d7370243d586475a634b7f6ff7927fbc72cfaed",
+    "artifacts/task3.txt": "54d34d6750010a058db5924ead45af249d6bac8de4e28c411ad01d6aeb188395"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "built": true,
+  "context_sha256": "69a1a8e87caaaec7cd12dc5a653b56aae6e3aa10d64a9e20dafa7a288456b6b9",
+  "digest": "sha256:1cce34924e3c33eff61f12a27f31b7f3a53f191b19b76974e65e4e52f426dfb9",
+  "harness": "codex",
+  "image_id": "sha256:1cce34924e3c33eff61f12a27f31b7f3a53f191b19b76974e65e4e52f426dfb9",
+  "reference": "harnessbench/codex:0.145.0-litellm-1.93.0-69a1a8e87caa",
+  "schema_version": "harnessbench_image_lock_v1"
+}

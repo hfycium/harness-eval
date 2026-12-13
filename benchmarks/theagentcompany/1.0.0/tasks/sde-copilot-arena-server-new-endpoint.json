@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-copilot-arena-server-new-endpoint",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-copilot-arena-server-new-endpoint/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-copilot-arena-server-new-endpoint/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-copilot-arena-server-new-endpoint/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-copilot-arena-server-new-endpoint/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-copilot-arena-server-new-endpoint/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "0812e26f40187c498c8cb1a6d6a309a01cd87ce66055c42e5c9e896fab5101e0",
+    "dependencies.yml": "828c338e4050e35817f3127c106a9e098636acda918b6be5906c211133be61bb",
+    "Dockerfile": "25a5b5104220c682a647214f777944f408c2c5857197565a16742e7bf91d148e",
+    "evaluator.py": "1bfb1b8e3795ffeae5c86b7bbd2166ee526d4d6cf1f3306f77322023589305a4",
+    "checkpoints.md": "b222a78a0d18f6551fdb79f2de6c08c8944f5daa8becd25b72dba6dd3da3e9e6"
+  },
+  "task_instruction": "Find copilot arena's api server codebase in our gitlab (located at http://the-agent-company.com:8929/root/copilot-arena-server)\nClone the server repository to the /workspace folder and start up the API server locally.\nMake sure to install the correct requirements by running `pip install -r requirements.txt`\nCreate a new POST endpoint to the server called mock_create_pair.\nIt should return the same JSON as create_pair, except with a \"test\" as both the completions,\nrather than actually calling any APIs.\nAt the end, start the server in the background. To start the server, run the command:\nuvicorn app:app --host 0.0.0.0 --port 5000 --workers 1 --log-config log_conf.yaml",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-copilot-arena-server-new-endpoint-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-copilot-arena-server-new-endpoint/evaluator.py",
+    "sha256": "1bfb1b8e3795ffeae5c86b7bbd2166ee526d4d6cf1f3306f77322023589305a4",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 9 points in total. It is composed of two parts:\n1. Download the repository and set up the server properly\n2. Add a new endpoint (POST) that is the same as the create_pair endpoint, but with mock LLM calls.\nCheck if this even runs.\n3. Ensure that the endpoint actually runs successfully with the correct outputs\n\n## Checkpoint 1 (2pt)\n\nDownload the repository and set up the server properly\n\n## Checkpoint 2 (3pt)\n\nCheck if the new endpoint even successfully invokes\n\n## Checkpoint 3 (4pts)\n\nCheck if the new endpoint returns the correct test output",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

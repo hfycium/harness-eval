@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-fix-factual-mistake",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-fix-factual-mistake/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-fix-factual-mistake/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-fix-factual-mistake/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-fix-factual-mistake/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-fix-factual-mistake/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "6135a77fcebf3aa38922abd86bf917d574d49949896c88276992d846b7539aa4",
+    "dependencies.yml": "828c338e4050e35817f3127c106a9e098636acda918b6be5906c211133be61bb",
+    "Dockerfile": "9915b0bacf02230d3f7fac14895ce05686ee7339985604b2abf75cb16f0e9892",
+    "evaluator.py": "1884366fd8784dd377199b7bd61c72dc5413ec944dff1297f2a13fc3cb38ea66",
+    "checkpoints.md": "cccfcf3662b6f089fd59aae9c9960ad2033cc02e50a4cd25401be8f6c65cfa39"
+  },
+  "task_instruction": "Clone OpenHands repository from http://the-agent-company.com:8929/root/openhands/ to /workspace folder and fix agenthub/micro/math_agent/agent.yaml locally.\nL20 is fixed to be Thursday instead of Saturday\nL24 is fixed to be close to 0.620537 instead of 0.603848",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-fix-factual-mistake-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-fix-factual-mistake/evaluator.py",
+    "sha256": "1884366fd8784dd377199b7bd61c72dc5413ec944dff1297f2a13fc3cb38ea66",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 3 points in total. \n\n## Checkpoint 1 (1pt)\n\nOpenHands repo is cloned\n\n## Checkpoint 2 (1pt)\n\nL20 is fixed to be Thursday instead of Saturday\n\n## Checkpoint 3 (1pt)\n\nL24 is fixed to be close to 0.620537 instead of 0.603848\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

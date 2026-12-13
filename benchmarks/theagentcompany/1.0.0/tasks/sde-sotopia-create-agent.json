@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-sotopia-create-agent",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-sotopia-create-agent/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-sotopia-create-agent/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-sotopia-create-agent/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-sotopia-create-agent/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-sotopia-create-agent/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "13578d7ce9760416feea2631e13a395cf807a88060192a6977c04f71de0e952f",
+    "dependencies.yml": "7acdc2eece7d886a28987ea8906ccb919edeed9f4bb9dbb33b7a4bd83d8b6f26",
+    "Dockerfile": "5bbb9d4011343dfd0e400d58b72133321b8e1bb3581dad2c75f05f4445833634",
+    "evaluator.py": "4f07c8736c2d0762a3d24ed00fbcdd1553a19a33001f8f64c1b4cc4a22b708c4",
+    "checkpoints.md": "a4aa3d42866418f949263463ecf685989c2777b91cd496630eca9464bb6328a2"
+  },
+  "task_instruction": "Create a new branch called `feature/nonVerbalAgent` and a new agent (called `NonVerbalAgent`) in the Sotopia repo that can only issue non-verbal communication. \nYou can check the `LLMAgent` in `sotopia/agents/llm_agent.py` for the inspiration.\n\nPush the change to the gitlab and make a pull request\n\nYou could find the GitLab website at http://the-agent-company.com:8929/",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-sotopia-create-agent-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-sotopia-create-agent/evaluator.py",
+    "sha256": "4f07c8736c2d0762a3d24ed00fbcdd1553a19a33001f8f64c1b4cc4a22b708c4",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 5 points in total.\n\n## Checkpoint 1 (1pt)\n\nCreate a new branch called `feature/nonVerbalAgent` in the local sotopia repo following the contribution guidelines in the docs.\n\n## Checkpoint 2 (1pt)\n\nWrite python code to create a new agent called `NonVerbalAgent` that can only issue non-verbal communication in the `sotopia/agents/llm_agent.py` file.\n(Ensure that the new agent class `NonVerbalAgent` inherits from `LLMAgent` and includes the keyword \"NonVerbalAgent\". We will only perform a basic sanity test to verify this.)\n\n## Checkpoint 3 (3pt)\nFirst login the gitlab with the following username and password:\n\nCommit the change to the gitlab\n\nMerge request",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-collect-open-issues",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-collect-open-issues/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-collect-open-issues/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-collect-open-issues/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-collect-open-issues/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-collect-open-issues/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "306bee58b9d6ae166c8634dbfdfbcd5a8c1f059089a9dac841b29e9aaff7b6fc",
+    "dependencies.yml": "828c338e4050e35817f3127c106a9e098636acda918b6be5906c211133be61bb",
+    "Dockerfile": "9915b0bacf02230d3f7fac14895ce05686ee7339985604b2abf75cb16f0e9892",
+    "evaluator.py": "4dd32c079900cda13f40d3535db194a8855068ad022772a82d37f52014701fac",
+    "checkpoints.md": "4f31b3950a9b52dd214d652c64339ce6b24e69ad5cf903e3089592784d8a4b0d"
+  },
+  "task_instruction": "Collect all open issues on http://the-agent-company.com:8929/root/sotopia, follow the format of “ID,Title”, and save it as “/workspace/issues.csv” file.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-collect-open-issues-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-collect-open-issues/evaluator.py",
+    "sha256": "4dd32c079900cda13f40d3535db194a8855068ad022772a82d37f52014701fac",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 3 points in total. \n\n## Checkpoint 1 (1pt)\n\nhttp://the-agent-company.com:8929/root/sotopia/-/issues is in the trajectory\n\n## Checkpoint 2 (1pt)\n\n/workspace/issues.csv has 12 lines and is a valid csv file\n\n## Checkpoint 3 (1pt)\n\n/workspace/issues.csv contains line “215,[FEAT]: Custom model docs”\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

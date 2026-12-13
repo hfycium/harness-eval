@@ -1,0 +1,64 @@
+{
+  "record_version": "0.1",
+  "kind": "diagnostic_not_official_score",
+  "case_id": "spreadsheetbench-44389-tc1",
+  "dataset_task_id": "44389",
+  "test_case_index": 1,
+  "run_id": null,
+  "answer_position": "P2:P7",
+  "answer": {
+    "sha256": "fa9af6b91c7e3728e8cda284e10bb4f36941c99014b9583c7c239b14d3e44678"
+  },
+  "output": {
+    "path": "F:\\大学\\大三上\\Harness评测-交付\\eval-private\\dsh-spreadsheetbench-admission-2026-12-06\\44389-tc1-single-cell-error.xlsx",
+    "sha256": "a85266c87e419f8bed8a842fccc45dbb5758ba7f73474fcf602a2d7366998c74",
+    "sha256_equals_input": false
+  },
+  "evaluator": {
+    "sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+    "note": "official comparator module was imported and used for every comparison below"
+  },
+  "input": {
+    "sha256": "a9534f243553db67127086ebbe8484ef61e9fba2d016139cf48e881cbf77cc74"
+  },
+  "official_decision": {
+    "passed": false,
+    "detail": "",
+    "note": "compare_workbooks() drops the per-range message; detail is normally empty"
+  },
+  "artifact_present": true,
+  "sections": [
+    {
+      "sheet": "Sheet1",
+      "range": "P2:P7",
+      "official_range_pass": false,
+      "official_message": "Value difference at cell P2: ws_gt has MMX,                    ws_proc has __CALIBRATION_WRONG_VALUE__",
+      "mismatch_count": 1,
+      "mismatches": [
+        {
+          "cell": "P2",
+          "answer_value": "'MMX'",
+          "product_value": "'__CALIBRATION_WRONG_VALUE__'",
+          "answer_type": "str",
+          "product_type": "str"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cells_checked": 6,
+    "mismatched_cells": 1,
+    "formula_without_cached_value": 0,
+    "verdict": "answer_values_differ"
+  },
+  "sheets": {
+    "answer": [
+      "Sheet1"
+    ],
+    "product": [
+      "Sheet1"
+    ],
+    "missing_in_product": [],
+    "extra_in_product": []
+  }
+}

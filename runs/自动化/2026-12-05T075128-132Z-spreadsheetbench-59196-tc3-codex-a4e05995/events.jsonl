@@ -1,0 +1,3 @@
+{"sequence":1,"timestamp":"2026-12-05T07:51:28.153Z","phase":"prepare","actor":"launcher","event":"run_created","result":"ok","details":{"run_id":"2026-12-05T075128-132Z-spreadsheetbench-59196-tc3-codex-a4e05995"}}
+{"sequence":2,"timestamp":"2026-12-05T07:51:28.175Z","phase":"submit","actor":"launcher","event":"process_starting","result":"ok","details":{"executable":"codex.cmd","profile":null,"pid":5900,"timestamp":"2026-12-05T07:51:28.174Z"}}
+{"sequence":3,"timestamp":"2026-12-05T07:54:18.881Z","phase":"close_run","actor":"launcher","event":"process_closed","result":"completed","details":{"code":0,"signal":null,"spawn_error":null}}

@@ -1,0 +1,336 @@
+{
+  "schema_version": "1.0.0",
+  "collector": {
+    "name": "build-run-evidence-record",
+    "version": "1.5.0",
+    "code_sha256": "2745420326b062dbd2d9077b70c3f9f0091f21cfdac0d188a7728a242ae82576",
+    "generated_at": "2026-12-10T03:41:45.793Z"
+  },
+  "identity": {
+    "case_id": "tracetrial-e8-cmd",
+    "instance_id": null,
+    "run_id": "2026-12-04T033516-795Z-tracetrial-e8-cmd-dsh-f69b3d59",
+    "scope": "unknown",
+    "product_id": "dsh",
+    "session_id": {
+      "status": "unknown",
+      "value": null,
+      "source": "run.json"
+    }
+  },
+  "task": {
+    "case_sha256": "e7d04739bfa56cca3a3bbec13f76f1f461563e62bbde9b336ab9e2021ee25622",
+    "declared_case_sha256": "e7d04739bfa56cca3a3bbec13f76f1f461563e62bbde9b336ab9e2021ee25622",
+    "inputs": [
+      {
+        "path": "tools/ok_then_fail.cmd",
+        "size_bytes": 59,
+        "sha256": "a4f63883a62247a8ace5453fc4cd87389be31a0bf03712563d5affa86657137e",
+        "evidence_status": "observed",
+        "actual_sha256": "a4f63883a62247a8ace5453fc4cd87389be31a0bf03712563d5affa86657137e"
+      }
+    ],
+    "actual_prompt": {
+      "status": "observed",
+      "value": "prompt.md",
+      "source": "run.json",
+      "evidence_status": "observed"
+    },
+    "prompt_sha256": "b92c9024730bb11fd551cdf9d4a7014ca6f17a8aa3b5628c9089a8197cbdf3cb"
+  },
+  "product": {
+    "entry": {
+      "status": "observed",
+      "value": "dsh-headless",
+      "source": "run.json"
+    },
+    "version": {
+      "status": "unknown",
+      "value": null,
+      "source": null
+    },
+    "requested_model": {
+      "status": "observed",
+      "value": "deepseek-flash",
+      "source": "run.json:model_condition"
+    },
+    "requested_reasoning_effort": {
+      "status": "observed",
+      "value": "high",
+      "source": "run.json:model_condition"
+    },
+    "actual_model": {
+      "status": "unknown",
+      "value": null,
+      "source": "unknown"
+    },
+    "environment": {
+      "os": "win32",
+      "workspace_ref": "system-temp/HarnessEval/2026-12-04T033516-795Z-tracetrial-e8-cmd-dsh-f69b3d59",
+      "permissions": {
+        "profile_ref": "headless",
+        "runtime_enforcement": "unknown"
+      },
+      "limits": {
+        "timeout_seconds": 900
+      }
+    },
+    "isolation": {
+      "profile_ref": "headless",
+      "runtime_enforcement": "unknown"
+    }
+  },
+  "timing": {
+    "started": {
+      "status": "observed",
+      "value": "2026-12-04T03:35:16.815Z",
+      "source": "run.json"
+    },
+    "submitted": {
+      "status": "unknown",
+      "value": null,
+      "source": []
+    },
+    "ended": {
+      "status": "observed",
+      "value": "2026-12-04T03:35:17.614Z",
+      "source": "run.json"
+    },
+    "recovered": {
+      "status": "unknown",
+      "value": null,
+      "source": [
+        {
+          "path": "output/exit-observation.json",
+          "evidence_path": "artifacts/output/exit-observation.json",
+          "size_bytes": null,
+          "sha256": null,
+          "collection_status": "missing"
+        }
+      ]
+    }
+  },
+  "trace": {
+    "coverage": "unknown",
+    "events": [
+      {
+        "path": "trace.json",
+        "status": "observed",
+        "sha256": "2037337e1d921c503b0846da8ac4ac7b3451fcec8f1675e50161d35feda61fa8",
+        "declared_sha256": null
+      },
+      {
+        "path": "events.jsonl",
+        "status": "observed",
+        "sha256": "1e6665d4ef9579a98e987b6a3fb4a348e80287b32fc2194882c630f464ebd63e",
+        "declared_sha256": "1e6665d4ef9579a98e987b6a3fb4a348e80287b32fc2194882c630f464ebd63e"
+      },
+      {
+        "path": "stdout.log",
+        "status": "observed",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "declared_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "stderr.log",
+        "status": "observed",
+        "sha256": "71434f36a583ca8709429fd473013ccf2ecffcc438f88b1bad91fb80eaf87c5c",
+        "declared_sha256": "71434f36a583ca8709429fd473013ccf2ecffcc438f88b1bad91fb80eaf87c5c"
+      }
+    ],
+    "parsed_event_index": [
+      {
+        "path": "events.jsonl",
+        "line": 1,
+        "type": "run_created",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-12-04T03:35:16.814Z",
+        "line_sha256": "b6c78db0942167ce9c8961b81306e143e227a021609a137677bf647ac2b50a43"
+      },
+      {
+        "path": "events.jsonl",
+        "line": 2,
+        "type": "process_starting",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-12-04T03:35:16.834Z",
+        "line_sha256": "8e744be6054a4e7e7ca59e3791450545c4afad09be92900afb1b9fb3db0cf1b8"
+      },
+      {
+        "path": "events.jsonl",
+        "line": 3,
+        "type": "process_closed",
+        "call_id": null,
+        "tool_name": null,
+        "timestamp": "2026-12-04T03:35:17.616Z",
+        "line_sha256": "1ff1d3cc67675b3cb6a27ff97981170d01a444a0bd8cc99bfde2a89f67cc7ba9"
+      }
+    ],
+    "ui_observations": [],
+    "workbuddy_capture": null,
+    "parser_status": "observed",
+    "duplicate_call_ids": [],
+    "tool_pairing": {
+      "pairs": [],
+      "unpaired_calls": [],
+      "orphan_results": []
+    },
+    "tool_calls": null,
+    "tool_results": null,
+    "final_response": [],
+    "missing": [
+      {
+        "field": "product.product_version",
+        "reason": "unknown",
+        "detail": "Not yet captured by this adapter."
+      },
+      {
+        "field": "product.model",
+        "reason": "not_visible",
+        "detail": "Model identity is not assumed from the product name."
+      },
+      {
+        "field": "environment.permissions.enforcement",
+        "reason": "unknown",
+        "detail": "Requested permission mode is recorded, but runtime enforcement is not verified."
+      },
+      {
+        "field": "artifact:output/exit-observation.json",
+        "reason": "not_collected",
+        "detail": "Expected file was not found."
+      }
+    ]
+  },
+  "usage": {
+    "records": [],
+    "raw": null,
+    "source": "unknown",
+    "scope": "unknown",
+    "aggregation": "none",
+    "semantics_observation": null
+  },
+  "artifacts": [
+    {
+      "path": "output/exit-observation.json",
+      "evidence_path": "artifacts/output/exit-observation.json",
+      "declared_sha256": null,
+      "actual_sha256": null,
+      "status": "missing"
+    }
+  ],
+  "scoring": {
+    "status": "unknown",
+    "reason": "no score file supplied"
+  },
+  "exceptions": {
+    "code": "exit_1",
+    "message": "Process ended with code 1 and signal none.",
+    "phase": "execute"
+  },
+  "operator_actions": [],
+  "unknowns": [
+    {
+      "field": "product.product_version",
+      "reason": "unknown",
+      "detail": "Not yet captured by this adapter."
+    },
+    {
+      "field": "product.model",
+      "reason": "not_visible",
+      "detail": "Model identity is not assumed from the product name."
+    },
+    {
+      "field": "environment.permissions.enforcement",
+      "reason": "unknown",
+      "detail": "Requested permission mode is recorded, but runtime enforcement is not verified."
+    },
+    {
+      "field": "artifact:output/exit-observation.json",
+      "reason": "not_collected",
+      "detail": "Expected file was not found."
+    },
+    {
+      "field": "product.product_version",
+      "reason": "unknown",
+      "detail": "Not yet captured by this adapter."
+    },
+    {
+      "field": "product.model",
+      "reason": "not_visible",
+      "detail": "Model identity is not assumed from the product name."
+    },
+    {
+      "field": "environment.permissions.enforcement",
+      "reason": "unknown",
+      "detail": "Requested permission mode is recorded, but runtime enforcement is not verified."
+    },
+    {
+      "field": "artifact:output/exit-observation.json",
+      "reason": "not_collected",
+      "detail": "Expected file was not found."
+    }
+  ],
+  "evidence_files": [
+    {
+      "path": "run.json",
+      "status": "observed",
+      "sha256": "f81cd1f26a77fbc50dd62360157ca824f692a76710548f0aa936349d1d415664",
+      "declared_sha256": null
+    },
+    {
+      "path": "trace.json",
+      "status": "observed",
+      "sha256": "2037337e1d921c503b0846da8ac4ac7b3451fcec8f1675e50161d35feda61fa8",
+      "declared_sha256": null
+    },
+    {
+      "path": "case.json",
+      "status": "observed",
+      "sha256": "e7d04739bfa56cca3a3bbec13f76f1f461563e62bbde9b336ab9e2021ee25622",
+      "declared_sha256": null
+    },
+    {
+      "path": "events.jsonl",
+      "status": "observed",
+      "sha256": "1e6665d4ef9579a98e987b6a3fb4a348e80287b32fc2194882c630f464ebd63e",
+      "declared_sha256": "1e6665d4ef9579a98e987b6a3fb4a348e80287b32fc2194882c630f464ebd63e"
+    },
+    {
+      "path": "tools/ok_then_fail.cmd",
+      "status": "observed",
+      "sha256": "a4f63883a62247a8ace5453fc4cd87389be31a0bf03712563d5affa86657137e",
+      "declared_sha256": "a4f63883a62247a8ace5453fc4cd87389be31a0bf03712563d5affa86657137e"
+    },
+    {
+      "path": "prompt.md",
+      "status": "observed",
+      "sha256": "b92c9024730bb11fd551cdf9d4a7014ca6f17a8aa3b5628c9089a8197cbdf3cb",
+      "declared_sha256": "b92c9024730bb11fd551cdf9d4a7014ca6f17a8aa3b5628c9089a8197cbdf3cb"
+    },
+    {
+      "path": "model-condition/dsh.deepseek-flash-high.patch.yml",
+      "status": "observed",
+      "sha256": "4df026800abe401d089b91626d8b6956b665a8e091c5b5e486b6f78f0f8726c5",
+      "declared_sha256": "4df026800abe401d089b91626d8b6956b665a8e091c5b5e486b6f78f0f8726c5"
+    },
+    {
+      "path": "stdout.log",
+      "status": "observed",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "declared_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "stderr.log",
+      "status": "observed",
+      "sha256": "71434f36a583ca8709429fd473013ccf2ecffcc438f88b1bad91fb80eaf87c5c",
+      "declared_sha256": "71434f36a583ca8709429fd473013ccf2ecffcc438f88b1bad91fb80eaf87c5c"
+    },
+    {
+      "path": "artifacts/output/exit-observation.json",
+      "status": "missing",
+      "sha256": null,
+      "declared_sha256": null
+    }
+  ]
+}

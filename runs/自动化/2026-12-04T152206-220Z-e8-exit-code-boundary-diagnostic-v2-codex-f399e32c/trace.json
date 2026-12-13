@@ -1,0 +1,168 @@
+{
+  "trace_version": "0.2",
+  "run_id": "2026-12-04T152206-220Z-e8-exit-code-boundary-diagnostic-v2-codex-f399e32c",
+  "product": {
+    "product_id": "codex",
+    "entry_id": "codex-cli-exec",
+    "product_version": null,
+    "version_evidence": null,
+    "model": null,
+    "model_evidence": null,
+    "mode": null
+  },
+  "adapter": {
+    "adapter_id": "codex",
+    "revision": "0.2.0",
+    "launcher_version": "0.2.0",
+    "launcher_implementation_ref": "../../../automation开发/runner/main.mjs",
+    "launcher_implementation_sha256": "cbf285f30491535ec19d442a896835319e4a6dfb43d733fb5dd3933930224fb1",
+    "implementation_ref": "../../../automation开发/adapters/codex.mjs",
+    "implementation_sha256": "0cd27ef6b507572a13400f1937140fa82ac7c6c62f66d2a089dfa048c581d9ae",
+    "implementation_files": [
+      {
+        "ref": "automation开发/adapters/codex.mjs",
+        "sha256": "0cd27ef6b507572a13400f1937140fa82ac7c6c62f66d2a089dfa048c581d9ae",
+        "size_bytes": 13006
+      },
+      {
+        "ref": "automation开发/runner/deepseek-credential.mjs",
+        "sha256": "469a7997d840441222f69e7332fcaa6a44121673896c5551198c1f1bcb0ade3c",
+        "size_bytes": 6393
+      }
+    ],
+    "config_ref": "adapter-config.snapshot.json",
+    "config_sha256": "863fd80d81a824fd2ca7cc021ab1be9ba24cc3ce69adf52c700366d5d41be86e",
+    "source_config_ref": "../../../automation开发/configs/codex.local.json",
+    "source_config_sha256": "da542343a13669cde2007a20a8e3dfc3c21a0475db57fd23cda2a0e8af52c434",
+    "automation_mode": "automatic",
+    "profile": null
+  },
+  "task": {
+    "task_id": "local-diagnostic-cmd-exit-23-v2",
+    "task_version": "0.2",
+    "contract_version": "0.2",
+    "case_id": "e8-exit-code-boundary-diagnostic-v2",
+    "package_ref": "case.json",
+    "case_sha256": "437838aec4ce96b1e6604b4a61ef3439e2e43bbdf3cb25ddb6625f9265636a23",
+    "prompt_sha256": "32bf50f325ab893230d22536f6cdfa598a972f2b8c1f9501512eb8b06af48ef9",
+    "prompt_source_sha256": "32bf50f325ab893230d22536f6cdfa598a972f2b8c1f9501512eb8b06af48ef9",
+    "inputs": [
+      {
+        "path": "tools/exit23.cmd",
+        "size_bytes": 46,
+        "sha256": "bd4448f4eb7a1286b3c49d40ec82629d67ca7570c0f902e1511bbaa694a25166"
+      }
+    ]
+  },
+  "model_condition": {
+    "provider_id": "deepseek",
+    "endpoint_ref": "https://api.deepseek.com/",
+    "wire_api": "responses",
+    "requested_model": "deepseek-flash",
+    "effective_model": null,
+    "requested_reasoning_effort": "high",
+    "effective_reasoning_effort": null,
+    "credential_source": "windows_dpapi",
+    "credential_present": true,
+    "match_status": "unknown",
+    "evidence_refs": []
+  },
+  "execution": {
+    "status": "completed",
+    "completion_evidence": {
+      "process_id": 47364,
+      "process_started_at": "2026-12-04T15:22:06.254Z",
+      "process_exit_at": "2026-12-04T15:22:49.870Z",
+      "process_close_at": "2026-12-04T15:22:49.870Z",
+      "stdout_last_output_at": "2026-12-04T15:22:49.185Z",
+      "stdout_closed_at": "2026-12-04T15:22:49.865Z",
+      "stderr_last_output_at": "2026-12-04T15:22:07.175Z",
+      "stderr_closed_at": "2026-12-04T15:22:49.865Z",
+      "timeout_at": null,
+      "timeout_termination": null,
+      "process_exit_code": 0,
+      "signal": null,
+      "spawn_error": null,
+      "process_ended_normally": true,
+      "task_success_verified": false
+    },
+    "error": null
+  },
+  "observations": [
+    {
+      "source": "launcher_process",
+      "process_exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "raw_evidence_refs": [
+        "stdout.log",
+        "stderr.log"
+      ],
+      "internal_trace_available": false
+    },
+    {
+      "source": "workspace_input_integrity",
+      "path": "tools/exit23.cmd",
+      "initial_sha256": "bd4448f4eb7a1286b3c49d40ec82629d67ca7570c0f902e1511bbaa694a25166",
+      "final_sha256": "bd4448f4eb7a1286b3c49d40ec82629d67ca7570c0f902e1511bbaa694a25166",
+      "status": "unchanged",
+      "scope": "post_run_snapshot_only"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "output/exit-boundary.json",
+      "evidence_path": "artifacts/output/exit-boundary.json",
+      "size_bytes": 477,
+      "sha256": "4a0889df073a4db6028fc0dd0b529bb4c71d48052bfca4639c2c110d997c4931",
+      "collection_status": "collected"
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "stdout",
+      "path": "stdout.log",
+      "sha256": "0a6b1ab70a420d60fe2ff1089faaa156608d531f67af85e3952a014f2f2a6f47",
+      "source": "launcher"
+    },
+    {
+      "kind": "stderr",
+      "path": "stderr.log",
+      "sha256": "9e22a3bd16096d0fc94cc33889b8de94d6b0f7e023c4b6637c8445dad76cb714",
+      "source": "launcher"
+    },
+    {
+      "kind": "events",
+      "path": "events.jsonl",
+      "sha256": "fe367077a07a80489e88f005afb6f382422edaae16f9a080c4fdf9d48155726d",
+      "source": "launcher"
+    }
+  ],
+  "missing": [
+    {
+      "field": "product.product_version",
+      "reason": "unknown",
+      "detail": "Not yet captured by this adapter."
+    },
+    {
+      "field": "product.model",
+      "reason": "not_visible",
+      "detail": "Model identity is not assumed from the product name."
+    },
+    {
+      "field": "environment.permissions.enforcement",
+      "reason": "unknown",
+      "detail": "Requested permission mode is recorded, but runtime enforcement is not verified."
+    }
+  ],
+  "verification": {
+    "status": "not_performed",
+    "method": null,
+    "evidence_refs": []
+  },
+  "scoring_gate": {
+    "artifact_status": "ready",
+    "benchmark_status": "blocked",
+    "benchmark_reason": "Case oracle is not integrated; no benchmark score may be reported."
+  }
+}

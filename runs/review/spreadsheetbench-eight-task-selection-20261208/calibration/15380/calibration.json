@@ -1,0 +1,98 @@
+{
+  "dataset_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+  "evaluator_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+  "evaluator_sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+  "task_id": "15380",
+  "instruction_type": "Cell-Level Manipulation",
+  "answer_position": "B3:B14",
+  "instances": [
+    {
+      "instance": 1,
+      "input_sha256": "d82c617acb7fd7fca2f4f0f9e0bbc8df1ec1250d11dd6912209277e3d38b7d49",
+      "answer_sha256": "233aeaf7ac2e7393e5ebc890cec47bcc3b9c8836d8ab8c175cd64044124a72e0",
+      "answer_self": "passed",
+      "noop": "failed",
+      "single_cell_error": "failed",
+      "mutated_cell": "B3",
+      "scoring_range_differences": [
+        "B3"
+      ],
+      "answer_formula_count": 12,
+      "answer_cached_values": [
+        "SEP",
+        "SEP",
+        "SEP",
+        "SEP",
+        "OCT",
+        "OCT",
+        "OCT",
+        "OCT",
+        "OCT",
+        "OCT",
+        "NOV",
+        "NOV"
+      ],
+      "single_cell_error_path": "runs/review/spreadsheetbench-eight-task-selection-20261208/calibration/15380/tc1-single-cell-error.xlsx",
+      "single_cell_error_sha256": "0d89ab77324d960440a0095e0aecd2813eb70ca580172c43b21cded0ae39ff1d"
+    },
+    {
+      "instance": 2,
+      "input_sha256": "c7c83cca2f084220151540e7c9371210b200aec535d3d68364cf99515e88545e",
+      "answer_sha256": "279a4609b47fa147a52e3a354245e18820bb86b1d44054f87d6af9cfd0cbec55",
+      "answer_self": "passed",
+      "noop": "failed",
+      "single_cell_error": "failed",
+      "mutated_cell": "B3",
+      "scoring_range_differences": [
+        "B3"
+      ],
+      "answer_formula_count": 12,
+      "answer_cached_values": [
+        "FEB",
+        "SEP",
+        "SEP",
+        "SEP",
+        "OCT",
+        "OCT",
+        "OCT",
+        "OCT",
+        "OCT",
+        "OCT",
+        "NOV",
+        "NOV"
+      ],
+      "single_cell_error_path": "runs/review/spreadsheetbench-eight-task-selection-20261208/calibration/15380/tc2-single-cell-error.xlsx",
+      "single_cell_error_sha256": "7c30867ee8211ce4e92c7c52ba8103e9b51e53ddcca4e8914bbcd54af5086189"
+    },
+    {
+      "instance": 3,
+      "input_sha256": "dd217f89e2f19530cf47b618c87bf1a3220444b15f7c04b58a6adc0aa4528ecb",
+      "answer_sha256": "1e6033f33f7eb613743ef325e9cad63bd438b0d3f963fd64b2b5538ab3b27e69",
+      "answer_self": "passed",
+      "noop": "failed",
+      "single_cell_error": "failed",
+      "mutated_cell": "B3",
+      "scoring_range_differences": [
+        "B3"
+      ],
+      "answer_formula_count": 12,
+      "answer_cached_values": [
+        "SEP",
+        "SEP",
+        "SEP",
+        "SEP",
+        "DEC",
+        "AUG",
+        "MAY",
+        "OCT",
+        "OCT",
+        "OCT",
+        "NOV",
+        "NOV"
+      ],
+      "single_cell_error_path": "runs/review/spreadsheetbench-eight-task-selection-20261208/calibration/15380/tc3-single-cell-error.xlsx",
+      "single_cell_error_sha256": "a6b85df1ae17fc7877daf2ed6c7f9cad277a21cdb7c0c081abad2201459c9d3b"
+    }
+  ],
+  "scoring_note": "Official comparator compares cached values only; it does not recalculate formula or verify formula text."
+}

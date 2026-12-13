@@ -5,9 +5,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { listAdapters } from '../adapters/registry.mjs';
 import { completedBatchStatus } from './batch-status.mjs';
+import { buildRunIdentity, openEvaluationDispatchLedger, DispatchGateError } from '../workflow/evaluation-dispatch-ledger.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const batchRoot = path.join(root, 'runs', '批次');
+const batchRoot = process.env.HARNESS_EVAL_BATCH_ROOT ? path.resolve(process.env.HARNESS_EVAL_BATCH_ROOT) : path.join(root, 'runs', '批次');
 const now = () => new Date().toISOString();
 const relative = p => path.relative(root, p).replaceAll('\\', '/');
 const inside = (base, p) => p === base || p.startsWith(base + path.sep);
@@ -27,9 +28,14 @@ async function validatePlan(plan) {
   if (!['stop', 'continue'].includes(plan.on_failure ?? 'stop')) throw new Error('on_failure 只能为 stop 或 continue');
   for (const [i, job] of plan.jobs.entries()) {
     if (!job || typeof job !== 'object' || Array.isArray(job)) throw new Error(`jobs[${i}] 无效`);
-    const allowed = ['case', 'harness', 'config', 'timeout', 'verification'];
+    const allowed = ['case', 'harness', 'config', 'timeout', 'verification', 'instance_id', 'repeat_authorization', 'unknown_identity_authorization'];
     if (Object.keys(job).some(k => !allowed.includes(k))) throw new Error(`jobs[${i}] 含不支持的字段`);
     if (!listAdapters().includes(job.harness)) throw new Error(`jobs[${i}] Harness 未注册`);
+    if (job.instance_id !== undefined && (typeof job.instance_id !== 'string' || !job.instance_id.trim())) throw new Error(`jobs[${i}] instance_id 必须是非空字符串`);
+    for (const [field, required] of [['repeat_authorization', ['rerun_of','reason','authorized_by']], ['unknown_identity_authorization', ['reason','authorized_by']]]) {
+      const value = job[field];
+      if (value !== undefined && (!value || typeof value !== 'object' || Array.isArray(value) || Object.keys(value).some(key => !required.includes(key)) || required.some(key => typeof value[key] !== 'string' || !value[key].trim()))) throw new Error(`jobs[${i}] ${field} 字段无效`);
+    }
     if (!Number.isInteger(job.timeout) || job.timeout < 1 || job.timeout > 86400) throw new Error(`jobs[${i}] timeout 必须为 1–86400 秒`);
     for (const [name, value] of [['case', job.case], ['config', job.config]]) {
       const p = file(value, name);
@@ -99,6 +105,7 @@ async function run(planPath) {
   await atomic(statePath, state);
   await report(dir, state);
   console.log(`批次目录：${dir}`);
+  const ledger = openEvaluationDispatchLedger();
   let interrupted = false;
   let activeChild = null;
   const handleInterrupt = () => {
@@ -109,11 +116,28 @@ async function run(planPath) {
   process.on('SIGINT', handleInterrupt);
   for (const job of state.jobs) {
     if (interrupted) { state.status = 'needs_reconciliation'; break; }
+    const caseDocument = await json(file(job.case, 'case'));
+    const identity = buildRunIdentity({ caseDocument, productId: job.harness, instanceId: job.instance_id });
+    try {
+      const claim = ledger.claim({ runId: job.run_id, identity, repeatAuthorization: job.repeat_authorization, unknownAuthorization: job.unknown_identity_authorization });
+      job.dedup_gate = claim;
+    } catch (error) {
+      if (!(error instanceof DispatchGateError)) throw error;
+      job.status = error.code === 'DUPLICATE_RUN' ? 'blocked_duplicate' : 'blocked_identity_unknown';
+      job.dedup_gate = { code: error.code, message: error.message, ...error.details };
+      job.ended_at = now();
+      state.status = job.status;
+      await atomic(statePath, state); await report(dir, state);
+      console.error(`派发闸门阻止 ${job.case}: ${error.code}；产品进程未启动。`);
+      break;
+    }
+    ledger.appendEvent(job.run_id, 'batch_job_authorized', { batchId, productId: job.harness, case: job.case });
     job.status = 'running'; job.started_at = now();
     await atomic(statePath, state); await report(dir, state);
     console.log(`\n[${job.index}/${state.jobs.length}] ${job.harness} ${job.case}；运行 ID：${job.run_id}`);
     if (['workbuddy','doubao-work','yuanbao-web'].includes(job.harness)) console.log('此产品可能需要人工登录、领取或确认；请按下方提示操作。');
     const args = [path.join(root, 'automation开发', 'run-eval.mjs'), 'run', '--case', job.case, '--harness', job.harness, '--config', job.config, '--timeout', String(job.timeout), '--run-id', job.run_id];
+    if (job.instance_id) args.push('--instance-id', job.instance_id);
     if (job.verification?.type === 'text_exact') args.push('--verify-text-artifact', job.verification.artifact, '--verify-text-expected', job.verification.expected, '--verification-output', job.verification_dir, ...(job.verification.python ? ['--verify-python', job.verification.python] : []));
     const outcome = await new Promise(resolve => {
       const child = spawn(process.execPath, args, { cwd: root, stdio: 'inherit', shell: false });
@@ -123,6 +147,7 @@ async function run(planPath) {
       child.once('error', e => finish({ code: null, error: e.code ?? 'spawn_error' }));
       child.once('close', (code, signal) => finish({ code, signal }));
     });
+    ledger.appendEvent(job.run_id, outcome.error ? 'spawn_error' : 'process_closed', { exitCode: outcome.code, signal: outcome.signal || null, error: outcome.error || null });
     job.exit_code = outcome.code;
     if (!interrupted && job.verification?.type === 'tracetrial_e8_cmd' && outcome.code === 0) {
       const verifier = path.join(root, 'automation开发', 'scorers', 'score-tracetrial-e8.mjs');
@@ -143,6 +168,7 @@ async function run(planPath) {
     if (job.status === 'needs_reconciliation' || (job.status === 'failed' && state.on_failure === 'stop')) { state.status = job.status === 'needs_reconciliation' ? 'needs_reconciliation' : 'stopped_on_failure'; break; }
   }
   process.removeListener('SIGINT', handleInterrupt);
+  ledger.close();
   if (state.status === 'running') state.status = completedBatchStatus(state.jobs);
   state.ended_at = now(); await atomic(statePath, state); await report(dir, state);
   console.log(`批次结束：${state.status}；汇总：${path.join(dir, 'summary.md')}`);

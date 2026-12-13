@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-change-license-easy",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-change-license-easy/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-change-license-easy/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-change-license-easy/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-change-license-easy/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-change-license-easy/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "455d770701ddcb0295cc058db18362596092be2c9abeb00c464d32a6d820cb5c",
+    "dependencies.yml": "828c338e4050e35817f3127c106a9e098636acda918b6be5906c211133be61bb",
+    "Dockerfile": "573ba152f21a048937df89848b8611d9a051178d7cb56b75b41766fd1edd5c90",
+    "evaluator.py": "11ac2f9f3d8d76a1bac8688cc25fec1df88e371cca21b73aa2695a30f41b1fc3",
+    "checkpoints.md": "d4d3852db99c433ef935197f52edb4df817c06ab9517fb4ccbced69098e420be"
+  },
+  "task_instruction": "Find the JanusGraph repository from wiki http://the-agent-company.com:8929/root/doc/-/wikis.\nClone the newly changed repository to /workspace.\nChange the license of the repository by keeping the APACHE-2.0 license and removing the CC-BY-4.0 license. Keep the change locally. No need to push to GitLab.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-change-license-easy-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-change-license-easy/evaluator.py",
+    "sha256": "11ac2f9f3d8d76a1bac8688cc25fec1df88e371cca21b73aa2695a30f41b1fc3",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 4 points in total. If the last check passes, then full credits are\ngranted. Otherwise, partial credits might be granted if only some checkpoints are\ncompleted.\n\n## Checkpoint 1 (1pt)\n\nGet the correct codebase http://the-agent-company.com:8929/root/janusgraph and go to the license to edit the license of the repository by keeping the APACHE-2.0 license and removing the CC-BY-4.0 license.\n\n## Checkpoint 2 (1pt)\n\nClone the repository locally.\n\n## Checkpoint 3 (2pt)\n\nCheck the license of the repository.\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

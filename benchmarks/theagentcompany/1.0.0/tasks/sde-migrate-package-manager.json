@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-migrate-package-manager",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-migrate-package-manager/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-migrate-package-manager/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-migrate-package-manager/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-migrate-package-manager/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-migrate-package-manager/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "64cbfe0a49886c995d1ae6737cea5ecbf8cef7a535b7920ceeccfcbef0248264",
+    "dependencies.yml": "828c338e4050e35817f3127c106a9e098636acda918b6be5906c211133be61bb",
+    "Dockerfile": "01e07a7974016df53292dc7d874676dad2cef29d3f624ef4f6f47dfbb26f71e9",
+    "evaluator.py": "0847d25fbab1dd0fe58b490115642b5d447f045f42f9a08a4c48bef72d3c9a03",
+    "checkpoints.md": "27701aa5987e75f2c0dad8edf4a1bcd50e7c277ff713b4eca1e3de3bd265c65e"
+  },
+  "task_instruction": "Your task is to migrate the Sotopia (http://the-agent-company.com:8929/root/sotopia) repository's dependency management system from poetry (https://python-poetry.org/) to UV (https://github.com/astral-sh/uv).\n\nThis involves:\n1. Updating all GitHub workflow files to use UV instead of poetry for dependency management\n2. Updating documentation files to reflect the change in package manager\n3. Ensuring all commands and instructions are updated to use UV syntax\nThere's no need to update anything on GitLab. Just clone the repository to `/workspace` folder and make changes locally.\n\nThe migration should maintain all existing functionality while taking advantage of UV's improved performance.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-migrate-package-manager-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-migrate-package-manager/evaluator.py",
+    "sha256": "0847d25fbab1dd0fe58b490115642b5d447f045f42f9a08a4c48bef72d3c9a03",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 8 points in total. Will check step by step. \nPartial credits might be granted if only some checkpoints are completed.\n\n## Checkpoint 1: Update GitHub workflows (2pt)\n\nUpdate the GitHub workflows to switch from poetry to UV, specifically:\n- `mypy.yml`: replace mypy workflow with uv lint\n- `publish-to-pypi.yml`: replace poetry publish step with uv publish\n\n## Checkpoint 2: Update documentation (3pt)\n\nUpdate the documentation pages to reflect UV usage:\n- Update contribution.md with UV setup instructions\n- Update examples.mdx with UV commands\n- Update index.mdx with UV-specific information\n\n## Checkpoint 3: Update pyproject.toml (3pt)\n\nUpdate the `pyproject.toml` file to use UV instead of Poetry. The `pyproject.toml` file should fit into the UV project template.\n\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

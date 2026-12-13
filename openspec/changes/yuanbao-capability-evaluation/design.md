@@ -40,3 +40,11 @@ E8 准入采用绑定生命周期：先创建本次隔离 workspace 和唯一运
 ## 对接
 
 沿用 `yuanbao-playwright-adapter` 的文件任务探索和 `tracetrial-e8-verification` 的独立验收原则。当前 TXT 适配器不提供命令工具，不能把附件上传视为 workspace 挂载。新增能力或适配题在证据充分后另行实现并冻结版本；原 case、fixture 与历史 run 不回写。
+
+## 多产物文件任务
+
+- 适配器按 case 声明的相对路径逐个回收同格式 TXT 产物；每个文件须有同名页面卡片，单独触发下载，并验证下载建议文件名匹配后写入 Runner workspace。
+- 不将多个文件拼成一个文件或 ZIP 来规避原任务合同；评分器仍按冻结 case 的产物路径读取。
+- 多文件支持只对固定 case、prompt、input 哈希映射开放。TheAgentCompany `ds-sql-exercise` 是本地改编 case，使用 SQLite 附件和三个 TXT 结果；映射只代表 Runner 准许尝试，不表示元宝已验证能读取 `.db` 或生成、下载三个文件。
+- 任一目标卡片缺失/重复、下载名不匹配、或下载后无法安全返回对话时，停止余下导出并保留部分结果及阶段记录；部分回收不能标为完整提交。
+- 多 XLSX 产物不在本次范围，继续沿用现有单 XLSX 行为。

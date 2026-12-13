@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-12",
+  "testKind": "harmless native Codex thread communication",
+  "thread": {
+    "id": "01a26a93-ad02-7b10-87fc-6bdd84a0c99a",
+    "title": "Harness collaboration harmless channel test",
+    "createdAfterExplicitUserAuthorization": true,
+    "visibleInTargetedHostRead": true,
+    "independentDesktopUiVerification": "unavailable"
+  },
+  "ping": {
+    "taskId": "collab-native-ping-2026-12-12-01",
+    "turnId": "01a26a93-afe7-75e2-8cdb-b1c777611fe7",
+    "status": "completed",
+    "response": "PING-20261212-A7F3",
+    "durationMs": 114406
+  },
+  "readonlyTask": {
+    "taskId": "d5e0d488-72e7-4dd7-8e79-65d7fd5fd530",
+    "dispatchId": "ea7af734-48af-4cde-a67a-cdc42a43f585",
+    "idempotencyKey": "native-e2e-32fd0448-9ad9-4c22-8df3-653d662ac967",
+    "promptSha256": "84e91e88ff6f5d78078b816a613e904364d2f0134ae2c453ff3e2d958165a4fd",
+    "promptBytes": 926,
+    "sendToolReturnedThreadId": "01a26a93-ad02-7b10-87fc-6bdd84a0c99a",
+    "turnId": "01a26a9b-023e-7963-a326-4c7ab2a9e345",
+    "responseMessageId": "msg_01fa0ed2696de749016b1d56cc125c87d2b320e760b7ebffee",
+    "status": "completed",
+    "durationMs": 4189,
+    "result": {
+      "task_id": "d5e0d488-72e7-4dd7-8e79-65d7fd5fd530",
+      "execution_status": "completed",
+      "completed": "列出两组映射",
+      "modified_files": [],
+      "validation_results": ["red=alpha", "blue=beta"],
+      "evidence_paths": ["本消息合成输入"],
+      "remaining_blockers": [],
+      "suggested_next_step": "等待主对话验收"
+    },
+    "sqlite": {
+      "path": "D:/temp/harness-native-clean-e2e-JIAg85/tasks.sqlite",
+      "taskStatus": "submitted",
+      "dispatchStatus": "result_pending_review",
+      "accepted": false,
+      "revision": 6
+    }
+  },
+  "privacyAndUsage": {
+    "otherThreadsEnumerated": false,
+    "priorThreadHistoryRead": false,
+    "evaluationDataAccessed": false,
+    "tokenUsage": "not provided by native tool interface"
+  }
+}

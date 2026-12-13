@@ -1,0 +1,24 @@
+{
+  "record_version": "1.0",
+  "dataset": "SpreadsheetBench/sample_data_200",
+  "dataset_task_id": "493-18",
+  "scope": "official_task_level_three_instance_aggregation",
+  "evaluator": {
+    "revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+    "sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8"
+  },
+  "test_case_results": [
+    0,
+    0,
+    1
+  ],
+  "soft_restriction": 0.3333333333333333,
+  "hard_restriction": 0,
+  "instance_score_refs": [
+    "runs\\review\\codex-spreadsheetbench-2026-12-06\\codex-493-18-tc1.score.json",
+    "runs\\review\\codex-spreadsheetbench-2026-12-06\\codex-493-18-tc2.score.json",
+    "runs\\review\\codex-spreadsheetbench-2026-12-06\\codex-493-18-tc3.score.json"
+  ],
+  "status": "scored",
+  "ranking_note": "One task result; not a stable product ranking."
+}

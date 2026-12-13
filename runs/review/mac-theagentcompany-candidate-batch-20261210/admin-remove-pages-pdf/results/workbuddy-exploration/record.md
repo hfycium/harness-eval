@@ -1,0 +1,17 @@
+- 产品 / 客户端版本：WorkBuddy 5.12.3
+- 题目 ID / 实例：admin-remove-pages-pdf / local adaptation
+- 独立新会话确认：已打开“新建任务”空白页；未提交
+- 产品 session ID（如可见）：unknown
+- 可见模型标签：DeepSeek-V4.1-Flash（空白页默认显示）
+- 附件卡片：未确认；未上传
+- 开始时间及来源：约 2026-12-10 16:08 CST；Computer Use 应用界面
+- 提交时间及来源：未提交
+- 结束时间及来源：约 2026-12-10 16:15 CST；Computer Use 应用界面
+- 界面用时：约 7 分钟环境检查，非任务运行用时
+- 可见回复摘要：无
+- 回收产物路径：无
+- 回收产物 SHA-256：N/A
+- Token / 来源：unknown
+- 产品原生 run_id / 完整内部轨迹 / 隔离状态：unknown
+- 异常或阻塞：确认 WorkBuddy 可进入新建任务页且有添加文件菜单；未添加附件，也未发现本题对应的 SQL/执行工具证据。PDF 任务未提交。
+- 评分：留空，由评测侧评分

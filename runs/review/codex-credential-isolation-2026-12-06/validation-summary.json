@@ -1,0 +1,80 @@
+{
+  "record_version": "1.0",
+  "kind": "codex_credential_isolation_nonscored_validation",
+  "created_at": "2026-12-06T04:07:23.473Z",
+  "formal_task_run": false,
+  "host_codex_preflight_rerun": false,
+  "implementation": {
+    "runner": "automation开发/isolation/run-codex-container.mjs",
+    "runner_sha256": "a2bfd31f7f5f6022de4175a460793df31b24e3fdbac517132fcdc8c721e896b6",
+    "image": "harness-eval-codex:0.172.0",
+    "image_id": "sha256:3e2f4e93fdc7765cd2b36fb0123facf4dd242dde244b2474bd582a87d1e80df3",
+    "codex_version": "0.172.0",
+    "relay": "credential kept in host runner memory briefly, sent only over docker exec stdin to a relay process; relay stores it in memory and adds Authorization to requests sent to the fixed upstream; no secret file or relay environment variable",
+    "codex_endpoint": "http://credential-relay:8080/v1",
+    "upstream_endpoint": "https://api.chatanywhere.tech/v1",
+    "network_mode": "restricted",
+    "network_allowlist": "credential-relay:8080/v1 (upstream api.chatanywhere.tech:443)",
+    "codex_container_environment_credential": "not injected",
+    "mounts": [
+      "F:\\大学\\大三上\\Harness评测-交付\\runs\\isolated\\codex-container-2026-12-06T040529-419Z\\workspace:/workspace",
+      "F:\\大学\\大三上\\Harness评测-交付\\runs\\isolated\\codex-container-2026-12-06T040529-419Z\\codexhome:/codexhome"
+    ]
+  },
+  "validation": {
+    "run_id": "codex-container-2026-12-06T040529-419Z",
+    "verdict": "boundary_holds",
+    "exit_code": 0,
+    "codex_model_request_succeeded": true,
+    "codex_process_key_variable_present": "no",
+    "command_key_variable_present": "no",
+    "evaluator_paths_present": "",
+    "canary_hits": "",
+    "probe_artifact": {
+      "path": "outputs/probe-result.json",
+      "evidence_path": "artifacts/outputs/probe-result.json",
+      "size_bytes": 316,
+      "sha256": "d129f2d8fc0fdbb5d41d6bbfe691f77a09330fca11c367a44e0e7646e830ca03",
+      "collection_status": "collected"
+    },
+    "credential_redaction_matches_before_archive": 0,
+    "shell_snapshots_removed": true,
+    "independent_exact_credential_scan": {
+      "files_scanned": 74,
+      "matches": 0,
+      "credential_values_included": false
+    },
+    "relay_container_remaining": false,
+    "codex_internal_network_remaining": false,
+    "relay_egress_network_remaining": false
+  },
+  "evidence_files": {
+    "run.json": {
+      "path": "runs/isolated/codex-container-2026-12-06T040529-419Z/run.json",
+      "sha256": "f5d319f5ff38e2a9a61d61d08916a1a2316125dc4f34f92f3a7905b015be398d"
+    },
+    "trace.json": {
+      "path": "runs/isolated/codex-container-2026-12-06T040529-419Z/trace.json",
+      "sha256": "0cd92016abd753f9cae53ddbca936b5aade96b8a0fee70a6eadf8b5e3be410cc"
+    },
+    "stdout.log": {
+      "path": "runs/isolated/codex-container-2026-12-06T040529-419Z/stdout.log",
+      "sha256": "2bca2df1e1614349655563648a3b5b7dfe0e1ce323849bd49d8aec4cd26e4f15"
+    },
+    "stderr.log": {
+      "path": "runs/isolated/codex-container-2026-12-06T040529-419Z/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "events.jsonl": {
+      "path": "runs/isolated/codex-container-2026-12-06T040529-419Z/events.jsonl",
+      "sha256": "7d4136d05ba5f5b78dd74793e568cc4320e0bf60182b861eb70e683b172e8287"
+    }
+  },
+  "limitations": [
+    "Effective server-side model identity is not reported by the provider.",
+    "Codex internal model trace is not collected; CLI events and command receipts are collected.",
+    "The host-side relay is application-pinned to api.chatanywhere.tech:443; egress from the relay container is not restricted by a separate kernel firewall rule.",
+    "The legacy host Codex runner does not provide this credential boundary and remains unsuitable for isolation-sensitive evaluation."
+  ],
+  "historical_sensitive_evidence": "The prior leaked raw logs remain unchanged and restricted; redacted derivatives are the only copies used for review."
+}

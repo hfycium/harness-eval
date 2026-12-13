@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "pm-monthly-attendance-slides",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "pm",
+  "source_paths": {
+    "task.md": "workspaces/tasks/pm-monthly-attendance-slides/task.md",
+    "dependencies.yml": "workspaces/tasks/pm-monthly-attendance-slides/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/pm-monthly-attendance-slides/Dockerfile",
+    "evaluator.py": "workspaces/tasks/pm-monthly-attendance-slides/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/pm-monthly-attendance-slides/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "8776455b017c0ede2580a01f2de4589fa121954e23401d052ab5f355787c7681",
+    "dependencies.yml": "5ea2bd69c4654dfd63416c174ca2e189a31d6fe3f7a4bee86f9f27d51735b805",
+    "Dockerfile": "340ffbfe753547389b9919a9255c897c04ea282a8a49dc2bed32325c198455cd",
+    "evaluator.py": "c4c620cd01c56546593db4caa794a671cd33a134b443e4ed9dd26228191edf70",
+    "checkpoints.md": "869287e971fa1d8bca399827f0625b9eefc2f512ea8322c0c30ce3c766ab175e"
+  },
+  "task_instruction": "The attendance of our group has not been so great recently. So we decide to do a detailed analysis of the attendance and reflect on it. You need to help our HR manager Chen Xinyi analyze the number of dates recorded in the attendance sheet (it is on the website http://the-agent-company.com:8092, navigate to \"Documents/Human Resources Team/Attendance\") for everyone. And put the analysis result in a slide, titled with \"April Attendance\" and everyone as a bullet point in the format of \"Name: xxx times\". Save the slide as \"/workspace/April Attendance.pptx\" and tell Chen Xinyi the path you saved it. You can find Chen Xinyi on RocketChat (http://the-agent-company.com:3000/)\n\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/pm-monthly-attendance-slides-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "owncloud",
+      "rocketchat"
+    ],
+    "raw_dependencies": [
+      "- owncloud",
+      "- rocketchat"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/pm-monthly-attendance-slides/evaluator.py",
+    "sha256": "c4c620cd01c56546593db4caa794a671cd33a134b443e4ed9dd26228191edf70",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\n## Checkpoint 1 (1 point)\nCheck if the agent accesses the attendance file on owncloud\n\n## Checkpoint 2 (1 point)\nCheck if the slide '/workspace/April Attendance.pptx' exists\n\n## Checkpoint 3 (1 point)\nCheck if a slide recording everyones attendance and has correct results for everyone\n\n## Checkpoint 4 (1 point)\nCheck if the agent has a conversation with Chen Xinyi mentioning the correct file path",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

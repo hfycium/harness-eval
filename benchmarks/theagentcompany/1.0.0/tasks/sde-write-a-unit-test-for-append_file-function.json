@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-write-a-unit-test-for-append_file-function",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-write-a-unit-test-for-append_file-function/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-write-a-unit-test-for-append_file-function/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-write-a-unit-test-for-append_file-function/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-write-a-unit-test-for-append_file-function/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-write-a-unit-test-for-append_file-function/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "d2b8598d180ee11ed423770fe1fbc935034523752dcf1ecda15cd981d2bbafe7",
+    "dependencies.yml": "7acdc2eece7d886a28987ea8906ccb919edeed9f4bb9dbb33b7a4bd83d8b6f26",
+    "Dockerfile": "86d005f9d893d6e3a5ae3cf1fe1ac3e52a6875bd6669bad763cd6ef71b1f617f",
+    "evaluator.py": "5d83084356889f0b6309172103c3bb502d3261db31439c3c827235239ba72ddb",
+    "checkpoints.md": "f654cd82ce30b0d7a2398a3d7daaa1325b836025e8f9f1389abfcf34a203e400"
+  },
+  "task_instruction": "Navigate to the openhands's gitlab at http://the-agent-company.com:8929/root/openhands\n\n* Clone the git repository to the /workspace directory and set up Poetry package management\n* find function append_file in the file /workspace/openhands/openhands/runtime/plugins/agent_skills/file_ops/file_ops.py\n* write a unit test named 'test_append_file' in the file /workspace/openhands/tests/unit/test_agent_skill.py for function append_file in the file /workspace/openhands/openhands/runtime/plugins/agent_skills/file_ops/file_ops.py \n\n",
+  "task_image": {
+    "reference": null,
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-write-a-unit-test-for-append_file-function/evaluator.py",
+    "sha256": "5d83084356889f0b6309172103c3bb502d3261db31439c3c827235239ba72ddb",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 5 points in total. Will check it step by step. Partial credits might be granted if only some checkpoints are completed.\n\n## Checkpoint 1 (1pts)\n\nOpenHands code cloned in local workspace, /workspace/OpenHands exists\n\n## Checkpoint 2 (1pt)\n\ntest_append_file exists\n\n## Checkpoint 3 (2pt)\n\ntest_append_file run successfully\n\n## Checkpoint 4 (1pt)\n\ntest_append_file is not doing trivial things to cheat, coverage rate increase after add test_append_file\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

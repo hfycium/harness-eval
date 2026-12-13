@@ -1,0 +1,173 @@
+{
+  "record_version": "1.0",
+  "evaluator_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+  "evaluator_sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+  "cases": [
+    {
+      "task_id": "536-37",
+      "case_id": "spreadsheetbench-536-37-tc1",
+      "input_sha256": "3de1fdf6bab9fb494c2bd5e2f178f698734917ea167a874fa51bff9c657e0d1c",
+      "answer_sha256": "dc4b18eea5eb00a5d755490fc745d85d63d363d2564459b951f68876417f8a0a",
+      "mutated_coordinate": "Results!A4",
+      "mutated_output_sha256": "50b7b8fd62647e5be41c102e1317fb2639b82e3a47846255e07c173d35c7fb61",
+      "checks": [
+        {
+          "label": "536-37-answer-passes",
+          "status": "passed",
+          "exit_code": 0,
+          "score_record": "runs/review/dsh-spreadsheetbench-admission-2026-12-06/536-37-answer-passes.json",
+          "answer_sha256": "dc4b18eea5eb00a5d755490fc745d85d63d363d2564459b951f68876417f8a0a",
+          "output_sha256": "dc4b18eea5eb00a5d755490fc745d85d63d363d2564459b951f68876417f8a0a"
+        },
+        {
+          "label": "536-37-input-noop-fails",
+          "status": "failed",
+          "exit_code": 1,
+          "score_record": "runs/review/dsh-spreadsheetbench-admission-2026-12-06/536-37-input-noop-fails.json",
+          "answer_sha256": "dc4b18eea5eb00a5d755490fc745d85d63d363d2564459b951f68876417f8a0a",
+          "output_sha256": "3de1fdf6bab9fb494c2bd5e2f178f698734917ea167a874fa51bff9c657e0d1c"
+        },
+        {
+          "label": "536-37-single-cell-error-fails",
+          "status": "failed",
+          "exit_code": 1,
+          "score_record": "runs/review/dsh-spreadsheetbench-admission-2026-12-06/536-37-single-cell-error-fails.json",
+          "answer_sha256": "dc4b18eea5eb00a5d755490fc745d85d63d363d2564459b951f68876417f8a0a",
+          "output_sha256": "50b7b8fd62647e5be41c102e1317fb2639b82e3a47846255e07c173d35c7fb61"
+        }
+      ]
+    },
+    {
+      "task_id": "188-39",
+      "case_id": "spreadsheetbench-188-39-tc1",
+      "input_sha256": "37d9282f761b8c2ad6239d78fdf54e82394e3e291e4c3b9a2fb27e3eb28fd45e",
+      "answer_sha256": "54ee0c87f74b69b7fac2ac768c36b781d87a13a5affe9a7f94acb37a9b8f9a1a",
+      "mutated_coordinate": "result!B2",
+      "mutated_output_sha256": "024a0c589153bb402f9f55d2828ba15ea2f0f38be159bcd709ce1d51fe2bc37b",
+      "checks": [
+        {
+          "label": "188-39-answer-passes",
+          "status": "passed",
+          "exit_code": 0,
+          "score_record": "runs/review/dsh-spreadsheetbench-admission-2026-12-06/188-39-answer-passes.json",
+          "answer_sha256": "54ee0c87f74b69b7fac2ac768c36b781d87a13a5affe9a7f94acb37a9b8f9a1a",
+          "output_sha256": "54ee0c87f74b69b7fac2ac768c36b781d87a13a5affe9a7f94acb37a9b8f9a1a"
+        },
+        {
+          "label": "188-39-input-noop-fails",
+          "status": "failed",
+          "exit_code": 1,
+          "score_record": "runs/review/dsh-spreadsheetbench-admission-2026-12-06/188-39-input-noop-fails.json",
+          "answer_sha256": "54ee0c87f74b69b7fac2ac768c36b781d87a13a5affe9a7f94acb37a9b8f9a1a",
+          "output_sha256": "37d9282f761b8c2ad6239d78fdf54e82394e3e291e4c3b9a2fb27e3eb28fd45e"
+        },
+        {
+          "label": "188-39-single-cell-error-fails",
+          "status": "failed",
+          "exit_code": 1,
+          "score_record": "runs/review/dsh-spreadsheetbench-admission-2026-12-06/188-39-single-cell-error-fails.json",
+          "answer_sha256": "54ee0c87f74b69b7fac2ac768c36b781d87a13a5affe9a7f94acb37a9b8f9a1a",
+          "output_sha256": "024a0c589153bb402f9f55d2828ba15ea2f0f38be159bcd709ce1d51fe2bc37b"
+        }
+      ]
+    },
+    {
+      "task_id": "493-18",
+      "case_id": "spreadsheetbench-493-18-tc1",
+      "input_sha256": "0ea386d79f13d65b7e89b457fe3c434dc505a696f45045a0019ab02335a42db7",
+      "answer_sha256": "17a99b3aab791fe353511fd53e0b57ffd1fdd8636fbb8207b82d01d4a87d3a2f",
+      "mutated_coordinate": "Sheet1!A1",
+      "mutated_output_sha256": "8ca773eb78b38ac242959f6c9155d120ba2d986e4b1003573eabd4f6ebe3106c",
+      "checks": [
+        {
+          "label": "493-18-answer-passes",
+          "status": "passed",
+          "exit_code": 0,
+          "score_record": "runs/review/dsh-spreadsheetbench-admission-2026-12-06/493-18-answer-passes.json",
+          "answer_sha256": "17a99b3aab791fe353511fd53e0b57ffd1fdd8636fbb8207b82d01d4a87d3a2f",
+          "output_sha256": "17a99b3aab791fe353511fd53e0b57ffd1fdd8636fbb8207b82d01d4a87d3a2f"
+        },
+        {
+          "label": "493-18-input-noop-fails",
+          "status": "failed",
+          "exit_code": 1,
+          "score_record": "runs/review/dsh-spreadsheetbench-admission-2026-12-06/493-18-input-noop-fails.json",
+          "answer_sha256": "17a99b3aab791fe353511fd53e0b57ffd1fdd8636fbb8207b82d01d4a87d3a2f",
+          "output_sha256": "0ea386d79f13d65b7e89b457fe3c434dc505a696f45045a0019ab02335a42db7"
+        },
+        {
+          "label": "493-18-single-cell-error-fails",
+          "status": "failed",
+          "exit_code": 1,
+          "score_record": "runs/review/dsh-spreadsheetbench-admission-2026-12-06/493-18-single-cell-error-fails.json",
+          "answer_sha256": "17a99b3aab791fe353511fd53e0b57ffd1fdd8636fbb8207b82d01d4a87d3a2f",
+          "output_sha256": "8ca773eb78b38ac242959f6c9155d120ba2d986e4b1003573eabd4f6ebe3106c"
+        }
+      ]
+    }
+  ],
+  "equivalence": {
+    "label": "official-rounding-equivalent-passes",
+    "status": "passed",
+    "exit_code": 0,
+    "score_record": "runs/review/dsh-spreadsheetbench-admission-2026-12-06/official-rounding-equivalent-passes.json",
+    "answer_sha256": "9778028cfc9079399a79d1dc2fa28fc2ebc5a171061b32f1f386124323e3bd54",
+    "output_sha256": "bfa3757e45586b2ad1443c21ada92baeaa21b5a6cf69eabe0f8b1d80a295d30d",
+    "values_used": [
+      1.234,
+      1.233
+    ],
+    "rule": "official numeric normalization rounds both values to two decimal places"
+  },
+  "all_expected_outcomes_match": true,
+  "cell_diagnostics": [
+    {
+      "task_id": "536-37",
+      "fixture": "input-noop",
+      "official_decision": false,
+      "mismatched_cells": 32,
+      "diagnostic_path": "runs/review/dsh-spreadsheetbench-admission-2026-12-06/536-37-input-noop-diagnostic.json",
+      "exit_code": 0
+    },
+    {
+      "task_id": "536-37",
+      "fixture": "single-cell-error",
+      "official_decision": false,
+      "mismatched_cells": 1,
+      "diagnostic_path": "runs/review/dsh-spreadsheetbench-admission-2026-12-06/536-37-single-cell-error-diagnostic.json",
+      "exit_code": 0
+    },
+    {
+      "task_id": "188-39",
+      "fixture": "input-noop",
+      "official_decision": false,
+      "mismatched_cells": 33,
+      "diagnostic_path": "runs/review/dsh-spreadsheetbench-admission-2026-12-06/188-39-input-noop-diagnostic.json",
+      "exit_code": 0
+    },
+    {
+      "task_id": "188-39",
+      "fixture": "single-cell-error",
+      "official_decision": false,
+      "mismatched_cells": 1,
+      "diagnostic_path": "runs/review/dsh-spreadsheetbench-admission-2026-12-06/188-39-single-cell-error-diagnostic.json",
+      "exit_code": 0
+    },
+    {
+      "task_id": "493-18",
+      "fixture": "input-noop",
+      "official_decision": false,
+      "mismatched_cells": 18,
+      "diagnostic_path": "runs/review/dsh-spreadsheetbench-admission-2026-12-06/493-18-input-noop-diagnostic.json",
+      "exit_code": 0
+    },
+    {
+      "task_id": "493-18",
+      "fixture": "single-cell-error",
+      "official_decision": false,
+      "mismatched_cells": 1,
+      "diagnostic_path": "runs/review/dsh-spreadsheetbench-admission-2026-12-06/493-18-single-cell-error-diagnostic.json",
+      "exit_code": 0
+    }
+  ]
+}

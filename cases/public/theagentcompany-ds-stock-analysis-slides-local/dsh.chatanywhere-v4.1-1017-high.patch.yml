@@ -1,0 +1,22 @@
+- id: agent-default-model
+  config:
+    provider: chatanywhere
+    model: deepseek-v4.1-1017
+    reasoningEffort: high
+- id: llm-pi-ai
+  config:
+    providers:
+      chatanywhere:
+        api: openai-completions
+        baseURL: http://credential-relay:8080/v1
+        apiKeyEnv: DSH_RELAY_AUTH_PLACEHOLDER
+        reasoning: high
+        models:
+          - id: deepseek-v4.1-1017
+            compat:
+              thinkingFormat: deepseek
+            reasoningEfforts:
+              off:
+              low: low
+              high: high
+              max: max

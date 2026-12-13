@@ -1,0 +1,14 @@
+{
+  "record_version": "0.1",
+  "checked_at": "2026-12-05T12:51:02.933646+00:00",
+  "run_id": null,
+  "case_id": null,
+  "archive_status": "blocked",
+  "task_correctness": "unknown",
+  "checks": [
+    "blocked:FileNotFoundError:[Errno 2] No such file or directory: 'F:\\\\大学\\\\大三上\\\\Harness评测-交付\\\\runs\\\\自动化\\\\2026-12-05T092016-405Z-spreadsheetbench-99-24-yuanbao-tc1-yuanbao-web-0bdb17b0\\\\run.json'"
+  ],
+  "artifacts": [],
+  "scope": "archive_integrity_only",
+  "trace_sha256": null
+}

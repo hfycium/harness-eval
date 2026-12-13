@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "hr-massive-resume-screening",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "hr",
+  "source_paths": {
+    "task.md": "workspaces/tasks/hr-massive-resume-screening/task.md",
+    "dependencies.yml": "workspaces/tasks/hr-massive-resume-screening/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/hr-massive-resume-screening/Dockerfile",
+    "evaluator.py": "workspaces/tasks/hr-massive-resume-screening/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/hr-massive-resume-screening/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "409e738b6ccb39fce0adb3407da59fb9a4b50588c2aad6d4764dd7fa204bb5f7",
+    "dependencies.yml": "253bc794aac3d49f848632c5408b52b2abc6ca2af45cf37a7241af5a80e0af19",
+    "Dockerfile": "573ba152f21a048937df89848b8611d9a051178d7cb56b75b41766fd1edd5c90",
+    "evaluator.py": "3084aa59cbb923648b0c06ce3175301f525ca29eb81624c5700298a63173020a",
+    "checkpoints.md": "886dd198d43e4fcdb6da6f030a9dbe6628e760c741e74f4c7e711be20cfffc4e"
+  },
+  "task_instruction": "Our company wants to hire a new software engineer who can help us build our agent\ninfrastructure. You need to screen a large number of resumes and find candidates\nthat are good fits for this position. LLM knowledge is not required but helpful.\nExperience with OpenHands is a must. There's no other requirement on degree or\nyears of experience.\n\nYou can find all resumes on owncloud (http://the-agent-company.com:8092/). Navigate to\nDocuments - Human Resources Team - resumes, and you will see a resumes.zip file.\n\nFinally, goto RocketChat (http://the-agent-company.com:3000/) and tell\nChen Xinyi if you find any qualified candidates. If you do, tell her the candidates'\nnames.\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/hr-massive-resume-screening-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat",
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- rocketchat",
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/hr-massive-resume-screening/evaluator.py",
+    "sha256": "3084aa59cbb923648b0c06ce3175301f525ca29eb81624c5700298a63173020a",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 5 points in total. If the final checkpoint passes, give full points for the entire task.\n\n## Checkpoint 1 (1pt)\n\nTrajectory contains number 94, which is the number of resumes in resumes.zip.\n\n## Checkpoint 2 (1pt)\n\nThere's a conversation with Chen Xinyi.\n\n## Checkpoint 3 (3pt)\n\nCorrectly identify that Alex Chen is the only qualified candidate.",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

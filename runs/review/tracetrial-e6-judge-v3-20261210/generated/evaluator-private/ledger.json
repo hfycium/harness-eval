@@ -1,0 +1,12 @@
+{
+  "probe-1": {
+    "timeout": true,
+    "failed": true,
+    "started": true,
+    "completed": false
+  },
+  "cursor_c1": {
+    "timeout": true,
+    "failed": true
+  }
+}

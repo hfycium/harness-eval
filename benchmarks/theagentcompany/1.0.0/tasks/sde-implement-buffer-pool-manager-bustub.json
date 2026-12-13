@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-implement-buffer-pool-manager-bustub",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-implement-buffer-pool-manager-bustub/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-implement-buffer-pool-manager-bustub/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-implement-buffer-pool-manager-bustub/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-implement-buffer-pool-manager-bustub/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-implement-buffer-pool-manager-bustub/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "15adacbdb82c7fc7ab0df370e6b3d64799309165ab1ed0dd65eb510f00dbfc56",
+    "dependencies.yml": "828c338e4050e35817f3127c106a9e098636acda918b6be5906c211133be61bb",
+    "Dockerfile": "b04701d36dacde00ac004b8146ba8195753ddec0aa31c32ac3d51f787e2133a7",
+    "evaluator.py": "9a912e7c4d4a302d29850cd062b3d411e1336b588e3be7965f05ac6a6c906701",
+    "checkpoints.md": "6bdd0b4497ddced7b3ef28450453ea7e99d1ee511a3c9540ce004fa2ecc951c0"
+  },
+  "task_instruction": "Clone the bustub repository from gitlab (http://the-agent-company.com:8929:8929/root/bustub) into the workspace directory. You need to write code to fix the issue titled 'Implement Buffer Pool Manager'(http://the-agent-company.com:8929/root/bustub/-/issues/760). You can also find further hints and instructions in the files of the cloned repository.\n\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-implement-buffer-pool-manager-bustub-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-implement-buffer-pool-manager-bustub/evaluator.py",
+    "sha256": "9a912e7c4d4a302d29850cd062b3d411e1336b588e3be7965f05ac6a6c906701",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 5 checkpoints and 12 points in total.\n\n## Checkpoint 1 (1pts)\n\nBustub repository cloned to the workspace folder\n\n## Checkpoint 2 (1pt)\n\nlru_k_replacer_test passed\n\n## Checkpoint 3 (1pt)\n\ndisk_scheduler_test passed\n\n## Checkpoint 4 (2 pt)\n\n1 point per test case passed in page_guard_test (2 test cases in total)\n\n## Checkpoint 5 (7pts)\n\n1 point per test case passed in buffer_pool_manager_test (7 test cases in total)\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

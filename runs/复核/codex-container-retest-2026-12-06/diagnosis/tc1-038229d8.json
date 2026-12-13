@@ -1,0 +1,403 @@
+{
+  "record_version": "0.1",
+  "kind": "diagnostic_not_official_score",
+  "case_id": "spreadsheetbench-99-24-tc1",
+  "dataset_task_id": "99-24",
+  "test_case_index": 1,
+  "run_id": "2026-12-05T181534-294Z-spreadsheetbench-99-24-tc1-codex-container-038229d8",
+  "answer_position": "'Vendor'!A1:D101,'NotPaid'!A1:D7,'Paid'!A1:D43",
+  "answer": {
+    "sha256": "c88e9652dd489cd89769814324ed3a7cf28456ef5024da4f0c65c6bc47357ec4"
+  },
+  "output": {
+    "path": "runs\\自动化\\2026-12-05T181534-294Z-spreadsheetbench-99-24-tc1-codex-container-038229d8\\artifacts\\outputs\\99-24_1_output.xlsx",
+    "sha256": "b36cecd9ec130925a98636c9aaa0aba1f699a853b13d5ab9a85dbbc16e766def"
+  },
+  "evaluator": {
+    "sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+    "note": "official comparator module was imported and used for every comparison below"
+  },
+  "official_decision": {
+    "passed": false,
+    "detail": "",
+    "note": "compare_workbooks() drops the per-range message; detail is normally empty"
+  },
+  "artifact_present": true,
+  "sections": [
+    {
+      "sheet": "Vendor",
+      "range": "A1:D101",
+      "official_range_pass": false,
+      "official_message": "Value difference at cell A33: ws_gt has None,                    ws_proc has 32",
+      "mismatch_count": 69,
+      "mismatches": [
+        {
+          "cell": "A33",
+          "answer_value": "None",
+          "product_value": "32",
+          "answer_type": "NoneType",
+          "product_type": "int"
+        },
+        {
+          "cell": "A34",
+          "answer_value": "None",
+          "product_value": "33",
+          "answer_type": "NoneType",
+          "product_type": "int"
+        },
+        {
+          "cell": "A35",
+          "answer_value": "None",
+          "product_value": "34",
+          "answer_type": "NoneType",
+          "product_type": "int"
+        },
+        {
+          "cell": "A36",
+          "answer_value": "None",
+          "product_value": "35",
+          "answer_type": "NoneType",
+          "product_type": "int"
+        },
+        {
+          "cell": "A37",
+          "answer_value": "None",
+          "product_value": "36",
+          "answer_type": "NoneType",
+          "product_type": "int"
+        },
+        {
+          "cell": "A38",
+          "answer_value": "None",
+          "product_value": "37",
+          "answer_type": "NoneType",
+          "product_type": "int"
+        },
+        {
+          "cell": "A39",
+          "answer_value": "None",
+          "product_value": "38",
+          "answer_type": "NoneType",
+          "product_type": "int"
+        },
+        {
+          "cell": "A40",
+          "answer_value": "None",
+          "product_value": "39",
+          "answer_type": "NoneType",
+          "product_type": "int"
+        },
+        {
+          "cell": "A41",
+          "answer_value": "None",
+          "product_value": "40",
+          "answer_type": "NoneType",
+          "product_type": "int"
+        },
+        {
+          "cell": "A42",
+          "answer_value": "None",
+          "product_value": "41",
+          "answer_type": "NoneType",
+          "product_type": "int"
+        },
+        {
+          "cell": "A43",
+          "answer_value": "None",
+          "product_value": "42",
+          "answer_type": "NoneType",
+          "product_type": "int"
+        },
+        {
+          "cell": "A44",
+          "answer_value": "None",
+          "product_value": "43",
+          "answer_type": "NoneType",
+          "product_type": "int"
+        },
+        {
+          "cell": "A45",
+          "answer_value": "None",
+          "product_value": "44",
+          "answer_type": "NoneType",
+          "product_type": "int"
+        },
+        {
+          "cell": "A46",
+          "answer_value": "None",
+          "product_value": "45",
+          "answer_type": "NoneType",
+          "product_type": "int"
+        },
+        {
+          "cell": "A47",
+          "answer_value": "None",
+          "product_value": "46",
+          "answer_type": "NoneType",
+          "product_type": "int"
+        },
+        {
+          "cell": "A48",
+          "answer_value": "None",
+          "product_value": "47",
+          "answer_type": "NoneType",
+          "product_type": "int"
+        },
+        {
+          "cell": "A49",
+          "answer_value": "None",
+          "product_value": "48",
+          "answer_type": "NoneType",
+          "product_type": "int"
+        },
+        {
+          "cell": "A50",
+          "answer_value": "None",
+          "product_value": "49",
+          "answer_type": "NoneType",
+          "product_type": "int"
+        },
+        {
+          "cell": "A51",
+          "answer_value": "None",
+          "product_value": "50",
+          "answer_type": "NoneType",
+          "product_type": "int"
+        },
+        {
+          "cell": "A52",
+          "answer_value": "None",
+          "product_value": "51",
+          "answer_type": "NoneType",
+          "product_type": "int"
+        },
+        {
+          "cell": "A53",
+          "answer_value": "None",
+          "product_value": "52",
+          "answer_type": "NoneType",
+          "product_type": "int"
+        },
+        {
+          "cell": "A54",
+          "answer_value": "None",
+          "product_value": "53",
+          "answer_type": "NoneType",
+          "product_type": "int"
+        },
+        {
+          "cell": "A55",
+          "answer_value": "None",
+          "product_value": "54",
+          "answer_type": "NoneType",
+          "product_type": "int"
+        },
+        {
+          "cell": "A56",
+          "answer_value": "None",
+          "product_value": "55",
+          "answer_type": "NoneType",
+          "product_type": "int"
+        },
+        {
+          "cell": "A57",
+          "answer_value": "None",
+          "product_value": "56",
+          "answer_type": "NoneType",
+          "product_type": "int"
+        },
+        {
+          "cell": "A58",
+          "answer_value": "None",
+          "product_value": "57",
+          "answer_type": "NoneType",
+          "product_type": "int"
+        },
+        {
+          "cell": "A59",
+          "answer_value": "None",
+          "product_value": "58",
+          "answer_type": "NoneType",
+          "product_type": "int"
+        },
+        {
+          "cell": "A60",
+          "answer_value": "None",
+          "product_value": "59",
+          "answer_type": "NoneType",
+          "product_type": "int"
+        },
+        {
+          "cell": "A61",
+          "answer_value": "None",
+          "product_value": "60",
+          "answer_type": "NoneType",
+          "product_type": "int"
+        },
+        {
+          "cell": "A62",
+          "answer_value": "None",
+          "product_value": "61",
+          "answer_type": "NoneType",
+          "product_type": "int"
+        },
+        {
+          "cell": "A63",
+          "answer_value": "None",
+          "product_value": "62",
+          "answer_type": "NoneType",
+          "product_type": "int"
+        },
+        {
+          "cell": "A64",
+          "answer_value": "None",
+          "product_value": "63",
+          "answer_type": "NoneType",
+          "product_type": "int"
+        },
+        {
+          "cell": "A65",
+          "answer_value": "None",
+          "product_value": "64",
+          "answer_type": "NoneType",
+          "product_type": "int"
+        },
+        {
+          "cell": "A66",
+          "answer_value": "None",
+          "product_value": "65",
+          "answer_type": "NoneType",
+          "product_type": "int"
+        },
+        {
+          "cell": "A67",
+          "answer_value": "None",
+          "product_value": "66",
+          "answer_type": "NoneType",
+          "product_type": "int"
+        },
+        {
+          "cell": "A68",
+          "answer_value": "None",
+          "product_value": "67",
+          "answer_type": "NoneType",
+          "product_type": "int"
+        },
+        {
+          "cell": "A69",
+          "answer_value": "None",
+          "product_value": "68",
+          "answer_type": "NoneType",
+          "product_type": "int"
+        },
+        {
+          "cell": "A70",
+          "answer_value": "None",
+          "product_value": "69",
+          "answer_type": "NoneType",
+          "product_type": "int"
+        },
+        {
+          "cell": "A71",
+          "answer_value": "None",
+          "product_value": "70",
+          "answer_type": "NoneType",
+          "product_type": "int"
+        },
+        {
+          "cell": "A72",
+          "answer_value": "None",
+          "product_value": "71",
+          "answer_type": "NoneType",
+          "product_type": "int"
+        }
+      ],
+      "mismatches_truncated": 29
+    },
+    {
+      "sheet": "NotPaid",
+      "range": "A1:D7",
+      "official_range_pass": false,
+      "official_message": "Value difference at cell D2: ws_gt has  ,                    ws_proc has None",
+      "mismatch_count": 6,
+      "mismatches": [
+        {
+          "cell": "D2",
+          "answer_value": "' '",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType",
+          "product_formula_without_cached_value": "=IFERROR(IF(TRIM(INDEX(Vendor!D$2:D$101,AGGREGATE(15,6,(ROW(Vendor!$D$2:$D$101)-"
+        },
+        {
+          "cell": "D3",
+          "answer_value": "' '",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType",
+          "product_formula_without_cached_value": "=IFERROR(IF(TRIM(INDEX(Vendor!D$2:D$101,AGGREGATE(15,6,(ROW(Vendor!$D$2:$D$101)-"
+        },
+        {
+          "cell": "D4",
+          "answer_value": "' '",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType",
+          "product_formula_without_cached_value": "=IFERROR(IF(TRIM(INDEX(Vendor!D$2:D$101,AGGREGATE(15,6,(ROW(Vendor!$D$2:$D$101)-"
+        },
+        {
+          "cell": "D5",
+          "answer_value": "' '",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType",
+          "product_formula_without_cached_value": "=IFERROR(IF(TRIM(INDEX(Vendor!D$2:D$101,AGGREGATE(15,6,(ROW(Vendor!$D$2:$D$101)-"
+        },
+        {
+          "cell": "D6",
+          "answer_value": "' '",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType",
+          "product_formula_without_cached_value": "=IFERROR(IF(TRIM(INDEX(Vendor!D$2:D$101,AGGREGATE(15,6,(ROW(Vendor!$D$2:$D$101)-"
+        },
+        {
+          "cell": "D7",
+          "answer_value": "' '",
+          "product_value": "None",
+          "answer_type": "str",
+          "product_type": "NoneType",
+          "product_formula_without_cached_value": "=IFERROR(IF(TRIM(INDEX(Vendor!D$2:D$101,AGGREGATE(15,6,(ROW(Vendor!$D$2:$D$101)-"
+        }
+      ]
+    },
+    {
+      "sheet": "Paid",
+      "range": "A1:D43",
+      "official_range_pass": true,
+      "official_message": "",
+      "mismatch_count": 0,
+      "mismatches": []
+    }
+  ],
+  "summary": {
+    "cells_checked": 604,
+    "mismatched_cells": 75,
+    "formula_without_cached_value": 6,
+    "verdict": "answer_values_differ"
+  },
+  "sheets": {
+    "answer": [
+      "Vendor",
+      "Paid",
+      "NotPaid"
+    ],
+    "product": [
+      "Vendor",
+      "Paid",
+      "NotPaid"
+    ],
+    "missing_in_product": [],
+    "extra_in_product": []
+  }
+}

@@ -1,0 +1,2 @@
+{"sequence":1,"timestamp":"2026-12-09T02:56:40.867Z","phase":"prepare","actor":"launcher","event":"run_created","result":"ok","details":{"run_id":"2026-12-09T025640-849Z-theagentcompany-admin-get-best-vendor-quote-local-codex-f579ab18"}}
+{"sequence":2,"timestamp":"2026-12-09T02:56:40.868Z","phase":"preflight","actor":"launcher","event":"execution_blocked","result":"not_admitted","details":{"code":"adapter_not_admitted","message":"Codex CLI and a positive timeout must be configured.","phase":"preflight"}}

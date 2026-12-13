@@ -1,0 +1,160 @@
+{
+  "task_id": "560-12",
+  "dataset_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+  "evaluator_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+  "evaluator_sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+  "instruction_type": "Sheet-Level Manipulation",
+  "prompt": "How can I efficiently count the quantity of each item from a table that sometimes contains over ten thousand rows of data? I have previously used the subtotal formula, but it is time-consuming, especially when dealing with over a hundred items.The answer should be put from I3.",
+  "answer_position": "'工作表1'!I2:J7",
+  "semantic_audit": "Count occurrences of each item code in column B; answer output begins with ITEM / Qty at I3:J3 and includes all distinct codes through row 7. The full output is within I2:J7 for all examples; no truncation of the supplied examples.",
+  "difficulty": "Low for supplied instances: each has 9 data rows and only 3-4 unique item codes, despite prompt mentioning >10,000 rows and >100 items.",
+  "environment": "Small static XLSX; no formulas, no recalculation, no external dependencies.",
+  "decision": "semantically_valid_but_not_recommended_as_high_discrimination_candidate",
+  "known_risks": [
+    "Supplied examples do not exercise large-data scale or >100 item categories.",
+    "?Item? is interpreted as item code in column B, not description in C.",
+    "The official range has spare rows; current examples fit fully."
+  ],
+  "instances": [
+    {
+      "instance": 1,
+      "input_sha256": "defd3ec1238bbe456edc2456bc22161e3f38a7f4cf3315ba9ed774ecf4ff83ce",
+      "answer_sha256": "7ce3a900adf6442484dfbfe603ecffe6cd85466c19fd7674647017f2c8fcc957",
+      "input_rows": 9,
+      "unique_item_codes": 3,
+      "expected_counts_by_item_code": {
+        "A006": 3,
+        "A004": 3,
+        "A005": 3
+      },
+      "answer_output_I3_J7": [
+        [
+          "ITEM",
+          "Qty"
+        ],
+        [
+          "A006",
+          3
+        ],
+        [
+          "A004",
+          3
+        ],
+        [
+          "A005",
+          3
+        ],
+        [
+          null,
+          null
+        ]
+      ],
+      "header_correct": true,
+      "semantic_match": true,
+      "answer_self": "passed",
+      "noop": "failed",
+      "single_cell_mutation": "J4",
+      "original_J4": 3,
+      "single_cell_error": "failed",
+      "error_artifact": "runs/review/spreadsheetbench-eight-task-selection-20261208/calibration/560-12/tc1-single-cell-error.xlsx",
+      "error_artifact_sha256": "67e3f9effa4ddebfe4fb49fb98bb1df46858dd5b153fee023f6a972acdb2f031",
+      "formula_cells_in_scored_range": 0,
+      "input_bytes": 9058,
+      "answer_bytes": 5414
+    },
+    {
+      "instance": 2,
+      "input_sha256": "4a12c75c0800056711c20a703b0583a6910f208fc3d1f6f3879c0578c446f901",
+      "answer_sha256": "00796518e0cdcc4fa8ebd02b0f717e206df68f4ae057b044fa380c9ff9f426fb",
+      "input_rows": 9,
+      "unique_item_codes": 4,
+      "expected_counts_by_item_code": {
+        "A006": 3,
+        "A004": 3,
+        "A005": 2,
+        "A007": 1
+      },
+      "answer_output_I3_J7": [
+        [
+          "ITEM",
+          "Qty"
+        ],
+        [
+          "A006",
+          3
+        ],
+        [
+          "A004",
+          3
+        ],
+        [
+          "A005",
+          2
+        ],
+        [
+          "A007",
+          1
+        ]
+      ],
+      "header_correct": true,
+      "semantic_match": true,
+      "answer_self": "passed",
+      "noop": "failed",
+      "single_cell_mutation": "J4",
+      "original_J4": 3,
+      "single_cell_error": "failed",
+      "error_artifact": "runs/review/spreadsheetbench-eight-task-selection-20261208/calibration/560-12/tc2-single-cell-error.xlsx",
+      "error_artifact_sha256": "9e4a097be0c9deb7771f7f6979cfc2dd925d9810b875a8ae0014625ffdb2eb72",
+      "formula_cells_in_scored_range": 0,
+      "input_bytes": 8998,
+      "answer_bytes": 5431
+    },
+    {
+      "instance": 3,
+      "input_sha256": "034e9891916e305cd90cf19746826f3405b91308d657395c90d476f99ce68180",
+      "answer_sha256": "781400e1285c6f391790db726cb1189172845e1764847a102a2823d9bb0ffb8f",
+      "input_rows": 9,
+      "unique_item_codes": 4,
+      "expected_counts_by_item_code": {
+        "A007": 1,
+        "A006": 4,
+        "A004": 2,
+        "A005": 2
+      },
+      "answer_output_I3_J7": [
+        [
+          "ITEM",
+          "Qty"
+        ],
+        [
+          "A007",
+          1
+        ],
+        [
+          "A006",
+          4
+        ],
+        [
+          "A004",
+          2
+        ],
+        [
+          "A005",
+          2
+        ]
+      ],
+      "header_correct": true,
+      "semantic_match": true,
+      "answer_self": "passed",
+      "noop": "failed",
+      "single_cell_mutation": "J4",
+      "original_J4": 1,
+      "single_cell_error": "failed",
+      "error_artifact": "runs/review/spreadsheetbench-eight-task-selection-20261208/calibration/560-12/tc3-single-cell-error.xlsx",
+      "error_artifact_sha256": "b8e86abb332397383483213f602e0816600aafcbcb59bac0f3c8312fb9397b13",
+      "formula_cells_in_scored_range": 0,
+      "input_bytes": 9625,
+      "answer_bytes": 5494
+    }
+  ]
+}

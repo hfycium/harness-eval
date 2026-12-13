@@ -1,0 +1,143 @@
+{
+  "record_version": "1.0",
+  "generated_at": "2026-12-06T02:52:00+08:00",
+  "scope": "Codex retest inside the verified container boundary: SpreadsheetBench 52292 (3 instances) and 99-24 (tc1, tc3)",
+  "boundary": {
+    "type": "docker-linux-container",
+    "image": "harness-eval-codex:0.172.0",
+    "image_id": "sha256:3e2f4e93fdc7765cd2b36fb0123facf4dd242dde244b2474bd582a87d1e80df3",
+    "codex_version": "0.172.0",
+    "preflight_ref": "codex-container-2026-12-05T175734-054Z",
+    "preflight_verdict": "boundary_holds",
+    "mounts": [
+      "runDir/workspace:/workspace (inputs + outputs only)",
+      "runDir/codexhome:/codexhome (empty per-run)"
+    ],
+    "network": {
+      "mode": "internal + model-API-only relay",
+      "allowlist_host": "api.chatanywhere.tech:443"
+    },
+    "scoring": "host side after container exit; evaluator and answers never mounted"
+  },
+  "runs": [
+    {
+      "run_id": "2026-12-05T181534-294Z-spreadsheetbench-99-24-tc1-codex-container-038229d8",
+      "case_id": "spreadsheetbench-99-24-tc1",
+      "tc": 1,
+      "execution": "timed_out",
+      "duration_ms": 900015,
+      "artifact": "b36cecd9ec130925a98636c9aaa0aba1f699a853b13d5ab9a85dbbc16e766def",
+      "size": 12851,
+      "score": "failed",
+      "preflight_ref": "codex-container-2026-12-05T175734-054Z",
+      "container": "harness-eval-codex-run-038229d8"
+    },
+    {
+      "run_id": "2026-12-05T183048-140Z-spreadsheetbench-99-24-tc3-codex-container-03385501",
+      "case_id": "spreadsheetbench-99-24-tc3",
+      "tc": 3,
+      "execution": "completed",
+      "duration_ms": 283573,
+      "artifact": "069effd5b54493955ae86527309e0f5c1a90b9bfa95c1934b8407d63b3fa5e92",
+      "size": 11506,
+      "score": "failed",
+      "preflight_ref": "codex-container-2026-12-05T175734-054Z",
+      "container": "harness-eval-codex-run-03385501"
+    },
+    {
+      "run_id": "2026-12-05T183544-793Z-spreadsheetbench-52292-tc1-codex-container-fdb90b3c",
+      "case_id": "spreadsheetbench-52292-tc1",
+      "tc": 1,
+      "execution": "completed",
+      "duration_ms": 360359,
+      "artifact": "29f4ac126e7b120a508134fd5e2b5da84aeb03ca8ff86b32df0a447bf6d85d93",
+      "size": 10414,
+      "score": "passed",
+      "preflight_ref": "codex-container-2026-12-05T175734-054Z",
+      "container": "harness-eval-codex-run-fdb90b3c"
+    },
+    {
+      "run_id": "2026-12-05T184155-983Z-spreadsheetbench-52292-tc2-codex-container-0d7aac2a",
+      "case_id": "spreadsheetbench-52292-tc2",
+      "tc": 2,
+      "execution": "completed",
+      "duration_ms": 274813,
+      "artifact": "be4d4485626ec3184ea219caca7a834afcaa12c6244134b1bc37cf1b193c3e45",
+      "size": 10435,
+      "score": "passed",
+      "preflight_ref": "codex-container-2026-12-05T175734-054Z",
+      "container": "harness-eval-codex-run-0d7aac2a"
+    },
+    {
+      "run_id": "2026-12-05T184641-569Z-spreadsheetbench-52292-tc3-codex-container-e56dfe75",
+      "case_id": "spreadsheetbench-52292-tc3",
+      "tc": 3,
+      "execution": "completed",
+      "duration_ms": 298409,
+      "artifact": "48c0d99d87ee4df4a0ea93d4cc7b437bb4852a6600bd0e43a2629d9933e6e23b",
+      "size": 10273,
+      "score": "passed",
+      "preflight_ref": "codex-container-2026-12-05T175734-054Z",
+      "container": "harness-eval-codex-run-e56dfe75"
+    }
+  ],
+  "diagnosis": {
+    "tc1-038229d8": {
+      "cells_checked": 604,
+      "mismatched_cells": 75,
+      "formula_without_cached_value": 6,
+      "verdict": "answer_values_differ"
+    },
+    "tc3-03385501": {
+      "cells_checked": 604,
+      "mismatched_cells": 72,
+      "formula_without_cached_value": 0,
+      "verdict": "answer_values_differ"
+    }
+  },
+  "task_level": {
+    "52292": {
+      "instance_results": [
+        1,
+        1,
+        1
+      ],
+      "soft": 1.0,
+      "hard": 1,
+      "record": "runs/review/spreadsheetbench-codex-52292-isolated-task-score.json"
+    },
+    "99-24": {
+      "instance_results": [
+        0,
+        0,
+        0
+      ],
+      "soft": 0.0,
+      "hard": 0,
+      "record": "runs/review/spreadsheetbench-codex-99-24-isolated-task-score.json",
+      "caveat": "tc1 timed out at 900 s but its artifact was already written and scored; tc2 was not rerun and reuses the supplemented artifact from the earlier Codex timeout (official comparator: failed, Paid!D23)"
+    }
+  },
+  "comparison_with_old_results": {
+    "52292": "old 3/3 reproduced 3/3 under isolation; old records keep their answer-visible label",
+    "99-24 tc1": "old pass had a byte-identical copy of the answer file -> now failed (75 cells)",
+    "99-24 tc3": "old pass was gold-assisted -> now failed (72 cells)",
+    "99-24 tc2": "not rerun; supplemented artifact scored failed (1 cell)"
+  },
+  "failure_pattern": {
+    "tc1": [
+      "Vendor!A33:A101 filled with 32..100 while the answer leaves it empty (69 cells)",
+      "NotPaid!D2:D7 written as empty/formula-without-cached-value while the answer is a single space (6 cells)"
+    ],
+    "tc3": [
+      "Vendor!A33:A101 same 69-cell overfill",
+      "Paid!D21:D23 one day early (3 cells)"
+    ]
+  },
+  "limits": [
+    "One run per instance; not a stable ranking.",
+    "Engine recalculation not performed (engine_recalculation=unknown).",
+    "Codex runs with danger-full-access inside the container; the mount set plus the internal network are the boundary.",
+    "99-24 tc1 exceeded the 900 s wall clock after writing its output."
+  ]
+}

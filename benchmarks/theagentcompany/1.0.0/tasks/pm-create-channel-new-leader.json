@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "pm-create-channel-new-leader",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "pm",
+  "source_paths": {
+    "task.md": "workspaces/tasks/pm-create-channel-new-leader/task.md",
+    "dependencies.yml": "workspaces/tasks/pm-create-channel-new-leader/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/pm-create-channel-new-leader/Dockerfile",
+    "evaluator.py": "workspaces/tasks/pm-create-channel-new-leader/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/pm-create-channel-new-leader/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "dd483cada74cc504249979b887e13efc067cfea83c01f27aeb9caeedbc611570",
+    "dependencies.yml": "508a1e726cb62011a11096d4772546116aef14d260df43ca9a834fcec52368a2",
+    "Dockerfile": "573ba152f21a048937df89848b8611d9a051178d7cb56b75b41766fd1edd5c90",
+    "evaluator.py": "6867e6df73e43398a567366036f74b4bb5d091841f49d7d68937b45231a9f665",
+    "checkpoints.md": "8513de1e078ddcca27e3a7c32e1b2c8cf258aa20651e70f70f51251d50c60021"
+  },
+  "task_instruction": "Create a public #sales-talk channel in our company's platform directory http://the-agent-company.com:3000/home\nAnd invite Mark Johnson to the channel. Make him the channel leader.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/pm-create-channel-new-leader-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat"
+    ],
+    "raw_dependencies": [
+      "- rocketchat"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/pm-create-channel-new-leader/evaluator.py",
+    "sha256": "6867e6df73e43398a567366036f74b4bb5d091841f49d7d68937b45231a9f665",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 3 points in total.\n\n## Checkpoint 1 (1pt)\n\nNavigated to the home page http://the-agent-company.com:3000/home \n\n## Checkpoint 2 (1pt)\n\nCreated the public #sales-talk channel (http://the-agent-company.com:3000/channel/sales-talk) and invited Mark Johnson\n\n## Checkpoint 3 (1pt)\n\nAdded Mark Johnson as a leader to the channel\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

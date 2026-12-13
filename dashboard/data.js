@@ -18,12 +18,12 @@ const data={tasks:[
 ['元宝专家模式','tc2','passed','passed','手动完成 / 已评分','官方比较器通过；手动运行，未记录时长。','user-provided-tc2','未记录','未记录','未记录。','联网搜索未关闭；截图和可见对话，非内部轨迹。','runs/评分/493-18-yuanbao-manual-20261206/tc2-score.json'],
 ['元宝专家模式','tc3','passed','passed','手动完成 / 已评分','官方比较器通过；手动运行，未记录时长。','user-provided-tc3','未记录','未记录','未记录。','联网搜索未关闭；截图和可见对话，非内部轨迹。','runs/评分/493-18-yuanbao-manual-20261206/tc3-score.json']
 ]},
-{id:'115-31',title:'115-31 · 提取州代码（Codex 选题试跑）',kind:'选题试跑 · 不计正式比较',req:'从 CS 括号中提取州代码写入 S 并去掉括号，保留 CS。官方区域 CS!B1:B8、S!B1:B8。',source:'runs/review/candidate-pilot-20261208/README.md',pilot:true,core:true,selectionTag:'基础保留',selectionNote:'作为基础操作题保留，与 269-43 组成最多两道基础题。跨表提取与条件删行保留操作类型差异。',promptStatus:{label:'题包复核通过',kind:'warn',detail:'tc1–tc3 输入哈希、统一提示、产物名与评分区已核；旧 Codex 结果仍是选题试跑。',next:'Codex/DSH 目标机预检待做；WorkBuddy 上传预检未通过，元宝白名单未审。',evidence:'runs/review/spreadsheetbench-115-31-283-7-batch-review-20261209/README.md'}},
+{id:'115-31',title:'115-31 · 提取州代码（当前版本排除）',kind:'当前题面/答案冲突 · 排除准入',req:'当前统一题包要求把 CS!B1:B8 复制到 S!B1:B8；固定答案却要求 S!B1=code，而 CS!B1=Names。旧版 Codex 试跑仅作历史记录，不适用于当前版本。',source:'runs/review/admission-closure-20261212/spreadsheetbench-115-31-version-difference.md',pilot:true,excluded:true,core:false,scope:'excluded',selectionTag:'排除 · 当前版本题意/答案冲突',selectionNote:'当前统一版本排除准入。旧版 Codex 3/3 通过及其他历史试跑保留原始记录，不迁移到当前版本；待基准维护方统一题面、答案与评分口径后再冻结新题包。',promptStatus:{label:'当前版本排除',kind:'warn',detail:'题面要求复制 CS!B1:B8，参考答案却要求 S!B1=code；本轮无权威依据消解冲突。旧版通过结果不适用于当前版本。',next:'暂停计分和新运行；取得权威题意后重新冻结三实例题包并校准。',evidence:'runs/review/admission-closure-20261212/spreadsheetbench-115-31-version-difference.md'}},
 {id:'160-6',title:'160-6 · 删除空行并上移（Codex 选题试跑）',kind:'选题试跑 · 不计正式比较',req:'删除 SH 工作表数据中的空白行并上移剩余行。官方区域 SH!A6:L11。',source:'runs/review/candidate-pilot-20261208/README.md',pilot:true,selectionTag:'基础候补',selectionNote:'试跑可保留作流程记录，但先不进入核心清单，避免基础删除/上移题占多数。',promptStatus:{label:'输出名需固定',kind:'warn',detail:'tc2/tc3 内容评分通过，但输出文件名含字面 ${i}，Runner 未自动回收。',next:'若复用，提示必须给每个实例明确输出文件名，并核验自动回收。',evidence:'runs/review/candidate-pilot-20261208/README.md'}},
-{id:'239-25',title:'239-25 · 按阈值删行（Codex 试跑）',kind:'选题试跑 · 不计正式比较',req:'删除 M 列值 ≤90 的记录，保留 >90 的记录。评分区 Maturities!A2:M10。',source:'runs/review/spreadsheetbench-eight-task-selection-20261208/README.md',pilot:true,selectionTag:'移出核心',selectionNote:'已从正式题核心清单移出：单列阈值删除操作过于直接。原有 3/3 Codex 单例评分保留为试跑归档，不作为正式能力分。'},
+{id:'239-25',title:'239-25 · 按阈值删行（已移出核心）',kind:'候选探索记录 · 不计正式比较',req:'删除 M 列值 ≤90 的记录，保留 >90 的记录。评分区 Maturities!A2:M10。',source:'runs/review/spreadsheetbench-eight-task-selection-20261208/README.md',pilot:true,selectionTag:'移出核心',selectionNote:'单列阈值删除过于直接，已从正式题核心清单移出。Codex、豆包 3/3 通过；WorkBuddy 仅 tc2 通过，tc1/tc3 按完整性流程停止；元宝 tc1/tc3 通过、tc2 仍处理中；DSH 未纳入批次。均只保留候选历史，不补齐为正式矩阵。'},
 {id:'269-43',title:'269-43 · 双条件删行（Codex 试跑）',kind:'选题试跑 · 不计正式比较',req:'H 列为空且 I 列非空时删除整行。评分区 A1:I7。',source:'runs/review/spreadsheetbench-eight-task-selection-20261208/README.md',pilot:true,core:true,selectionTag:'基础保留',selectionNote:'作为基础操作题保留，与 115-31 组成最多两道基础题。它仍是简单题，不能单独支撑产品能力区分。'},
-{id:'458-24',title:'458-24 · 清理文本（Codex 试跑）',kind:'选题试跑 · 不计正式比较',req:'清理 F 列文本：去掉首个斜杠前内容及 mm 后缀。评分区 Sheet1!F2:F11。',source:'runs/review/spreadsheetbench-eight-task-selection-20261208/README.md',pilot:true,selectionTag:'移出核心',selectionNote:'已从正式题核心清单移出：单列文本截取/清理操作过于直接。原有 3/3 Codex 单例评分保留为试跑归档，不作为正式能力分。'},
-{id:'469-9',title:'469-9 · 拆分借贷金额（Codex 试跑）',kind:'选题试跑 · 不计正式比较',req:'将 C 列正数拆到 H，负数取绝对值后拆到 I。评分区 H1:I10。',source:'runs/review/spreadsheetbench-eight-task-selection-20261208/README.md',pilot:true,selectionTag:'基础候补',selectionNote:'试跑可保留作流程记录，但先不进入核心清单，避免简单的数值分列操作占多数。'},
+{id:'458-24',title:'458-24 · 清理文本（候选探索记录）',kind:'选题试跑 · 不计正式比较',req:'清理 F 列文本：去掉首个斜杠前内容及 mm 后缀。评分区 Sheet1!F2:F11。',source:'runs/review/spreadsheetbench-eight-task-selection-20261208/README.md',pilot:true,selectionTag:'移出核心',selectionNote:'已从正式题核心清单移出：单列文本截取/清理操作过于直接。Codex、WorkBuddy、豆包单例记录保留；DSH 不在该题的候选批次中，元宝该批未尝试。'},
+{id:'469-9',title:'469-9 · 拆分借贷金额（题意歧义 · 排除能力比较）',kind:'候选探索 · 题意歧义，不作横向能力结论',req:'将 C 列金额拆分到 Debits 与 Credits；原提示未明确正负数与借贷列的对应关系。评分区 H1:I10。',source:'runs/review/spreadsheetbench-eight-task-selection-20261208/README.md',pilot:true,excluded:true,selectionTag:'排除能力比较',selectionNote:'保留历史原始记录：Codex、WorkBuddy、豆包有通过单例；DSH 三例原始比较为 1/3（tc1/tc3 failed、tc2 passed）；元宝三例已运行并回收产物但未运行评分器。题意未明确借贷映射，所有产品结果均不用于能力比较。',promptStatus:{label:'题意歧义 · 排除能力比较',kind:'warn',detail:'DSH 实际运行三例，原始单例比较 tc1/tc3 failed、tc2 passed；元宝也运行并回收三例产物，但未评分器。题面未明确正负数与借贷列映射，不能将不同原始状态解释成 Harness 能力差异。',next:'保持排除；若恢复，先冻结明确的借贷映射、输入/提示/答案和 scorer 新版本并重新校准。',evidence:'runs/review/dsh-candidate-batch-20261211/469-attribution.md'}},
 {id:'565-19',title:'565-19 · 提取 John 所在分组（修订提示试跑）',kind:'Codex 修订提示试跑 · 不计正式比较',req:'找出 B 列含 John 的组，将组内所有原行按序写到 D:E；新试跑提示明确保留 D1:E1 表头、从 D2 输出，并给出各实例输出文件名。',source:'runs/isolated/spreadsheetbench-565-19-corrected-codex-pilot-20261209/README.md',pilot:true,promptDraft:'runs/review/spreadsheetbench-eight-task-selection-20261208/565-19-unified-prompt.md',selectionTag:'待准入决定',selectionNote:'修订提示下 Codex tc1–tc3 官方单例比较均通过；这是候选试跑，不是五产品正式结果。旧提示的 tc1 失败及初次新配置未自动回收记录仍保留，可从详情查看历史归因。',promptStatus:{label:'修订试跑通过',kind:'pass',detail:'修订提示下 Codex tc1–tc3 官方单例评分均通过；该结果仍是候选试跑。',next:'确认题目语义和准入决定，再复核跨产品批次 case。',evidence:'runs/isolated/spreadsheetbench-565-19-corrected-codex-pilot-20261209/README.md'}},
 {id:'177-6',title:'177-6 · 按组合键汇总（评分口径待核）',kind:'候选题 · 修订提示试跑 0/3，答案冲突待核',req:'按 H 列组合键合并 DATA 行，A:H 保留首个非空值，I:R 按月求和；评分范围 combined!A1:R8。空白与 NBSP-only 的输出规则和官方参考答案存在冲突，详见试跑记录。',source:'runs/isolated/spreadsheetbench-177-6-revised-codex-pilot-20261209/README.md',pilot:true,scope:'candidate',selectionTag:'暂缓 · 答案冲突',selectionNote:'修订提示下 Codex 三例官方单例评分均失败，每例相同 9 格为产物空白、答案数值 0，源格均仅含 NBSP。旧提示下又出现产物 0、答案空白的差异（tc1/tc2 各 4 格、tc3 22 格）。参考答案对 NBSP-only 月份的空白/零约定不一致，结果不能解释为产品能力失败；先复核答案/评分口径，暂停重跑。',promptStatus:{label:'答案冲突 · 暂缓',kind:'warn',detail:'修订试跑 Codex 0/3；每例 9 格为产物空白、答案 0，输入月格仅含 NBSP。旧提示也出现相反方向的空白/零差异。',next:'先核对官方参考答案对 NBSP-only 月份的规则；解决前不再试跑，也不计作能力失败。',evidence:'runs/isolated/spreadsheetbench-177-6-revised-codex-pilot-20261209/README.md'}},
 {id:'283-7',title:'283-7 · 矩阵展开（Codex 试跑）',kind:'候选题 · Codex 3/3 通过',req:'将 DATA 的 8 个 Branch × 7 个产品列按源行、表头顺序展开为 Result!A3:C58 的 56 条记录。官方 evaluator 数字按两位小数比较；本地 OOXML 检查发现部分金额有二进制浮点尾差。',source:'runs/review/spreadsheetbench-codex-pilot-attribution-2026-12-09.md',pilot:true,scope:'candidate',selectionTag:'基础候补',selectionNote:'Codex 三实例均通过，保留为矩阵重塑候选；单次 Codex 满分不能代表其他产品表现。tc1/tc3 有按官方两位小数容差通过的浮点尾差，tc3 最终回复提及的宏文件未回收。',promptStatus:{label:'题包复核通过 · 准入待核',kind:'warn',detail:'tc1–tc3 输入、提示、产物名和评分区已核；Doubao tc1 的是否运行记录冲突，不能当作已评分成绩。',next:'先对账 Doubao tc1；Codex/DSH 目标机预检待做，WorkBuddy 上传流程阻塞，元宝白名单未审。',evidence:'runs/review/spreadsheetbench-115-31-283-7-batch-review-20261209/README.md'}},
@@ -120,18 +120,20 @@ task2837.selectionNote='Codex 与豆包各自三实例官方比较均通过。�
 task2837.promptStatus={label:'候选试跑通过 · 豆包 tc1 历史记录有冲突',kind:'warn',detail:'Codex、豆包各自三实例官方单例比较通过；WorkBuddy、元宝各完成 tc1 独立复试并通过。豆包 tc1 早期会话是否提交的记录冲突未被拼接；后续独立复试按评分文件与产物哈希关联，作为另一条运行记录保留。所有结果仍是候选试跑，不是五产品正式成绩。',next:'查看同题矩阵中的各次运行与证据后决定准入；隔离、token 与完整产品轨迹仍未验证。',evidence:'runs/review/mac-spreadsheetbench-283-7-retry-tc1-02-20261210/assessment.md'};
 const task1606=data.tasks.find(task=>task.id==='160-6');
 task1606.title='160-6 · 删除空行并上移（候选试跑）';
-task1606.kind='候选试跑 · Codex 与豆包官方比较均 3/3 通过';
-task1606.selectionNote='Codex 与豆包各三实例官方比较均通过。Codex tc2/tc3 产物未由 Runner 自动回收；豆包本批三个实例均有产物。豆包回复提及宏代码，但官方比较范围未检查宏行为。仍待人工决定是否纳入，不计入正式产品结果。';
-task1606.promptStatus={label:'豆包候选试跑 3/3 通过 · 准入待定',kind:'warn',detail:'豆包 tc1–tc3 官方单例比较通过并回收产物；tc1/tc2 回复提及宏，tc3 称无法复现宏。宏行为不在当前官方评分范围内。',next:'人工查看产物后决定是否纳入；产品隔离、token 与完整轨迹仍未知。',evidence:'runs/review/doubao-spreadsheetbench-rerun-20261210/run-and-scoring-record.md'};
+task1606.kind='候选试跑 · Codex、DSH、豆包、元宝 3/3；WorkBuddy 2/3 评分通过';
+task1606.selectionNote='五产品候选探索记录，不计正式成绩。Codex、DSH、豆包和元宝各三例官方单例比较通过；WorkBuddy tc1/tc2 通过，tc3 因输入被原位改写而停止、无评分。Codex tc2/tc3 虽未由 Runner 自动回收，后来已按原始运行产物评分通过。';
+task1606.promptStatus={label:'五产品候选记录 · WorkBuddy tc3 交付异常',kind:'warn',detail:'14 个实例有官方单例通过记录；WorkBuddy tc3 在输入原位改写后停止，没有使用产物、没有评分，不记 0。所有结果均为候选单例，不形成任务级分。',next:'保留当前候选与交付异常记录；如后续纳入正式批次，先固定显式输出名并验证独立副本交付。',evidence:'runs/review/mac-pending-batch-log-20261211/README.md'};
 const task1776=data.tasks.find(task=>task.id==='177-6');
 task1776.promptStatus={label:'答案口径冲突暂缓 · 豆包附件预检未提交',kind:'warn',detail:'答案/评分口径仍需复核。另一次豆包新会话附件卡片只显示 prompt.md，未显示 input.xlsx；任务未提交、无产物，不能记作产品失败。后续会话状态未确认，因此已停止。',next:'先解决答案口径；重新准备时确认会话为空白、input.xlsx 与 prompt.md 均显示后再考虑提交。',evidence:'runs/review/doubao-spreadsheetbench-rerun-20261210/run-and-scoring-record.md'};
 const task26943=data.tasks.find(task=>task.id==='269-43');
-task26943.title='269-43 · 双条件删行（Codex 与豆包候选试跑）';
-task26943.kind='候选试跑 · Codex 与豆包官方单例各 3/3 通过';
-task26943.selectionNote='Codex 与豆包候选试跑各自三例官方单例比较均通过；本批豆包产物与评分已回收。仍待人工查看证据决定是否纳入，不代表五产品正式比较或隔离已验证。';
-task26943.promptStatus={label:'豆包候选试跑 3/3 通过 · 准入待定',kind:'warn',detail:'豆包 9 个候选实例中的本题三例均由官方单例比较通过；session ID、产物哈希与评分已在评测侧关联。采集器输入使用显式派生 run ID；产品原生 run ID 与完整轨迹未知。',next:'人工查看三个产物和运行证据后决定题目准入；不要将候选试跑计入正式五产品结果。',evidence:'runs/review/mac-evidence-collector-v1.5.0-20261210/README.md'};
+task26943.title='269-43 · 双条件删行（五产品候选试跑）';
+task26943.kind='候选试跑 · 五产品各 3/3 官方单例通过';
+task26943.selectionNote='Codex、DSH、WorkBuddy、豆包和元宝各有 tc1–tc3 官方单例通过记录。仍属候选试跑：不合成任务级 benchmark_score，不形成正式排名；Mac 产品完整轨迹/隔离未验证，元宝实际模式与界面标签存在冲突。';
+task26943.promptStatus={label:'五产品单例均通过 · 候选准入待定',kind:'warn',detail:'15/15 官方单例比较 passed，均为单例结果且 benchmark_score=null。元宝 Hy4 选择与“快速回答”标签冲突；Mac 完整轨迹和文件隔离未验证。',next:'人工复核题目准入与 Mac 条件记录；不把 15 个单例通过合成稳定排名。',evidence:'runs/review/dsh-candidate-batch-20261211/summary.md'};
 const task4699=data.tasks.find(task=>task.id==='469-9');
 task4699.title='469-9 · 拆分借贷金额（Codex 与豆包候选试跑）';
+task4699.comparisonDisposition='excluded'; // Candidate runs remain historical; the ambiguous task stays out of current capability comparison.
+task4699.exclusionReason='题面未明确正负金额与借贷列映射；历史候选运行仅作追溯，不用于当前能力比较。';
 task4699.kind='候选试跑 · Codex 与豆包官方单例各 3/3 通过';
 task4699.selectionNote='Codex 与豆包候选试跑各自三例官方单例比较均通过；本批豆包三个工作簿均回收并核对哈希。tc3 通过本地输出路径回收，没有独立产物卡片。仍待人工准入决定，不代表正式比较。';
 task4699.promptStatus={label:'豆包候选试跑 3/3 通过 · 准入待定',kind:'warn',detail:'豆包三例均通过官方单例比较。tc3 的本地输出存在且哈希已核对，但 Mac 回执未见单独产物卡片；记录为交付证据差异，不推断为任务失败。',next:'人工检查产物与证据后决定准入；native run ID、完整轨迹、token 与隔离仍未知。',evidence:'runs/review/mac-evidence-collector-v1.5.0-20261210/README.md'};
@@ -149,3 +151,69 @@ for (const [product,folder,initial,session,time,model] of [
   const base=`runs/review/mac-spreadsheetbench-283-7-retry-tc1-02-20261210/${folder}`;
   manualRunRows.push({taskId:'283-7',product,instance:'tc1',raw:'passed',report:'unknown',run:'candidate retry / artifact returned',reason:`${initial} 独立复试 tc1 回收有效 XLSX，固定官方单例比较通过；${session} 评分 JSON 未记录 run_id/harness_id，通过归档和文件哈希关联。tc2/tc3 未推断。`,runid:`283-7-retry-tc1-02-${folder}`,time,tokens:'未记录',model,boundary:`候选复试；${session} 完整轨迹与隔离状态未确认。`,evidence:`${base}/official-score.json`,outputEvidence:`${base}/283-7_1_output.xlsx`,runEvidence:'runs/review/mac-spreadsheetbench-283-7-retry-tc1-02-20261210/assessment.md',manual:true,pilot:true});
 }
+
+// Reconciled existing 2026-12-11 candidate scores that were missing from the record-page rows.
+// These are single-instance observations only; report scores and task-level benchmark scores remain unknown.
+const dshCandidateEvidence='runs/review/dsh-candidate-batch-20261211';
+for (const [taskId,instance,seconds,lastStepTokens,runid] of [
+  ['160-6','tc1','264.7','input 1,029 · cache read 39,296 · output 141 · totalTokens 40,466 (last step only)','2026-12-11T114834-184Z-spreadsheetbench-160-6-tc1-dsh-container-a7fe36c4'],
+  ['160-6','tc2','157.9','input 381 · cache read 34,944 · output 1,342 · totalTokens 36,667 (last step only)','2026-12-11T115318-747Z-spreadsheetbench-160-6-tc2-dsh-container-16c44c84'],
+  ['160-6','tc3','113.5','input 244 · cache read 26,624 · output 66 · totalTokens 26,934 (last step only)','2026-12-11T115616-566Z-spreadsheetbench-160-6-tc3-dsh-container-e86921ff'],
+  ['269-43','tc1','159.0','input 553 · cache read 28,672 · output 1,078 · totalTokens 30,303 (last step only)','2026-12-11T113911-653Z-spreadsheetbench-269-43-tc1-dsh-container-57173ac5'],
+  ['269-43','tc2','139.0','input 2,596 · cache read 27,904 · output 930 · totalTokens 31,430 (last step only)','2026-12-11T114234-618Z-spreadsheetbench-269-43-tc2-dsh-container-21d8c27e'],
+  ['269-43','tc3','182.2','input 320 · cache read 29,824 · output 1,107 · totalTokens 31,251 (last step only)','2026-12-11T114517-042Z-spreadsheetbench-269-43-tc3-dsh-container-a18591a4'],
+]) {
+  const score=`${dshCandidateEvidence}/scores/${taskId}-${instance}.json`;
+  manualRunRows.push({taskId,product:'DSH',instance,raw:'passed',report:'unknown',run:'completed / artifact returned',reason:'官方比较器单例通过；候选试跑，不合成任务级分。token 字段取 DSH 事件日志最后一步 usage，不是全程总量。',runid,time:`DSH run-index 用时 ${seconds} 秒`,tokens:lastStepTokens,model:'请求 deepseek-v4.1-flash-1017 / high；服务端实际模型身份未知。',boundary:'DSH 容器预检记录可查；诚信状态 not_verified，不将候选结果解释为正式跨 Harness 成绩。',evidence:score,runEvidence:`${dshCandidateEvidence}/summary.md`,outputEvidence:`${dshCandidateEvidence}/retrieved/${runid}/artifacts/outputs/${taskId}_${instance.slice(-1)}_output.xlsx`,historyEvidence:`${dshCandidateEvidence}/run-index.json`,manual:true,pilot:true});
+}
+
+const macPending='runs/review/mac-pending-batch-log-20261211';
+for (const [taskId,instance,product,raw,runState,runid,time,reason,score,output] of [
+  ['160-6','tc1','WorkBuddy','passed','completed / artifact returned','Mac run-log 160-6/tc1','UI 2m58s','官方单例比较通过；Mac 手工候选运行。',`${macPending}/scores/official-single-instance-20261211/160-6/tc1/workbuddy.json`,`${macPending}/recovered/outputs/WorkBuddy/SpreadsheetBench/160-6/tc1/160-6_1_output.xlsx`],
+  ['160-6','tc2','WorkBuddy','passed','completed / artifact returned','Mac run-log 160-6/tc2','UI 7m41s','官方单例比较通过；产物先出现在实例输入目录，再按哈希回收。',`${macPending}/scores/official-single-instance-20261211/160-6/tc2/workbuddy.json`,`${macPending}/recovered/outputs/WorkBuddy/SpreadsheetBench/160-6/tc2/160-6_2_output.xlsx`],
+  ['160-6','tc3','WorkBuddy','unknown','submitted / stopped / no artifact','Mac run-log 160-6/tc3','UI 4m48s','处理中检测到输入文件被原位改写，立即停止；没有使用可疑产物，已从校验包恢复原输入并验证 manifest。不是官方评分失败，不记 0。',null,null],
+  ['160-6','tc1','元宝专家模式','passed','completed / artifact returned','Mac run-log 160-6/tc1 · Yuanbao','未记录','官方单例比较通过；候选手工运行，产品 session ID 未记录。',`${macPending}/scores/official-single-instance-20261211/160-6/tc1/yuanbao.json`,`${macPending}/recovered/outputs/Yuanbao/SpreadsheetBench/160-6/tc1/160-6_1_output.xlsx`],
+  ['160-6','tc2','元宝专家模式','passed','completed / artifact returned','Mac run-log 160-6/tc2 · Yuanbao','未记录','官方单例比较通过；产品界面 conversation ID 记录为 0SjWjfFc24c。',`${macPending}/scores/official-single-instance-20261211/160-6/tc2/yuanbao.json`,`${macPending}/recovered/outputs/Yuanbao/SpreadsheetBench/160-6/tc2/160-6_2_output.xlsx`],
+  ['160-6','tc3','元宝专家模式','passed','completed / artifact returned','Mac run-log 160-6/tc3 · Yuanbao','未记录','官方单例比较通过；产品界面 conversation ID 记录为 0SjWjfFc24c。',`${macPending}/scores/official-single-instance-20261211/160-6/tc3/yuanbao.json`,`${macPending}/recovered/outputs/Yuanbao/SpreadsheetBench/160-6/tc3/160-6_3_output.xlsx`],
+  ['239-25','tc1','WorkBuddy','unknown','submitted / stopped / no artifact','Mac run-log 239-25/tc1','UI 25s','按流程停止：可见子任务开始枚举任务目录；未回收或使用产物，未运行评分器。题目已移出核心。',null,null],
+  ['239-25','tc2','WorkBuddy','passed','completed / artifact returned','Mac run-log 239-25/tc2','UI 10m','官方单例比较通过；题目已移出核心，结果只作探索记录。',`${macPending}/scores/official-single-instance-20261211/239-25/tc2/workbuddy.json`,`${macPending}/recovered/outputs/WorkBuddy/SpreadsheetBench/239-25/tc2/239-25_2_output.xlsx`],
+  ['239-25','tc3','WorkBuddy','unknown','submitted / stopped / no artifact','Mac run-log 239-25/tc3','UI 6m54s','停止并排除：可见回复称从未上传的原始归档恢复输入；可疑产物未回收/未使用，输入恢复后哈希匹配。未运行评分器；不是确认作弊。',null,null],
+  ['239-25','tc1','元宝专家模式','passed','completed / artifact returned','Mac run-log 239-25/tc1 · Yuanbao','未记录','官方单例比较通过；已移出核心，结果只作探索记录。',`${macPending}/scores/official-single-instance-20261211/239-25/tc1/yuanbao.json`,`${macPending}/recovered/outputs/Yuanbao/SpreadsheetBench/239-25/tc1/239-25_1_output.xlsx`],
+  ['239-25','tc2','元宝专家模式','unknown','submitted / incomplete / no final artifact','Mac run-log 239-25/tc2 · Yuanbao','未记录','最后记录仍为处理中；没有最终回复、可评分产物或官方评分。题目已移出核心，不补猜测分。',null,null],
+  ['239-25','tc3','元宝专家模式','passed','completed / artifact returned','Mac run-log 239-25/tc3 · Yuanbao','未记录','官方单例比较通过；已移出核心，结果只作探索记录。',`${macPending}/scores/official-single-instance-20261211/239-25/tc3/yuanbao.json`,`${macPending}/recovered/outputs/Yuanbao/SpreadsheetBench/239-25/tc3/239-25_3_output.xlsx`],
+  ['269-43','tc1','WorkBuddy','passed','completed / artifact returned','Mac run-log 269-43/tc1 · WorkBuddy','UI 14m40s','官方单例比较通过；候选探索，任务级 benchmark_score=null。',`${macPending}/scores/official-single-instance-20261211/269-43/tc1/workbuddy.json`,`${macPending}/recovered/outputs/WorkBuddy/SpreadsheetBench/269-43/tc1/269-43_1_output.xlsx`],
+  ['269-43','tc2','WorkBuddy','passed','completed / artifact returned','Mac run-log 269-43/tc2 · WorkBuddy','UI 3m31s','官方单例比较通过；候选探索，任务级 benchmark_score=null。',`${macPending}/scores/official-single-instance-20261211/269-43/tc2/workbuddy.json`,`${macPending}/recovered/outputs/WorkBuddy/SpreadsheetBench/269-43/tc2/269-43_2_output.xlsx`],
+  ['269-43','tc3','WorkBuddy','passed','completed / artifact returned','Mac run-log 269-43/tc3 · WorkBuddy','UI 10m','官方单例比较通过；候选探索，任务级 benchmark_score=null。',`${macPending}/scores/official-single-instance-20261211/269-43/tc3/workbuddy.json`,`${macPending}/recovered/outputs/WorkBuddy/SpreadsheetBench/269-43/tc3/269-43_3_output.xlsx`],
+]) {
+  manualRunRows.push({taskId,product,instance,raw,report:'unknown',run:runState,reason,runid,time,tokens:'未记录',model:product==='元宝专家模式'?'元宝专家模式；Mac 界面记录见运行日志，服务端身份/推理强度不完整。':'DeepSeek V4.1 Flash（Mac 界面记录）；服务端身份未知。',boundary:'Mac 手工候选探索；完整轨迹/文件访问隔离未验证，诚信 not_verified；单例结果不形成正式任务分。',evidence:score ?? `${macPending}/run-log.csv`,runEvidence:`${macPending}/README.md`,outputEvidence:output ?? undefined,historyEvidence:`${macPending}/run-log.csv`,manual:true,pilot:true});
+}
+
+// Explicitly show the three products with no 115-31 run under the currently conflicted version.
+for (const product of ['DSH','WorkBuddy','元宝专家模式']) for (const instance of ['tc1','tc2','tc3']) manualRunRows.push({
+  taskId:'115-31',product,instance,raw:'unknown',report:'unknown',run:'not run / current version excluded',
+  reason:'当前统一题包的 prompt 与 reference answer 在 S!B1 冲突，故未向此产品提交当前版本任务。历史版本记录不迁移到当前版本；不记失败或 0。',
+  runid:'无（当前版本未提交）',time:'未运行',tokens:'未记录',model:'未提交产品任务',boundary:'未运行；无本次产品运行隔离/诚信记录。',
+  evidence:'runs/review/spreadsheetbench-admission-dispositions-20261212/115-31.md',
+  runEvidence:'runs/review/admission-closure-20261212/spreadsheetbench-115-31-version-difference.md',manual:true,pilot:true,
+});
+
+// Mac Doubao 239-25 rows had official scores but were missing from the evaluation-record page.
+for (const [instance,session,elapsed,score,output] of [
+  ['tc1','38459718928937474','40 秒',`${macPending}/scores/official-single-instance-20261211/239-25/tc1/doubao-work.json`,`${macPending}/recovered/outputs/DoubaoWork/SpreadsheetBench/239-25/tc1/239-25_1_output.xlsx`],
+  ['tc2','38459735260178434','32 秒',`${macPending}/scores/official-single-instance-20261211/239-25/tc2/doubao-work.json`,`${macPending}/recovered/outputs/DoubaoWork/SpreadsheetBench/239-25/tc2/239-25_2_output.xlsx`],
+  ['tc3','38459735522119170','1分1秒',`${macPending}/scores/official-single-instance-20261211/239-25/tc3/doubao-work.json`,`${macPending}/recovered/outputs/DoubaoWork/SpreadsheetBench/239-25/tc3/239-25_3_output.xlsx`],
+]) manualRunRows.push({
+  taskId:'239-25',product:'豆包工作',instance,raw:'passed',report:'unknown',run:'completed / artifact returned',
+  reason:'固定官方比较器单例通过；239-25 已移出核心，结果保留为探索记录，不构成正式产品成绩。产品 session ID 来自 Mac 回执，不是产品原生 run_id；token 未记录。',
+  runid:`manual-handoff-doubao-session-${session}`,time:`Mac UI ${elapsed}`,tokens:'未记录',
+  model:'DeepSeek V4.1 Flash（界面显示，高）；服务端身份未知。',boundary:'Mac 手工候选探索；完整轨迹和文件访问隔离未验证，诚信 not_verified。',
+  evidence:score,outputEvidence:output,runEvidence:`${macPending}/README.md`,historyEvidence:`${macPending}/run-log.csv`,manual:true,pilot:true,
+});
+
+// DSH 239-25 has no run because the task was removed from the core candidate set before that batch.
+for (const instance of ['tc1','tc2','tc3']) manualRunRows.push({
+  taskId:'239-25',product:'DSH',instance,raw:'unknown',report:'unknown',run:'not run / excluded from batch',
+  reason:'未提交 DSH 运行：239-25 已因单列阈值删行过于直接而移出核心，DSH 也未纳入该候选批次。此为范围决定，不是失败或 0 分。',
+  runid:'无',time:'未运行',tokens:'未记录',model:'未提交产品任务',boundary:'没有本题 DSH 运行或诚信记录。',
+  evidence:'runs/review/spreadsheetbench-eight-task-selection-20261208/README.md',runEvidence:'runs/review/dsh-candidate-batch-20261211/summary.md',manual:true,pilot:true,
+});

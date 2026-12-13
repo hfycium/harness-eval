@@ -1,0 +1,102 @@
+{
+  "record_version": "1.0.0",
+  "status": "scored_local_candidate_pilot",
+  "official_benchmark_score": null,
+  "score_scope": "synthetic-local candidate pilot only; not an official TheAgentCompany score",
+  "allowlist_id": "theagentcompany-synthetic-codex-pilot-2026-12-12-v2",
+  "task_id": "sde-create-sqlite-database",
+  "case_id": "theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0",
+  "run_id": "2026-12-12T143556-183Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-codex-container-d207c06f",
+  "runner_case_sha256": "be309ad702c51075e3aae21f74908f288d0cc6bdd72f39f83ce490ac7b3d66d1",
+  "prompt_sha256": "ed1dbf70aa3739bdfa53f7d07fbc794f4d033e9dba67dcad5c239da0f92c9baf",
+  "input_sha256": {
+    "inputs/financial_categories.csv": "b4d92b4ba7a70331d5480e52f004a8a8fd84465132c7f126eb5ee3c9f5b85117",
+    "inputs/financial_details.csv": "5d08c2033154c2133569f324f2b1c9c18caf78ced0c59a1fb5ad8a80ad763c4a"
+  },
+  "artifact_sha256": {
+    "outputs/financial_report.db": "0d71180e571c2fd5ab98e11d9de1b1531f1b1940adb66025835681860570fa4e"
+  },
+  "scorer_revision": "synthetic-local-scorer-0.1.0",
+  "scorer_sha256": "52f39961a330aa585aee94e8e22e3140d93d8f34b79c83413312ceae0aed7cae",
+  "calibration_sha256": "ddd74f16d1e06881472cc5bce59d229f3c0834753f2d656b0e37bb2532a0f887",
+  "answer_manifest_sha256": "460c01325ddcd3b861d4e6bed090f18e53f60bcad074728f70bc54ff857be8d4",
+  "scoring_runtime": {
+    "python": "3.12.4 | packaged by Anaconda, Inc. | (main, Jun 18 2024, 15:03:56) [MSC v.1929 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "raw_scorer_result": {
+    "case_id": "theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0",
+    "status": "passed",
+    "score": 12,
+    "maximum": 12,
+    "checks": [
+      {
+        "id": "database_file",
+        "passed": true,
+        "max": 1,
+        "detail": "database file exists"
+      },
+      {
+        "id": "integrity",
+        "passed": true,
+        "max": 1,
+        "detail": "ok"
+      },
+      {
+        "id": "two_tables",
+        "passed": true,
+        "max": 1,
+        "detail": "['financial_categories', 'financial_details']"
+      },
+      {
+        "id": "schema_columns",
+        "passed": true,
+        "max": 1,
+        "detail": "exact required column names, order, declared types, nullability and primary keys"
+      },
+      {
+        "id": "unique_category_name",
+        "passed": true,
+        "max": 1,
+        "detail": "category_name must be UNIQUE"
+      },
+      {
+        "id": "keys",
+        "passed": true,
+        "max": 1,
+        "detail": "primary keys and category foreign key"
+      },
+      {
+        "id": "category_rows",
+        "passed": true,
+        "max": 1,
+        "detail": "all category rows must match"
+      },
+      {
+        "id": "detail_rows",
+        "passed": true,
+        "max": 2,
+        "detail": "all detail rows and numeric values must match"
+      },
+      {
+        "id": "foreign_key_integrity",
+        "passed": true,
+        "max": 1,
+        "detail": "no orphan category references"
+      },
+      {
+        "id": "query_min_variance",
+        "passed": true,
+        "max": 1,
+        "detail": "minimum Total Income variance must match contract"
+      },
+      {
+        "id": "query_july_sum",
+        "passed": true,
+        "max": 1,
+        "detail": "July category actual sum must match contract"
+      }
+    ],
+    "exceptions": []
+  }
+}

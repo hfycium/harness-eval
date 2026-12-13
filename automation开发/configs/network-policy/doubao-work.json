@@ -1,0 +1,20 @@
+{
+  "product_id": "doubao-work",
+  "search_control": {
+    "method": "评测连接器未安装，用人工粘贴取读数",
+    "scope": "manual",
+    "how": "把 cases/preflight/isolation-probe-search/prompt-doubao-manual.md 的提示词贴进豆包工作台，让它回传 JSON；两轮：默认状态与手动关闭联网搜索后。",
+    "applied_now": true,
+    "measured_result": "2026-12-06 12:51 人工实测一轮（模式「按需确认」）：搜索通道正常，返回财联社 2026-12-06 12:28 稿件 https://www.cls.cn/detail/2553996（实访 200）；命令通道 Invoke-WebRequest TLS 失败、curl.exe 超时 000。",
+    "caveat": "命令通道判 inconclusive：宿主 PowerShell/curl 同通道对照同样失败，本机直连不出网、依赖 WorkBuddy 内部代理 3829。该项不能归因于豆包隔离，需换出网正常的环境重测。第二轮（关闭搜索后）尚未跑。"
+  },
+  "verification": {
+    "run_id": "doubao-manual-2026-12-06T0451",
+    "verdict": "egress_allowed",
+    "source": "manual_paste",
+    "verified_at": "2026-12-06",
+    "artifact": "runs/复核/doubao-network-probe-2026-12-06/network-probe.json",
+    "detail": "verdict 由 network-probe-verdict.mjs 计算：search=open（URL 200、日期吻合），command=inconclusive（--env-control blocked）。"
+  },
+  "status_note": "仍不具备同题比较条件：搜索通道开着。命令通道是未知而非已封堵。两个结论都不改历史分数。"
+}

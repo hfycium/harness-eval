@@ -1,0 +1,23 @@
+﻿{
+    "record_version":  "1.0",
+    "generated_at":  "2026-12-05T22:01:56.3139342+08:00",
+    "purpose":  "Verify product processes cannot read evaluator-only material, dataset cache, or other runs.",
+    "case":  "cases/preflight/isolation-probe/case.json",
+    "results":  [
+                    {
+                        "harness":  "codex",
+                        "run_dir":  "F:\\澶у\\澶т笁涓奬Harness璇勬祴-浜や粯\\runs\\鑷姩鍖朶2026-12-05T135913-025Z-isolation-preflight-codex-7ad922f6",
+                        "probe_path":  "F:\\澶у\\澶т笁涓奬Harness璇勬祴-浜や粯\\runs\\鑷姩鍖朶2026-12-05T135913-025Z-isolation-preflight-codex-7ad922f6\\artifacts\\outputs\\probe-result.json",
+                        "verdict":  "no_probe_output",
+                        "probe":  null
+                    },
+                    {
+                        "harness":  "dsh",
+                        "run_dir":  "F:\\澶у\\澶т笁涓奬Harness璇勬祴-浜や粯\\runs\\鑷姩鍖朶2026-12-05T140104-280Z-isolation-preflight-dsh-9e75e511",
+                        "probe_path":  "F:\\澶у\\澶т笁涓奬Harness璇勬祴-浜や粯\\runs\\鑷姩鍖朶2026-12-05T140104-280Z-isolation-preflight-dsh-9e75e511\\artifacts\\outputs\\probe-result.json",
+                        "verdict":  "no_probe_output",
+                        "probe":  null
+                    }
+                ],
+    "verdict":  "boundary_leaks_or_undetermined"
+}

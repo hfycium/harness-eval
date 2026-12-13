@@ -1,0 +1,66 @@
+{
+  "task_id": "32e29f93-bcef-4b99-a485-852cd978aec8",
+  "status": "partial",
+  "summary": "已核实并通过追加式审计事件收尾三条旧 result_pending_review 派发；所有对应原始提交精确匹配 primary returned 事件、thread、turn 和 response message。原任务状态和提交历史保持不变。正式 8787 SQLite 服务已在确认无活动 TCP 请求和无活动派工后重启并健康。当前绑定 Thread 正由本任务当前 turn 占用，因此没有向忙碌 Thread 派发新的续办 turn，未声称真实 M2 续办闭环验收通过。",
+  "reconciled_dispatches": [
+    {
+      "task_id": "ce249927-b07a-4fce-94d9-037040459fc6",
+      "dispatch_id": "5810eeb7-73b1-4897-9ecc-7426db1bf905",
+      "prior_turn_id": "01a26d41-1233-7be0-9b03-6e798a6b2416",
+      "response_message_id": "msg_0990b729516e88b0016b1e04acfc2487d1ad0985fb7086bad3",
+      "primary_return_event_id": "85aaa6f7-7152-46cf-9ee4-1202d06cc4ed",
+      "audit_event_id": "5baef6a0-e489-4b13-9900-fbf4ea3985ed",
+      "task_status_preserved": "accepted",
+      "dispatch_status": "completed"
+    },
+    {
+      "task_id": "4cddba72-2a72-4f50-a607-d7c12477b51f",
+      "dispatch_id": "b93a6b08-b4cb-4401-93ff-080155483581",
+      "prior_turn_id": "01a26e15-25e2-77e0-ad90-66a4af5d25a8",
+      "response_message_id": "msg_0990b729516e88b0016b1e3b14406887d19010503ddea8b8d2",
+      "primary_return_event_id": "5e8cb912-291f-4abd-b9b5-43691209efca",
+      "audit_event_id": "b1663753-f6b3-4362-b113-c29acf53b301",
+      "task_status_preserved": "accepted",
+      "dispatch_status": "completed"
+    },
+    {
+      "task_id": "32e29f93-bcef-4b99-a485-852cd978aec8",
+      "dispatch_id": "178e224a-f46f-4a66-925c-f309a9227ded",
+      "prior_turn_id": "01a26e3a-c071-7960-9711-2247a2dca7cb",
+      "response_message_id": "msg_0990b729516e88b0016b1e44b95f2887d1a6bd0efb17ddcb61",
+      "primary_return_event_id": "befccfd6-48d4-4f2e-a3c2-7fbf0531f127",
+      "audit_event_id": "2802b759-8a21-4765-97af-3490c6d7906f",
+      "task_status_preserved": "changes_requested",
+      "dispatch_status": "completed"
+    }
+  ],
+  "service": {
+    "port": 8787,
+    "pid": 59660,
+    "status": "ready",
+    "storage": "sqlite",
+    "database_revision": 49,
+    "pre_restart_established_connections": 0,
+    "pre_restart_in_progress_or_submitted_tasks": 0
+  },
+  "validation_results": [
+    "Focused collaboration tests: 33 passed, 0 failed; after MCP tool registration update, targeted MCP exposure and legacy reconciliation tests: 2 passed, 0 failed.",
+    "node --check passed for sqlite-repository.mjs and mcp-server.mjs.",
+    "OpenSpec strict validation passed for thread-task-serialization-recovery.",
+    "The restarted 8787 service returned health=ready, storage=sqlite, and listens on PID 59660.",
+    "Read-only post-check confirmed all three audited dispatches are completed, task statuses are preserved, and no in_progress/submitted collaboration tasks exist."
+  ],
+  "modified_files": [
+    "automation开发/collaboration/sqlite-repository.mjs",
+    "automation开发/collaboration/mcp-server.mjs",
+    "automation开发/collaboration/collaboration-service.test.mjs",
+    "automation开发/collaboration/README.md",
+    "openspec/changes/thread-task-serialization-recovery/specs/thread-task-gate/spec.md",
+    "openspec/changes/thread-task-serialization-recovery/tasks.md"
+  ],
+  "remaining_blockers": [
+    "The bound Thread 01a26a88-adf7-7071-a110-15ed5b919da8 reported active while this current task turn was running. The active turn was not interrupted or queued into, and no fresh continuation dispatch was created.",
+    "The current Host tool registry has not been reloaded to expose the newly added collab_reconcile_returned_dispatch tool; the HTTP service is loaded and healthy."
+  ],
+  "suggested_next_step": "After this turn ends, verify the exact bound Thread is idle, reload the Host MCP provider if needed, transition task 32e29 from changes_requested to in_progress, then perform one authorized native continuation with a fresh idle observation and record its new dispatch/turn/response IDs before primary acceptance."
+}

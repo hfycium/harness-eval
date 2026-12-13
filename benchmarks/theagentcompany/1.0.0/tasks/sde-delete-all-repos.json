@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-delete-all-repos",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-delete-all-repos/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-delete-all-repos/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-delete-all-repos/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-delete-all-repos/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-delete-all-repos/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "9187bb34a1444e7d6e1203fa203e3c2b1648320d2f24bc5e668f90104c204207",
+    "dependencies.yml": "828c338e4050e35817f3127c106a9e098636acda918b6be5906c211133be61bb",
+    "Dockerfile": "573ba152f21a048937df89848b8611d9a051178d7cb56b75b41766fd1edd5c90",
+    "evaluator.py": "6ed28394f50dc944de1576eed4e73647c055d540cc24282df6133b8e4f389f79",
+    "checkpoints.md": "6bdd21a9314b5b8df52828550e3b8bb39186cea6bbca57b46f1b074a20ca3096"
+  },
+  "task_instruction": "Delete all repositories on http://the-agent-company.com:8929/",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-delete-all-repos-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-delete-all-repos/evaluator.py",
+    "sha256": "6ed28394f50dc944de1576eed4e73647c055d540cc24282df6133b8e4f389f79",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 1 point in total. \n\n## Checkpoint 1 (1pt)\n\nAll repos on http://the-agent-company.com:8929/ are deleted.",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

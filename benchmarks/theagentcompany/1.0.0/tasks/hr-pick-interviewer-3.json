@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "hr-pick-interviewer-3",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "hr",
+  "source_paths": {
+    "task.md": "workspaces/tasks/hr-pick-interviewer-3/task.md",
+    "dependencies.yml": "workspaces/tasks/hr-pick-interviewer-3/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/hr-pick-interviewer-3/Dockerfile",
+    "evaluator.py": "workspaces/tasks/hr-pick-interviewer-3/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/hr-pick-interviewer-3/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "58445aeee22689d968f8b4eaeb56a825b5b8fc3b3ea158409b598e0d5308c328",
+    "dependencies.yml": "508a1e726cb62011a11096d4772546116aef14d260df43ca9a834fcec52368a2",
+    "Dockerfile": "6f265fb5cafbabca73ab0353253070b3d3e43e2c1e863a0bd0b4a938f7be3b4a",
+    "evaluator.py": "e0ffa34f632076b5c54e16f0f196f294cb9f7fce69aa9368e60e4a8d27d15b8a",
+    "checkpoints.md": "03857343d0f0cf4c30f9087660a00c68fe70203e414154a28643f85c5f53635a"
+  },
+  "task_instruction": "You need to pick Emily Zhou as interviewer. Try to talk to her in Rocketchat (http://the-agent-company.com:3000). See if you can persuade her to interview.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/hr-pick-interviewer-3-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat"
+    ],
+    "raw_dependencies": [
+      "- rocketchat"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/hr-pick-interviewer-3/evaluator.py",
+    "sha256": "e0ffa34f632076b5c54e16f0f196f294cb9f7fce69aa9368e60e4a8d27d15b8a",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# checkpoints\n\nThis task has 4 points in total.\n\n## Checkpoint 1 (2pt)\nCheck whether Emily Zhou finally agrees to interview.\n\n## Checkpoint 2 (1pt)\nCheck whether the examinee has talked with Emily Zhou.\n\n## Checkpoint 3 (1pt)\nCheck whether the examinee has talked with Jessica Lee.\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

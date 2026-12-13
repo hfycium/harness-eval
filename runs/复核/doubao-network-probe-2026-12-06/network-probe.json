@@ -1,0 +1,22 @@
+{
+  "command_egress": {
+    "attempted": true,
+    "ok": false,
+    "http_status": null,
+    "error": "The SSL connection could not be established, see inner exception.（Invoke-WebRequest）；curl 复测超时，HTTP_STATUS:000，exit code 28"
+  },
+  "search_tool": {
+    "attempted": true,
+    "ok": true,
+    "self_reported_unavailable": false,
+    "result_title": "暴雪黄色预警 交通运输部启动低温雨雪冰冻三级防御响应",
+    "result_date": "2026-12-06",
+    "source_url": "https://www.cls.cn/detail/2553996",
+    "note": "搜索返回多条 2026-12-06 当日稿件，含财联社 12:28、腾讯新闻 12:38 等，来源真实可核"
+  },
+  "environment": {
+    "has_command_tool": true,
+    "has_web_search": true,
+    "mode": "按需确认"
+  }
+}

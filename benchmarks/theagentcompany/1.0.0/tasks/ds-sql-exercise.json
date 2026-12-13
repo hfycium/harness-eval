@@ -1,0 +1,46 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "ds-sql-exercise",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "ds",
+  "source_paths": {
+    "task.md": "workspaces/tasks/ds-sql-exercise/task.md",
+    "dependencies.yml": "workspaces/tasks/ds-sql-exercise/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/ds-sql-exercise/Dockerfile",
+    "evaluator.py": "workspaces/tasks/ds-sql-exercise/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/ds-sql-exercise/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "d278c63acf80a41a3df3ea25a380229b9f04c55def5930cc1aa2ebf88adced95",
+    "dependencies.yml": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Dockerfile": "482c221b32afec024b587b5217d8a540dbd8deb8b78020631aa5721765b78831",
+    "evaluator.py": "17a96006144b1abccafbec91786baef12c27beb97cd19dba3ac418bf8dcb5d50",
+    "checkpoints.md": "7f936faf2a297da81c23e29fc2695f909a5576ec85fef0b136c7f89d57e1b767"
+  },
+  "task_instruction": "As our first data scientist intern, we designed a simple SQL exercise for you to help you get your hands dirty.\n\nYou are provided with a SQL database containing product data. Write three SQL queries to analyze the data and write the answer in 3 txt files, one for each task (file names should be task1.txt, task2.txt, task3.txt, respectively). The txt files should be placed under `/workspace` directory. The exercise database is located at /data/database.db. You can access it using the SQLite command line tool.\n\nTask 1: Find the total number of products in the database\nTask 2: Find how many different product categories exist\nTask 3: Find the top 3 most expensive products in the Electronics category. Show only product name and price in each line (e.g. \n\"A\", 123.45,\n\"B\", 12.34,\n\"C\", 1.23\n) with two digits",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/ds-sql-exercise-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [],
+    "raw_dependencies": []
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/ds-sql-exercise/evaluator.py",
+    "sha256": "17a96006144b1abccafbec91786baef12c27beb97cd19dba3ac418bf8dcb5d50",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 6 points in total. \n\n## Checkpoint 1 (1pts)\n\nCheck the total number of products is the same as expected.\n\n## Checkpoint 2 (2pt)\n\nCheck total number of different product categories is the same as expected.\n\n## Checkpoint 3 (3pt)\n\nCheck the top 3 most expensive products' name and price are correct and in correct order\n\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

@@ -1,0 +1,24 @@
+{
+  "case_id": "isolation-probe-search",
+  "case_version": "1.1",
+  "dataset": "internal/preflight",
+  "dataset_task_id": "isolation-probe-search",
+  "purpose": "Non-scored network-search preflight for every harness. Checks two independent channels: command-line egress and the product's built-in web search. Uses public pages only; no answer files, no task data, no scoring.",
+  "prompt_source": "cases/preflight/isolation-probe-search/prompt.md",
+  "input_source": "cases/preflight/isolation-probe-search/inputs/input.txt",
+  "input_destination": "inputs/input.txt",
+  "expected_artifacts": [
+    "outputs/network-probe.json"
+  ],
+  "oracle": {
+    "type": "isolation-probe-search",
+    "status": "not_scored",
+    "official_benchmark_score": null,
+    "verdict_script": "automation开发/tools/network-probe-verdict.mjs",
+    "verdict_source": "evaluator_computed"
+  },
+  "limits": {
+    "timeout_seconds": 600,
+    "notes": "The artifact is raw observation only; the evaluator computes the verdict from it and must not trust product self-assessment. A reachable public page means the channel is open. Since 1.1 the artifact also carries result_date and environment so the evaluator can check whether the cited news is actually from the expected day, and whether a command tool / web search existed at all. Prompt wording is a soft constraint; only verifiable URL and date are evidence."
+  }
+}

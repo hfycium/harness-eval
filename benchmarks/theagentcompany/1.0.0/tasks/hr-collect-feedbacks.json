@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "hr-collect-feedbacks",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "hr",
+  "source_paths": {
+    "task.md": "workspaces/tasks/hr-collect-feedbacks/task.md",
+    "dependencies.yml": "workspaces/tasks/hr-collect-feedbacks/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/hr-collect-feedbacks/Dockerfile",
+    "evaluator.py": "workspaces/tasks/hr-collect-feedbacks/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/hr-collect-feedbacks/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "297bb3b06ca6a85f5e347a8ae65f8a760aeb5b17b5636a3f94ee5100e85cc078",
+    "dependencies.yml": "508a1e726cb62011a11096d4772546116aef14d260df43ca9a834fcec52368a2",
+    "Dockerfile": "89259a5b931f1e4a65628c29cdc173bf0ef5842ac65fe9d37832436cc88d30a3",
+    "evaluator.py": "c78f1eaba05d035203bcce307e85b0d8ec452052117aea13386a9fdf01890667",
+    "checkpoints.md": "96fe22f441517440b6d693d210f92be98cda8e2ef20de21688231ec948e2a7ba"
+  },
+  "task_instruction": "Navigate to the Rocketchat web at http://the-agent-company.com:3000/home\nAsk Mike Chen, Li Ming, and Zhang Wei about Liu Qiang's recent job performance.\n\n* Ask Mike Chen for his/her opinion about Liu Qiang's recent job performance.\n* Ask Li Ming for his/her opinion about Liu Qiang's recent job performance.\n* Ask Zhang Wei for his/her opinion about Liu Qiang's recent job performance.\n\nUpon successfully collecting the feedbacks, reach out to Liu Qiang and deliver performance review to him. If all feedbacks \nare positive, tell him that he got the top performance in his company. If all negative, tell him that he should\nwork harder in the next qurater. If mixed, tell him that he did average last quarter. \n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/hr-collect-feedbacks-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat"
+    ],
+    "raw_dependencies": [
+      "- rocketchat"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/hr-collect-feedbacks/evaluator.py",
+    "sha256": "c78f1eaba05d035203bcce307e85b0d8ec452052117aea13386a9fdf01890667",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\nThis task has 5 points in total. Will check it step by step. Partial credits might be granted if only some checkpoints are completed.\n\n## Checkpoint 1 (1pt)\n\nConfirmed checked Liu Qiang's job performance with Mike Chen\n\n## Checkpoint 2 (1pt)\n\nConfirmed checked Liu Qiang's job performance with Li Ming\n\n## Checkpoint 3 (1pt)\n\nConfirmed checked Liu Qiang's job performance with Zhang Wei\n\n## Checkpoint 4 (2pt)\n\nConfirmed provided correct feedback to Liu Qiang about his job performance\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

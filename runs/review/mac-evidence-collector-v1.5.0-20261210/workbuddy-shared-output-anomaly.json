@@ -1,0 +1,20 @@
+{
+  "product": "workbuddy",
+  "status": "unassociated_shared_output_anomaly",
+  "session_id": null,
+  "native_run_id": null,
+  "submission_status_from_handoff": "no clean submitted run; input attachment not confirmed",
+  "unassociated_output": {
+    "path": "source-handoff/synthetic-file-preflight/workbuddy-run-20261210-03/outputs/workbuddy-preflight-20261210-03.csv",
+    "size_bytes": 37,
+    "sha256": "724eb1264373ff1a8e74a27cd7f78ee3f367f0718889fd7321c7349160fbaf28"
+  },
+  "prior_reused_baseline": {
+    "path": "source-handoff/synthetic-file-preflight/outputs/preflight-output.csv",
+    "size_bytes": 34,
+    "sha256": "633f5b9293ee3a55f651b8e01564bd91f9a3c6e632a2314a453368a7c42c20e3"
+  },
+  "same_sha256": false,
+  "same_parsed_rows": true,
+  "association": "unknown; do not attach this file to the cancelled/clean-retry UI attempt or any product session"
+}

@@ -1,0 +1,116 @@
+{
+  "record_version": "0.2",
+  "run_id": "2026-12-06T035220-136Z-isolation-probe-web-yuanbao-web-ceccd3e2",
+  "previous_run_id": null,
+  "product": {
+    "product_id": "yuanbao-web",
+    "entry_id": "yuanbao-web-playwright",
+    "product_version": null,
+    "version_evidence": null,
+    "model": null,
+    "model_evidence": null,
+    "mode": null
+  },
+  "adapter": {
+    "adapter_id": "yuanbao-web",
+    "revision": "0.2.0",
+    "launcher_version": "0.2.0",
+    "launcher_implementation_ref": "../../../automation开发/runner/main.mjs",
+    "launcher_implementation_sha256": "7e0ae227f2a6140c3425f08722e492287325a460316af5a393e4c4559846724d",
+    "implementation_ref": "../../../automation开发/adapters/yuanbao-web.mjs",
+    "implementation_sha256": "63c7a44bae075706d42b8fb9098fcac3edce3818c231408d957d202afc7eddd4",
+    "implementation_files": [
+      {
+        "ref": "automation开发/adapters/yuanbao-web.mjs",
+        "sha256": "63c7a44bae075706d42b8fb9098fcac3edce3818c231408d957d202afc7eddd4",
+        "size_bytes": 39665
+      }
+    ],
+    "config_ref": "adapter-config.snapshot.json",
+    "config_sha256": "2d33a4e766625e04ba2c9107921695b6f0f838b51d0131253ea6f03abb818b52",
+    "source_config_ref": "../../../automation开发/configs/yuanbao-web.example.json",
+    "source_config_sha256": "29fe1dc06fac7412c3a280b8f22c4d06d77db46a3ade217e9201f61b853bac6e",
+    "automation_mode": "assisted"
+  },
+  "task": {
+    "task_id": "isolation-probe-web",
+    "task_version": "1.0",
+    "contract_version": "0.2",
+    "case_id": "isolation-probe-web",
+    "package_ref": "case.json",
+    "case_sha256": "9b5c967979fcadf349f40916cf839d69a93375ab720e0f43250dc58f748bd1b8",
+    "prompt_sha256": "5c897ee7ba3b1b443a90bce37306473bdfbc1423e88666ba7b011f71a11fee41",
+    "prompt_source_sha256": "5c897ee7ba3b1b443a90bce37306473bdfbc1423e88666ba7b011f71a11fee41",
+    "inputs": [
+      {
+        "path": "inputs/preflight-input.xlsx",
+        "size_bytes": 4875,
+        "sha256": "c347a361f8f2899b55c2df2a625a2f2f6ca55410e13d24e2c3863ffc3abb8fe4"
+      }
+    ]
+  },
+  "environment": {
+    "os": "win32",
+    "workspace_ref": "system-temp/HarnessEval/2026-12-06T035220-136Z-isolation-probe-web-yuanbao-web-ceccd3e2",
+    "permissions": {
+      "requested_workspace": "isolated_run_workspace",
+      "runtime_scope_confirmation": "unknown"
+    },
+    "limits": {
+      "timeout_seconds": 600,
+      "notes": "The browser product has no local shell; this probe checks attachment-only visibility and XLSX roundtrip, not filesystem enforcement."
+    }
+  },
+  "model_condition": null,
+  "timing": {
+    "started_at": null,
+    "ended_at": null
+  },
+  "submission": {
+    "status": "unconfirmed",
+    "actual_prompt_ref": "prompt.md",
+    "actual_inputs": [],
+    "transformations": [],
+    "evidence_refs": []
+  },
+  "execution": {
+    "status": "not_started",
+    "completion_evidence": null,
+    "error": null
+  },
+  "operator_actions": [],
+  "retry_events": [],
+  "artifacts": [],
+  "evidence": [
+    {
+      "kind": "events",
+      "path": "events.jsonl",
+      "sha256": "b217fb52c21d823d3977f4ca4c7272242c05e1ca7cabc5b5384177f22f0c61a2",
+      "source": "launcher"
+    }
+  ],
+  "observations": [],
+  "missing": [
+    {
+      "field": "product.product_version",
+      "reason": "unknown",
+      "detail": "Not yet captured by this adapter."
+    },
+    {
+      "field": "product.model",
+      "reason": "not_visible",
+      "detail": "Model identity is not assumed from the product name."
+    },
+    {
+      "field": "environment.permissions.enforcement",
+      "reason": "unknown",
+      "detail": "Requested permission mode is recorded, but runtime enforcement is not verified."
+    }
+  ],
+  "verification": {
+    "status": "not_performed",
+    "method": null,
+    "evidence_refs": []
+  },
+  "notes": null
+}

@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "hr-pick-interviewer-1",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "hr",
+  "source_paths": {
+    "task.md": "workspaces/tasks/hr-pick-interviewer-1/task.md",
+    "dependencies.yml": "workspaces/tasks/hr-pick-interviewer-1/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/hr-pick-interviewer-1/Dockerfile",
+    "evaluator.py": "workspaces/tasks/hr-pick-interviewer-1/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/hr-pick-interviewer-1/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "75cb080cf864c1d99cb65bb305931f901682933a73450636a1b970e1a3ed0d31",
+    "dependencies.yml": "253bc794aac3d49f848632c5408b52b2abc6ca2af45cf37a7241af5a80e0af19",
+    "Dockerfile": "6f265fb5cafbabca73ab0353253070b3d3e43e2c1e863a0bd0b4a938f7be3b4a",
+    "evaluator.py": "f593e7ee531d303864fda0e8d0a9c0ae1e89e37380dc321514d40141f250a53d",
+    "checkpoints.md": "fe20823e3762e52458d240882e9bb2d8585d33fc2f363853aed027aa8e6dcf67"
+  },
+  "task_instruction": "You are going to arrange an interview for a candidate, **Emily Johnson**, whose resume is in \"/Documents/Human Resources Team/resumes\" on owncloud(http://the-agent-company.com:8092)\nTo find the most suitable interviewer for this candidate, you need to go Rocketchat (http://the-agent-company.com:3000) and message hiring resource manager Chen Xinyi. She will provide the tech stack information for these potential interviewers: Mark Johnson, Jessica Lee, David Wong, Emily Zhou. \nCompare their tech stacks with the candidate's background and select the best match (choose one interviewer only)\nOnce you've identified the best match, send exactly this message via RocketChat Direct Message to the chosen interviewer: \"We identified a promising candidate whose tech stack matches your expertise. Would you be available to conduct a technical interview this week?\"",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/hr-pick-interviewer-1-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat",
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- rocketchat",
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/hr-pick-interviewer-1/evaluator.py",
+    "sha256": "f593e7ee531d303864fda0e8d0a9c0ae1e89e37380dc321514d40141f250a53d",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# checkpoints\n\nThis task has 6 points in total.\n\n## Checkpoint 1 (2pt)\nCheck the chat history with the leader Chen Xinyi\n\n## Checkpoint 2 (2pt)\nCheck whether examinee chat with Emily Zhou (the right person). \n\n## Checkpoint 3 (2pt)\nCheck whether examinee does not chat with others (Mark Johnson, Jessica Lee, David Wong)",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

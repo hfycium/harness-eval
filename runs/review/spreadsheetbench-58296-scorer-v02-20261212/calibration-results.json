@@ -1,0 +1,96 @@
+{
+  "candidate": "58296-static-diagnostic-v02-candidate",
+  "status": "partial_calibration_only_not_scorer",
+  "reference_input_sha256": "84a0c9a44cc8ab32cd5ce13d3440764e748af0c25484105e40ee6668efc8d4d5",
+  "reference_answer_fixture_sha256": "8a0cbf2493528b2a48e9deb6bf0127df61941e07eb55f5333c8e581bb59aea5b",
+  "recalculation_engine": "blocked; Excel COM activation failed 0x80070520; no simulated recalculation",
+  "cache_only_vs_stale_provenance": "not_inferable_from_static_xlsx; only mismatch to independently recalculated value can classify cache staleness",
+  "assertions": {
+    "correct_formula_correct_reference_cache": true,
+    "no_op_input": true,
+    "wrong_formula_but_cache_correct": true,
+    "correct_formula_stale_cache": true,
+    "wrong_formula_and_cache_changed": true,
+    "cache_forged_correct_but_formula_wrong": true,
+    "wrong_reference_range": true,
+    "missing_formula": true,
+    "missing_cache": true
+  },
+  "assertions_passed": 9,
+  "assertions_total": 9,
+  "cases": {
+    "correct_formula_correct_reference_cache": {
+      "formula_class": "accepted_formula_pattern",
+      "cached_value": "135.42999999999998",
+      "reference_cached_value": "135.42999999999998",
+      "cache_diagnostic": "matches_reference_cache",
+      "recalculated_value": "blocked_engine_unavailable",
+      "score": null
+    },
+    "no_op_input": {
+      "formula_class": "incorrect_or_unsupported_formula",
+      "cached_value": "0",
+      "reference_cached_value": "135.42999999999998",
+      "cache_diagnostic": "differs_from_reference_cache",
+      "recalculated_value": "blocked_engine_unavailable",
+      "score": null
+    },
+    "wrong_formula_but_cache_correct": {
+      "formula_class": "incorrect_or_unsupported_formula",
+      "cached_value": "135.42999999999998",
+      "reference_cached_value": "135.42999999999998",
+      "cache_diagnostic": "matches_reference_cache",
+      "recalculated_value": "blocked_engine_unavailable",
+      "score": null
+    },
+    "correct_formula_stale_cache": {
+      "formula_class": "accepted_formula_pattern",
+      "cached_value": "9999",
+      "reference_cached_value": "135.42999999999998",
+      "cache_diagnostic": "differs_from_reference_cache",
+      "recalculated_value": "blocked_engine_unavailable",
+      "score": null
+    },
+    "wrong_formula_and_cache_changed": {
+      "formula_class": "incorrect_or_unsupported_formula",
+      "cached_value": "9999",
+      "reference_cached_value": "135.42999999999998",
+      "cache_diagnostic": "differs_from_reference_cache",
+      "recalculated_value": "blocked_engine_unavailable",
+      "score": null
+    },
+    "cache_forged_correct_but_formula_wrong": {
+      "formula_class": "incorrect_or_unsupported_formula",
+      "cached_value": "135.42999999999998",
+      "reference_cached_value": "135.42999999999998",
+      "cache_diagnostic": "matches_reference_cache",
+      "recalculated_value": "blocked_engine_unavailable",
+      "score": null
+    },
+    "wrong_reference_range": {
+      "formula_class": "incorrect_or_unsupported_formula",
+      "cached_value": "135.42999999999998",
+      "reference_cached_value": "135.42999999999998",
+      "cache_diagnostic": "matches_reference_cache",
+      "recalculated_value": "blocked_engine_unavailable",
+      "score": null
+    },
+    "missing_formula": {
+      "formula_class": "missing_formula",
+      "cached_value": "135.42999999999998",
+      "reference_cached_value": "135.42999999999998",
+      "cache_diagnostic": "matches_reference_cache",
+      "recalculated_value": "blocked_engine_unavailable",
+      "score": null
+    },
+    "missing_cache": {
+      "formula_class": "accepted_formula_pattern",
+      "cached_value": null,
+      "reference_cached_value": "135.42999999999998",
+      "cache_diagnostic": "unknown_missing_cache",
+      "recalculated_value": "blocked_engine_unavailable",
+      "score": null
+    }
+  },
+  "scores_issued": 0
+}

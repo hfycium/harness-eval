@@ -1,0 +1,183 @@
+{
+  "trace_version": "0.2",
+  "run_id": "2026-12-05T075958-378Z-spreadsheetbench-59196-tc2-dsh-70290445",
+  "product": {
+    "product_id": "dsh",
+    "entry_id": "dsh-headless",
+    "product_version": null,
+    "version_evidence": null,
+    "model": null,
+    "model_evidence": null,
+    "mode": null
+  },
+  "adapter": {
+    "adapter_id": "dsh",
+    "revision": "0.2.0",
+    "launcher_version": "0.2.0",
+    "launcher_implementation_ref": "../../../automation开发/runner/main.mjs",
+    "launcher_implementation_sha256": "7e0ae227f2a6140c3425f08722e492287325a460316af5a393e4c4559846724d",
+    "implementation_ref": "../../../automation开发/adapters/dsh.mjs",
+    "implementation_sha256": "1a771469ed7e1a224a16d8723a21ec4b496167ee98b081633a18440b9140635d",
+    "implementation_files": [
+      {
+        "ref": "automation开发/adapters/dsh.mjs",
+        "sha256": "1a771469ed7e1a224a16d8723a21ec4b496167ee98b081633a18440b9140635d",
+        "size_bytes": 8800
+      },
+      {
+        "ref": "automation开发/runner/deepseek-credential.mjs",
+        "sha256": "469a7997d840441222f69e7332fcaa6a44121673896c5551198c1f1bcb0ade3c",
+        "size_bytes": 6393
+      },
+      {
+        "ref": "automation开发/runner/chatanywhere-credential.mjs",
+        "sha256": "69519abc895df446253e17a68911f3de29b07ce4a049150c1be956b9c52d6fcf",
+        "size_bytes": 6696
+      }
+    ],
+    "config_ref": "adapter-config.snapshot.json",
+    "config_sha256": "c0710586d545cdcda6f4862ad8f05ae904fef429621cfa3d4e9d50316a980fc1",
+    "source_config_ref": "../../../automation开发/configs/dsh-chatanywhere.example.json",
+    "source_config_sha256": "9bb169702fb92dffab6fb056bf3e268494fbda4d05f02d0250c1aeedc6eb1b8e",
+    "automation_mode": "automatic",
+    "profile": "headless"
+  },
+  "task": {
+    "task_id": "59196",
+    "task_version": "1.0",
+    "contract_version": "0.2",
+    "case_id": "spreadsheetbench-59196-tc2",
+    "package_ref": "case.json",
+    "case_sha256": "7ba5fd6c5404bf67989b3a30bf10e538c379623ddc9245ee9be391347f5867a8",
+    "prompt_sha256": "f6f4409cd1e5d9762c7794628c8aac74e420e2bfe43895905b8c917a8f67d7c7",
+    "prompt_source_sha256": "f6f4409cd1e5d9762c7794628c8aac74e420e2bfe43895905b8c917a8f67d7c7",
+    "inputs": [
+      {
+        "path": "inputs/2_59196_input.xlsx",
+        "size_bytes": 8887,
+        "sha256": "8c55841c0f8f228be5af55837e50fa2e0da2dde58d5229ceddf5b6e3e3bfdcb6"
+      }
+    ]
+  },
+  "model_condition": {
+    "provider_id": "chatanywhere",
+    "endpoint_ref": "https://api.chatanywhere.tech/v1",
+    "effective_endpoint_ref": null,
+    "wire_api": "openai-completions",
+    "requested_model": "deepseek-v4.1-flash-1017",
+    "effective_model": null,
+    "requested_reasoning_effort": "high",
+    "effective_reasoning_effort": null,
+    "credential_source": "windows_dpapi",
+    "credential_present": true,
+    "process_environment_present": true,
+    "match_status": "unknown",
+    "evidence_refs": [
+      "model-condition/dsh.chatanywhere-high.patch.yml"
+    ]
+  },
+  "execution": {
+    "status": "completed",
+    "completion_evidence": {
+      "process_id": 25500,
+      "process_started_at": "2026-12-05T07:59:58.415Z",
+      "process_exit_at": "2026-12-05T08:01:43.268Z",
+      "process_close_at": "2026-12-05T08:01:43.268Z",
+      "stdout_last_output_at": "2026-12-05T08:01:41.855Z",
+      "stdout_closed_at": "2026-12-05T08:01:43.261Z",
+      "stderr_last_output_at": "2026-12-05T08:01:41.338Z",
+      "stderr_closed_at": "2026-12-05T08:01:43.262Z",
+      "timeout_at": null,
+      "timeout_termination": null,
+      "process_exit_code": 0,
+      "signal": null,
+      "spawn_error": null,
+      "process_ended_normally": true,
+      "task_success_verified": false
+    },
+    "error": null
+  },
+  "observations": [
+    {
+      "source": "launcher_process",
+      "process_exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "raw_evidence_refs": [
+        "stdout.log",
+        "stderr.log"
+      ],
+      "internal_trace_available": false
+    },
+    {
+      "source": "workspace_input_integrity",
+      "path": "inputs/2_59196_input.xlsx",
+      "initial_sha256": "8c55841c0f8f228be5af55837e50fa2e0da2dde58d5229ceddf5b6e3e3bfdcb6",
+      "final_sha256": "8c55841c0f8f228be5af55837e50fa2e0da2dde58d5229ceddf5b6e3e3bfdcb6",
+      "status": "unchanged",
+      "scope": "post_run_snapshot_only"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "outputs/59196_2_output.xlsx",
+      "evidence_path": "artifacts/outputs/59196_2_output.xlsx",
+      "size_bytes": 6634,
+      "sha256": "a670e70e9aa8ab1922680980f401f7ecc92c79523819d46a2783dd4f088b4720",
+      "collection_status": "collected"
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "model_condition_config",
+      "path": "model-condition/dsh.chatanywhere-high.patch.yml",
+      "sha256": "e0576b8ac453caa60a7b1021c936f714a8aaf7a5d85690388c56d98eed76b411",
+      "source": "adapter_config"
+    },
+    {
+      "kind": "stdout",
+      "path": "stdout.log",
+      "sha256": "3ff771135bdfd275c47feb321c29ea5af924cd7c6fddd6faf829e0023fa2cfec",
+      "source": "launcher"
+    },
+    {
+      "kind": "stderr",
+      "path": "stderr.log",
+      "sha256": "08a5004033eab6790dd9e43984973942379f2c52bb9102eaf962444640b8f703",
+      "source": "launcher"
+    },
+    {
+      "kind": "events",
+      "path": "events.jsonl",
+      "sha256": "a82366471492d29d2360edd7dea1606b5fd64efe6f308f9251c6e3650d910399",
+      "source": "launcher"
+    }
+  ],
+  "missing": [
+    {
+      "field": "product.product_version",
+      "reason": "unknown",
+      "detail": "Not yet captured by this adapter."
+    },
+    {
+      "field": "product.model",
+      "reason": "not_visible",
+      "detail": "Model identity is not assumed from the product name."
+    },
+    {
+      "field": "environment.permissions.enforcement",
+      "reason": "unknown",
+      "detail": "Requested permission mode is recorded, but runtime enforcement is not verified."
+    }
+  ],
+  "verification": {
+    "status": "not_performed",
+    "method": null,
+    "evidence_refs": []
+  },
+  "scoring_gate": {
+    "artifact_status": "ready",
+    "benchmark_status": "blocked",
+    "benchmark_reason": "Case oracle is not integrated; no benchmark score may be reported."
+  }
+}

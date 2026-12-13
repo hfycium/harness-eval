@@ -1,0 +1,26 @@
+﻿{
+    "schema_version":  "1.0.0",
+    "task_id":  "admin-ask-for-meeting-feedback",
+    "case_id":  "theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0",
+    "case_sha256":  "84335222534d23c30a5663bc656233e94b4a1042a2c6b1f3c44a1134e384304e",
+    "harness":  "codex-container-proposed",
+    "product_inputs":  [
+                           {
+                               "path":  "prompt.md",
+                               "bytes":  617,
+                               "sha256":  "e9e60c7df38fa94d917c7332432ea65fd21a212071058248845be08ae316427e"
+                           },
+                           {
+                               "path":  "inputs/meeting-chat.json",
+                               "bytes":  1096,
+                               "sha256":  "015f36a0db98c12d09216f03cd038f9acc75a25919a547066654633b108539ec"
+                           }
+                       ],
+    "expected_artifacts":  [
+                               "outputs/meeting_feedback.xlsx"
+                           ],
+    "scorer_revision":  "synthetic-local-scorer-0.1.0",
+    "scorer_sha256":  "3e3967ac4fb03bb959d680a390ddd13232ccf4a0c726aa3794ce3907149f672f",
+    "calibration_sha256":  "91bf0c3311592f6b8ef9684c73bc78fa5dc5dcfbf56b70892a70a82f7cd2918f",
+    "execution_authorized":  false
+}

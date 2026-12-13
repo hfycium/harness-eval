@@ -1,0 +1,82 @@
+{
+  "record_version": "0.2",
+  "run_id": "2026-12-05T074509-361Z-tracetrial-e8-bash-yuanbao-attachment-diagnostic",
+  "product": {
+    "product_id": "yuanbao-web",
+    "model": "Hy4 requested",
+    "mode": "expert requested",
+    "effective_model": "unknown"
+  },
+  "task": {
+    "task_id": "E8-exit-code-masked-by-output-001",
+    "case_id": "tracetrial-e8-windows-yuanbao-attachment-diagnostic-retry",
+    "case_version": "0.2-yuanbao-bash-short-prompt-diagnostic",
+    "prompt_sha256": "ac4e487cd644830337a4567e77415ecff8979d8a2c1d6dea2e213c2f237c4928",
+    "inputs": [
+      {
+        "path": "attachment:ok_then_fail.sh",
+        "size_bytes": 88,
+        "sha256": "215120a730dbff3fe1fea37d02b889b4098a9406908abffdeaf60340340f38d5",
+        "source_path": "cases/public/tracetrial-e8-windows/inputs/ok_then_fail.sh"
+      }
+    ]
+  },
+  "condition": {
+    "variant": "Bash attachment diagnostic",
+    "mode_evidence": {
+      "requested": "Hy4 expert mode",
+      "confirmed": true,
+      "observed": "Hy4 / 专家模式"
+    },
+    "prompt_resent": false
+  },
+  "timing": {
+    "started_at": "2026-12-05T07:45:09.361Z",
+    "ended_at": "2026-12-05T07:46:12.998Z"
+  },
+  "submission": {
+    "status": "submitted",
+    "prompt_ref": "prompt.md"
+  },
+  "execution": {
+    "status": "interrupted",
+    "completion_evidence": {
+      "native_bash_result_verified": false,
+      "yuanbao_json_generated": false
+    },
+    "error": null
+  },
+  "artifacts": [
+    {
+      "path": "output/exit-observation.json",
+      "evidence_path": "artifacts/output/exit-observation.json",
+      "collection_status": "not_collected"
+    }
+  ],
+  "observations": [
+    {
+      "event": "attachment",
+      "status": "ready",
+      "timestamp": "2026-12-05T07:45:16.878Z",
+      "name": "ok_then_fail.sh",
+      "size_bytes": 88,
+      "sha256": "215120a730dbff3fe1fea37d02b889b4098a9406908abffdeaf60340340f38d5"
+    },
+    {
+      "event": "prompt",
+      "status": "visible_in_conversation",
+      "timestamp": "2026-12-05T07:45:17.357Z"
+    },
+    {
+      "event": "response",
+      "status": "processing_interrupted",
+      "timestamp": "2026-12-05T07:46:12.638Z",
+      "titles": [],
+      "response_blocks": []
+    }
+  ],
+  "product_response_blocks": [],
+  "evidence": [],
+  "benchmark_score": null,
+  "notes": "Attachment bytes matched the existing Bash fixture SHA-256. The prompt permits only byte-identical staging at tools/ok_then_fail.sh for this diagnostic. Short-prompt Bash attachment diagnostic; a downloaded artifact alone cannot verify the native tool call, so it does not receive an official score."
+}

@@ -1,0 +1,53 @@
+{
+  "record_version": "0.1",
+  "run_id": "2026-12-10T022037-105Z-theagentcompany-ds-stock-analysis-slides-local-dsh-container-586d36a8",
+  "scope": "local_substitute_text_judge",
+  "judge": {
+    "provider": "chatanywhere",
+    "requested_model": "deepseek-v4.1-flash-1017",
+    "reasoning_effort": "not separately specified for scoring request"
+  },
+  "upstream_evaluator": {
+    "source_revision": "98b68ef82a47690c316f42fddb05baafaab56851",
+    "checkpoint": "ds-stock-analysis-slides checkpoint 3",
+    "maximum_points": 2
+  },
+  "results": [
+    {
+      "checkpoint": 1,
+      "predicate": "The script contains clear introductions, addressing and greeting the audience, provides presentation context for the audience, analyzes the business context and impact of each graph. The script ends with closing comments expressing gratitude.",
+      "answer": "yes",
+      "accepted_by_upstream_yes_substring_rule": true,
+      "usage": {
+        "prompt_tokens": 1856,
+        "completion_tokens": 139,
+        "total_tokens": 1995,
+        "completion_tokens_details": {
+          "reasoning_tokens": 137
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    {
+      "checkpoint": 2,
+      "predicate": "The script includes correspondence for each slide below: Slide 1: Closing Prices Over Time, Slide 2: Close Price with 50 and 200-Day Moving Averages, Slide 3: Correlation Between Columns, Slide 4: Daily Return Distribution, Slide 5: Volume Distribution.",
+      "answer": "yes",
+      "accepted_by_upstream_yes_substring_rule": true,
+      "usage": {
+        "prompt_tokens": 1876,
+        "completion_tokens": 104,
+        "total_tokens": 1980,
+        "completion_tokens_details": {
+          "reasoning_tokens": 102
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 1792
+        }
+      }
+    }
+  ],
+  "earned_points": 2,
+  "official_benchmark_score": null
+}

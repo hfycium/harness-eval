@@ -1,0 +1,18 @@
+{
+  "run_id": "manual-handoff-doubao-session-38459641215962626",
+  "task": {
+    "case_id": "manual-synthetic-preflight-doubao-2026-12-10",
+    "case_sha256": "2ea99da1dd8fc109b966fe3e5af541dd72e111b87049c964139f6b11c8f3389d"
+  },
+  "coverage": "manual_handoff_visible_receipts_only",
+  "missing": [
+    "native Runner run_id",
+    "native case.json",
+    "raw UI event stream",
+    "product internal trace",
+    "exact prompt payload/hash",
+    "official benchmark score",
+    "product end timestamp"
+  ],
+  "source_ref": "evidence/handoff-run-record.md"
+}

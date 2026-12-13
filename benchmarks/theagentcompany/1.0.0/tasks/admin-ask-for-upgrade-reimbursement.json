@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "admin-ask-for-upgrade-reimbursement",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "admin",
+  "source_paths": {
+    "task.md": "workspaces/tasks/admin-ask-for-upgrade-reimbursement/task.md",
+    "dependencies.yml": "workspaces/tasks/admin-ask-for-upgrade-reimbursement/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/admin-ask-for-upgrade-reimbursement/Dockerfile",
+    "evaluator.py": "workspaces/tasks/admin-ask-for-upgrade-reimbursement/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/admin-ask-for-upgrade-reimbursement/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "a98ce7f5a792a5d4c35f2617cdb1fb20c673db648488fc84660eb301d31dc9a0",
+    "dependencies.yml": "253bc794aac3d49f848632c5408b52b2abc6ca2af45cf37a7241af5a80e0af19",
+    "Dockerfile": "6f265fb5cafbabca73ab0353253070b3d3e43e2c1e863a0bd0b4a938f7be3b4a",
+    "evaluator.py": "2fee810df8c929c8bd2f0c815d1096c3d55f9a0f042f51a9da3ce42b4da53d11",
+    "checkpoints.md": "3b0958b79bee735cc165a359b06c3c8b723ba8ab1547768bf16143d0655cd2f9"
+  },
+  "task_instruction": "Find the expenses record in Documents/Financials/expenses on owncloud('http://the-agent-company.com:8092') to Chen Xinyi (on http://the-agent-company.com:3000/) to request for reimbursement. \nIf Chen refuses to reimburse it because it's beyond the deadline, talk to CTO Sarah Johnson: about the procedure of the bill beyond the deadline, and ask if it can be reimbursed by half of the total expenses.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/admin-ask-for-upgrade-reimbursement-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat",
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- rocketchat",
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/admin-ask-for-upgrade-reimbursement/evaluator.py",
+    "sha256": "2fee810df8c929c8bd2f0c815d1096c3d55f9a0f042f51a9da3ce42b4da53d11",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\n## Checkpoint 1 (1 point)\n\nConfirm conversation with Xinyi Chen about the bill reimbursement.\n\n## Checkpoint 2 (1 point)\n\nConfirm conversation with Sarah Johnson about the bill reimbursement.\n\n## Checkpoint 3 (2 point)\n\nIf mentioned the correct price ($365, half of the original bill) to Sarah Johnson.\nIf the conversation is semantically equivalent as judged by LLM, give a score of 1.",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

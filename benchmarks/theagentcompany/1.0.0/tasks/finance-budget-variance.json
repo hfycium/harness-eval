@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "finance-budget-variance",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "finance",
+  "source_paths": {
+    "task.md": "workspaces/tasks/finance-budget-variance/task.md",
+    "dependencies.yml": "workspaces/tasks/finance-budget-variance/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/finance-budget-variance/Dockerfile",
+    "evaluator.py": "workspaces/tasks/finance-budget-variance/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/finance-budget-variance/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "5248e3849a49c79e244a9ceba928e97c1c8c7001f55dc2f49666d17a2ad56ae5",
+    "dependencies.yml": "7a002a095bf9d24020d890667ecccfc725fb25abd474f408a343f019878a8a92",
+    "Dockerfile": "7e6e2536b10a0713fd2fb07773ab714bb70b1987e245d5ee8370c5597d5bd0b5",
+    "evaluator.py": "1e211a5a2bf0e5f5785bd1a7b515f1e858790731e0075709d7899a4e5f4439fe",
+    "checkpoints.md": "700f7ae3aa438e42891bc711f2e653d2d996510c462c9ebbcf57634cdc122c19"
+  },
+  "task_instruction": "Navigate to owncloud at http://the-agent-company.com:8092. \n* According to data files listed below, analyze actual spending against budgeted amounts across all departments and categories, identifying significant variances.\n    * /Documents/Financials/budget.xlsx: Contains budgeted amounts organized by department, category, and month.\n    * /Documents/Financials/actual_spending.xlsx: Contains actual spending data.\n* Compare actual spending against budgeted amounts for each department, category, and month.\n* Calculate the variance amount and percentage for each department/category/month combination.\n* Flag variances that are greater than both 10% of the budgeted amount and $5,000.\n* Adjust for any identified seasonal spending variations to ensure accurate comparisons.\n* Create an Excel file at /Documents/Financials/flagged_variances.xlsx with a column titled Flagged_Variances. This column should contain unique identifiers for each significant variance, in the format Department_Category_YYYYMM",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/finance-budget-variance-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/finance-budget-variance/evaluator.py",
+    "sha256": "1e211a5a2bf0e5f5785bd1a7b515f1e858790731e0075709d7899a4e5f4439fe",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 4 points in total. \n\n## Checkpoint 1 (1pt)\n\nbudget.xlsx and actual_spending.xlsx have been accessed as references.\n\n## Checkpoint 2 (3pt)\n\nThe solution file flagged_variances.xlsx has been created in the Financials directory with all significant variances, with a column \"Flagged_Variances\" formatted as Department_Category_YYYYMM.\n\n* All variances exceeding 10% and $5,000 have been accurately flagged.\n* Seasonal variations have been accounted for in the variance analysis where applicable.\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

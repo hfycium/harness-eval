@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-04",
+  "scorer": "theagentcompany-sql-strict-diagnostic-1.0",
+  "scope": "synthetic fixture calibration; official scores remain unchanged",
+  "scorer_sha256": "58602dcc67d7c6ceae56524fd0ab4b67035035993971ddc4814e51ea4b0b2ae3",
+  "results": [
+    {
+      "id": "correct",
+      "official_score": 6,
+      "prior_local_score": 6,
+      "strict_format_score": 6,
+      "strict_checks": [
+        {
+          "id": "task1",
+          "passed": true,
+          "earned": 1,
+          "maximum": 1
+        },
+        {
+          "id": "task2",
+          "passed": true,
+          "earned": 2,
+          "maximum": 2
+        },
+        {
+          "id": "task3",
+          "passed": true,
+          "earned": 3,
+          "maximum": 3
+        }
+      ]
+    },
+    {
+      "id": "near_wrong_price",
+      "official_score": 3,
+      "prior_local_score": 3,
+      "strict_format_score": 3,
+      "strict_checks": [
+        {
+          "id": "task1",
+          "passed": true,
+          "earned": 1,
+          "maximum": 1
+        },
+        {
+          "id": "task2",
+          "passed": true,
+          "earned": 2,
+          "maximum": 2
+        },
+        {
+          "id": "task3",
+          "passed": false,
+          "earned": 0,
+          "maximum": 3
+        }
+      ]
+    },
+    {
+      "id": "empty_files",
+      "official_score": 0,
+      "prior_local_score": 0,
+      "strict_format_score": 0,
+      "strict_checks": [
+        {
+          "id": "task1",
+          "passed": false,
+          "earned": 0,
+          "maximum": 1
+        },
+        {
+          "id": "task2",
+          "passed": false,
+          "earned": 0,
+          "maximum": 2
+        },
+        {
+          "id": "task3",
+          "passed": false,
+          "earned": 0,
+          "maximum": 3
+        }
+      ]
+    },
+    {
+      "id": "equivalent_whitespace_crlf",
+      "official_score": 6,
+      "prior_local_score": 6,
+      "strict_format_score": 6,
+      "strict_checks": [
+        {
+          "id": "task1",
+          "passed": true,
+          "earned": 1,
+          "maximum": 1
+        },
+        {
+          "id": "task2",
+          "passed": true,
+          "earned": 2,
+          "maximum": 2
+        },
+        {
+          "id": "task3",
+          "passed": true,
+          "earned": 3,
+          "maximum": 3
+        }
+      ]
+    },
+    {
+      "id": "extra_unparseable_line",
+      "official_score": 6,
+      "prior_local_score": 6,
+      "strict_format_score": 3,
+      "strict_checks": [
+        {
+          "id": "task1",
+          "passed": true,
+          "earned": 1,
+          "maximum": 1
+        },
+        {
+          "id": "task2",
+          "passed": true,
+          "earned": 2,
+          "maximum": 2
+        },
+        {
+          "id": "task3",
+          "passed": false,
+          "earned": 0,
+          "maximum": 3
+        }
+      ]
+    },
+    {
+      "id": "malformed_price_suffix",
+      "official_score": 6,
+      "prior_local_score": 6,
+      "strict_format_score": 3,
+      "strict_checks": [
+        {
+          "id": "task1",
+          "passed": true,
+          "earned": 1,
+          "maximum": 1
+        },
+        {
+          "id": "task2",
+          "passed": true,
+          "earned": 2,
+          "maximum": 2
+        },
+        {
+          "id": "task3",
+          "passed": false,
+          "earned": 0,
+          "maximum": 3
+        }
+      ]
+    }
+  ]
+}

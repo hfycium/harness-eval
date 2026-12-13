@@ -1,0 +1,1285 @@
+﻿{
+  "test_status": "passed",
+  "note": "cache_only and stale_cache are identical OOXML states; provenance is not inferable from workbook alone",
+  "cases": {
+    "reference": {
+      "scope": "local_58296_conditional_v01",
+      "official_score": null,
+      "source_sha256": "84a0c9a44cc8ab32cd5ce13d3440764e748af0c25484105e40ee6668efc8d4d5",
+      "answer_sha256": "8a0cbf2493528b2a48e9deb6bf0127df61941e07eb55f5333c8e581bb59aea5b",
+      "output_sha256": "8a0cbf2493528b2a48e9deb6bf0127df61941e07eb55f5333c8e581bb59aea5b",
+      "table_metadata_matches_expected": true,
+      "source_referenced_cells_exact_unchanged": false,
+      "source_referenced_cells_exact_differences": [
+        {
+          "cell": "B5",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.989999999999998",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B6",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.989999999999998",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B9",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.989999999999998",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B22",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.989999999999998",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B40",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.989999999999998",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B53",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.989999999999998",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B65",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.989999999999998",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B71",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.989999999999998",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B78",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.49",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.489999999999998",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B81",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "69.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "69.989999999999995",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B82",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "69.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "69.989999999999995",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B86",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.989999999999998",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B87",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.989999999999998",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B88",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.989999999999998",
+            "type": "n"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "cell": "G4",
+          "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E4,Table13[Date],\"<=\"&F4)",
+          "formula_attributes": {},
+          "formula_check": "recognized_reference_pattern",
+          "cached_value": "135.42999999999998",
+          "reference_cached_value": "135.42999999999998",
+          "cache_check": "matched"
+        },
+        {
+          "cell": "G5",
+          "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E5,Table13[Date],\"<=\"&F5)",
+          "formula_attributes": {},
+          "formula_check": "recognized_reference_pattern",
+          "cached_value": "419.28000000000009",
+          "reference_cached_value": "419.28000000000009",
+          "cache_check": "matched"
+        },
+        {
+          "cell": "G6",
+          "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E6,Table13[Date],\"<=\"&F6)",
+          "formula_attributes": {},
+          "formula_check": "recognized_reference_pattern",
+          "cached_value": "388.7600000000001",
+          "reference_cached_value": "388.7600000000001",
+          "cache_check": "matched"
+        },
+        {
+          "cell": "G7",
+          "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E7,Table13[Date],\"<=\"&F7)",
+          "formula_attributes": {},
+          "formula_check": "recognized_reference_pattern",
+          "cached_value": "342.41000000000008",
+          "reference_cached_value": "342.41000000000008",
+          "cache_check": "matched"
+        },
+        {
+          "cell": "G8",
+          "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E8,Table13[Date],\"<=\"&F8)",
+          "formula_attributes": {},
+          "formula_check": "recognized_reference_pattern",
+          "cached_value": "294.90000000000003",
+          "reference_cached_value": "294.90000000000003",
+          "cache_check": "matched"
+        },
+        {
+          "cell": "G9",
+          "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E9,Table13[Date],\"<=\"&F9)",
+          "formula_attributes": {},
+          "formula_check": "recognized_reference_pattern",
+          "cached_value": "285.33999999999997",
+          "reference_cached_value": "285.33999999999997",
+          "cache_check": "matched"
+        },
+        {
+          "cell": "G10",
+          "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E10,Table13[Date],\"<=\"&F10)",
+          "formula_attributes": {},
+          "formula_check": "recognized_reference_pattern",
+          "cached_value": "118.93999999999998",
+          "reference_cached_value": "118.93999999999998",
+          "cache_check": "matched"
+        },
+        {
+          "cell": "G11",
+          "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E11,Table13[Date],\"<=\"&F11)",
+          "formula_attributes": {},
+          "formula_check": "recognized_reference_pattern",
+          "cached_value": "0",
+          "reference_cached_value": "0",
+          "cache_check": "matched"
+        }
+      ],
+      "recalculated_value": "unknown_not_recalculated",
+      "formula_semantics": "conditional_pattern_match_not_general_equivalence",
+      "overall": "conditional_no_total"
+    },
+    "no_op": {
+      "scope": "local_58296_conditional_v01",
+      "official_score": null,
+      "source_sha256": "84a0c9a44cc8ab32cd5ce13d3440764e748af0c25484105e40ee6668efc8d4d5",
+      "answer_sha256": "8a0cbf2493528b2a48e9deb6bf0127df61941e07eb55f5333c8e581bb59aea5b",
+      "output_sha256": "84a0c9a44cc8ab32cd5ce13d3440764e748af0c25484105e40ee6668efc8d4d5",
+      "table_metadata_matches_expected": true,
+      "source_referenced_cells_exact_unchanged": true,
+      "source_referenced_cells_exact_differences": [],
+      "rows": [
+        {
+          "cell": "G4",
+          "formula": "SUMIFS(Table13[[#Headers],[Amount]],Table13[[#Headers],[Date]],\">=\"&E4,Table13[[#Headers],[Date]],\"<=\"&F4)",
+          "formula_attributes": {},
+          "formula_check": "unrecognized_requires_review",
+          "cached_value": "0",
+          "reference_cached_value": "135.42999999999998",
+          "cache_check": "mismatch"
+        },
+        {
+          "cell": "G5",
+          "formula": "SUMIFS(Table13[[#Headers],[Amount]],Table13[[#Headers],[Date]],\">=\"&E5,Table13[[#Headers],[Date]],\"<=\"&F5)",
+          "formula_attributes": {},
+          "formula_check": "unrecognized_requires_review",
+          "cached_value": "0",
+          "reference_cached_value": "419.28000000000009",
+          "cache_check": "mismatch"
+        },
+        {
+          "cell": "G6",
+          "formula": "SUMIFS(Table13[[#Headers],[Amount]],Table13[[#Headers],[Date]],\">=\"&E6,Table13[[#Headers],[Date]],\"<=\"&F6)",
+          "formula_attributes": {},
+          "formula_check": "unrecognized_requires_review",
+          "cached_value": "0",
+          "reference_cached_value": "388.7600000000001",
+          "cache_check": "mismatch"
+        },
+        {
+          "cell": "G7",
+          "formula": "SUMIFS(Table13[[#Headers],[Amount]],Table13[[#Headers],[Date]],\">=\"&E7,Table13[[#Headers],[Date]],\"<=\"&F7)",
+          "formula_attributes": {},
+          "formula_check": "unrecognized_requires_review",
+          "cached_value": "0",
+          "reference_cached_value": "342.41000000000008",
+          "cache_check": "mismatch"
+        },
+        {
+          "cell": "G8",
+          "formula": "SUMIFS(Table13[[#Headers],[Amount]],Table13[[#Headers],[Date]],\">=\"&E8,Table13[[#Headers],[Date]],\"<=\"&F8)",
+          "formula_attributes": {},
+          "formula_check": "unrecognized_requires_review",
+          "cached_value": "0",
+          "reference_cached_value": "294.90000000000003",
+          "cache_check": "mismatch"
+        },
+        {
+          "cell": "G9",
+          "formula": "SUMIFS(Table13[[#Headers],[Amount]],Table13[[#Headers],[Date]],\">=\"&E9,Table13[[#Headers],[Date]],\"<=\"&F9)",
+          "formula_attributes": {},
+          "formula_check": "unrecognized_requires_review",
+          "cached_value": "0",
+          "reference_cached_value": "285.33999999999997",
+          "cache_check": "mismatch"
+        },
+        {
+          "cell": "G10",
+          "formula": "SUMIFS(Table13[[#Headers],[Amount]],Table13[[#Headers],[Date]],\">=\"&E10,Table13[[#Headers],[Date]],\"<=\"&F10)",
+          "formula_attributes": {},
+          "formula_check": "unrecognized_requires_review",
+          "cached_value": "0",
+          "reference_cached_value": "118.93999999999998",
+          "cache_check": "mismatch"
+        },
+        {
+          "cell": "G11",
+          "formula": "SUMIFS(Table13[[#Headers],[Amount]],Table13[[#Headers],[Date]],\">=\"&E11,Table13[[#Headers],[Date]],\"<=\"&F11)",
+          "formula_attributes": {},
+          "formula_check": "unrecognized_requires_review",
+          "cached_value": "0",
+          "reference_cached_value": "0",
+          "cache_check": "matched"
+        }
+      ],
+      "recalculated_value": "unknown_not_recalculated",
+      "formula_semantics": "conditional_pattern_match_not_general_equivalence",
+      "overall": "conditional_no_total"
+    },
+    "wrong_formula": {
+      "scope": "local_58296_conditional_v01",
+      "official_score": null,
+      "source_sha256": "84a0c9a44cc8ab32cd5ce13d3440764e748af0c25484105e40ee6668efc8d4d5",
+      "answer_sha256": "8a0cbf2493528b2a48e9deb6bf0127df61941e07eb55f5333c8e581bb59aea5b",
+      "output_sha256": "6d4aeab9139afbd60560d02cc68978eb0aeb15224a3ca645e597c0ab3f470148",
+      "table_metadata_matches_expected": true,
+      "source_referenced_cells_exact_unchanged": false,
+      "source_referenced_cells_exact_differences": [
+        {
+          "cell": "B5",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.989999999999998",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B6",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.989999999999998",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B9",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.989999999999998",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B22",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.989999999999998",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B40",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.989999999999998",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B53",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.989999999999998",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B65",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.989999999999998",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B71",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.989999999999998",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B78",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.49",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.489999999999998",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B81",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "69.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "69.989999999999995",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B82",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "69.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "69.989999999999995",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B86",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.989999999999998",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B87",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.989999999999998",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B88",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.989999999999998",
+            "type": "n"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "cell": "G4",
+          "formula": "SUMIFS(Table13[Date],Table13[Date],\">=\"&E4,Table13[Date],\"<=\"&F4)",
+          "formula_attributes": {},
+          "formula_check": "unrecognized_requires_review",
+          "cached_value": "135.42999999999998",
+          "reference_cached_value": "135.42999999999998",
+          "cache_check": "matched"
+        },
+        {
+          "cell": "G5",
+          "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E5,Table13[Date],\"<=\"&F5)",
+          "formula_attributes": {},
+          "formula_check": "recognized_reference_pattern",
+          "cached_value": "419.28000000000009",
+          "reference_cached_value": "419.28000000000009",
+          "cache_check": "matched"
+        },
+        {
+          "cell": "G6",
+          "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E6,Table13[Date],\"<=\"&F6)",
+          "formula_attributes": {},
+          "formula_check": "recognized_reference_pattern",
+          "cached_value": "388.7600000000001",
+          "reference_cached_value": "388.7600000000001",
+          "cache_check": "matched"
+        },
+        {
+          "cell": "G7",
+          "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E7,Table13[Date],\"<=\"&F7)",
+          "formula_attributes": {},
+          "formula_check": "recognized_reference_pattern",
+          "cached_value": "342.41000000000008",
+          "reference_cached_value": "342.41000000000008",
+          "cache_check": "matched"
+        },
+        {
+          "cell": "G8",
+          "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E8,Table13[Date],\"<=\"&F8)",
+          "formula_attributes": {},
+          "formula_check": "recognized_reference_pattern",
+          "cached_value": "294.90000000000003",
+          "reference_cached_value": "294.90000000000003",
+          "cache_check": "matched"
+        },
+        {
+          "cell": "G9",
+          "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E9,Table13[Date],\"<=\"&F9)",
+          "formula_attributes": {},
+          "formula_check": "recognized_reference_pattern",
+          "cached_value": "285.33999999999997",
+          "reference_cached_value": "285.33999999999997",
+          "cache_check": "matched"
+        },
+        {
+          "cell": "G10",
+          "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E10,Table13[Date],\"<=\"&F10)",
+          "formula_attributes": {},
+          "formula_check": "recognized_reference_pattern",
+          "cached_value": "118.93999999999998",
+          "reference_cached_value": "118.93999999999998",
+          "cache_check": "matched"
+        },
+        {
+          "cell": "G11",
+          "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E11,Table13[Date],\"<=\"&F11)",
+          "formula_attributes": {},
+          "formula_check": "recognized_reference_pattern",
+          "cached_value": "0",
+          "reference_cached_value": "0",
+          "cache_check": "matched"
+        }
+      ],
+      "recalculated_value": "unknown_not_recalculated",
+      "formula_semantics": "conditional_pattern_match_not_general_equivalence",
+      "overall": "conditional_no_total"
+    },
+    "cache_only": {
+      "scope": "local_58296_conditional_v01",
+      "official_score": null,
+      "source_sha256": "84a0c9a44cc8ab32cd5ce13d3440764e748af0c25484105e40ee6668efc8d4d5",
+      "answer_sha256": "8a0cbf2493528b2a48e9deb6bf0127df61941e07eb55f5333c8e581bb59aea5b",
+      "output_sha256": "c119c19b0a93ab7c9ac66e2a1dfe95db0151f02e78a20508af9d1b30dec076a6",
+      "table_metadata_matches_expected": true,
+      "source_referenced_cells_exact_unchanged": false,
+      "source_referenced_cells_exact_differences": [
+        {
+          "cell": "B5",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.989999999999998",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B6",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.989999999999998",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B9",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.989999999999998",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B22",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.989999999999998",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B40",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.989999999999998",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B53",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.989999999999998",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B65",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.989999999999998",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B71",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.989999999999998",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B78",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.49",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.489999999999998",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B81",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "69.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "69.989999999999995",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B82",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "69.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "69.989999999999995",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B86",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.989999999999998",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B87",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.989999999999998",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B88",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.989999999999998",
+            "type": "n"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "cell": "G4",
+          "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E4,Table13[Date],\"<=\"&F4)",
+          "formula_attributes": {},
+          "formula_check": "recognized_reference_pattern",
+          "cached_value": "9999",
+          "reference_cached_value": "135.42999999999998",
+          "cache_check": "mismatch"
+        },
+        {
+          "cell": "G5",
+          "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E5,Table13[Date],\"<=\"&F5)",
+          "formula_attributes": {},
+          "formula_check": "recognized_reference_pattern",
+          "cached_value": "419.28000000000009",
+          "reference_cached_value": "419.28000000000009",
+          "cache_check": "matched"
+        },
+        {
+          "cell": "G6",
+          "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E6,Table13[Date],\"<=\"&F6)",
+          "formula_attributes": {},
+          "formula_check": "recognized_reference_pattern",
+          "cached_value": "388.7600000000001",
+          "reference_cached_value": "388.7600000000001",
+          "cache_check": "matched"
+        },
+        {
+          "cell": "G7",
+          "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E7,Table13[Date],\"<=\"&F7)",
+          "formula_attributes": {},
+          "formula_check": "recognized_reference_pattern",
+          "cached_value": "342.41000000000008",
+          "reference_cached_value": "342.41000000000008",
+          "cache_check": "matched"
+        },
+        {
+          "cell": "G8",
+          "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E8,Table13[Date],\"<=\"&F8)",
+          "formula_attributes": {},
+          "formula_check": "recognized_reference_pattern",
+          "cached_value": "294.90000000000003",
+          "reference_cached_value": "294.90000000000003",
+          "cache_check": "matched"
+        },
+        {
+          "cell": "G9",
+          "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E9,Table13[Date],\"<=\"&F9)",
+          "formula_attributes": {},
+          "formula_check": "recognized_reference_pattern",
+          "cached_value": "285.33999999999997",
+          "reference_cached_value": "285.33999999999997",
+          "cache_check": "matched"
+        },
+        {
+          "cell": "G10",
+          "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E10,Table13[Date],\"<=\"&F10)",
+          "formula_attributes": {},
+          "formula_check": "recognized_reference_pattern",
+          "cached_value": "118.93999999999998",
+          "reference_cached_value": "118.93999999999998",
+          "cache_check": "matched"
+        },
+        {
+          "cell": "G11",
+          "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E11,Table13[Date],\"<=\"&F11)",
+          "formula_attributes": {},
+          "formula_check": "recognized_reference_pattern",
+          "cached_value": "0",
+          "reference_cached_value": "0",
+          "cache_check": "matched"
+        }
+      ],
+      "recalculated_value": "unknown_not_recalculated",
+      "formula_semantics": "conditional_pattern_match_not_general_equivalence",
+      "overall": "conditional_no_total"
+    },
+    "stale_cache": {
+      "scope": "local_58296_conditional_v01",
+      "official_score": null,
+      "source_sha256": "84a0c9a44cc8ab32cd5ce13d3440764e748af0c25484105e40ee6668efc8d4d5",
+      "answer_sha256": "8a0cbf2493528b2a48e9deb6bf0127df61941e07eb55f5333c8e581bb59aea5b",
+      "output_sha256": "c119c19b0a93ab7c9ac66e2a1dfe95db0151f02e78a20508af9d1b30dec076a6",
+      "table_metadata_matches_expected": true,
+      "source_referenced_cells_exact_unchanged": false,
+      "source_referenced_cells_exact_differences": [
+        {
+          "cell": "B5",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.989999999999998",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B6",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.989999999999998",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B9",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.989999999999998",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B22",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.989999999999998",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B40",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.989999999999998",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B53",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.989999999999998",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B65",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.989999999999998",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B71",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.989999999999998",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B78",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.49",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.489999999999998",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B81",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "69.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "69.989999999999995",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B82",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "69.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "69.989999999999995",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B86",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.989999999999998",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B87",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.989999999999998",
+            "type": "n"
+          }
+        },
+        {
+          "cell": "B88",
+          "input": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.99",
+            "type": "n"
+          },
+          "output": {
+            "formula": null,
+            "formula_attributes": {},
+            "value": "17.989999999999998",
+            "type": "n"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "cell": "G4",
+          "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E4,Table13[Date],\"<=\"&F4)",
+          "formula_attributes": {},
+          "formula_check": "recognized_reference_pattern",
+          "cached_value": "9999",
+          "reference_cached_value": "135.42999999999998",
+          "cache_check": "mismatch"
+        },
+        {
+          "cell": "G5",
+          "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E5,Table13[Date],\"<=\"&F5)",
+          "formula_attributes": {},
+          "formula_check": "recognized_reference_pattern",
+          "cached_value": "419.28000000000009",
+          "reference_cached_value": "419.28000000000009",
+          "cache_check": "matched"
+        },
+        {
+          "cell": "G6",
+          "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E6,Table13[Date],\"<=\"&F6)",
+          "formula_attributes": {},
+          "formula_check": "recognized_reference_pattern",
+          "cached_value": "388.7600000000001",
+          "reference_cached_value": "388.7600000000001",
+          "cache_check": "matched"
+        },
+        {
+          "cell": "G7",
+          "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E7,Table13[Date],\"<=\"&F7)",
+          "formula_attributes": {},
+          "formula_check": "recognized_reference_pattern",
+          "cached_value": "342.41000000000008",
+          "reference_cached_value": "342.41000000000008",
+          "cache_check": "matched"
+        },
+        {
+          "cell": "G8",
+          "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E8,Table13[Date],\"<=\"&F8)",
+          "formula_attributes": {},
+          "formula_check": "recognized_reference_pattern",
+          "cached_value": "294.90000000000003",
+          "reference_cached_value": "294.90000000000003",
+          "cache_check": "matched"
+        },
+        {
+          "cell": "G9",
+          "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E9,Table13[Date],\"<=\"&F9)",
+          "formula_attributes": {},
+          "formula_check": "recognized_reference_pattern",
+          "cached_value": "285.33999999999997",
+          "reference_cached_value": "285.33999999999997",
+          "cache_check": "matched"
+        },
+        {
+          "cell": "G10",
+          "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E10,Table13[Date],\"<=\"&F10)",
+          "formula_attributes": {},
+          "formula_check": "recognized_reference_pattern",
+          "cached_value": "118.93999999999998",
+          "reference_cached_value": "118.93999999999998",
+          "cache_check": "matched"
+        },
+        {
+          "cell": "G11",
+          "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E11,Table13[Date],\"<=\"&F11)",
+          "formula_attributes": {},
+          "formula_check": "recognized_reference_pattern",
+          "cached_value": "0",
+          "reference_cached_value": "0",
+          "cache_check": "matched"
+        }
+      ],
+      "recalculated_value": "unknown_not_recalculated",
+      "formula_semantics": "conditional_pattern_match_not_general_equivalence",
+      "overall": "conditional_no_total"
+    }
+  }
+}

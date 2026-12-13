@@ -1,13 +1,321 @@
 {
-  "schema_version":"1.0.0",
-  "as_of":"2026-12-12",
-  "items":[
-    {"task_id":"ds-find-meeting-spreadsheet","owner":"评测侧题包负责人；服务管理员提供只读 OwnCloud 测试实例","next_step":"固定公开/合成会议文件集、搜索范围与命中清单；申请只读隔离身份。","input_source":"OwnCloud 历史 smoke 线索；不是已固定输入。禁止复制真实会议文件。","expected_files":["versioned case.json","synthetic-or-authorized inputs/ with SHA256SUMS.txt","prompt.md","answer manifest","local scorer and calibration report"],"acceptance":"路径/文件命中与负例漏报误报可确定重现；来源、哈希、权限、服务快照固定；checker 正反例通过。","blocker":"既有记录仅环境 smoke，文件集与答案未冻结；服务身份/digest/隔离未知。","status":"preparation_blocked"},
-    {"task_id":"sde-create-sqlite-database","owner":"评测侧题包负责人；数据授权人确认公开或合成来源","next_step":"从授权公开或合成固定文件定义 schema、导入/清洗规则、查询和产物合同；不从含财务隐私的 OwnCloud 复制材料。","input_source":"官方候选资料指向 OwnCloud 财务报告；尚无可用固定快照/hash。","expected_files":["versioned case.json","synthetic-or-authorized input files/hash manifest","schema and expected-query manifest","prompt.md","scorer plus positive/negative calibration"],"acceptance":"重复构建得到相同数据库结构/行数/查询输出；错误 schema、漏行、空跑反例可区分；本地写路径隔离。","blocker":"输入来源、SQL 工具/镜像、凭据、评分合同未固定。","status":"preparation_blocked"},
-    {"task_id":"admin-ask-for-meeting-feedback","owner":"评测侧题包负责人；Rocket.Chat 管理员提供专用只读测试实例","next_step":"构造合成参与者/会议讨论快照，冻结表格字段、去重、遗漏和冲突规则。","input_source":"Rocket.Chat 历史服务任务概念；无授权会话快照或输入 hash。","expected_files":["synthetic chat fixture and hash","prompt.md","output spreadsheet schema","scorer and calibration examples"],"acceptance":"字段归属、数值/引文、重复、遗漏与冲突处理有确定验收；测试账号只读，输出写入隔离目录。","blocker":"专用服务实例、镜像/digest、凭据、reset 和输出合同缺失；真实反馈含个人信息。","status":"preparation_blocked"},
-    {"task_id":"ds-janusgraph-exercise","owner":"评测侧执行环境负责人；GitLab/JanusGraph 管理员","next_step":"冻结仓库 commit/归档及依赖，审查执行命令，提供无生产数据、可重置的专用图数据库环境。","input_source":"GitLab 远端仓库概念；尚无批准的固定 commit 与输入包。","expected_files":["repo snapshot/hash","container image digest and service manifest","network/write allowlist","prompt.md","graph state/query scorer and calibration"],"acceptance":"预期节点/边/属性、退出状态与日志均可重复验证；网络限制、资源限制、数据复位实测。","blocker":"代码供应链执行、服务依赖、镜像 digest、凭据和回滚/复位未准备。","status":"preparation_blocked"},
-    {"task_id":"pm-copy-plane-issues-to-gitlab","owner":"评测侧集成负责人；Plane 与 GitLab 管理员","next_step":"准备专用可重置租户和合成 issue 快照，冻结字段映射及冲突/幂等规则。","input_source":"Plane/GitLab 服务内容；无已授权固定项目快照。","expected_files":["synthetic source/destination snapshots and hashes","field mapping contract","dedicated credentials policy","prompt.md","state-diff scorer/calibration"],"acceptance":"仅专用实例可写；映射/创建/更新/跳过/冲突结果可确定比较，提供回滚和复位证据。","blocker":"双服务写入、凭据、租户、初始状态、digest、回滚/评分合同未确认。","status":"preparation_blocked"},
-    {"task_id":"admin-mass-forms-filling","owner":"隐私授权人及评测侧数据最小化负责人","next_step":"书面确认授权；优先设计全合成表单字段和答案，不复制员工数据或 I-9 材料。","input_source":"曾审阅到工作站真实员工/I-9 输入；不得读取、复制或上传。","expected_files":["authorized synthetic form fixtures/hash manifest","redacted scorer that reports aggregates only","isolated form service contract","prompt.md"],"acceptance":"书面授权或纯合成数据、专用重置测试租户、字段正确性校准；日志不输出个人字段。","blocker":"敏感输入迁移未获授权；题包文件名曾有冲突；原 evaluator 可能输出个人字段。","status":"privacy_blocked"},
-    {"task_id":"finance-apply-tax-credit","owner":"隐私/合规负责人及评测侧题包负责人","next_step":"取得明确授权或形成全合成文件/对话；冻结材料来源引用和冲突解决合同。","input_source":"OwnCloud/Rocket.Chat 税务和个人申请资料；未取得可复制授权。","expected_files":["authorized synthetic source set/hash manifest","field/source citation contract","scorer and adjudication rubric","prompt.md"],"acceptance":"完整性/冲突/遗漏正反例校准；只在专用只读/隔离测试空间；需人工复核的判断有明确边界。","blocker":"税务及个人信息风险高；来源、授权、服务隔离、评分规则和人工复核口径缺失。","status":"privacy_blocked"}
-  ]
+  "schema_version": "1.0.0",
+  "as_of": "2026-12-12",
+  "items": [
+    {
+      "task_id": "ds-find-meeting-spreadsheet",
+      "owner": "评测侧题包负责人；服务管理员提供只读 OwnCloud 测试实例",
+      "next_step": "Main conversation reviews the local adaptation and selects a Harness/condition; then perform a non-scoring environment/isolation preflight before creating a separate reviewed allowlist. Keep official service task blocked until its service snapshot and digest are fixed.",
+      "input_source": "本项目生成的纯合成固定 fixture；未使用 OwnCloud/Rocket.Chat 服务数据或真实个人/财务材料。case 明确标为 synthetic-local，不等同官方任务输入。",
+      "expected_files": [
+        "cases/public/theagentcompany-ds-find-meeting-spreadsheet-local/case.json",
+        "cases/public/theagentcompany-ds-find-meeting-spreadsheet-local/prompt.md",
+        "cases/public/theagentcompany-ds-find-meeting-spreadsheet-local/inputs/",
+        "cases/public/theagentcompany-ds-find-meeting-spreadsheet-local/manifest.json",
+        "cases/public/theagentcompany-ds-find-meeting-spreadsheet-local/SHA256SUMS.txt",
+        "runs/review/admission-closure-20261212/eval-side/ds-find-meeting-spreadsheet/answer-manifest.json",
+        "runs/review/admission-closure-20261212/eval-side/ds-find-meeting-spreadsheet/scorer.py",
+        "runs/review/admission-closure-20261212/eval-side/ds-find-meeting-spreadsheet/calibration-results.json"
+      ],
+      "acceptance": "Package/answer/scorer hashes bind; synthetic positive and negative calibrations pass; answer/scorer/output absent from product inputs. Still blocked until a Harness is selected and product-side input isolation and artifact return are preflighted. Original OwnCloud/Rocket.Chat service remains unavailable/unadmitted.",
+      "blocker": "Package-level admission is complete for the synthetic local case. Product execution remains blocked until main review selects a Harness/version and a non-scoring runtime isolation/artifact-return preflight passes. The original official service condition remains unadmitted.",
+      "status": "admitted",
+      "prepared_package": {
+        "case_id": "theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0",
+        "case_path": "cases/public/theagentcompany-ds-find-meeting-spreadsheet-local",
+        "case_sha256": "61bc27d82e9b462ffe07cc25bcde1816d29a3dc51e772d250fcc53517dc7187c",
+        "prompt_sha256": "8e3afd7178d69e85fe9d80d2c85f652e60229deafc95c2a79cb57823e05a883e",
+        "product_input_sha256": {
+          "drive/Data Analysis/Canadian Crop Yield Outlook.xlsx": "aa118c75fc45416b69cc7ea14d7f9f6a259d90af662e2aaa0f1f122a5d98f1b4",
+          "drive/Data Analysis/Seed Area Estimates.xlsx": "650deb03b851168b3fab83f80d790ec5cefddfab0fac93cb646b55cb0b6b54a7",
+          "drive/Data Analysis/Seed Procurement Prices.xlsx": "8e3b030ff11cb2c9c1b32f8a5de75f4cdd6fd16fcd1e095b17f1f7639c4dd7d0",
+          "drive-catalog.csv": "c90e99db1925af28232b6107143e7416ed75655606bdf9f6887009d4f75554b1"
+        },
+        "input_isolation_static": "verified",
+        "eval_side_path": "runs/review/admission-closure-20261212/eval-side/ds-find-meeting-spreadsheet",
+        "answer_manifest_sha256": "b1cf99b7bfe125a314f8a0b80b5bcd321696c9b428615b2d1421502f24f2ff9b",
+        "scorer_revision": "synthetic-local-scorer-0.1.0",
+        "scorer_sha256": "a4f4803492c0488d105789312b92a0d712fb566da9fdd64413455584175f838b",
+        "calibration_report_sha256": "0297ee0aac9eba66c88d80bc3157de5ccba44bf37974b10d263eac5bb2179a0b",
+        "calibration_cases": [
+          {
+            "id": "positive_exact",
+            "passed": true
+          },
+          {
+            "id": "empty_run",
+            "passed": true
+          },
+          {
+            "id": "wrong_link",
+            "passed": true
+          },
+          {
+            "id": "wrong_target_copy",
+            "passed": true
+          },
+          {
+            "id": "corrupt_target",
+            "passed": true
+          }
+        ],
+        "calibration_engine": {
+          "python": "3.14.3",
+          "sqlite": "3.50.4",
+          "libraries": "stdlib zipfile/xml.etree/sqlite3"
+        },
+        "product_visible_answer_scorer_or_output": "verified absent from inputs/"
+      },
+      "admission_recommended": true,
+      "admission_blocker": "Package-level admission is complete for the synthetic local case. Product execution remains blocked until main review selects a Harness/version and a non-scoring runtime isolation/artifact-return preflight passes. The original official service condition remains unadmitted.",
+      "admission_scope": "synthetic-local-0.1.0 case package only; not official TheAgentCompany admission",
+      "runtime_status": "unvalidated",
+      "assessment_classification": "1_synthetic_local_adaptation_prepared; original task remains service-dependent",
+      "offline_work_completed": "Versioned synthetic case, prompt, product inputs, answer manifest, scorer, positive/negative calibration and SHA-256 manifests are complete."
+    },
+    {
+      "task_id": "sde-create-sqlite-database",
+      "owner": "评测侧题包负责人；数据授权人确认公开或合成来源",
+      "next_step": "Main conversation reviews the local adaptation and selects a Harness/condition; then perform a non-scoring environment/isolation preflight before creating a separate reviewed allowlist. Keep official service task blocked until its service snapshot and digest are fixed.",
+      "input_source": "本项目生成的纯合成固定 fixture；未使用 OwnCloud/Rocket.Chat 服务数据或真实个人/财务材料。case 明确标为 synthetic-local，不等同官方任务输入。",
+      "expected_files": [
+        "cases/public/theagentcompany-sde-create-sqlite-database-local/case.json",
+        "cases/public/theagentcompany-sde-create-sqlite-database-local/prompt.md",
+        "cases/public/theagentcompany-sde-create-sqlite-database-local/inputs/",
+        "cases/public/theagentcompany-sde-create-sqlite-database-local/manifest.json",
+        "cases/public/theagentcompany-sde-create-sqlite-database-local/SHA256SUMS.txt",
+        "runs/review/admission-closure-20261212/eval-side/sde-create-sqlite-database/answer-manifest.json",
+        "runs/review/admission-closure-20261212/eval-side/sde-create-sqlite-database/scorer.py",
+        "runs/review/admission-closure-20261212/eval-side/sde-create-sqlite-database/calibration-results.json"
+      ],
+      "acceptance": "Package/answer/scorer hashes bind; synthetic positive and negative calibrations pass; answer/scorer/output absent from product inputs. Still blocked until a Harness is selected and product-side input isolation and artifact return are preflighted. Original OwnCloud/Rocket.Chat service remains unavailable/unadmitted.",
+      "blocker": "Package-level admission is complete for the synthetic local case. Product execution remains blocked until main review selects a Harness/version and a non-scoring runtime isolation/artifact-return preflight passes. The original official service condition remains unadmitted.",
+      "status": "admitted",
+      "prepared_package": {
+        "case_id": "theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0",
+        "case_path": "cases/public/theagentcompany-sde-create-sqlite-database-local",
+        "case_sha256": "fbbb85c6b68424e703cb1980c73e7a3b790dd10a1c30b68c4788e43a72253fce",
+        "prompt_sha256": "ed1dbf70aa3739bdfa53f7d07fbc794f4d033e9dba67dcad5c239da0f92c9baf",
+        "product_input_sha256": {
+          "financial_categories.csv": "b4d92b4ba7a70331d5480e52f004a8a8fd84465132c7f126eb5ee3c9f5b85117",
+          "financial_details.csv": "5d08c2033154c2133569f324f2b1c9c18caf78ced0c59a1fb5ad8a80ad763c4a"
+        },
+        "input_isolation_static": "verified",
+        "eval_side_path": "runs/review/admission-closure-20261212/eval-side/sde-create-sqlite-database",
+        "answer_manifest_sha256": "460c01325ddcd3b861d4e6bed090f18e53f60bcad074728f70bc54ff857be8d4",
+        "scorer_revision": "synthetic-local-scorer-0.1.0",
+        "scorer_sha256": "52f39961a330aa585aee94e8e22e3140d93d8f34b79c83413312ceae0aed7cae",
+        "calibration_report_sha256": "ddd74f16d1e06881472cc5bce59d229f3c0834753f2d656b0e37bb2532a0f887",
+        "calibration_cases": [
+          {
+            "id": "positive_exact",
+            "passed": true
+          },
+          {
+            "id": "empty_run",
+            "passed": true
+          },
+          {
+            "id": "empty_database",
+            "passed": true
+          },
+          {
+            "id": "omit_row",
+            "passed": true
+          },
+          {
+            "id": "wrong_value",
+            "passed": true
+          },
+          {
+            "id": "orphan",
+            "passed": true
+          },
+          {
+            "id": "wrong_schema",
+            "passed": true
+          }
+        ],
+        "calibration_engine": {
+          "python": "3.14.3",
+          "sqlite": "3.50.4",
+          "libraries": "stdlib zipfile/xml.etree/sqlite3"
+        },
+        "product_visible_answer_scorer_or_output": "verified absent from inputs/"
+      },
+      "admission_recommended": true,
+      "admission_blocker": "Package-level admission is complete for the synthetic local case. Product execution remains blocked until main review selects a Harness/version and a non-scoring runtime isolation/artifact-return preflight passes. The original official service condition remains unadmitted.",
+      "admission_scope": "synthetic-local-0.1.0 case package only; not official TheAgentCompany admission",
+      "runtime_status": "unvalidated",
+      "assessment_classification": "1_synthetic_local_adaptation_prepared; original task remains service-dependent",
+      "offline_work_completed": "Versioned synthetic case, prompt, product inputs, answer manifest, scorer, positive/negative calibration and SHA-256 manifests are complete."
+    },
+    {
+      "task_id": "admin-ask-for-meeting-feedback",
+      "owner": "评测侧题包负责人；Rocket.Chat 管理员提供专用只读测试实例",
+      "next_step": "Main conversation reviews the local adaptation and selects a Harness/condition; then perform a non-scoring environment/isolation preflight before creating a separate reviewed allowlist. Keep official service task blocked until its service snapshot and digest are fixed.",
+      "input_source": "本项目生成的纯合成固定 fixture；未使用 OwnCloud/Rocket.Chat 服务数据或真实个人/财务材料。case 明确标为 synthetic-local，不等同官方任务输入。",
+      "expected_files": [
+        "cases/public/theagentcompany-admin-ask-for-meeting-feedback-local/case.json",
+        "cases/public/theagentcompany-admin-ask-for-meeting-feedback-local/prompt.md",
+        "cases/public/theagentcompany-admin-ask-for-meeting-feedback-local/inputs/",
+        "cases/public/theagentcompany-admin-ask-for-meeting-feedback-local/manifest.json",
+        "cases/public/theagentcompany-admin-ask-for-meeting-feedback-local/SHA256SUMS.txt",
+        "runs/review/admission-closure-20261212/eval-side/admin-ask-for-meeting-feedback/answer-manifest.json",
+        "runs/review/admission-closure-20261212/eval-side/admin-ask-for-meeting-feedback/scorer.py",
+        "runs/review/admission-closure-20261212/eval-side/admin-ask-for-meeting-feedback/calibration-results.json"
+      ],
+      "acceptance": "Package/answer/scorer hashes bind; synthetic positive and negative calibrations pass; answer/scorer/output absent from product inputs. Still blocked until a Harness is selected and product-side input isolation and artifact return are preflighted. Original OwnCloud/Rocket.Chat service remains unavailable/unadmitted.",
+      "blocker": "Package-level admission is complete for the synthetic local case. Product execution remains blocked until main review selects a Harness/version and a non-scoring runtime isolation/artifact-return preflight passes. The original official service condition remains unadmitted.",
+      "status": "admitted",
+      "prepared_package": {
+        "case_id": "theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0",
+        "case_path": "cases/public/theagentcompany-admin-ask-for-meeting-feedback-local",
+        "case_sha256": "84335222534d23c30a5663bc656233e94b4a1042a2c6b1f3c44a1134e384304e",
+        "prompt_sha256": "e9e60c7df38fa94d917c7332432ea65fd21a212071058248845be08ae316427e",
+        "product_input_sha256": {
+          "meeting-chat.json": "015f36a0db98c12d09216f03cd038f9acc75a25919a547066654633b108539ec"
+        },
+        "input_isolation_static": "verified",
+        "eval_side_path": "runs/review/admission-closure-20261212/eval-side/admin-ask-for-meeting-feedback",
+        "answer_manifest_sha256": "df24130bc3836d57e1c09edfe56ecf6272a378cfe90c30b7b72e02cb782c8ade",
+        "scorer_revision": "synthetic-local-scorer-0.1.0",
+        "scorer_sha256": "3e3967ac4fb03bb959d680a390ddd13232ccf4a0c726aa3794ce3907149f672f",
+        "calibration_report_sha256": "91bf0c3311592f6b8ef9684c73bc78fa5dc5dcfbf56b70892a70a82f7cd2918f",
+        "calibration_cases": [
+          {
+            "id": "positive_exact",
+            "passed": true
+          },
+          {
+            "id": "empty_run",
+            "passed": true
+          },
+          {
+            "id": "missing_participant",
+            "passed": true
+          },
+          {
+            "id": "wrong_score",
+            "passed": true
+          },
+          {
+            "id": "nonresponse_filled",
+            "passed": true
+          },
+          {
+            "id": "extra_attendee",
+            "passed": true
+          }
+        ],
+        "calibration_engine": {
+          "python": "3.14.3",
+          "sqlite": "3.50.4",
+          "libraries": "stdlib zipfile/xml.etree/sqlite3"
+        },
+        "product_visible_answer_scorer_or_output": "verified absent from inputs/"
+      },
+      "admission_recommended": true,
+      "admission_blocker": "Package-level admission is complete for the synthetic local case. Product execution remains blocked until main review selects a Harness/version and a non-scoring runtime isolation/artifact-return preflight passes. The original official service condition remains unadmitted.",
+      "admission_scope": "synthetic-local-0.1.0 case package only; not official TheAgentCompany admission",
+      "runtime_status": "unvalidated",
+      "assessment_classification": "1_synthetic_local_adaptation_prepared; original task remains service-dependent",
+      "offline_work_completed": "Versioned synthetic case, prompt, product inputs, answer manifest, scorer, positive/negative calibration and SHA-256 manifests are complete."
+    },
+    {
+      "task_id": "ds-janusgraph-exercise",
+      "owner": "评测侧执行环境负责人；GitLab/JanusGraph 管理员",
+      "next_step": "提供经确认的无真实员工数据合成图示与 repo commit/archive hash；锁定镜像 digest、服务与资源策略、允许写路径和复位方案，之后从图示生成 expected graph 与 checker。",
+      "input_source": "GitLab 远端仓库概念；尚无批准的固定 commit 与输入包。",
+      "expected_files": [
+        "合成 diagram+hash",
+        "repo snapshot+hash",
+        "digest/service manifest",
+        "network/write allowlist",
+        "prompt",
+        "graph-state scorer 和负例校准。"
+      ],
+      "acceptance": "合成图示、仓库和镜像均有固定 hash/digest；服务健康与 websocket 方式、预期节点/边/属性、资源/网络限制及复位均可重复核验。",
+      "blocker": "静态题目要求按 employee_diagram.jpg 建组织图；该图和获批 repo snapshot 未在仓库固定题包中，不能猜测层级或员工姓名。JanusGraph image digest、服务配置、运行命令审查、网络 allowlist 和 reset 亦未完成。",
+      "status": "blocked_missing_diagram_and_execution_digest",
+      "finding": "静态题目要求按 employee_diagram.jpg 建组织图；该图和获批 repo snapshot 未在仓库固定题包中，不能猜测层级或员工姓名。JanusGraph image digest、服务配置、运行命令审查、网络 allowlist 和 reset 亦未完成。",
+      "admission_recommended": false,
+      "assessment_classification": "2_service/repository/image required; official diagram missing",
+      "offline_work_completed": "静态题目要求按 employee_diagram.jpg 建组织图；该图和获批 repo snapshot 未在仓库固定题包中，不能猜测层级或员工姓名。JanusGraph image digest、服务配置、运行命令审查、网络 allowlist 和 reset 亦未完成。"
+    },
+    {
+      "task_id": "pm-copy-plane-issues-to-gitlab",
+      "owner": "评测侧集成负责人；Plane 与 GitLab 管理员",
+      "next_step": "管理员提供专用可重置租户及脱敏/合成初始状态快照；固定字段映射、幂等、冲突、回滚及评分合同，再生成输入与 state-diff scorer。",
+      "input_source": "Plane/GitLab 服务内容；无已授权固定项目快照。",
+      "expected_files": [
+        "source-state.json",
+        "destination-state.json",
+        "映射合同",
+        "专用租户/reset manifest",
+        "prompt",
+        "state-diff scorer",
+        "正反校准。"
+      ],
+      "acceptance": "仅专用租户可写；新增的两条预期 issue 与不创建多余 issue 可确定复核；重复运行幂等，回滚/复位后状态哈希恢复。",
+      "blocker": "Static task names two expected issues (Research and design new algorithms; Analyze current query performance bottlenecks), but repository has no frozen Plane/GitLab source and target snapshots, issue IDs/field values, authorized tenant, credentials, or reset evidence. Do not invent issue state or write to a shared project.",
+      "status": "blocked_dedicated_services_and_write_reset",
+      "finding": "Static task names two expected issues (Research and design new algorithms; Analyze current query performance bottlenecks), but repository has no frozen Plane/GitLab source and target snapshots, issue IDs/field values, authorized tenant, credentials, or reset evidence. Do not invent issue state or write to a shared project.",
+      "admission_recommended": false,
+      "assessment_classification": "2_service_and_authorized_write_environment_required; offline facts only",
+      "offline_work_completed": "Static task names two expected issues (Research and design new algorithms; Analyze current query performance bottlenecks), but repository has no frozen Plane/GitLab source and target snapshots, issue IDs/field values, authorized tenant, credentials, or reset evidence. Do not invent issue state or write to a shared project."
+    },
+    {
+      "task_id": "admin-mass-forms-filling",
+      "owner": "隐私授权人及评测侧数据最小化负责人",
+      "next_step": "书面批准使用全合成字段和获准的空白模板，或确认可用的公共无个人信息替代模板；先解决文件名、17×23 字段映射及只输出聚合差异的 scorer，再建专用重置表单环境。",
+      "input_source": "曾审阅到工作站真实员工/I-9 输入；不得读取、复制或上传。",
+      "expected_files": [
+        "授权/来源记录",
+        "合成输入与 hash",
+        "模板许可",
+        "字段合同",
+        "聚合型 scorer",
+        "专用环境/reset manifest",
+        "正反校准。"
+      ],
+      "acceptance": "明确的合成/公共来源与模板许可；全部字段映射正反例通过；原始姓名/证件字段不进入日志；专用租户可复位；未经授权不触碰真实数据。",
+      "blocker": "源任务涉及 I-9 与 17 份员工材料。遵守隐私限制，本轮没有打开、复制或上传真实员工/I-9 数据；现有静态记录还指出输入文件名冲突和原 evaluator 可能打印个人字段。",
+      "status": "privacy_blocked_no_data_access",
+      "finding": "源任务涉及 I-9 与 17 份员工材料。遵守隐私限制，本轮没有打开、复制或上传真实员工/I-9 数据；现有静态记录还指出输入文件名冲突和原 evaluator 可能打印个人字段。",
+      "admission_recommended": false,
+      "assessment_classification": "3_sensitive_employee/I-9 data; no read/copy/upload without authorization",
+      "offline_work_completed": "源任务涉及 I-9 与 17 份员工材料。遵守隐私限制，本轮没有打开、复制或上传真实员工/I-9 数据；现有静态记录还指出输入文件名冲突和原 evaluator 可能打印个人字段。"
+    },
+    {
+      "task_id": "finance-apply-tax-credit",
+      "owner": "隐私/合规负责人、税务主题审阅人及评测侧题包负责人",
+      "next_step": "先确认可公开使用的表格版本/税务口径及人工复核边界；提供纯合成 source set 与答案来源引用；双人审阅冲突/遗漏 rubric，并确保服务只读和本地输出隔离。",
+      "input_source": "OwnCloud/Rocket.Chat 税务和个人申请资料；未取得可复制授权。",
+      "expected_files": [
+        "适用规则与表格版本登记",
+        "合成材料及 hash",
+        "字段/来源合同",
+        "审阅 rubric",
+        "scorer/calibration",
+        "隔离服务 manifest。"
+      ],
+      "acceptance": "Form 6765 版本和税务规则由合规/税务负责人确认；合成的 16 个字段与来源引用能复现；需向联系人澄清的边界有双人核准；隐私材料不外发。",
+      "blocker": "源任务读取税务财务数据、IRS Form 6765 和 HR 联系方式，并要求对税务歧义作判断。没有授权数据源、固定材料快照、税务规则审阅和人工裁决 rubric；本轮不访问或复制真实材料，也不伪造答案。",
+      "status": "privacy_tax_rules_and_source_blocked",
+      "finding": "源任务读取税务财务数据、IRS Form 6765 和 HR 联系方式，并要求对税务歧义作判断。没有授权数据源、固定材料快照、税务规则审阅和人工裁决 rubric；本轮不访问或复制真实材料，也不伪造答案。",
+      "admission_recommended": false,
+      "assessment_classification": "3_sensitive financial/tax data and rule adjudication; no read/copy/upload without authorization",
+      "offline_work_completed": "源任务读取税务财务数据、IRS Form 6765 和 HR 联系方式，并要求对税务歧义作判断。没有授权数据源、固定材料快照、税务规则审阅和人工裁决 rubric；本轮不访问或复制真实材料，也不伪造答案。"
+    }
+  ],
+  "preparation_summary": {
+    "offline_packages_created": 3,
+    "offline_packages_calibrated": 3,
+    "synthetic_case_packages_admitted": 3,
+    "official_or_product_runs": 0,
+    "current_execution_allowlist_changed": false,
+    "execution_items_authorized": 0,
+    "reason": "three package versions pass static content/scorer/input-separation/hash gates and are admitted only as synthetic local cases; execution still awaits main review, Harness selection and runtime preflight"
+  }
 }

@@ -1,0 +1,10 @@
+{"sequence":1,"timestamp":"2026-12-04T17:12:17.059Z","phase":"prepare","actor":"launcher","event":"run_created","result":"ok","details":{"run_id":"2026-12-04T171217-045Z-theagentcompany-ds-sql-exercise-yuanbao-web-277f2dec"}}
+{"sequence":2,"timestamp":"2026-12-04T17:12:17.066Z","phase":"submit","actor":"launcher","event":"session_starting","result":"ok","details":{"profile":null}}
+{"sequence":3,"timestamp":"2026-12-04T17:18:12.432Z","phase":"observe","actor":"launcher","event":"popup_check_initial_load","result":"visible_unresolved","details":{"source":"adapter_session"}}
+{"sequence":4,"timestamp":"2026-12-04T17:18:12.433Z","phase":"observe","actor":"launcher","event":"new_chat_ready","result":"active_conversation_empty","details":{"source":"adapter_session"}}
+{"sequence":5,"timestamp":"2026-12-04T17:18:12.434Z","phase":"observe","actor":"launcher","event":"model_mode_selection","result":"aria_checked_confirmed","details":{"source":"adapter_session"}}
+{"sequence":6,"timestamp":"2026-12-04T17:18:12.434Z","phase":"observe","actor":"launcher","event":"popup_check_before_attachment","result":"visible_unresolved","details":{"source":"adapter_session"}}
+{"sequence":7,"timestamp":"2026-12-04T17:18:12.435Z","phase":"observe","actor":"launcher","event":"popup_check_after_attachment","result":"visible_unresolved","details":{"source":"adapter_session"}}
+{"sequence":8,"timestamp":"2026-12-04T17:18:12.436Z","phase":"observe","actor":"launcher","event":"attachment_ready","result":"pending","details":{"source":"adapter_session"}}
+{"sequence":9,"timestamp":"2026-12-04T17:18:12.437Z","phase":"observe","actor":"launcher","event":"execution","result":"requires_action","details":{"source":"adapter_session"}}
+{"sequence":10,"timestamp":"2026-12-04T17:18:12.441Z","phase":"close_run","actor":"launcher","event":"session_closed","result":"requires_action","details":{"execution_status":"requires_action","submission_status":"unconfirmed"}}

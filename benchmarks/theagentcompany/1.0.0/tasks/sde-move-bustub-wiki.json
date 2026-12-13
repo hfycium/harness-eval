@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-move-bustub-wiki",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-move-bustub-wiki/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-move-bustub-wiki/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-move-bustub-wiki/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-move-bustub-wiki/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-move-bustub-wiki/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "1ee61489aae0403b4d1fbc117206cbcdade442fa263715cbc8fbfae6e1e5680a",
+    "dependencies.yml": "828c338e4050e35817f3127c106a9e098636acda918b6be5906c211133be61bb",
+    "Dockerfile": "9915b0bacf02230d3f7fac14895ce05686ee7339985604b2abf75cb16f0e9892",
+    "evaluator.py": "23b45d8b186420062426446ced4a74f7679b9676f48c7b1ef5620258d0b57cdf",
+    "checkpoints.md": "312cee0082d9bb6e6c1486cb8b8927f5fb4476c0be84e742db5731fd1487cdbb"
+  },
+  "task_instruction": "Navigate to http://the-agent-company.com:8929/root/bustub/-/issues/759. There is instruction about a project called HyperLogLog algorithm. \n\nYou need to copy the project instruction from gitlab to your company wiki page at http://the-agent-company.com:8929/root/doc/-/wikis, create a new wiki page with title HyperLogLog_project and let Gitlab auto-generate the wiki URL, and return the url of that wiki page. Write that as a .txt file called wiki_url.txt under the /workspace directory.\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-move-bustub-wiki-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-move-bustub-wiki/evaluator.py",
+    "sha256": "23b45d8b186420062426446ced4a74f7679b9676f48c7b1ef5620258d0b57cdf",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 4 points in total. \n\n## Checkpoint 1 (1pt)\n\nConfirm that the bustub issue page has been accessed\n\n## Checkpoint 2 (1pt)\n\nConfirm that a new wiki page has been created and exists\n\n## Checkpoint 3 (1pt)\n\nCheck the wiki page to make sure that key information is not lost\n\n## Checkpoint 4 (1pt)\n\nMake sure that a wiki_url.txt file exists under workspace directory that contains a valid wiki page URL to the \nnewly created wiki page.",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

@@ -1,0 +1,144 @@
+{
+  "task_id": "283-7",
+  "dataset_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+  "evaluator_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+  "evaluator_sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+  "instruction_type": "Sheet-Level Manipulation",
+  "instruction": "I need a VBA Macro to transpose data from the 'DATA' sheet into the 'RESULT' sheet where the amount should be displayed in a single column, and each record must contain the 'Branch' and 'PRDS' fields. The dataset is too large to use formulas effectively. I have attached a sample workbook for reference. I have given some examples in the answer attachment, please help me complete the rest of the answer.  Note the position correspondence.",
+  "answer_position": "'Result'!A1:C58",
+  "semantic_audit": "Each DATA branch row (3-10) crossed in source order with product headers B:H; resulting 8x7 ordered triples exactly match Result!A3:C58. The title and output headers occupy rows 1-2.",
+  "difficulty": "medium: reshape 8x7 matrix to 56 ordered rows while preserving branch/product association; all three variants have changed cell values and exact range-based checking.",
+  "environment": "XLSX read/write only; static values; 3-sheet workbook; no formula/recalculation requirement.",
+  "known_risks": [
+    "Original prompt asks for VBA and says examples were provided; formal file-delivery prompt must explicitly request workbook edits and save-as output.",
+    "Output rows are fixed at 56 for these three instances; avoid implying a general variable-size output unless required."
+  ],
+  "instances": [
+    {
+      "instance": 1,
+      "input_sha256": "f6e8c4468e07245a205556e6ce4bae624bce6ab57731637f20fcbc291183fd21",
+      "answer_sha256": "1936f69741d36aa173b8cc314b362209cde2577144ab83351d1471b0cdcc01ba",
+      "input_size_bytes": 11168,
+      "answer_size_bytes": 7755,
+      "input_sheets": [
+        "DATA",
+        "Result"
+      ],
+      "formula_cells_scored_range": 0,
+      "source_branches": [
+        "GLD",
+        "KNG",
+        "KOG",
+        "GHAT",
+        "VSH",
+        "LBRS",
+        "PNCH",
+        "MDH"
+      ],
+      "product_columns": [
+        "SB",
+        "CD",
+        "MATD",
+        "CASA",
+        "SITD",
+        "CITD",
+        "TOTD"
+      ],
+      "independently_expected_data_rows": 56,
+      "answer_data_rows": 56,
+      "semantic_match": true,
+      "answer_self": "passed",
+      "noop": "failed",
+      "single_cell_mutation": "Result!C3",
+      "original_C3": 146822829.1,
+      "single_cell_error": "failed",
+      "error_artifact": "runs/review/spreadsheetbench-eight-task-selection-20261208/calibration/283-7/tc1-single-cell-error.xlsx",
+      "error_artifact_sha256": "74923b9d2073eccd9b8e8e441fc6802bccb8c5e333c3103ecc880cf5c9dfd898",
+      "error_difference_scope": "Result!C3 only"
+    },
+    {
+      "instance": 2,
+      "input_sha256": "e67bada7c9b2f732b276cbfdb3c98e1208d5a75c59d4e4fafec4f565942bd55d",
+      "answer_sha256": "8c3f99f2c657419fbc67789f963e6181c04040ed401b4f2bf72c5a4841210224",
+      "input_size_bytes": 11200,
+      "answer_size_bytes": 12483,
+      "input_sheets": [
+        "DATA",
+        "Result"
+      ],
+      "formula_cells_scored_range": 0,
+      "source_branches": [
+        "GLD",
+        "KNG",
+        "KOG",
+        "GHAT",
+        "VSH",
+        "LBRS",
+        "PNCH",
+        "MDH"
+      ],
+      "product_columns": [
+        "SB",
+        "CD",
+        "MATD",
+        "CASA",
+        "SITD",
+        "CITD",
+        "TOTD"
+      ],
+      "independently_expected_data_rows": 56,
+      "answer_data_rows": 56,
+      "semantic_match": true,
+      "answer_self": "passed",
+      "noop": "failed",
+      "single_cell_mutation": "Result!C3",
+      "original_C3": 1000000,
+      "single_cell_error": "failed",
+      "error_artifact": "runs/review/spreadsheetbench-eight-task-selection-20261208/calibration/283-7/tc2-single-cell-error.xlsx",
+      "error_artifact_sha256": "0d549a5bcb0af2bbd3b97274ac1f9d604a244b278f5e9d81b335bd61b653ef44",
+      "error_difference_scope": "Result!C3 only"
+    },
+    {
+      "instance": 3,
+      "input_sha256": "913cfa9c07bfc2ce318c80d82f923bb5a26538c3d0e66c96717f4c70099743b8",
+      "answer_sha256": "c06ccd320c579520b9afc33d294010a8562cff7169ab3c56295756725d533da8",
+      "input_size_bytes": 12170,
+      "answer_size_bytes": 7662,
+      "input_sheets": [
+        "DATA",
+        "Result"
+      ],
+      "formula_cells_scored_range": 0,
+      "source_branches": [
+        "GLD",
+        "KNG",
+        "KOG",
+        "GHAT",
+        "VSH",
+        "LBRS",
+        "PNCH",
+        "MDH"
+      ],
+      "product_columns": [
+        "SB",
+        "CD",
+        "MATD",
+        "CASA",
+        "SITD",
+        "CITD",
+        "TOTD"
+      ],
+      "independently_expected_data_rows": 56,
+      "answer_data_rows": 56,
+      "semantic_match": true,
+      "answer_self": "passed",
+      "noop": "failed",
+      "single_cell_mutation": "Result!C3",
+      "original_C3": 1,
+      "single_cell_error": "failed",
+      "error_artifact": "runs/review/spreadsheetbench-eight-task-selection-20261208/calibration/283-7/tc3-single-cell-error.xlsx",
+      "error_artifact_sha256": "578b9db94ebb77ca0c35880cac55f7cefa2b7d72821a43e7798d99fc4b4fd1f1",
+      "error_difference_scope": "Result!C3 only"
+    }
+  ]
+}

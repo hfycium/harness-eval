@@ -1,0 +1,14 @@
+{
+  "event": "spreadsheetbench_scoring_finished",
+  "run_id": "2026-12-06T074620-756Z-spreadsheetbench-493-18-tc1-doubao-work-0ffc6bb9",
+  "output_dir": "runs/review/doubao-work-spreadsheetbench-2026-12-06/493-18-tc1-official-score",
+  "artifact": "outputs/493-18_1_output.xlsx",
+  "status": "finished",
+  "exit_code": 0,
+  "verification_result": {
+    "run_id": "2026-12-06T074620-756Z-spreadsheetbench-493-18-tc1-doubao-work-0ffc6bb9",
+    "archive_status": "passed",
+    "score_status": "passed",
+    "output_dir": "F:\\��ѧ\\������\\Harness����-����\\runs\\review\\doubao-work-spreadsheetbench-2026-12-06\\493-18-tc1-official-score"
+  }
+}

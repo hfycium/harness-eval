@@ -1,0 +1,16 @@
+{
+  "record_version": "0.1",
+  "checked_at": "2026-12-05T06:17:18.288353+00:00",
+  "run_id": "2026-12-05T061541-555Z-spreadsheetbench-59196-tc3-workbuddy-88e1dbc2",
+  "case_id": "spreadsheetbench-59196-tc3",
+  "archive_status": "blocked",
+  "task_correctness": "unknown",
+  "checks": [
+    "blocked:ValueError:execution_not_completed"
+  ],
+  "artifacts": [],
+  "scope": "archive_integrity_only",
+  "trace_sha256": "f81d89a8f9c8d18340f37dec13834bda55b45eb900dfaf327be8f5bf54ef1c09",
+  "run_sha256": "732eef7dd84e760ec70cb9528662c47ecd0f47025877ece2d9e514c16ece29d0",
+  "case_sha256": "e42671e621a00863e997028c3766811a7c63b6c13ba693f21c0965954cd6e02e"
+}

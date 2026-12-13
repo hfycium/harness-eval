@@ -1,0 +1,28 @@
+{
+  "record_version": "0.2",
+  "scored_at": "2026-12-05T18:47:03.525192+00:00",
+  "case_id": "dsh-score-calibration-equivalent-number",
+  "dataset_task_id": "calibration-only",
+  "test_case_index": null,
+  "harness_id": null,
+  "run_id": null,
+  "scope": "single_test_case_smoke",
+  "status": "passed",
+  "reason": "official_single_case_comparison",
+  "benchmark_score": null,
+  "score_explanation": "One of three official test cases was compared; benchmark soft/hard scores are not computed.",
+  "evaluator": {
+    "revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+    "path": "F:\\大学\\大三上\\Harness评测-交付\\public\\spreadsheetbench\\evaluation\\evaluation.py",
+    "sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8"
+  },
+  "answer": {
+    "path": "F:\\大学\\大三上\\Harness评测-交付\\eval-private\\dsh-spreadsheetbench-admission-2026-12-06\\equivalent-answer.xlsx",
+    "sha256": "9778028cfc9079399a79d1dc2fa28fc2ebc5a171061b32f1f386124323e3bd54"
+  },
+  "output": {
+    "path": "F:\\大学\\大三上\\Harness评测-交付\\eval-private\\dsh-spreadsheetbench-admission-2026-12-06\\equivalent-output.xlsx",
+    "sha256": "bfa3757e45586b2ad1443c21ada92baeaa21b5a6cf69eabe0f8b1d80a295d30d"
+  },
+  "detail": ""
+}

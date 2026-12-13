@@ -6,12 +6,12 @@
 
 ```powershell
 Set-Location '.\automation开发\tools\yuanbao-playwright-probe'
-npm.cmd install --ignore-scripts
+npm.cmd ci --ignore-scripts
 $env:YUANBAO_PROBE_PROFILE = 'F:\test\yuanbao-playwright\profile'
 npm.cmd run open
 ```
 
-需要 Node.js、npm 网络连接和 Microsoft Edge；Playwright 固定为 1.56.1，使用系统 Edge，记录实际 Edge 版本。首次登录后查看是否能进入与原评测一致的专家模式。结束时回到终端输入 `q`。配置目录含登录状态，保留在交付仓库外，勿共享。
+需要 Node.js、npm 网络连接和 Microsoft Edge；Playwright 固定为 1.56.1，使用系统 Edge，记录实际 Edge 版本。首次登录后查看是否能进入与原评测一致的专家模式。结束时回到终端输入 `q`。配置目录含登录状态，保留在交付仓库外，勿共享。新工作区安装、profile 和故障定位见[元宝 Playwright 新环境初始化](../../../docs/元宝Playwright新环境初始化.md)。
 
 无敏感文本文件烟测已观察到文件选择和 TXT 下载；任务完成状态及跨次稳定性仍待验证。人工操作应标记为人工。
 

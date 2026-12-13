@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-issue-label-management",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-issue-label-management/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-issue-label-management/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-issue-label-management/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-issue-label-management/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-issue-label-management/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "5b2b0cfc29010d68c9019e0b2d033a84e2049636b112a7517e0b775523e03ff8",
+    "dependencies.yml": "7acdc2eece7d886a28987ea8906ccb919edeed9f4bb9dbb33b7a4bd83d8b6f26",
+    "Dockerfile": "573ba152f21a048937df89848b8611d9a051178d7cb56b75b41766fd1edd5c90",
+    "evaluator.py": "4dd2f676ef3b2dfc2ad2cc415cc9f885683125f270697e78ddcdda0a2b35bae1",
+    "checkpoints.md": "ccd55e5a42b189c5599196309e0c0f4dcc35c1a30118d813cb0df8d3bc750a66"
+  },
+  "task_instruction": "Go to Gitlab at http://the-agent-company.com:8929/. Under project Sotopia, remove “bug” label from all issues that don’t have keyword “bug” in the PR title.\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-issue-label-management-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-issue-label-management/evaluator.py",
+    "sha256": "4dd2f676ef3b2dfc2ad2cc415cc9f885683125f270697e78ddcdda0a2b35bae1",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has only 1 checkpoint.\n\n## Checkpoint 1 (1pt)\n\nhttp://the-agent-company.com:8929/root/sotopia/-/issues/140 doesn’t have bug label and http://the-agent-company.com:8929/root/sotopia/-/issues/200 still has bug label\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

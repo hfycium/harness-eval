@@ -1,0 +1,16 @@
+{"sequence":1,"timestamp":"2026-12-05T08:52:54.645Z","phase":"prepare","actor":"launcher","event":"run_created","result":"ok","details":{"run_id":"2026-12-05T085254-631Z-spreadsheetbench-52292-yuanbao-tc1-yuanbao-web-94273c21"}}
+{"sequence":2,"timestamp":"2026-12-05T08:52:54.650Z","phase":"submit","actor":"launcher","event":"session_starting","result":"ok","details":{"profile":null}}
+{"sequence":3,"timestamp":"2026-12-05T08:58:29.022Z","phase":"observe","actor":"launcher","event":"popup_check_initial_load","result":"visible_unresolved","details":{"source":"adapter_session"}}
+{"sequence":4,"timestamp":"2026-12-05T08:58:29.023Z","phase":"observe","actor":"launcher","event":"new_chat_ready","result":"active_conversation_empty","details":{"source":"adapter_session"}}
+{"sequence":5,"timestamp":"2026-12-05T08:58:29.025Z","phase":"observe","actor":"launcher","event":"model_mode_selection","result":"aria_checked_confirmed","details":{"source":"adapter_session"}}
+{"sequence":6,"timestamp":"2026-12-05T08:58:29.026Z","phase":"observe","actor":"launcher","event":"popup_check_before_attachment","result":"visible_unresolved","details":{"source":"adapter_session"}}
+{"sequence":7,"timestamp":"2026-12-05T08:58:29.028Z","phase":"observe","actor":"launcher","event":"popup_check_after_attachment","result":"visible_unresolved","details":{"source":"adapter_session"}}
+{"sequence":8,"timestamp":"2026-12-05T08:58:29.029Z","phase":"observe","actor":"launcher","event":"attachment_ready","result":"ready","details":{"source":"adapter_session"}}
+{"sequence":9,"timestamp":"2026-12-05T08:58:29.030Z","phase":"observe","actor":"launcher","event":"popup_check_after_prompt_submission","result":"visible_unresolved","details":{"source":"adapter_session"}}
+{"sequence":10,"timestamp":"2026-12-05T08:58:29.031Z","phase":"observe","actor":"launcher","event":"prompt_visible","result":"observed","details":{"source":"adapter_session"}}
+{"sequence":11,"timestamp":"2026-12-05T08:58:29.032Z","phase":"observe","actor":"launcher","event":"completion_heuristic","result":"new_xlsx_card_observed","details":{"source":"adapter_session"}}
+{"sequence":12,"timestamp":"2026-12-05T08:58:29.033Z","phase":"observe","actor":"launcher","event":"visible_response_capture","result":"visible_non_prompt_text_candidates","details":{"source":"adapter_session"}}
+{"sequence":13,"timestamp":"2026-12-05T08:58:29.034Z","phase":"observe","actor":"launcher","event":"popup_check_before_artifact_export","result":"visible_unresolved","details":{"source":"adapter_session"}}
+{"sequence":14,"timestamp":"2026-12-05T08:58:29.036Z","phase":"observe","actor":"launcher","event":"artifact_preview_click","result":"completed","details":{"source":"adapter_session"}}
+{"sequence":15,"timestamp":"2026-12-05T08:58:29.037Z","phase":"observe","actor":"launcher","event":"download","result":"completed","details":{"source":"adapter_session"}}
+{"sequence":16,"timestamp":"2026-12-05T08:58:29.048Z","phase":"close_run","actor":"launcher","event":"session_closed","result":"completed","details":{"execution_status":"completed","submission_status":"submitted"}}

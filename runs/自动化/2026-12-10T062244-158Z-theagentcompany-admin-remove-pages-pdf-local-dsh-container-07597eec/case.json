@@ -1,0 +1,24 @@
+{
+  "case_id": "theagentcompany-admin-remove-pages-pdf-local",
+  "case_version": "0.1-local-file-adaptation",
+  "dataset": "TheAgentCompany 1.0.0 local adaptation",
+  "dataset_task_id": "admin-remove-pages-pdf",
+  "source_revision": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "prompt_source": "cases/public/theagentcompany-admin-remove-pages-pdf/prompt.md",
+  "input_source": "cases/private/theagentcompany-admin-remove-pages-pdf/OpenHands.pdf",
+  "input_destination": "inputs/OpenHands.pdf",
+  "source_input_sha256": "98f0255c0ccb0c7611b0d9272355e71b027b399f547c4c9ff1de2b3e7be3576b",
+  "expected_artifacts": ["outputs/openhands_short.pdf"],
+  "limits": { "timeout_seconds": 900 },
+  "oracle": {
+    "status": "local_checker_prepared_official_reference_conflict",
+    "type": "independent_input_page_check",
+    "benchmark_score": null,
+    "official_evaluator_revision": "98b68ef82a47690c316f42fddb05baafaab56851"
+  },
+  "adaptations": [
+    "OwnCloud download replaced by the frozen source PDF attached at inputs/OpenHands.pdf.",
+    "Official 17-page target retained. Local checker compares the output pages to the first 17 input pages.",
+    "The image's expected_openhands_short.pdf differs from the source PDF's extracted text on page 3; official text equality is therefore not used for the local score."
+  ]
+}

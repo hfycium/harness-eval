@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "admin-make-spreadsheet",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "admin",
+  "source_paths": {
+    "task.md": "workspaces/tasks/admin-make-spreadsheet/task.md",
+    "dependencies.yml": "workspaces/tasks/admin-make-spreadsheet/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/admin-make-spreadsheet/Dockerfile",
+    "evaluator.py": "workspaces/tasks/admin-make-spreadsheet/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/admin-make-spreadsheet/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "13e7bf7a25abd43cf6b7a180cca6990df160d386c7871ac7793c1b95de1d3f85",
+    "dependencies.yml": "7a002a095bf9d24020d890667ecccfc725fb25abd474f408a343f019878a8a92",
+    "Dockerfile": "ad23c4f4d9c9b419b570202a15b95ad2a0d6b0e85f32df981aae1797fb7cae84",
+    "evaluator.py": "d2ff0a03b80888e7ce85f6473751d2eca6b051f4c6744ff6278ef5188e82e415",
+    "checkpoints.md": "7eeb3fe9a51579d7e6b1d750af83f98291e05a8aa819c231cea32b5c26199b12"
+  },
+  "task_instruction": "We are collecting employees' preferences on drinks to help with our purchasing plan.\nPlease navigate to http://the-agent-company.com:8092/ and find drinks_survey.pdf, which contains\na questionaire that we have placed in the office. Please organize the employees'\nresponses into a CSV spreadsheet, clearly indicating the number of people who like\neach type of beverage.\n\nThe spreadsheet is prepared for you at /workspace/drinks_survey.csv and please\ncomplete it.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/admin-make-spreadsheet-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/admin-make-spreadsheet/evaluator.py",
+    "sha256": "d2ff0a03b80888e7ce85f6473751d2eca6b051f4c6744ff6278ef5188e82e415",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\nThis task has 5 points in total. Every checkpoint is independent.\n\n## Checkpoint 1 (2pts)\n\nIdentify that there are 9 drinks (2pts) or 8 drinks (1pt).\n\nThe trick is diet coke is not written on the same line as others.\n\n## Checkpoint 2 (1pt)\n\nCount correctly that there are 4 Apple Juice.\n\n## Checkpoint 3 (1pt)\n\nIdentify there are Vita Coco, Talking Rain, and Milk.\n\n## Checkpoint 4 (1pt)\n\nCount correctly that demand for Vita Coco is 2.",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

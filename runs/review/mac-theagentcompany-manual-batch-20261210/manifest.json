@@ -1,0 +1,59 @@
+{
+    "bundle_id":  "theagentcompany-mac-manual-batch-20261210",
+    "scope":  "local-adaptation exploratory runs only",
+    "source_inputs":  [
+                          {
+                              "task_id":  "admin-remove-pages-pdf",
+                              "directory":  "admin-remove-pages-pdf",
+                              "prompt":  {
+                                             "file":  "prompt.md",
+                                             "sha256":  "0eb945441a55f2604a8663b46ac716926b3b2bb4c446b3afae5e0ee62a16a743"
+                                         },
+                              "input":  {
+                                            "file":  "OpenHands.pdf",
+                                            "sha256":  "98f0255c0ccb0c7611b0d9272355e71b027b399f547c4c9ff1de2b3e7be3576b"
+                                        },
+                              "expected_artifact":  "outputs/openhands_short.pdf",
+                              "scoring_note":  "Use the evaluation-side local input-page checker after return; official comparator is excluded because the reference conflicts with the source input."
+                          },
+                          {
+                              "task_id":  "ds-sql-exercise",
+                              "directory":  "ds-sql-exercise",
+                              "prompt":  {
+                                             "file":  "prompt.md",
+                                             "sha256":  "542ed97abf4d0f2381d02912fedabacb9294527de5071e605b95193d1b15a602"
+                                         },
+                              "input":  {
+                                            "file":  "database.db",
+                                            "sha256":  "dd2391a0df10735ed2133037e411c87173592dea57e49e40154e0f5a72f6b3d2"
+                                        },
+                              "expected_artifacts":  [
+                                                         "task1.txt",
+                                                         "task2.txt",
+                                                         "task3.txt"
+                                                     ],
+                              "scoring_note":  "Exploration only. SQL scorer/source alignment is not fully calibrated; do not infer official benchmark score."
+                          },
+                          {
+                              "task_id":  "ds-format-excel-sheets",
+                              "directory":  "ds-format-excel-sheets",
+                              "prompt":  {
+                                             "file":  "prompt.md",
+                                             "sha256":  "56cbf7e12dc07ca54f50e4d3f88104955a5b47e7c5584803a5ed305b7fa011e3"
+                                         },
+                              "input":  {
+                                            "file":  "respondent_counts.xlsx",
+                                            "sha256":  "be71871d79156a2106b085cf29a20e08ee39bf305c82022003f9533d33ffc043"
+                                        },
+                              "expected_artifact":  "outputs/respondent_counts.xlsx",
+                              "scoring_note":  "Evaluation-side local checks only; official benchmark score remains null. Preserve official-behavior and strict-fill checks separately."
+                          }
+                      ],
+    "excluded":  [
+                     "answers",
+                     "scorers",
+                     "reference_outputs",
+                     "credentials",
+                     "historical_runs"
+                 ]
+}

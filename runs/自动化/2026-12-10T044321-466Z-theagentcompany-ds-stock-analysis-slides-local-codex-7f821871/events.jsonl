@@ -1,0 +1,2 @@
+{"sequence":1,"timestamp":"2026-12-10T04:43:21.479Z","phase":"prepare","actor":"launcher","event":"run_created","result":"ok","details":{"run_id":"2026-12-10T044321-466Z-theagentcompany-ds-stock-analysis-slides-local-codex-7f821871"}}
+{"sequence":2,"timestamp":"2026-12-10T04:43:21.480Z","phase":"preflight","actor":"launcher","event":"execution_blocked","result":"not_admitted","details":{"code":"adapter_not_admitted","message":"Codex ChatAnywhere mode is missing supported settings: chatanywhere_api_key.","phase":"preflight"}}

@@ -1,0 +1,8 @@
+{"sequence":1,"timestamp":"2026-12-06T09:24:03.888Z","phase":"prepare","actor":"launcher","event":"run_created","result":"ok","details":{"run_id":"2026-12-06T092403-874Z-spreadsheetbench-493-18-tc3-workbuddy-512d4585"}}
+{"sequence":2,"timestamp":"2026-12-06T09:24:03.890Z","phase":"submit","actor":"launcher","event":"session_starting","result":"ok","details":{"profile":null}}
+{"sequence":3,"timestamp":"2026-12-06T09:27:37.507Z","phase":"observe","actor":"launcher","event":"publish","result":"queued","details":{"source":"runner_queue_adapter"}}
+{"sequence":4,"timestamp":"2026-12-06T09:27:37.512Z","phase":"observe","actor":"launcher","event":"claim","result":"claimed","details":{"source":"runner_queue_adapter"}}
+{"sequence":5,"timestamp":"2026-12-06T09:27:37.516Z","phase":"observe","actor":"launcher","event":"result","result":"submitted","details":{"source":"runner_queue_adapter"}}
+{"sequence":6,"timestamp":"2026-12-06T09:27:37.520Z","phase":"observe","actor":"launcher","event":"client_operation_trace","result":"partial_run_segment","details":{"source":"workbuddy_local_session_jsonl"}}
+{"sequence":7,"timestamp":"2026-12-06T09:27:37.547Z","phase":"artifact_integrity","actor":"launcher","event":"connector_receipt_vs_archive","result":"passed","details":{"evidence_ref":"workbuddy-queue/result-summary.json","checked_artifact_count":1,"reasons":[]}}
+{"sequence":8,"timestamp":"2026-12-06T09:27:37.550Z","phase":"close_run","actor":"launcher","event":"session_closed","result":"completed","details":{"execution_status":"completed","submission_status":"submitted"}}

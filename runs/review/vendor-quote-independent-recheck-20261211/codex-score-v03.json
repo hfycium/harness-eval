@@ -1,0 +1,12 @@
+﻿{
+  "checker_revision": "local-0.3-conditional",
+  "status": "ambiguous",
+  "interpretations": {
+    "minimum_capacity": "passed",
+    "exact_capacity": "failed"
+  },
+  "header_ok": true,
+  "body_shape_ok": true,
+  "output_sha256": "e345bf541014368b20772b4c45e19e990ecfa4c88ed794ce67cd76b8a0a5847d",
+  "official_benchmark_score": null
+}

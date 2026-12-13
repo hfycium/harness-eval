@@ -1,0 +1,172 @@
+﻿{
+    "cases":  [
+                  {
+                      "instance":  "tc1",
+                      "task_id":  "269-43",
+                      "files":  [
+                                    {
+                                        "path":  "269-43/tc1/input.xlsx",
+                                        "sha256":  "3bc2cbc24d1d4593b37c739431d4ab5aca5c4014c58002c4cd013a2759c1ccaa",
+                                        "size_bytes":  9298
+                                    },
+                                    {
+                                        "path":  "269-43/tc1/prompt.md",
+                                        "sha256":  "03546680a12acacfe2215e1246c5b762e72eb22d8385c6445545577e1436868d",
+                                        "size_bytes":  616
+                                    }
+                                ],
+                      "expected_output":  "outputs/269-43_1_output.xlsx"
+                  },
+                  {
+                      "instance":  "tc2",
+                      "task_id":  "269-43",
+                      "files":  [
+                                    {
+                                        "path":  "269-43/tc2/input.xlsx",
+                                        "sha256":  "83b398b48b1c3b6408f83a61242e2fa4215be07a81628a4bdcaf5f56b2acb35d",
+                                        "size_bytes":  9432
+                                    },
+                                    {
+                                        "path":  "269-43/tc2/prompt.md",
+                                        "sha256":  "5b6591824f121c080361648a4da44a451fd4e32b2893479cd797fe75d4b22e55",
+                                        "size_bytes":  616
+                                    }
+                                ],
+                      "expected_output":  "outputs/269-43_2_output.xlsx"
+                  },
+                  {
+                      "instance":  "tc3",
+                      "task_id":  "269-43",
+                      "files":  [
+                                    {
+                                        "path":  "269-43/tc3/input.xlsx",
+                                        "sha256":  "6f87718e9813776acc15ca4f8945037e525393d750b9ed53f913b476c2f8f42f",
+                                        "size_bytes":  9413
+                                    },
+                                    {
+                                        "path":  "269-43/tc3/prompt.md",
+                                        "sha256":  "b6dd9bff8176326dd52361057679556f75c0462b2c16bf04c4a5655b6111a17f",
+                                        "size_bytes":  616
+                                    }
+                                ],
+                      "expected_output":  "outputs/269-43_3_output.xlsx"
+                  },
+                  {
+                      "instance":  "tc1",
+                      "task_id":  "469-9",
+                      "files":  [
+                                    {
+                                        "path":  "469-9/tc1/input.xlsx",
+                                        "sha256":  "764bd54da8654f943663c9cd549edfc47279560c97dc07b17265ae2570d57029",
+                                        "size_bytes":  9391
+                                    },
+                                    {
+                                        "path":  "469-9/tc1/prompt.md",
+                                        "sha256":  "089d3467614b93fe73caf7643479863acaaee4a2ac8e1c6bd7e2d8101b2c1fb3",
+                                        "size_bytes":  877
+                                    }
+                                ],
+                      "expected_output":  "outputs/469-9_1_output.xlsx"
+                  },
+                  {
+                      "instance":  "tc2",
+                      "task_id":  "469-9",
+                      "files":  [
+                                    {
+                                        "path":  "469-9/tc2/input.xlsx",
+                                        "sha256":  "e42c6ad058215899a55e7dd2be3f55ae5b3d951f2636c9d17f7e45e4cdba2462",
+                                        "size_bytes":  9648
+                                    },
+                                    {
+                                        "path":  "469-9/tc2/prompt.md",
+                                        "sha256":  "5d378d1e6a9fec8b1e93c6e4917e9ef1e2873bb9ec8f5bce5bae32e9c67845a2",
+                                        "size_bytes":  877
+                                    }
+                                ],
+                      "expected_output":  "outputs/469-9_2_output.xlsx"
+                  },
+                  {
+                      "instance":  "tc3",
+                      "task_id":  "469-9",
+                      "files":  [
+                                    {
+                                        "path":  "469-9/tc3/input.xlsx",
+                                        "sha256":  "1f8bd3cf1543d8040b14a23540392bc0ebff59eb2cdc90775307c7ac3ecd65af",
+                                        "size_bytes":  9648
+                                    },
+                                    {
+                                        "path":  "469-9/tc3/prompt.md",
+                                        "sha256":  "c4fa95d6d63d90849b8abdf0f23bcc2e1ef07e362cdb2f9db77088933c2e4fbb",
+                                        "size_bytes":  877
+                                    }
+                                ],
+                      "expected_output":  "outputs/469-9_3_output.xlsx"
+                  },
+                  {
+                      "instance":  "tc1",
+                      "task_id":  "565-19",
+                      "files":  [
+                                    {
+                                        "path":  "565-19/tc1/input.xlsx",
+                                        "sha256":  "d51ebbcb66a9ae624a06e4bbe98f464dec3fc9d4063ba932fa40dec184522e8e",
+                                        "size_bytes":  9345
+                                    },
+                                    {
+                                        "path":  "565-19/tc1/prompt.md",
+                                        "sha256":  "ab82d5ce107398406c370a01622272a1ecd95019a83e72f5a3d9302984770a21",
+                                        "size_bytes":  838
+                                    }
+                                ],
+                      "expected_output":  "outputs/565-19_1_output.xlsx"
+                  },
+                  {
+                      "instance":  "tc2",
+                      "task_id":  "565-19",
+                      "files":  [
+                                    {
+                                        "path":  "565-19/tc2/input.xlsx",
+                                        "sha256":  "37a990747da3e8a27de9e770bc0028f54cc3360cd2c1aefff05e2332bc5794f9",
+                                        "size_bytes":  9194
+                                    },
+                                    {
+                                        "path":  "565-19/tc2/prompt.md",
+                                        "sha256":  "6d4059355bba5df2907f03f29cf03819599ad47f307abaff80404230b19929ae",
+                                        "size_bytes":  838
+                                    }
+                                ],
+                      "expected_output":  "outputs/565-19_2_output.xlsx"
+                  },
+                  {
+                      "instance":  "tc3",
+                      "task_id":  "565-19",
+                      "files":  [
+                                    {
+                                        "path":  "565-19/tc3/input.xlsx",
+                                        "sha256":  "8091cd128765ee63072caeb3bca3f432444efc97292ada87e3e3466db1dd2a8c",
+                                        "size_bytes":  9233
+                                    },
+                                    {
+                                        "path":  "565-19/tc3/prompt.md",
+                                        "sha256":  "fdc0161d64fe2651c8f9ddc74451fd3f71a0016ac483e17e633a35d148bdff24",
+                                        "size_bytes":  838
+                                    }
+                                ],
+                      "expected_output":  "outputs/565-19_3_output.xlsx"
+                  }
+              ],
+    "tasks":  [
+                  "269-43",
+                  "469-9",
+                  "565-19"
+              ],
+    "batch_id":  "mac-doubao-candidate-batch-20261210",
+    "source_revision":  "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+    "status":  "non-scoring exploratory candidate runs",
+    "excluded":  [
+                     "answers",
+                     "official evaluator",
+                     "scorers",
+                     "prior outputs",
+                     "credentials"
+                 ]
+}

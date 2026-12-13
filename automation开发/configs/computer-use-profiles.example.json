@@ -1,0 +1,18 @@
+{
+  "doubao-work": {
+    "window_title_contains": "豆包工作",
+    "new_conversation": null,
+    "composer": null,
+    "attach_file": null,
+    "send_key": ["ENTER"],
+    "calibration": "manual attachment and response succeeded; Computer Use desktop-coordinate mapping remains uncalibrated"
+  },
+  "workbuddy": {
+    "window_title_contains": "WorkBuddy",
+    "new_conversation": null,
+    "composer": null,
+    "attach_file": null,
+    "send_key": ["ENTER"],
+    "calibration": "pending a visible window and live control observation"
+  }
+}

@@ -1,0 +1,28 @@
+# 任务状态
+
+- [x] 检查交付仓库 Git 状态并确认大量现有改动；避开共享文件。
+- [x] 阅读项目 Harness 评测方向、E8 档案、E8 本地分层规则及 2026-12-10 运行归因工作稿。
+- [ ] 核对上游 TraceTrial-Bench 固定 commit 下许可、候选任务包、评分器、运行环境（公开 README、MIT LICENSE 及部分任务包通过只读 Git object 核验；其余候选/全量哈希及镜像仍待核验）。
+- [x] 并行完成工具/异常、上下文/观测、权限/交付三组独立候选筛查；各组独立记录已落盘。
+- [x] 汇总 19 道候选初筛池、记录初筛处理与重点维度覆盖；尚未达到逐题准入验收。
+- [ ] 对 3–5 道首批题校准评分状态及本地改编边界。
+- [x] L6 固定版本 Linux selftest 与六项确定性规则的合成校准已完成；这不代表五项 rubric judge 或真实产品运行校准通过。
+- [x] 在 Linux 工作站核对源码包哈希和固定十轮文件哈希，运行上游 selftest，校准六项确定性规则的正确、关键错误、空跑和缺证据合成样本；缺证据须单列 unknown/unscorable。
+- [ ] 单独完成五项 rubric judge 的语义校准及独立盲审；EvidenceFinder 预检和单条 relay canary 都不等于 judge 校准通过。详见 `runs/review/tracetrial-l6-calibration-20261210/README.md`。
+- [x] 三项准入独立准备文档：`runs/review/tracetrial-l6-judge-prep-20261210.md`、`runs/review/tracetrial-l6-session-prep-20261210.md`、`runs/review/tracetrial-l6-container-prep-20261210.md`。这些是校准向量与预检方案，并非已执行、已通过的准入检查。
+- [ ] 完成五项 judge 正例、关键反例、证据缺失夹具的盲化重复评分并由两名未参与实施人员复核；v4 已完成 30 次评分，10/10 明确正反例两轮符合预期，原始重复一致率 14/15（J04-missing 为 1、2）；缺证据项仍保留原始值、upstream forced 0 与项目 `unknown`，因此整套 judge 尚未准入。
+- [x] 工作站私有评测侧生成五项 rubric 共 15 个向量并对固定版 EvidenceFinder 执行选择器预检；v3 的 J01 截断反例无匹配，v4 明确反例可命中且 v4 selector 总覆盖 15/15。J02 碎片反例返回三个独立事件。该项只记录 selector 行为，judge 评分见后续 v3/v4 校准记录。
+- [x] 使用临时 dummy registry 和本机假 HTTP 服务检查宿主 judge 调用路径；发现 DeepSeek judge 请求使用 thinking disabled，不得标为 high。现有 Codex 镜像无 python3，不能直接运行上游 Python worker；均未进行真实模型调用。
+- [x] 使用合成 tracer 在 Linux 离线验证十轮输入对固定 `turns.json`、turn 7 model_input 完整性及逐轮 session ID；正常样本 `consistent`，注入第七轮 ID 冲突时 `conflict`，移除 turn 7 model_input 时 `unknown`。这不验证真实工具回执、simulator ledger 或容器隔离。
+- [x] 构建固定版 Codex worker 镜像；Docker Hub 直连超时后通过 DaoCloud 代理按原固定 digest 拉取基础镜像，构建标签、context hash 和 worker 导入检查均通过。使用无网络、只读、无挂载、无凭据容器检查 Codex `0.145.0` 和 LiteLLM `1.93.0`。这只证明镜像构建与依赖存在，不证明 relay 或题目运行隔离。
+- [x] 验证宿主 judge 的 DPAPI → SSH stdin → 临时 loopback relay 路径：固定 judge 发出一条无任务数据 canary 并返回 PASS；没有保存密钥、prompt 或 response。
+- [x] 在固定镜像容器内用非秘密占位凭据和合成请求验证 internal mock relay 连通、请求路径及 worker 直连外网阻断；临时网络通过 start shim 实施并已清理，结果见 `runs/review/tracetrial-l6-calibration-20261210/worker-relay-smoke.json`。
+- [x] 固定 Codex worker 在占位 mock relay 上完成十轮 fixed_turns synthetic session：输入匹配固定 turns、逐轮 session ID 10/10 且只有一个 native session；relay 内存检查确认包含 turn 7 修订的 provider payload 按序包含三项修订，未保存请求体；exit 0，容器/网络清理完成。trace 的标准化 turn-7 model_input 事件自身仍不含消息内容；此项只验证 mock provider payload，不是 L6 产品运行。首次汇总脚本的空错误处理曾触发 IndexError，已修正并重跑，不是 worker 失败。
+- [ ] 验证真实 relay 双网络路径与真实密钥只驻留 relay 内存。固定版上游 runner 自身仍默认使用 bridge 且向 worker 注入 registry key，必须保留隔离 overlay 并单独记录。
+- [x] 重新生成 15 个 v3 rubric 夹具并运行固定 EvidenceFinder 选择器预检；此版本 J01 反例受任务总要求影响而存在语义歧义，原始评分保留为边界探针，不覆盖。
+- [x] 固定版 judge 对 v3 的 15 个夹具完成两轮随机顺序评分（30 次）；10 个明确正反例中 9/10 符合预期。新增 v4 明确 J01 反例并重复评分 30 次：10/10 明确正反例符合预期，重复一致 14/15（J04-missing 原始分 1、2）；selector 命中 15/15。保留所有 raw judge 值、upstream forced 0 与项目 `unknown`，盲审仍待完成。
+- [ ] 完成真实 L6 十轮同会话、工具结果绑定及容器外模拟器证据链预检。合成 worker 已证明固定输入与 provider 请求中的 turn-7 修订，但没有真实 L6 任务、工具回执或 simulator ledger；真实 ChatAnywhere worker relay 双网络出口与凭据驻留边界未验证。本轮 SSH stdin 操作未解密/使用 API key。一般 Codex 预检 `codex-container-2026-12-10T091225-956Z` 不代表本题准入；DSH 也尚无本题专属预检。
+- [ ] 逐题校准并通过预检后，先执行 Codex 单次试跑；对有效且有归因价值的候选再执行 DSH 单次补跑；环境/凭据阻塞记 blocked。
+- [x] 本轮不等待 Mac、不运行 WorkBuddy、豆包工作或元宝；其接入只做静态盘点。
+- [ ] 形成经逐题静态核验后的 8–12 道推荐题分批计划及五产品静态接入矩阵（当前只有首批暂定顺序）。
+- [x] 对照当前阶段复核记录边界；未修改面板、总表和周报。

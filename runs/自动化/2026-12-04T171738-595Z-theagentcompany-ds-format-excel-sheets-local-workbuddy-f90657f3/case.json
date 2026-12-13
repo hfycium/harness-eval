@@ -1,0 +1,22 @@
+{
+  "case_id": "theagentcompany-ds-format-excel-sheets-local",
+  "case_version": "0.1",
+  "dataset": "TheAgentCompany",
+  "dataset_revision": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "dataset_task_id": "ds-format-excel-sheets",
+  "adaptation": "Input supplied as a local XLSX file; task interaction with OwnCloud is not reproduced.",
+  "prompt_source": "cases/public/theagentcompany-ds-format-excel-sheets/prompt.md",
+  "input_source": "cases/private/theagentcompany-ds-format-excel-sheets/respondent_counts.xlsx",
+  "input_destination": "inputs/respondent_counts.xlsx",
+  "expected_artifacts": ["outputs/respondent_counts.xlsx"],
+  "oracle": {
+    "type": "theagentcompany-ds-format-excel-sheets-local-adapter",
+    "official_benchmark_score": null,
+    "scorer": "automation开发/scorers/score-theagentcompany-format-excel.py",
+    "status": "prepared_not_admitted"
+  },
+  "limits": {
+    "timeout_seconds": 900,
+    "notes": "Single-task local adaptation. Keep official evaluator behavior and strict local fill check separate; do not infer benchmark result."
+  }
+}

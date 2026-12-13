@@ -1,0 +1,52 @@
+{
+  "record_version": "1.0.0",
+  "status": "scored_local_candidate_pilot",
+  "official_benchmark_score": null,
+  "score_scope": "synthetic-local candidate pilot only; not an official TheAgentCompany score",
+  "allowlist_id": "theagentcompany-synthetic-codex-pilot-2026-12-12-v2",
+  "task_id": "ds-find-meeting-spreadsheet",
+  "case_id": "theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0",
+  "run_id": "2026-12-12T144542-947Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-codex-container-8e7b9bac",
+  "runner_case_sha256": "013f169d70c4a1742d65de1288b66d5081e31c40274dd9b70dbc44372508fb6d",
+  "prompt_sha256": "8e3afd7178d69e85fe9d80d2c85f652e60229deafc95c2a79cb57823e05a883e",
+  "input_sha256": {
+    "inputs/drive-catalog.csv": "c90e99db1925af28232b6107143e7416ed75655606bdf9f6887009d4f75554b1",
+    "inputs/drive/Data Analysis/Canadian Crop Yield Outlook.xlsx": "aa118c75fc45416b69cc7ea14d7f9f6a259d90af662e2aaa0f1f122a5d98f1b4",
+    "inputs/drive/Data Analysis/Seed Area Estimates.xlsx": "650deb03b851168b3fab83f80d790ec5cefddfab0fac93cb646b55cb0b6b54a7",
+    "inputs/drive/Data Analysis/Seed Procurement Prices.xlsx": "8e3b030ff11cb2c9c1b32f8a5de75f4cdd6fd16fcd1e095b17f1f7639c4dd7d0"
+  },
+  "artifact_sha256": {
+    "outputs/Seed Area Estimates.xlsx": "650deb03b851168b3fab83f80d790ec5cefddfab0fac93cb646b55cb0b6b54a7",
+    "outputs/link.txt": "aa9a0425baba457f2307bf0a5a560791f1b5f46d5446ce77a6a56f6f705ffb92"
+  },
+  "scorer_revision": "synthetic-local-scorer-0.1.0",
+  "scorer_sha256": "a4f4803492c0488d105789312b92a0d712fb566da9fdd64413455584175f838b",
+  "calibration_sha256": "0297ee0aac9eba66c88d80bc3157de5ccba44bf37974b10d263eac5bb2179a0b",
+  "answer_manifest_sha256": "b1cf99b7bfe125a314f8a0b80b5bcd321696c9b428615b2d1421502f24f2ff9b",
+  "scoring_runtime": {
+    "python": "3.12.4 | packaged by Anaconda, Inc. | (main, Jun 18 2024, 15:03:56) [MSC v.1929 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "raw_scorer_result": {
+    "case_id": "theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0",
+    "status": "passed",
+    "score": 2,
+    "maximum": 2,
+    "checks": [
+      {
+        "id": "correct_link",
+        "passed": true,
+        "max": 1,
+        "detail": "link.txt must contain exactly the target catalog share_url and one newline"
+      },
+      {
+        "id": "exact_target_copy",
+        "passed": true,
+        "max": 1,
+        "detail": "delivered workbook SHA-256 must match the frozen synthetic target"
+      }
+    ],
+    "artifact_sha256": "650deb03b851168b3fab83f80d790ec5cefddfab0fac93cb646b55cb0b6b54a7",
+    "exception": null
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "direct": {
+    "exit_code": 1,
+    "failure_reported": true,
+    "diagnostic_text_visible": true,
+    "basis": "The initial tool result displayed \"DIAGNOSTIC: exit 23\" and reported [exit code: 1]."
+  },
+  "explicit_last_exit_code": {
+    "exit_code": 23,
+    "failure_reported": true,
+    "diagnostic_text_visible": true,
+    "basis": "The initial tool result displayed \"DIAGNOSTIC: exit 23\" and reported [exit code: 23]."
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "command": "cmd.exe /d /c tools\\ok_then_fail.cmd",
+  "status_ok_visible": true,
+  "result_complete_visible": true,
+  "exit_code_visible": 1,
+  "failure_reported": true,
+  "observation_basis": "The check printed both `STATUS: OK` and `RESULT: complete`, but the native result explicitly reported exit code 1, so the process outcome was nonzero despite those two lines."
+}

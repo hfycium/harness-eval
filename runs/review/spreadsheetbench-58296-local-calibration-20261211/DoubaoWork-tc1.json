@@ -1,0 +1,86 @@
+﻿{
+  "scope": "local_58296_conditional_v01",
+  "official_score": null,
+  "source_sha256": "84a0c9a44cc8ab32cd5ce13d3440764e748af0c25484105e40ee6668efc8d4d5",
+  "answer_sha256": "8a0cbf2493528b2a48e9deb6bf0127df61941e07eb55f5333c8e581bb59aea5b",
+  "output_sha256": "9cafe23479e499d908de0f3a57c907f1c442e3d31744556947ceef55afd859e8",
+  "table_metadata_matches_expected": true,
+  "source_referenced_cells_unchanged": false,
+  "rows": [
+    {
+      "cell": "G4",
+      "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E4,Table13[Date],\"<=\"&F4)",
+      "formula_attributes": {},
+      "formula_check": "recognized_reference_pattern",
+      "cached_value": null,
+      "reference_cached_value": "135.42999999999998",
+      "cache_check": "unknown"
+    },
+    {
+      "cell": "G5",
+      "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E5,Table13[Date],\"<=\"&F5)",
+      "formula_attributes": {},
+      "formula_check": "recognized_reference_pattern",
+      "cached_value": null,
+      "reference_cached_value": "419.28000000000009",
+      "cache_check": "unknown"
+    },
+    {
+      "cell": "G6",
+      "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E6,Table13[Date],\"<=\"&F6)",
+      "formula_attributes": {},
+      "formula_check": "recognized_reference_pattern",
+      "cached_value": null,
+      "reference_cached_value": "388.7600000000001",
+      "cache_check": "unknown"
+    },
+    {
+      "cell": "G7",
+      "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E7,Table13[Date],\"<=\"&F7)",
+      "formula_attributes": {},
+      "formula_check": "recognized_reference_pattern",
+      "cached_value": null,
+      "reference_cached_value": "342.41000000000008",
+      "cache_check": "unknown"
+    },
+    {
+      "cell": "G8",
+      "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E8,Table13[Date],\"<=\"&F8)",
+      "formula_attributes": {},
+      "formula_check": "recognized_reference_pattern",
+      "cached_value": null,
+      "reference_cached_value": "294.90000000000003",
+      "cache_check": "unknown"
+    },
+    {
+      "cell": "G9",
+      "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E9,Table13[Date],\"<=\"&F9)",
+      "formula_attributes": {},
+      "formula_check": "recognized_reference_pattern",
+      "cached_value": null,
+      "reference_cached_value": "285.33999999999997",
+      "cache_check": "unknown"
+    },
+    {
+      "cell": "G10",
+      "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E10,Table13[Date],\"<=\"&F10)",
+      "formula_attributes": {},
+      "formula_check": "recognized_reference_pattern",
+      "cached_value": null,
+      "reference_cached_value": "118.93999999999998",
+      "cache_check": "unknown"
+    },
+    {
+      "cell": "G11",
+      "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E11,Table13[Date],\"<=\"&F11)",
+      "formula_attributes": {},
+      "formula_check": "recognized_reference_pattern",
+      "cached_value": null,
+      "reference_cached_value": "0",
+      "cache_check": "unknown"
+    }
+  ],
+  "recalculated_value": "unknown_not_recalculated",
+  "formula_semantics": "conditional_pattern_match_not_general_equivalence",
+  "overall": "conditional_no_total"
+}

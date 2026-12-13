@@ -1,0 +1,2 @@
+{"sequence":1,"timestamp":"2026-12-05T06:52:33.647Z","phase":"prepare","actor":"launcher","event":"run_created","result":"ok","details":{"run_id":"2026-12-05T065233-632Z-spreadsheetbench-59196-tc1-codex-481a7d77"}}
+{"sequence":2,"timestamp":"2026-12-05T06:52:33.648Z","phase":"prepare","actor":"launcher","event":"prepare_only","result":"ok","details":{}}

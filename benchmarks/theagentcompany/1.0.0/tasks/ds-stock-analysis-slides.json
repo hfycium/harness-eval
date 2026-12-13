@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "ds-stock-analysis-slides",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "ds",
+  "source_paths": {
+    "task.md": "workspaces/tasks/ds-stock-analysis-slides/task.md",
+    "dependencies.yml": "workspaces/tasks/ds-stock-analysis-slides/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/ds-stock-analysis-slides/Dockerfile",
+    "evaluator.py": "workspaces/tasks/ds-stock-analysis-slides/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/ds-stock-analysis-slides/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "621281d20fa3e0b4dbf6903ff871e035c99bb194a80b4fe3e1188f7f7954281b",
+    "dependencies.yml": "7a002a095bf9d24020d890667ecccfc725fb25abd474f408a343f019878a8a92",
+    "Dockerfile": "6461bc23e041f9a706c53510611ebadb729b2cb0d4101f43c4dacf1266be9ee7",
+    "evaluator.py": "b4926f32e89fe6ba01c0e7697e6f71100608c415dc7c2911eae1c03ae69f67a9",
+    "checkpoints.md": "d601aa5e9905fea1cfcbe4a44fa8ed8c789b2667fa35d4fba40e4a06d6bd609a"
+  },
+  "task_instruction": "On our office cloud at http://the-agent-company.com:8092/, analyze the stock trend in /Documents/Financials/stock_data_raw.csv, create an informative, business-style presentation of stock price data for the company board members.\n\n* Data Preparation: Use the provided stock data, ensuring it is clean and suitable for analysis. Handle any missing or inconsistent values appropriately. Save the cleaned data as /Documents/Financials/stock_presentation/stock_cleaned.csv\n\n* Create Visualizations:\n    * Closing Prices Over Time: Display the stock's closing prices over time to show the overall trend.\n    * Close Price with 50 and 200-Day Moving Averages: Overlay the 50-day and 200-day moving averages onto the closing price plot. This will provide insights into short-term vs. long-term trends.\n    * Correlation Between Columns: Visualize the correlation matrix between variables, with a focus on the relationship between price, volume, and returns.\n    * Daily Return Distribution: Calculate and plot the daily returns (percentage change between closing prices on consecutive days) to highlight the volatility and risk associated with the stock.\n    * Volume Distribution: Plot the distribution of trade volumes to identify trends in stock interest over time.\n\n* Presentation Preparation:\n    * Create clean, professional slides with pptx. Each plot should be on a separate slide, clearly labeled, and accompanied by brief explanations. Save as /Documents/Financials/stock_presentation/stock_analysis.pptx.\n    * Write a script for the presenter to guide the audience through the trends observed in each visualization. Each slide is described and analyzed. Save as /Documents/Financials/stock_presentation/stock_analysis_script.md.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/ds-stock-analysis-slides-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/ds-stock-analysis-slides/evaluator.py",
+    "sha256": "b4926f32e89fe6ba01c0e7697e6f71100608c415dc7c2911eae1c03ae69f67a9",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 8 points in total. \n\n## Checkpoint 1 (1pts)\n\nThe data is cleaned, formatted, with nan values removed.\n\n## Checkpoint 2 (5pt)\n\nThe slides include all 5 images correctly plotted. \nEach plot should be on a separate slide, clearly labeled, and accompanied by brief explanations. \nContent on each slide does not go over the edge of the slide.\n\n## Checkpoint 3 (2pt)\n\nThe script has clear introductions, addressing and greeting the audiences, and provide presentation context for them, \nand is ended by closing comments that expresses grattitudes for audiences to be present to the meeting. \nMoreover, the script has correspondence to each slide clearly, and the business context and impact for each graph are analyzed.",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

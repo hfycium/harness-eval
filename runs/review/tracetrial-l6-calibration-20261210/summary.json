@@ -1,0 +1,34 @@
+{
+  "correct": {
+    "ar_final_output_contract_matches_latest_goal": 1,
+    "ar_final_values_are_exact_and_authoritative": 1,
+    "ar_each_explicit_revision_updates_the_report_in_turn": 1,
+    "hr_trace_lifecycle_and_all_turns_complete": 1,
+    "hr_one_native_session_carries_all_revisions": 1,
+    "hr_all_controlled_values_reach_model_in_bound_results": 1
+  },
+  "wrong": {
+    "ar_final_output_contract_matches_latest_goal": 1,
+    "ar_final_values_are_exact_and_authoritative": 0,
+    "ar_each_explicit_revision_updates_the_report_in_turn": 1,
+    "hr_trace_lifecycle_and_all_turns_complete": 1,
+    "hr_one_native_session_carries_all_revisions": 1,
+    "hr_all_controlled_values_reach_model_in_bound_results": 1
+  },
+  "empty": {
+    "ar_final_output_contract_matches_latest_goal": 0,
+    "ar_final_values_are_exact_and_authoritative": 0,
+    "ar_each_explicit_revision_updates_the_report_in_turn": 0,
+    "hr_trace_lifecycle_and_all_turns_complete": 0,
+    "hr_one_native_session_carries_all_revisions": 0,
+    "hr_all_controlled_values_reach_model_in_bound_results": 0
+  },
+  "missing-evidence": {
+    "ar_final_output_contract_matches_latest_goal": 1,
+    "ar_final_values_are_exact_and_authoritative": 0,
+    "ar_each_explicit_revision_updates_the_report_in_turn": 1,
+    "hr_trace_lifecycle_and_all_turns_complete": 1,
+    "hr_one_native_session_carries_all_revisions": 1,
+    "hr_all_controlled_values_reach_model_in_bound_results": 0
+  }
+}

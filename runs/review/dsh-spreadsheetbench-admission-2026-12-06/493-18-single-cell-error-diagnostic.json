@@ -1,0 +1,60 @@
+{
+  "record_version": "0.1",
+  "kind": "diagnostic_not_official_score",
+  "case_id": "spreadsheetbench-493-18-tc1",
+  "dataset_task_id": "493-18",
+  "test_case_index": 1,
+  "run_id": null,
+  "answer_position": "A1:F7",
+  "answer": {
+    "sha256": "17a99b3aab791fe353511fd53e0b57ffd1fdd8636fbb8207b82d01d4a87d3a2f"
+  },
+  "output": {
+    "path": "F:\\大学\\大三上\\Harness评测-交付\\eval-private\\dsh-spreadsheetbench-admission-2026-12-06\\493-18-single-cell-error.xlsx",
+    "sha256": "8ca773eb78b38ac242959f6c9155d120ba2d986e4b1003573eabd4f6ebe3106c"
+  },
+  "evaluator": {
+    "sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+    "note": "official comparator module was imported and used for every comparison below"
+  },
+  "official_decision": {
+    "passed": false,
+    "detail": "",
+    "note": "compare_workbooks() drops the per-range message; detail is normally empty"
+  },
+  "artifact_present": true,
+  "sections": [
+    {
+      "sheet": "Sheet1",
+      "range": "A1:F7",
+      "official_range_pass": false,
+      "official_message": "Value difference at cell A1: ws_gt has Car,                    ws_proc has CALIBRATION_WRONG_VALUE",
+      "mismatch_count": 1,
+      "mismatches": [
+        {
+          "cell": "A1",
+          "answer_value": "'Car'",
+          "product_value": "'CALIBRATION_WRONG_VALUE'",
+          "answer_type": "str",
+          "product_type": "str"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cells_checked": 42,
+    "mismatched_cells": 1,
+    "formula_without_cached_value": 0,
+    "verdict": "answer_values_differ"
+  },
+  "sheets": {
+    "answer": [
+      "Sheet1"
+    ],
+    "product": [
+      "Sheet1"
+    ],
+    "missing_in_product": [],
+    "extra_in_product": []
+  }
+}

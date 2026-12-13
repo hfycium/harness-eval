@@ -1,0 +1,9 @@
+{
+  "case_id": "spreadsheetbench-177-6-tc1",
+  "dataset_task_id": "177-6",
+  "test_case_index": 1,
+  "instruction_type": "Sheet-Level Manipulation",
+  "answer_position": "'combined'!A1:R8",
+  "input_sha256": "3b32238ab3e84f99a03a9973592780a56f445962bdd8caa81e52ea0a19ad9d28",
+  "answer_sha256": "6af1888db12f0988e0c5da4d5c4095d8eac2d8f05964fdf0a2c5120bba94c9db"
+}

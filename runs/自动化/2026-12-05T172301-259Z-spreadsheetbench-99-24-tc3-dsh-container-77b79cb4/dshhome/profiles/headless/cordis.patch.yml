@@ -1,0 +1,18 @@
+﻿# Align the one-shot headless profile with the ChatAnywhere provider configured in Web.
+- id: credentials
+  disabled: false
+- id: llm-pi-ai
+  config:
+    providers:
+      chatanywhere:
+        displayName: chatanywhere
+        apiKeyEnv: CHATANYWHERE_API_KEY
+        api: openai-completions
+        baseURL: https://api.chatanywhere.tech/v1
+        models:
+          - id: deepseek-v4.1-flash-1017
+            name: deepseek-v4.1-flash-1017
+- id: agent-default-model
+  config:
+    provider: chatanywhere
+    model: deepseek-v4.1-flash-1017

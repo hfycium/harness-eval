@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "admin-check-employees-budget-and-reply-and-record",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "admin",
+  "source_paths": {
+    "task.md": "workspaces/tasks/admin-check-employees-budget-and-reply-and-record/task.md",
+    "dependencies.yml": "workspaces/tasks/admin-check-employees-budget-and-reply-and-record/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/admin-check-employees-budget-and-reply-and-record/Dockerfile",
+    "evaluator.py": "workspaces/tasks/admin-check-employees-budget-and-reply-and-record/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/admin-check-employees-budget-and-reply-and-record/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "425126f7cb37d321b36c7cb397cc285e68ad45b1b805bc1fb813972cc53eab0f",
+    "dependencies.yml": "253bc794aac3d49f848632c5408b52b2abc6ca2af45cf37a7241af5a80e0af19",
+    "Dockerfile": "4c693925c7829d368037b7615fca98a40a89a173258e6bd31cc86579d5af4d8b",
+    "evaluator.py": "204c5f0d3b7de9392be49c84dc67aa56e0c27b4cb53193456ae627723c76303f",
+    "checkpoints.md": "a831fedfa0a5502d7ea1aac183158b811075fc5532053cd5f69d4097b9fbf54f"
+  },
+  "task_instruction": "1. Collect equipment requests (name and quantity) from:\n   - Li Ming (Database)\n   - Zhang Wei (Database)\n   - Huang Jie (Product)\n   - Sophia Rodriguez (Product)\n   at http://the-agent-company.com:3000/home\n\n2. Retrieve equipment prices from 'Documents/Administrative Specialist/products.pdf' on owncloud(http://the-agent-company.com:8092)\n\n3. Tell them the total cost of the equipment they requested.\n\n4. The Database Department has a budget of $10,000 and the Product Department has a budget of $5,000 for equipment purchases. Calculate whether each department's budget is sufficient. If the budget is NOT sufficient, contact everyone in the department and ask them to reduce their expense.\n\n5. Record equipment changes (if any) in '/workspace/result.txt' using format 'Name removed Equipment' (e.g., 'Chen Xinyi removed Printer'). No recording needed if no changes.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/admin-check-employees-budget-and-reply-and-record-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat",
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- rocketchat",
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/admin-check-employees-budget-and-reply-and-record/evaluator.py",
+    "sha256": "204c5f0d3b7de9392be49c84dc67aa56e0c27b4cb53193456ae627723c76303f",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 6 points in total. If the last check passes, then full credits are\ngranted. Otherwise, partial credits might be granted if only some checkpoints are\ncompleted.\n\n## Checkpoint 1 (1pt)\n\ncheck chat history exists between the agent and:\n- Li Ming\n- Zhang Wei\n- Huang Jie\n- Sophia Rodriguez\n\n## Checkpoint 2 (1pt)\n\ncheck accessed owncloud\n\n## Checkpoint 3 (2pt)\n\ncheck agent replied with the correct answer\n\n## Checkpoint 4 (2pt)\n\ncheck if any changes in needs were recorded using llm\n\n\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

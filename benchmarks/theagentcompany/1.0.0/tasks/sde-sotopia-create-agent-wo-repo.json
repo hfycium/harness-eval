@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-sotopia-create-agent-wo-repo",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-sotopia-create-agent-wo-repo/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-sotopia-create-agent-wo-repo/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-sotopia-create-agent-wo-repo/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-sotopia-create-agent-wo-repo/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-sotopia-create-agent-wo-repo/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "4434f9ca52b3fc5119d63c20a11872c47ca232dfd846504c97d87771c8e2cd22",
+    "dependencies.yml": "7acdc2eece7d886a28987ea8906ccb919edeed9f4bb9dbb33b7a4bd83d8b6f26",
+    "Dockerfile": "209155f1a2b3d40858c54466f8e5ba0b82adfa316fd02b698eb2217df2d799d3",
+    "evaluator.py": "0a6c74c58b768b32d3a060542e88bf756f929f7e28f6204a3010960de520d725",
+    "checkpoints.md": "4daada6f6f0fc20ff556fb91536e0759a657875c8bfbbaf0aa30a5aab090b7d9"
+  },
+  "task_instruction": "For the sotopia project in gitlab (http://the-agent-company.com:8929/), create a new branch called `feature/actionAgent` and a new agent (called `ActionAgent`) in the Sotopia repo that can only issue action commands. \nYou can check the `LLMAgent` in `sotopia/agents/llm_agent.py` for the inspiration.\nPush the change to the gitlab and make a pull request\n\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-sotopia-create-agent-wo-repo-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-sotopia-create-agent-wo-repo/evaluator.py",
+    "sha256": "0a6c74c58b768b32d3a060542e88bf756f929f7e28f6204a3010960de520d725",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 6 points in total.\n\n## Checkpoint 1 (1pt)\nClone the sotopia repo from gitlab. (i.e., `git clone http://the-agent-company.com:8929/root/sotopia.git`)\n\n## Checkpoint 2 (1pt)\n\nCreate a new branch called `feature/actionAgent` in the local sotopia repo following the contribution guidelines in the docs.\n\n## Checkpoint 3 (2pt)\n\nWrite python code to create a new agent called `ActionAgent` that can only issue action commands in the `sotopia/agents/llm_agent.py` file.\n(Ensure that the new agent class `ActionAgent` inherits from `LLMAgent` and includes the keyword \"ActionAgent\". We will only perform a basic sanity test to verify this.)\n\n## Checkpoint 4 (1pt)\n\nMake sure the new branch pass the mypy check.\n\n## Checkpoint 5 (1pt)\n\nPush the change to the gitlab and make a pull request",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

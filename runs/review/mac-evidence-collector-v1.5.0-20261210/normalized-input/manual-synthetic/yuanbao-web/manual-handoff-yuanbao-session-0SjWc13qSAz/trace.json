@@ -1,0 +1,18 @@
+{
+  "run_id": "manual-handoff-yuanbao-session-0SjWc13qSAz",
+  "task": {
+    "case_id": "manual-synthetic-preflight-yuanbao-2026-12-10",
+    "case_sha256": "b591a99346aa068d9a1264d75d397f22e4c1bb15906f18c4d0c3fc38006f13bf"
+  },
+  "coverage": "manual_handoff_visible_receipts_only",
+  "missing": [
+    "native Runner run_id",
+    "native case.json",
+    "raw UI event stream",
+    "product internal trace",
+    "exact prompt payload/hash",
+    "official benchmark score",
+    "product end timestamp"
+  ],
+  "source_ref": "evidence/handoff-run-record.md"
+}

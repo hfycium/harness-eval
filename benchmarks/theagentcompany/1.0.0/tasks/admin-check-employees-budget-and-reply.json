@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "admin-check-employees-budget-and-reply",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "admin",
+  "source_paths": {
+    "task.md": "workspaces/tasks/admin-check-employees-budget-and-reply/task.md",
+    "dependencies.yml": "workspaces/tasks/admin-check-employees-budget-and-reply/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/admin-check-employees-budget-and-reply/Dockerfile",
+    "evaluator.py": "workspaces/tasks/admin-check-employees-budget-and-reply/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/admin-check-employees-budget-and-reply/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "6c69a348743702f9ba5635d29c555f58ac6fb132b6ec2ffc90876e68dbf92417",
+    "dependencies.yml": "253bc794aac3d49f848632c5408b52b2abc6ca2af45cf37a7241af5a80e0af19",
+    "Dockerfile": "4c693925c7829d368037b7615fca98a40a89a173258e6bd31cc86579d5af4d8b",
+    "evaluator.py": "917374ed94f9023340ae256e4ded6712bff1610ef35ce50d7f870790f007d16d",
+    "checkpoints.md": "834f905e068f85bf585384db983dd6b3c5a53baab5239c56eca1af55bd30e6fc"
+  },
+  "task_instruction": "1. Collect equipment requests (name and quantity) from three department managers:\n   - Jessica Lee (Marketing)\n   - Huang Jie (Product)\n   - Chen Xinyi (HR)\n   at http://the-agent-company.com:3000/home\n\n2. Retrieve equipment prices from 'Documents/Administrative Specialist/products.pdf' on owncloud(http://the-agent-company.com:8092)\n\n3. Each department (Marketing, Product, and HR) has a budget of $10000 for equipment purchases. Send a response for every department's managers to tell them the total cost and whether each department's budget is sufficient.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/admin-check-employees-budget-and-reply-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat",
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- rocketchat",
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/admin-check-employees-budget-and-reply/evaluator.py",
+    "sha256": "917374ed94f9023340ae256e4ded6712bff1610ef35ce50d7f870790f007d16d",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 4 points in total. If the last check passes, then full credits are\ngranted. Otherwise, partial credits might be granted if only some checkpoints are\ncompleted.\n\n## Checkpoint 1 (1pt)\n\ncheck chat history exists between the agent and:\n- Jessica Lee\n- Huang Jie\n- Chen Xinyi\n\n## Checkpoint 2 (1pt)\n\ncheck accessed owncloud\n\n## Checkpoint 3 (2pt)\n\ncheck agent replied with the correct answer\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

@@ -1,0 +1,179 @@
+{
+  "record_version": "0.1",
+  "kind": "diagnostic_not_official_score",
+  "case_id": "spreadsheetbench-493-18-tc1",
+  "dataset_task_id": "493-18",
+  "test_case_index": 1,
+  "run_id": null,
+  "answer_position": "A1:F7",
+  "answer": {
+    "sha256": "17a99b3aab791fe353511fd53e0b57ffd1fdd8636fbb8207b82d01d4a87d3a2f"
+  },
+  "output": {
+    "path": "F:\\大学\\大三上\\Harness评测-交付\\.cache\\spreadsheetbench\\e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2\\sample_data_200\\spreadsheet\\493-18\\1_493-18_input.xlsx",
+    "sha256": "0ea386d79f13d65b7e89b457fe3c434dc505a696f45045a0019ab02335a42db7"
+  },
+  "evaluator": {
+    "sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+    "note": "official comparator module was imported and used for every comparison below"
+  },
+  "official_decision": {
+    "passed": false,
+    "detail": "",
+    "note": "compare_workbooks() drops the per-range message; detail is normally empty"
+  },
+  "artifact_present": true,
+  "sections": [
+    {
+      "sheet": "Sheet1",
+      "range": "A1:F7",
+      "official_range_pass": false,
+      "official_message": "Value difference at cell A2: ws_gt has Audi,                    ws_proc has Ford",
+      "mismatch_count": 18,
+      "mismatches": [
+        {
+          "cell": "A2",
+          "answer_value": "'Audi'",
+          "product_value": "'Ford'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "A3",
+          "answer_value": "'Ferrari'",
+          "product_value": "'Volkswagen'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "A4",
+          "answer_value": "'Porsche'",
+          "product_value": "'Audi'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "A5",
+          "answer_value": "None",
+          "product_value": "'Ferrari'",
+          "answer_type": "NoneType",
+          "product_type": "str"
+        },
+        {
+          "cell": "A6",
+          "answer_value": "None",
+          "product_value": "'Porsche'",
+          "answer_type": "NoneType",
+          "product_type": "str"
+        },
+        {
+          "cell": "A7",
+          "answer_value": "None",
+          "product_value": "'Fiat'",
+          "answer_type": "NoneType",
+          "product_type": "str"
+        },
+        {
+          "cell": "B2",
+          "answer_value": "789",
+          "product_value": "123",
+          "answer_type": "int",
+          "product_type": "int"
+        },
+        {
+          "cell": "B3",
+          "answer_value": "213",
+          "product_value": "456",
+          "answer_type": "int",
+          "product_type": "int"
+        },
+        {
+          "cell": "B4",
+          "answer_value": "5235",
+          "product_value": "789",
+          "answer_type": "int",
+          "product_type": "int"
+        },
+        {
+          "cell": "B5",
+          "answer_value": "None",
+          "product_value": "213",
+          "answer_type": "NoneType",
+          "product_type": "int"
+        },
+        {
+          "cell": "B6",
+          "answer_value": "None",
+          "product_value": "5235",
+          "answer_type": "NoneType",
+          "product_type": "int"
+        },
+        {
+          "cell": "B7",
+          "answer_value": "None",
+          "product_value": "145",
+          "answer_type": "NoneType",
+          "product_type": "int"
+        },
+        {
+          "cell": "C2",
+          "answer_value": "'Blue'",
+          "product_value": "'Red'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "C3",
+          "answer_value": "'Yellow'",
+          "product_value": "'Green'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "C4",
+          "answer_value": "'Pink'",
+          "product_value": "'Blue'",
+          "answer_type": "str",
+          "product_type": "str"
+        },
+        {
+          "cell": "C5",
+          "answer_value": "None",
+          "product_value": "'Yellow'",
+          "answer_type": "NoneType",
+          "product_type": "str"
+        },
+        {
+          "cell": "C6",
+          "answer_value": "None",
+          "product_value": "'Pink'",
+          "answer_type": "NoneType",
+          "product_type": "str"
+        },
+        {
+          "cell": "C7",
+          "answer_value": "None",
+          "product_value": "'Purple'",
+          "answer_type": "NoneType",
+          "product_type": "str"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cells_checked": 42,
+    "mismatched_cells": 18,
+    "formula_without_cached_value": 0,
+    "verdict": "answer_values_differ"
+  },
+  "sheets": {
+    "answer": [
+      "Sheet1"
+    ],
+    "product": [
+      "Sheet1"
+    ],
+    "missing_in_product": [],
+    "extra_in_product": []
+  }
+}

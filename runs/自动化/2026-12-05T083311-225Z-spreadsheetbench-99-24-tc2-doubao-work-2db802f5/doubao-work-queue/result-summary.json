@@ -1,0 +1,14 @@
+{
+  "run_id": "2026-12-05T083311-225Z-spreadsheetbench-99-24-tc2-doubao-work-2db802f5",
+  "case_id": "spreadsheetbench-99-24-tc2",
+  "status": "submitted",
+  "artifacts_observed_by_connector": [
+    {
+      "path": "outputs/99-24_2_output.xlsx",
+      "size_bytes": 11590,
+      "sha256": "02aae06a05fc26e6c08fbf367b78b1cca244d1bc3df3f15f32a8695e0a90db43",
+      "observation": "connector_process_filesystem_stat"
+    }
+  ],
+  "independent_task_verification": "pending"
+}

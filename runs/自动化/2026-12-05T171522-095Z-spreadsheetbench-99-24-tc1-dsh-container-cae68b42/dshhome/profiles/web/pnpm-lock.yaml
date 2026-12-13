@@ -1,0 +1,23 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: false
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      dsh-observe-sdk-template:
+        specifier: file:F:/MINI/S2/observe-sdk-template
+        version: file:F:/MINI/S2/observe-sdk-template
+
+packages:
+
+  dsh-observe-sdk-template@file:F:/MINI/S2/observe-sdk-template:
+    resolution: {directory: F:/MINI/S2/observe-sdk-template, type: directory}
+    engines: {dsh: 0.2.1-rc.2}
+
+snapshots:
+
+  dsh-observe-sdk-template@file:F:/MINI/S2/observe-sdk-template: {}

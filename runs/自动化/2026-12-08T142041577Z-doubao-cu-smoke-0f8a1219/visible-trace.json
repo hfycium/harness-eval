@@ -1,0 +1,16 @@
+{
+  "source": "Doubao visible UI screenshot and UI Automation tree",
+  "product_title": "读取附件内容",
+  "user_message": "请读取附件里的完整内容，原样逐字回复，不要添加标点、解释或代码块。",
+  "attachment_displayed": "input.txt",
+  "assistant_visible_text": "HARNESS_EVAL_DOUBAO_INPUT",
+  "product_visible_duration": "共用时 5 秒",
+  "model_displayed": "DeepSeek V4.1 Flash 高",
+  "rating_badge_displayed": "免费",
+  "screenshot": "evidence/completed.png",
+  "limitations": [
+    "Computer Use tool receipts show host-side GUI actions only, not complete product-internal tool calls.",
+    "Conversation ID was not exposed by the visible UI.",
+    "No token counts were visible; tokens=unknown."
+  ]
+}

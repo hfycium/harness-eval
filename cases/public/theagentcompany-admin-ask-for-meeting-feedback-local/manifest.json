@@ -1,0 +1,13 @@
+{
+  "case_id": "theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0",
+  "files": {
+    "case.json": "84335222534d23c30a5663bc656233e94b4a1042a2c6b1f3c44a1134e384304e",
+    "inputs/meeting-chat.json": "015f36a0db98c12d09216f03cd038f9acc75a25919a547066654633b108539ec",
+    "prompt.md": "e9e60c7df38fa94d917c7332432ea65fd21a212071058248845be08ae316427e",
+    "README.md": "fbbb4d66e065e7e2b172ce7463fd8ec10419aaa7c9437501aca899f8b7332b92"
+  },
+  "product_input_files": {
+    "meeting-chat.json": "015f36a0db98c12d09216f03cd038f9acc75a25919a547066654633b108539ec"
+  },
+  "product_input_contains_answer_or_scorer": false
+}

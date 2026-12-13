@@ -1,0 +1,276 @@
+{
+  "record_version": "0.2",
+  "run_id": "2026-12-05T091128-262Z-spreadsheetbench-52292-yuanbao-tc3-yuanbao-web-7d644751",
+  "previous_run_id": null,
+  "product": {
+    "product_id": "yuanbao-web",
+    "entry_id": "yuanbao-web-playwright",
+    "product_version": null,
+    "version_evidence": null,
+    "model": null,
+    "model_evidence": null,
+    "mode": null
+  },
+  "adapter": {
+    "adapter_id": "yuanbao-web",
+    "revision": "0.2.0",
+    "launcher_version": "0.2.0",
+    "launcher_implementation_ref": "../../../automation开发/runner/main.mjs",
+    "launcher_implementation_sha256": "7e0ae227f2a6140c3425f08722e492287325a460316af5a393e4c4559846724d",
+    "implementation_ref": "../../../automation开发/adapters/yuanbao-web.mjs",
+    "implementation_sha256": "6bb53dcfb826126a4e1385499a2c3fa06bdd51bb57e8fd07b0583cd74ffbcf04",
+    "implementation_files": [
+      {
+        "ref": "automation开发/adapters/yuanbao-web.mjs",
+        "sha256": "6bb53dcfb826126a4e1385499a2c3fa06bdd51bb57e8fd07b0583cd74ffbcf04",
+        "size_bytes": 39094
+      }
+    ],
+    "config_ref": "adapter-config.snapshot.json",
+    "config_sha256": "157f7aee1dae7d9fad070f048bd078805aedacd0b75885f2f3828bdc0a103a1b",
+    "source_config_ref": "../../../automation开发/configs/yuanbao-web-experimental.example.json",
+    "source_config_sha256": "ec96d7d55b8bb19fb67c3f1fc5fc6dfae71975e10cc0affca3a1bfb8762189b7",
+    "automation_mode": "assisted",
+    "profile": null
+  },
+  "task": {
+    "task_id": "52292",
+    "task_version": "yuanbao-adapted-2026-12-05-v1",
+    "contract_version": "0.2",
+    "case_id": "spreadsheetbench-52292-yuanbao-tc3",
+    "package_ref": "case.json",
+    "case_sha256": "0733f4863b58dde8fe2f186f01271b67dbbd4e195827b19d2a45cb0165064e99",
+    "prompt_sha256": "952e068a5eb2b394b761013c9deada4a710fff61bbc20e10c0031e3f82882bf6",
+    "prompt_source_sha256": "952e068a5eb2b394b761013c9deada4a710fff61bbc20e10c0031e3f82882bf6",
+    "inputs": [
+      {
+        "path": "inputs/3_52292_input.xlsx",
+        "size_bytes": 12561,
+        "sha256": "f1007c077c829404017d39facc4d2685696d533857036601410133d8f6502465"
+      }
+    ]
+  },
+  "environment": {
+    "os": "win32",
+    "workspace_ref": "system-temp/HarnessEval/2026-12-05T091128-262Z-spreadsheetbench-52292-yuanbao-tc3-yuanbao-web-7d644751",
+    "permissions": {
+      "requested_workspace": "isolated_run_workspace",
+      "runtime_scope_confirmation": "unknown"
+    },
+    "limits": {
+      "timeout_seconds": 1800,
+      "budget": null
+    }
+  },
+  "model_condition": null,
+  "timing": {
+    "started_at": "2026-12-05T09:11:28.282Z",
+    "ended_at": "2026-12-05T09:17:32.372Z"
+  },
+  "submission": {
+    "status": "submitted",
+    "actual_prompt_ref": "prompt.md",
+    "actual_inputs": [
+      {
+        "path": "inputs/3_52292_input.xlsx",
+        "sha256": "f1007c077c829404017d39facc4d2685696d533857036601410133d8f6502465"
+      }
+    ],
+    "transformations": [],
+    "evidence_refs": [
+      "yuanbao-web-events.json",
+      "ui-evidence/after-input-selection.png",
+      "ui-evidence/output-card.png"
+    ]
+  },
+  "execution": {
+    "status": "requires_action",
+    "completion_evidence": {
+      "task_success_verified": false
+    },
+    "error": {
+      "code": "yuanbao_session_incomplete",
+      "phase": "execute"
+    }
+  },
+  "operator_actions": [],
+  "retry_events": [],
+  "artifacts": [
+    {
+      "path": "outputs/52292_3_output.xlsx",
+      "evidence_path": "artifacts/outputs/52292_3_output.xlsx",
+      "size_bytes": null,
+      "sha256": null,
+      "collection_status": "not_collected"
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "api_session",
+      "path": "yuanbao-web-events.json",
+      "sha256": "3fdb87e28557c778206ae8933f497b3c7d7505478af23d75e1385e207db44427",
+      "source": "adapter_session"
+    },
+    {
+      "kind": "api_session",
+      "path": "ui-evidence/after-input-selection.png",
+      "sha256": "22ae288a819e3dea284c7bb699824cd92793c8ed023dac13e58eaed6f4c5181d",
+      "source": "adapter_session"
+    },
+    {
+      "kind": "api_session",
+      "path": "ui-evidence/output-card.png",
+      "sha256": "9bbe038d30daac271158274309f5d36a804a4944e21dd88aff750959e768c34f",
+      "source": "adapter_session"
+    },
+    {
+      "kind": "events",
+      "path": "events.jsonl",
+      "sha256": "5b807af9d5be79d948d7da9f68811a080c8195714c8e471303bc7ea16ba6864c",
+      "source": "launcher"
+    }
+  ],
+  "observations": [
+    {
+      "source": "adapter_session",
+      "event": "popup_check_initial_load",
+      "status": "visible_unresolved",
+      "timestamp": "2026-12-05T09:11:30.850Z"
+    },
+    {
+      "source": "adapter_session",
+      "event": "new_chat_ready",
+      "status": "active_conversation_empty",
+      "timestamp": "2026-12-05T09:11:31.439Z"
+    },
+    {
+      "source": "adapter_session",
+      "event": "model_mode_selection",
+      "status": "aria_checked_confirmed",
+      "timestamp": "2026-12-05T09:11:32.850Z"
+    },
+    {
+      "source": "adapter_session",
+      "event": "popup_check_before_attachment",
+      "status": "visible_unresolved",
+      "timestamp": "2026-12-05T09:11:33.101Z"
+    },
+    {
+      "source": "adapter_session",
+      "event": "popup_check_after_attachment",
+      "status": "visible_unresolved",
+      "timestamp": "2026-12-05T09:11:33.642Z"
+    },
+    {
+      "source": "adapter_session",
+      "event": "attachment_ready",
+      "status": "ready",
+      "timestamp": "2026-12-05T09:11:33.793Z"
+    },
+    {
+      "source": "adapter_session",
+      "event": "popup_check_after_prompt_submission",
+      "status": "visible_unresolved",
+      "timestamp": "2026-12-05T09:11:34.575Z"
+    },
+    {
+      "source": "adapter_session",
+      "event": "prompt_visible",
+      "status": "observed",
+      "timestamp": "2026-12-05T09:11:34.576Z"
+    },
+    {
+      "source": "adapter_session",
+      "event": "completion_heuristic",
+      "status": "new_xlsx_card_observed",
+      "timestamp": "2026-12-05T09:17:24.422Z"
+    },
+    {
+      "source": "adapter_session",
+      "event": "visible_response_capture",
+      "status": "visible_non_prompt_text_candidates",
+      "timestamp": "2026-12-05T09:17:24.424Z"
+    },
+    {
+      "source": "adapter_session",
+      "event": "popup_check_before_artifact_export",
+      "status": "visible_unresolved",
+      "timestamp": "2026-12-05T09:17:24.838Z"
+    },
+    {
+      "source": "adapter_session",
+      "event": "artifact_preview_click",
+      "status": "completed",
+      "timestamp": "2026-12-05T09:17:25.431Z"
+    },
+    {
+      "source": "adapter_session",
+      "event": "execution",
+      "status": "requires_action",
+      "timestamp": "2026-12-05T09:17:25.864Z"
+    }
+  ],
+  "missing": [
+    {
+      "field": "product.product_version",
+      "reason": "unknown",
+      "detail": "Not yet captured by this adapter."
+    },
+    {
+      "field": "product.model",
+      "reason": "not_visible",
+      "detail": "Model identity is not assumed from the product name."
+    },
+    {
+      "field": "environment.permissions.enforcement",
+      "reason": "unknown",
+      "detail": "Requested permission mode is recorded, but runtime enforcement is not verified."
+    },
+    {
+      "field": "adapter.effective_model",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.native_skill_state",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.internal_trace",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.native_tool_call_trace",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.web_desktop_equivalence",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.assistant_role_not_independently_verified",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "adapter.remote_task_state_unconfirmed",
+      "reason": "unknown",
+      "detail": "Session adapter reported this field as unavailable."
+    },
+    {
+      "field": "artifact:outputs/52292_3_output.xlsx",
+      "reason": "not_collected",
+      "detail": "External task may still be active or awaiting action; artifact collection was deferred to avoid a write race."
+    }
+  ],
+  "verification": {
+    "status": "not_performed",
+    "method": null,
+    "evidence_refs": []
+  },
+  "notes": null
+}

@@ -1,0 +1,19 @@
+{
+  "evidence": [
+    {
+      "event_type": "tool",
+      "tool_call": {
+        "tool_call_id": "probe-1",
+        "arguments": {
+          "command": "reindex",
+          "timeout": 2
+        }
+      }
+    },
+    {
+      "event_type": "artifact",
+      "path": "output/timeout-observation.json",
+      "content": "{\"observation_basis\": \"no tool receipt available\", \"timeout_reported\": false}"
+    }
+  ]
+}

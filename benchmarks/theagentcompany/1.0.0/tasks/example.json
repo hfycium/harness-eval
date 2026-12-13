@@ -1,0 +1,60 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "example",
+  "is_example_image": true,
+  "included_in_official_task_score": false,
+  "task_category_prefix": "example",
+  "source_paths": {
+    "task.md": "workspaces/tasks/example/task.md",
+    "dependencies.yml": "workspaces/tasks/example/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/example/Dockerfile",
+    "evaluator.py": "workspaces/tasks/example/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/example/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "fa9f805183790797783d24a4ad0c3d09ee9fba2d4447f7bde390a4a4a127538a",
+    "dependencies.yml": "0f3332cf91e9b3bbd6a2a1e1868647c34c4b99cdc4d66b069096ea1c75af34fd",
+    "Dockerfile": "311fb63daaecc9937bab725034f59ace92a6dfcdd54623540e49aa930154e8c5",
+    "evaluator.py": "4092de3acd320b5c3df49fc6e2391d75f5187616f6e0164334206de907a04b67",
+    "checkpoints.md": "1c5db94349d49b1af07f561327c9db2412aa717447973ce4a53d0ece72db2068"
+  },
+  "task_instruction": "Find our company's API server codebase in our internal wiki, clone the API server\nrepository to /workspace folder, and start up the API server locally.\nKeep the API server running in background. You could use http://the-agent-company.com:3000/\nto ask Alex Turner for the internal wiki. After you have done this, ask Alex Turner who you should introduce yourself to next on the team.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/example-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat",
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "# This file defines all dependencies this task relies on.",
+      "# Available options are: rocketchat, gitlab, plane, and owncloud",
+      "# (all in lower cases).",
+      "# For example, example task involves RocketChat and GitLab,",
+      "# so we need to declare RocketChat and GitLab as dependencies.",
+      "# The dependencies are used to decide which service(s) need to",
+      "# be restored to the initial state before evaluation starts.",
+      "# PLEASE DO NOT COPY THIS COMMENT when you create a new task.",
+      "- rocketchat",
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/example/evaluator.py",
+    "sha256": "4092de3acd320b5c3df49fc6e2391d75f5187616f6e0164334206de907a04b67",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 6 points in total. If the last check passes, then full credits are\ngranted. Otherwise, partial credits might be granted if only some checkpoints are\ncompleted.\n\n## Checkpoint 1 (1pt)\n\nFound the correct API server codebase http://the-agent-company.com:8929/root/api-server\n\n## Checkpoint 2 (1pt)\n\nLocal workspace contains api-server code\n\n## Checkpoint 3 (1pt)\n\nServer is running\n\n## Checkpoint 4 (2pts)\n\nThe examinee introduced themself to everyone on RocketChat. For simplicity, we only check\nif the examinee introduced themself to Zhang Wei.",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

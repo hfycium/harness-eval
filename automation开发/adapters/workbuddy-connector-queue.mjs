@@ -1,9 +1,10 @@
 import { createHash } from 'node:crypto';
 import { appendFile, copyFile, mkdir, readFile, stat, writeFile } from 'node:fs/promises';
+import { homedir } from 'node:os';
 import path from 'node:path';
 import { publishTask } from '../connectors/workbuddy-eval/publish-task.mjs';
 import { expirePending, inspectQueue } from '../connectors/workbuddy-eval/queue-lifecycle.mjs';
-import { extract, locateSession } from './workbuddy/extract-session-evidence.mjs';
+import { extractRunTrace, locateSession } from './workbuddy/extract-run-trace.mjs';
 import { collectDoubaoEvidence } from './doubao-work/extract-session-evidence.mjs';
 
 const QUEUE_ENV = 'HARNESS_EVAL_WORKBUDDY_QUEUE_ROOT';
@@ -34,7 +35,8 @@ export class WorkBuddyQueueAdapter {
       tool_bench_mcp_url: config.tool_bench_mcp_enabled === true ? (process.env.TOOL_BENCH_MCP_URL ?? 'http://127.0.0.1:17123/mcp') : null,
       tool_bench_control_root_configured: config.tool_bench_mcp_enabled === true ? Boolean(process.env.HARNESS_EVAL_TOOL_BENCH_CONTROL_ROOT) : false,
       tool_bench_expected_tools_sha256: config.tool_bench_mcp_enabled === true ? (process.env.TOOL_BENCH_EXPECTED_TOOLS_SHA256 ?? null) : null,
-      session_evidence_requested: config.session_evidence === true,
+      session_evidence_requested: this.productId === 'workbuddy' ? config.session_evidence !== false : config.session_evidence === true,
+      session_evidence_scope: this.productId === 'workbuddy' && config.session_evidence !== false ? 'run_scoped_client_tool_calls_and_results' : 'disabled_or_not_applicable',
       internal_trace: 'unavailable',
     };
   }
@@ -117,22 +119,42 @@ export class WorkBuddyQueueAdapter {
             refs.push(ref);
           }
         } catch (error) { if (error.code !== 'ENOENT') throw error; }
-        if (this.productId === 'workbuddy' && context.config.session_evidence === true) {
-          const sourceRoot = process.env.HARNESS_EVAL_WORKBUDDY_PROJECTS_DIR;
+        if (this.productId === 'workbuddy' && context.config.session_evidence !== false) {
+          const sourceRoot = process.env.HARNESS_EVAL_WORKBUDDY_PROJECTS_DIR || path.join(homedir(), '.workbuddy', 'projects');
           let captured = false;
           if (sourceRoot && path.isAbsolute(sourceRoot)) {
-            for (let attempt=0; attempt<4 && !captured; attempt++) {
+            let captureError = null;
+            try { if (!(await stat(sourceRoot)).isDirectory()) throw new Error('projects_directory_unavailable'); }
+            catch { captureError = new Error('projects_directory_unavailable'); }
+            for (let attempt=0; attempt<20 && !captured && !captureError; attempt++) {
               try {
                 const source = await locateSession(sourceRoot, context.runId);
-                await extract({source, runId:context.runId, outputDir:path.join(evidenceDir,'client-tool'), outputRoot:evidenceDir});
-                refs.push(this.evidenceDir + '/client-tool/tool-evidence.json');
-                await observe('client_tool_evidence','captured');
-                observations.push({source:'workbuddy_local_session_jsonl',event:'tool_evidence',status:'captured'});
+                const manifest = await extractRunTrace({
+                  source, runId: context.runId,
+                  runDir: context.runDir,
+                  outputRoot: context.runDir,
+                  outputDir: path.join(evidenceDir, 'client-trace'),
+                });
+                refs.push(this.evidenceDir + '/client-trace/tool-events.jsonl', this.evidenceDir + '/client-trace/manifest.json');
+                await observe('client_operation_trace', manifest.capture_status, { tool_calls: manifest.tool_calls, paired_tool_results: manifest.paired_tool_results });
+                observations.push({ source:'workbuddy_local_session_jsonl', event:'client_operation_trace', status:manifest.capture_status });
+                if (manifest.capture_status !== 'run_segment_extracted') missing.push('client_operation_trace_partial');
                 captured = true;
-              } catch { if(attempt<3) await new Promise(resolve=>setTimeout(resolve,500)); }
+              } catch (error) {
+                captureError = error;
+                if (String(error.message ?? '').includes('not found') && attempt < 19) {
+                  captureError = null;
+                  await new Promise(resolve=>setTimeout(resolve,500));
+                }
+              }
+            }
+            if (!captured && captureError) {
+              const message = String(captureError.message ?? 'trace_capture_failed');
+              const errorCode = message.includes('ambiguous') ? 'session_or_run_ambiguous' : message.includes('not found') ? 'session_not_found' : message.includes('invalid') || message.includes('malformed') ? 'session_invalid' : message.includes('unavailable') ? 'projects_directory_unavailable' : 'trace_capture_failed';
+              await observe('client_operation_trace', 'unknown', { error_code: errorCode });
             }
           }
-          if (!captured) { await observe('client_tool_evidence','unknown'); missing.push('client_tool_evidence_unavailable'); }
+          if (!captured) { if (!sourceRoot || !path.isAbsolute(sourceRoot)) await observe('client_operation_trace','unknown',{error_code:'projects_directory_not_configured'}); missing.push('client_operation_trace_unavailable'); }
         }
         if (this.productId === 'doubao-work' && context.config.session_evidence === true) {
           const sourceRoot = process.env.HARNESS_EVAL_DOUBAO_SESSIONS_DIR;

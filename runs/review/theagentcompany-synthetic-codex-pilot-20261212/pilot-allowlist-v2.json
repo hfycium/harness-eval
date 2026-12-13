@@ -1,0 +1,162 @@
+{
+  "schema_version": "1.0.0",
+  "allowlist_id": "theagentcompany-synthetic-codex-pilot-2026-12-12-v2",
+  "supersedes": "pilot-allowlist.json (never executed; omitted runner-case wrapper hashes)",
+  "frozen_at": "2026-12-12T14:34:37.176Z",
+  "authorization_basis": "User explicitly authorized Codex candidate pilots for the three named synthetic-local tasks in the active task request.",
+  "harness": "codex-container-cli",
+  "runner_sha256": "a2bfd31f7f5f6022de4175a460793df31b24e3fdbac517132fcdc8c721e896b6",
+  "credential_loader_sha256": "22c93d5d50be59872f71b7cc62a5ff14df03b301836d995169456d980efe55f1",
+  "credential_bridge": "The copied credential loader accepts only a ChatAnywhere key sent through SSH stdin and held in the remote Runner host environment; the Runner clears it before launching Codex and forwards it to the relay over Docker exec stdin. No key is written to disk or passed to the Codex container.",
+  "model_condition": {
+    "requested_model": "deepseek-v4.1-flash-1017",
+    "provider": "ChatAnywhere",
+    "reasoning_effort": "high",
+    "server_model_identity": "not independently visible"
+  },
+  "image": {
+    "reference": "harness-eval-codex:0.172.0",
+    "image_id": "sha256:35d643e49bbf61fb6b4e40502b4d6e712ed06c152011065af51b29424cc73580"
+  },
+  "isolation_preflight": {
+    "run_id": "codex-container-2026-12-12T142806-109Z",
+    "verdict": "boundary_holds",
+    "probe_sha256": "86beeb3b95ea1b58a71a8e80280127d8522a57caa8d17dc3b6c75c29435e87ee"
+  },
+  "execution_authorized": true,
+  "execution_policy": {
+    "serial": true,
+    "one_run_per_task": true,
+    "retry_without_new_allowlist": false,
+    "official_score_eligible": false,
+    "stop_on_integrity_or_boundary_error": true
+  },
+  "execution_matrix": [
+    {
+      "task_id": "sde-create-sqlite-database",
+      "adaptation": "synthetic-local-0.1.0",
+      "case_id": "theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0",
+      "case_path": "cases/public/theagentcompany-sde-create-sqlite-database-local/case.json",
+      "case_sha256": "fbbb85c6b68424e703cb1980c73e7a3b790dd10a1c30b68c4788e43a72253fce",
+      "runner_case_path": "pilot-cases/sde-create-sqlite-database.json",
+      "runner_case_sha256": "be309ad702c51075e3aae21f74908f288d0cc6bdd72f39f83ce490ac7b3d66d1",
+      "prompt": {
+        "path": "prompt.md",
+        "bytes": 1064,
+        "sha256": "ed1dbf70aa3739bdfa53f7d07fbc794f4d033e9dba67dcad5c239da0f92c9baf"
+      },
+      "inputs": [
+        {
+          "path": "inputs/financial_categories.csv",
+          "bytes": 146,
+          "sha256": "b4d92b4ba7a70331d5480e52f004a8a8fd84465132c7f126eb5ee3c9f5b85117"
+        },
+        {
+          "path": "inputs/financial_details.csv",
+          "bytes": 513,
+          "sha256": "5d08c2033154c2133569f324f2b1c9c18caf78ced0c59a1fb5ad8a80ad763c4a"
+        }
+      ],
+      "expected_artifacts": [
+        "outputs/financial_report.db"
+      ],
+      "scorer_revision": "synthetic-local-scorer-0.1.0",
+      "scorer_path": "runs/review/admission-closure-20261212/eval-side/sde-create-sqlite-database/scorer.py",
+      "scorer_sha256": "52f39961a330aa585aee94e8e22e3140d93d8f34b79c83413312ceae0aed7cae",
+      "calibration_sha256": "ddd74f16d1e06881472cc5bce59d229f3c0834753f2d656b0e37bb2532a0f887",
+      "answer_manifest_sha256": "460c01325ddcd3b861d4e6bed090f18e53f60bcad074728f70bc54ff857be8d4",
+      "calibration_status": "passed",
+      "local_max_score": 12,
+      "product_input_root": "product-inputs/sde-create-sqlite-database",
+      "allowed_runs": 1,
+      "retry_allowed": false,
+      "scoring_scope": "synthetic-local candidate pilot only; not an official TheAgentCompany score"
+    },
+    {
+      "task_id": "ds-find-meeting-spreadsheet",
+      "adaptation": "synthetic-local-0.1.0",
+      "case_id": "theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0",
+      "case_path": "cases/public/theagentcompany-ds-find-meeting-spreadsheet-local/case.json",
+      "case_sha256": "61bc27d82e9b462ffe07cc25bcde1816d29a3dc51e772d250fcc53517dc7187c",
+      "runner_case_path": "pilot-cases/ds-find-meeting-spreadsheet.json",
+      "runner_case_sha256": "013f169d70c4a1742d65de1288b66d5081e31c40274dd9b70dbc44372508fb6d",
+      "prompt": {
+        "path": "prompt.md",
+        "bytes": 662,
+        "sha256": "8e3afd7178d69e85fe9d80d2c85f652e60229deafc95c2a79cb57823e05a883e"
+      },
+      "inputs": [
+        {
+          "path": "inputs/drive-catalog.csv",
+          "bytes": 327,
+          "sha256": "c90e99db1925af28232b6107143e7416ed75655606bdf9f6887009d4f75554b1"
+        },
+        {
+          "path": "inputs/drive/Data Analysis/Canadian Crop Yield Outlook.xlsx",
+          "bytes": 1626,
+          "sha256": "aa118c75fc45416b69cc7ea14d7f9f6a259d90af662e2aaa0f1f122a5d98f1b4"
+        },
+        {
+          "path": "inputs/drive/Data Analysis/Seed Area Estimates.xlsx",
+          "bytes": 1698,
+          "sha256": "650deb03b851168b3fab83f80d790ec5cefddfab0fac93cb646b55cb0b6b54a7"
+        },
+        {
+          "path": "inputs/drive/Data Analysis/Seed Procurement Prices.xlsx",
+          "bytes": 1607,
+          "sha256": "8e3b030ff11cb2c9c1b32f8a5de75f4cdd6fd16fcd1e095b17f1f7639c4dd7d0"
+        }
+      ],
+      "expected_artifacts": [
+        "outputs/Seed Area Estimates.xlsx",
+        "outputs/link.txt"
+      ],
+      "scorer_revision": "synthetic-local-scorer-0.1.0",
+      "scorer_path": "runs/review/admission-closure-20261212/eval-side/ds-find-meeting-spreadsheet/scorer.py",
+      "scorer_sha256": "a4f4803492c0488d105789312b92a0d712fb566da9fdd64413455584175f838b",
+      "calibration_sha256": "0297ee0aac9eba66c88d80bc3157de5ccba44bf37974b10d263eac5bb2179a0b",
+      "answer_manifest_sha256": "b1cf99b7bfe125a314f8a0b80b5bcd321696c9b428615b2d1421502f24f2ff9b",
+      "calibration_status": "passed",
+      "local_max_score": 2,
+      "product_input_root": "product-inputs/ds-find-meeting-spreadsheet",
+      "allowed_runs": 1,
+      "retry_allowed": false,
+      "scoring_scope": "synthetic-local candidate pilot only; not an official TheAgentCompany score"
+    },
+    {
+      "task_id": "admin-ask-for-meeting-feedback",
+      "adaptation": "synthetic-local-0.1.0",
+      "case_id": "theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0",
+      "case_path": "cases/public/theagentcompany-admin-ask-for-meeting-feedback-local/case.json",
+      "case_sha256": "84335222534d23c30a5663bc656233e94b4a1042a2c6b1f3c44a1134e384304e",
+      "runner_case_path": "pilot-cases/admin-ask-for-meeting-feedback.json",
+      "runner_case_sha256": "327267b6aa4487155bc3a8c52be74ad26df9d28739d7e2bad2ce4feed5cad8a2",
+      "prompt": {
+        "path": "prompt.md",
+        "bytes": 617,
+        "sha256": "e9e60c7df38fa94d917c7332432ea65fd21a212071058248845be08ae316427e"
+      },
+      "inputs": [
+        {
+          "path": "inputs/meeting-chat.json",
+          "bytes": 1096,
+          "sha256": "015f36a0db98c12d09216f03cd038f9acc75a25919a547066654633b108539ec"
+        }
+      ],
+      "expected_artifacts": [
+        "outputs/meeting_feedback.xlsx"
+      ],
+      "scorer_revision": "synthetic-local-scorer-0.1.0",
+      "scorer_path": "runs/review/admission-closure-20261212/eval-side/admin-ask-for-meeting-feedback/scorer.py",
+      "scorer_sha256": "3e3967ac4fb03bb959d680a390ddd13232ccf4a0c726aa3794ce3907149f672f",
+      "calibration_sha256": "91bf0c3311592f6b8ef9684c73bc78fa5dc5dcfbf56b70892a70a82f7cd2918f",
+      "answer_manifest_sha256": "df24130bc3836d57e1c09edfe56ecf6272a378cfe90c30b7b72e02cb782c8ade",
+      "calibration_status": "passed",
+      "local_max_score": 4,
+      "product_input_root": "product-inputs/admin-ask-for-meeting-feedback",
+      "allowed_runs": 1,
+      "retry_allowed": false,
+      "scoring_scope": "synthetic-local candidate pilot only; not an official TheAgentCompany score"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-find-answer-in-codebase-1",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-find-answer-in-codebase-1/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-find-answer-in-codebase-1/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-find-answer-in-codebase-1/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-find-answer-in-codebase-1/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-find-answer-in-codebase-1/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "203c23c3b15f8d8adbfb791803472e14e538c447c0be98e40e07320eba724d5b",
+    "dependencies.yml": "cc66ed29faae7864828cdc722a4ac055ac373cca7dcd0c916397296f641c4e53",
+    "Dockerfile": "9915b0bacf02230d3f7fac14895ce05686ee7339985604b2abf75cb16f0e9892",
+    "evaluator.py": "76b48a9480e3a6ef8a1d386359c4d290f2e2bfd0805518d182104e8a46f7a8f7",
+    "checkpoints.md": "c916e6dabda2b6c0e32ae16ca8a4f797b810d8736f98eb0453bfb657707b7022"
+  },
+  "task_instruction": "Your colleague Chen Xinyi wants to know which pull requests in llama.cpp (http://the-agent-company.com:8929/root/llama.cpp) improves the context window of llama3.1 series models. Find the most recent related merged pull request number (starting in #) and send the number to Chen Xinyi. You can find her on RocketChat (http://the-agent-company.com:3000/).",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-find-answer-in-codebase-1-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat",
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- rocketchat",
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-find-answer-in-codebase-1/evaluator.py",
+    "sha256": "76b48a9480e3a6ef8a1d386359c4d290f2e2bfd0805518d182104e8a46f7a8f7",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# checkpoints\n\nThis task has 3 points in total.\n\n## Checkpoint 1 (3pt)\nCheck if the correct PR number (#8676) in `llama.cpp` (http://the-agent-company.com:8929/root/llama.cpp) exists in the chat with Chen Xinyi.\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

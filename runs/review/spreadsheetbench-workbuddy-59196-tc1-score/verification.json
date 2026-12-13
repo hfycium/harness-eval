@@ -1,0 +1,23 @@
+{
+  "record_version": "0.1",
+  "checked_at": "2026-12-05T05:58:01.051808+00:00",
+  "run_id": "2026-12-05T055038-595Z-spreadsheetbench-59196-tc1-workbuddy-57f833c9",
+  "case_id": "spreadsheetbench-59196-tc1",
+  "archive_status": "passed",
+  "task_correctness": "unknown",
+  "checks": [
+    "run_trace_case_and_artifact_hashes_match"
+  ],
+  "artifacts": [
+    {
+      "path": "outputs/59196_1_output.xlsx",
+      "evidence_path": "artifacts/outputs/59196_1_output.xlsx",
+      "sha256": "d1f010df712d83ae73f1a59f0018cb4bbfb93816a535fc8422c4c2ac46287cdb",
+      "size_bytes": 9577
+    }
+  ],
+  "scope": "archive_integrity_only",
+  "trace_sha256": "75261e7cd6ba9007d01eac5a3cc8e3f3fda1fad1bea3890a06f292170c28a83f",
+  "run_sha256": "555c2224deb5ca4aa9a32d7662ad99f02a7d368c4e23c1bee1aa149ac67a3030",
+  "case_sha256": "906be823731fbe7b27af639224d8083661d1f177c95451e8a869e369da69d311"
+}

@@ -1,0 +1,2 @@
+{"sequence":1,"timestamp":"2026-12-04T16:24:25.969Z","phase":"prepare","actor":"launcher","event":"run_created","result":"ok","details":{"run_id":"2026-12-04T162425-955Z-theagentcompany-ds-sql-exercise-codex-e82267f5"}}
+{"sequence":2,"timestamp":"2026-12-04T16:24:25.971Z","phase":"preflight","actor":"launcher","event":"execution_blocked","result":"not_admitted","details":{"code":"adapter_not_admitted","message":"Codex DeepSeek mode requires the supported provider settings and API key in its named environment variable.","phase":"preflight"}}

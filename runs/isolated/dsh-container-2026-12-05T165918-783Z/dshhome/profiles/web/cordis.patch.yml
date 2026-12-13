@@ -1,0 +1,43 @@
+# Your patch layer for this dsh profile, applied after every bundle layer:
+# a top-level YAML array of loader patch entries (id-targeted config
+# overrides, disables, and insert lists; `!!js` expressions allowed).
+#
+# 2026-09-12: the four "- insert:" entries that used to live here wrote
+# `insert` as a MAPPING (insert: {id, name}). dsh-app-boot's
+# anchorInsertedPluginNames calls `patch.insert?.forEach(...)`, which threw
+#   TypeError: patch.insert?.forEach is not a function
+# and aborted EVERY boot of this profile (and `dsh --profile web --dump-config`).
+# The skills those plugins registered (review / cso / plan-eng-review) are now
+# delivered by the filesystem skill root ~/.agents/skills, so this layer is
+# intentionally empty. To register a plugin here, `insert` MUST be a list:
+#   - insert:
+#       - id: my-skill
+#         name: C:/Users/21157/.dsh/plugins/dsh-my-skill/index.js
+- insert:
+    - id: observe-sdk-template
+      name: dsh-observe-sdk-template
+      config:
+        enabled: true
+        dsn: https://public@example.invalid/123
+        trafficClass: synthetic
+- id: ui-settings-general
+  name: "@deepseek-ai/dsh-client-ui-settings-general"
+  config:
+    welcomeNoticeVersion: 2026-09-28.1
+- id: llm-pi-ai
+  name: "@deepseek-ai/dsh-llm-pi-ai"
+  config:
+    providers:
+      chatanywhere:
+        displayName: chatanywhere
+        apiKeyEnv: CHATANYWHERE_API_KEY
+        api: openai-completions
+        baseURL: https://api.chatanywhere.tech/v1
+        models:
+          - id: deepseek-v4.1-flash-1017
+            name: deepseek-v4.1-flash-1017
+- id: agent-default-model
+  name: "@deepseek-ai/dsh-agent-default-model"
+  config:
+    provider: chatanywhere
+    model: deepseek-v4.1-flash-1017

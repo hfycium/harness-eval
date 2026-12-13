@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Harness 评测 · 协作任务</title>
+  <link rel="stylesheet" href="./collaboration.css?v=collab-todos-20261213-1">
+  <script src="./collaboration-store.js?v=collab-todos-20261213-1" defer></script>
+  <script src="./collaboration-api-store.js?v=collab-todos-20261213-1" defer></script>
+  <script src="./collaboration.js?v=collab-todos-20261213-1" defer></script>
+</head>
+<body>
+  <header class="collab-top">
+    <div class="collab-top-inner">
+      <a class="collab-brand" href="./index.html">Harness 评测</a>
+      <nav aria-label="主导航">
+        <a href="./index.html">总览</a>
+        <a href="./records.html">评测记录</a>
+        <a class="is-current" href="./collaboration.html" aria-current="page">协作任务</a>
+      </nav>
+    </div>
+  </header>
+  <main class="collab-shell" id="collab-app" inert>
+    <section class="collab-heading">
+      <div>
+        <p class="collab-eyebrow" id="storage-mode-label">人工交接 · 正在连接共享 SQLite</p>
+        <h1>协作任务</h1>
+        <p class="collab-lead">分配下级对话任务，复制交接提示词，回收结构化结果并由主对话验收。</p>
+      </div>
+      <div class="collab-toolbar">
+        <button class="button" id="show-todos">待办清单</button>
+        <button class="button button-primary" id="new-task">新建任务</button>
+        <button class="button" id="export-json">导出 JSON</button>
+        <button class="button" id="export-legacy-local" hidden>导出旧浏览器副本</button>
+        <button class="button" id="import-json">导入 JSON</button>
+        <input id="import-file" type="file" accept="application/json,.json" hidden>
+      </div>
+    </section>
+    <div id="notice" class="collab-notice" role="status" aria-live="polite" hidden></div>
+    <section id="todos-view" class="detail-section" hidden aria-live="polite">
+      <div class="collab-list-head"><h2>当前待办</h2><button class="button button-small" id="refresh-todos">刷新</button></div>
+      <p class="field-help" id="todo-summary">待办由共享 SQLite 与 runs/review 工作项实时生成；此视图不写回源记录。</p>
+      <label>类型筛选<select id="todo-filter"><option value="all">全部</option><option value="personal">个人</option><option value="collaboration">协作</option><option value="evaluation">评测工作项</option></select></label>
+      <div id="todo-list" class="collab-task-list"></div>
+      <div id="todo-warnings" class="field-help"></div>
+    </section>
+    <aside id="storage-mode-banner" class="collab-storage-mode" role="status" hidden>
+      <div>
+        <strong>当前是浏览器本地副本，不会与共享 SQLite 自动同步。</strong>
+        <p>检测到此浏览器仍有旧的本地任务副本。当前页面直接管理共享 SQLite；旧副本不会自动覆盖共享任务。可先导出旧副本，再用“导入 JSON”预览合并；同 ID 冲突会跳过，不会覆盖已有记录。</p>
+      </div>
+      <a class="button button-primary" href="http://127.0.0.1:8787/collaboration.html">打开共享任务看板</a>
+    </aside>
+    <div id="conflict-banner" class="collab-conflict" role="alert" hidden>
+      <span>此标签页的数据已过期，其他标签页已写入新版本。为避免覆盖，请重新加载。</span>
+      <button class="button button-small" id="reload-page">重新加载</button>
+    </div>
+    <section class="collab-workspace" aria-label="任务工作区">
+      <aside class="collab-list-panel">
+        <div class="collab-list-head">
+          <h2>任务</h2>
+          <label class="sr-only" for="status-filter">按状态筛选</label>
+          <select id="status-filter"><option value="all">全部状态</option></select>
+        </div>
+        <div id="task-list" class="collab-task-list"></div>
+        <p id="empty-state" class="collab-empty" hidden>还没有协作任务。新建任务后可生成交接提示词。</p>
+      </aside>
+      <section class="collab-detail-panel" id="task-detail" aria-live="polite">
+        <div class="collab-empty-detail">
+          <span class="collab-empty-icon" aria-hidden="true">↗</span>
+          <h2>选择一个任务</h2>
+          <p>任务的输入、要求、执行结果和历史会显示在这里。</p>
+        </div>
+      </section>
+    </section>
+    <footer class="collab-footer">本机服务模式下任务保存在共享 SQLite；离线 M1 模式保存在当前浏览器。任务记录不保存完整私人对话或凭据。</footer>
+  </main>
+
+  <dialog id="task-dialog" class="collab-dialog">
+    <form id="task-form" method="dialog">
+      <div class="dialog-heading"><div><p class="collab-eyebrow">任务信息</p><h2 id="task-dialog-title">新建任务</h2></div><button type="button" class="icon-button" data-close-dialog aria-label="关闭">×</button></div>
+      <input type="hidden" id="task-id">
+      <label>标题<input id="task-title" required maxlength="160"></label>
+      <label>目标<textarea id="task-goal" required rows="3" maxlength="5000"></textarea></label>
+      <div class="collab-form-grid">
+        <label>待办类型<select id="task-category"><option value="collaboration">协作任务</option><option value="personal">个人待办</option></select></label>
+        <label>负责人<input id="task-owner" maxlength="160" placeholder="待分配"></label>
+      </div>
+      <label>输入引用 <span class="field-help">每行一个路径或 URL，可写“标签 | 路径/URL | SHA-256”</span><textarea id="task-inputs" rows="3" placeholder="题包 | cases/example/input.xlsx | abc123…"></textarea></label>
+      <label>输出引用 <span class="field-help">每行一个路径或 URL</span><textarea id="task-outputs" rows="2"></textarea></label>
+      <div class="collab-form-grid">
+        <label>允许修改范围 <span class="field-help">只列出需要写入的文件或目录</span><textarea id="task-allowed-scope" rows="3"></textarea></label>
+        <label>禁止修改范围 <span class="field-help">每行一项；明确保护文件与目录</span><textarea id="task-forbidden-scope" rows="3"></textarea></label>
+      </div>
+      <div class="collab-form-grid">
+        <label>交付要求 <span class="field-help">每行一项</span><textarea id="task-deliverables" rows="3"></textarea></label>
+        <label>验收标准 <span class="field-help">每行一项</span><textarea id="task-criteria" rows="3"></textarea></label>
+      </div>
+      <label>依赖任务 <span class="field-help">仅已验收的依赖允许任务进入 ready / assigned</span><select id="task-dependencies" multiple size="4"></select></label>
+      <div class="dialog-actions"><button type="button" class="button" data-close-dialog>取消</button><button type="submit" class="button button-primary">保存任务</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="thread-binding-dialog" class="collab-dialog">
+    <form id="thread-binding-form" method="dialog">
+      <div class="dialog-heading"><div><p class="collab-eyebrow">已有 Codex 对话</p><h2>绑定执行对话</h2></div><button type="button" class="icon-button" data-close-dialog aria-label="关闭">×</button></div>
+      <p class="field-help">让主对话用 Host list_threads 按标题/状态列出少量候选并确认目标；再将选中的 Thread ID 粘贴到这里。确认后只绑定该 ID；此页面不枚举对话，也不读取对话历史。</p>
+      <input type="hidden" id="thread-binding-task-id">
+      <label>Thread ID<input id="thread-binding-id" required maxlength="300" autocomplete="off" placeholder="粘贴已选对话的 Thread ID"></label>
+      <label>本机 profile 标记<input id="thread-binding-profile" maxlength="120" value="当前 Codex profile"></label>
+      <label class="collab-confirm-row"><input id="thread-binding-confirm" type="checkbox" required> 我确认这是要绑定的已有对话，且允许本任务向它发送消息。</label>
+      <div class="dialog-actions"><button type="button" class="button" data-close-dialog>取消</button><button type="submit" class="button button-primary">确认绑定</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="result-dialog" class="collab-dialog">
+    <form id="result-form" method="dialog">
+      <div class="dialog-heading"><div><p class="collab-eyebrow">结构化回传</p><h2>提交执行结果</h2></div><button type="button" class="icon-button" data-close-dialog aria-label="关闭">×</button></div>
+      <label>结果摘要<textarea id="result-summary" required rows="4" maxlength="5000"></textarea></label>
+      <label>产物引用 <span class="field-help">每行一个路径或 URL，可写“标签 | 路径/URL | SHA-256”</span><textarea id="result-outputs" rows="3"></textarea></label>
+      <label>变更文件 <span class="field-help">每行一项</span><textarea id="result-files" rows="2"></textarea></label>
+      <label>阻塞项 <span class="field-help">每行一项；没有则留空</span><textarea id="result-blockers" rows="2"></textarea></label>
+      <label>注意事项<textarea id="result-notes" rows="2" maxlength="5000"></textarea></label>
+      <div class="dialog-actions"><button type="button" class="button" data-close-dialog>取消</button><button type="submit" class="button button-primary">提交结果</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="prompt-dialog" class="collab-dialog collab-prompt-dialog">
+    <div class="dialog-heading"><div><p class="collab-eyebrow">人工派发</p><h2>交接提示词</h2></div><button type="button" class="icon-button" data-close-dialog aria-label="关闭">×</button></div>
+    <p class="field-help">复制后发送给指定执行对话；执行结果由对方按结构化格式回传。</p>
+    <textarea id="handoff-prompt" rows="18" readonly></textarea>
+    <div class="dialog-actions"><button type="button" class="button" data-close-dialog>关闭</button><button type="button" class="button button-primary" id="copy-prompt">复制提示词</button></div>
+  </dialog>
+
+  <dialog id="import-dialog" class="collab-dialog">
+    <div class="dialog-heading"><div><p class="collab-eyebrow">合并导入</p><h2>确认导入预览</h2></div><button type="button" class="icon-button" data-close-dialog aria-label="关闭">×</button></div>
+    <div id="import-preview" class="collab-import-preview"></div>
+    <p class="field-help">同 ID 数据不会覆盖现有记录。确认后仅合并无冲突任务/事件，并追加导入事件。</p>
+    <div class="dialog-actions"><button type="button" class="button" data-close-dialog>取消</button><button type="button" class="button button-primary" id="confirm-import">确认合并</button></div>
+  </dialog>
+</body>
+</html>

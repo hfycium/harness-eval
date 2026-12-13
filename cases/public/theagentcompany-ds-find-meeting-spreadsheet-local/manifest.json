@@ -1,0 +1,19 @@
+{
+  "case_id": "theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0",
+  "files": {
+    "case.json": "61bc27d82e9b462ffe07cc25bcde1816d29a3dc51e772d250fcc53517dc7187c",
+    "inputs/drive/Data Analysis/Canadian Crop Yield Outlook.xlsx": "aa118c75fc45416b69cc7ea14d7f9f6a259d90af662e2aaa0f1f122a5d98f1b4",
+    "inputs/drive/Data Analysis/Seed Area Estimates.xlsx": "650deb03b851168b3fab83f80d790ec5cefddfab0fac93cb646b55cb0b6b54a7",
+    "inputs/drive/Data Analysis/Seed Procurement Prices.xlsx": "8e3b030ff11cb2c9c1b32f8a5de75f4cdd6fd16fcd1e095b17f1f7639c4dd7d0",
+    "inputs/drive-catalog.csv": "c90e99db1925af28232b6107143e7416ed75655606bdf9f6887009d4f75554b1",
+    "prompt.md": "8e3afd7178d69e85fe9d80d2c85f652e60229deafc95c2a79cb57823e05a883e",
+    "README.md": "6ed868c9d2a3424ce07e54b316d94f2c69841dfab9a40a408e53e4f7c5358dcc"
+  },
+  "product_input_files": {
+    "drive-catalog.csv": "c90e99db1925af28232b6107143e7416ed75655606bdf9f6887009d4f75554b1",
+    "drive/Data Analysis/Seed Area Estimates.xlsx": "650deb03b851168b3fab83f80d790ec5cefddfab0fac93cb646b55cb0b6b54a7",
+    "drive/Data Analysis/Canadian Crop Yield Outlook.xlsx": "aa118c75fc45416b69cc7ea14d7f9f6a259d90af662e2aaa0f1f122a5d98f1b4",
+    "drive/Data Analysis/Seed Procurement Prices.xlsx": "8e3b030ff11cb2c9c1b32f8a5de75f4cdd6fd16fcd1e095b17f1f7639c4dd7d0"
+  },
+  "product_input_contains_answer_or_scorer": false
+}

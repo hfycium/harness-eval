@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.0.0",
+  "allowlist_id": "theagentcompany-synthetic-dsh-pilot-2026-12-13-v1",
+  "frozen_at": "2026-12-12T16:45:28.777Z",
+  "authorization_basis": "User explicitly authorized candidate pilots for the three named synthetic-local tasks. This is not an official TheAgentCompany run.",
+  "harness": "dsh-container",
+  "runner_path": "automation开发/isolation/run-dsh-task-with-preflight.mjs",
+  "runner_sha256": "82fa11754a264f61e7db72bb7fcabf85287cd523cb3e7208ce8fca3781997c17",
+  "container_runner_sha256": "fffc79524521ec49ba69b2b601c1299a066bd49ec115d67ca5d450307686a81f",
+  "model_patch_path": "cases/public/theagentcompany-ds-stock-analysis-slides-local/dsh.chatanywhere-v4.1-flash-1017-high.patch.yml",
+  "model_patch_sha256": "821fd65be98f4edd859d1fcc8a62d83825448729117b9340e989f261681e664d",
+  "credential_bridge": "Existing workstation SSH stdin bridge; secret is never placed in argv or files; DSH container receives placeholder only.",
+  "model_condition": {
+    "requested_model": "deepseek-v4.1-flash-1017",
+    "provider": "ChatAnywhere",
+    "reasoning_effort": "high",
+    "server_model_identity": "not independently visible"
+  },
+  "image": {
+    "reference": "harness-eval-dsh:bookworm",
+    "expected_image_id": "sha256:ceadcfaa486e1a7ec016ca01c54eb85479c6053fa3a88ca66eb28bb5fcd9b540"
+  },
+  "execution_policy": {
+    "serial": true,
+    "one_run_per_task": true,
+    "retry_without_new_allowlist": false,
+    "official_score_eligible": false,
+    "stop_on_integrity_or_boundary_error": true
+  },
+  "execution_matrix": [
+    {
+      "task_id": "sde-create-sqlite-database",
+      "adaptation": "synthetic-local-0.1.0",
+      "case_id": "theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0",
+      "source_case_path": "cases/public/theagentcompany-sde-create-sqlite-database-local/case.json",
+      "source_case_sha256": "fbbb85c6b68424e703cb1980c73e7a3b790dd10a1c30b68c4788e43a72253fce",
+      "runner_case_path": "runs/review/theagentcompany-dsh-candidate-pilot-20261213/pilot-cases/sde-create-sqlite-database.json",
+      "runner_case_sha256": "4bc76bc54829e1af7d077000fc396175b69d48c69fabd66d86a66d6f6993c196",
+      "prompt": {
+        "path": "runs/review/theagentcompany-dsh-candidate-pilot-20261213/product-inputs/sde-create-sqlite-database/prompt.md",
+        "sha256": "ed1dbf70aa3739bdfa53f7d07fbc794f4d033e9dba67dcad5c239da0f92c9baf"
+      },
+      "inputs": [
+        {
+          "path": "inputs/financial_categories.csv",
+          "sha256": "b4d92b4ba7a70331d5480e52f004a8a8fd84465132c7f126eb5ee3c9f5b85117"
+        },
+        {
+          "path": "inputs/financial_details.csv",
+          "sha256": "5d08c2033154c2133569f324f2b1c9c18caf78ced0c59a1fb5ad8a80ad763c4a"
+        }
+      ],
+      "expected_artifacts": [
+        "outputs/financial_report.db"
+      ],
+      "scorer_revision": "synthetic-local-scorer-0.1.0",
+      "scorer_path": "runs/review/admission-closure-20261212/eval-side/sde-create-sqlite-database/scorer.py",
+      "scorer_sha256": "52f39961a330aa585aee94e8e22e3140d93d8f34b79c83413312ceae0aed7cae",
+      "calibration_sha256": "ddd74f16d1e06881472cc5bce59d229f3c0834753f2d656b0e37bb2532a0f887",
+      "answer_manifest_sha256": "460c01325ddcd3b861d4e6bed090f18e53f60bcad074728f70bc54ff857be8d4",
+      "calibration_status": "passed",
+      "local_max_score": 12,
+      "official_score_eligible": false,
+      "scoring_scope": "synthetic-local candidate pilot only"
+    },
+    {
+      "task_id": "ds-find-meeting-spreadsheet",
+      "adaptation": "synthetic-local-0.1.0",
+      "case_id": "theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0",
+      "source_case_path": "cases/public/theagentcompany-ds-find-meeting-spreadsheet-local/case.json",
+      "source_case_sha256": "61bc27d82e9b462ffe07cc25bcde1816d29a3dc51e772d250fcc53517dc7187c",
+      "runner_case_path": "runs/review/theagentcompany-dsh-candidate-pilot-20261213/pilot-cases/ds-find-meeting-spreadsheet.json",
+      "runner_case_sha256": "9edc4b6ccdc46b0329ed21f01873112ebe3953f89382f070e45db69d12c73d99",
+      "prompt": {
+        "path": "runs/review/theagentcompany-dsh-candidate-pilot-20261213/product-inputs/ds-find-meeting-spreadsheet/prompt.md",
+        "sha256": "8e3afd7178d69e85fe9d80d2c85f652e60229deafc95c2a79cb57823e05a883e"
+      },
+      "inputs": [
+        {
+          "path": "inputs/drive-catalog.csv",
+          "sha256": "c90e99db1925af28232b6107143e7416ed75655606bdf9f6887009d4f75554b1"
+        },
+        {
+          "path": "inputs/drive/Data Analysis/Canadian Crop Yield Outlook.xlsx",
+          "sha256": "aa118c75fc45416b69cc7ea14d7f9f6a259d90af662e2aaa0f1f122a5d98f1b4"
+        },
+        {
+          "path": "inputs/drive/Data Analysis/Seed Area Estimates.xlsx",
+          "sha256": "650deb03b851168b3fab83f80d790ec5cefddfab0fac93cb646b55cb0b6b54a7"
+        },
+        {
+          "path": "inputs/drive/Data Analysis/Seed Procurement Prices.xlsx",
+          "sha256": "8e3b030ff11cb2c9c1b32f8a5de75f4cdd6fd16fcd1e095b17f1f7639c4dd7d0"
+        }
+      ],
+      "expected_artifacts": [
+        "outputs/Seed Area Estimates.xlsx",
+        "outputs/link.txt"
+      ],
+      "scorer_revision": "synthetic-local-scorer-0.1.0",
+      "scorer_path": "runs/review/admission-closure-20261212/eval-side/ds-find-meeting-spreadsheet/scorer.py",
+      "scorer_sha256": "a4f4803492c0488d105789312b92a0d712fb566da9fdd64413455584175f838b",
+      "calibration_sha256": "0297ee0aac9eba66c88d80bc3157de5ccba44bf37974b10d263eac5bb2179a0b",
+      "answer_manifest_sha256": "b1cf99b7bfe125a314f8a0b80b5bcd321696c9b428615b2d1421502f24f2ff9b",
+      "calibration_status": "passed",
+      "local_max_score": 2,
+      "official_score_eligible": false,
+      "scoring_scope": "synthetic-local candidate pilot only"
+    },
+    {
+      "task_id": "admin-ask-for-meeting-feedback",
+      "adaptation": "synthetic-local-0.1.0",
+      "case_id": "theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0",
+      "source_case_path": "cases/public/theagentcompany-admin-ask-for-meeting-feedback-local/case.json",
+      "source_case_sha256": "84335222534d23c30a5663bc656233e94b4a1042a2c6b1f3c44a1134e384304e",
+      "runner_case_path": "runs/review/theagentcompany-dsh-candidate-pilot-20261213/pilot-cases/admin-ask-for-meeting-feedback.json",
+      "runner_case_sha256": "ba485b98e88a93b36eda1fb999e0c47ad38ea2216a6abf094a66390d35dead52",
+      "prompt": {
+        "path": "runs/review/theagentcompany-dsh-candidate-pilot-20261213/product-inputs/admin-ask-for-meeting-feedback/prompt.md",
+        "sha256": "e9e60c7df38fa94d917c7332432ea65fd21a212071058248845be08ae316427e"
+      },
+      "inputs": [
+        {
+          "path": "inputs/meeting-chat.json",
+          "sha256": "015f36a0db98c12d09216f03cd038f9acc75a25919a547066654633b108539ec"
+        }
+      ],
+      "expected_artifacts": [
+        "outputs/meeting_feedback.xlsx"
+      ],
+      "scorer_revision": "synthetic-local-scorer-0.1.0",
+      "scorer_path": "runs/review/admission-closure-20261212/eval-side/admin-ask-for-meeting-feedback/scorer.py",
+      "scorer_sha256": "3e3967ac4fb03bb959d680a390ddd13232ccf4a0c726aa3794ce3907149f672f",
+      "calibration_sha256": "91bf0c3311592f6b8ef9684c73bc78fa5dc5dcfbf56b70892a70a82f7cd2918f",
+      "answer_manifest_sha256": "df24130bc3836d57e1c09edfe56ecf6272a378cfe90c30b7b72e02cb782c8ade",
+      "calibration_status": "passed",
+      "local_max_score": 4,
+      "official_score_eligible": false,
+      "scoring_scope": "synthetic-local candidate pilot only"
+    }
+  ]
+}

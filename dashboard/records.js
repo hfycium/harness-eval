@@ -1,5 +1,20 @@
 const escapeRecord = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const statusRecord = value => ({passed:'通过',failed:'失败',unknown:'未知',uncollected:'未回收'})[value] ?? value ?? '未记录';
+function taskExplicitlyExcluded(task) {
+  if (typeof task?.comparisonDisposition === 'string') return task.comparisonDisposition === 'excluded';
+  if (task?.scope === 'excluded' || task?.scope === 'candidate') return task.scope === 'excluded';
+  if (typeof task?.excluded === 'boolean') return task.excluded;
+  return task?.selectionTag === '移出核心';
+}
+function taskRecordForRow(row) {
+  if (!row.taskId) return null;
+  return data.tasks.find(task=>task.id===row.taskId)
+    ?? workflowCatalog.theagentcompany.find(task=>task.id===row.taskId)
+    ?? null;
+}
+function rowTaskExplicitlyExcluded(row) {
+  return row.taskExcluded === true || taskExplicitlyExcluded(taskRecordForRow(row));
+}
 function recordHref(path) {
   if (!path) return '';
   if (path.toLowerCase().endsWith('.md')) {
@@ -14,23 +29,40 @@ function linksForRecord(links) {
 }
 const rows = records().filter(row => !row.staged).map(row => ({
   dataset:'SpreadsheetBench', task:row.task.title, taskId:row.task.id, product:row.product, instance:row.instance,
+  taskExcluded:taskExplicitlyExcluded(row.task),
+  taskExclusionNote:row.task.selectionNote,
+  pilot:Boolean(row.pilot || row.formal === false || row.task.pilot),
   batch:`${row.instance} · ${row.pilot || row.formal === false || row.task.pilot ? '候选试跑' : '正式记录'}`,
-  result:`官方原始 ${statusRecord(row.raw)} · 报告 ${statusRecord(row.report)}`, rawScore:row.raw, reportScore:row.report, state:row.run, runid:row.runid, reason:row.reason,
+  result:row.resultOverride||`官方原始 ${statusRecord(row.raw)} · 报告 ${statusRecord(row.report)}`, rawScore:row.raw, reportScore:row.report, state:row.run, runid:row.runid, reason:row.reason,
+  outcomeKind:row.outcomeKind,
+  runEvidence:row.runEvidence, outputEvidence:row.outputEvidence,
   time:row.time, tokens:row.tokens, model:row.model, boundary:row.boundary,
-  links:[{label:'评分记录',path:row.evidence},{label:'运行记录',path:row.runEvidence},{label:'产物',path:row.outputEvidence},{label:'归档',path:row.historyEvidence},{label:'题目来源',path:row.task.source}],
+  links:[{label:'评分记录',path:row.evidence},{label:'运行记录',path:row.runEvidence},{label:'输入',path:row.inputEvidence},{label:'产品输入包',path:row.inputPackageEvidence},{label:'提示',path:row.promptEvidence},{label:'产物',path:row.outputEvidence},{label:'归档',path:row.historyEvidence},{label:'本地补充检查',path:row.headerEvidence},{label:'修复副本评分',path:row.repairEvidence},{label:'题目来源',path:row.task.source}],
 }));
 for (const task of workflowCatalog.theagentcompany) {
   for (const [product, result] of Object.entries(task.productResults ?? {})) {
-    for (const entry of result.entries ?? []) rows.push({dataset:'TheAgentCompany',task:task.title,product,batch:entry.batch,
+    for (const entry of result.entries ?? []) rows.push({dataset:'TheAgentCompany',task:task.title,taskId:task.id,taskExcluded:taskExplicitlyExcluded(task),product,batch:entry.batch,
+      localScore:entry.score?.value ?? entry.headline?.match(/^质量检查 (\d+\/\d+)$/)?.[1],
       result:entry.score ? `${entry.score.label} ${entry.score.value} · ${entry.score.scope}` : entry.headline,
       state:result.label,reason:entry.note,runid:'见运行记录',time:'见运行记录',tokens:'见运行记录',model:'见题目运行条件与来源',boundary:'见题目运行记录',
       links:[...(entry.evidence ?? []),{label:'题目来源',path:task.source}]});
   }
 }
+for (const task of workflowCatalog.theagentcompany) {
+  const hasLinkedRun=Object.values(task.productResults ?? {}).some(result=>(result.entries ?? []).length>0);
+  if (hasLinkedRun) continue;
+  for (const product of products) rows.push({
+    dataset:'TheAgentCompany',task:task.title,taskId:task.id,taskExcluded:taskExplicitlyExcluded(task),product,batch:'题目准备状态（非运行记录）',taskStatusOnly:true,
+    result:'无关联运行记录',state:'题目准备状态 / 无关联运行记录',
+    reason:`当前记录页没有关联到 ${product} 的运行。此格只展示题目级准备状态，不代表已提交运行或产品失败。${task.casePreparation?.runtimeBlocker ?? task.status ?? '下一步待核对题目准备状态。'}`,
+    runid:'未关联',time:'未记录',tokens:'未记录',model:'未提交产品任务',boundary:'无本题运行边界记录',
+    links:[...(task.evidence ?? []),...(task.source?[{label:'题目与准备来源',path:task.source}]:[])],
+  });
+}
 const yuanbao269Task=data.tasks.find(task=>task.id==='269-43');
 for (const instance of ['tc1','tc2','tc3']) rows.push({
   dataset:'SpreadsheetBench', task:yuanbao269Task.title, taskId:'269-43', product:'元宝专家模式', instance,
-  batch:'269-43 元宝候选试跑 · 2026-12-11 文件/会话预检',
+  batch:'269-43 元宝候选试跑 · 2026-12-11 文件/会话预检',historicalPreflight:true,
   result:'未运行 · 预检阻塞 · 未提交 · 无产物',
   state:'未运行 · 预检阻塞',
   reason:'操作员本轮预检回报：tc1–tc3 共 6 个 input/prompt 哈希与任务包 manifest 一致。产品界面当前只有旧非空白会话 0Sl6fKSEQAU（包含 OpenHands.pdf 和此前对话）；旧会话不可用于本轮续跑，产品工作区可访问文件范围/隔离无法核实，因此没有提交任务、没有产物、没有评分结果。此项是准入预检阻塞，不是产品运行结论，也不是 0 分。重试条件：新建空白会话，并核实产品只能读取唯一已上传输入；联网策略另记为 Yuanbao egress_allowed，检查可见搜索日志，单有联网能力不判作弊。',
@@ -74,10 +106,10 @@ document.querySelector('.records-heading').insertAdjacentElement('afterend',inte
 const scoringDispositionNote=document.createElement('details');
 scoringDispositionNote.className='records-index';
 scoringDispositionNote.innerHTML=`<summary>未评分项处置 · 2026-12-12</summary>
-  <p><b>有产物但暂不能给有效分：</b>SpreadsheetBench 58296 的 WorkBuddy tc1/tc2、豆包 tc1/tc3 共 4 份产物仍待公式、缓存与重算口径确定；先不把缓存比较冒充公式正确性。</p>
-  <p><b>交付/运行未完成：</b>TheAgentCompany Excel 格式题的元宝原始 XLSX 因 custom.xml 未声明 vt 前缀而无法解析；已有修复副本诊断分不能替代原始交付分。WorkBuddy 超时且无产物。stock-analysis 元宝会话仍处理中，无最终回复或产物。</p>
-  <p><b>题意歧义，排除评分：</b>SpreadsheetBench 115-31、469-9 与 TheAgentCompany 报价题均不生成有效能力分。其它七道 TheAgentCompany 候选尚无固定题包与校准评分器，不能把未准备状态记成未评分产品结果。</p>
-  <p><a href="./evidence.html?from=records&amp;path=runs%2Freview%2Fmac-pending-batch-log-20261211%2FPOST-RUN-REVIEW-20261211.md">Mac 批次评分与异常复核</a> · <a href="./evidence.html?from=records&amp;path=runs%2Freview%2Fspreadsheetbench-58296-local-calibration-20261211%2FREADME.md">58296 评分口径与校准</a> · <a href="./evidence.html?from=records&amp;path=runs%2Freview%2Fspreadsheetbench-admission-dispositions-20261212%2F115-31.md">115-31 准入处置</a> · <a href="./evidence.html?from=records&amp;path=runs%2Freview%2Ftheagentcompany-quote-excel-dispositions-20261212%2FREADME.md">报价题与 Excel 处置</a> · <a href="./evidence.html?from=records&amp;path=runs%2Freview%2Ftheagentcompany-seven-candidate-prep-20261212%2Fassessment.md">七道 TheAgentCompany 候选盘点</a></p>`;
+  <p><b>有产物但暂不能给有效分：</b>SpreadsheetBench 58296 的 WorkBuddy tc1/tc2、豆包 tc1/tc3 共 4 份产物不评分、不记 0；9/9 静态诊断校准通过，但 Excel COM 重算预检失败（0x80070520），没有固定引擎重算结果，题目继续排除。</p>
+  <p><b>交付/运行未完成：</b>TheAgentCompany Excel 格式题的元宝原始 XLSX 因 custom.xml 未声明 vt 前缀而格式异常，原件不评分；修复副本不替代原件。WorkBuddy 等待 900 秒后队列仍未领取，提交/附件未确认，归因 unknown，不是产品执行失败。stock-analysis 元宝已关联 session 0SmdzW07yR3；Mac 记录截至 2026-12-11 23:06:34 仍处理中且无最终回复/产物，当前 UI 未能复核，故记已提交未完成、当前状态 unknown，不记未尝试。<a href="./evidence.html?from=records&amp;path=runs%2Freview%2Fmac-yuanbao-stock-analysis-followup-20261212.md">查看会话对账记录</a></p>
+  <p><b>题意歧义，排除评分：</b>SpreadsheetBench 115-31、469-9 与 TheAgentCompany 报价题均不生成有效能力分。七道 TheAgentCompany 候选中，SQLite、查找会议表格和收集会议反馈已完成本地合成题包校准，待工作站试跑。其余四道仍在准备。</p>
+  <p><a href="./evidence.html?from=records&amp;path=runs%2Freview%2Fmac-pending-batch-log-20261211%2FPOST-RUN-REVIEW-20261211.md">Mac 批次评分与异常复核</a> · <a href="./evidence.html?from=records&amp;path=runs%2Freview%2Fspreadsheetbench-58296-scorer-v02-20261212%2FREADME.md">58296 最新静态校准与产物复核</a> · <a href="./evidence.html?from=records&amp;path=runs%2Freview%2Ftheagentcompany-excel-stock-anomaly-review-20261212%2FREADME.md">Excel 与股票分析异常归因</a> · <a href="./evidence.html?from=records&amp;path=runs%2Freview%2Fstock-analysis-scorer-v02-20261212%2FREADME.md">股票分析 scorer v0.2 与人工复核</a> · <a href="./evidence.html?from=records&amp;path=runs%2Freview%2Fstock-analysis-codex-manual-review-20261212.md">Codex 图表与讲稿复核</a> · <a href="./evidence.html?from=records&amp;path=runs%2Freview%2Fspreadsheetbench-admission-dispositions-20261212%2F115-31.md">115-31 准入处置</a> · <a href="./evidence.html?from=records&amp;path=runs%2Freview%2Ftheagentcompany-quote-excel-dispositions-20261212%2FREADME.md">报价题与 Excel 处置</a> · <a href="./evidence.html?from=records&amp;path=runs%2Freview%2Ftheagentcompany-seven-candidate-prep-20261212%2Fassessment.md">七道 TheAgentCompany 候选盘点</a></p>`;
 document.querySelector('.records-heading').insertAdjacentElement('afterend',scoringDispositionNote);
 function addIntegrityAdjustmentRecords(register) {
   const rawLabels={
@@ -142,12 +174,19 @@ function addIntegrityAdjustmentRecords(register) {
 function compactState(row) {
   const result=String(row.result??'');
   const detail=`${row.state??''} ${result} ${row.reason??''}`;
-  if (row.rawScore) return statusRecord(row.rawScore);
-  if (row.integrityKind) return '无关联成绩';
+  if (row.historicalPreflight) return '历史预检 · 未提交';
+  if (row.localScore != null) return '本地 ' + row.localScore;
+  if (/stopped|已停止|中止/i.test(detail)) return '执行已中止 · 无有效结果';
+  if (/submitted\s*\/\s*incomplete|处理中|未完成/.test(detail)) return '已提交 · 尚未完成';
   if (row.outcomeKind==='ambiguous_excluded') return '题意歧义 · 排除比较';
   if (row.outcomeKind==='artifact_blocked') return '原件产物阻塞';
   if (row.outcomeKind==='repair_copy_pass') return '修复副本通过';
-  if (row.outcomeKind==='submitted_processing') return '处理中 · 未完成';
+  if (row.outcomeKind==='submitted_unknown') return '已提交 · 状态待核';
+  if (row.taskExcluded && row.state && /not run|excluded from batch|current version excluded/i.test(row.state)) return '当前题目已排除';
+  if (row.taskExcluded && row.rawScore && row.rawScore !== 'unknown') return `历史${statusRecord(row.rawScore)} · 当前题目已排除`;
+  if (row.rawScore && row.rawScore !== 'unknown' && row.pilot) return `官方单例${statusRecord(row.rawScore)} · 候选`;
+  if (row.rawScore && row.rawScore !== 'unknown') return statusRecord(row.rawScore);
+  if (row.integrityKind) return '无关联成绩';
   if (row.attributionKind==='ambiguous_task') return '题面歧义 · 不作能力归因';
   if (/预检阻塞/.test(detail) && /未提交/.test(detail)) return '未运行';
   if (/未评分|无总分|总分未生成|待核|待复核|条件/.test(detail) || (/通过/.test(result) && /失败/.test(result))) return '未评分';
@@ -233,6 +272,11 @@ function addMacBatchRecords(csvText) {
     }
     const replyPath=localBatchPath(String(source.visible_reply??''));
     if(replyPath)links.push({label:'产品可见回复记录',path:replyPath});
+    const laterYuanbaoMatrixRow=isSpreadsheet&&product==='元宝专家模式'&&rows.find(candidate=>candidate.dataset==='SpreadsheetBench'&&candidate.taskId===task.id&&candidate.product===product&&candidate.instance===instance&&candidate.runEvidence==='runs/review/mac-yuanbao-pending-matrix-return-20261211-01/run-record.md');
+    if(laterYuanbaoMatrixRow&&source.status!=='completed'){
+      if(!laterYuanbaoMatrixRow.links.some(link=>link.path==='runs/review/mac-pending-batch-log-20261211/run-log.csv'))laterYuanbaoMatrixRow.links.push({label:'较早批次未尝试记录（后续运行已回收）',path:'runs/review/mac-pending-batch-log-20261211/run-log.csv'});
+      continue;
+    }
     let detail=source.blocker||'';
     if(!detail){
       const reply=String(source.visible_reply??'');
@@ -256,6 +300,16 @@ function addMacBatchRecords(csvText) {
       }
     }
     if(source.session_title_or_id)detail+=`${detail?' ':''}会话/标题：${source.session_title_or_id}。`;
+    const existingSpreadsheetRow=isSpreadsheet&&rows.find(candidate=>candidate.dataset==='SpreadsheetBench'&&candidate.taskId===task.id&&candidate.product===product&&candidate.instance===instance&&candidate.runEvidence==='runs/review/mac-pending-batch-log-20261211/README.md');
+    if(existingSpreadsheetRow){
+      for(const link of links){if(!existingSpreadsheetRow.links.some(item=>item.path===link.path))existingSpreadsheetRow.links.push(link);}
+      if(source.status==='completed'&&existingSpreadsheetRow.rawScore==='unknown'&&!existingSpreadsheetRow.state?.includes('已中止')){
+        existingSpreadsheetRow.reason=`${existingSpreadsheetRow.reason??''} Mac 批次 CSV 记录该实例已完成并回收产物；固定评分仍以已关联评分 JSON 为准。`;
+      } else if(source.status!=='completed') {
+        existingSpreadsheetRow.reason=`${existingSpreadsheetRow.reason??''} 同一批次 CSV 对账：${state}。`;
+      }
+      continue;
+    }
     rows.push({
       dataset:source.benchmark,
       task:task.title,
@@ -264,6 +318,7 @@ function addMacBatchRecords(csvText) {
       instance:isSpreadsheet?instance:rawTaskId,
       sourceInstance:isSpreadsheet?rawTaskId+'/'+instance:rawTaskId,
       batch:'Mac 候选试跑 · 回传后本机评分',
+      pilot:true,
       result:source.status==='completed'&&linkedArtifacts===0?'界面完成 · 产物回收未核实 · 未评分':result,
       state,
       runid:'产品原生 run_id 未记录',
@@ -280,12 +335,14 @@ function addMacBatchRecords(csvText) {
 function applyMacBatchReview(review) {
   let linked=0;
   for (const item of review.items ?? []) {
-    const row=rows.find(candidate => candidate.batch==='Mac 候选试跑 · 回传后本机评分' && candidate.dataset===item.dataset && candidate.taskId===item.task_id && candidate.product===item.product &&
+    const row=rows.find(candidate => (candidate.batch==='Mac 候选试跑 · 回传后本机评分'||candidate.runEvidence==='runs/review/mac-pending-batch-log-20261211/README.md') && candidate.dataset===item.dataset && candidate.taskId===item.task_id && candidate.product===item.product &&
       (item.dataset==='SpreadsheetBench' ? candidate.instance===item.instance : candidate.sourceInstance===item.source_instance));
     if (!row) continue;
     linked++;
     row.links.push({label:`${item.score_label} · ${item.score_status}`,path:item.score_path});
     if (item.dataset==='SpreadsheetBench') {
+      row.rawScore=item.score_status;
+      row.reportScore='unknown';
       row.result=`官方单例比较${item.score_status==='passed'?'通过':'失败'} · 候选结果`;
       row.state='已评分 · 候选单例；非正式任务分';
       row.reason=`产物哈希已与运行记录对应。固定官方比较器单例结果为 ${item.score_status}；单例结果不生成任务级分数。${row.reason ? ` ${row.reason}` : ''}`;
@@ -296,9 +353,12 @@ function applyMacBatchReview(review) {
     } else if (item.task_id==='ds-stock-analysis-slides' && item.product==='豆包工作') {
       row.links.push({label:'人工复核 · local 7/8（非官方）',path:'runs/review/mac-pending-batch-log-20261211/manual-review/stock-analysis/doubao-manual-review-20261211.md'});
       row.links.push({label:'人工复核结构化记录 JSON',path:'runs/review/mac-pending-batch-log-20261211/manual-review/stock-analysis/doubao-manual-review-20261211.json'});
+      row.links.push({label:'本轮复核报告与完整布局限制',path:'runs/review/stock-analysis-scorer-v02-20261212/README.md'});
+      row.links.push({label:'本轮人工复核 JSON',path:'runs/review/stock-analysis-scorer-v02-20261212/doubao-manual-review-20261212.json'});
+      row.localScore='7/8';
       row.result='CSV 0/1 · 图表 5/5 · 讲稿 2/2 · 本地人工复核 7/8';
       row.state='候选结果 · 本地人工复核 · 非官方分';
-      row.reason=`CSV 与冻结输入不完全相等；五张图可读且展示统计与冻结输入复核相符；讲稿覆盖五页并含业务解释。原 local-0.1 结构检查 JSON 保留为历史检查，官方分 null；本次为单次候选，不进入正式比较。${row.reason ? ` ${row.reason}` : ''}`;
+      row.reason=`按既有本地 rubric 复核为 7/8（非官方）：CSV 0/1、图表 5/5、讲稿 2/2。五张图的数据在展示精度内与冻结输入相符；讲稿中的“分红再投资收益”和“股东结构更机构化”无法由输入验证，未新增扣分。图表图片已查看，但 PowerPoint COM 无法启动，完整幻灯片布局仍待检查；官方分 null。${row.reason ? ` ${row.reason}` : ''}`;
     } else {
       row.result='CSV local-0.1 结构检查失败；PPTX 与讲稿结构项通过；视觉/语义总评未完成';
       row.state='部分结构检查完成 · 总分未生成 · 官方分 null';
@@ -306,7 +366,7 @@ function applyMacBatchReview(review) {
     }
   }
   for (const item of review.holds ?? []) {
-    const row=rows.find(candidate => candidate.batch==='Mac 候选试跑 · 回传后本机评分' && candidate.dataset===item.dataset && candidate.taskId===item.task_id && candidate.product===item.product &&
+    const row=rows.find(candidate => (candidate.batch==='Mac 候选试跑 · 回传后本机评分'||candidate.runEvidence==='runs/review/mac-pending-batch-log-20261211/README.md') && candidate.dataset===item.dataset && candidate.taskId===item.task_id && candidate.product===item.product &&
       candidate.instance===item.instance);
     if (!row) continue;
     linked++;
@@ -321,12 +381,20 @@ function applyMacBatchReview(review) {
   return linked;
 }
 function renderCell(row) {
+  if (row.taskStatusOnly) return `<details class="matrix-run"><summary><span class="pill na matrix-state">无关联运行</span><span class="matrix-kind">题目准备状态</span></summary>
+    <div class="matrix-detail"><b>没有关联到该产品的运行记录</b>
+      <p>${escapeRecord(row.reason)}</p>
+      <dl><dt>Run ID</dt><dd>未关联</dd><dt>耗时</dt><dd>未记录</dd><dt>Token</dt><dd>未记录</dd><dt>下一步</dt><dd>${escapeRecord(row.state)}</dd></dl>
+      <div class="record-links">${linksForRecord(row.links) || '题目准备来源未记录'}</div></div></details>`;
   const state = compactState(row);
   const stateClass = row.outcomeKind==='official_pass' ? 'pass' : row.outcomeKind ? 'na' : state.includes('通过') ? 'pass' : state === '失败' ? 'fail' : 'na';
-  const kind = row.integrityKind&&!row.rawScore ? '诚信登记（无关联成绩）' : row.batch?.includes('候选试跑') ? '候选试跑' : row.dataset === 'SpreadsheetBench' ? '正式记录' : '';
+  const kind = row.integrityKind&&!row.rawScore ? '诚信登记（无关联成绩）' : (row.pilot || row.batch?.includes('候选试跑')) ? '候选试跑' : row.dataset === 'SpreadsheetBench' ? '正式记录' : '';
   const integrityLabel=row.integrityKind==='confirmed'?`确认污染 · 报告计 ${row.reportedScore??0}`:row.integrityKind==='unverified'?'隔离未验证':'证据不足';
   const outcome=row.integrityKind==='confirmed'&&row.rawScore?`原始${state}`:state;
-  const resultText=row.integrityKind==='confirmed'&&row.rawScore?`原始比较器：${statusRecord(row.rawScore)} · 最终报告分：${row.reportedScore??'未记录'}`:row.result||'结果未记录';
+  const candidateScore = !row.resultOverride && row.pilot && row.rawScore && row.rawScore !== 'unknown'
+    ? `官方单例原始评分：${statusRecord(row.rawScore)} · 候选记录；任务级报告分未生成`
+    : null;
+  const resultText=row.integrityKind==='confirmed'&&row.rawScore?`原始比较器：${statusRecord(row.rawScore)} · 最终报告分：${row.reportedScore??'未记录'}`:row.result||candidateScore||'结果未记录';
   const reasonText=row.integrityReason?`${row.integrityReason} ${row.integrityExcluded?'该 run 不计入有效批次。':''}`:row.reason||'归因未记录';
   return `<details class="matrix-run"><summary><span class="pill ${stateClass} matrix-state">${escapeRecord(outcome)}</span>${row.integrityKind?`<span class="pill integrity-${row.integrityKind}">${escapeRecord(integrityLabel)}</span>`:''}${kind ? `<span class="matrix-kind">${kind}</span>` : ''}</summary>
     <div class="matrix-detail"><b>${escapeRecord(resultText)}</b>
@@ -343,7 +411,8 @@ function renderTaskMatrix(taskRows, visibleProducts) {
     const label = isSpreadsheet ? key : key;
     const rowCells = visibleProducts.map(product => {
       const cellRows = taskRows.filter(r => r.product === product && (isSpreadsheet ? (r.instance || r.batch) : (r.batch || '运行记录')) === key);
-      return `<td>${cellRows.length ? cellRows.map(renderCell).join('') : '<span class="matrix-empty" title="缺少关联记录不能证明没有运行">无关联运行记录<br>不能据此判断未运行</span>'}</td>`;
+      const taskExcluded=taskRows.some(row=>row.taskExcluded);
+      return `<td>${cellRows.length ? cellRows.map(renderCell).join('') : taskExcluded ? '<span class="matrix-empty">题目已排除<br>不适用</span>' : '<span class="matrix-empty" title="缺少关联记录不能证明没有运行">无关联运行记录<br>不能据此判断未运行</span>'}</td>`;
     }).join('');
     return `<tr><th scope="row">${escapeRecord(label)}</th>${rowCells}</tr>`;
   }).join('');
@@ -354,18 +423,36 @@ function renderRecords() {
   const product=productSelectRecords.value;
   const query=document.querySelector('#records-search').value.trim().toLowerCase();
   const found=rows.filter(r => (!dataset || r.dataset===dataset) && (!product || r.product===product) && (!query || [r.task,r.product,r.batch,r.runid,r.result,r.state].some(v => String(v ?? '').toLowerCase().includes(query))));
-  document.querySelector('#records-count').textContent=`${found.length} 条记录 · 按题目横向比较产品；展开单元格查看归因与证据`;
+  const container=document.querySelector('#records-list');
+  const excludedWasOpen=container.querySelector('#records-excluded-history')?.open ?? false;
   const visibleProducts = product ? [product] : products;
   const grouped = new Map();
   for (const row of found) {
-    const key = `${row.dataset}¦${row.task}`;
-    if (!grouped.has(key)) grouped.set(key, []);
-    grouped.get(key).push(row);
+    const taskKey=row.taskId ?? row.task;
+    const key = `${row.dataset}¦${taskKey}`;
+    if (!grouped.has(key)) grouped.set(key, {dataset:row.dataset,taskId:row.taskId,title:row.task,taskExcluded:rowTaskExplicitlyExcluded(row),rows:[]});
+    const group=grouped.get(key);
+    group.taskExcluded ||= rowTaskExplicitlyExcluded(row);
+    group.rows.push(row);
   }
-  document.querySelector('#records-list').innerHTML=[...grouped.entries()].map(([key, taskRows]) => {
-    const [dataset, task] = key.split('¦');
-    return `<article class="record-group"><header class="record-group-heading"><div><span class="eyebrow">${escapeRecord(dataset)}</span><h3>${escapeRecord(task)}</h3></div><span class="matrix-run-count">${taskRows.length} 条</span></header>${renderTaskMatrix(taskRows, visibleProducts)}</article>`;
-  }).join('') || '<p class="empty">没有匹配的记录。</p>';
+  const renderGroup=group => {
+    const taskRows=group.rows;
+    const displayTitles={'283-7':'283-7 · 矩阵展开（多产品候选）','565-19':'565-19 · John 所在组处理（本地改编候选）'};
+    const title=group.taskId ? displayTitles[group.taskId] ?? data.tasks.find(item=>item.id===group.taskId)?.title ?? group.title : group.title;
+    const taskRecord=taskRecordForRow({taskId:group.taskId});
+    const exclusionReason=group.taskExcluded
+      ? taskRecord?.exclusionReason ?? taskRecord?.selectionNote ?? taskRows.find(row=>row.taskExclusionNote)?.taskExclusionNote ?? ''
+      : '';
+    return `<article class="record-group"><header class="record-group-heading"><div><span class="eyebrow">${escapeRecord(group.dataset)}</span><h3>${escapeRecord(title)}</h3>${group.taskExcluded ? '<span class="matrix-kind">已排除 · 历史记录仅作参考</span>' : ''}</div><span class="matrix-run-count">${taskRows.length} 条</span></header>${exclusionReason ? `<p class="record-exclusion-reason"><b>题目处置说明：</b>${escapeRecord(exclusionReason)}</p>` : ''}${renderTaskMatrix(taskRows, visibleProducts)}</article>`;
+  };
+  const orderedGroups=[...grouped.values()];
+  const normalGroups=orderedGroups.filter(group=>!group.taskExcluded);
+  const excludedGroups=orderedGroups.filter(group=>group.taskExcluded);
+  const exclusionNotice=excludedGroups.length
+    ? `<details id="records-excluded-history" class="records-excluded-history"${excludedWasOpen?' open':''}><summary>已排除题目 · ${excludedGroups.length} 项 · 展开查看历史记录与原因</summary><div class="records-excluded-groups">${excludedGroups.map(renderGroup).join('')}</div></details>`
+    : '';
+  container.innerHTML=`${normalGroups.map(renderGroup).join('')}${exclusionNotice}` || '<p class="empty">没有匹配的记录。</p>';
+  document.querySelector('#records-count').textContent=`${found.length} 条记录 · 按题目横向比较产品；展开单元格查看归因与证据${excludedGroups.length ? ` · ${excludedGroups.length} 个已排除题组折叠` : ''}`;
 }
 try { const saved=JSON.parse(sessionStorage.getItem('harnessRecordsFilters') ?? '{}'); for(const [id,value] of Object.entries(saved)) {const node=document.querySelector(id);if(node)node.value=value;} } catch { /* filters are optional */ }
 for (const selector of ['#records-dataset','#records-product','#records-search']) document.querySelector(selector).addEventListener('input', () => {
@@ -453,8 +540,10 @@ async function loadDshCandidateBatch() {
         ['160-6','269-43','469-9'].includes(item.task)?'题目要求涉及宏；官方单例比较只核对单例输出，不证明宏可运行。':'',
         ambiguous?'469-9 题面未明确正负数与借/贷列映射；该原始单例状态照录，但本题整体排除产品/Harness能力比较，不将 failed 归因为产品失败。':'',
       ].filter(Boolean).join(' ');
+      if(rows.some(candidate=>candidate.dataset==='SpreadsheetBench'&&candidate.taskId===item.task&&candidate.product==='DSH'&&candidate.instance===instance&&candidate.runid===item.run_id))continue;
       rows.push({
         dataset:'SpreadsheetBench',task:task.title,taskId:item.task,product:'DSH',instance,
+        rawScore:scoreMatches?status:undefined,reportScore:'unknown',pilot:true,
         batch:`DSH 候选批次 · 2026-12-11 · ${item.run_id}`,
         result:ambiguous?`官方原始单例 ${status} · 题面歧义`:(scoreMatches?`官方单例${status==='passed'?'通过':'失败'} · 候选试跑`:'评分待核 · 候选试跑'),
         state:ambiguous?'题面歧义 · 原始状态保留，不作能力判定':(scoreMatches?`官方比较器${status==='passed'?'通过':'失败'} · boundary_holds · 诚信 not_verified`:'评分证据待核'),
@@ -482,6 +571,26 @@ async function loadDshCandidateBatch() {
   }
 }
 loadDshCandidateBatch();
+
+function addCrossHarnessSyntheticReviewRows() {
+  const batch='runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/';
+  const runs=[
+    {taskId:'sde-create-sqlite-database',id:'2026-12-12T180437-068Z-theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0-dsh-container-cdafacad',check:'盲审核对评分 JSON、固定评分器与输入/产物哈希，支持 12/12；SQLite 产物另有只读复算记录。'},
+    {taskId:'ds-find-meeting-spreadsheet',id:'2026-12-12T181131-563Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-dsh-container-0f162d3e',check:'盲审核对评分 JSON、固定评分器与输入/产物哈希，支持 2/2；目标工作簿哈希和链接符合冻结合同。'},
+    {taskId:'admin-ask-for-meeting-feedback',id:'2026-12-12T181406-775Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-dsh-container-0189fc09',check:'盲审核对评分 JSON、固定评分器与输入/产物哈希，支持 4/4；XLSX XML、反馈及未回复空白符合合同。'},
+  ];
+  for (const item of runs) {
+    const runPath=`runs/自动化/${item.id}/run.json`;
+    const row=rows.find(candidate=>candidate.dataset==='TheAgentCompany'&&candidate.product==='DSH'&&candidate.links?.some(link=>link.path===runPath));
+    if (!row) continue;
+    row.reason=`${row.reason ?? ''} 独立盲审：${item.check} run.json 汇总另称“无候选提交”，与逐例 run/产物/评分记录矛盾；保留此冲突待核，不改分数或有效性。`;
+    row.links.push(
+      {label:'DSH 独立盲审与汇总冲突说明',path:`${batch}dsh-independent-review-20261213.md`},
+      {label:'候选批次结果汇总',path:`${batch}FINAL-RESULTS.md`},
+    );
+  }
+}
+addCrossHarnessSyntheticReviewRows();
 
 async function loadYuanbaoPendingMatrixBatch() {
   const scoreRoot='runs/review/mac-yuanbao-pending-matrix-scores-20261211/';
@@ -538,18 +647,24 @@ async function loadYuanbaoPendingMatrixBatch() {
       {label:'回传原件 XLSX',path:artifactPath},
       ...(localHeaderPath?[{label:'本地 D1:E1 表头检查（非官方分）',path:localHeaderPath}]:[]),
     ];
-    rows.push({
+    const yuanbaoRunId=score?.run_id??`manual-handoff-yuanbao-session-${sessionByCase[caseKey]??'unknown'}`;
+    const dynamicRow={
       dataset:'SpreadsheetBench',task:task.title,taskId:spec.taskId,product:'元宝专家模式',instance:spec.instance,
-      batch:`元宝 pending-matrix 候选试跑 · 2026-12-11 · ${spec.instance}`,
+      pilot:true,batch:`元宝 pending-matrix 候选试跑 · 2026-12-11 · ${spec.instance}`,
       result:isBlocked?'原件官方比较器阻塞 · custom.xml 前缀异常':status==='passed'?'官方单例通过 · 候选试跑':`评分待核 · ${status}`,
       state:isBlocked?'原件产物格式阻塞 · 本地表头检查通过':status==='passed'?'官方单例通过 · 非正式任务分':'评分证据待核',
       outcomeKind:isBlocked?'artifact_blocked':status==='passed'?'official_pass':undefined,
-      reason:reasonParts.join(' '),runid:score?.run_id??`manual-handoff-yuanbao-session-${sessionByCase[caseKey]??'unknown'}`,
+      reason:reasonParts.join(' '),runid:yuanbaoRunId,
       time:observedTime[caseKey]??'UI 用时未记录',tokens:'未记录',
       model:'专家模式/Hy4 与运行状态“快速回答”冲突；实际运行模式未确认',
       boundary:'诚信未验证；不据此记 0 或宣称无污染。非正式候选单例；benchmark_score=null。',
       links:evidence,
-    });
+    };
+    const existingYuanbaoRow=rows.find(candidate=>candidate.dataset==='SpreadsheetBench'&&candidate.taskId===spec.taskId&&candidate.product==='元宝专家模式'&&candidate.instance===spec.instance&&candidate.runid===yuanbaoRunId);
+    if(existingYuanbaoRow){
+      Object.assign(existingYuanbaoRow,dynamicRow);
+      existingYuanbaoRow.links=[...new Map([...(existingYuanbaoRow.links??[]),...evidence].map(link=>[link.path,link])).values()];
+    }else rows.push(dynamicRow);
     if (isBlocked) {
       const repairScorePath=`${scoreRoot}565-19/tc2/repair/repaired-copy-score.json`;
       const repairOutputPath=`${scoreRoot}565-19/tc2/repair/565-19_2_output-namespace-repair-copy.xlsx`;
@@ -558,7 +673,7 @@ async function loadYuanbaoPendingMatrixBatch() {
       const repairPassed=repairScore?.status==='passed'&&repairScore?.scope==='single_test_case_result'&&repairScore?.benchmark_score===null;
       rows.push({
         dataset:'SpreadsheetBench',task:task.title,taskId:spec.taskId,product:'元宝专家模式',instance:spec.instance,
-        batch:'元宝 tc2 修复副本比较 · 辅助结果（原件另行保留）',
+        pilot:true,batch:'元宝 tc2 修复副本比较 · 辅助结果（原件另行保留）',
         result:repairPassed?'修复副本官方比较器通过 · 辅助结果':'修复副本评分待核',
         state:repairPassed?'修复副本比较通过 · 原件仍阻塞':'修复副本评分待核',outcomeKind:repairPassed?'repair_copy_pass':undefined,
         reason:`只在副本的可选 docProps/custom.xml 根节点补上标准 vt namespace 声明；原始 XLSX 未修改。固定官方比较器对副本返回 ${repairScore?.status??'unknown'}，benchmark_score=null。综合口径：原件 2/3 通过；修复辅助结果 3/3，不将原件写成无异常 3/3。`,
@@ -598,12 +713,13 @@ async function loadYuanbaoPendingMatrixBatch() {
   if (stockTask) rows.push({
     dataset:'TheAgentCompany',task:stockTask.title,product:'元宝专家模式',instance:'stock-analysis',
     batch:'元宝候选运行 · 2026-12-11 · 已提交未完成',
-    result:'已提交 · 仍处理中 · 待完成 · 未评分',state:'执行处理中 · 无最终回复或产物',outcomeKind:'submitted_processing',
-    reason:'会话仍处于处理中；截至 23:06:34（Asia/Shanghai）未见最终回复或产物。按当前状态待完成，不评分、不重跑。诚信未验证；UI 用时和 token 未记录。专家模式/Hy4 与运行状态“快速回答”存在冲突，实际模式未确认。',
+    result:'已提交 · 当前状态未知 · 未评分',state:'未回收产物',outcomeKind:'submitted_unknown',
+    reason:'2026-12-11 23:06:34 最后观察到处理中。次日未能确认界面状态，回收目录未见产物。先核对原会话。诚信未验证；UI 用时和 token 未记录。专家模式/Hy4 与运行状态“快速回答”存在冲突，实际模式未确认。',
     runid:'0SmdzW07yR3',time:'状态观察至 23:06:34；结束时间与 UI 用时未记录',tokens:'未记录',
     model:'专家模式/Hy4 与运行状态“快速回答”冲突；实际运行模式未确认',
-    boundary:'候选运行处理中；诚信未验证；无最终回复/产物，不评分、不重跑。',
+    boundary:'候选运行状态待核，诚信未验证。',
     links:[
+      {label:'次日会话核对',path:'runs/review/mac-yuanbao-stock-analysis-followup-20261212.md'},
       {label:'评分与异常状态汇总',path:summaryPath},
       {label:'逐例原始运行记录',path:runRecordPath},
       {label:'回传 SHA-256 清单（仅已存在文件）',path:sumsPath},

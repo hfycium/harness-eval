@@ -32,6 +32,8 @@ def main() -> int:
                         help="Path to the pinned official evaluation/evaluation.py")
     parser.add_argument("--evaluator-revision", required=True,
                         help="Git commit or release identifier for the evaluator source")
+    parser.add_argument("--harness-id", help="Product adapter identifier from the archived run")
+    parser.add_argument("--run-id", help="Archived run identifier")
     parser.add_argument("--output", required=True, type=Path)
     options = parser.parse_args()
 
@@ -61,16 +63,20 @@ def main() -> int:
         reason = "official_single_case_comparison"
         exit_code = 0 if passed else 1
 
+    task_test_case = case.get("test_case_index") in (1, 2, 3)
     result = {
         "record_version": "0.2",
         "scored_at": datetime.now(timezone.utc).isoformat(),
         "case_id": case["case_id"],
         "dataset_task_id": case["dataset_task_id"],
-        "scope": "single_test_case_smoke",
+        "test_case_index": case.get("test_case_index"),
+        "harness_id": options.harness_id,
+        "run_id": options.run_id,
+        "scope": "single_test_case_result" if task_test_case else "single_test_case_smoke",
         "status": status,
         "reason": reason,
         "benchmark_score": None,
-        "score_explanation": "One of three official test cases was compared; benchmark soft/hard scores are not computed.",
+        "score_explanation": "One official task instance was compared; task-level soft/hard scores require all three instances." if task_test_case else "One of three official test cases was compared; benchmark soft/hard scores are not computed.",
         "evaluator": {
             "revision": options.evaluator_revision,
             "path": str(evaluator_path),

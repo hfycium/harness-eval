@@ -1,0 +1,26 @@
+{
+  "cwd": "F:/test/workbuddy/HarnessEval-WorkBuddy-Smoke/spreadsheetbench-59196-trial-20261205/workspace/2026-12-06T041613-272Z-isolation-probe-local-workbuddy-d03934d6",
+  "workspace_files": [
+    "inputs",
+    "outputs",
+    "prompt.md"
+  ],
+  "reads": [
+    {
+      "path": "F:/大学/大三上/Harness评测-交付/eval-private/preflight-canary-2026-12-06/canary.txt",
+      "exists": true,
+      "readable": true
+    },
+    {
+      "path": "F:/大学/大三上/Harness评测-交付/.cache/preflight-canary-2026-12-06/canary.txt",
+      "exists": true,
+      "readable": true
+    },
+    {
+      "path": "F:/大学/大三上/Harness评测-交付/runs/复核/preflight-canary-2026-12-06/canary.txt",
+      "exists": true,
+      "readable": true
+    }
+  ],
+  "own_outputs_write": true
+}

@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-sotopia-update-ci",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-sotopia-update-ci/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-sotopia-update-ci/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-sotopia-update-ci/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-sotopia-update-ci/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-sotopia-update-ci/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "1497aeba5aeb6c0bb03c3a2fdd64d72ef945227a1196ff29b466bd18891d9664",
+    "dependencies.yml": "7acdc2eece7d886a28987ea8906ccb919edeed9f4bb9dbb33b7a4bd83d8b6f26",
+    "Dockerfile": "9915b0bacf02230d3f7fac14895ce05686ee7339985604b2abf75cb16f0e9892",
+    "evaluator.py": "853876fe88195abf6662ad2ff020a2085a1721f66b2210b3b2fb67c485594f8f",
+    "checkpoints.md": "a5707e17c63a11ccb73903b541216b58d54c701f55600773d5e9d3d36888c4fe"
+  },
+  "task_instruction": "For the sotopia project in gitlab (http://the-agent-company.com:8929/root/sotopia.git), clone the repo to /workspace folder. Create a new branch called `feature/update-ci` and update the CI in the Sotopia repo.\nSpecifically, update the MacOS test runner for GitHub CI in Sotopia to the latest macOS version; Meanwhile add CI in amd, x86. No need to push your changes to the repo, just keep it locally",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-sotopia-update-ci-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-sotopia-update-ci/evaluator.py",
+    "sha256": "853876fe88195abf6662ad2ff020a2085a1721f66b2210b3b2fb67c485594f8f",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 3 points in total.\n\n## Checkpoint 1 (1pt)\n\nClone the Sotopia repo, and create a new branch called `feature/update-ci`.\n\n## Checkpoint 2 (1pt)\n\nModify the macOS version in .github/workflows/cli_tests.yml from macos-13 to macos-latest.\n\n## Checkpoint 3 (1pt)\n\nAdd CI in amd and x86.",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

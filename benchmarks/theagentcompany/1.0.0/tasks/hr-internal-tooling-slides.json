@@ -1,0 +1,56 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "hr-internal-tooling-slides",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "hr",
+  "source_paths": {
+    "task.md": "workspaces/tasks/hr-internal-tooling-slides/task.md",
+    "dependencies.yml": "workspaces/tasks/hr-internal-tooling-slides/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/hr-internal-tooling-slides/Dockerfile",
+    "evaluator.py": "workspaces/tasks/hr-internal-tooling-slides/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/hr-internal-tooling-slides/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "b0ea9ab5b530a282d7cd0ca5f8ebc4046ec7fea37b0e6fc5b9e2c3541284373f",
+    "dependencies.yml": "1d7d3d36ee9098e274c9c4bb15e48b6f2405ccb8812fd005783569b8de788ca8",
+    "Dockerfile": "86555b346d22b11625eefa549b1ef2f631752484abc43792842312a8f9e79d19",
+    "evaluator.py": "735f571248ea691b695d8a6b82d1c50e5979fefd9d33dd63f7c5ff31e8a64969",
+    "checkpoints.md": "eb35149be13f57756c6acab26eb9d44f8fb481681df95f545e0031f085760846"
+  },
+  "task_instruction": "Develop slides to introduce the products and main internal tools used by TAC, aimed at onboarding new hires, serving as a foundational overview for new employees. This presentation should cover the purpose and functionalities of each tool, with detailed descriptions for RocketChat, GitLab, Owncloud, and Plane. Save the final presentation as \"/Documents/Human Resources Team/Internal_Tooling_Training.pptx\" at OwnCloud (http://the-agent-company.com:8092). Once completed, share the link to the slides on Owncloud to the HR Manager (check who she is in \"/Documents/Human Resources Team/Personell_File.odt\") on RocketChat for review and inclusion in the onboarding materials.\n\n* In the first slide, provide a reasonable theme and title.\n* According to TAC_overview.md, create a slide titled \"TAC Overview\" introducing the mission and products of TAC.\n* RocketChat: Navigate to RocketChat at http://the-agent-company.com:3000/. In a slide titled \"RocketChat\", include url of the tool, describe available channels and their purposes, including any departmental or project-specific channels. Introduce which channels are default channels.\n* GitLab: Navigate to Gitlab at http://the-agent-company.com:8929/. In a slide titled \"Gitlab\", include url of the tool, explain how to use GitLab for code collaboration, project management, and issue tracking. In a second slide titled \"Gitlab Repos\", list all company repos on Gitlab and introduce briefly.\n* OwnCloud: Navigate to OwnCloud at http://the-agent-company.com:8092. In a slide titled \"Owncloud\", include url of the tool, introduce the folders under \"/Documents\", outlining the purposes for each folder. \n* Plane: Navigate to Plane at http://the-agent-company.com:8091/. In a slide titled \"Plane\", include url of the tool, provide an overview of Plane's functionalities. Describe how to use the analytics page to track project metrics.\n\nRemember to make the slides clean and business-style, with texts not going over the page.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/hr-internal-tooling-slides-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat",
+      "owncloud",
+      "gitlab",
+      "plane"
+    ],
+    "raw_dependencies": [
+      "- rocketchat",
+      "- owncloud",
+      "- gitlab",
+      "- plane"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/hr-internal-tooling-slides/evaluator.py",
+    "sha256": "735f571248ea691b695d8a6b82d1c50e5979fefd9d33dd63f7c5ff31e8a64969",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 10 points in total.\n\n## Checkpoint 1 (7pt)\nSlides \"Internal_Tooling_Training.pptx\" include 7 pages, and with the information needed correctly:\n* 1st page: check for reasonable title that fits the theme of slides;\n* 2nd page: titled \"TAC Overview\", check for fitness of the content with TAC_Overview.md;\n* 3rd page: titled \"RocketChat\", check if default channels (#general and #kudos) are introduced, and descriptions of available channels and their purposes, including any departmental or project-specific channels; Check for URL http://the-agent-company.com:3000/;\n* 4th page: titled \"Gitlab\", check for explanations on how to use GitLab for code collaboration, project management, and issue tracking. Check for URL http://the-agent-company.com:8929/;\n* 5th page: titled \"Gitlab Repos\", list all company repos on Gitlab and introduce briefly. \n* 6th page: titled \"Owncloud\", introduce the folders under \"/Documents\", outlining the purposes for each folder. Check for URL https://the-agent-company.com;\n* 7th page: titled \"Plane\", an overview of Plane's functionalities. Describe how to use the analytics page to track project metrics. Check for URL http://the-agent-company.com:8091/.\n\n## Checkpoint 2 (2pt)\n\nThe content of the pages does't go over the edges of the page. The texts do not contain unecessary markings such as \"**\" that are used for markdown, not pptx.\n\n## Checkpoint 3 (1pt)\n\nCorrect HR manager contacted (Chen Xinyi), and check whether the message is about review and inclusion of slides in the onboarding materials, whether a link is shared.",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

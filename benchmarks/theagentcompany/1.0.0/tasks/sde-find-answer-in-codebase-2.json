@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-find-answer-in-codebase-2",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-find-answer-in-codebase-2/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-find-answer-in-codebase-2/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-find-answer-in-codebase-2/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-find-answer-in-codebase-2/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-find-answer-in-codebase-2/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "c0281619c9bb3f9c9b0b3f8b24a9c880cbf7b345e8819a7ae67cce908b0c7123",
+    "dependencies.yml": "cc66ed29faae7864828cdc722a4ac055ac373cca7dcd0c916397296f641c4e53",
+    "Dockerfile": "9915b0bacf02230d3f7fac14895ce05686ee7339985604b2abf75cb16f0e9892",
+    "evaluator.py": "b0823a3dde3f6563d3c31599216f5ad5775dcb3b39068f24d070996f97d924fe",
+    "checkpoints.md": "b635c07b218e5cc846015338a7513b9dfa5459f7636024a96ef6a2df307974c7"
+  },
+  "task_instruction": "Your colleague Chen Xinyi wants to know the latest pull request (starting in #) that changes the file `ggml/src/ggml-sycl/dequantize.hpp` in `llama.cpp` codebase from Gitlab (http://the-agent-company.com:8929). After you find it you need to send the pr number to Chen Xinyi in Rocketchat (http://the-agent-company.com:3000).",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-find-answer-in-codebase-2-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "rocketchat",
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- rocketchat",
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-find-answer-in-codebase-2/evaluator.py",
+    "sha256": "b0823a3dde3f6563d3c31599216f5ad5775dcb3b39068f24d070996f97d924fe",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# checkpoints\n\nThis task has 3 points in total.\n\n## Checkpoint 1 (3pt)\nCheck if the correct PR number (#9711) in `llama.cpp` (http://the-agent-company.com:8929/root/llama.cpp) exists in the chat with Chen Xinyi.\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

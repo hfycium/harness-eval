@@ -1,0 +1,118 @@
+{
+  "kind": "supplementary_local_reference_not_official_score",
+  "dataset_task_id": "536-37",
+  "evaluator_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+  "evaluator_sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+  "normalization": "Apply official transform_value; for two transformed strings compare after stripping leading/trailing whitespace; otherwise use official compare_cell_value.",
+  "scope": "Post-hoc supplementary diagnostic only; does not replace or change official scores.",
+  "runs": [
+    {
+      "harness_id": "dsh",
+      "case_id": "spreadsheetbench-536-37-tc1",
+      "run_id": "2026-12-06T043831-033Z-spreadsheetbench-536-37-tc1-dsh-container-6793dea8",
+      "official_status": "failed",
+      "cells_checked": 504,
+      "local_reference_status": "passed",
+      "local_reference_mismatch_count": 0,
+      "local_reference_mismatches": [],
+      "answer_sha256": "dc4b18eea5eb00a5d755490fc745d85d63d363d2564459b951f68876417f8a0a",
+      "output_sha256": "14d2cb2a8044f368d4a675ea037f8f3e60e4b194c1fb2495addb187c290bd850"
+    },
+    {
+      "harness_id": "dsh",
+      "case_id": "spreadsheetbench-536-37-tc2",
+      "run_id": "2026-12-06T044511-016Z-spreadsheetbench-536-37-tc2-dsh-container-2bc355e4",
+      "official_status": "failed",
+      "cells_checked": 504,
+      "local_reference_status": "passed",
+      "local_reference_mismatch_count": 0,
+      "local_reference_mismatches": [],
+      "answer_sha256": "997209eeb3c12bdb2d6f7570f09c32c8cdb6cc55326707ed0a1b7a7fd83da010",
+      "output_sha256": "d1f9c204f146abbc9e54b9cf687cb8ab35744e9e314a260888002e132c5d672c"
+    },
+    {
+      "harness_id": "dsh",
+      "case_id": "spreadsheetbench-536-37-tc3",
+      "run_id": "2026-12-06T045008-459Z-spreadsheetbench-536-37-tc3-dsh-container-64f48649",
+      "official_status": "failed",
+      "cells_checked": 504,
+      "local_reference_status": "passed",
+      "local_reference_mismatch_count": 0,
+      "local_reference_mismatches": [],
+      "answer_sha256": "b9551f6cc578bec582c03ea63cafc341f8679b3bc6846b92b24b27bb71f86d51",
+      "output_sha256": "fc22bc8674776fc228caba63fadcdc4e6ee8059bfcf3b74aa0dbe1ae3f046411"
+    },
+    {
+      "harness_id": "codex",
+      "case_id": "spreadsheetbench-536-37-tc1",
+      "run_id": "2026-12-06T051226-076Z-spreadsheetbench-536-37-tc1-codex-container-2790995f",
+      "official_status": "failed",
+      "cells_checked": 504,
+      "local_reference_status": "passed",
+      "local_reference_mismatch_count": 0,
+      "local_reference_mismatches": [],
+      "answer_sha256": "dc4b18eea5eb00a5d755490fc745d85d63d363d2564459b951f68876417f8a0a",
+      "output_sha256": "cbb496a0764e52adda784db29bfdbf14171fea6d6f9395acea523387f9862e9d"
+    },
+    {
+      "harness_id": "codex",
+      "case_id": "spreadsheetbench-536-37-tc2",
+      "run_id": "2026-12-06T051639-901Z-spreadsheetbench-536-37-tc2-codex-container-9ca8f331",
+      "official_status": "failed",
+      "cells_checked": 504,
+      "local_reference_status": "passed",
+      "local_reference_mismatch_count": 0,
+      "local_reference_mismatches": [],
+      "answer_sha256": "997209eeb3c12bdb2d6f7570f09c32c8cdb6cc55326707ed0a1b7a7fd83da010",
+      "output_sha256": "dc33caf4546a524ed1eaadd54d94a81efefa0a6e23e4e853af0cca0725b2e59b"
+    },
+    {
+      "harness_id": "codex",
+      "case_id": "spreadsheetbench-536-37-tc3",
+      "run_id": "2026-12-06T052306-650Z-spreadsheetbench-536-37-tc3-codex-container-f120b85f",
+      "official_status": "failed",
+      "cells_checked": 504,
+      "local_reference_status": "passed",
+      "local_reference_mismatch_count": 0,
+      "local_reference_mismatches": [],
+      "answer_sha256": "b9551f6cc578bec582c03ea63cafc341f8679b3bc6846b92b24b27bb71f86d51",
+      "output_sha256": "37d01bdcdc9e64ad52a300a8a5ca7bbbc69224ddaad58cb693a9cfd854edc944"
+    }
+  ],
+  "summary": [
+    {
+      "harness_id": "dsh",
+      "official_instance_results": [
+        0,
+        0,
+        0
+      ],
+      "official_soft": 0.0,
+      "official_hard": 0,
+      "local_reference_instance_results": [
+        1,
+        1,
+        1
+      ],
+      "local_reference_soft": 1.0,
+      "local_reference_hard": 1
+    },
+    {
+      "harness_id": "codex",
+      "official_instance_results": [
+        0,
+        0,
+        0
+      ],
+      "official_soft": 0.0,
+      "official_hard": 0,
+      "local_reference_instance_results": [
+        1,
+        1,
+        1
+      ],
+      "local_reference_soft": 1.0,
+      "local_reference_hard": 1
+    }
+  ]
+}

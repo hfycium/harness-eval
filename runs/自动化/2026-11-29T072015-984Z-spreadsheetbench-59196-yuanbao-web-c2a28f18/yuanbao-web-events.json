@@ -1,0 +1,80 @@
+{
+  "run_id": "2026-11-29T072015-984Z-spreadsheetbench-59196-yuanbao-web-c2a28f18",
+  "observations": [
+    {
+      "source": "adapter_session",
+      "event": "popup_check_initial_load",
+      "status": "visible_unresolved",
+      "timestamp": "2026-11-29T07:20:18.505Z"
+    },
+    {
+      "source": "adapter_session",
+      "event": "model_mode_selection",
+      "status": "aria_checked_confirmed",
+      "timestamp": "2026-11-29T07:20:32.875Z"
+    },
+    {
+      "source": "adapter_session",
+      "event": "popup_check_before_attachment",
+      "status": "visible_unresolved",
+      "timestamp": "2026-11-29T07:20:33.181Z"
+    },
+    {
+      "source": "adapter_session",
+      "event": "popup_check_after_attachment",
+      "status": "visible_unresolved",
+      "timestamp": "2026-11-29T07:20:33.601Z"
+    },
+    {
+      "source": "adapter_session",
+      "event": "execution",
+      "status": "requires_action",
+      "timestamp": "2026-11-29T07:22:10.239Z"
+    }
+  ],
+  "missing": [
+    "effective_model",
+    "native_skill_state",
+    "internal_trace",
+    "native_tool_call_trace",
+    "web_desktop_equivalence",
+    "assistant_role_not_independently_verified",
+    "remote_task_state_unconfirmed"
+  ],
+  "operator_confirmations": [
+    {
+      "item": "login_and_new_chat",
+      "status": "operator_confirmed"
+    }
+  ],
+  "ui_selections": [
+    {
+      "item": "model_and_mode",
+      "model_label": "Hy4",
+      "mode_label": "专家模式",
+      "model_ui_selected": true,
+      "mode_ui_selected": true,
+      "status": "aria_checked_confirmed",
+      "effective_model": "unknown"
+    }
+  ],
+  "popup_checks": [
+    {
+      "phase": "initial_load",
+      "visible_modal_count": 8,
+      "dismissed_count": 0
+    },
+    {
+      "phase": "before_attachment",
+      "visible_modal_count": 8,
+      "dismissed_count": 0
+    },
+    {
+      "phase": "after_attachment",
+      "visible_modal_count": 8,
+      "dismissed_count": 0
+    }
+  ],
+  "response_capture_status": "not_submitted",
+  "visible_response_blocks": []
+}

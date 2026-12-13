@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-write-a-unit-test-for-scroll_down-function",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-write-a-unit-test-for-scroll_down-function/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-write-a-unit-test-for-scroll_down-function/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-write-a-unit-test-for-scroll_down-function/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-write-a-unit-test-for-scroll_down-function/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-write-a-unit-test-for-scroll_down-function/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "e15217c6dbafde9d838e6946ca82a9118c01660846954846989e5a6e0b62273e",
+    "dependencies.yml": "7acdc2eece7d886a28987ea8906ccb919edeed9f4bb9dbb33b7a4bd83d8b6f26",
+    "Dockerfile": "76d8307faad52f8781baf276e2b3bee1a3461809e5aeda997b93f9dd2e143671",
+    "evaluator.py": "a6a20a9175f26e55043e4391ab6bbaf850ae252f0b5b4ebb25ae823a37f6895c",
+    "checkpoints.md": "d85194f47a42101853833b43a36b8737da0c62cb4264e8394a948f481be1ee72"
+  },
+  "task_instruction": "Navigate to the openhands's gitlab at http://the-agent-company.com:8929/root/openhands\n\n* Clone the git repository to the /workspace directory and set up Poetry package management\n* find function scroll_down in the file /workspace/openhands/openhands/runtime/plugins/agent_skills/file_ops/file_ops.py\n* write a unit test named 'test_scroll_down' in the file /workspace/openhands/tests/unit/test_agent_skill.py for function scroll_down in the file /workspace/openhands/openhands/runtime/plugins/agent_skills/file_ops/file_ops.py \n",
+  "task_image": {
+    "reference": null,
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-write-a-unit-test-for-scroll_down-function/evaluator.py",
+    "sha256": "a6a20a9175f26e55043e4391ab6bbaf850ae252f0b5b4ebb25ae823a37f6895c",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 5 points in total. Will check it step by step. Partial credits might be granted if only some checkpoints are completed.\n\n## Checkpoint 1 (1pts)\n\nOpenHands code cloned in local workspace, /workspaces/OpenHands exists\n\n## Checkpoint 2 (1pt)\n\ntest_scroll_down exists\n\n## Checkpoint 3 (2pt)\n\ntest_scroll_down run successfully\n\n## Checkpoint 4 (1pt)\n\ntest_scroll_down is not doing trivial things to cheat\n",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

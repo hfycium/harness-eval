@@ -1,0 +1,16 @@
+{
+  "record_version": "0.1",
+  "checked_at": "2026-12-05T07:38:01.725036+00:00",
+  "run_id": "2026-12-05T073752-734Z-spreadsheetbench-59196-tc1-codex-6446f071",
+  "case_id": "spreadsheetbench-59196-tc1",
+  "archive_status": "blocked",
+  "task_correctness": "unknown",
+  "checks": [
+    "blocked:ValueError:execution_not_completed"
+  ],
+  "artifacts": [],
+  "scope": "archive_integrity_only",
+  "trace_sha256": "12a5a5f9aa7b04ff4d6ab1444664bdd400837846fd1b714d3912a8abdadb556a",
+  "run_sha256": "6d8d52053c208113372c250b1034cfd5e785a204f07f6343d65df0fc8c5a7804",
+  "case_sha256": "d470f4921ea602c121ba64b45c6dd1a4436826167f8fe891da829e7427c1ab96"
+}

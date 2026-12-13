@@ -1,0 +1,6 @@
+98f0255c0ccb0c7611b0d9272355e71b027b399f547c4c9ff1de2b3e7be3576b  tasks/admin-remove-pages-pdf/OpenHands.pdf
+0eb945441a55f2604a8663b46ac716926b3b2bb4c446b3afae5e0ee62a16a743  tasks/admin-remove-pages-pdf/prompt.md
+56cbf7e12dc07ca54f50e4d3f88104955a5b47e7c5584803a5ed305b7fa011e3  tasks/ds-format-excel-sheets/prompt.md
+be71871d79156a2106b085cf29a20e08ee39bf305c82022003f9533d33ffc043  tasks/ds-format-excel-sheets/respondent_counts.xlsx
+dd2391a0df10735ed2133037e411c87173592dea57e49e40154e0f5a72f6b3d2  tasks/ds-sql-exercise/database.db
+542ed97abf4d0f2381d02912fedabacb9294527de5071e605b95193d1b15a602  tasks/ds-sql-exercise/prompt.md

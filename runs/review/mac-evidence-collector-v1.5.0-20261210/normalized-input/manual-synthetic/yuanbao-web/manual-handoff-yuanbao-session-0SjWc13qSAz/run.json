@@ -1,0 +1,83 @@
+{
+  "record_version": "manual-handoff-conversion/1",
+  "run_id": "manual-handoff-yuanbao-session-0SjWc13qSAz",
+  "run_id_origin": {
+    "kind": "derived_correlation_key",
+    "basis": "prefix + visible product session_id; not a product/Runner run_id"
+  },
+  "source_run_id": null,
+  "scope": "synthetic_file_preflight_manual_handoff",
+  "session_id": "0SjWc13qSAz",
+  "product": {
+    "product_id": "yuanbao-web",
+    "entry_id": "manual-client-handoff",
+    "visible_model_label": "专家模式（Hy4; historical per-message label unknown）",
+    "actual_model": null,
+    "artifact_task_id": "635234946ce4d9d690bd9b0f5deda4f6"
+  },
+  "task": {
+    "case_id": "manual-synthetic-preflight-yuanbao-2026-12-10",
+    "case_sha256": "b591a99346aa068d9a1264d75d397f22e4c1bb15906f18c4d0c3fc38006f13bf",
+    "task_id": "synthetic-file-preflight",
+    "instance_id": 1,
+    "inputs": [
+      {
+        "path": "inputs/input.csv",
+        "size_bytes": 33,
+        "sha256": "034d0914951fd21097ff7f587a21850aab4da20ab96b3b98ebb9834f1cb08876"
+      }
+    ],
+    "prompt_sha256": null
+  },
+  "submission": {
+    "status": "reported_completed",
+    "submitted_at": null,
+    "actual_prompt_ref": null,
+    "actual_inputs": [
+      {
+        "path": "inputs/input.csv",
+        "sha256": "034d0914951fd21097ff7f587a21850aab4da20ab96b3b98ebb9834f1cb08876"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/handoff-run-record.md"
+    ]
+  },
+  "execution": {
+    "status": "reported_completed",
+    "completion_evidence": {
+      "source": "sanitized_manual_handoff",
+      "independently_observed": false
+    }
+  },
+  "timing": {
+    "started_at": null,
+    "ended_at": null,
+    "duration_ms": null,
+    "source": "product timestamps and duration not shown",
+    "end_timestamp": "unknown"
+  },
+  "artifacts": [
+    {
+      "path": "outputs/yuanbao-output.csv",
+      "evidence_path": "artifacts/yuanbao-output.csv",
+      "sha256": "633f5b9293ee3a55f651b8e01564bd91f9a3c6e632a2314a453368a7c42c20e3",
+      "collection_status": "retrieved_from_sanitized_handoff"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "evidence/handoff-run-record.md",
+      "sha256": "0e18059e53f8f06ca771821f7c3101445766962253f1dac69800d3cb45fb2fae"
+    }
+  ],
+  "model_condition": {
+    "visible_ui_label": "专家模式（Hy4; historical label unknown）",
+    "actual_model": null
+  },
+  "notes": [
+    "No native Runner run_id, run.json, trace.json, case.json or raw event JSONL was supplied; run_id and case_id here are explicit evaluation-side conversion keys.",
+    "Prompt payload hash is unknown; prompt was not attached as a file in the handoff record.",
+    "No benchmark score exists for this synthetic preflight."
+  ]
+}

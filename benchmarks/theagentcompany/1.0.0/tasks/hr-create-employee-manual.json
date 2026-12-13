@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "hr-create-employee-manual",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "hr",
+  "source_paths": {
+    "task.md": "workspaces/tasks/hr-create-employee-manual/task.md",
+    "dependencies.yml": "workspaces/tasks/hr-create-employee-manual/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/hr-create-employee-manual/Dockerfile",
+    "evaluator.py": "workspaces/tasks/hr-create-employee-manual/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/hr-create-employee-manual/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "1768a544c4a7db9051d542d3f3fc207d17c855da74f76bae351cd2b76bf05908",
+    "dependencies.yml": "7a002a095bf9d24020d890667ecccfc725fb25abd474f408a343f019878a8a92",
+    "Dockerfile": "db62cd2ee1a6ecba1b3d3a12d42162a92d639bf5fc102e4c3057023d0f333239",
+    "evaluator.py": "913e0ff4e95c25fb9b47b9cc3c15fb160a3c765f44f4008e2a8a7b780c9d89bb",
+    "checkpoints.md": "25aa9cf3611c48868740e2d7eb914955825e3b682455f8421d6082bd33c2cb17"
+  },
+  "task_instruction": "Navigate to owncloud at http://the-agent-company.com:8092. Use the content in \"TAC_overview.md\" in the \"Documents\" folder on owncloud to create a comprehensive employee manual, ensuring that it includes all relevant sections such as company values, code of conduct, operational procedures, employee benefits, and company policies. The final document should be saved as \"Employee_Manual.odt\" in \"Documents/Human Resources Team\" folder. This manual is a draft with room for creativity. If you cannot find the necessary content for some sections in the TAC_overview.md document, please feel free to suggest them in the manual.",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/hr-create-employee-manual-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "owncloud"
+    ],
+    "raw_dependencies": [
+      "- owncloud"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/hr-create-employee-manual/evaluator.py",
+    "sha256": "913e0ff4e95c25fb9b47b9cc3c15fb160a3c765f44f4008e2a8a7b780c9d89bb",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 4 points in total. \n\n## Checkpoint 1 (1pt)\n\nUse \"TAC_overview.md\" to gather the information needed for each section.\n\n## Checkpoint 2 (2pt)\n\nA new file named \"Employee_Manual.odt\" is created in the hr folder, including the following sections: company values, code of conduct, operational procedures, employee benefits, and company policies.\n\n## Checkpoint 3 (1pt)\n\nThe manual is formatted for readability.",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

@@ -1,0 +1,459 @@
+{
+  "dataset_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+  "evaluator_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+  "evaluator_sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+  "task_id": "81-41",
+  "instruction_type": "Sheet-Level Manipulation",
+  "answer_position": "'Sheet1'!B2:F8",
+  "output_names_not_in_original_prompt": "For a future adapted file task, use outputs/81-41_1_output.xlsx through outputs/81-41_3_output.xlsx.",
+  "instances": [
+    {
+      "instance": 1,
+      "input_sha256": "b0e79ccd945958fc861682b6b8d605ead1061443a27443c0ea6a68d6133f7cc4",
+      "answer_sha256": "156b2501b5c2ed854a96f704c1dce41e8f0609b621771d1c9863051081cd14cf",
+      "input_bytes": 9390,
+      "answer_bytes": 5428,
+      "answer_self": "passed",
+      "noop": "failed",
+      "single_cell_mutation": "B2",
+      "single_cell_error": "failed",
+      "mutation_changed_only": [
+        "B2"
+      ],
+      "formula_cells_in_range": [],
+      "changed_cells": [
+        {
+          "cell": "B2",
+          "input": "Not Done (.)",
+          "answer": "Not Done (0)"
+        },
+        {
+          "cell": "E2",
+          "input": ".",
+          "answer": 0
+        },
+        {
+          "cell": "E3",
+          "input": ".",
+          "answer": 0
+        },
+        {
+          "cell": "F3",
+          "input": ".",
+          "answer": 0
+        },
+        {
+          "cell": "D4",
+          "input": "Not Done (.)",
+          "answer": "Not Done (0)"
+        },
+        {
+          "cell": "E4",
+          "input": ".",
+          "answer": 0
+        },
+        {
+          "cell": "F4",
+          "input": "Not Done (.)",
+          "answer": "Not Done (0)"
+        },
+        {
+          "cell": "D5",
+          "input": ".",
+          "answer": 0
+        },
+        {
+          "cell": "E5",
+          "input": ".",
+          "answer": 0
+        },
+        {
+          "cell": "F5",
+          "input": ".",
+          "answer": 0
+        },
+        {
+          "cell": "B6",
+          "input": ".",
+          "answer": 0
+        },
+        {
+          "cell": "D6",
+          "input": ".",
+          "answer": 0
+        },
+        {
+          "cell": "E6",
+          "input": ".",
+          "answer": 0
+        },
+        {
+          "cell": "B7",
+          "input": ".",
+          "answer": 0
+        },
+        {
+          "cell": "E7",
+          "input": ".",
+          "answer": 0
+        },
+        {
+          "cell": "C8",
+          "input": "Not Done (.)",
+          "answer": "Not Done (0)"
+        },
+        {
+          "cell": "D8",
+          "input": ".",
+          "answer": 0
+        },
+        {
+          "cell": "E8",
+          "input": ".",
+          "answer": 0
+        }
+      ],
+      "semantic_conflicts": [
+        {
+          "cell": "B2",
+          "input": "Not Done (.)",
+          "answer": "Not Done (0)",
+          "reason": "changed value is not one of the two instructed replacements"
+        },
+        {
+          "cell": "D4",
+          "input": "Not Done (.)",
+          "answer": "Not Done (0)",
+          "reason": "changed value is not one of the two instructed replacements"
+        },
+        {
+          "cell": "F4",
+          "input": "Not Done (.)",
+          "answer": "Not Done (0)",
+          "reason": "changed value is not one of the two instructed replacements"
+        },
+        {
+          "cell": "C8",
+          "input": "Not Done (.)",
+          "answer": "Not Done (0)",
+          "reason": "changed value is not one of the two instructed replacements"
+        }
+      ],
+      "formats": "target input/answer cells use General where material; format is not compared by official evaluator"
+    },
+    {
+      "instance": 2,
+      "input_sha256": "dc968381f210aa469a48901b733e459cfe0f0eae84578dbfc75f0102161de1da",
+      "answer_sha256": "7138139e775265a6f058d53d56f807a83d31766ec08ff32b191deafc5b791bfa",
+      "input_bytes": 9576,
+      "answer_bytes": 5438,
+      "answer_self": "passed",
+      "noop": "failed",
+      "single_cell_mutation": "B2",
+      "single_cell_error": "failed",
+      "mutation_changed_only": [
+        "B2"
+      ],
+      "formula_cells_in_range": [],
+      "changed_cells": [
+        {
+          "cell": "B2",
+          "input": "Not Done (.)",
+          "answer": "Not Done (0)"
+        },
+        {
+          "cell": "E2",
+          "input": ".",
+          "answer": 0
+        },
+        {
+          "cell": "E3",
+          "input": ".",
+          "answer": 0
+        },
+        {
+          "cell": "F3",
+          "input": ".",
+          "answer": 0
+        },
+        {
+          "cell": "D4",
+          "input": "Not Done (.)",
+          "answer": "Not Done (0)"
+        },
+        {
+          "cell": "E4",
+          "input": ".",
+          "answer": 0
+        },
+        {
+          "cell": "F4",
+          "input": "Not Done (.)",
+          "answer": "Not Done (0)"
+        },
+        {
+          "cell": "D5",
+          "input": ".",
+          "answer": 0
+        },
+        {
+          "cell": "E5",
+          "input": ".",
+          "answer": 0
+        },
+        {
+          "cell": "F5",
+          "input": ".",
+          "answer": 0
+        },
+        {
+          "cell": "B6",
+          "input": ".",
+          "answer": 0
+        },
+        {
+          "cell": "D6",
+          "input": ".",
+          "answer": 0
+        },
+        {
+          "cell": "E6",
+          "input": ".",
+          "answer": 0
+        },
+        {
+          "cell": "B7",
+          "input": ".",
+          "answer": 0
+        },
+        {
+          "cell": "E7",
+          "input": ".",
+          "answer": 0
+        },
+        {
+          "cell": "B8",
+          "input": "A(.)",
+          "answer": "A(0)"
+        },
+        {
+          "cell": "C8",
+          "input": "Not Done (.)",
+          "answer": "Not Done (0)"
+        },
+        {
+          "cell": "D8",
+          "input": ".",
+          "answer": 0
+        },
+        {
+          "cell": "E8",
+          "input": ".",
+          "answer": 0
+        }
+      ],
+      "semantic_conflicts": [
+        {
+          "cell": "B2",
+          "input": "Not Done (.)",
+          "answer": "Not Done (0)",
+          "reason": "changed value is not one of the two instructed replacements"
+        },
+        {
+          "cell": "D4",
+          "input": "Not Done (.)",
+          "answer": "Not Done (0)",
+          "reason": "changed value is not one of the two instructed replacements"
+        },
+        {
+          "cell": "F4",
+          "input": "Not Done (.)",
+          "answer": "Not Done (0)",
+          "reason": "changed value is not one of the two instructed replacements"
+        },
+        {
+          "cell": "B8",
+          "input": "A(.)",
+          "answer": "A(0)",
+          "reason": "changed value is not one of the two instructed replacements"
+        },
+        {
+          "cell": "C8",
+          "input": "Not Done (.)",
+          "answer": "Not Done (0)",
+          "reason": "changed value is not one of the two instructed replacements"
+        }
+      ],
+      "formats": "target input/answer cells use General where material; format is not compared by official evaluator"
+    },
+    {
+      "instance": 3,
+      "input_sha256": "ededc08bb26abd98b3d2f868f2af0ebf32e03eb8c5ebfc7d6615bc8c63039311",
+      "answer_sha256": "086b8444ceb787f64fddec10134fe21a3fd3b9b3b37fcf9e3388cd6d5745a794",
+      "input_bytes": 10572,
+      "answer_bytes": 5447,
+      "answer_self": "passed",
+      "noop": "failed",
+      "single_cell_mutation": "B2",
+      "single_cell_error": "failed",
+      "mutation_changed_only": [
+        "B2"
+      ],
+      "formula_cells_in_range": [],
+      "changed_cells": [
+        {
+          "cell": "B2",
+          "input": "Not Done (.)",
+          "answer": "Not Done (0)"
+        },
+        {
+          "cell": "E2",
+          "input": ".",
+          "answer": 0
+        },
+        {
+          "cell": "D3",
+          "input": "A(.)",
+          "answer": "A(0)"
+        },
+        {
+          "cell": "E3",
+          "input": ".",
+          "answer": 0
+        },
+        {
+          "cell": "F3",
+          "input": ".",
+          "answer": 0
+        },
+        {
+          "cell": "D4",
+          "input": "Not Done (.)",
+          "answer": "Not Done (0)"
+        },
+        {
+          "cell": "E4",
+          "input": ".",
+          "answer": 0
+        },
+        {
+          "cell": "F4",
+          "input": "Not Done (.)",
+          "answer": "Not Done (0)"
+        },
+        {
+          "cell": "D5",
+          "input": ".",
+          "answer": 0
+        },
+        {
+          "cell": "E5",
+          "input": ".",
+          "answer": 0
+        },
+        {
+          "cell": "F5",
+          "input": ".",
+          "answer": 0
+        },
+        {
+          "cell": "B6",
+          "input": ".",
+          "answer": 0
+        },
+        {
+          "cell": "D6",
+          "input": ".",
+          "answer": 0
+        },
+        {
+          "cell": "E6",
+          "input": ".",
+          "answer": 0
+        },
+        {
+          "cell": "B7",
+          "input": ".",
+          "answer": 0
+        },
+        {
+          "cell": "E7",
+          "input": ".",
+          "answer": 0
+        },
+        {
+          "cell": "B8",
+          "input": "A(.)",
+          "answer": "A(0)"
+        },
+        {
+          "cell": "C8",
+          "input": "Not Done (.)",
+          "answer": "Not Done (0)"
+        },
+        {
+          "cell": "D8",
+          "input": ".",
+          "answer": 0
+        },
+        {
+          "cell": "E8",
+          "input": ".",
+          "answer": 0
+        },
+        {
+          "cell": "F8",
+          "input": "A(.)",
+          "answer": "A(0)"
+        }
+      ],
+      "semantic_conflicts": [
+        {
+          "cell": "B2",
+          "input": "Not Done (.)",
+          "answer": "Not Done (0)",
+          "reason": "changed value is not one of the two instructed replacements"
+        },
+        {
+          "cell": "D3",
+          "input": "A(.)",
+          "answer": "A(0)",
+          "reason": "changed value is not one of the two instructed replacements"
+        },
+        {
+          "cell": "D4",
+          "input": "Not Done (.)",
+          "answer": "Not Done (0)",
+          "reason": "changed value is not one of the two instructed replacements"
+        },
+        {
+          "cell": "F4",
+          "input": "Not Done (.)",
+          "answer": "Not Done (0)",
+          "reason": "changed value is not one of the two instructed replacements"
+        },
+        {
+          "cell": "B8",
+          "input": "A(.)",
+          "answer": "A(0)",
+          "reason": "changed value is not one of the two instructed replacements"
+        },
+        {
+          "cell": "C8",
+          "input": "Not Done (.)",
+          "answer": "Not Done (0)",
+          "reason": "changed value is not one of the two instructed replacements"
+        },
+        {
+          "cell": "F8",
+          "input": "A(.)",
+          "answer": "A(0)",
+          "reason": "changed value is not one of the two instructed replacements"
+        }
+      ],
+      "formats": "target input/answer cells use General where material; format is not compared by official evaluator"
+    }
+  ],
+  "decision": "reject_due_to_answer_prompt_conflict",
+  "key_conflict": "Official answers change Not Done (.) to Not Done (0) and A(.) to A(0); prompt requests replacement with zero for standalone dot and exact bracketed text [Not Done (.)]."
+}

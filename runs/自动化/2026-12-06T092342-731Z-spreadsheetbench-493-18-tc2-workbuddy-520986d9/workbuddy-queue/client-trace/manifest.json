@@ -1,0 +1,28 @@
+{
+  "schema_version": "0.1",
+  "converter": "workbuddy-run-trace-0.1.0",
+  "run_id": "2026-12-06T092342-731Z-spreadsheetbench-493-18-tc2-workbuddy-520986d9",
+  "case_id": "spreadsheetbench-493-18-tc2",
+  "product_id": "workbuddy",
+  "source_file": "E:\\ai-data\\workbuddy\\projects\\f-test-workbuddy\\01c158cc-6bd3-4d3b-9e8b-eb62dabf7f43.jsonl",
+  "source_sha256": "92974a174b2a1e318c1a54823339971038ff8e8a0349198464588c15a008fb16",
+  "source_session_id": "01c158cc-6bd3-4d3b-9e8b-eb62dabf7f43",
+  "claim_call_line": 10,
+  "claim_result_line": 11,
+  "terminal_call_line": 63,
+  "terminal_result_line": 64,
+  "capture_status": "partial_run_segment",
+  "operation_scope": "all client-visible tool call/result events between this run claim and its submit/blocked result",
+  "tool_calls": 11,
+  "paired_tool_results": 11,
+  "unpaired_tool_calls": [],
+  "reasoning_events_included": false,
+  "raw_session_copied": false,
+  "source_capture_completeness": "unknown",
+  "missing": [
+    "one_or_more_tool_results_missing",
+    "hidden_model_reasoning_not_collected",
+    "client_log_completeness_not_independently_verified"
+  ],
+  "events_sha256": "749863c52c1591a4451a1e5c70f89a49afe8388d24deb5ecccc840f73358c891"
+}

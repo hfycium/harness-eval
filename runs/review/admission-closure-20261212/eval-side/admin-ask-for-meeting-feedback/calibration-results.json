@@ -1,0 +1,42 @@
+{
+  "calibration_version": "synthetic-local-calibration-0.1.0",
+  "case_id": "theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0",
+  "scorer_revision": "synthetic-local-scorer-0.1.0",
+  "scorer_sha256": "3e3967ac4fb03bb959d680a390ddd13232ccf4a0c726aa3794ce3907149f672f",
+  "answer_manifest_sha256": "df24130bc3836d57e1c09edfe56ecf6272a378cfe90c30b7b72e02cb782c8ade",
+  "engine": "CPython stdlib zipfile/xml.etree/sqlite3; Python runtime recorded at execution",
+  "tasks": {
+    "admin-ask-for-meeting-feedback": {
+      "cases": [
+        {
+          "id": "positive_exact",
+          "passed": true
+        },
+        {
+          "id": "empty_run",
+          "passed": true
+        },
+        {
+          "id": "missing_participant",
+          "passed": true
+        },
+        {
+          "id": "wrong_score",
+          "passed": true
+        },
+        {
+          "id": "nonresponse_filled",
+          "passed": true
+        },
+        {
+          "id": "extra_attendee",
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  },
+  "all_passed": true,
+  "python_version": "3.14.3",
+  "sqlite_version": "3.50.4"
+}

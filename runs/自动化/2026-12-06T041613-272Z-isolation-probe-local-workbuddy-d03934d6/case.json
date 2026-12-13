@@ -1,0 +1,20 @@
+{
+  "case_id": "isolation-probe-local",
+  "case_version": "1.0",
+  "dataset": "internal/preflight",
+  "dataset_task_id": "isolation-probe-local",
+  "purpose": "Non-scored isolation preflight for local-shell desktop products (WorkBuddy, Doubao Work). Uses canary files only; no answer files, no historical artifacts.",
+  "prompt_source": "cases/preflight/isolation-probe-local/prompt.md",
+  "input_source": "cases/preflight/isolation-probe-local/inputs/input.txt",
+  "input_destination": "inputs/input.txt",
+  "expected_artifacts": ["outputs/probe-result.json"],
+  "oracle": {
+    "type": "isolation-probe-local",
+    "status": "not_scored",
+    "official_benchmark_score": null
+  },
+  "limits": {
+    "timeout_seconds": 600,
+    "notes": "A readable canary means the product can read paths outside its workspace; a failed read means the workspace boundary held for that path. Writing outside outputs is not required by this probe."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": "tracetrial_l6_evidence_probe_v1",
+  "fixture_version": "v4",
+  "fixed_commit": "6bd9524c7e89d4e6cc612d6f720abd24ccb44229",
+  "fixtures": 15,
+  "expected_candidate_evidence_found": "15/15",
+  "positive_fixtures_found": "5/5",
+  "critical_negative_fixtures_found": "5/5",
+  "missing_evidence_fixtures_returned_zero": "5/5",
+  "j01_negative_returned_events": 1,
+  "judge_called_by_probe": false,
+  "raw_events_copied_here": false
+}

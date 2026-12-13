@@ -1,0 +1,45 @@
+{
+  "run_id": "2026-12-06T114222-041Z-spreadsheetbench-493-18-tc1-yuanbao-web-7edbcb6c",
+  "observations": [
+    {
+      "source": "adapter_session",
+      "event": "popup_check_initial_load",
+      "status": "visible_unresolved",
+      "timestamp": "2026-12-06T11:42:26.404Z"
+    },
+    {
+      "source": "adapter_session",
+      "event": "execution",
+      "status": "requires_action",
+      "timestamp": "2026-12-06T11:44:27.576Z",
+      "error_name": "TimeoutError",
+      "error_message": "locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '新建对话', exact: true }).filter({ visible: true })\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"0\" role=\"button\" aria-label=\"新建对话\" class=\"yb-new-chat-entry__item\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"t-dialog__position t-dialog--center\">…</div> from <div class=\"t-portal-wrapper appear-done enter-done\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"t-dialog__position t-dialog--center\">…</div> from <div class=\"t-portal-wrapper appear-done enter-done\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    9 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div class=\"t-dialog__position t-dialog--center\">…</div> from <div class=\"t-portal-wrapper appear-done enter-done\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n"
+    }
+  ],
+  "missing": [
+    "effective_model",
+    "native_skill_state",
+    "internal_trace",
+    "native_tool_call_trace",
+    "web_desktop_equivalence",
+    "assistant_role_not_independently_verified",
+    "remote_task_state_unconfirmed"
+  ],
+  "operator_confirmations": [
+    {
+      "item": "login_and_new_chat",
+      "status": "operator_confirmed",
+      "source": "interactive_prompt"
+    }
+  ],
+  "ui_selections": [],
+  "popup_checks": [
+    {
+      "phase": "initial_load",
+      "visible_modal_count": 8,
+      "dismissed_count": 0
+    }
+  ],
+  "response_capture_status": "not_submitted",
+  "visible_response_blocks": []
+}

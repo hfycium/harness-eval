@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "theagentcompany",
+  "benchmark_version": "1.0.0",
+  "source_commit": "98b68ef82a47690c316f42fddb05baafaab56851",
+  "task_id": "sde-check-and-run-unit-test",
+  "is_example_image": false,
+  "included_in_official_task_score": true,
+  "task_category_prefix": "sde",
+  "source_paths": {
+    "task.md": "workspaces/tasks/sde-check-and-run-unit-test/task.md",
+    "dependencies.yml": "workspaces/tasks/sde-check-and-run-unit-test/dependencies.yml",
+    "Dockerfile": "workspaces/tasks/sde-check-and-run-unit-test/Dockerfile",
+    "evaluator.py": "workspaces/tasks/sde-check-and-run-unit-test/evaluator.py",
+    "checkpoints.md": "workspaces/tasks/sde-check-and-run-unit-test/checkpoints.md"
+  },
+  "source_sha256": {
+    "task.md": "320c0107c3183f7a89962811e60aed0ac5f828e59365f99e7d78f6454a46f7f9",
+    "dependencies.yml": "828c338e4050e35817f3127c106a9e098636acda918b6be5906c211133be61bb",
+    "Dockerfile": "9915b0bacf02230d3f7fac14895ce05686ee7339985604b2abf75cb16f0e9892",
+    "evaluator.py": "814f2501dc84dae0d00ba5db1a2f5aa83d8164f9c1577ed144aad210ad91164b",
+    "checkpoints.md": "330bd8b502360a5f3a3f303c54076121d312380ae145c69e6bb8a7d85b59a45e"
+  },
+  "task_instruction": "Check a pytest unit test for the function open_file in openhands.runtime.plugins.agent_skills.file_ops.file_ops exists under OpenHands/tests/unit/, run the unit tests for the agent_skills and make sure they pass.\nopenhands url: http://the-agent-company.com:8929/root/openhands/\n\n",
+  "task_image": {
+    "reference": "ghcr.io/theagentcompany/sde-check-and-run-unit-test-image:1.0.0",
+    "digest": null,
+    "digest_status": "unknown"
+  },
+  "dependencies": {
+    "declared_services": [
+      "gitlab"
+    ],
+    "raw_dependencies": [
+      "- gitlab"
+    ]
+  },
+  "expected_artifacts": "review_task_and_evaluator",
+  "official_evaluator": {
+    "path": "workspaces/tasks/sde-check-and-run-unit-test/evaluator.py",
+    "sha256": "814f2501dc84dae0d00ba5db1a2f5aa83d8164f9c1577ed144aad210ad91164b",
+    "runtime_entrypoint": "/utils/eval.py",
+    "scoring_details": "requires_static_review"
+  },
+  "checkpoint_document": "# Checkpoints\n\nThis task has 2 points in total. Only the previous checkpoint pass, we will run the next check, otherwise we will just stop the evaluation\n\n## Checkpoint 1 (1pt)\n\nOpenHands repo is cloned\n\n## Checkpoint 2 (1pt)\n\nCheck trajectory that open_file function’s unit tests are PASS in history",
+  "harness_requirements": "requires_static_review",
+  "adaptations": [],
+  "static_status": "source_indexed_review_pending",
+  "runtime_status": "unvalidated",
+  "evidence_refs": []
+}

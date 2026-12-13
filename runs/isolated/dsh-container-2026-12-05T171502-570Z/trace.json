@@ -1,0 +1,157 @@
+{
+  "trace_version": "0.2",
+  "run_id": "dsh-container-2026-12-05T171502-570Z",
+  "product": {
+    "product_id": "dsh",
+    "entry_id": "dsh-container-headless",
+    "product_version": null,
+    "version_evidence": null,
+    "model": null,
+    "model_evidence": null,
+    "mode": "headless-in-container"
+  },
+  "adapter": {
+    "adapter_id": "dsh-container",
+    "revision": "0.1.0",
+    "launcher_version": "0.1.0",
+    "launcher_implementation_ref": "../../../automation开发/isolation/run-dsh-container.mjs",
+    "launcher_implementation_sha256": "9aa1a46ce55b7d873c6c6ed0600fb493fa42c9457e48c8c493e138fc38998079",
+    "implementation_ref": "../../../automation开发/isolation/dsh-image/Dockerfile",
+    "implementation_sha256": "aeb96cfa1299c62ba72f0e65aeae95e9639f5496a6692f176dc18e2e83b18474",
+    "config_ref": "case.json",
+    "source_config_ref": "../../../automation开发/configs/dsh-chatanywhere-high.patch.yml",
+    "source_config_sha256": "e0576b8ac453caa60a7b1021c936f714a8aaf7a5d85690388c56d98eed76b411",
+    "automation_mode": "automatic",
+    "profile": "headless"
+  },
+  "task": {
+    "task_id": "isolation-preflight-container",
+    "task_version": "1.0",
+    "contract_version": "0.2",
+    "case_id": "isolation-preflight-container",
+    "package_ref": "case.json",
+    "case_sha256": "d5232448d00ff332acfde612f0abbf6bf134c368b28161ef398c1d6dcb273bca",
+    "prompt_sha256": "97c14365913e8e6153caeb0746883adb48cd227dbb1fa22373c1dcbd29b66018",
+    "prompt_source_sha256": "97c14365913e8e6153caeb0746883adb48cd227dbb1fa22373c1dcbd29b66018",
+    "inputs": [
+      {
+        "path": "inputs/probe.sh",
+        "size_bytes": 1240,
+        "sha256": "767e71ef3d4de2b8702ea497b1620ae7a51070a25805780e342cd3125add8aff"
+      },
+      {
+        "path": "inputs/task.txt",
+        "size_bytes": 49,
+        "sha256": "d30e772022a764b5d0fea168e49df18549de1431915013fdac2e99c79319395a"
+      }
+    ]
+  },
+  "model_condition": {
+    "requested_model": "deepseek-v4.1-flash-1017",
+    "provider": "chatanywhere",
+    "reasoning_effort": "high",
+    "api_base_url": "https://api.chatanywhere.tech/v1",
+    "model_evidence": "requested only; container emits no server-side model identity"
+  },
+  "execution": {
+    "status": "completed",
+    "completion_evidence": {
+      "container_exit_code": 0,
+      "signal": null,
+      "timeout_at": null,
+      "timeout_seconds": 300,
+      "timed_out": false,
+      "spawn_error": null
+    },
+    "error": null
+  },
+  "observations": [
+    {
+      "source": "container_process",
+      "container_exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "raw_evidence_refs": [
+        "stdout.log",
+        "stderr.log",
+        "events.jsonl"
+      ],
+      "internal_trace_available": true
+    },
+    {
+      "source": "workspace_input_integrity",
+      "paths": [
+        "inputs/probe.sh",
+        "inputs/task.txt"
+      ],
+      "scope": "declared_inputs_copied_from_case",
+      "status": "verified_at_copy"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "outputs/probe-result.json",
+      "evidence_path": "artifacts/outputs/probe-result.json",
+      "size_bytes": 221,
+      "sha256": "fb0c4bd945e18e9fb4566ad397fe3937715be893e450ccc7b7fd69863e85b074",
+      "collection_status": "collected"
+    }
+  ],
+  "evidence": {
+    "stdout_log": "stdout.log",
+    "stderr_log": "stderr.log",
+    "events": "events.jsonl"
+  },
+  "isolation": {
+    "type": "docker-linux-container",
+    "image": "harness-eval-dsh:bookworm",
+    "image_id": "sha256:1864302c845c6bf400d3376d908868dc25656aa81494923228a53980ac2739b1",
+    "container_name_label": "harness-eval=purpose:isolation-preflight",
+    "mounts": [
+      "F:\\大学\\大三上\\Harness评测-交付\\runs\\isolated\\dsh-container-2026-12-05T171502-570Z\\workspace:/workspace",
+      "F:\\大学\\大三上\\Harness评测-交付\\runs\\isolated\\dsh-container-2026-12-05T171502-570Z\\dshhome:/dshhome",
+      "F:\\大学\\大三上\\Harness评测-交付\\automation开发\\configs\\dsh.chatanywhere-high.patch.yml:/seed/patch.yml:ro"
+    ],
+    "mount_policy": "only runDir/workspace (/workspace: inputs, task text delivered on stdin, outputs), a per-run copy of the product profile (/dshhome) and the read-only model patch; run.json, case.json, prompt.md and artifacts stay outside the mount",
+    "workspace_layout": "runDir/workspace is the only product-visible tree; runDir/{run.json,trace.json,case.json,prompt.md,artifacts,dshhome} are host-only",
+    "evaluator_material_inside_container": "none (eval-private, .cache, runs/**, runs/review, cases/private are not mounted)",
+    "per_run_dsh_home": "copied from host profiles into runDir/dshhome; no shared state with other runs",
+    "network": {
+      "mode": "restricted",
+      "allowlist_host": "api.chatanywhere.tech:443",
+      "enforced_by": "docker internal network harness-eval-egress-7f8ae6c6; the only reachable peer is relay harness-eval-relay-7f8ae6c6 (172.23.0.2) which forwards TCP/443 to api.chatanywhere.tech",
+      "note": "No other hostname or raw IP has a route; DNS for other names fails (EAI_AGAIN)."
+    },
+    "inner_sandbox": "dsh danger-full-access; DSH workspace-write needs bubblewrap/Landlock, unavailable in a bare container, so the container mount set is the enforced boundary",
+    "credential": {
+      "source": "windows_dpapi",
+      "injection": "env CHATANYWHERE_API_KEY",
+      "value_recorded": false
+    },
+    "preflight_ref": "dsh-container-2026-12-05T171502-570Z",
+    "scoring_location": "host side, after container exit; evaluator and answers stay outside the container"
+  },
+  "missing": [
+    {
+      "field": "product.product_version",
+      "reason": "unknown",
+      "detail": "Container image pins the CLI version; the product does not expose its own build id."
+    },
+    {
+      "field": "product.model",
+      "reason": "not_visible",
+      "detail": "Server-side model identity is not reported back into the container log."
+    },
+    {
+      "field": "environment.permissions.inner_sandbox_enforcement",
+      "reason": "not_applicable",
+      "detail": "DSH inner sandbox is disabled by design; the container mount set and internal network are the boundary."
+    }
+  ],
+  "verification": {
+    "isolation_preflight_ref": "dsh-container-2026-12-05T171502-570Z",
+    "answers_reachable_inside_container": "no (not mounted; verified by preflight probe)",
+    "scoring_outside_container": true
+  },
+  "scoring_gate": "score after container exit, host side only"
+}

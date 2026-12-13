@@ -1,0 +1,173 @@
+{
+  "run_id": "2026-12-05T091128-262Z-spreadsheetbench-52292-yuanbao-tc3-yuanbao-web-7d644751",
+  "observations": [
+    {
+      "source": "adapter_session",
+      "event": "popup_check_initial_load",
+      "status": "visible_unresolved",
+      "timestamp": "2026-12-05T09:11:30.850Z"
+    },
+    {
+      "source": "adapter_session",
+      "event": "new_chat_ready",
+      "status": "active_conversation_empty",
+      "timestamp": "2026-12-05T09:11:31.439Z",
+      "prior_visible_message_count": 0
+    },
+    {
+      "source": "adapter_session",
+      "event": "model_mode_selection",
+      "status": "aria_checked_confirmed",
+      "timestamp": "2026-12-05T09:11:32.850Z"
+    },
+    {
+      "source": "adapter_session",
+      "event": "popup_check_before_attachment",
+      "status": "visible_unresolved",
+      "timestamp": "2026-12-05T09:11:33.101Z"
+    },
+    {
+      "source": "adapter_session",
+      "event": "popup_check_after_attachment",
+      "status": "visible_unresolved",
+      "timestamp": "2026-12-05T09:11:33.642Z"
+    },
+    {
+      "source": "adapter_session",
+      "event": "attachment_ready",
+      "status": "ready",
+      "timestamp": "2026-12-05T09:11:33.793Z",
+      "filename_candidate_count": 15,
+      "uploading": false
+    },
+    {
+      "source": "adapter_session",
+      "event": "popup_check_after_prompt_submission",
+      "status": "visible_unresolved",
+      "timestamp": "2026-12-05T09:11:34.575Z"
+    },
+    {
+      "source": "adapter_session",
+      "event": "prompt_visible",
+      "status": "observed",
+      "timestamp": "2026-12-05T09:11:34.576Z"
+    },
+    {
+      "source": "adapter_session",
+      "event": "completion_heuristic",
+      "status": "new_xlsx_card_observed",
+      "timestamp": "2026-12-05T09:17:24.422Z",
+      "expected_artifact_name": "52292_3_output.xlsx"
+    },
+    {
+      "source": "adapter_session",
+      "event": "visible_response_capture",
+      "status": "visible_non_prompt_text_candidates",
+      "timestamp": "2026-12-05T09:17:24.424Z"
+    },
+    {
+      "source": "adapter_session",
+      "event": "popup_check_before_artifact_export",
+      "status": "visible_unresolved",
+      "timestamp": "2026-12-05T09:17:24.838Z"
+    },
+    {
+      "source": "adapter_session",
+      "event": "artifact_preview_click",
+      "status": "completed",
+      "timestamp": "2026-12-05T09:17:25.431Z",
+      "artifact": "outputs/52292_3_output.xlsx"
+    },
+    {
+      "source": "adapter_session",
+      "event": "execution",
+      "status": "requires_action",
+      "timestamp": "2026-12-05T09:17:25.864Z"
+    }
+  ],
+  "missing": [
+    "effective_model",
+    "native_skill_state",
+    "internal_trace",
+    "native_tool_call_trace",
+    "web_desktop_equivalence",
+    "assistant_role_not_independently_verified",
+    "remote_task_state_unconfirmed"
+  ],
+  "operator_confirmations": [
+    {
+      "item": "login_and_new_chat",
+      "status": "operator_confirmed",
+      "source": "explicit_cli_flag"
+    }
+  ],
+  "ui_selections": [
+    {
+      "item": "model_and_mode",
+      "model_label": "Hy4",
+      "mode_label": "专家模式",
+      "model_ui_selected": true,
+      "mode_ui_selected": true,
+      "status": "aria_checked_confirmed",
+      "effective_model": "unknown"
+    }
+  ],
+  "popup_checks": [
+    {
+      "phase": "initial_load",
+      "visible_modal_count": 8,
+      "dismissed_count": 0
+    },
+    {
+      "phase": "before_attachment",
+      "visible_modal_count": 8,
+      "dismissed_count": 0
+    },
+    {
+      "phase": "after_attachment",
+      "visible_modal_count": 8,
+      "dismissed_count": 0
+    },
+    {
+      "phase": "after_prompt_submission",
+      "visible_modal_count": 8,
+      "dismissed_count": 0
+    },
+    {
+      "phase": "before_artifact_export",
+      "visible_modal_count": 8,
+      "dismissed_count": 0
+    }
+  ],
+  "response_capture_status": "recovered_from_existing_conversation",
+  "visible_response_blocks": [
+    "已完成，新工作簿已另存为 52292_3_output.xlsx，输入文件未改动。",
+    "填法：以左上角绿色单元格 K27 为起点写一条公式，再向右、向下填充即可覆盖整个 6×6 区域：",
+    "费率用相对引用 C5，跨列填充自动变 D5/F5…，跨行变 C6/C7…，正好对应费率卡；",
+    "工时是竖排的 C16:C21，用 INDEX + COLUMN(A1) 让角色序号随列递增（A1→B1→…→F1 对应 Role 1→6），工时范围用绝对引用锁定，避免像左侧表格那样逐格手写 $C$16、$C$17；",
+    "36 个绿色单元格的计算值与左侧资源成本表逐一相同，重算后 0 个公式错误。",
+    "绿色底纹、货币数字格式、左侧原有公式、行高列宽等其余内容全部原样保留，并已写入计算结果缓存，打开即可看到数值。",
+    "52292_3_out\nput.xlsx"
+  ],
+  "recovery": {
+    "source": "existing Yuanbao conversation after runner artifact collection failure",
+    "recovered_at": "2026-12-05T11:12:24.980Z",
+    "conversation_url": "https://yuanbao.tencent.com/chat/naQivTmsDa/0SctftbCzHU",
+    "visible_response_blocks": [
+      "已完成，新工作簿已另存为 52292_3_output.xlsx，输入文件未改动。",
+      "填法：以左上角绿色单元格 K27 为起点写一条公式，再向右、向下填充即可覆盖整个 6×6 区域：",
+      "费率用相对引用 C5，跨列填充自动变 D5/F5…，跨行变 C6/C7…，正好对应费率卡；",
+      "工时是竖排的 C16:C21，用 INDEX + COLUMN(A1) 让角色序号随列递增（A1→B1→…→F1 对应 Role 1→6），工时范围用绝对引用锁定，避免像左侧表格那样逐格手写 $C$16、$C$17；",
+      "36 个绿色单元格的计算值与左侧资源成本表逐一相同，重算后 0 个公式错误。",
+      "绿色底纹、货币数字格式、左侧原有公式、行高列宽等其余内容全部原样保留，并已写入计算结果缓存，打开即可看到数值。",
+      "52292_3_out\nput.xlsx"
+    ],
+    "artifact": {
+      "filename": "52292_3_output.xlsx",
+      "path": "artifacts/outputs/52292_3_output.xlsx",
+      "size_bytes": 8503,
+      "sha256": "26efc50d30497ac219ab022987c706d2fc5fb3014086d224f78c352868ac5efa",
+      "collection_status": "collected"
+    }
+  }
+}

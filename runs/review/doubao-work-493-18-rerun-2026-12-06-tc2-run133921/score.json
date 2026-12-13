@@ -1,0 +1,18 @@
+{
+  "record_version": "0.1",
+  "scope": "single_test_case_smoke",
+  "status": "passed",
+  "benchmark_score": null,
+  "reason": "official_single_case_comparison",
+  "run_id": "2026-12-06T133921-762Z-spreadsheetbench-493-18-tc2-doubao-work-5dddbd34",
+  "case_id": "spreadsheetbench-493-18-tc2",
+  "artifact_sha256": "b9715a931b08222f1565ce8bd4246db109b9ef2a8895ecaa67e5a8f4103fe452",
+  "recalculated_output_sha256": "b9715a931b08222f1565ce8bd4246db109b9ef2a8895ecaa67e5a8f4103fe452",
+  "answer_sha256": "17a4f4c745fb95b48815e73efb2d4eb21f492d26002ae18d9f5b72f05dc1c0e7",
+  "evaluator_sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+  "evaluator_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+  "recalculation_method": "Product-saved workbook cached values; no independent recalculation was performed.",
+  "recalculation_source": "operator_declared_not_independently_verified",
+  "scorer_exit_code": 0,
+  "raw_score_ref": "score-raw.json"
+}

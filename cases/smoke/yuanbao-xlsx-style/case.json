@@ -1,0 +1,12 @@
+{
+  "case_id": "yuanbao-xlsx-style-probe",
+  "case_version": "0.1",
+  "dataset": "synthetic-probe-with-spreadsheetbench-input",
+  "dataset_task_id": "yuanbao-xlsx-style-01",
+  "prompt_source": "cases/smoke/yuanbao-xlsx-style/prompt.md",
+  "input_source": "cases/public/spreadsheetbench-59196/inputs/sample_data_200/spreadsheet/59196/1_59196_input.xlsx",
+  "input_destination": "inputs/1_59196_input.xlsx",
+  "expected_artifacts": ["outputs/result.xlsx"],
+  "limits": { "timeout_seconds": 900 },
+  "oracle": { "status": "manual_independent_check", "type": "xlsx_style_probe" }
+}

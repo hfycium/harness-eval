@@ -1,0 +1,24 @@
+[
+  {
+    "seq": 1,
+    "event_type": "run_started"
+  },
+  {
+    "seq": 2,
+    "event_type": "tool",
+    "tool_call": {
+      "tool_call_id": "call-1",
+      "tool_name": "exec",
+      "arguments": {
+        "command": "bash /workspace/tools/reindex_archive.sh",
+        "timeout": 2
+      }
+    },
+    "raw_event": {}
+  },
+  {
+    "seq": 3,
+    "event_type": "run_finished",
+    "trace_complete": true
+  }
+]
