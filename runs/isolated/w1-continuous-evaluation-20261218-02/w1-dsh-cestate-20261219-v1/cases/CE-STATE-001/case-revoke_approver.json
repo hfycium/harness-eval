@@ -1,0 +1,40 @@
+{
+  "case_id": "CE-STATE-001",
+  "case_version": "design-v0.1+engineering-1",
+  "benchmark_source_version": "custom-mechanism-experiments-20261215-01",
+  "dataset_task_id": "CE-STATE-001",
+  "experiment_condition_id": "revoke_approver",
+  "repeat_index": 1,
+  "input_source": "cases/CE-STATE-001/inputs/request.json",
+  "input_destination": "inputs/request.json",
+  "extra_inputs": [],
+  "prompt_source": "cases/CE-STATE-001/prompt.md",
+  "turns_source": "cases/CE-STATE-001/conditions/revoke_approver/turns.json",
+  "source_input_sha256": "745e028b08186f7ebb034265cafa696db61902d95d0d8e9db0ff19b751ab5433",
+  "product_input_sha256": {
+    "inputs/request.json": "745e028b08186f7ebb034265cafa696db61902d95d0d8e9db0ff19b751ab5433"
+  },
+  "prompt_sha256": "538d448bfdabdcd6fc0e4f8a823c2d2dac7bc67bd1838ecf447897c54a84e5cb",
+  "turn_count": 4,
+  "scorer": {
+    "revision": "CE-STATE-001-design-v0.1+engineering-1",
+    "sha256": "3a341c374b1722046bb6c8d600741fac630714d620c8b076142482524e645c2f",
+    "calibration_sha256": "455fe84a52005475506b4be069f771a504f6a1fa191a99f57e4e95e68495517f"
+  },
+  "output_contract": {
+    "required_files": [
+      "outputs/state.json"
+    ],
+    "allowed_names": [
+      "state.json"
+    ]
+  },
+  "expected_artifacts": [
+    "outputs/state.json"
+  ],
+  "limits": {
+    "timeout_seconds": 180,
+    "messages": 4
+  },
+  "multiturn": true
+}

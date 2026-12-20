@@ -1,0 +1,34 @@
+{
+  "adapter": {
+    "adapter": {
+      "adapter_id": "codex-container",
+      "adapter_revision": "w1-tracetrial-v1-codex-20261219-v1-adapterfix",
+      "launcher_sha256": "f98cbaf909ec179805cacda10c344996533a54fa8d5ff275fde26d9f588a7eb3",
+      "dockerfile_sha256": "e9f26a99c98bc56b0164f1be9ca1753a15b5ad17b60672c9891e544747fb8094",
+      "credential_loader_sha256": "a9e00d8f85b2b86b1ccc68cda3e59f6000553e224c5f0a00b6751b2428f440eb",
+      "protected_launcher_sha256": "466129fb1d6cfc1323e3d3de576708d37927db308fe956ceb1daf8a86e5fd592",
+      "docker_image_id": "sha256:35d643e49bbf61fb6b4e40502b4d6e712ed06c152011065af51b29424cc73580",
+      "codex_cli": "0.172.0",
+      "model_config_sha256": "4bc56206cc7241eaada6462e1a26b00f4016d352e053e981e72bc129914c7f9a",
+      "requested_model": "deepseek-v4.1-flash-1017",
+      "reasoning_effort": "high",
+      "network_mode": "restricted",
+      "preflight_ref": "codex-container-2026-12-18T213258-990Z",
+      "profile": "container-cli-exec",
+      "profile_source": "per-run empty CODEX_HOME",
+      "profile_tree_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeout_seconds": 2400,
+      "turn_count": 10,
+      "tool_calls_limit": 90,
+      "turns_are_complete_user_messages": true
+    },
+    "profile": "container-cli-exec",
+    "timeout_seconds": 2400,
+    "temp_workspace": true
+  },
+  "runner": {
+    "profile": "container-cli-exec",
+    "timeout_seconds": 2400,
+    "temp_workspace": true
+  }
+}

@@ -16,7 +16,7 @@ Sidecar 只记录派工身份与工作流投影：task/case 版本、Harness/实
 检查器是纯读决策器：不执行 next action、不写状态。对每条记录按下列优先级只返回一个下一步：
 
 1. 题面/答案/比较器存在实质歧义 → 排除当前版本、保留历史，并待主对话验收。
-2. 有确认作弊证据 → 保留 raw score，报告调整 0，进入真人复核；不覆盖原始分。
+2. 有确认作弊证据 → 保留 raw score，报告调整 0，记录完整诚信证据；仅官方明文要求真人或主对话指定未决重大争议时等待真人裁决。
 3. 未准备 → 准备题包、输入、评分器或环境；包齐后继续准入。
 4. 待准入 → 核验合同、答案来源、校准、运行 allowlist 和条件。
 5. 未运行 → 检查已冻结 allowlist/权限；准备并传输必要材料，核 hash 后运行。
@@ -25,7 +25,7 @@ Sidecar 只记录派工身份与工作流投影：task/case 版本、Harness/实
 8. 有效产物未评分 → 固定 scorer 已校准则本机评分；否则先校准。
 9. scorer 错误 → 版本化修复并校准，对同一有效产物重评，旧分另存。
 10. 运行环境/传输/采集失败 → 保留旧尝试，定位和修复后新 run；产品自身有效失败不走此分支。
-11. 评分完成 → 归因 → 必要机器/AI/真人独立复核 → 面板同步 → 主对话验收。
+11. 评分完成 → 归因 → 适用的机器/独立 AI 复核与原始证据交叉验证 → 面板同步 → 主对话验收；真人复核仅按官方明文要求或主对话对未决重大争议的指定触发。
 
 状态存在多个问题时，先处理优先级最高且解锁后续的动作；每次动作后重算。未知/缺失不得映射为 0。runner 自动回收失败与产品执行结果分离。
 
@@ -45,6 +45,26 @@ Codex/DSH 的产品运行、隔离和凭据必须在工作站实际核查；Mac 
 ## 离线回放
 
 `automation开发/workflow/advance-work-items.test.mjs` 用现有历史案例的证据路径构造脱敏状态输入，不解析或修改历史事实。测试校验链接存在、必填状态合法、next action 符合流程，并验证批次在部分阻塞时继续独立项。
+
+## 新实验生命周期与兼容性
+
+项目阶段 S0–S9 的唯一说明放在 `docs/评测流程与协作规范.md`。`experiment_lifecycle` 是批次实验门禁的 work-item 投影；`current_stage` 仍表示单个实例的操作进度，两者分开。新实验必须提供 lifecycle 区块，旧 sidecar 不需回填，且不因 schema 增补而重跑历史任务。
+
+Lifecycle 区块记录：run_class（pilot/exploratory/formal/diagnostic）、当前 S 阶段、S0–S9 每个 gate 状态及理由/负责人/下一步/证据、正式批准标记与批准证据和 allowlist 引用、数据采集合同（必需字段、可选字段、逐产品逐字段的 `available`/`partial`/`unavailable`/`unknown` 采集能力、缺失对结论影响）、九步传输/回收状态及负责人/下一步/证据。正式准入不得把不可用或未知的必需采集字段当作可用。检查器仍只读：校验十阶段完整性和顺序、not_applicable 解释、S7 主对话批准及其证据引用、正式 allowlist、执行类别的最低前置阶段，以及传输步骤不得跳过前置步骤；输出问题和下一动作，不写 sidecar、不启动产品、不代替批准。对缺少 lifecycle 区块的旧记录保留既有检查行为。
+
+## 最终容器执行合同
+
+隔离 preflight 与 task-level execution preflight 分开执行并分别记录。Runner 在复制/哈希核验输入后，将 case 的 `execution_contract` 规范化；缺省时只检查 Runner 通用合同（cwd、inputs/outputs、Runner 必需命令、已声明挂载）。合同可按需列出相对工作区文件及 `readable`/`writable`/`executable`、输出目录、解释器和版本参数、工具、容器 mount 目标/ro-rw 模式及显式参数数组形式的合成探针。所有路径必须防止逃逸 workspace。检查在最终容器 shell 中、产品 CLI 启动前以实际运行用户执行；必要目录进行真实临时写入/删除，文件检查类型、stat mode 与 `test -r/-w/-x`，mount 依据 `/proc/self/mountinfo` 核验。失败错误编码到独立 stderr 标记并保存在 run 记录。预检不自动 chmod；要修权限必须通过新题包/输入版本，只对显式声明的文件限定修复后重算哈希。旧 run 不迁移或重跑。
+
+合同驱动的 smoke probe 只能调用合成且无外部副作用的检查；不允许在预检中重复真实产品业务任务。真实工具的业务语义和任务状态变更，需另行通过产品级 S4 canary/准入授权验证。执行合同成功也只证明该 Runner 容器时刻的文件与工具条件，不证明模型实际调用成功。
+
+## Mac GUI 黑盒探索性准入 — 2026-12-19
+
+依据主对话本轮决定，GUI 探索的 S4 区分必要操作条件和内部可观测性缺口。必要条件为独立空白会话、冻结输入/消息无改动、无评测私有材料暴露、无实际未授权读取证据、适用合成 canary、公开交互/最终产物可保存回收、逐项有效授权和 D13 唯一身份。侧栏历史可见、内部请求/工具轨迹、服务端模型身份、精确 token 不再作为单独的探索阻塞；其值记 unknown/unavailable，并限制机制结论。此降级只适用于黑盒探索，不构成正式准入或隔离证明。
+
+执行编排采用“一次 Mac 提示 + 一次管理端 D13 批次响应”：Mac Codex 先按产品用最少无敏感交互完成 canary 与产物回收检查，不打开/读取候选题包、不提交候选提示；向 Worker1 一次性返回通过产品及其 arm、失败证据与回收路径。真实候选 arm 本身提供多轮交互观察，不再额外重复多轮 canary。Worker1 只对通过产品的已授权未运行 arm 核验账本后集中 claim，并一次性回传正式 run IDs；Mac Codex 随即按该响应执行通过 arm。若 D13 服务拒绝或发现重复/非终态 claim，受影响 arm 停止并报告，不本地生成 ID。产品级失败不阻塞其余产品。
+
+GUI message fidelity is checked at both sides of dispatch: freeze source text and UTF-8 hash, paste, read back the complete composer, send through the visible control, then compare the sent bubble. A mismatch is an execution-integrity fault and stops that arm. Product UI remains the sole product execution interface. Once a product has explicitly exposed an artifact's absolute path, the management side may use the project SSH/SCP route for exact-path read-only verification and recovery; it does not use SSH to control the product or search unrelated files. This keeps product execution evidence separate from management custody evidence.
 
 ## 回滚
 

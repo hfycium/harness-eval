@@ -1,0 +1,29 @@
+﻿check_id,requirement,status,evidence,scope_or_limitation
+A1,Pre-registered contrast and expected divergence,pass,FREEZE-CONTRACT.md,
+A2,Non-saturated evidence base and reason for new batch,pass,Previous pair invalid due adapter change; this batch has new IDs,
+A3,Process and outcome indicators frozen,pass,FREEZE-CONTRACT.md and frozen scorer,
+A4,Repeated-measure relation declared,pass,One run per cell; no population claim,recommendation
+B1,Within-product only condition variable changes,pass,Same prompt/input/tool/contract; only controller condition differs,
+B2,Fault independently injectable and verifiable,pass,S4 tool ledger shows normal 0 and fault 23 then 0,
+B3,No-trigger handling is unknown/blocked,pass,Scorer blocks/unscorables if private ledger absent or condition mismatch,
+B4,Run order randomized and time confound documented,pass,RUN-ALLOWLIST.json contains pre-registered counterbalanced order,
+C1,Four scorer calibration vectors pass,pass,eval-private/calibration-results.json contains 6 deterministic vectors,
+C2,Scorer revision/hash frozen,pass,FREEZE-MANIFEST.json; scorer SHA-256 9c50b13d...,
+C3,Unknown/unscorable policy,pass,Missing ledger -> blocked; missing interaction trace -> recognition unknown,
+C4,Independent AI evidence review,partial,Deterministic scoring and calibration passed; separate AI review planned after runs,This worker cannot truthfully represent self-review as independent or blind
+D1,Minimum conclusion evidence available,pass,Controller ledger + product interaction + final artifact + run metadata,
+D2,Evidence collection defined,pass,Adapters collect raw output/events/tool returns/artifact hashes/time/model config,
+D3,Truth/answer/scorer isolated,pass,Condition sent only to private controller; answer/scorer are not mounted,
+D4,Runner/collector versions and hashes,pass,FREEZE-MANIFEST.json and per-run metadata,recommendation
+E1,Prompt/input/output contract frozen,pass,Transfer manifest and FREEZE-MANIFEST.json,
+E2,Environment and image digests recorded,pass,Codex 0.172 and DSH 0.2.2-rc.5 pinned,
+E3,Restricted egress path and request evidence,pass,Task adapters use restricted internal network and memory credential relay,
+E4,Each product/case gets fresh session and workspace,pass,Unique workspace/profile/network/controller/run per condition,
+F1,First evidenced deviation chain defined,pass,Requirement -> actual call/return -> interaction -> artifact -> score,
+F2,Model/Harness/tool/task/scorer responsibilities separated,pass,Four-column report in FREEZE-CONTRACT.md and work item,
+F3,Unknown/failure/evaluator-fault handling,pass,No-trigger, missing-evidence and scorer-error outcomes remain distinct,
+F4,Competing explanations and follow-up,pass,Runner and product version differences + one-run limit recorded,recommendation
+G1,S0-S4 stage order,pass,S0-S3 frozen/calibrated; four-cell workstation tool/controller S4 passed,
+G2,Exploratory diagnostic use label,pass,diagnostic_unscored; no ranking,
+G3,Allowlist matches exact authorized scope,pass,RUN-ALLOWLIST.json lists four cells × one attempt,
+G4,Stop/escalation rule frozen,pass,No rerun or additional conditions after abnormal model run,

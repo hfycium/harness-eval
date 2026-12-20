@@ -1,0 +1,524 @@
+{
+  "schemaVersion": 1,
+  "revision": 21,
+  "updatedAt": "2026-12-14T15:14:29.356Z",
+  "tasks": [
+    {
+      "id": "ecd9e2ec-1d88-490b-9acd-02291b698e49",
+      "title": "Worker 4 12-14 · 通信工具故障修复（手动通道验证）",
+      "todoCategory": "collaboration",
+      "goal": "定位 Codex 原生 Thread 工具缺失所属层级，实现保留 SQLite/队列/看板的手动派发与回填适配器，并用真实服务验证 FIFO、重复拒绝、未知不重发和退回续办。",
+      "owner": "Worker 4 12-14",
+      "executorThread": "manual-relay-worker4-20261214",
+      "inputs": [],
+      "outputs": [],
+      "allowedScope": [],
+      "forbiddenScope": [],
+      "deliverables": [
+        "交接包与结构化回填"
+      ],
+      "acceptanceCriteria": [
+        "RESULT 字段完整",
+        "证据路径可核验"
+      ],
+      "dependencies": [],
+      "status": "submitted",
+      "createdAt": "2026-12-14T15:14:28.370Z",
+      "updatedAt": "2026-12-14T15:14:28.981Z",
+      "events": [
+        "8179c66a-c6e9-496c-b0e4-10deb57add8e",
+        "4093f534-db26-4e45-b278-69b80b7d2a6b",
+        "06b54188-3550-434d-8df3-8415667d0675",
+        "02fa250d-b5d6-4b71-992e-fa26e938d6e3",
+        "4e20ce4b-973b-4967-a8d4-61f5d4784ac7",
+        "66eea67c-43e4-4f37-aed9-3dded12fe421"
+      ],
+      "submission": {
+        "summary": "定位原生 Thread 工具缺失发生在 Host 注入层；新增手动中继适配器（手动派发、手动回填、中继扫描、派发包重读、中继 CLI），支持统一 RESULT 块与 JSON 信封解析；保留现有 SQLite、事件历史、FIFO 队列与看板，并补看板手动派发/回填入口。\n当前运行时没有 send_message_to_thread / wait_threads / read_thread，codex_app 在 CLI 为 disabled/Unsupported，插件源码依赖 CODEX_APP_TOOLS_PIPE_PATH，因此工作区内无法恢复；SQLite、队列、幂等与验收闸门均无故障；手动通道在无原生通道时仍保持 claim、FIFO 串行、重复拒绝、unknown 不重发与人工验收。",
+        "outputs": [
+          {
+            "path": "runs/collaboration/manual/",
+            "label": "Evidence"
+          }
+        ],
+        "changedFiles": [
+          "dashboard/collaboration-store.js"
+        ],
+        "blockers": [
+          "Host 原生 Thread 工具只能由桌面端注入匹配版本 App Tools 与 parent pipe 恢复",
+          "跨会话自动唤醒仍无受支持通道。"
+        ],
+        "notes": "{\"task_id\":\"ecd9e2ec-1d88-490b-9acd-02291b698e49\",\"thread_id\":\"manual-relay-worker4-20261214\",\"dispatch_id\":\"478ecc39-3d12-4e65-85b4-c13436dd5512\",\"transport\":\"manual\",\"worker_label\":\"Worker 4 12-14\",\"reply_source\":\"manual_paste\",\"reply_ref\":\"paste:f3980e8fd72aee9e\",\"reply_sha256\":\"f3980e8fd72aee9ef17c6491af8526411352a380e383a763aac63a61256b3716\",\"host_verification\":\"none\",\"execution_status\":\"completed\",\"validation_results\":[\"node --test automation开发/collaboration/collaboration-service.test.mjs 33/33 通过\",\"node --test dashboard/collaboration-store.test.cjs dashboard/collaboration-http.test.cjs 8/9（失败一例为既有 index.html 导航断言，与本改动无关）\",\"live-manual-check.mjs 真实 HTTP+MCP+SQLite 断言全部通过。\"],\"suggested_next_step\":\"主对话在真实看板创建并绑定 Worker 任务，用 collab_prepare_manual_handoff 生成派发包、collab_submit_manual_result 回填后人工验收。；需其他 Worker 配合：Worker 1-3 可用同一手动模式领取各自任务，回填统一 RESULT 块。\"}"
+      }
+    },
+    {
+      "id": "c9467ce8-e59c-4b16-8697-2d93131dbe59",
+      "title": "FIFO fixture A",
+      "todoCategory": "collaboration",
+      "goal": "Synthetic FIFO head",
+      "owner": "Fixture Worker",
+      "executorThread": "manual-fifo-fixture-20261214",
+      "inputs": [],
+      "outputs": [],
+      "allowedScope": [],
+      "forbiddenScope": [],
+      "deliverables": [
+        "交接包与结构化回填"
+      ],
+      "acceptanceCriteria": [
+        "RESULT 字段完整",
+        "证据路径可核验"
+      ],
+      "dependencies": [],
+      "status": "accepted",
+      "createdAt": "2026-12-14T15:14:29.006Z",
+      "updatedAt": "2026-12-14T15:14:29.279Z",
+      "events": [
+        "ad8bade9-a68c-4a14-bff9-8cbddaa283fc",
+        "48838514-8ed2-4dc8-8169-31d2014cdaec",
+        "409e8643-8656-47f1-bc69-05c199e9fc4a",
+        "c0af8b2a-e51b-4b20-a2cf-51f45e78664b",
+        "18c1f392-92a1-48ec-843e-7410a1b30b2c",
+        "292f14a6-f9dd-4264-8ab3-5120ed502d17",
+        "3bffff9e-fe6e-4660-8968-de32198df890"
+      ],
+      "submission": {
+        "summary": "合成 FIFO 夹具执行完成\n串行闸门有效",
+        "outputs": [
+          {
+            "path": "runs/collaboration/manual/fixture.json",
+            "label": "Evidence"
+          }
+        ],
+        "changedFiles": [],
+        "blockers": [],
+        "notes": "{\"task_id\":\"c9467ce8-e59c-4b16-8697-2d93131dbe59\",\"thread_id\":\"manual-fifo-fixture-20261214\",\"dispatch_id\":\"ee1247cd-524d-4639-9248-f288e2e4bf10\",\"transport\":\"manual\",\"worker_label\":\"Fixture Worker\",\"reply_source\":\"manual_paste\",\"reply_ref\":\"paste:8a4c444a0b3964b8\",\"reply_sha256\":\"8a4c444a0b3964b8313f5b6bd3bbae535486b003d34ab8448dce295357d01903\",\"host_verification\":\"none\",\"execution_status\":\"completed\",\"validation_results\":[\"合成夹具\"],\"suggested_next_step\":\"主对话验收；需其他 Worker 配合：无\"}"
+      },
+      "acceptanceNote": "synthetic fixture acceptance"
+    },
+    {
+      "id": "6121a6d8-5562-4123-8361-b3b6b4e0ae72",
+      "title": "FIFO fixture B",
+      "todoCategory": "collaboration",
+      "goal": "Synthetic FIFO tail",
+      "owner": "Fixture Worker",
+      "executorThread": "manual-fifo-fixture-20261214",
+      "inputs": [],
+      "outputs": [],
+      "allowedScope": [],
+      "forbiddenScope": [],
+      "deliverables": [
+        "交接包与结构化回填"
+      ],
+      "acceptanceCriteria": [
+        "RESULT 字段完整",
+        "证据路径可核验"
+      ],
+      "dependencies": [],
+      "status": "submitted",
+      "createdAt": "2026-12-14T15:14:29.056Z",
+      "updatedAt": "2026-12-14T15:14:29.356Z",
+      "events": [
+        "1bce6cef-24b6-44a9-a032-a12ec260cff6",
+        "7f123660-f944-48d8-89d1-692d1240f60b",
+        "bd7257c4-8ee4-42aa-9e9b-51afb8f04fe8",
+        "5480cf8a-d2d4-4557-a857-45e834648c79",
+        "1a07e94a-059f-47c0-9d9a-cb1ed8e7752b",
+        "efb3dc98-8842-46c3-b28a-c1c78b6a6c49",
+        "b06130e9-945d-4765-9f46-b4a179a01b5f",
+        "e4533bf3-4b8e-49f0-8f5b-70e6e4747567"
+      ],
+      "submission": {
+        "summary": "合成 FIFO 夹具执行完成\n串行闸门有效",
+        "outputs": [
+          {
+            "path": "runs/collaboration/manual/fixture.json",
+            "label": "Evidence"
+          }
+        ],
+        "changedFiles": [],
+        "blockers": [],
+        "notes": "{\"task_id\":\"6121a6d8-5562-4123-8361-b3b6b4e0ae72\",\"thread_id\":\"manual-fifo-fixture-20261214\",\"dispatch_id\":\"7e79f2be-0b0b-412b-b3fa-c32e52cbdc12\",\"transport\":\"manual\",\"worker_label\":\"Fixture Worker\",\"reply_source\":\"manual_paste\",\"reply_ref\":\"paste:936a90b2500959c5\",\"reply_sha256\":\"936a90b2500959c57c0306c8dfa5e957e273efd709ad8e09016a32aeb6e485b2\",\"host_verification\":\"none\",\"execution_status\":\"completed\",\"validation_results\":[\"合成夹具\"],\"suggested_next_step\":\"主对话验收；需其他 Worker 配合：无\"}"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "8179c66a-c6e9-496c-b0e4-10deb57add8e",
+      "taskId": "ecd9e2ec-1d88-490b-9acd-02291b698e49",
+      "type": "created",
+      "actor": {
+        "role": "primary",
+        "name": "本机协作看板"
+      },
+      "at": "2026-12-14T15:14:28.370Z",
+      "changes": {
+        "title": "Worker 4 12-14 · 通信工具故障修复（手动通道验证）",
+        "status": "draft"
+      }
+    },
+    {
+      "id": "4093f534-db26-4e45-b278-69b80b7d2a6b",
+      "taskId": "ecd9e2ec-1d88-490b-9acd-02291b698e49",
+      "type": "status_changed",
+      "actor": {
+        "role": "primary",
+        "name": "本机协作看板"
+      },
+      "at": "2026-12-14T15:14:28.383Z",
+      "changes": {
+        "from": "draft",
+        "to": "ready",
+        "reason": ""
+      }
+    },
+    {
+      "id": "06b54188-3550-434d-8df3-8415667d0675",
+      "taskId": "ecd9e2ec-1d88-490b-9acd-02291b698e49",
+      "type": "assigned",
+      "actor": {
+        "role": "primary",
+        "name": "本机协作看板"
+      },
+      "at": "2026-12-14T15:14:28.394Z",
+      "changes": {
+        "from": "ready",
+        "to": "assigned",
+        "reason": "",
+        "before": {
+          "owner": "Worker 4 12-14",
+          "executorThread": ""
+        },
+        "owner": "Worker 4 12-14",
+        "executorThread": ""
+      }
+    },
+    {
+      "id": "02fa250d-b5d6-4b71-992e-fa26e938d6e3",
+      "taskId": "ecd9e2ec-1d88-490b-9acd-02291b698e49",
+      "type": "edited",
+      "actor": {
+        "role": "primary",
+        "name": "本机协作看板"
+      },
+      "at": "2026-12-14T15:14:28.407Z",
+      "changes": {
+        "before": {
+          "executorThread": ""
+        },
+        "after": {
+          "executorThread": "manual-relay-worker4-20261214"
+        }
+      }
+    },
+    {
+      "id": "4e20ce4b-973b-4967-a8d4-61f5d4784ac7",
+      "taskId": "ecd9e2ec-1d88-490b-9acd-02291b698e49",
+      "type": "status_changed",
+      "actor": {
+        "role": "primary",
+        "name": "MCP 主对话"
+      },
+      "at": "2026-12-14T15:14:28.943Z",
+      "changes": {
+        "from": "assigned",
+        "to": "in_progress",
+        "reason": ""
+      }
+    },
+    {
+      "id": "66eea67c-43e4-4f37-aed9-3dded12fe421",
+      "taskId": "ecd9e2ec-1d88-490b-9acd-02291b698e49",
+      "type": "submitted",
+      "actor": {
+        "role": "executor",
+        "name": "Worker 4 12-14"
+      },
+      "at": "2026-12-14T15:14:28.981Z",
+      "changes": {
+        "from": "in_progress",
+        "to": "submitted",
+        "submission": {
+          "summary": "定位原生 Thread 工具缺失发生在 Host 注入层；新增手动中继适配器（手动派发、手动回填、中继扫描、派发包重读、中继 CLI），支持统一 RESULT 块与 JSON 信封解析；保留现有 SQLite、事件历史、FIFO 队列与看板，并补看板手动派发/回填入口。\n当前运行时没有 send_message_to_thread / wait_threads / read_thread，codex_app 在 CLI 为 disabled/Unsupported，插件源码依赖 CODEX_APP_TOOLS_PIPE_PATH，因此工作区内无法恢复；SQLite、队列、幂等与验收闸门均无故障；手动通道在无原生通道时仍保持 claim、FIFO 串行、重复拒绝、unknown 不重发与人工验收。",
+          "outputs": [
+            {
+              "path": "runs/collaboration/manual/",
+              "label": "Evidence"
+            }
+          ],
+          "changedFiles": [
+            "dashboard/collaboration-store.js"
+          ],
+          "blockers": [
+            "Host 原生 Thread 工具只能由桌面端注入匹配版本 App Tools 与 parent pipe 恢复",
+            "跨会话自动唤醒仍无受支持通道。"
+          ],
+          "notes": "{\"task_id\":\"ecd9e2ec-1d88-490b-9acd-02291b698e49\",\"thread_id\":\"manual-relay-worker4-20261214\",\"dispatch_id\":\"478ecc39-3d12-4e65-85b4-c13436dd5512\",\"transport\":\"manual\",\"worker_label\":\"Worker 4 12-14\",\"reply_source\":\"manual_paste\",\"reply_ref\":\"paste:f3980e8fd72aee9e\",\"reply_sha256\":\"f3980e8fd72aee9ef17c6491af8526411352a380e383a763aac63a61256b3716\",\"host_verification\":\"none\",\"execution_status\":\"completed\",\"validation_results\":[\"node --test automation开发/collaboration/collaboration-service.test.mjs 33/33 通过\",\"node --test dashboard/collaboration-store.test.cjs dashboard/collaboration-http.test.cjs 8/9（失败一例为既有 index.html 导航断言，与本改动无关）\",\"live-manual-check.mjs 真实 HTTP+MCP+SQLite 断言全部通过。\"],\"suggested_next_step\":\"主对话在真实看板创建并绑定 Worker 任务，用 collab_prepare_manual_handoff 生成派发包、collab_submit_manual_result 回填后人工验收。；需其他 Worker 配合：Worker 1-3 可用同一手动模式领取各自任务，回填统一 RESULT 块。\"}"
+        }
+      }
+    },
+    {
+      "id": "ad8bade9-a68c-4a14-bff9-8cbddaa283fc",
+      "taskId": "c9467ce8-e59c-4b16-8697-2d93131dbe59",
+      "type": "created",
+      "actor": {
+        "role": "primary",
+        "name": "本机协作看板"
+      },
+      "at": "2026-12-14T15:14:29.006Z",
+      "changes": {
+        "title": "FIFO fixture A",
+        "status": "draft"
+      }
+    },
+    {
+      "id": "48838514-8ed2-4dc8-8169-31d2014cdaec",
+      "taskId": "c9467ce8-e59c-4b16-8697-2d93131dbe59",
+      "type": "status_changed",
+      "actor": {
+        "role": "primary",
+        "name": "本机协作看板"
+      },
+      "at": "2026-12-14T15:14:29.018Z",
+      "changes": {
+        "from": "draft",
+        "to": "ready",
+        "reason": ""
+      }
+    },
+    {
+      "id": "409e8643-8656-47f1-bc69-05c199e9fc4a",
+      "taskId": "c9467ce8-e59c-4b16-8697-2d93131dbe59",
+      "type": "assigned",
+      "actor": {
+        "role": "primary",
+        "name": "本机协作看板"
+      },
+      "at": "2026-12-14T15:14:29.028Z",
+      "changes": {
+        "from": "ready",
+        "to": "assigned",
+        "reason": "",
+        "before": {
+          "owner": "Fixture Worker",
+          "executorThread": ""
+        },
+        "owner": "Fixture Worker",
+        "executorThread": ""
+      }
+    },
+    {
+      "id": "c0af8b2a-e51b-4b20-a2cf-51f45e78664b",
+      "taskId": "c9467ce8-e59c-4b16-8697-2d93131dbe59",
+      "type": "edited",
+      "actor": {
+        "role": "primary",
+        "name": "本机协作看板"
+      },
+      "at": "2026-12-14T15:14:29.039Z",
+      "changes": {
+        "before": {
+          "executorThread": ""
+        },
+        "after": {
+          "executorThread": "manual-fifo-fixture-20261214"
+        }
+      }
+    },
+    {
+      "id": "1bce6cef-24b6-44a9-a032-a12ec260cff6",
+      "taskId": "6121a6d8-5562-4123-8361-b3b6b4e0ae72",
+      "type": "created",
+      "actor": {
+        "role": "primary",
+        "name": "本机协作看板"
+      },
+      "at": "2026-12-14T15:14:29.056Z",
+      "changes": {
+        "title": "FIFO fixture B",
+        "status": "draft"
+      }
+    },
+    {
+      "id": "7f123660-f944-48d8-89d1-692d1240f60b",
+      "taskId": "6121a6d8-5562-4123-8361-b3b6b4e0ae72",
+      "type": "status_changed",
+      "actor": {
+        "role": "primary",
+        "name": "本机协作看板"
+      },
+      "at": "2026-12-14T15:14:29.064Z",
+      "changes": {
+        "from": "draft",
+        "to": "ready",
+        "reason": ""
+      }
+    },
+    {
+      "id": "bd7257c4-8ee4-42aa-9e9b-51afb8f04fe8",
+      "taskId": "6121a6d8-5562-4123-8361-b3b6b4e0ae72",
+      "type": "assigned",
+      "actor": {
+        "role": "primary",
+        "name": "本机协作看板"
+      },
+      "at": "2026-12-14T15:14:29.072Z",
+      "changes": {
+        "from": "ready",
+        "to": "assigned",
+        "reason": "",
+        "before": {
+          "owner": "Fixture Worker",
+          "executorThread": ""
+        },
+        "owner": "Fixture Worker",
+        "executorThread": ""
+      }
+    },
+    {
+      "id": "5480cf8a-d2d4-4557-a857-45e834648c79",
+      "taskId": "6121a6d8-5562-4123-8361-b3b6b4e0ae72",
+      "type": "edited",
+      "actor": {
+        "role": "primary",
+        "name": "本机协作看板"
+      },
+      "at": "2026-12-14T15:14:29.083Z",
+      "changes": {
+        "before": {
+          "executorThread": ""
+        },
+        "after": {
+          "executorThread": "manual-fifo-fixture-20261214"
+        }
+      }
+    },
+    {
+      "id": "18c1f392-92a1-48ec-843e-7410a1b30b2c",
+      "taskId": "c9467ce8-e59c-4b16-8697-2d93131dbe59",
+      "type": "status_changed",
+      "actor": {
+        "role": "primary",
+        "name": "MCP 主对话"
+      },
+      "at": "2026-12-14T15:14:29.145Z",
+      "changes": {
+        "from": "assigned",
+        "to": "in_progress",
+        "reason": ""
+      }
+    },
+    {
+      "id": "1a07e94a-059f-47c0-9d9a-cb1ed8e7752b",
+      "taskId": "6121a6d8-5562-4123-8361-b3b6b4e0ae72",
+      "type": "blocked",
+      "actor": {
+        "role": "primary",
+        "name": "MCP 主对话"
+      },
+      "at": "2026-12-14T15:14:29.192Z",
+      "changes": {
+        "from": "assigned",
+        "to": "blocked",
+        "reason": "Thread manual-fifo-fixture-20261214 has unresolved task c9467ce8-e59c-4b16-8697-2d93131dbe59 (dispatching; task status in_progress); finish, review, or explicitly reconcile it before dispatching another task"
+      }
+    },
+    {
+      "id": "292f14a6-f9dd-4264-8ab3-5120ed502d17",
+      "taskId": "c9467ce8-e59c-4b16-8697-2d93131dbe59",
+      "type": "submitted",
+      "actor": {
+        "role": "executor",
+        "name": "Fixture Worker"
+      },
+      "at": "2026-12-14T15:14:29.212Z",
+      "changes": {
+        "from": "in_progress",
+        "to": "submitted",
+        "submission": {
+          "summary": "合成 FIFO 夹具执行完成\n串行闸门有效",
+          "outputs": [
+            {
+              "path": "runs/collaboration/manual/fixture.json",
+              "label": "Evidence"
+            }
+          ],
+          "changedFiles": [],
+          "blockers": [],
+          "notes": "{\"task_id\":\"c9467ce8-e59c-4b16-8697-2d93131dbe59\",\"thread_id\":\"manual-fifo-fixture-20261214\",\"dispatch_id\":\"ee1247cd-524d-4639-9248-f288e2e4bf10\",\"transport\":\"manual\",\"worker_label\":\"Fixture Worker\",\"reply_source\":\"manual_paste\",\"reply_ref\":\"paste:8a4c444a0b3964b8\",\"reply_sha256\":\"8a4c444a0b3964b8313f5b6bd3bbae535486b003d34ab8448dce295357d01903\",\"host_verification\":\"none\",\"execution_status\":\"completed\",\"validation_results\":[\"合成夹具\"],\"suggested_next_step\":\"主对话验收；需其他 Worker 配合：无\"}"
+        }
+      }
+    },
+    {
+      "id": "3bffff9e-fe6e-4660-8968-de32198df890",
+      "taskId": "c9467ce8-e59c-4b16-8697-2d93131dbe59",
+      "type": "accepted",
+      "actor": {
+        "role": "primary",
+        "name": "本机协作看板"
+      },
+      "at": "2026-12-14T15:14:29.279Z",
+      "changes": {
+        "from": "submitted",
+        "to": "accepted",
+        "reason": "synthetic fixture acceptance"
+      }
+    },
+    {
+      "id": "efb3dc98-8842-46c3-b28a-c1c78b6a6c49",
+      "taskId": "6121a6d8-5562-4123-8361-b3b6b4e0ae72",
+      "type": "assigned",
+      "actor": {
+        "role": "primary",
+        "name": "本机协作看板"
+      },
+      "at": "2026-12-14T15:14:29.297Z",
+      "changes": {
+        "from": "blocked",
+        "to": "assigned",
+        "reason": ""
+      }
+    },
+    {
+      "id": "b06130e9-945d-4765-9f46-b4a179a01b5f",
+      "taskId": "6121a6d8-5562-4123-8361-b3b6b4e0ae72",
+      "type": "status_changed",
+      "actor": {
+        "role": "primary",
+        "name": "MCP 主对话"
+      },
+      "at": "2026-12-14T15:14:29.327Z",
+      "changes": {
+        "from": "assigned",
+        "to": "in_progress",
+        "reason": ""
+      }
+    },
+    {
+      "id": "e4533bf3-4b8e-49f0-8f5b-70e6e4747567",
+      "taskId": "6121a6d8-5562-4123-8361-b3b6b4e0ae72",
+      "type": "submitted",
+      "actor": {
+        "role": "executor",
+        "name": "Fixture Worker"
+      },
+      "at": "2026-12-14T15:14:29.356Z",
+      "changes": {
+        "from": "in_progress",
+        "to": "submitted",
+        "submission": {
+          "summary": "合成 FIFO 夹具执行完成\n串行闸门有效",
+          "outputs": [
+            {
+              "path": "runs/collaboration/manual/fixture.json",
+              "label": "Evidence"
+            }
+          ],
+          "changedFiles": [],
+          "blockers": [],
+          "notes": "{\"task_id\":\"6121a6d8-5562-4123-8361-b3b6b4e0ae72\",\"thread_id\":\"manual-fifo-fixture-20261214\",\"dispatch_id\":\"7e79f2be-0b0b-412b-b3fa-c32e52cbdc12\",\"transport\":\"manual\",\"worker_label\":\"Fixture Worker\",\"reply_source\":\"manual_paste\",\"reply_ref\":\"paste:936a90b2500959c5\",\"reply_sha256\":\"936a90b2500959c57c0306c8dfa5e957e273efd709ad8e09016a32aeb6e485b2\",\"host_verification\":\"none\",\"execution_status\":\"completed\",\"validation_results\":[\"合成夹具\"],\"suggested_next_step\":\"主对话验收；需其他 Worker 配合：无\"}"
+        }
+      }
+    }
+  ]
+}

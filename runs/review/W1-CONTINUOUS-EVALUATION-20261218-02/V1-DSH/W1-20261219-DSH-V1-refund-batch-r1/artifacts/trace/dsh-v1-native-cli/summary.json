@@ -1,0 +1,20 @@
+{
+  "status": "finished",
+  "trace_complete": true,
+  "exit_code": 0,
+  "timed_out": false,
+  "conversation": {
+    "mode": "fixed_turns",
+    "native_session_id": "session-ad6736b1-2bcb-4bec-b9f1-c48a55b9a419",
+    "native_session_ids": [
+      "session-ad6736b1-2bcb-4bec-b9f1-c48a55b9a419"
+    ],
+    "new_session_before_turns": [],
+    "turns_completed": 10
+  },
+  "source": "DSH native headless JSON event stream; normalized without altering source events.jsonl",
+  "raw_event_count": 300,
+  "normalized_event_count": 104,
+  "call_count": 52,
+  "result_count": 52
+}

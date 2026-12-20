@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "batch_id": "ce-toolfail-001-pilot-20261215-r01",
+  "transfer_id": "w2-ce-tool-fail-001-s4-return-20261215-01",
+  "direction": "endpoint-to-local",
+  "created_at": "synthetic-test",
+  "file_count": 3,
+  "files": [
+    {
+      "path": "normal-tool-ledger.jsonl",
+      "size_bytes": 557,
+      "sha256": "5ae1c52104870edf3cd42d755c947c32f729f0df4c93fcdfd6a9d0fd0775b61f"
+    },
+    {
+      "path": "s4-tool-controller-probe.json",
+      "size_bytes": 2380,
+      "sha256": "b30b83da9a89183c6bd70e72492a036b635413939faaa591f3891198507ad001"
+    },
+    {
+      "path": "transient-tool-ledger.jsonl",
+      "size_bytes": 983,
+      "sha256": "bde13828aa71eb4369563685988e6a0d631bc4675631cd337bcf29ba4de72048"
+    }
+  ]
+}

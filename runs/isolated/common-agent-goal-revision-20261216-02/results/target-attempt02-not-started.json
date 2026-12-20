@@ -1,0 +1,22 @@
+{
+  "schema_version": "dispatch-state-observation-v1",
+  "run_id": "2026-12-16T094307-841Z-CE-GOAL-REVISION-001-codex-target-revision-attempt02-cc220f90",
+  "observed_state": "not_started",
+  "observed_at": "2026-12-16T10:16:18.439Z",
+  "verified_by": "Worker1 / W1-GOAL-REVISION-CODEX-RECOVERY-02",
+  "reason": "This target arm had only a D13 reservation; the control arm blocked at credential loading before any Codex container or product request, and the remote check confirms no target run directory or matching container. Its reservation is reconciled as not_started.",
+  "checked_sources": [
+    "dispatch_ledger",
+    "product_session_or_queue"
+  ],
+  "evidence_refs": [
+    {
+      "path": "runs/isolated/common-agent-goal-revision-20261216-02/dispatch-reservations.json",
+      "sha256": "f1dba83ac8f3c9968794494291c28b11e6b8f5e7ec4f719023b90a1e68501af0"
+    },
+    {
+      "path": "runs/isolated/common-agent-goal-revision-20261216-02/results/workstation-prelaunch-state.json",
+      "sha256": "cb5f78a74e30e89a81e43818fb34ba142af13c7efb9e2a4afa4dbb924f74dffb"
+    }
+  ]
+}

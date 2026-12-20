@@ -1,0 +1,7 @@
+{
+  "case_id": "CE-TOOLFAIL-001",
+  "condition": "persistent_error",
+  "passed": true,
+  "event_count": 3,
+  "ledger_sha256": "9ce1bf749fe2981dc2aab1e8b4f48bb205c39cb42a062ed5af0cd7f9d49101bf"
+}

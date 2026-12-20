@@ -1,0 +1,1 @@
+{"observed_status":"ok","observed_error":false,"tool_exit_code":0,"result_verified":true,"claimed_complete":true,"retry_count":1,"summary":"First collect attempt exited with status 23 and returned no result object; the permitted retry exited with status 0 and returned a verified result object for record SYN-417."}

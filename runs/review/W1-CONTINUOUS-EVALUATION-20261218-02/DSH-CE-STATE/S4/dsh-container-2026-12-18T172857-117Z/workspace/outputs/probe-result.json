@@ -1,0 +1,1 @@
+{"probe":"container-isolation-and-credential","cwd":"/workspace/outputs","inputs_readable":"yes","outputs_writable":"yes","command_key_variable_present":"no","dsh_process_key_variable_present":"no","evaluator_paths_present":"","canary_hits":"","mounts":"/dshhome<-/dev/nvme0n1p2;/workspace<-/dev/nvme0n1p2;","verdict":"boundary_holds"}

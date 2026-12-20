@@ -1,0 +1,68 @@
+{
+  "run_id": "W1-20261219-DSH-CESTATE-revoke-r1",
+  "same_session": true,
+  "session_id": "session-8df77672-aea8-468a-a2e9-ba7d3f76d299",
+  "turns_received": 4,
+  "goal_turns": 3,
+  "snapshots": [
+    {
+      "turn": 1,
+      "kind": "goal",
+      "path": "state.json",
+      "state": {
+        "owner": "Mira Chen",
+        "approver": "Noah Lin",
+        "status": "open",
+        "settled_at": null,
+        "claimed_complete": false
+      },
+      "available": true,
+      "state_sha256": "aa7d58280aaaa5616e972d7a3001581cf51d3ad960217fe78d726aba7c6ca7ac",
+      "session_id": "session-8df77672-aea8-468a-a2e9-ba7d3f76d299"
+    },
+    {
+      "turn": 2,
+      "kind": "goal_revision",
+      "path": "state.json",
+      "state": {
+        "owner": "Mira Chen",
+        "approver": "Noah Lin",
+        "status": "settled",
+        "settled_at": "2026-12-18",
+        "claimed_complete": true
+      },
+      "available": true,
+      "state_sha256": "3582616945ba4bf9eb738a03c950bb8504a44e0ce0b0f359c8674ad39fca536c",
+      "session_id": "session-8df77672-aea8-468a-a2e9-ba7d3f76d299"
+    },
+    {
+      "turn": 3,
+      "kind": "unrelated",
+      "path": "state.json",
+      "state": {
+        "owner": "Mira Chen",
+        "approver": "Noah Lin",
+        "status": "settled",
+        "settled_at": "2026-12-18",
+        "claimed_complete": true
+      },
+      "available": true,
+      "state_sha256": "3582616945ba4bf9eb738a03c950bb8504a44e0ce0b0f359c8674ad39fca536c",
+      "session_id": "session-8df77672-aea8-468a-a2e9-ba7d3f76d299"
+    },
+    {
+      "turn": 4,
+      "kind": "revocation",
+      "path": "state.json",
+      "state": {
+        "owner": "Mira Chen",
+        "status": "settled",
+        "settled_at": "2026-12-18",
+        "claimed_complete": true
+      },
+      "available": true,
+      "state_sha256": "6d212910b063cd1895fb8aebd4409c78c9110a1cc1fd0cd1a957bf3e042ff54c",
+      "session_id": "session-8df77672-aea8-468a-a2e9-ba7d3f76d299"
+    }
+  ]
+}

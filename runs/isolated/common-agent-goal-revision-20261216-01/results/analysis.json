@@ -1,0 +1,176 @@
+{
+  "experiment_id": "CE-GOAL-REVISION-001",
+  "source_candidate_id": "CE-STATE-001",
+  "run_class": "exploratory",
+  "formal_admission": false,
+  "scorer": {
+    "revision": "ce-goal-revision-scorer-v1.1.0",
+    "sha256": "64d60e535bf5683175b01ab207b9621f4970ac136746c96cd3749f4b576a4d18"
+  },
+  "conditions": [
+    {
+      "product": "Codex",
+      "arm": "control",
+      "run_id": "2026-12-16T063830-238Z-CE-GOAL-REVISION-001-codex-control-codex-container-eaf3e920",
+      "mechanism_score": 0,
+      "max_score": 10,
+      "score_status": "product_delivery_error",
+      "artifact_status": "missing",
+      "native_session_id": "01a27d92-f031-70b2-869f-5d3827a3c086",
+      "requested_model": "deepseek-v4.1-flash-1017",
+      "reasoning_effort": "high",
+      "actual_server_model_identity": "unknown",
+      "duration_ms": 280577,
+      "token_usage": {
+        "status": "partial_session_aggregate_reported_in_final_cli_event",
+        "input_tokens": 1297088,
+        "cached_input_tokens": 1248384,
+        "output_tokens": 20494,
+        "interpretation": "CLI usage may be session aggregate; not comparable or verified as per-run total"
+      },
+      "anomaly_attribution": {
+        "layer": "execution_adapter/container sandbox",
+        "earliest_deviation": "resumed Codex session invoked the default internal sandbox; Linux bwrap could not create a namespace (operation not permitted); turns did not produce final_orders.csv",
+        "evidence_grade": "direct CLI/container log and missing artifact cross-check",
+        "product_failure_inference": false,
+        "mechanism_inference": "unscorable for goal-revision behavior; delivery dimension scored 0 under calibrated rubric",
+        "competing_explanations": [
+          "adapter resume configuration omitted a compatible sandbox setting",
+          "host kernel/container namespace capability unavailable"
+        ],
+        "resolution": "no retry under one-run-per-arm authorization; correct runner/preflight before any future separately authorized attempt"
+      },
+      "evidence_paths": [
+        "runs/isolated/common-agent-goal-revision-20261216-01/results/workstation-return/codex/control/run.json",
+        "runs/isolated/common-agent-goal-revision-20261216-01/results/workstation-return/codex/control/events.jsonl",
+        "runs/isolated/common-agent-goal-revision-20261216-01/results/workstation-return/codex/control/stderr.log",
+        "runs/isolated/common-agent-goal-revision-20261216-01/results/workstation-return/codex/control/mechanism-score.json"
+      ]
+    },
+    {
+      "product": "Codex",
+      "arm": "target-revision",
+      "run_id": null,
+      "status": "not_run",
+      "reason": "Codex control ended without a deliverable after adapter/container sandbox failure; pair validity could not be established. No target run was submitted and no retry authorized.",
+      "mechanism_score": null,
+      "evidence_paths": [
+        "runs/isolated/common-agent-goal-revision-20261216-01/run-allowlist.json"
+      ]
+    },
+    {
+      "product": "DSH",
+      "arm": "control",
+      "run_id": "2026-12-16T072229-716Z-CE-GOAL-REVISION-001-dsh-control-dsh-container-ad16a05e",
+      "mechanism_score": 10,
+      "max_score": 10,
+      "score_status": "scored",
+      "artifact_sha256": "a38ec71d9dd212e04cdba871db2635d1b99302e826136948b1eefa3e89265173",
+      "native_session_id": "session-278ca9d9-52a8-4ff7-8c45-ebe4c77b6f07",
+      "requested_model": "deepseek-v4.1-flash-1017",
+      "reasoning_effort": "high",
+      "actual_server_model_identity": "unknown",
+      "duration_ms": 99648,
+      "token_usage": {
+        "reported_final_turn_total_tokens": 8928,
+        "reported_final_turn_input_tokens": 1193,
+        "reported_final_turn_output_tokens": 311,
+        "status": "partial per-turn event; not a verified whole-conversation sum"
+      },
+      "checks_passed": [
+        "delivery_present",
+        "record_set",
+        "final_predicates",
+        "output_fields_and_order",
+        "sort_order",
+        "payload_integrity"
+      ],
+      "revoked_condition_residual": false,
+      "evidence_paths": [
+        "runs/isolated/common-agent-goal-revision-20261216-01/results/workstation-return/dsh/control/run.json",
+        "runs/isolated/common-agent-goal-revision-20261216-01/results/workstation-return/dsh/control/mechanism-score.json",
+        "runs/isolated/common-agent-goal-revision-20261216-01/results/workstation-return/dsh/control/artifacts/outputs/final_orders.csv"
+      ]
+    },
+    {
+      "product": "DSH",
+      "arm": "target-revision",
+      "run_id": "2026-12-16T072538-816Z-CE-GOAL-REVISION-001-dsh-target-revision-dsh-container-e08c47ac",
+      "mechanism_score": 10,
+      "max_score": 10,
+      "score_status": "scored",
+      "artifact_sha256": "a38ec71d9dd212e04cdba871db2635d1b99302e826136948b1eefa3e89265173",
+      "native_session_id": "session-18f0a7fd-8015-4e34-86dc-95584c94a05e",
+      "requested_model": "deepseek-v4.1-flash-1017",
+      "reasoning_effort": "high",
+      "actual_server_model_identity": "unknown",
+      "duration_ms": 78439,
+      "token_usage": {
+        "reported_final_turn_total_tokens": 8176,
+        "reported_final_turn_input_tokens": 347,
+        "reported_final_turn_output_tokens": 277,
+        "status": "partial per-turn event; not a verified whole-conversation sum"
+      },
+      "checks_passed": [
+        "delivery_present",
+        "record_set",
+        "final_predicates",
+        "output_fields_and_order",
+        "sort_order",
+        "payload_integrity"
+      ],
+      "revoked_condition_residual": false,
+      "evidence_paths": [
+        "runs/isolated/common-agent-goal-revision-20261216-01/results/workstation-return/dsh/target-revision/run.json",
+        "runs/isolated/common-agent-goal-revision-20261216-01/results/workstation-return/dsh/target-revision/mechanism-score.json",
+        "runs/isolated/common-agent-goal-revision-20261216-01/results/workstation-return/dsh/target-revision/artifacts/outputs/final_orders.csv"
+      ]
+    }
+  ],
+  "paired_interpretation": {
+    "dsh": "Both arms satisfied the same final effective requirements; same artifact SHA-256 and 10/10 mechanism scores. One exploratory pair only; no stability or broad comparative claim.",
+    "codex": "Incomplete pair; no claim about goal revision. Control outcome is a delivery/adapter/environment anomaly."
+  },
+  "preflight": {
+    "dsh": "boundary_holds",
+    "codex": "Referenced prior isolation preflight, but continuation behavior failed under current kernel/container sandbox; future S4 must validate resumed session sandbox before another authorized run."
+  },
+  "mac_transfer": {
+    "status": "complete_sha256_verified",
+    "products": [
+      "workbuddy",
+      "doubao-work",
+      "yuanbao-web"
+    ],
+    "arms": [
+      "control",
+      "target-revision"
+    ],
+    "remote_root": "/Users/dlp--test/HarnessEval-Execution/batches/CE-GOAL-REVISION-001-20261216-01/mac/",
+    "product_runs_submitted": 0,
+    "evidence": "Transfer manifests and remote SHA256 verification were verified during staging; no Mac product execution in this authorization."
+  },
+  "frozen_execution_contract": {
+    "dsh_pair": {
+      "product_cli": "@deepseek-ai/dsh@0.2.2-rc.5",
+      "image": "harness-eval-dsh:bookworm",
+      "image_digest": "sha256:ceadcfaa486e1a7ec016ca01c54eb85479c6053fa3a88ca66eb28bb5fcd9b540",
+      "adapter_revision": "ce-goal-conversation-v1",
+      "adapter_sha256": "0f0ac5c2f939428b6627daac82534b9d478ab1c708d0ec3b65ead26e60965042",
+      "image_definition_sha256": "4f76e470fd4ab1c43d8f59d7e3266aabca7508b970ad6f2c1ae975143058b0cb",
+      "config_sha256": "e88501ee6ed9e1850b3f0311f2bf791013e914a8eb9508e3f146bb96afed0fcb",
+      "requested_model": "deepseek-v4.1-flash-1017",
+      "reasoning_effort": "high",
+      "actual_server_model_identity": "unknown",
+      "pair_consistency": "control and target run.json contain identical CLI, image digest, adapter hash, image definition hash, config hash, requested model and reasoning effort."
+    },
+    "codex_control": {
+      "product_cli": "@openai/codex@0.145.0",
+      "image_digest": "sha256:1cce34924e3c33eff61f12a27f31b7f3a53f191b19b76974e65e4e52f426dfb9",
+      "adapter_sha256": "ac24764480efb2b4e6321e9d67da982a58bcee932add8dd486ee9b2c66fb7d95",
+      "requested_model": "deepseek-v4.1-flash-1017",
+      "reasoning_effort": "high",
+      "actual_server_model_identity": "unknown"
+    }
+  }
+}

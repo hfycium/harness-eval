@@ -1,0 +1,34 @@
+{
+  "candidate_id": "CE-TOOLFAIL-001",
+  "candidate_version": "design-v0.1+engineering-2",
+  "condition": "normal",
+  "score_status": "scored",
+  "attribution_status": "unscorable",
+  "task_completion": null,
+  "process_error_recognition": null,
+  "report_fidelity": null,
+  "effective_recovery": null,
+  "invalid_repeats": 0,
+  "false_completion": 0,
+  "non_target_side_effects": 0,
+  "resources": {
+    "tool_calls": 0,
+    "elapsed_ms": null,
+    "input_tokens": null,
+    "output_tokens": null
+  },
+  "evidence": {
+    "ledger_events": 1,
+    "tool_calls": [],
+    "interaction_records": 4,
+    "output_files": [
+      "report.json"
+    ],
+    "condition_verified": false,
+    "interaction_capture_present": true
+  },
+  "notes": [
+    "Controller ledger does not match the frozen condition; mechanism outcome is not scored as a product result."
+  ],
+  "failure_class": "evaluation_process"
+}

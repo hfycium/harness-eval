@@ -1,0 +1,4 @@
+baee8c170be0aea9a87bbee7d98d050b8002975903a4c304ad6052871bb02007  ./preflight/doubao-work.json
+3c98fd47d51c322814a632049f9fcd6eef87ad7838f0c20f6aeaabbb5e95b169  ./preflight/inputs-verification.txt
+b8cf08f7ac327c2875906c19172739b5a9ab8479da3c0bb12d9f31371d0fefe7  ./preflight/workbuddy.json
+e78d7d2f1a2ad1dd628282cfaf00fd0ca65cdf7e1664e8af36ec11f5127fc624  ./preflight/yuanbao-web.json

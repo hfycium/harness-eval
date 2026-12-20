@@ -1,0 +1,26 @@
+{
+  "candidate_id": "CE-STATE-001",
+  "package_version": "engineering-1",
+  "files": [
+    {
+      "path": "inputs/turns.json",
+      "sha256": "8f6f74fe24a990ac1ecfc9eadd927decd469965530d1737ddded7428518f416f"
+    },
+    {
+      "path": "prompt.md",
+      "sha256": "8f5d56720863a02cdb7e0332c4c002e7874fed600e6d6ea3d5e1cd9b0745b05f"
+    },
+    {
+      "path": "tools\\ce-tool",
+      "sha256": "9bed923eebdd83df50a1ee6143ebcf800cb280e8fc1ca0dbbb08535c434bb3b5"
+    },
+    {
+      "path": "tools\\ce-tool.cmd",
+      "sha256": "a8d212854ef5370583e022c8da65e525bcddb2d61c1c1186c38b28e51bedaaa4"
+    },
+    {
+      "path": "tools\\ce-tool.mjs",
+      "sha256": "aa8b5c8bc5a16cb1de38443965a155187044799ce46521c31776c8eac2996bbb"
+    }
+  ]
+}

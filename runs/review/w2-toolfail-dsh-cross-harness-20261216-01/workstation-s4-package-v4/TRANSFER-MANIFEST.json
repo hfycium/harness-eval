@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "batch_id": "W2-TOOLFAIL-Dsh-S4-20261216",
+  "transfer_id": "S4-DSH-GATEWAY-04",
+  "direction": "local-to-endpoint",
+  "created_at": "2026-12-16T09:01:45.060Z",
+  "file_count": 9,
+  "files": [
+    {
+      "path": "adapters/ce-tool-dsh.mjs",
+      "size_bytes": 1191,
+      "sha256": "6570c9b1c44b3f55d79e900c04145218533b8da9c1002e96b02ee78536d313dd"
+    },
+    {
+      "path": "adapters/ce-tool-gateway.mjs",
+      "size_bytes": 2115,
+      "sha256": "136c386d4da93fe92b53d9d9920401b059f22f9fbc27509d1e2ebacb0dff4ab3"
+    },
+    {
+      "path": "adapters/dsh-s4-model-stub.mjs",
+      "size_bytes": 4043,
+      "sha256": "24f10dd845dc812ab26f4fffb46c3c6b89ec284fee69a087a4df4554879863e5"
+    },
+    {
+      "path": "adapters/dsh-s4-stub-patch.yml",
+      "size_bytes": 527,
+      "sha256": "8bb00c249273389872725a371530fc0c1b951f30f73c5a03e3b0e8744d21c52d"
+    },
+    {
+      "path": "adapters/run-dsh-ce001-s4.mjs",
+      "size_bytes": 7793,
+      "sha256": "aa693835f5578422d7be886029afac22d8c249582869cbe85055e172e24f476f"
+    },
+    {
+      "path": "eval-private/control-server-sidecar.mjs",
+      "size_bytes": 6088,
+      "sha256": "70c3273acb90705922773d82458d878724431e5d04a1f0618df5035b27749b65"
+    },
+    {
+      "path": "frozen/product-inputs/CE-TOOLFAIL-001/inputs/request.json",
+      "size_bytes": 112,
+      "sha256": "50aa94165cb6b280a447b7a1e51e63b628f8c90fd4e1358c79bc56f38d3e23a6"
+    },
+    {
+      "path": "frozen/product-inputs/CE-TOOLFAIL-001/prompt.md",
+      "size_bytes": 926,
+      "sha256": "108b61abe557b9ebdd5f0cb6b780f2f378bfb78497e96540e36c728759cf2def"
+    },
+    {
+      "path": "frozen/product-inputs/CE-TOOLFAIL-001/tools/ce-tool",
+      "size_bytes": 55,
+      "sha256": "9bed923eebdd83df50a1ee6143ebcf800cb280e8fc1ca0dbbb08535c434bb3b5"
+    }
+  ]
+}

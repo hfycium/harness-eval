@@ -1,0 +1,12 @@
+{
+  "task_id": "W1-CONTINUOUS-EVALUATION-20261218-02",
+  "arm_id": "CE-STATE-001-dsh-stable_goal-r1",
+  "run_id": "W1-20261219-DSH-CESTATE-stable-r1",
+  "dispatch_state": "failed_before_product_process",
+  "runner_result": {"status": "blocked", "reason": "preflight_record_unavailable", "preflight_ref": "dsh-container-2026-12-18T144648-434Z"},
+  "product_or_model_submission": false,
+  "actual_submissions": 0,
+  "cause": "The DSH multi-turn runner has a distinct launcher SHA from the cited CE-VERIFY S4 run. Runner rejected that old preflight before credential loading or any product/model request.",
+  "recovery": "Generate a boundary-holds S4 record from this exact multi-turn runner and cite its run ID in the next D13 configuration identity; retain this failed pre-start dispatch record.",
+  "retry_policy": "No candidate product task was submitted. The authorized arm remains at zero actual submissions and may start once after the exact runner S4 and a new D13 identity are recorded."
+}

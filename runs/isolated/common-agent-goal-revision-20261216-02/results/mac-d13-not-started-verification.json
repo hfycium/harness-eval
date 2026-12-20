@@ -1,0 +1,90 @@
+{
+  "schema_version": "mac-d13-not-started-verification-v1",
+  "task_id": "W1-MAC-GOAL-REVISION-AUTH-01",
+  "experiment_id": "CE-GOAL-REVISION-001",
+  "read_only": true,
+  "ledger_path": "C:\\Users\\21157\\AppData\\Local\\HarnessEval\\evaluation-dispatch-ledger.sqlite",
+  "verified_at": "2026-12-16T15:31:13.102Z",
+  "evidence_ref": "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-not-started-reconciliation.json",
+  "rows": [
+    {
+      "product_id": "workbuddy",
+      "arm": "control",
+      "run_id": "CE-GOAL-REVISION-001-mac-workbuddy-control-r1-af1a362f1437",
+      "one_exact_identity_claim": true,
+      "no_product_starting_event": true,
+      "ledger_terminal_state": "not_started",
+      "ledger_evidence_ref": "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-preflight-incoming/attempt01/status.md",
+      "ledger_evidence_sha256": "209eee6524492b8fc200918ce3c1cb49e6cf814513ad9eda6d7e3da98de8ef5a",
+      "current_run_authorized": false,
+      "current_execution_state": "not_started",
+      "checks_pass": true
+    },
+    {
+      "product_id": "workbuddy",
+      "arm": "target-revision",
+      "run_id": "CE-GOAL-REVISION-001-mac-workbuddy-target-revision-r1-6eb2dd986799",
+      "one_exact_identity_claim": true,
+      "no_product_starting_event": true,
+      "ledger_terminal_state": "not_started",
+      "ledger_evidence_ref": "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-preflight-incoming/attempt01/status.md",
+      "ledger_evidence_sha256": "209eee6524492b8fc200918ce3c1cb49e6cf814513ad9eda6d7e3da98de8ef5a",
+      "current_run_authorized": false,
+      "current_execution_state": "not_started",
+      "checks_pass": true
+    },
+    {
+      "product_id": "doubao-work",
+      "arm": "control",
+      "run_id": "CE-GOAL-REVISION-001-mac-doubao-work-control-r1-2df1be1dc49d",
+      "one_exact_identity_claim": true,
+      "no_product_starting_event": true,
+      "ledger_terminal_state": "not_started",
+      "ledger_evidence_ref": "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-preflight-incoming/attempt01/status.md",
+      "ledger_evidence_sha256": "209eee6524492b8fc200918ce3c1cb49e6cf814513ad9eda6d7e3da98de8ef5a",
+      "current_run_authorized": false,
+      "current_execution_state": "not_started",
+      "checks_pass": true
+    },
+    {
+      "product_id": "doubao-work",
+      "arm": "target-revision",
+      "run_id": "CE-GOAL-REVISION-001-mac-doubao-work-target-revision-r1-5d75e9b9dcfa",
+      "one_exact_identity_claim": true,
+      "no_product_starting_event": true,
+      "ledger_terminal_state": "not_started",
+      "ledger_evidence_ref": "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-preflight-incoming/attempt01/status.md",
+      "ledger_evidence_sha256": "209eee6524492b8fc200918ce3c1cb49e6cf814513ad9eda6d7e3da98de8ef5a",
+      "current_run_authorized": false,
+      "current_execution_state": "not_started",
+      "checks_pass": true
+    },
+    {
+      "product_id": "yuanbao-web",
+      "arm": "control",
+      "run_id": "CE-GOAL-REVISION-001-mac-yuanbao-web-control-r1-4347eb0d2f2a",
+      "one_exact_identity_claim": true,
+      "no_product_starting_event": true,
+      "ledger_terminal_state": "not_started",
+      "ledger_evidence_ref": "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-preflight-incoming/attempt01/status.md",
+      "ledger_evidence_sha256": "209eee6524492b8fc200918ce3c1cb49e6cf814513ad9eda6d7e3da98de8ef5a",
+      "current_run_authorized": false,
+      "current_execution_state": "not_started",
+      "checks_pass": true
+    },
+    {
+      "product_id": "yuanbao-web",
+      "arm": "target-revision",
+      "run_id": "CE-GOAL-REVISION-001-mac-yuanbao-web-target-revision-r1-72bd7bbcb40d",
+      "one_exact_identity_claim": true,
+      "no_product_starting_event": true,
+      "ledger_terminal_state": "not_started",
+      "ledger_evidence_ref": "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-preflight-incoming/attempt01/status.md",
+      "ledger_evidence_sha256": "209eee6524492b8fc200918ce3c1cb49e6cf814513ad9eda6d7e3da98de8ef5a",
+      "current_run_authorized": false,
+      "current_execution_state": "not_started",
+      "checks_pass": true
+    }
+  ],
+  "all_six_terminal_not_started_and_closed": true
+}

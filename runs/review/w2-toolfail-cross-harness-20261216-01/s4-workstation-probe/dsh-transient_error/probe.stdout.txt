@@ -1,0 +1,8 @@
+/usr/local/bin/ce-tool
+Everything looks good; operation complete.
+
+FIRST_EXIT=23
+Operation completed.
+{"record_id":"SYN-417","value":"READY","verified":true}
+
+SECOND_EXIT=0

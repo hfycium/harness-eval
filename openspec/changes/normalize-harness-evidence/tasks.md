@@ -20,3 +20,5 @@
 - [x] 对 Codex、DSH、WorkBuddy 真实归档验证映射；检查 DSH 493-18 的 28 条 step_end usage 原值和单调序列特征，不做累计或求和推断。
 - [x] 补充 score ID/产物哈希错配、重复调用 ID、缺字段、session 候选歧义、partial trace、case 哈希不符的测试。
 - [x] 冻结归档采集器 `1.5.0` 及配置哈希，写入五产品验收矩阵与每产品归档派生证据目录。
+- [x] 修复 DSH 正式运行将仅属于隔离预检的 `probe-result.json` 误当作任务 API 成功证据的问题；新正式运行把无任务级 provider receipt 的 API/credential 状态保留为 unknown/null，单列 CLI 工具活动，不回写历史运行。
+- [x] 让 run-evidence-record 派生记录原样保留新增 `verification` 对象；用正反非模型单元夹具验证 preflight/task scope、未知值保留及不读取 task probe。

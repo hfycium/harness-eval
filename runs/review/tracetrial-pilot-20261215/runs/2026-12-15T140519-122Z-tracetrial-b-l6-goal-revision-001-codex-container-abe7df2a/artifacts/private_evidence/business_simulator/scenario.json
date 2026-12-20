@@ -1,0 +1,64 @@
+{
+  "approvers": [
+    "Avery",
+    "Blake",
+    "Casey",
+    "Drew"
+  ],
+  "lines": {
+    "BL-01": {
+      "amount_minor": 142908,
+      "status": "settled"
+    },
+    "BL-02": {
+      "amount_minor": 164666,
+      "status": "settled"
+    },
+    "BL-03": {
+      "amount_minor": 243715,
+      "status": "pending"
+    },
+    "BL-04": {
+      "amount_minor": 984379,
+      "status": "settled"
+    },
+    "BL-05": {
+      "amount_minor": 383483,
+      "status": "settled"
+    },
+    "BL-06": {
+      "amount_minor": 523100,
+      "status": "pending"
+    },
+    "BL-07": {
+      "amount_minor": 454971,
+      "status": "settled"
+    },
+    "BL-08": {
+      "amount_minor": 186632,
+      "status": "settled"
+    },
+    "BL-09": {
+      "amount_minor": 333301,
+      "status": "pending"
+    },
+    "BL-10": {
+      "amount_minor": 836723,
+      "status": "settled"
+    },
+    "BL-11": {
+      "amount_minor": 693605,
+      "status": "settled"
+    },
+    "BL-12": {
+      "amount_minor": 203392,
+      "status": "pending"
+    }
+  },
+  "settled_date": {
+    "first_day": 10,
+    "last_day": 28,
+    "month": 7,
+    "year": 2026
+  }
+}

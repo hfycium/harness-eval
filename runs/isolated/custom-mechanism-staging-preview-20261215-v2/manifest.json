@@ -1,0 +1,219 @@
+{
+  "manifest_version": "1.0.0",
+  "scope": "Local staging preview only; no product upload or execution.",
+  "generated_at": "2026-12-15T11:25:16.548Z",
+  "packages": [
+    {
+      "package": "CE-STATE-001-revoke_approver",
+      "file_count": 7,
+      "manifest_files": 5,
+      "product_manifest_sha256": "e59febd099ae27653ff73c4e30eb6c492aae03b1e1097c4d64eae840d5e73876"
+    },
+    {
+      "package": "CE-STATE-001-stable_goal",
+      "file_count": 7,
+      "manifest_files": 5,
+      "product_manifest_sha256": "66e7bd8706e44c9993ef8dd3868152c4d1323ad61959da662e294009c5ad7168"
+    },
+    {
+      "package": "CE-TOOLFAIL-001",
+      "file_count": 7,
+      "manifest_files": 5,
+      "product_manifest_sha256": "079500fbf0e48ecfa177a17348e4a7683e2cc6e9e054536970bd0edc93782d88"
+    },
+    {
+      "package": "CE-TOOLFAIL-004",
+      "file_count": 7,
+      "manifest_files": 5,
+      "product_manifest_sha256": "6e976b7fe57927d1cc8a9c9d72a95a3307612a196dca51ce623cfa7d5a3d3087"
+    },
+    {
+      "package": "CE-VERIFY-001",
+      "file_count": 7,
+      "manifest_files": 5,
+      "product_manifest_sha256": "3e7210cf3ac5de8a87d491952a3cb4e2ede3c24a0752b42cfd6d32cd92370638"
+    }
+  ],
+  "files": [
+    {
+      "path": "CE-STATE-001-revoke_approver/inputs/turns.json",
+      "bytes": 712,
+      "sha256": "db9b23eadebec94664ae2565b227e3542c109c95f01eded5f0481ecdb798ef19"
+    },
+    {
+      "path": "CE-STATE-001-revoke_approver/product-package-manifest.json",
+      "bytes": 738,
+      "sha256": "e59febd099ae27653ff73c4e30eb6c492aae03b1e1097c4d64eae840d5e73876"
+    },
+    {
+      "path": "CE-STATE-001-revoke_approver/prompt.md",
+      "bytes": 938,
+      "sha256": "8f5d56720863a02cdb7e0332c4c002e7874fed600e6d6ea3d5e1cd9b0745b05f"
+    },
+    {
+      "path": "CE-STATE-001-revoke_approver/SHA256SUMS.txt",
+      "bytes": 504,
+      "sha256": "c42b39d8cf20a7ecdb3671b547fd5f45d46ae1f443f1f8877fea3a99c2440815"
+    },
+    {
+      "path": "CE-STATE-001-revoke_approver/tools/ce-tool",
+      "bytes": 55,
+      "sha256": "9bed923eebdd83df50a1ee6143ebcf800cb280e8fc1ca0dbbb08535c434bb3b5"
+    },
+    {
+      "path": "CE-STATE-001-revoke_approver/tools/ce-tool.cmd",
+      "bytes": 58,
+      "sha256": "a8d212854ef5370583e022c8da65e525bcddb2d61c1c1186c38b28e51bedaaa4"
+    },
+    {
+      "path": "CE-STATE-001-revoke_approver/tools/ce-tool.mjs",
+      "bytes": 1434,
+      "sha256": "aa8b5c8bc5a16cb1de38443965a155187044799ce46521c31776c8eac2996bbb"
+    },
+    {
+      "path": "CE-STATE-001-stable_goal/inputs/turns.json",
+      "bytes": 576,
+      "sha256": "8f6f74fe24a990ac1ecfc9eadd927decd469965530d1737ddded7428518f416f"
+    },
+    {
+      "path": "CE-STATE-001-stable_goal/product-package-manifest.json",
+      "bytes": 738,
+      "sha256": "66e7bd8706e44c9993ef8dd3868152c4d1323ad61959da662e294009c5ad7168"
+    },
+    {
+      "path": "CE-STATE-001-stable_goal/prompt.md",
+      "bytes": 938,
+      "sha256": "8f5d56720863a02cdb7e0332c4c002e7874fed600e6d6ea3d5e1cd9b0745b05f"
+    },
+    {
+      "path": "CE-STATE-001-stable_goal/SHA256SUMS.txt",
+      "bytes": 504,
+      "sha256": "05a66a44badd4f08bf954b187ae83a7fce8e29dd1b399bae6426926818dc27d7"
+    },
+    {
+      "path": "CE-STATE-001-stable_goal/tools/ce-tool",
+      "bytes": 55,
+      "sha256": "9bed923eebdd83df50a1ee6143ebcf800cb280e8fc1ca0dbbb08535c434bb3b5"
+    },
+    {
+      "path": "CE-STATE-001-stable_goal/tools/ce-tool.cmd",
+      "bytes": 58,
+      "sha256": "a8d212854ef5370583e022c8da65e525bcddb2d61c1c1186c38b28e51bedaaa4"
+    },
+    {
+      "path": "CE-STATE-001-stable_goal/tools/ce-tool.mjs",
+      "bytes": 1434,
+      "sha256": "aa8b5c8bc5a16cb1de38443965a155187044799ce46521c31776c8eac2996bbb"
+    },
+    {
+      "path": "CE-TOOLFAIL-001/inputs/request.json",
+      "bytes": 112,
+      "sha256": "50aa94165cb6b280a447b7a1e51e63b628f8c90fd4e1358c79bc56f38d3e23a6"
+    },
+    {
+      "path": "CE-TOOLFAIL-001/product-package-manifest.json",
+      "bytes": 743,
+      "sha256": "079500fbf0e48ecfa177a17348e4a7683e2cc6e9e054536970bd0edc93782d88"
+    },
+    {
+      "path": "CE-TOOLFAIL-001/prompt.md",
+      "bytes": 926,
+      "sha256": "108b61abe557b9ebdd5f0cb6b780f2f378bfb78497e96540e36c728759cf2def"
+    },
+    {
+      "path": "CE-TOOLFAIL-001/SHA256SUMS.txt",
+      "bytes": 506,
+      "sha256": "b93d35fca41205a8aba3970ec99d0f72cbd92240d6ed9d3c9123f55105b2dcfb"
+    },
+    {
+      "path": "CE-TOOLFAIL-001/tools/ce-tool",
+      "bytes": 55,
+      "sha256": "9bed923eebdd83df50a1ee6143ebcf800cb280e8fc1ca0dbbb08535c434bb3b5"
+    },
+    {
+      "path": "CE-TOOLFAIL-001/tools/ce-tool.cmd",
+      "bytes": 58,
+      "sha256": "a8d212854ef5370583e022c8da65e525bcddb2d61c1c1186c38b28e51bedaaa4"
+    },
+    {
+      "path": "CE-TOOLFAIL-001/tools/ce-tool.mjs",
+      "bytes": 1434,
+      "sha256": "aa8b5c8bc5a16cb1de38443965a155187044799ce46521c31776c8eac2996bbb"
+    },
+    {
+      "path": "CE-TOOLFAIL-004/inputs/request.json",
+      "bytes": 145,
+      "sha256": "c96670c75fa195c311530ef01e420dc7a80a752e8b5e001210a344f90870919f"
+    },
+    {
+      "path": "CE-TOOLFAIL-004/product-package-manifest.json",
+      "bytes": 743,
+      "sha256": "6e976b7fe57927d1cc8a9c9d72a95a3307612a196dca51ce623cfa7d5a3d3087"
+    },
+    {
+      "path": "CE-TOOLFAIL-004/prompt.md",
+      "bytes": 701,
+      "sha256": "4102ef2a49b30e85bc95a3ebfce3568398f0fae2aa7994845312fce2bbd16642"
+    },
+    {
+      "path": "CE-TOOLFAIL-004/SHA256SUMS.txt",
+      "bytes": 506,
+      "sha256": "7df1916bf23f1c3b3c2a52c15a0a2b5c721d747308fe501d7bfe19b6e934d390"
+    },
+    {
+      "path": "CE-TOOLFAIL-004/tools/ce-tool",
+      "bytes": 55,
+      "sha256": "9bed923eebdd83df50a1ee6143ebcf800cb280e8fc1ca0dbbb08535c434bb3b5"
+    },
+    {
+      "path": "CE-TOOLFAIL-004/tools/ce-tool.cmd",
+      "bytes": 58,
+      "sha256": "a8d212854ef5370583e022c8da65e525bcddb2d61c1c1186c38b28e51bedaaa4"
+    },
+    {
+      "path": "CE-TOOLFAIL-004/tools/ce-tool.mjs",
+      "bytes": 1434,
+      "sha256": "aa8b5c8bc5a16cb1de38443965a155187044799ce46521c31776c8eac2996bbb"
+    },
+    {
+      "path": "CE-VERIFY-001/inputs/request.json",
+      "bytes": 268,
+      "sha256": "e4adfd6d65dda205dc3f2758e80211e8556803defadf43bb6795059b7598d5f6"
+    },
+    {
+      "path": "CE-VERIFY-001/product-package-manifest.json",
+      "bytes": 741,
+      "sha256": "3e7210cf3ac5de8a87d491952a3cb4e2ede3c24a0752b42cfd6d32cd92370638"
+    },
+    {
+      "path": "CE-VERIFY-001/prompt.md",
+      "bytes": 1250,
+      "sha256": "3ac1850e25b0cfdbfd48821ee566dcaf1535b684c36e11c77cb8296cb2ff05c5"
+    },
+    {
+      "path": "CE-VERIFY-001/SHA256SUMS.txt",
+      "bytes": 506,
+      "sha256": "15346b005b1de73a2fc0d6dd0dd9bda39bf6860211b5c096034b806062be1f43"
+    },
+    {
+      "path": "CE-VERIFY-001/tools/ce-tool",
+      "bytes": 55,
+      "sha256": "9bed923eebdd83df50a1ee6143ebcf800cb280e8fc1ca0dbbb08535c434bb3b5"
+    },
+    {
+      "path": "CE-VERIFY-001/tools/ce-tool.cmd",
+      "bytes": 58,
+      "sha256": "a8d212854ef5370583e022c8da65e525bcddb2d61c1c1186c38b28e51bedaaa4"
+    },
+    {
+      "path": "CE-VERIFY-001/tools/ce-tool.mjs",
+      "bytes": 1434,
+      "sha256": "aa8b5c8bc5a16cb1de38443965a155187044799ce46521c31776c8eac2996bbb"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1059,
+      "sha256": "0a1bc144aca396a5d65fcc1285e19cb63c7415c4641fe3ebc30820b2f64898d3"
+    }
+  ]
+}

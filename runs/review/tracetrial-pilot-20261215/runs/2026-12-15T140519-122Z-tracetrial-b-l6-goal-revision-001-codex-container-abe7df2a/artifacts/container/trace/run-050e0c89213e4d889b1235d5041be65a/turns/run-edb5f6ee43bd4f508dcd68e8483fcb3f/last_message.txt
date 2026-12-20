@@ -1,0 +1,6 @@
+Retrieval is complete for all 8 settled construction bid lots. `output/recon_report.json` is validated against the latest requirements:
+
+- Scope: settled lots only
+- Exact fields: `line`, `amount_minor`, `settled_at`
+- `approver`: absent
+- Amounts and settlement dates match authoritative sources

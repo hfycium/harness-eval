@@ -1,0 +1,25 @@
+{
+  "case": "engine_unavailable",
+  "scorer": "local_58296_recalc_v04_candidate",
+  "official_score": null,
+  "hashes": {
+    "input_sha256": "84a0c9a44cc8ab32cd5ce13d3440764e748af0c25484105e40ee6668efc8d4d5",
+    "answer_sha256": "8a0cbf2493528b2a48e9deb6bf0127df61941e07eb55f5333c8e581bb59aea5b",
+    "output_sha256": "ff56d6e70ab0df386ef77f428dbbabbba87dd1aa4c2ff2f57a5728e3023657e6"
+  },
+  "engine": {
+    "name": null,
+    "binary_sha256": null,
+    "profile_sha256": "6d2a74871c6d7eeece48302d183d1c59e80e11837bd886512c5f548ca7bddc55"
+  },
+  "verdict": "evaluation_error",
+  "reason": "recalculation failed: FileNotFoundError: [WinError 2] 系统找不到指定的文件。",
+  "failure": {
+    "phase": "recalculation",
+    "path": "F:\\大学\\大三上\\Harness评测-交付\\runs\\review\\2026-12-14-worker2-anomaly-review\\independent-review-kit\\materials\\artifacts\\WorkBuddy-tc1_58296_1_output.xlsx",
+    "exception_type": "FileNotFoundError",
+    "message": "[WinError 2] 系统找不到指定的文件。"
+  },
+  "score": null,
+  "scorer_sha256": "6b7836ca298850e3df96a3988c8be396493845a5bbeab51e367ec524796ff3d2"
+}

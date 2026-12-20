@@ -1,0 +1,24 @@
+{
+  "src": "runs\\review\\mac-yuanbao-pending-matrix-return-20261211-01\\outputs\\yuanbao\\565-19\\tc2\\565-19_2_output.xlsx",
+  "src_sha256": "e0c55a3d842367387565fadf7648f4ca93da0df41a83ed3c1f0491057f64f624",
+  "dst": "runs\\review\\2026-12-14-worker2-anomaly-review\\ooxml-delivery\\normalized\\565-19-tc2.xlsx",
+  "dst_sha256": "d158787dcfd1f4a78421424a23487efcefa53be9e2177819e40e1546a67f18e0",
+  "members_total": 10,
+  "members_changed": [
+    {
+      "member": "docProps/custom.xml",
+      "prefix": "vt",
+      "namespace_uri": "http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes",
+      "before_bytes": 3183,
+      "after_bytes": 3263,
+      "before_sha256": "bb955a9e4ca20dcd11879412d7cb989b3d3b5f821dba701fbfa52f84246e9d6b",
+      "after_sha256": "8158b652b25702034f817862b38aacd91a8676462a77686921778e3daf4c2b42",
+      "parse_error_before": "unbound prefix: line 4, column 4",
+      "parse_error_after": null
+    }
+  ],
+  "members_other_byte_identical": 9,
+  "rule": "namespace_declaration_insertion_only_docProps",
+  "original_status": "blocked_delivery_defect",
+  "normalized_status": "scored_diagnostic"
+}

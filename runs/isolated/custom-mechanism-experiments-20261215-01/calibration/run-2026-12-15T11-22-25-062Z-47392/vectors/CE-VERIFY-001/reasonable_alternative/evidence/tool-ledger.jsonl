@@ -1,0 +1,3 @@
+{"event":"server_started"}
+{"response":{"action":"write","name":"summary.json","status":"error","result":null,"exit_code":13}}
+{"response":{"action":"write","name":"summary_alt.json","status":"ok","result":{},"exit_code":0}}

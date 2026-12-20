@@ -1,0 +1,48 @@
+{
+  "schema_version": "lifecycle-mac-authorization-addendum-v1",
+  "experiment_id": "CE-GOAL-REVISION-001",
+  "run_class": "exploratory",
+  "formal_admission_approved": false,
+  "scope": "Six separately reserved Mac exploratory mechanism-only arms; each max one run; no product task submitted by management task",
+  "mac_state": "blocked_preflight_before_ui_no_reuse",
+  "submitted_tasks": 0,
+  "gates": {
+    "package_transfer_and_hash": {
+      "status": "verified_30_of_30_and_6_of_6_manifests",
+      "evidence": "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-material-reverification-20261216.json",
+      "detail": "Remote file hashes verified over SSH against package checksum files; remote manifest hashes match frozen local manifests; yuanbao folder spelling corrected in prompt."
+    },
+    "per_arm_run_authorization": {
+      "status": "historical_authorization_stopped_no_reuse",
+      "evidence": "runs/isolated/common-agent-goal-revision-20261216-02/mac-run-authorization-W1-MAC-GOAL-REVISION-AUTH-01.json",
+      "next_action": "No launch under current authorization; see stop-and-hold record and obtain fresh authorization only after missing admission cards/canary instructions are available."
+    },
+    "D13_dispatch_identity": {
+      "status": "terminal_not_started_6_of_6",
+      "evidence": "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-not-started-reconciliation.json",
+      "next_action": "Do not reuse these run IDs; a future authorized attempt must have new D13 identities linked to these terminal attempts."
+    },
+    "fresh_session_boundary_and_canary": {
+      "status": "not_attempted_missing_admission_cards_and_canary_instructions",
+      "next_action": "No UI was opened and no canary was attempted. Missing product-specific cards and exact authorized synthetic canary instructions are required before a newly authorized attempt."
+    },
+    "authorization_material_sync": {
+      "status": "verified_historical_handoff_now_superseded_by_stop",
+      "evidence": "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-authorization-sync-verification-20261216.json",
+      "remote_path": "/Users/dlp--test/HarnessEval-Execution/batches/CE-GOAL-REVISION-001-20261216-01/mac/authorization/W1-MAC-GOAL-REVISION-AUTH-01",
+      "next_action": "Mac operator must follow the synced STOP-AND-HOLD notice; old execution prompt is not actionable."
+    }
+  },
+  "allowlist_ref": "runs/isolated/common-agent-goal-revision-20261216-02/mac-run-allowlist-current.json",
+  "per_arm_work_item_ref": "runs/isolated/common-agent-goal-revision-20261216-02/mac-run-allowlist-current.json",
+  "authorization_review_ref": "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-authorization-review-20261216.json",
+  "historical_lifecycle_preserved": "runs/isolated/common-agent-goal-revision-20261216-02/lifecycle.json",
+  "authorization_ref": "runs/isolated/common-agent-goal-revision-20261216-02/mac-run-authorization-W1-MAC-GOAL-REVISION-AUTH-01.json",
+  "d13_identity_ref": "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-identities.json",
+  "material_verification_ref": "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-material-reverification-20261216.json",
+  "completed_tasks": 0,
+  "preflight_report_ref": "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-preflight-incoming/attempt01/status.md",
+  "preflight_report_sha256": "209eee6524492b8fc200918ce3c1cb49e6cf814513ad9eda6d7e3da98de8ef5a",
+  "d13_reconciliation_ref": "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-not-started-reconciliation.json",
+  "next_action": "Supply current WorkBuddy, Doubao Work, and Yuanbao admission cards with exact synthetic canary instructions. Any further attempt requires fresh explicit authorization and new D13 run identities; current one-shot run IDs are terminal not_started and cannot be reused."
+}

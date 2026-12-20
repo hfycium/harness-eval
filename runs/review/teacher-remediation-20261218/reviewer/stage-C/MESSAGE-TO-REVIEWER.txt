@@ -1,0 +1,1 @@
+阶段 B 表格已经锁定后再操作。运行 `python verify_and_score.py`，将 official-recalculation.json 结果填入对照表，并逐项解释与 A/B 判断的差异。你完成独立判断后，管理人会另行告知产品映射和历史项目口径。请不要用阶段 C 信息改写 A/B 原表，补充意见另列。预计 5–10 分钟。

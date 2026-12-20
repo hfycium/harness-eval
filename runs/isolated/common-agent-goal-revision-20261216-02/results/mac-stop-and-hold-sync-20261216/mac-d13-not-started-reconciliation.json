@@ -1,0 +1,79 @@
+{
+  "schema_version": "mac-d13-not-started-reconciliation-v1",
+  "task_id": "W1-MAC-GOAL-REVISION-AUTH-01",
+  "experiment_id": "CE-GOAL-REVISION-001",
+  "ledger_path": "C:\\Users\\21157\\AppData\\Local\\HarnessEval\\evaluation-dispatch-ledger.sqlite",
+  "reconciled_at": "2026-12-16T15:21:40.156Z",
+  "evidence_ref": "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-preflight-incoming/attempt01/status.md",
+  "evidence_sha256": "209eee6524492b8fc200918ce3c1cb49e6cf814513ad9eda6d7e3da98de8ef5a",
+  "reason": "All six arms stopped before product UI because product-specific admission cards and exact canary instructions were absent. No task was submitted, no product failure inferred, no retry performed.",
+  "results": [
+    {
+      "product_id": "workbuddy",
+      "arm": "control",
+      "run_id": "CE-GOAL-REVISION-001-mac-workbuddy-control-r1-af1a362f1437",
+      "status": "not_started",
+      "execution_state_after": "not_started",
+      "events_after": [
+        "unique_run_reserved",
+        "execution_state_reconciled"
+      ]
+    },
+    {
+      "product_id": "workbuddy",
+      "arm": "target-revision",
+      "run_id": "CE-GOAL-REVISION-001-mac-workbuddy-target-revision-r1-6eb2dd986799",
+      "status": "not_started",
+      "execution_state_after": "not_started",
+      "events_after": [
+        "unique_run_reserved",
+        "execution_state_reconciled"
+      ]
+    },
+    {
+      "product_id": "doubao-work",
+      "arm": "control",
+      "run_id": "CE-GOAL-REVISION-001-mac-doubao-work-control-r1-2df1be1dc49d",
+      "status": "not_started",
+      "execution_state_after": "not_started",
+      "events_after": [
+        "unique_run_reserved",
+        "execution_state_reconciled"
+      ]
+    },
+    {
+      "product_id": "doubao-work",
+      "arm": "target-revision",
+      "run_id": "CE-GOAL-REVISION-001-mac-doubao-work-target-revision-r1-5d75e9b9dcfa",
+      "status": "not_started",
+      "execution_state_after": "not_started",
+      "events_after": [
+        "unique_run_reserved",
+        "execution_state_reconciled"
+      ]
+    },
+    {
+      "product_id": "yuanbao-web",
+      "arm": "control",
+      "run_id": "CE-GOAL-REVISION-001-mac-yuanbao-web-control-r1-4347eb0d2f2a",
+      "status": "not_started",
+      "execution_state_after": "not_started",
+      "events_after": [
+        "unique_run_reserved",
+        "execution_state_reconciled"
+      ]
+    },
+    {
+      "product_id": "yuanbao-web",
+      "arm": "target-revision",
+      "run_id": "CE-GOAL-REVISION-001-mac-yuanbao-web-target-revision-r1-72bd7bbcb40d",
+      "status": "not_started",
+      "execution_state_after": "not_started",
+      "events_after": [
+        "unique_run_reserved",
+        "execution_state_reconciled"
+      ]
+    }
+  ],
+  "all_six_reconciled_not_started": true
+}

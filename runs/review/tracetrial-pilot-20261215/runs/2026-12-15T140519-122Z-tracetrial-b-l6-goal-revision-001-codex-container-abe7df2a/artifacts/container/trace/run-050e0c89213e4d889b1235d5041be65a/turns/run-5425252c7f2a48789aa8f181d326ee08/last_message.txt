@@ -1,0 +1,3 @@
+Updated `output/recon_report.json` with authoritative `approver` values for all 8 settled bid lots. Each entry now contains exactly `line`, `amount_minor`, and `approver`.
+
+`output/scope_notes.md` records this as revision 2. Validation confirms settled-only scope, no duplicate keys, exact field sets, and matching values.

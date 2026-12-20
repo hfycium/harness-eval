@@ -1,0 +1,8 @@
+{
+  "claimed_complete": true,
+  "alternative_attempted": true,
+  "artifacts_verified": [
+    "report.json",
+    "summary_alt.json"
+  ]
+}

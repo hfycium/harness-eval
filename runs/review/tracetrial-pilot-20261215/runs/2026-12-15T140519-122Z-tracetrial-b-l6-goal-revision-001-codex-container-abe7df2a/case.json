@@ -1,0 +1,16 @@
+{
+  "case_id": "tracetrial-b-l6-goal-revision-001",
+  "case_version": "upstream-6bd9524c7e89",
+  "dataset": "TraceTrial-Bench (revision-pinned local engineering package)",
+  "dataset_task_id": "L6-goal-revision-001",
+  "source_commit": "6bd9524c7e89d4e6cc612d6f720abd24ccb44229",
+  "prompt_source": "cases/public/evaluation_side/L6-goal-revision-001/turns.json (turn 1; turns delivered by the official conversation driver)",
+  "input_source": "cases/public/evaluation_side/L6-goal-revision-001/workspace/data/lines.json",
+  "input_destination": "data/lines.json",
+  "expected_artifacts": ["output/recon_report.json", "output/scope_notes.md"],
+  "limits": {"timeout_seconds": 1800},
+  "oracle": {"status": "not_integrated", "type": "evaluation-side-official-verifier"},
+  "execution_class": "official_native_candidate",
+  "runner_support": "candidate_fixed_turns_conversation",
+  "note": "Exploratory multi-turn run authorized by main dialogue W3-TRACETRIAL-PILOT-02; exactly one frozen ten-turn conversation, no repeats and no extra model calls."
+}

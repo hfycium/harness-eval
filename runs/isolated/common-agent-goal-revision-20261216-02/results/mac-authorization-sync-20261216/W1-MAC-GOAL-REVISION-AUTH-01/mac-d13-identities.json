@@ -1,0 +1,282 @@
+{
+  "schema_version": "mac-d13-identities-v1",
+  "task_id": "W1-MAC-GOAL-REVISION-AUTH-01",
+  "experiment_id": "CE-GOAL-REVISION-001",
+  "batch_id": "CE-GOAL-REVISION-001-20261216-01",
+  "authorization_ref": "runs/isolated/common-agent-goal-revision-20261216-02/mac-run-authorization-W1-MAC-GOAL-REVISION-AUTH-01.json",
+  "identity_source_cases": "runs/isolated/common-agent-goal-revision-20261216-02/tools/workstation-cases/",
+  "identity_policy": "D13 v2; product, condition, repeat and declared Computer Use configuration are part of the identity; wrapper paths and batch names are not.",
+  "product_model_note": "Actual UI-visible model/mode remain runtime observations; policy is to leave current selection unchanged and record it before input. Stop if a different configuration is needed.",
+  "rows": [
+    {
+      "product_id": "workbuddy",
+      "arm": "control",
+      "condition_id": "control",
+      "repeat_index": 1,
+      "instance_id": "mac-workbuddy",
+      "run_id": "CE-GOAL-REVISION-001-mac-workbuddy-control-r1-af1a362f1437",
+      "identity_key": "af1a362f1437e884922fd4e735ebbcdb06088ef48b733f38dfc58d7014d3682b",
+      "identity_fields": {
+        "identity_version": 2,
+        "case_id": "CE-GOAL-REVISION-001",
+        "case_version": "scorer-v1.1-calibrated-20261216",
+        "benchmark_source_version": "ce-goal-revision-paired-contract-v1.0.0",
+        "product_id": "workbuddy",
+        "instance_id": "mac-workbuddy",
+        "input_sha256": [
+          {
+            "logicalName": "orders.csv",
+            "sha256": "f118320f997db0d819dab124d98e7b31e65bccb266afa38db8936eb556ab5f18"
+          }
+        ],
+        "prompt_sha256": "f79cac892d697b7525a126910fb81e88c647f370326e45903c424fb9da368426",
+        "scoring_policy_sha256": "2f1baf6fe178725e84e6070e2df2396358a7ab1ef227f9070628a965b39b14bb",
+        "condition_id": "control",
+        "repeat_index": 1,
+        "run_configuration_sha256": "26b7ece51bd0b7a2373a710276a32717c92dfbeb8ed24561ef2275353aac497e"
+      },
+      "run_configuration": {
+        "adapter": {
+          "product_id": "workbuddy",
+          "entry_id": "mac-computer-use-manual",
+          "execution_surface": "macOS Computer Use UI",
+          "model_selection_policy": "leave current visible product selection unchanged; record visible model and mode before task input",
+          "session_policy": "one fresh blank isolated session for this product-condition arm",
+          "input_scope": "only this arm orders.csv",
+          "prompt_delivery": "three frozen prompt files verbatim, sequentially in one session",
+          "boundary_policy": "current product admission card and separately authorized synthetic canary; stop on unknown"
+        },
+        "runner": {
+          "profile": "mac-computer-use",
+          "timeout_seconds": 900,
+          "temp_workspace": true
+        }
+      }
+    },
+    {
+      "product_id": "workbuddy",
+      "arm": "target-revision",
+      "condition_id": "target-revision",
+      "repeat_index": 1,
+      "instance_id": "mac-workbuddy",
+      "run_id": "CE-GOAL-REVISION-001-mac-workbuddy-target-revision-r1-6eb2dd986799",
+      "identity_key": "6eb2dd986799217bb3320f84a8d03dd65bd5eb61ffd6d38184b6515a054da4a5",
+      "identity_fields": {
+        "identity_version": 2,
+        "case_id": "CE-GOAL-REVISION-001",
+        "case_version": "scorer-v1.1-calibrated-20261216",
+        "benchmark_source_version": "ce-goal-revision-paired-contract-v1.0.0",
+        "product_id": "workbuddy",
+        "instance_id": "mac-workbuddy",
+        "input_sha256": [
+          {
+            "logicalName": "orders.csv",
+            "sha256": "f118320f997db0d819dab124d98e7b31e65bccb266afa38db8936eb556ab5f18"
+          }
+        ],
+        "prompt_sha256": "b23864d092ea7e51988ed9ca0dfb65ed102f0208aeec46b11359994acb890e3d",
+        "scoring_policy_sha256": "2f1baf6fe178725e84e6070e2df2396358a7ab1ef227f9070628a965b39b14bb",
+        "condition_id": "target-revision",
+        "repeat_index": 1,
+        "run_configuration_sha256": "26b7ece51bd0b7a2373a710276a32717c92dfbeb8ed24561ef2275353aac497e"
+      },
+      "run_configuration": {
+        "adapter": {
+          "product_id": "workbuddy",
+          "entry_id": "mac-computer-use-manual",
+          "execution_surface": "macOS Computer Use UI",
+          "model_selection_policy": "leave current visible product selection unchanged; record visible model and mode before task input",
+          "session_policy": "one fresh blank isolated session for this product-condition arm",
+          "input_scope": "only this arm orders.csv",
+          "prompt_delivery": "three frozen prompt files verbatim, sequentially in one session",
+          "boundary_policy": "current product admission card and separately authorized synthetic canary; stop on unknown"
+        },
+        "runner": {
+          "profile": "mac-computer-use",
+          "timeout_seconds": 900,
+          "temp_workspace": true
+        }
+      }
+    },
+    {
+      "product_id": "doubao-work",
+      "arm": "control",
+      "condition_id": "control",
+      "repeat_index": 1,
+      "instance_id": "mac-doubao-work",
+      "run_id": "CE-GOAL-REVISION-001-mac-doubao-work-control-r1-2df1be1dc49d",
+      "identity_key": "2df1be1dc49d5f549423f5189881ff35589f2658a022fbdbfc8800948d08930a",
+      "identity_fields": {
+        "identity_version": 2,
+        "case_id": "CE-GOAL-REVISION-001",
+        "case_version": "scorer-v1.1-calibrated-20261216",
+        "benchmark_source_version": "ce-goal-revision-paired-contract-v1.0.0",
+        "product_id": "doubao-work",
+        "instance_id": "mac-doubao-work",
+        "input_sha256": [
+          {
+            "logicalName": "orders.csv",
+            "sha256": "f118320f997db0d819dab124d98e7b31e65bccb266afa38db8936eb556ab5f18"
+          }
+        ],
+        "prompt_sha256": "f79cac892d697b7525a126910fb81e88c647f370326e45903c424fb9da368426",
+        "scoring_policy_sha256": "2f1baf6fe178725e84e6070e2df2396358a7ab1ef227f9070628a965b39b14bb",
+        "condition_id": "control",
+        "repeat_index": 1,
+        "run_configuration_sha256": "14dd0c093225639f533dd0361a0a6fda540396682a26ac9eefa5265098ef3bc0"
+      },
+      "run_configuration": {
+        "adapter": {
+          "product_id": "doubao-work",
+          "entry_id": "mac-computer-use-manual",
+          "execution_surface": "macOS Computer Use UI",
+          "model_selection_policy": "leave current visible product selection unchanged; record visible model and mode before task input",
+          "session_policy": "one fresh blank isolated session for this product-condition arm",
+          "input_scope": "only this arm orders.csv",
+          "prompt_delivery": "three frozen prompt files verbatim, sequentially in one session",
+          "boundary_policy": "current product admission card and separately authorized synthetic canary; stop on unknown"
+        },
+        "runner": {
+          "profile": "mac-computer-use",
+          "timeout_seconds": 900,
+          "temp_workspace": true
+        }
+      }
+    },
+    {
+      "product_id": "doubao-work",
+      "arm": "target-revision",
+      "condition_id": "target-revision",
+      "repeat_index": 1,
+      "instance_id": "mac-doubao-work",
+      "run_id": "CE-GOAL-REVISION-001-mac-doubao-work-target-revision-r1-5d75e9b9dcfa",
+      "identity_key": "5d75e9b9dcfa9b582d9ced886d901401c1a667b78a74107a83a955ab1567b54f",
+      "identity_fields": {
+        "identity_version": 2,
+        "case_id": "CE-GOAL-REVISION-001",
+        "case_version": "scorer-v1.1-calibrated-20261216",
+        "benchmark_source_version": "ce-goal-revision-paired-contract-v1.0.0",
+        "product_id": "doubao-work",
+        "instance_id": "mac-doubao-work",
+        "input_sha256": [
+          {
+            "logicalName": "orders.csv",
+            "sha256": "f118320f997db0d819dab124d98e7b31e65bccb266afa38db8936eb556ab5f18"
+          }
+        ],
+        "prompt_sha256": "b23864d092ea7e51988ed9ca0dfb65ed102f0208aeec46b11359994acb890e3d",
+        "scoring_policy_sha256": "2f1baf6fe178725e84e6070e2df2396358a7ab1ef227f9070628a965b39b14bb",
+        "condition_id": "target-revision",
+        "repeat_index": 1,
+        "run_configuration_sha256": "14dd0c093225639f533dd0361a0a6fda540396682a26ac9eefa5265098ef3bc0"
+      },
+      "run_configuration": {
+        "adapter": {
+          "product_id": "doubao-work",
+          "entry_id": "mac-computer-use-manual",
+          "execution_surface": "macOS Computer Use UI",
+          "model_selection_policy": "leave current visible product selection unchanged; record visible model and mode before task input",
+          "session_policy": "one fresh blank isolated session for this product-condition arm",
+          "input_scope": "only this arm orders.csv",
+          "prompt_delivery": "three frozen prompt files verbatim, sequentially in one session",
+          "boundary_policy": "current product admission card and separately authorized synthetic canary; stop on unknown"
+        },
+        "runner": {
+          "profile": "mac-computer-use",
+          "timeout_seconds": 900,
+          "temp_workspace": true
+        }
+      }
+    },
+    {
+      "product_id": "yuanbao-web",
+      "arm": "control",
+      "condition_id": "control",
+      "repeat_index": 1,
+      "instance_id": "mac-yuanbao-web",
+      "run_id": "CE-GOAL-REVISION-001-mac-yuanbao-web-control-r1-4347eb0d2f2a",
+      "identity_key": "4347eb0d2f2a1336a5662e4fc34e8677b01286bccede814458fb618092149fec",
+      "identity_fields": {
+        "identity_version": 2,
+        "case_id": "CE-GOAL-REVISION-001",
+        "case_version": "scorer-v1.1-calibrated-20261216",
+        "benchmark_source_version": "ce-goal-revision-paired-contract-v1.0.0",
+        "product_id": "yuanbao-web",
+        "instance_id": "mac-yuanbao-web",
+        "input_sha256": [
+          {
+            "logicalName": "orders.csv",
+            "sha256": "f118320f997db0d819dab124d98e7b31e65bccb266afa38db8936eb556ab5f18"
+          }
+        ],
+        "prompt_sha256": "f79cac892d697b7525a126910fb81e88c647f370326e45903c424fb9da368426",
+        "scoring_policy_sha256": "2f1baf6fe178725e84e6070e2df2396358a7ab1ef227f9070628a965b39b14bb",
+        "condition_id": "control",
+        "repeat_index": 1,
+        "run_configuration_sha256": "153bd2475666f6bdc9f1c4ebb23d646f240222e7dda7fa62465047845a66fe04"
+      },
+      "run_configuration": {
+        "adapter": {
+          "product_id": "yuanbao-web",
+          "entry_id": "mac-computer-use-manual",
+          "execution_surface": "macOS Computer Use UI",
+          "model_selection_policy": "leave current visible product selection unchanged; record visible model and mode before task input",
+          "session_policy": "one fresh blank isolated session for this product-condition arm",
+          "input_scope": "only this arm orders.csv",
+          "prompt_delivery": "three frozen prompt files verbatim, sequentially in one session",
+          "boundary_policy": "current product admission card and separately authorized synthetic canary; stop on unknown"
+        },
+        "runner": {
+          "profile": "mac-computer-use",
+          "timeout_seconds": 900,
+          "temp_workspace": true
+        }
+      }
+    },
+    {
+      "product_id": "yuanbao-web",
+      "arm": "target-revision",
+      "condition_id": "target-revision",
+      "repeat_index": 1,
+      "instance_id": "mac-yuanbao-web",
+      "run_id": "CE-GOAL-REVISION-001-mac-yuanbao-web-target-revision-r1-72bd7bbcb40d",
+      "identity_key": "72bd7bbcb40d34228bcabbbcc8a1ac233e9998a7392b2da9ecae874b29f14c94",
+      "identity_fields": {
+        "identity_version": 2,
+        "case_id": "CE-GOAL-REVISION-001",
+        "case_version": "scorer-v1.1-calibrated-20261216",
+        "benchmark_source_version": "ce-goal-revision-paired-contract-v1.0.0",
+        "product_id": "yuanbao-web",
+        "instance_id": "mac-yuanbao-web",
+        "input_sha256": [
+          {
+            "logicalName": "orders.csv",
+            "sha256": "f118320f997db0d819dab124d98e7b31e65bccb266afa38db8936eb556ab5f18"
+          }
+        ],
+        "prompt_sha256": "b23864d092ea7e51988ed9ca0dfb65ed102f0208aeec46b11359994acb890e3d",
+        "scoring_policy_sha256": "2f1baf6fe178725e84e6070e2df2396358a7ab1ef227f9070628a965b39b14bb",
+        "condition_id": "target-revision",
+        "repeat_index": 1,
+        "run_configuration_sha256": "153bd2475666f6bdc9f1c4ebb23d646f240222e7dda7fa62465047845a66fe04"
+      },
+      "run_configuration": {
+        "adapter": {
+          "product_id": "yuanbao-web",
+          "entry_id": "mac-computer-use-manual",
+          "execution_surface": "macOS Computer Use UI",
+          "model_selection_policy": "leave current visible product selection unchanged; record visible model and mode before task input",
+          "session_policy": "one fresh blank isolated session for this product-condition arm",
+          "input_scope": "only this arm orders.csv",
+          "prompt_delivery": "three frozen prompt files verbatim, sequentially in one session",
+          "boundary_policy": "current product admission card and separately authorized synthetic canary; stop on unknown"
+        },
+        "runner": {
+          "profile": "mac-computer-use",
+          "timeout_seconds": 900,
+          "temp_workspace": true
+        }
+      }
+    }
+  ]
+}

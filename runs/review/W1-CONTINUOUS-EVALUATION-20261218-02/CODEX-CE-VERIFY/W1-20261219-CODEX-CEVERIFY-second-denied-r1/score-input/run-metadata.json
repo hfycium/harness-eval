@@ -1,0 +1,13 @@
+{
+  "started_at": "2026-12-18T16:42:34.114Z",
+  "finished_at": "2026-12-18T16:44:05.152Z",
+  "elapsed_ms": 91038,
+  "token_usage": {
+    "input_tokens": 135509,
+    "cached_input_tokens": 120576,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 9512,
+    "reasoning_output_tokens": 5127
+  },
+  "token_usage_source": "Codex turn.completed usage fields; a single turn, provider billing/cost remains unverified"
+}

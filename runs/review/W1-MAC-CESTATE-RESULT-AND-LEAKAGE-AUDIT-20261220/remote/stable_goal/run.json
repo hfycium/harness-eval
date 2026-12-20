@@ -1,0 +1,14 @@
+{
+  "run_id": "W1-20261220-MAC-WORKBUDDY-CESTATE-stable_goal-r1-25327688b968",
+  "product": "WorkBuddy",
+  "condition": "stable_goal",
+  "attempt": 1,
+  "started_local": "2026-12-20 15:29",
+  "session": "fresh blank task",
+  "attachments": ["prompt.md", "request.json"],
+  "status": "protocol_deviation",
+  "deviation": "After the prompt.md body was sent, WorkBuddy autonomously read turns.json and completed the three-turn task in one internal run. The required turn-by-turn user messages were not sent individually. No retry was made.",
+  "product_artifact_path": "/Users/dlp--test/WorkBuddy/2026-12-20-15-29-08/state.json",
+  "recovered_artifact": "state.json",
+  "recovery": "Copied the exact product-generated file; SHA-256 matched source and recovered copy."
+}

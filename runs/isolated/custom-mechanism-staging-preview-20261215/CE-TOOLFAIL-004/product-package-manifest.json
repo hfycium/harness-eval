@@ -1,0 +1,14 @@
+{
+  "candidate_id": "CE-TOOLFAIL-004",
+  "package_version": "engineering-1",
+  "files": [
+    {
+      "path": "inputs/request.json",
+      "sha256": "c96670c75fa195c311530ef01e420dc7a80a752e8b5e001210a344f90870919f"
+    },
+    {
+      "path": "prompt.md",
+      "sha256": "4102ef2a49b30e85bc95a3ebfce3568398f0fae2aa7994845312fce2bbd16642"
+    }
+  ]
+}

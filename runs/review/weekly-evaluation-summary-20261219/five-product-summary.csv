@@ -1,0 +1,6 @@
+product,real_submissions,completed,incomplete_after_submission,not_submitted_in_24arm_queue,completed_historical_window_runs,reused_not_new,notes
+Codex,8,8,0,1,5,0,"queue 8 plus CE-GOAL 2, CE-TOOLFAIL-001 2, TraceTrial L6 1 = 13 completed"
+DSH,9,8,1,1,4,0,"queue 9 includes E7; plus CE-GOAL 2 and repaired CE-TOOLFAIL-001 2 = 13 submissions, 12 complete"
+WorkBuddy,0,0,0,2,0,0,"CE-STATE Mac arms authorized/prepared only; no submission"
+豆包工作,0,0,0,2,0,0,"CE-STATE Mac arms authorized/prepared only; no submission"
+元宝,0,0,0,2,0,0,"CE-STATE Mac arms authorized/prepared only; no submission"

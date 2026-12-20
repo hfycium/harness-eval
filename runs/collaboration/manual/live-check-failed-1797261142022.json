@@ -1,0 +1,225 @@
+{
+  "startedAt": "2026-12-14T15:12:20.329Z",
+  "workDir": "D:\\temp\\harness-collab-live-manual-KxewNJ",
+  "databasePath": "D:\\temp\\harness-collab-live-manual-KxewNJ\\live-manual.sqlite",
+  "steps": [
+    {
+      "at": "2026-12-14T15:12:20.465Z",
+      "name": "service-started",
+      "base": "http://127.0.0.1:13972",
+      "databasePath": "D:\\temp\\harness-collab-live-manual-KxewNJ\\live-manual.sqlite"
+    },
+    {
+      "at": "2026-12-14T15:12:20.695Z",
+      "name": "worker-task-created",
+      "taskId": "3b50f055-ce45-4fc7-b7ea-9510f53e6f28",
+      "status": "assigned"
+    },
+    {
+      "at": "2026-12-14T15:12:21.508Z",
+      "name": "handoff-prepared",
+      "dispatchId": "62b1f241-248a-4fc9-8eb4-5bc1e50de121",
+      "packagePath": "F:\\大学\\大三上\\Harness评测-交付\\runs\\collaboration\\manual\\62b1f241-248a-4fc9-8eb4-5bc1e50de121.handoff.md",
+      "promptBytes": 530
+    },
+    {
+      "at": "2026-12-14T15:12:21.546Z",
+      "name": "result-submitted",
+      "taskId": "3b50f055-ce45-4fc7-b7ea-9510f53e6f28",
+      "dispatchId": "62b1f241-248a-4fc9-8eb4-5bc1e50de121",
+      "replySha256": "f3980e8fd72aee9ef17c6491af8526411352a380e383a763aac63a61256b3716"
+    },
+    {
+      "at": "2026-12-14T15:12:21.917Z",
+      "name": "fifo-fixture-complete",
+      "a": "2fdea738-d3a0-4b36-861b-74a35ec11ff5",
+      "b": "d67ebcc9-70e7-426c-9721-b3b90f82be02"
+    }
+  ],
+  "assertions": [
+    {
+      "name": "task-assigned-and-bound",
+      "ok": true,
+      "detail": {
+        "status": "assigned"
+      }
+    },
+    {
+      "name": "mcp-initialized",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "mcp-exposes-manual-tools",
+      "ok": true,
+      "detail": {
+        "toolCount": 27
+      }
+    },
+    {
+      "name": "mcp-has-no-native-thread-tools",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "handoff-allowed",
+      "ok": true,
+      "detail": {
+        "sendAllowed": true,
+        "transport": "manual",
+        "taskId": "3b50f055-ce45-4fc7-b7ea-9510f53e6f28",
+        "threadId": "manual-relay-worker4-20261214",
+        "dispatchId": "62b1f241-248a-4fc9-8eb4-5bc1e50de121",
+        "state": "dispatching",
+        "prompt": "task_id: 3b50f055-ce45-4fc7-b7ea-9510f53e6f28\n任务入口: F:\\大学\\大三上\\Harness评测-交付\\runs\\collaboration\\tasks\\3b50f055-ce45-4fc7-b7ea-9510f53e6f28.md\n目标: Worker 4 12-14 · 通信工具故障修复（手动通道验证）\n结果文件: F:\\大学\\大三上\\Harness评测-交付\\runs\\collaboration\\results\\3b50f055-ce45-4fc7-b7ea-9510f53e6f28-d75d1ecbd184.json\n只读本任务文件及其列出的材料；勿读其他对话历史。按文件要求写结果并仅回传 task_id、状态、摘要、结果路径。",
+        "promptBytes": 530,
+        "hostLimitBytes": 1000,
+        "taskFilePath": "F:\\大学\\大三上\\Harness评测-交付\\runs\\collaboration\\tasks\\3b50f055-ce45-4fc7-b7ea-9510f53e6f28.md",
+        "resultFilePath": "F:\\大学\\大三上\\Harness评测-交付\\runs\\collaboration\\results\\3b50f055-ce45-4fc7-b7ea-9510f53e6f28-d75d1ecbd184.json",
+        "taskDocumentSha256": "43e50c05a663aa2adb43ed7c436ddaabe90217b8114f87cd9585f26552ccb9c9",
+        "workerLabel": "Worker 4 12-14",
+        "packagePath": "F:\\大学\\大三上\\Harness评测-交付\\runs\\collaboration\\manual\\62b1f241-248a-4fc9-8eb4-5bc1e50de121.handoff.md",
+        "packageSha256": "a7179dc87fe682af76bca298a11a27fe9f73176bd8ed0adee9732a963eecdcc0",
+        "relayResultPath": "F:\\大学\\大三上\\Harness评测-交付\\runs\\collaboration\\manual\\62b1f241-248a-4fc9-8eb4-5bc1e50de121.result.md",
+        "copyPrompt": "task_id: 3b50f055-ce45-4fc7-b7ea-9510f53e6f28\n任务入口: F:\\大学\\大三上\\Harness评测-交付\\runs\\collaboration\\tasks\\3b50f055-ce45-4fc7-b7ea-9510f53e6f28.md\n目标: Worker 4 12-14 · 通信工具故障修复（手动通道验证）\n结果文件: F:\\大学\\大三上\\Harness评测-交付\\runs\\collaboration\\results\\3b50f055-ce45-4fc7-b7ea-9510f53e6f28-d75d1ecbd184.json\n只读本任务文件及其列出的材料；勿读其他对话历史。按文件要求写结果并仅回传 task_id、状态、摘要、结果路径。",
+        "promptTemplate": "RESULT\nWorker：Worker 4 12-14\n任务：3b50f055-ce45-4fc7-b7ea-9510f53e6f28\n状态：completed / partial / blocked\n实际完成：\n关键结论：\n修改文件：\n验证结果：\n证据路径：\n剩余阻塞：\n建议下一动作：\n需要其他Worker配合的事项：\n\n（回传控制在 500 字以内，完整细节保存在仓库文件中；不得自行将任务标为主对话已验收。）",
+        "queueSequence": null
+      }
+    },
+    {
+      "name": "handoff-package-written",
+      "ok": true,
+      "detail": {
+        "packagePath": "F:\\大学\\大三上\\Harness评测-交付\\runs\\collaboration\\manual\\62b1f241-248a-4fc9-8eb4-5bc1e50de121.handoff.md"
+      }
+    },
+    {
+      "name": "handoff-prompt-bounded",
+      "ok": true,
+      "detail": {
+        "promptBytes": 530
+      }
+    },
+    {
+      "name": "handoff-package-has-template",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "duplicate-handoff-rejected",
+      "ok": true,
+      "detail": {
+        "sendAllowed": false,
+        "reason": "IDEMPOTENCY_KEY_ALREADY_CLAIMED",
+        "taskId": "3b50f055-ce45-4fc7-b7ea-9510f53e6f28",
+        "threadId": "manual-relay-worker4-20261214",
+        "dispatchId": "62b1f241-248a-4fc9-8eb4-5bc1e50de121",
+        "state": "dispatching",
+        "transport": "manual",
+        "workerLabel": "Worker 4 12-14",
+        "relayResultPath": "F:\\大学\\大三上\\Harness评测-交付\\runs\\collaboration\\manual\\62b1f241-248a-4fc9-8eb4-5bc1e50de121.result.md"
+      }
+    },
+    {
+      "name": "handoff-reread-stable",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "result-submitted-not-accepted",
+      "ok": true,
+      "detail": {
+        "status": "submitted"
+      }
+    },
+    {
+      "name": "manual-metadata-recorded",
+      "ok": true,
+      "detail": {
+        "task_id": "3b50f055-ce45-4fc7-b7ea-9510f53e6f28",
+        "thread_id": "manual-relay-worker4-20261214",
+        "dispatch_id": "62b1f241-248a-4fc9-8eb4-5bc1e50de121",
+        "transport": "manual",
+        "worker_label": "Worker 4 12-14",
+        "reply_source": "manual_paste",
+        "reply_ref": "paste:f3980e8fd72aee9e",
+        "reply_sha256": "f3980e8fd72aee9ef17c6491af8526411352a380e383a763aac63a61256b3716",
+        "host_verification": "none",
+        "execution_status": "completed",
+        "validation_results": [
+          "node --test automation开发/collaboration/collaboration-service.test.mjs 33/33 通过",
+          "node --test dashboard/collaboration-store.test.cjs dashboard/collaboration-http.test.cjs 8/9（失败一例为既有 index.html 导航断言，与本改动无关）",
+          "live-manual-check.mjs 真实 HTTP+MCP+SQLite 断言全部通过。"
+        ],
+        "suggested_next_step": "主对话在真实看板创建并绑定 Worker 任务，用 collab_prepare_manual_handoff 生成派发包、collab_submit_manual_result 回填后人工验收。；需其他 Worker 配合：Worker 1-3 可用同一手动模式领取各自任务，回填统一 RESULT 块。"
+      }
+    },
+    {
+      "name": "fixture-head-prepared",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "fifo-tail-blocked-before-acceptance",
+      "ok": true,
+      "detail": {
+        "code": "THREAD_TASK_PENDING"
+      }
+    },
+    {
+      "name": "fixture-a-submitted",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "fifo-tail-blocked-while-awaiting-review",
+      "ok": true,
+      "detail": {
+        "code": "THREAD_TASK_PENDING"
+      }
+    },
+    {
+      "name": "fifo-tail-runs-after-acceptance",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "worker-task-awaiting-primary",
+      "ok": true,
+      "detail": {
+        "status": "submitted"
+      }
+    },
+    {
+      "name": "scan-after-restart-sees-record",
+      "ok": true,
+      "detail": {
+        "count": 2
+      }
+    },
+    {
+      "name": "restart-keeps-submitted",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "no-auto-resend-after-restart",
+      "ok": true,
+      "detail": {
+        "dispatches": 1
+      }
+    },
+    {
+      "name": "dispatch-transport-persisted",
+      "ok": true,
+      "detail": null
+    }
+  ],
+  "finishedAt": "2026-12-14T15:12:22.022Z",
+  "ok": false,
+  "failure": {
+    "code": "ERROR",
+    "message": "Cannot read properties of null (reading 'state')",
+    "details": null
+  }
+}

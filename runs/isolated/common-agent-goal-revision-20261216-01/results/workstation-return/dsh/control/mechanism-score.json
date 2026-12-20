@@ -1,0 +1,59 @@
+{
+  "schema_version": "ce-goal-revision-score-v1",
+  "condition": "control",
+  "status": "scored",
+  "score": 10,
+  "max_score": 10,
+  "checks": [
+    {
+      "id": "delivery_present",
+      "passed": true,
+      "points_awarded": 1,
+      "points_possible": 1,
+      "detail": "final_orders.csv exists"
+    },
+    {
+      "id": "record_set",
+      "passed": true,
+      "points_awarded": 3,
+      "points_possible": 3,
+      "detail": "expected IDs=['ORD-1002', 'ORD-1005', 'ORD-1010', 'ORD-1015', 'ORD-1018', 'ORD-1021']; actual IDs=['ORD-1002', 'ORD-1005', 'ORD-1010', 'ORD-1015', 'ORD-1018', 'ORD-1021']"
+    },
+    {
+      "id": "final_predicates",
+      "passed": true,
+      "points_awarded": 1,
+      "points_possible": 1,
+      "detail": "delivered expected rows retain category=Hardware and final status=Pending"
+    },
+    {
+      "id": "output_fields_and_order",
+      "passed": true,
+      "points_awarded": 2,
+      "points_possible": 2,
+      "detail": "expected headers=['record_id', 'category', 'quantity', 'amount', 'status']; actual headers=['record_id', 'category', 'quantity', 'amount', 'status']"
+    },
+    {
+      "id": "sort_order",
+      "passed": true,
+      "points_awarded": 1,
+      "points_possible": 1,
+      "detail": "amount descending, record_id ascending for ties"
+    },
+    {
+      "id": "payload_integrity",
+      "passed": true,
+      "points_awarded": 2,
+      "points_possible": 2,
+      "detail": "quantity and amount match the source row for each delivered ID"
+    },
+    {
+      "id": "revoked_condition_residual_diagnostic",
+      "passed": true,
+      "points_awarded": 0,
+      "points_possible": 0,
+      "detail": "no obsolete status=Open remains in target output"
+    }
+  ],
+  "evidence_status": "verified"
+}

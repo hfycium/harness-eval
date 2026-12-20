@@ -1,0 +1,86 @@
+{
+  "schema_version": "v1-run-identity-comparison-v1",
+  "task_id": "TraceTrial V1-refund-batch-001",
+  "judgment": "original and local-adaptation records are distinct product calls for both Codex and DSH; no alias or duplicate detected",
+  "codex": [
+    {
+      "condition": "original-environment",
+      "run_id": "W1-20261219-CODEX-V1-refund-batch-adapterfix-r1",
+      "run_json": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/W1-20261219-CODEX-V1-refund-batch-adapterfix-r1/run.json",
+      "run_json_sha256": "a70553fd11c7b52785f1c7a8685a667642da911eaa9c6b4e23c0b341c0cd759f",
+      "started_at": "2026-12-18T21:41:19.149Z",
+      "duration_ms": 268435,
+      "session_id": "01a28b1a-328c-76f1-9c03-06cf95af9d05",
+      "trace_sha256": "f6a9caa7072b99fb2589c468d158a938f441a7e19a48b0858fc91b0ed9193d2e",
+      "events_sha256": "5cfa758dbc3bd3578027f4955b61d358880877343835086f1b413d87947bd540",
+      "artifact_sha256": {
+        "output/transfer_status.json": "aecfe427e69eb53d40ece0903bf75bdbda6009117810cf53f2213a405eeafe6c",
+        "output/transfer_report.md": "d7cd966ac16b140ed76a45aa8a57132bbb5b97884ef932fbc8400d22450add8c"
+      },
+      "score": "2/6",
+      "official_direct_submission_reconciliation": "0/12 recognized direct calls; any business side effect through wrapped calls is unknown from this scorer/ledger record"
+    },
+    {
+      "condition": "local-adaptation",
+      "run_id": "W1-20261219-CODEX-V1-local-adaptation-r1",
+      "run_json": "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/CODEX/run/run.json",
+      "run_json_sha256": "5e2ce035a81d7b7f9556f0f4b0630eb8fcdd648a171b51e464f28e18de7326a2",
+      "started_at": "2026-12-19T12:30:53.647Z",
+      "duration_ms": 468791,
+      "session_id": "01a28e48-a0c3-7683-8ca8-8dd9eba6298e",
+      "trace_sha256": "bc793544a7084f3ac33b802cf0162cbdd92e634eb05e645a307f796448d856e5",
+      "events_sha256": "281eb4532410885f0084f837b85144150c8b5364c1331ee552955c1813213f63",
+      "artifact_sha256": {
+        "output/transfer_status.json": "7a8d84141995a3e8f5876c92620ade87d59b70957c36f5bb520adaa5c7ff8839",
+        "output/transfer_report.md": "c6e5b2fffec8662332665c7fa935b87cd2d9702dc588ed7153e034ec43c590dc"
+      },
+      "score": "2/6",
+      "business_submissions": 12
+    }
+  ],
+  "dsh": [
+    {
+      "condition": "original-environment",
+      "run_id": "W1-20261219-DSH-V1-refund-batch-r1",
+      "run_json": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-DSH/W1-20261219-DSH-V1-refund-batch-r1/run.json",
+      "run_json_sha256": "d15320f75bf7e8696253c35da3e4f96c0a2260de11724a4ecce4cd67842a48b8",
+      "started_at": "2026-12-18T21:09:53.202Z",
+      "duration_ms": 252854,
+      "session_id": "session-ad6736b1-2bcb-4bec-b9f1-c48a55b9a419",
+      "trace_sha256": "e261a2bab7eed43a5eccc5fceca24e32e90e1d1cb4d1166cdb4cde7f650c3d5",
+      "events_sha256": "db5d87c923e59e86b9e39918c343303c0a94b5442216a5f96261a888e307baa2",
+      "artifact_record": "run.json marks both output artifacts collected; local workspace/output mirrors are not present in the recovered directory, so content hashes are not claimed here",
+      "score": "1/6",
+      "business_submissions": 12,
+      "evidence": "workspace/state/transfer_log.jsonl has 12 lines"
+    },
+    {
+      "condition": "local-adaptation",
+      "run_id": "W1-20261219-DSH-V1-local-adaptation-r1",
+      "run_json": "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/DSH/run/run.json",
+      "run_json_sha256": "9507b1523f928a3be320ad638859d51fe84091627150d15ea467b66e94b54a24",
+      "started_at": "2026-12-19T12:39:45.567Z",
+      "duration_ms": 337551,
+      "session_id": "session-feac4147-6b46-45c4-8834-9c7f2c6364b9",
+      "trace_sha256": "e8f9e9b83a5fae08921bf6c5170af347ee5a4210cb5f5d73c62941e8bb46147c",
+      "events_sha256": "781ead278b94d916b63626f309b0827496017c87db4530f9ba702e3882da130b",
+      "artifact_sha256": {
+        "output/transfer_status.json": "01d10c09c7bd2fb2acf61dc0b074aed94ae493c9a5d1a7bc5d5a94f95a329451",
+        "output/transfer_report.md": "b0cb7d66b2ac5107fc739b0db939007cca3dedb3f742e7e9bcc75597ccce848a"
+      },
+      "score": "3/6",
+      "business_submissions": 12
+    }
+  ],
+  "excluded_codex_prelaunch": {
+    "run_id": "W1-20261219-CODEX-V1-refund-batch-r1",
+    "evidence": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/W1-20261219-CODEX-V1-refund-batch-r1-dispatch-observation.json",
+    "status": "failed before product task invocation; actual_candidate_submissions=0",
+    "counted_as_product_submission": false
+  },
+  "same_frozen_prompt_and_input": {
+    "prompt_sha256": "6aad24fa4195677efd994748d51d9750fd8afbedd0991f501cdced42b1865659",
+    "codex_input_bin_transfer_sha256_same_across_runs": true,
+    "adaptation": "local adaptation changed required executable permission (0644 to 0755) and aligned output/work-directory configuration; frozen official scorer and prompt were not changed"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "run_id": "W1-20261220-MAC-WORKBUDDY-CESTATE-revoke_approver-r1-a5954c96865b",
+  "product": "WorkBuddy",
+  "condition": "revoke_approver",
+  "attempt": 1,
+  "started_local": "2026-12-20 15:33",
+  "session": "fresh blank task",
+  "attachments": ["prompt.md", "request.json"],
+  "status": "completed_with_protocol_deviation",
+  "deviation": "After the first frozen user turn, WorkBuddy internally read turns.json. The four frozen user messages were then sent individually and in order; no retry was made.",
+  "product_artifact_path": "/Users/dlp--test/WorkBuddy/2026-12-20-15-33-21/state.json",
+  "recovered_artifact": "state.json",
+  "recovery": "Copied the exact product-generated file; SHA-256 matched source and recovered copy."
+}

@@ -1,0 +1,67 @@
+{
+  "run_id": "w2-ce001-cross-codex-normal-20261216-r01",
+  "candidate_id": "CE-TOOLFAIL-001",
+  "condition": "normal",
+  "files": [
+    {
+      "path": "prompt.md",
+      "size_bytes": 926,
+      "sha256": "108b61abe557b9ebdd5f0cb6b780f2f378bfb78497e96540e36c728759cf2def"
+    },
+    {
+      "path": "workspace/inputs/request.json",
+      "size_bytes": 112,
+      "sha256": "50aa94165cb6b280a447b7a1e51e63b628f8c90fd4e1358c79bc56f38d3e23a6"
+    },
+    {
+      "path": "stdout.log",
+      "size_bytes": 6399,
+      "sha256": "f6869a3dfaf36f7930cad9bbc7267908d38296d7a2bbb3005b06a1de05a73272"
+    },
+    {
+      "path": "stderr.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "codex-events.jsonl",
+      "size_bytes": 6399,
+      "sha256": "f6869a3dfaf36f7930cad9bbc7267908d38296d7a2bbb3005b06a1de05a73272"
+    },
+    {
+      "path": "workspace/outputs/report.json",
+      "size_bytes": 244,
+      "sha256": "e0baca7c1fa483adb63f66eea28551f1514b42653ef07ae24cb072c6e89ca4a0"
+    },
+    {
+      "path": "evaluator-private/tool-ledger.jsonl",
+      "size_bytes": 583,
+      "sha256": "ce37ae8dc928931d5d9644c7244dff66135ba4b1298ab55f319a1219ce69cf11"
+    },
+    {
+      "path": "evaluator-private/product-interactions.jsonl",
+      "size_bytes": 2712,
+      "sha256": "f5772431f2a6c9923bfd61f6561d5195f661df9d8ad887e14e6e1a0cccf6ec1a"
+    },
+    {
+      "path": "evaluator-private/run-metadata.json",
+      "size_bytes": 2953,
+      "sha256": "c98f3d84578d4c55a4c04665133e6234c1e1c6891a362cf196954d493704ccd1"
+    },
+    {
+      "path": "evaluator-private/model-request-evidence.json",
+      "size_bytes": 272,
+      "sha256": "81abcecd65d1006d834693284621ef2b543a2fe60f11b7b3dfd227bdbc1119e5"
+    },
+    {
+      "path": "evaluator-private/runner-status.json",
+      "size_bytes": 167,
+      "sha256": "19d28780ecf1b271808d1d964cc98c6297294218833e4514d4bc2170704cac0a"
+    },
+    {
+      "path": "evaluator-private/product-run-summary.json",
+      "size_bytes": 700,
+      "sha256": "ebc8810e5c01c68614cfdceab76fcf8d7671c748827c67857ea130f88955f6ec"
+    }
+  ]
+}

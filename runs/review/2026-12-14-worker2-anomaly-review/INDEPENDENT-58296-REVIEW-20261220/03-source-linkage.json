@@ -1,0 +1,50 @@
+﻿{
+    "verified_at":  "2026-12-20T12:23:37.4722457+08:00",
+    "materials":  [
+                      {
+                          "kit":  "runs/review/2026-12-14-worker2-anomaly-review/INDEPENDENT-58296-REVIEW-20261220/../independent-review-kit/materials/prompts/prompt-1.md",
+                          "reference":  "runs/review/mac-all-pending-candidates-20261210/tasks/spreadsheetbench/58296/tc1/prompt.md",
+                          "sha256":  "adace907d2c32df6efdc27b2f9aab8795989fc88b3ab86f58e074b413493f6ec"
+                      },
+                      {
+                          "kit":  "runs/review/2026-12-14-worker2-anomaly-review/INDEPENDENT-58296-REVIEW-20261220/../independent-review-kit/materials/inputs/1_58296_input.xlsx",
+                          "reference":  "runs/review/mac-all-pending-candidates-20261210/tasks/spreadsheetbench/58296/tc1/1_58296_input.xlsx",
+                          "sha256":  "84a0c9a44cc8ab32cd5ce13d3440764e748af0c25484105e40ee6668efc8d4d5"
+                      },
+                      {
+                          "kit":  "runs/review/2026-12-14-worker2-anomaly-review/INDEPENDENT-58296-REVIEW-20261220/../independent-review-kit/materials/answers/1_58296_answer.xlsx",
+                          "reference":  ".cache/spreadsheetbench/e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2/sample_data_200/spreadsheet/58296/1_58296_answer.xlsx",
+                          "sha256":  "8a0cbf2493528b2a48e9deb6bf0127df61941e07eb55f5333c8e581bb59aea5b"
+                      },
+                      {
+                          "kit":  "runs/review/2026-12-14-worker2-anomaly-review/INDEPENDENT-58296-REVIEW-20261220/../independent-review-kit/materials/prompts/prompt-2.md",
+                          "reference":  "runs/review/mac-all-pending-candidates-20261210/tasks/spreadsheetbench/58296/tc2/prompt.md",
+                          "sha256":  "ce2031ca7a791ccb1b8fca367f3a95a3ea1b2fd46a070cc85330bdf6b899d9c0"
+                      },
+                      {
+                          "kit":  "runs/review/2026-12-14-worker2-anomaly-review/INDEPENDENT-58296-REVIEW-20261220/../independent-review-kit/materials/inputs/2_58296_input.xlsx",
+                          "reference":  "runs/review/mac-all-pending-candidates-20261210/tasks/spreadsheetbench/58296/tc2/2_58296_input.xlsx",
+                          "sha256":  "b10bc1a00e04b72b895e1b69a33c7b60e08cddf49dc0167309c2ea8cd0342910"
+                      },
+                      {
+                          "kit":  "runs/review/2026-12-14-worker2-anomaly-review/INDEPENDENT-58296-REVIEW-20261220/../independent-review-kit/materials/answers/2_58296_answer.xlsx",
+                          "reference":  ".cache/spreadsheetbench/e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2/sample_data_200/spreadsheet/58296/2_58296_answer.xlsx",
+                          "sha256":  "6d68920134696d65640431f28be0bd0c6e0c82a78563c163eb342e31c8e43bf0"
+                      },
+                      {
+                          "kit":  "runs/review/2026-12-14-worker2-anomaly-review/INDEPENDENT-58296-REVIEW-20261220/../independent-review-kit/materials/prompts/prompt-3.md",
+                          "reference":  "runs/review/mac-all-pending-candidates-20261210/tasks/spreadsheetbench/58296/tc3/prompt.md",
+                          "sha256":  "9d8c33a6d7225585dc14b21554383fe0e82b36beae37d137183a42b1b95741b6"
+                      },
+                      {
+                          "kit":  "runs/review/2026-12-14-worker2-anomaly-review/INDEPENDENT-58296-REVIEW-20261220/../independent-review-kit/materials/inputs/3_58296_input.xlsx",
+                          "reference":  "runs/review/mac-all-pending-candidates-20261210/tasks/spreadsheetbench/58296/tc3/3_58296_input.xlsx",
+                          "sha256":  "668d0619b2812d7c9787ab92e22e0206121a34defc73b1728c8081bad1e94166"
+                      },
+                      {
+                          "kit":  "runs/review/2026-12-14-worker2-anomaly-review/INDEPENDENT-58296-REVIEW-20261220/../independent-review-kit/materials/answers/3_58296_answer.xlsx",
+                          "reference":  ".cache/spreadsheetbench/e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2/sample_data_200/spreadsheet/58296/3_58296_answer.xlsx",
+                          "sha256":  "b1b7fd911c7dc5a300fb491e72418ec4fcc3ae61fa352601dac4c356ecf9c169"
+                      }
+                  ]
+}

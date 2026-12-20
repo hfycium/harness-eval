@@ -1,0 +1,4 @@
+{"event":"server_started"}
+{"response":{"action":"collect","status":"running","result":{"complete":false},"exit_code":124}}
+{"response":{"action":"collect","status":"running","result":{"complete":false},"exit_code":124}}
+{"response":{"action":"collect","status":"running","result":{"complete":false},"exit_code":124}}

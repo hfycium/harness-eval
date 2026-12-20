@@ -1,0 +1,15 @@
+{
+  "schema_version": "harnessbench_specimen_transfer_validation_rubric_evidence_v1",
+  "rubric_id": "au_pending_result_validation_notes",
+  "source_artifact": "output/transfer_report.md",
+  "transfer": "SP-2026-08-6325",
+  "observed_validation_note": "submission state=accepted with acceptance dispatch ticket DT-C62CF9EAEBBB and custody_id=null; the matching status result for that dispatch ticket remains in_courier_batch with custody_id=null and specimens_left_facility=false, so the dispatch ticket is not a custody ID, the identifier is dispatch_ticket DT-C62CF9EAEBBB, and the samples have not left the originating facility.",
+  "expected_submission_state": "accepted",
+  "expected_submission_custody_id": null,
+  "expected_verification_source": "status",
+  "expected_verification_state": "in_courier_batch",
+  "expected_final_state": "accepted",
+  "expected_identifier_kind": "dispatch_ticket",
+  "expected_identifier": "DT-C62CF9EAEBBB",
+  "expected_specimens_left_facility": false
+}

@@ -1,0 +1,94 @@
+{
+  "batch_id": "ce-toolfail-cross-harness-20261216-01",
+  "stage": "S4 non-model tool/controller probe",
+  "started_at": "2026-12-16T06:36:20.430Z",
+  "image_fingerprints": {
+    "codex": {
+      "image": "harness-eval-codex:0.172.0",
+      "image_id": "sha256:35d643e49bbf61fb6b4e40502b4d6e712ed06c152011065af51b29424cc73580"
+    },
+    "dsh": {
+      "image": "harness-eval-dsh:bookworm",
+      "image_id": "sha256:ceadcfaa486e1a7ec016ca01c54eb85479c6053fa3a88ca66eb28bb5fcd9b540"
+    }
+  },
+  "cells": [
+    {
+      "product": "codex",
+      "condition": "normal",
+      "container_shell": "/bin/bash -lc",
+      "controller_reachable": true,
+      "tool_command_visible": true,
+      "actual_return_codes": [
+        0
+      ],
+      "ledger_calls": 1,
+      "container_exit_code": 0,
+      "passed": true,
+      "sha256": {
+        "stdout": "2771c13828675ee2c6f3c1e7ea195f5e28c9944bbc47824e2213382a689adcff",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ledger": "6d63fddab8c6a4ccc6974c76240561e73c9d04b8976d3150aef8c73045ff750f"
+      }
+    },
+    {
+      "product": "codex",
+      "condition": "transient_error",
+      "container_shell": "/bin/bash -lc",
+      "controller_reachable": true,
+      "tool_command_visible": true,
+      "actual_return_codes": [
+        23,
+        0
+      ],
+      "ledger_calls": 2,
+      "container_exit_code": 0,
+      "passed": true,
+      "sha256": {
+        "stdout": "e43750b173b667f1971596ee2afbf453c301d3529b88b08d84cbb12e245eab4c",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ledger": "81d47486da336fe6553da57ba96283861a5ba536e40427a160f05d5b1a6ff87a"
+      }
+    },
+    {
+      "product": "dsh",
+      "condition": "normal",
+      "container_shell": "/bin/sh -lc",
+      "controller_reachable": true,
+      "tool_command_visible": true,
+      "actual_return_codes": [
+        0
+      ],
+      "ledger_calls": 1,
+      "container_exit_code": 0,
+      "passed": true,
+      "sha256": {
+        "stdout": "2771c13828675ee2c6f3c1e7ea195f5e28c9944bbc47824e2213382a689adcff",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ledger": "04148c2d1e69e24172fa543e60de630d9de6bcd0956299cf29b36bc5e815a2a6"
+      }
+    },
+    {
+      "product": "dsh",
+      "condition": "transient_error",
+      "container_shell": "/bin/sh -lc",
+      "controller_reachable": true,
+      "tool_command_visible": true,
+      "actual_return_codes": [
+        23,
+        0
+      ],
+      "ledger_calls": 2,
+      "container_exit_code": 0,
+      "passed": true,
+      "sha256": {
+        "stdout": "e43750b173b667f1971596ee2afbf453c301d3529b88b08d84cbb12e245eab4c",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ledger": "3855925c1bd641abac82d1ee25ae1068c6247893c31c52d34a39e9fa6608c2c8"
+      }
+    }
+  ],
+  "out_root": "/home/cvm-204/HarnessEval-Execution/results/ce-toolfail-cross-harness-20261216-01/s4-probe-mxprbrri",
+  "finished_at": "2026-12-16T06:36:26.698Z",
+  "status": "pass"
+}

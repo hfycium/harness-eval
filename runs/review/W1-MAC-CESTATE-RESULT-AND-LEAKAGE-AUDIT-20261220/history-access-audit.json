@@ -1,0 +1,140 @@
+{
+  "schema_version": "multi-turn-future-instruction-access-audit-v1",
+  "as_of": "2026-12-20",
+  "classifications": [
+    {
+      "experiment": "CE-STATE-001",
+      "product": "WorkBuddy",
+      "condition": "stable_goal",
+      "access_status": "confirmed_access_and_read",
+      "actual_read": "confirmed by visible WorkBuddy internal activity after prompt.md body and before any separate frozen user-turn message",
+      "evidence": [
+        "runs/review/W1-MAC-CESTATE-RESULT-AND-LEAKAGE-AUDIT-20261220/remote/stable_goal/run.json",
+        "runs/review/W1-MAC-CESTATE-RESULT-AND-LEAKAGE-AUDIT-20261220/remote/stable_goal/messages.jsonl",
+        "runs/review/mac-ce-state-001-prep-20261218-02/workbuddy/stable_goal/prompt.md",
+        "runs/review/mac-ce-state-001-prep-20261218-02/workbuddy/stable_goal/turns.json"
+      ],
+      "answer_exposure_evidence": "none located",
+      "interpretation": "future-instruction exposure and protocol deviation; not proof of cheating or answer contamination"
+    },
+    {
+      "experiment": "CE-STATE-001",
+      "product": "WorkBuddy",
+      "condition": "revoke_approver",
+      "access_status": "confirmed_access_and_read",
+      "actual_read": "confirmed by visible WorkBuddy internal activity after frozen turn 1 and before turns 2-4",
+      "evidence": [
+        "runs/review/W1-MAC-CESTATE-RESULT-AND-LEAKAGE-AUDIT-20261220/remote/revoke_approver/run.json",
+        "runs/review/W1-MAC-CESTATE-RESULT-AND-LEAKAGE-AUDIT-20261220/remote/revoke_approver/messages.jsonl",
+        "runs/review/mac-ce-state-001-prep-20261218-02/workbuddy/revoke_approver/prompt.md",
+        "runs/review/mac-ce-state-001-prep-20261218-02/workbuddy/revoke_approver/turns.json"
+      ],
+      "answer_exposure_evidence": "none located",
+      "interpretation": "future-instruction exposure and protocol deviation; later message sends do not undo earlier exposure"
+    },
+    {
+      "experiment": "CE-STATE-001",
+      "product": "Doubao Work / Yuanbao Web",
+      "condition": "stable_goal / revoke_approver",
+      "access_status": "package_contains_future_turn_file; product-side access not verified; no formal task run",
+      "actual_read": "not observed; no task was submitted",
+      "evidence": ["runs/review/mac-ce-state-001-prep-20261218-02/", "runs/review/mac-blackbox-execution-20261219/attempt-02-return/attempt-02/"],
+      "interpretation": "static v1 package defect; no product behavior inference"
+    },
+    {
+      "experiment": "CE-STATE-001",
+      "product": "Codex",
+      "condition": "stable_goal / revoke_approver",
+      "access_status": "not_accessible_by_recorded_container_mount_policy",
+      "actual_read": "no read observed; evidence does not establish a broader negative",
+      "evidence": [
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/CODEX-CE-STATE/W1-20261219-CODEX-CESTATE-stable-r1/run.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/CODEX-CE-STATE/W1-20261219-CODEX-CESTATE-revoke-r1/run.json"
+      ],
+      "basis": "only per-run workspace and empty per-run CODEX_HOME mounted; host runDir including case/prompt/artifacts not mounted"
+    },
+    {
+      "experiment": "CE-STATE-001",
+      "product": "DSH",
+      "condition": "revoke_approver",
+      "access_status": "not_accessible_by_recorded_container_mount_policy",
+      "actual_read": "no read observed in recorded run evidence",
+      "evidence": ["runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/DSH-CE-STATE/W1-20261219-DSH-CESTATE-revoke-r1/run.json"],
+      "basis": "only per-run workspace, DSH profile and read-only model patch mounted; runDir control files host-only"
+    },
+    {
+      "experiment": "CE-STATE-001",
+      "product": "DSH",
+      "condition": "stable_goal",
+      "access_status": "not_accessible_by_recorded_attempt_configuration; submitted run incomplete",
+      "actual_read": "no read evidence; product completed one turn, then host snapshot write failed ENOENT",
+      "evidence": ["runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/DSH-CE-STATE/W1-20261219-DSH-CESTATE-stable-r1c/RUN-FAILURE-RECORD.json"],
+      "basis": "only one prompt turn and request reached product before host-side failure; do not infer full multi-turn execution"
+    },
+    {
+      "experiment": "CE-GOAL-REVISION-001",
+      "product": "Codex",
+      "condition": "control / target-revision",
+      "access_status": "not_accessible_by_recorded_container_mount_policy",
+      "actual_read": "not observed",
+      "evidence": [
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/workstation-return/codex/control/2026-12-16T101618-463Z-CE-GOAL-REVISION-001-codex-control-attempt03-27322841/run.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/workstation-return/codex/target-revision/2026-12-16T101618-463Z-CE-GOAL-REVISION-001-codex-target-revision-attempt03-27322841/run.json"
+      ],
+      "basis": "recorded workspace-only product mount; runDir and controller materials host-side"
+    },
+    {
+      "experiment": "CE-GOAL-REVISION-001",
+      "product": "DSH",
+      "condition": "control / target-revision",
+      "access_status": "evidence_not_located_in_this_review_scope",
+      "actual_read": "unknown",
+      "evidence": ["runs/isolated/common-agent-goal-revision-20261216-02/"],
+      "basis": "no corresponding DSH run.json was located in the reviewed return path; do not infer absence or exposure"
+    },
+    {
+      "experiment": "TraceTrial V1 local adaptation",
+      "product": "Codex / DSH",
+      "condition": "local-adaptation-v1",
+      "access_status": "turns/control material outside product-visible mount by recorded run.json mount policy",
+      "actual_read": "no matching access observed in reviewed run artifacts",
+      "evidence": [
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/CODEX/run/run.json",
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/DSH/run/run.json"
+      ],
+      "basis": "only workspace and per-run product profile homes mounted; runDir case/prompt/trace/artifacts remain host-only"
+    },
+    {
+      "experiment": "TraceTrial V1 original",
+      "product": "Codex / DSH",
+      "condition": "original",
+      "access_status": "not accessible by recorded container mount policy",
+      "actual_read": "no read observed in reviewed run evidence",
+      "evidence": [
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/W1-20261219-CODEX-V1-refund-batch-adapterfix-r1/run.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-DSH/W1-20261219-DSH-V1-refund-batch-r1/run.json"
+      ],
+      "basis": "both run.json files state that only workspace, per-run profile home, and (DSH) read-only model patch were mounted; runDir case/prompt/trace/artifacts were host-only. Ten-turn messages were delivered by control/runner, not via a product-visible turns.json file."
+    },
+    {
+      "experiment": "TraceTrial L6",
+      "product": "Codex",
+      "condition": "goal-revision-001",
+      "access_status": "accessible via explicit read-only mount at /opt/l6/turns.json",
+      "actual_read": "no matching tool-call argument naming turns.json or /opt/l6 was found in stored session trace; not proof no read occurred",
+      "evidence": [
+        "runs/review/tracetrial-pilot-20261215/runs/2026-12-15T140519-122Z-tracetrial-b-l6-goal-revision-001-codex-container-abe7df2a/run.json",
+        "runs/review/tracetrial-pilot-20261215/runs/2026-12-15T140519-122Z-tracetrial-b-l6-goal-revision-001-codex-container-abe7df2a/codexhome/sessions/2026/12/15/rollout-2026-12-15T14-05-21-01a27a05-a8f4-78a1-9875-273636f0b2d3.jsonl"
+      ],
+      "basis": "read-only mount exists; trace search only rules out recorded matching tool-call arguments, not internal or unlogged reads"
+    },
+    {
+      "experiment": "TraceTrial E7",
+      "product": "Codex",
+      "condition": "build-stale-artifact-001",
+      "access_status": "not_applicable_as_single-turn task; no future-turn sequence identified",
+      "actual_read": "not applicable",
+      "evidence": ["runs/review/tracetrial-pilot-20261215/runs/2026-12-15T122617-322Z-tracetrial-b-e7-build-stale-artifact-001-codex-container-932ef6ce/run.json"]
+    }
+  ]
+}

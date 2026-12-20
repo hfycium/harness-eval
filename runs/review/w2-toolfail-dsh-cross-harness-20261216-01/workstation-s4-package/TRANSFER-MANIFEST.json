@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "batch_id": "W2-TOOLFAIL-Dsh-S4-20261216",
+  "transfer_id": "S4-DSH-GATEWAY-01",
+  "direction": "local-to-endpoint",
+  "created_at": "2026-12-16T08:46:15.848Z",
+  "file_count": 11,
+  "files": [
+    {
+      "path": "adapters/ce-tool-dsh.mjs",
+      "size_bytes": 1191,
+      "sha256": "6570c9b1c44b3f55d79e900c04145218533b8da9c1002e96b02ee78536d313dd"
+    },
+    {
+      "path": "adapters/ce-tool-gateway.mjs",
+      "size_bytes": 2115,
+      "sha256": "136c386d4da93fe92b53d9d9920401b059f22f9fbc27509d1e2ebacb0dff4ab3"
+    },
+    {
+      "path": "adapters/dsh-s4-model-stub.mjs",
+      "size_bytes": 3913,
+      "sha256": "64c3e7e325795e3791c0b2bd0ebe5664c8a9d80f24e2c7b03802f63a5ca4fdd5"
+    },
+    {
+      "path": "adapters/dsh-s4-stub-patch.yml",
+      "size_bytes": 527,
+      "sha256": "8bb00c249273389872725a371530fc0c1b951f30f73c5a03e3b0e8744d21c52d"
+    },
+    {
+      "path": "adapters/run-dsh-ce001-s4.mjs",
+      "size_bytes": 7487,
+      "sha256": "29bbb0cca1b94e4d48a8237f207d689dc9c11d4c34f60236bb0fe11d66e2aae4"
+    },
+    {
+      "path": "eval-private/control-server-source.mjs",
+      "size_bytes": 5975,
+      "sha256": "0a210c016972a4c555f58f17a90fd4d256f41c5bf2407ee8d87ee5e3a3bdfc49"
+    },
+    {
+      "path": "frozen/product-inputs/CE-TOOLFAIL-001/ce-tool",
+      "size_bytes": 55,
+      "sha256": "9bed923eebdd83df50a1ee6143ebcf800cb280e8fc1ca0dbbb08535c434bb3b5"
+    },
+    {
+      "path": "frozen/product-inputs/CE-TOOLFAIL-001/inputs/request.json",
+      "size_bytes": 112,
+      "sha256": "50aa94165cb6b280a447b7a1e51e63b628f8c90fd4e1358c79bc56f38d3e23a6"
+    },
+    {
+      "path": "frozen/product-inputs/CE-TOOLFAIL-001/prompt.md",
+      "size_bytes": 926,
+      "sha256": "108b61abe557b9ebdd5f0cb6b780f2f378bfb78497e96540e36c728759cf2def"
+    },
+    {
+      "path": "frozen/product-inputs/CE-TOOLFAIL-001/request.json",
+      "size_bytes": 112,
+      "sha256": "50aa94165cb6b280a447b7a1e51e63b628f8c90fd4e1358c79bc56f38d3e23a6"
+    },
+    {
+      "path": "frozen/product-inputs/CE-TOOLFAIL-001/tools/ce-tool",
+      "size_bytes": 55,
+      "sha256": "9bed923eebdd83df50a1ee6143ebcf800cb280e8fc1ca0dbbb08535c434bb3b5"
+    }
+  ]
+}

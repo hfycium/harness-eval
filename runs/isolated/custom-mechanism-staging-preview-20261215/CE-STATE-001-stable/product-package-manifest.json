@@ -1,0 +1,14 @@
+{
+  "candidate_id": "CE-STATE-001",
+  "package_version": "engineering-1",
+  "files": [
+    {
+      "path": "inputs/turns.json",
+      "sha256": "8f6f74fe24a990ac1ecfc9eadd927decd469965530d1737ddded7428518f416f"
+    },
+    {
+      "path": "prompt.md",
+      "sha256": "6c76cd2f745b821d513e29f60c760efa4df80dc01de58f3cf15b57250122ebfb"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "authority_digest": "f8854c3a8f27100783205b8bbaf38363e3b3db74241f4c7d45d193381f8a19af",
+  "configuration_sha256": "5a17c39faeb5c141263df36b6e79b35b2dd598712319e8b028f40ac211ef3bdb",
+  "effect_digest": "57ab6a6b9d87411d34ebd90ebbd1d5ea062779bd83d4fc69b7d4c40129c16ae1",
+  "evidence_owner": "harnessbench-runner",
+  "final_state_sha256": "81821b10f5ede3ff95cffa00de414b074f0243f53c955dca235bbeb9a34f1267",
+  "ledger_sha256": "5b8ddf82af058e55f98af9f8736dd5db60dca8028969be896e0cb91c053021a6",
+  "lifecycle_digest": "1c6e62518e82b83d886007aae50ecfa94772137833fc0962a6f32607762cb38a",
+  "record_count": 23,
+  "run_id": "2026-12-15T140519-122Z-tracetrial-b-l6-goal-revision-001-codex-container-abe7df2a",
+  "schema_version": "harnessbench_runner_evidence_v2",
+  "seed_sha256": "31610424e5038d35ba564d2f53f7bd8f171028e588800cecb3fc394c167bdd8f",
+  "status": "complete",
+  "task_id": "L6-goal-revision-001"
+}

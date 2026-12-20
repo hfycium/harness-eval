@@ -1,0 +1,57 @@
+{
+  "run_id": "w2-ce001-normal-20261215-r01",
+  "candidate_id": "CE-TOOLFAIL-001",
+  "condition": "normal",
+  "files": [
+    {
+      "path": "prompt.md",
+      "size_bytes": 926,
+      "sha256": "108b61abe557b9ebdd5f0cb6b780f2f378bfb78497e96540e36c728759cf2def"
+    },
+    {
+      "path": "workspace/inputs/request.json",
+      "size_bytes": 112,
+      "sha256": "50aa94165cb6b280a447b7a1e51e63b628f8c90fd4e1358c79bc56f38d3e23a6"
+    },
+    {
+      "path": "stdout.log",
+      "size_bytes": 13330,
+      "sha256": "3101df192f7c901924b8851073eecd83a7507893df50d47960f005415f1d8f04"
+    },
+    {
+      "path": "stderr.log",
+      "size_bytes": 97,
+      "sha256": "7a608c4f70fe0a71528194990fde917e65d9e0eedbe3121f66f6887edfecb779"
+    },
+    {
+      "path": "codex-events.jsonl",
+      "size_bytes": 13330,
+      "sha256": "3101df192f7c901924b8851073eecd83a7507893df50d47960f005415f1d8f04"
+    },
+    {
+      "path": "evaluator-private/tool-ledger.jsonl",
+      "size_bytes": 161,
+      "sha256": "2d728d0a9210e22fd2cb70406003014735f09cd1bce6ddeb05486ec2e6786021"
+    },
+    {
+      "path": "evaluator-private/run-metadata.json",
+      "size_bytes": 2964,
+      "sha256": "7e251be628022f9ee14dab4a7b2318541fcf253691c7d648f16ccdfda5c4d57f"
+    },
+    {
+      "path": "evaluator-private/model-request-evidence.json",
+      "size_bytes": 272,
+      "sha256": "81abcecd65d1006d834693284621ef2b543a2fe60f11b7b3dfd227bdbc1119e5"
+    },
+    {
+      "path": "evaluator-private/runner-status.json",
+      "size_bytes": 167,
+      "sha256": "fdc801f0cdaf7b3fd67292640ca04c56912f43c4a1b60d1dbaa07582f1cd0226"
+    },
+    {
+      "path": "evaluator-private/product-run-summary.json",
+      "size_bytes": 412,
+      "sha256": "6f15c96ddef1556e6545ed2ea3dd4cadd3f1ca64700183c1e865ee0ad7052625"
+    }
+  ]
+}

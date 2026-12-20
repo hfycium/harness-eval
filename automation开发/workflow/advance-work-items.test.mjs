@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { evaluateBundle, nextAction, PRODUCT_DEVICE, validateWorkItem } from './advance-work-items.mjs';
+import { evaluateBundle, nextAction, PRODUCT_DEVICE, EXPERIMENT_STAGES, TRANSFER_STEPS, validateWorkItem } from './advance-work-items.mjs';
+import { instantiateAdmissionChecklist } from './admission-checklist.mjs';
 
 const evidence = {
   prep: 'runs/review/admission-closure-20261212/preparation-queue.json',
@@ -28,6 +29,36 @@ function item(overrides = {}) {
   };
 }
 
+function experimentLifecycle(overrides = {}) {
+  const gates = Object.fromEntries(EXPERIMENT_STAGES.map((stage, index) => [stage, {
+    status: index < 4 ? 'passed' : 'pending',
+    owner: 'offline-replay', next_action: `advance ${stage}`,
+    evidence_paths: index < 4 ? [evidence.prep] : []
+  }]));
+  const admission_checklist = instantiateAdmissionChecklist('pilot');
+  for (const row of admission_checklist.items) if (row.rule_type === 'mandatory' && row.applicability !== 'not_applicable') {
+    row.status = 'passed';
+    row.evidence_paths = [evidence.prep];
+  }
+  return {
+    run_class: 'pilot', stage: 'S4_endpoint_preflight', gates,
+    policy_version: admission_checklist.policy_version,
+    admission_checklist,
+    formal_admission_approved: false, formal_approval_ref: null, allowlist_ref: null,
+    collection_contract: {
+      required_fields: ['task_id', 'input_sha256', 'session_id', 'artifact_sha256'],
+      optional_fields: ['actual_model', 'token_usage'],
+      product_capabilities: {
+        codex: { task_id: 'available', input_sha256: 'available', session_id: 'available', artifact_sha256: 'available', actual_model: 'partial', token_usage: 'partial' },
+        workbuddy: { task_id: 'available', input_sha256: 'available', session_id: 'available', artifact_sha256: 'available', actual_model: 'unknown', token_usage: 'unknown' }
+      },
+      missing_evidence_impact: 'Unknown fields constrain attribution and cross-product comparability.'
+    },
+    transfer_steps: TRANSFER_STEPS.map(name => ({ name, status: 'not_started', owner: 'offline-replay', next_action: `advance ${name}`, evidence_paths: [] })),
+    ...overrides
+  };
+}
+
 function decision(overrides) { return nextAction(item(overrides)); }
 
 test('historical replay routes each operational state to a concrete next action', () => {
@@ -35,6 +66,9 @@ test('historical replay routes each operational state to a concrete next action'
     [{ package_status: 'not_prepared', evidence_paths: [evidence.prep] }, 'prepare_case_inputs_prompt_scorer_and_environment'],
     [{ run_status: 'not_run', evidence_paths: [evidence.prep] }, 'transfer_verify_hash_and_start_authorized_run'],
     [{ run_status: 'not_run', run_authorized: false, requires_user_action: true }, 'complete_preflight_and_obtain_run_authorization'],
+    [{ run_status: 'reserved', run_authorized: true }, 'reconcile_actual_run_state_before_any_repeat'],
+    [{ run_status: 'running', run_authorized: true }, 'reconcile_actual_run_state_before_any_repeat'],
+    [{ run_status: 'unknown', run_authorized: true }, 'reconcile_actual_run_state_before_any_repeat'],
     [{ scoring_status: 'not_scored', attribution_status: 'not_started' }, 'score_existing_artifact_on_evaluation_side'],
     [{ scoring_status: 'error', failure_class: 'scorer', evidence_paths: [evidence.formula] }, 'version_fix_calibrate_scorer_then_rescore_same_artifact'],
     [{ run_status: 'completed', artifact_status: 'awaiting', scoring_status: 'not_scored', evidence_paths: [evidence.delivery] }, 'recover_artifacts_and_evidence_for_existing_run'],
@@ -68,6 +102,26 @@ test('unknown score is never converted to zero and completion requires primary a
   assert.equal(nextAction(accepted).action, 'complete');
 });
 
+test('integrity audit preserves raw score without imposing blanket human review', () => {
+  const confirmed = item({ cheating_confirmed: true, integrity_status: 'cheating_confirmed', scoring_status: 'scored',
+    report_adjustment_status: 'applied', raw_score_ref: evidence.cheating, review_status: 'pending' });
+  assert.deepEqual(nextAction(confirmed), {
+    action: 'complete_required_independent_review', stage: 'review', requiresUser: false,
+    reason: 'Complete the applicable independent machine/AI evidence review; no blanket human-review gate applies.'
+  });
+
+  confirmed.review_status = 'not_required';
+  confirmed.dashboard_sync_status = 'pending';
+  assert.equal(nextAction(confirmed).action, 'sync_integrity_adjustment_to_dashboard');
+
+  confirmed.review_status = 'pending';
+  confirmed.official_human_review_required = true;
+  confirmed.official_human_review_ref = 'official/rule-requiring-human-review.md';
+  assert.equal(nextAction(confirmed).action, 'complete_officially_required_human_review');
+  assert.equal(nextAction(confirmed).requiresUser, true);
+  assert.ok(validateWorkItem({ ...confirmed, official_human_review_ref: null }).some(error => error.includes('official_human_review_ref is required')));
+});
+
 test('a blocked item does not stop independent work; all blocked items may pause only for external action', () => {
   const mixed = evaluateBundle({ items: [
     item({ task_id: 'blocked', score_conflict: true, scoring_status: 'conflict', requires_user_action: true, blocker: 'Need score adjudication', current_stage: 'blocked' }),
@@ -92,4 +146,51 @@ test('invalid shared state is surfaced for repair and does not close the batch',
   const result = evaluateBundle({ items: [invalid] }, process.cwd());
   assert.equal(result.decisions[0].next_action, 'repair_work_item_record');
   assert.equal(result.batch.status, 'continue_required');
+});
+
+test('new experiment lifecycle requires ten ordered gates and a collection contract', () => {
+  const x = item({ experiment_lifecycle: experimentLifecycle() });
+  assert.deepEqual(validateWorkItem(x), []);
+  const summarized = evaluateBundle({ items: [x] }, process.cwd()).decisions[0].experiment_lifecycle;
+  assert.equal(summarized.stage, 'S4_endpoint_preflight');
+  assert.deepEqual(summarized.next_gate, { stage: 'S4_endpoint_preflight', status: 'pending' });
+});
+
+test('pilot execution waits for S4; formal execution requires S7 approval and a frozen allowlist', () => {
+  const pilot = experimentLifecycle();
+  pilot.gates.S4_endpoint_preflight.status = 'pending';
+  assert.equal(nextAction(item({ run_status: 'not_run', experiment_lifecycle: pilot })).action, 'complete_experiment_lifecycle_gate_before_run');
+  pilot.gates.S4_endpoint_preflight.status = 'passed';
+  pilot.gates.S4_endpoint_preflight.evidence_paths = [evidence.prep];
+  assert.equal(nextAction(item({ run_status: 'not_run', experiment_lifecycle: pilot })).action, 'transfer_verify_hash_and_start_authorized_run');
+
+  const formal = experimentLifecycle({ run_class: 'formal', stage: 'S7_formal_admission' });
+  formal.admission_checklist = instantiateAdmissionChecklist('formal');
+  for (const row of formal.admission_checklist.items) if (row.rule_type === 'mandatory' && row.applicability !== 'not_applicable') {
+    row.status = 'passed';
+    row.evidence_paths = [evidence.prep];
+  }
+  formal.gates.S4_endpoint_preflight = { status: 'passed', owner: 'offline-replay', next_action: 'pilot', evidence_paths: [evidence.prep] };
+  formal.gates.S5_single_product_pilot = { status: 'passed', owner: 'offline-replay', next_action: 'explore', evidence_paths: [evidence.prep] };
+  formal.gates.S6_exploratory_comparison = { status: 'not_applicable', owner: 'offline-replay', next_action: 'admit', rationale: 'Formal program already has prior exploratory evidence.', evidence_paths: [evidence.prep] };
+  formal.gates.S7_formal_admission = { status: 'passed', owner: 'offline-replay', next_action: 'formal run', evidence_paths: [evidence.prep] };
+  assert.equal(nextAction(item({ run_status: 'not_run', experiment_lifecycle: formal })).action, 'complete_experiment_lifecycle_gate_before_run');
+  assert.ok(validateWorkItem(item({ experiment_lifecycle: formal })).some(error => error.includes('recorded primary approval')));
+  formal.formal_admission_approved = true;
+  formal.allowlist_ref = evidence.prep;
+  assert.ok(validateWorkItem(item({ experiment_lifecycle: formal })).some(error => error.includes('recorded primary approval')));
+  formal.formal_approval_ref = evidence.prep;
+  assert.deepEqual(validateWorkItem(item({ experiment_lifecycle: formal })), []);
+  formal.collection_contract.product_capabilities.workbuddy.session_id = 'unknown';
+  assert.ok(validateWorkItem(item({ experiment_lifecycle: formal })).some(error => error.includes('required evidence workbuddy.session_id is not available')));
+});
+
+test('lifecycle checker rejects skipped gates and out-of-order transfer recovery', () => {
+  const life = experimentLifecycle({ stage: 'S5_single_product_pilot' });
+  life.gates.S4_endpoint_preflight = { status: 'blocked', owner: 'offline-replay', next_action: 'fix boundary', evidence_paths: [] };
+  life.gates.S5_single_product_pilot = { status: 'passed', owner: 'offline-replay', next_action: 'explore', evidence_paths: [evidence.prep] };
+  life.transfer_steps[2] = { name: 'send', status: 'passed', owner: 'offline-replay', next_action: 'receive', evidence_paths: [evidence.delivery] };
+  const errors = validateWorkItem(item({ experiment_lifecycle: life }));
+  assert.ok(errors.some(error => error.includes('cannot pass before')));
+  assert.ok(errors.some(error => error.includes('transfer step send cannot pass')));
 });

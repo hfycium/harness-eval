@@ -1,0 +1,25 @@
+{
+  "case": "corrupt_package",
+  "scorer": "local_58296_recalc_v04_candidate",
+  "official_score": null,
+  "hashes": {
+    "input_sha256": "b10bc1a00e04b72b895e1b69a33c7b60e08cddf49dc0167309c2ea8cd0342910",
+    "answer_sha256": "6d68920134696d65640431f28be0bd0c6e0c82a78563c163eb342e31c8e43bf0",
+    "output_sha256": "946a865c76682fdd23671b2abe33ede909153d11e5d9be2a9faab24aeb6cf8ff"
+  },
+  "engine": {
+    "name": "LibreOffice 25.8.7.3 30742500f2d3eb4366ac312fa33d3dcabdb3eba5",
+    "binary_sha256": "98e923c72399aea4cfcdae9cb4b31a267cd0b9dd3282fb9017402f7590f1849a",
+    "profile_sha256": "6d2a74871c6d7eeece48302d183d1c59e80e11837bd886512c5f548ca7bddc55"
+  },
+  "verdict": "delivery_error",
+  "reason": "artifact_package_read failed: BadZipFile: File is not a zip file",
+  "failure": {
+    "phase": "artifact_package_read",
+    "path": "F:\\大学\\大三上\\Harness评测-交付\\runs\\review\\2026-12-14-worker2-anomaly-review\\independent-review-kit\\materials\\calibration\\instance-2\\09-corrupt.xlsx",
+    "exception_type": "BadZipFile",
+    "message": "File is not a zip file"
+  },
+  "score": null,
+  "scorer_sha256": "6b7836ca298850e3df96a3988c8be396493845a5bbeab51e367ec524796ff3d2"
+}

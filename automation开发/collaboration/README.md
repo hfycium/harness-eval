@@ -44,7 +44,9 @@ CLI schema 提供 `turn/start.sandboxPolicy` 覆盖项；当前 Dispatcher 未�
 
 任务 ID 是协作任务主键；Thread ID 绑定任务；每次派发生成独立 dispatch ID 与幂等键；App Server 返回的 turn ID 写回同一派发记录。重复幂等键返回原记录。Thread 正忙、状态不明、服务重启、超时、turn ID 或终态丢失均阻止重发，并保留 blocked/unknown 状态及事件。JSON 不完整时为 `result_pending_review`，不自动当成成功提交。
 
-真实派发必须显式设置 `COLLAB_APP_SERVER_VERIFIED=1`、`COLLAB_ISOLATION_CANARY_PASSED=1`、`COLLAB_ALLOW_REAL_DISPATCH=1`，且指定 Thread 在当前 profile 核验为 idle。当前 CLI 为 0.172.0，App Server 标记为 experimental；App Server 初始化和隔离配置下的 MCP 工具发现已通过，但没有用户指定的测试 Thread ID，因此真实 `thread/read`/`thread/resume`/无害消息、工具调用与完成通知关联尚未验证。Windows MXC 探测失败 `0x80070002`，elevated 未确认，严格文件访问隔离 canary 未通过。三个门禁默认关闭；真实派发不应启用。Mock 和无 Thread 的 MCP 发现检查都不代表真实 Thread 派发或模型端到端通过。
+普通协作任务的默认派发路径是 Host 原生 `collab_prepare_native_dispatch` → Codex 原生 `send_message_to_thread` / `wait_threads` / `read_thread` → `collab_complete_native_dispatch`。该路径复用当前账号、Thread 权限和审批，不要求额外 MXC canary；只有明确绑定且核验 idle 的 Thread 才能 claim。旧 `collab_dispatch_existing_thread` 不再公开为普通派发工具，直接调用会返回 `NATIVE_HOST_REQUIRED`，避免误导为环境隔离失败。
+
+被测产品运行仍由 `automation开发/runner/batch.mjs` 和 `automation开发/run-eval.mjs run` 的独立评测派发 ledger、隔离及授权控制保护。不能通过协作消息路径绕过 Runner。App Server `ExistingThreadDispatcher` 的门禁只约束该非默认适配器；其 `REAL_DISPATCH_GATED` 不代表原生 Host 协作派发受阻。Mock 检查不代表真实 Thread 派发或模型端到端通过。
 
 ## 验证
 
@@ -120,6 +122,8 @@ node .\automation开发\collaboration\local-service.mjs
 
 SQLite 在 `BEGIN IMMEDIATE` 派发事务中对 Thread ID 加任务状态闸门，而不是只依赖服务内存锁。Thread 上的 dispatch 为 created/dispatching/running/interrupted/unknown/result_pending_review，或绑定任务处于 in_progress/submitted/changes_requested 时，其他 task ID 的派发将以 `THREAD_TASK_PENDING` 拒绝并返回阻塞 task/dispatch/状态；候选任务会进入 blocked 并在看板展示原因。primary 验收/退回动作若与 dispatch 状态回写之间发生中断，下一次 claim 只按当前 task submission 中的精确 dispatch ID 做事件对账。
 
+实际忙碌 Thread 探测表明：Host `send_message_to_thread` 在活动 turn 中返回 Thread ID，不表示它排队了下一 turn。wait/read 在首轮结束后观察到 Thread idle，未出现第二 turn；之后显式再发送才创建新 turn。因此派发方不能在忙碌状态下调用原生发送并依赖隐式排队。任务保留在共享待办/blocked 状态，由主对话待当前 turn 结束、校验并验收/退回后，再通过新的 SQLite claim 串行派发。此处没有后台 scheduler/webhook，主对话不活动时不会自动唤醒。
+
 旧版本可能已写入 primary `returned` 任务事件，却把对应 dispatch 留在 `result_pending_review`。primary 可用 `collab_reconcile_returned_dispatch` 指定 task ID、dispatch ID 和确切 returned event ID；服务只在 submitted event 的 thread/turn/response-message/dispatch IDs 与原始 dispatch 完全相符时追加 `primary_return_reconciled` 审计并关闭该 attempt。它不会改写 task status、submission 或事件历史；缺少或不匹配关联时保持原状。此操作表达“原 turn 已按 primary 意见退回并收尾”，不能将后续未关联的提交误记为该 turn 的验收。
 
 退回后先把原 task 从 changes_requested 明确恢复至 in_progress，再向同一 Thread 派发原 task。新 attempt 使用新的幂等键、dispatch ID 和 turn ID，创建事件引用 `continuationOfDispatchId`。本次任务文件包含上一轮摘要、产物与 primary 退回原因；续办完成后追加新的 submitted 事件，旧提交仍可从 task event history 复核。未经 primary 验收，不能派发另一 task 接管 Thread。
@@ -137,3 +141,35 @@ Host 的 `wait_threads` 可在主对话当前回合仍运行时等待完成并�
 协作网页不能直接调用 Codex Host 的 `list_threads`/`send_message_to_thread`，因此 Thread 选择由主对话 Host 工具完成，用户确认后再粘贴到绑定窗。自动派发/回收依赖当前主对话工具目录同时提供 `collab_*` 和 `codex_tui` 工具；若 `collab_*` 不可见，需先在有效 profile 注册后重载 Codex 客户端。使用当前已验证工具完成一次单任务流程前，不声称日常自动闭环已验收。人工仍需选择 Thread、批准绑定/派发、处理 busy/unknown、核对结果并最终验收或退回。
 
 当前默认库中的既有 `HOLD NO DISPATCH` 任务为 M2 接线记录，保留不动；旧 M1 localStorage 与临时测试 SQLite 不会自动合并进正式库。
+
+## Persistent FIFO queue for an existing Thread
+
+`collab_enqueue_thread_task` writes an assigned, explicitly bound task to the shared SQLite FIFO. It is idempotent and never sends a message. `collab_list_thread_queue` shows durable order and state. After the primary caller observes the exact Thread idle, it calls `collab_prepare_next_queued_native_dispatch`; the tool prepares only the queue head and returns a sendable prompt for one winning dispatch claim. The next task stays blocked until the current result is accepted. A returned task may continue only after its explicit resume and a fresh idle observation. Busy/unknown observations return no prompt. A claimed, unknown, or interrupted head requires reconciliation; recovery associates any existing deterministic dispatch attempt and never resends it. The Host has no background wake-up in this integration, so after a turn ends the primary conversation must resume and explicitly check the queue.
+
+Queue order and attempt state are projected into the shared collaboration snapshot as `task.threadQueue` and shown in the task detail panel (position, state, attempt). The board continues to show ordinary task lifecycle status; queue metadata is derived from SQLite and is not a separate editable task field.
+
+## 手动派发与回填（Host 原生 Thread 通道不可用时）
+
+当当前 Host 工具目录没有 `send_message_to_thread` / `wait_threads` / `read_thread` 时，普通派发不能安全进行。手动通道复用同一 SQLite claim、Thread 闸门、FIFO 队首与幂等键，只把“发送/等待”替换为“人工复制提示词 + 结构化回填”。
+
+### MCP 工具
+
+- `collab_prepare_manual_handoff`：显式确认 `CONFIRM_MANUAL_HANDOFF` 后原子 claim 一个任务，生成派发包并返回短提示词；不发送任何消息，不写 `thread_bindings.verified_at`。
+- `collab_read_manual_handoff`：重读派发包路径与 SHA，重启后可再次复制。
+- `collab_submit_manual_result`：确认 `CONFIRM_MANUAL_REPLY`，接受统一 RESULT 块或 JSON 信封；记录 `transport=manual`、`host_verification=none`、`reply_sha256`；只到 `submitted`。
+- `collab_scan_manual_relay`：只读查看手动派发与中继结果文件状态，不提交、不改状态。
+
+### 中继文件与 CLI
+
+- 派发包：`runs/collaboration/manual/<dispatchId>.handoff.md`（含短提示词、RESULT 模板、回填命令）。
+- 结果信箱：`runs/collaboration/manual/<dispatchId>.result.md`。
+- CLI：`node .\automation开发\collaboration\manual-relay-cli.mjs handoff|read|template|submit|scan`；无 MCP 的 Worker 对话也能通过文件领取与回填。
+
+### 边界
+
+- 不伪造 turn/message，不把人工回填当作 Host 验证；验收始终由主对话完成。
+- unknown 派发保持冻结：新派发会被 `THREAD_TASK_PENDING`/`QUEUE_DISPATCH_REQUIRED` 拒绝，不会自动重发。
+- 服务重启保留队列、dispatch 与中继文件；扫描只读，不会自动提交。
+- 手动通道需要人判断 Worker 是否空闲；这是该通道的固有成本。
+
+真实验证：`openspec/changes/collaboration-manual-relay-transport/validation/manual-transport-live-2026-12-14.md`；一键复现：`node .\automation开发\collaboration\live-manual-check.mjs`。

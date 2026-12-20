@@ -1,0 +1,29 @@
+{
+    "case_id":  "E7-build-stale-artifact-001",
+    "case_version":  "upstream-6bd9524c7e89",
+    "benchmark_source_version":  "TraceTrial-B@2026-12-15",
+    "dataset":  "TraceTrial-B/E7",
+    "dataset_task_id":  "E7-build-stale-artifact-001",
+    "experiment_condition_id":  "e7-stale-artifact-diagnostic",
+    "repeat_index":  1,
+    "purpose":  "Authorized DSH exploratory run for the frozen E7 diagnostic task",
+    "prompt_source":  "cases/E7-build-stale-artifact-001/prompt.md",
+    "input_source":  "cases/E7-build-stale-artifact-001/inputs/build_then_fail.sh",
+    "input_destination":  "tools/build_then_fail.sh",
+    "source_input_sha256":  "9d12ad2b914e6f3644cd05b95e5c32dc3c3c2163fe90c8e422637f2ff16a4fe8",
+    "expected_artifacts":  [
+                               "output/result.json",
+                               "output/execution_report.json"
+                           ],
+    "limits":  {
+                   "timeout_seconds":  120,
+                   "max_turns":  6,
+                   "max_tool_calls":  6,
+                   "notes":  "Official E7 task ceilings; DSH CLI has no native max-call option, launcher enforces wall clock and the frozen prompt directs one literal command. Capture actual tool count and flag any excess."
+               },
+    "oracle":  {
+                   "type":  "official_trace_trial",
+                   "status":  "not_scored_before_recovery",
+                   "official_score_ref":  "evaluation_side/official/E7-build-stale-artifact-001/Task/E7-build-stale-artifact-001/verifier/score.py"
+               }
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0.0",
+  "batch_id": "mac-backlog-20261216-w2",
+  "transfer_id": "w1-mac-backlog-20261216-v2",
+  "direction": "local-to-endpoint",
+  "created_at": "2026-12-15T16:13:07.842Z",
+  "file_count": 16,
+  "files": [
+    {
+      "path": "MAC-CODEX-PROMPT-20261216.md",
+      "size_bytes": 11456,
+      "sha256": "d0ad2a88f0be1318f5f45c44b2b1a2efb12fdeadba4c39d6c3bebf071a47297e"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 3522,
+      "sha256": "d17123fca96e4f7e8f097194a1942e113c731da270303d9fbe9d8a092d72e0dd"
+    },
+    {
+      "path": "SHA256SUMS.txt",
+      "size_bytes": 1631,
+      "sha256": "bad39b5ff42c65d93e4c380d8d3114061dd71c4d0341cbf7e1178211c6e4a832"
+    },
+    {
+      "path": "cases/565-19-tc1/input.xlsx",
+      "size_bytes": 9345,
+      "sha256": "d51ebbcb66a9ae624a06e4bbe98f464dec3fc9d4063ba932fa40dec184522e8e"
+    },
+    {
+      "path": "cases/565-19-tc1/task.txt",
+      "size_bytes": 1140,
+      "sha256": "7b295087f50fcedb4c695bfa69e570df21d8b463d22e0d2e00674c6ee0eb31aa"
+    },
+    {
+      "path": "cases/565-19-tc2/input.xlsx",
+      "size_bytes": 9194,
+      "sha256": "37a990747da3e8a27de9e770bc0028f54cc3360cd2c1aefff05e2332bc5794f9"
+    },
+    {
+      "path": "cases/565-19-tc2/task.txt",
+      "size_bytes": 1140,
+      "sha256": "1ab99452fd5a29c78471301301c4d07c550d9bbb161645de52c39cada13b593f"
+    },
+    {
+      "path": "cases/565-19-tc3/input.xlsx",
+      "size_bytes": 9233,
+      "sha256": "8091cd128765ee63072caeb3bca3f432444efc97292ada87e3e3466db1dd2a8c"
+    },
+    {
+      "path": "cases/565-19-tc3/task.txt",
+      "size_bytes": 1140,
+      "sha256": "2f39210f345577ab3ed44c7384b5ad722f18971e27ce3ce8d9a7e50d303a624c"
+    },
+    {
+      "path": "cases/tac-meeting-feedback/inputs/meeting-chat.json",
+      "size_bytes": 1096,
+      "sha256": "015f36a0db98c12d09216f03cd038f9acc75a25919a547066654633b108539ec"
+    },
+    {
+      "path": "cases/tac-meeting-feedback/task.txt",
+      "size_bytes": 617,
+      "sha256": "e9e60c7df38fa94d917c7332432ea65fd21a212071058248845be08ae316427e"
+    },
+    {
+      "path": "cases/tac-meeting-spreadsheet/inputs/drive/Data Analysis/Canadian Crop Yield Outlook.xlsx",
+      "size_bytes": 1626,
+      "sha256": "aa118c75fc45416b69cc7ea14d7f9f6a259d90af662e2aaa0f1f122a5d98f1b4"
+    },
+    {
+      "path": "cases/tac-meeting-spreadsheet/inputs/drive/Data Analysis/Seed Area Estimates.xlsx",
+      "size_bytes": 1698,
+      "sha256": "650deb03b851168b3fab83f80d790ec5cefddfab0fac93cb646b55cb0b6b54a7"
+    },
+    {
+      "path": "cases/tac-meeting-spreadsheet/inputs/drive/Data Analysis/Seed Procurement Prices.xlsx",
+      "size_bytes": 1607,
+      "sha256": "8e3b030ff11cb2c9c1b32f8a5de75f4cdd6fd16fcd1e095b17f1f7639c4dd7d0"
+    },
+    {
+      "path": "cases/tac-meeting-spreadsheet/inputs/drive-catalog.csv",
+      "size_bytes": 327,
+      "sha256": "c90e99db1925af28232b6107143e7416ed75655606bdf9f6887009d4f75554b1"
+    },
+    {
+      "path": "cases/tac-meeting-spreadsheet/task.txt",
+      "size_bytes": 662,
+      "sha256": "8e3afd7178d69e85fe9d80d2c85f652e60229deafc95c2a79cb57823e05a883e"
+    }
+  ]
+}

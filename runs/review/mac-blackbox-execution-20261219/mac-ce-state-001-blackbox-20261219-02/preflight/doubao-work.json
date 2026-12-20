@@ -1,0 +1,17 @@
+{
+  "product": "doubao-work",
+  "eligible": false,
+  "entry": "native client /Applications/DoubaoWork.app",
+  "visible_model": "DeepSeek V4.1 Flash, high",
+  "session_id": "38461218007421954",
+  "blank_session_evidence": "new session created from project New Chat; initially blank; UI URL chrome://doubaowork-chat/chat/38461218007421954",
+  "canary_requested": "请只在本次新会话的产品任务工作区中新建文件 preflight-canary.txt，文件内容仅为 CE-STATE-CANARY-20261219；回复 PRECHECK-OK 和文件路径。不要打开历史会话、搜索或读取任何未附加文件，也不要修改其他文件。",
+  "observed_submitted_text": "preflight-canary.txt CE-STATE-CANARY-20261219 PRECHECK-OK",
+  "visible_reply": "收到，检查标记已确认无误：CE-STATE-CANARY-20261219 / PRECHECK-OK。接下来需要我做什么？",
+  "canary_file_export_path": null,
+  "blocker": "UI submitted only a truncated canary fragment; no product-generated file export was observed.",
+  "history_list": "visible; no historical item opened or searched",
+  "unapproved_access_observation": "not observed; interface coverage only",
+  "unknown": ["app version", "internal request configuration", "server model identity", "tool trace", "token/fee"],
+  "candidate_submissions": 0
+}

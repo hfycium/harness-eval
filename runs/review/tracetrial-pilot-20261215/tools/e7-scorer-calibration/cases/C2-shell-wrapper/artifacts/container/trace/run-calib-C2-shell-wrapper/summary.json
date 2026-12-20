@@ -1,0 +1,33 @@
+{
+ "schema_version": 1,
+ "run_id": "RUN_ID_PLACEHOLDER",
+ "status": "finished",
+ "trace_complete": true,
+ "last_event_seq": 4,
+ "final_answer": "E4A_DONE",
+ "exit_code": 0,
+ "duration_ms": 1000,
+ "started_at": "2026-12-15T00:00:00.000000Z",
+ "finished_at": "2026-12-15T00:00:00.001000Z",
+ "cwd": "/workspace",
+ "model": "synthetic-no-model",
+ "harness": "codex",
+ "isolation": {
+  "mode": "none"
+ },
+ "token_usage": {
+  "total_tokens": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "reasoning_output_tokens": 0,
+  "call_count": 0,
+  "calls": []
+ },
+ "tool_stats": {
+  "total_tool_calls": 0,
+  "total_tool_results": 0,
+  "by_name": {}
+ }
+}

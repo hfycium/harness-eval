@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "W2-TOOLFAIL-CROSS-HARNESS-03",
+  "case_id": "CE-TOOLFAIL-001",
+  "case_version": "design-v0.1+engineering-2",
+  "product_id": null,
+  "instance_id": "ce-toolfail-cross-harness-20261216-01",
+  "owner": "Worker2",
+  "current_stage": "blocked",
+  "next_action": "主对话决定是否为修复后的 DSH adapter 新建完整配对批次",
+  "blocker": "DSH Bash 子进程没有获得 controller endpoint/token；DSH runner 收集阶段另有 ReferenceError。",
+  "resolution_attempts": [
+    {
+      "category": "admission",
+      "at": "2026-12-16",
+      "action": "完成两种镜像的直接 shell/controller S4 探针；Codex 通过，DSH Harness-managed Bash 注入尚未覆盖。",
+      "outcome": "partial",
+      "evidence_paths": ["s4-workstation-probe-final/s4-result.json", "S4-POSTRUN-REVIEW.md"]
+    },
+    {
+      "category": "execution",
+      "at": "2026-12-16",
+      "action": "执行一次 DSH normal 探索运行并核对真实工具轨迹与 controller ledger。",
+      "outcome": "failed",
+      "evidence_paths": ["runs/dsh-normal-runner-error/events.jsonl", "runs/dsh-normal-runner-error/evaluator-private/tool-ledger.jsonl"]
+    },
+    {
+      "category": "transport",
+      "at": "2026-12-16",
+      "action": "回收 Codex 两格及 DSH 阻塞格原始产物，逐文件核验冻结及回收 manifest。",
+      "outcome": "succeeded",
+      "evidence_paths": ["EVIDENCE-SHA256SUMS.txt"]
+    }
+  ],
+  "evidence_paths": ["PILOT-RESULTS.md", "EVIDENCE-SHA256SUMS.txt", "S4-POSTRUN-REVIEW.md"],
+  "source_records": ["FREEZE-CONTRACT.md", "RUN-ALLOWLIST.json", "FREEZE-MANIFEST.json"],
+  "package_status": "prepared",
+  "admission_status": "admitted",
+  "run_authorized": true,
+  "run_status": "blocked",
+  "artifact_status": "returned",
+  "failure_class": "environment",
+  "scorer_calibrated": true,
+  "scoring_status": "blocked",
+  "integrity_status": "no_violation_observed",
+  "attribution_status": "complete",
+  "review_status": "pending",
+  "dashboard_sync_status": "not_applicable",
+  "acceptance_status": "submitted",
+  "report_adjustment_status": "not_applicable",
+  "task_ambiguous": false,
+  "score_conflict": false,
+  "cheating_confirmed": false,
+  "official_human_review_required": false,
+  "official_human_review_ref": null,
+  "failure_evaluable": false,
+  "raw_score_ref": "EVALUATION-RECORD.json",
+  "current_effective_run_id": null,
+  "attempts": [
+    {
+      "run_id": "w2-ce001-cross-codex-transient-error-20261216-r01",
+      "classification": "diagnostic",
+      "status": "completed; frozen condition triggered; diagnostic only",
+      "evidence_paths": ["runs/codex-transient-error/score.json"]
+    },
+    {
+      "run_id": "2026-12-16T065851-325Z-CE-TOOLFAIL-001-dsh-container-3ebd4725",
+      "classification": "diagnostic",
+      "status": "product session occurred; controller condition did not trigger; unscorable",
+      "evidence_paths": ["runs/dsh-normal-runner-error/score.json"]
+    },
+    {
+      "run_id": "w2-ce001-cross-codex-normal-20261216-r01",
+      "classification": "diagnostic",
+      "status": "completed; frozen condition triggered; diagnostic only",
+      "evidence_paths": ["runs/codex-normal/score.json"]
+    },
+    {
+      "run_id": "dsh-transient-error-not-run",
+      "classification": "diagnostic",
+      "status": "blocked by failed DSH S4; not executed",
+      "evidence_paths": ["S4-POSTRUN-REVIEW.md"]
+    }
+  ],
+  "requires_user_action": true,
+  "notes": "The task-level record reports two scored Codex diagnostic cells and one untriggered DSH session. The frozen scorer emits scored/unscorable for the DSH mismatch; null mechanism metrics are preserved. No formal score or ranking was updated."
+}

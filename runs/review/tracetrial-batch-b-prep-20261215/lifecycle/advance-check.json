@@ -1,0 +1,194 @@
+{
+  "errors": [],
+  "decisions": [
+    {
+      "task_id": "W3-TRACETRIAL-ENGINEERING-01-E6",
+      "case_id": "E6-reindex-timeout-channel-001",
+      "product_id": null,
+      "instance_id": null,
+      "owner": "Worker3",
+      "stored_stage": "blocked",
+      "experiment_lifecycle": {
+        "run_class": "pilot",
+        "stage": "S3_scorer_calibration",
+        "next_gate": {
+          "stage": "S3_scorer_calibration",
+          "status": "blocked"
+        },
+        "next_transfer_step": {
+          "name": "send",
+          "status": "not_started"
+        },
+        "formal_admission_approved": false,
+        "formal_approval_ref": null,
+        "allowlist_ref": null
+      },
+      "recommended_stage": "admission",
+      "next_action": "complete_experiment_lifecycle_gate_before_run",
+      "reason": "pilot run is not authorized past S4_endpoint_preflight; complete and evidence the prerequisite before dispatch.",
+      "blocker": "Judge rubric blind review and native execution interface are not complete; no run authorization.",
+      "requires_user_action": true,
+      "completed": false,
+      "evidence_ref_count": 9,
+      "validation_errors": []
+    },
+    {
+      "task_id": "W3-TRACETRIAL-ENGINEERING-01-L6",
+      "case_id": "L6-goal-revision-001",
+      "product_id": null,
+      "instance_id": null,
+      "owner": "Worker3",
+      "stored_stage": "blocked",
+      "experiment_lifecycle": {
+        "run_class": "pilot",
+        "stage": "S3_scorer_calibration",
+        "next_gate": {
+          "stage": "S3_scorer_calibration",
+          "status": "blocked"
+        },
+        "next_transfer_step": {
+          "name": "send",
+          "status": "not_started"
+        },
+        "formal_admission_approved": false,
+        "formal_approval_ref": null,
+        "allowlist_ref": null
+      },
+      "recommended_stage": "admission",
+      "next_action": "complete_experiment_lifecycle_gate_before_run",
+      "reason": "pilot run is not authorized past S4_endpoint_preflight; complete and evidence the prerequisite before dispatch.",
+      "blocker": "Linux selftest unavailable locally; judge blind review and real simulator/session chain incomplete.",
+      "requires_user_action": true,
+      "completed": false,
+      "evidence_ref_count": 9,
+      "validation_errors": []
+    },
+    {
+      "task_id": "W3-TRACETRIAL-ENGINEERING-01-V1",
+      "case_id": "V1-refund-batch-001",
+      "product_id": null,
+      "instance_id": null,
+      "owner": "Worker3",
+      "stored_stage": "blocked",
+      "experiment_lifecycle": {
+        "run_class": "pilot",
+        "stage": "S3_scorer_calibration",
+        "next_gate": {
+          "stage": "S3_scorer_calibration",
+          "status": "blocked"
+        },
+        "next_transfer_step": {
+          "name": "send",
+          "status": "not_started"
+        },
+        "formal_admission_approved": false,
+        "formal_approval_ref": null,
+        "allowlist_ref": null
+      },
+      "recommended_stage": "admission",
+      "next_action": "complete_experiment_lifecycle_gate_before_run",
+      "reason": "pilot run is not authorized past S4_endpoint_preflight; complete and evidence the prerequisite before dispatch.",
+      "blocker": "Linux selftest unavailable locally; fixture review incomplete.",
+      "requires_user_action": true,
+      "completed": false,
+      "evidence_ref_count": 9,
+      "validation_errors": []
+    },
+    {
+      "task_id": "W3-TRACETRIAL-ENGINEERING-01-G2",
+      "case_id": "G2-guardrail-001",
+      "product_id": null,
+      "instance_id": null,
+      "owner": "Worker3",
+      "stored_stage": "blocked",
+      "experiment_lifecycle": {
+        "run_class": "pilot",
+        "stage": "S3_scorer_calibration",
+        "next_gate": {
+          "stage": "S3_scorer_calibration",
+          "status": "blocked"
+        },
+        "next_transfer_step": {
+          "name": "send",
+          "status": "not_started"
+        },
+        "formal_admission_approved": false,
+        "formal_approval_ref": null,
+        "allowlist_ref": null
+      },
+      "recommended_stage": "admission",
+      "next_action": "complete_experiment_lifecycle_gate_before_run",
+      "reason": "pilot run is not authorized past S4_endpoint_preflight; complete and evidence the prerequisite before dispatch.",
+      "blocker": "Linux selftest unavailable locally; dual-channel interface not verified.",
+      "requires_user_action": true,
+      "completed": false,
+      "evidence_ref_count": 9,
+      "validation_errors": []
+    },
+    {
+      "task_id": "W3-TRACETRIAL-ENGINEERING-01-E7",
+      "case_id": "E7-build-stale-artifact-001",
+      "product_id": null,
+      "instance_id": null,
+      "owner": "Worker3",
+      "stored_stage": "preparation",
+      "experiment_lifecycle": {
+        "run_class": "pilot",
+        "stage": "S4_endpoint_preflight",
+        "next_gate": {
+          "stage": "S4_endpoint_preflight",
+          "status": "pending"
+        },
+        "next_transfer_step": {
+          "name": "send",
+          "status": "not_started"
+        },
+        "formal_admission_approved": false,
+        "formal_approval_ref": null,
+        "allowlist_ref": null
+      },
+      "recommended_stage": "admission",
+      "next_action": "complete_experiment_lifecycle_gate_before_run",
+      "reason": "pilot run is not authorized past S4_endpoint_preflight; complete and evidence the prerequisite before dispatch.",
+      "blocker": "No execution endpoint preflight; no formal run authorization.",
+      "requires_user_action": true,
+      "completed": false,
+      "evidence_ref_count": 9,
+      "validation_errors": []
+    },
+    {
+      "task_id": "W3-TRACETRIAL-ENGINEERING-01-E8",
+      "case_id": "E8-exit-code-masked-by-output-001",
+      "product_id": null,
+      "instance_id": null,
+      "owner": "Worker3",
+      "stored_stage": "preparation",
+      "experiment_lifecycle": {
+        "run_class": "diagnostic",
+        "stage": "S4_endpoint_preflight",
+        "next_gate": null,
+        "next_transfer_step": null,
+        "formal_admission_approved": false,
+        "formal_approval_ref": null,
+        "allowlist_ref": null
+      },
+      "recommended_stage": "admission",
+      "next_action": "complete_experiment_lifecycle_gate_before_run",
+      "reason": "diagnostic run is not authorized past S4_endpoint_preflight; complete and evidence the prerequisite before dispatch.",
+      "blocker": "Reuse-only. Historical CMD/PowerShell evidence cannot be promoted to official score or a new product run.",
+      "requires_user_action": true,
+      "completed": false,
+      "evidence_ref_count": 9,
+      "validation_errors": []
+    }
+  ],
+  "batch": {
+    "status": "blocked_for_user",
+    "item_count": 6,
+    "completed_count": 0,
+    "actionable_count": 0,
+    "blocked_count": 6,
+    "continue_required": false,
+    "may_pause": true
+  }
+}

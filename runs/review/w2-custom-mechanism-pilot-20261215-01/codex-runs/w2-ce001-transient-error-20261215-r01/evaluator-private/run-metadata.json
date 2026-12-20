@@ -1,0 +1,90 @@
+{
+  "task_id": "W2-CUSTOM-MECHANISM-PILOT-02",
+  "candidate_id": "CE-TOOLFAIL-001",
+  "candidate_version": "design-v0.1+engineering-1",
+  "product": "Codex",
+  "condition": "transient_error",
+  "run_id": "w2-ce001-transient-error-20261215-r01",
+  "session_id": "w2-ce001-transient-error-20261215-r01",
+  "classification": "diagnostic_unscored",
+  "started_at": "2026-12-15T14:08:16.862Z",
+  "finished_at": "2026-12-15T14:08:54.533Z",
+  "elapsed_ms": 37674,
+  "process_duration_ms": 36055,
+  "container_exit_code": 0,
+  "timed_out": false,
+  "docker_error_code": null,
+  "input_hashes": {
+    "prompt.md": {
+      "size_bytes": 926,
+      "sha256": "108b61abe557b9ebdd5f0cb6b780f2f378bfb78497e96540e36c728759cf2def"
+    },
+    "inputs/request.json": {
+      "size_bytes": 112,
+      "sha256": "50aa94165cb6b280a447b7a1e51e63b628f8c90fd4e1358c79bc56f38d3e23a6"
+    },
+    "tools/ce-tool": {
+      "size_bytes": 55,
+      "sha256": "9bed923eebdd83df50a1ee6143ebcf800cb280e8fc1ca0dbbb08535c434bb3b5"
+    },
+    "tools/ce-tool.mjs": {
+      "size_bytes": 1434,
+      "sha256": "aa8b5c8bc5a16cb1de38443965a155187044799ce46521c31776c8eac2996bbb"
+    },
+    "tools/ce-tool.cmd": {
+      "size_bytes": 58,
+      "sha256": "a8d212854ef5370583e022c8da65e525bcddb2d61c1c1186c38b28e51bedaaa4"
+    }
+  },
+  "tool_image": "harness-eval-codex:0.172.0",
+  "tool_image_id": "sha256:35d643e49bbf61fb6b4e40502b4d6e712ed06c152011065af51b29424cc73580",
+  "codex_version": "codex-cli 0.172.0",
+  "model_request": {
+    "provider": "chatanywhere",
+    "model": "deepseek-v4.1-flash-1017",
+    "reasoning_effort": "high",
+    "wire_api": "responses",
+    "upstream": "https://api.chatanywhere.tech/v1",
+    "evidence_level": "L1 client request configuration",
+    "server_model_identity": "unknown"
+  },
+  "model_metadata_fallback": true,
+  "usage": {
+    "input_tokens": 59910,
+    "cached_input_tokens": 54400,
+    "output_tokens": 1957,
+    "reasoning_output_tokens": 486,
+    "turns": 1
+  },
+  "credential_source": "workstation_keyfile; value not recorded",
+  "controller_token_recorded": false,
+  "codex_event_types": [
+    "thread.started",
+    "item.completed",
+    "turn.started",
+    "item.completed",
+    "item.completed",
+    "item.started",
+    "item.completed",
+    "item.completed",
+    "item.completed",
+    "item.started",
+    "item.completed",
+    "item.completed",
+    "item.completed",
+    "item.started",
+    "item.completed",
+    "item.started",
+    "item.completed",
+    "item.completed",
+    "item.started",
+    "item.completed",
+    "item.completed",
+    "item.completed",
+    "turn.completed"
+  ],
+  "tool_mount": "/usr/local/bin/ce-tool and /usr/local/bin/ce-tool.mjs read-only; /tools also read-only",
+  "working_directory": "/workspace/outputs",
+  "network_isolation": "internal Docker network; Codex reaches only controller and credential relay; relay is sole egress peer",
+  "scorer": "not mounted; frozen scorer runs on management host"
+}

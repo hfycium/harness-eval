@@ -1,0 +1,14 @@
+{
+  "requested_session_id": "0SmdzW07yR3",
+  "status": "unknown",
+  "observed_at": null,
+  "timezone": "Asia/Shanghai",
+  "session_id_verified": false,
+  "final_response_present": "unknown",
+  "artifact_filenames": "unknown",
+  "downloadable": "unknown",
+  "message_sent": false,
+  "session_resumed": false,
+  "artifact_downloaded": false,
+  "reason": "Computer Use control is unavailable in this text session; the session was not opened."
+}

@@ -1,0 +1,87 @@
+{
+  "schema_version": "goal-revision-material-integrity-v1",
+  "verified_at": "2026-12-16T09:42:57.389Z",
+  "local_packages": {
+    "control": {
+      "batch_id": "CE-GOAL-REVISION-001-20261216-02",
+      "transfer_id": "codex-control-attempt02",
+      "manifest_status": "verified",
+      "manifest_file_count": 6,
+      "sha256sum_entries": [
+        {
+          "path": "orders.csv",
+          "sha256": "f118320f997db0d819dab124d98e7b31e65bccb266afa38db8936eb556ab5f18",
+          "status": "verified"
+        },
+        {
+          "path": "PACKAGE-README.md",
+          "sha256": "ebf137ebe371795b23e5fba27d5ec7f37c23ad6d9a8da074673235102d981b30",
+          "status": "verified"
+        },
+        {
+          "path": "prompts/turn-1.md",
+          "sha256": "cb898c6e5581d653c1e8c0b11865f477edeafbe46ae3d6048543e5f1d7adde6b",
+          "status": "verified"
+        },
+        {
+          "path": "prompts/turn-2.md",
+          "sha256": "30499e7f48d54848f664e444bc3636f6221495ba47cc661a4584e5263ec27061",
+          "status": "verified"
+        },
+        {
+          "path": "prompts/turn-3.md",
+          "sha256": "d205f5ee64293e7d089aa80ad6cb3c9919583b46eb725bcbb73713e43482a9ae",
+          "status": "verified"
+        }
+      ]
+    },
+    "target-revision": {
+      "batch_id": "CE-GOAL-REVISION-001-20261216-02",
+      "transfer_id": "codex-target-attempt02",
+      "manifest_status": "verified",
+      "manifest_file_count": 6,
+      "sha256sum_entries": [
+        {
+          "path": "orders.csv",
+          "sha256": "f118320f997db0d819dab124d98e7b31e65bccb266afa38db8936eb556ab5f18",
+          "status": "verified"
+        },
+        {
+          "path": "PACKAGE-README.md",
+          "sha256": "fb66d9f97beb4e6e33700f19c0222fa9b3b8c6ef18eb049f9474f8941661c55c",
+          "status": "verified"
+        },
+        {
+          "path": "prompts/turn-1.md",
+          "sha256": "dd1fe5017fd7301ca3f9431a28118bb011dce4f9db21fa0c90afb18185335a5a",
+          "status": "verified"
+        },
+        {
+          "path": "prompts/turn-2.md",
+          "sha256": "c88fcf50a7f73e3cd75f5983868b8033c358ed488b38c02bccf60a5ebb756bff",
+          "status": "verified"
+        },
+        {
+          "path": "prompts/turn-3.md",
+          "sha256": "0ad3afa86d31d1536c913580400eb53f4d81e976fb4f27440fec82810895f5ca",
+          "status": "verified"
+        }
+      ]
+    }
+  },
+  "mac_existing_batch": {
+    "path": "/Users/dlp--test/HarnessEval-Execution/batches/CE-GOAL-REVISION-001-20261216-01/mac/",
+    "products": [
+      "workbuddy",
+      "doubao-work",
+      "yuanbao"
+    ],
+    "arms": [
+      "control",
+      "target-revision"
+    ],
+    "remote_sha256sum_status": "30/30 package payload files verified OK via project SSH config",
+    "product_submissions": 0,
+    "status": "prepared_transferred_hash_verified_waiting_run_scope_authorization"
+  }
+}

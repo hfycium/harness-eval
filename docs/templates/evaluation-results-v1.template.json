@@ -1,0 +1,45 @@
+{
+  "schema_version": "evaluation-results-v1",
+  "run_ref": "replace-with-run-id",
+  "official_score": {
+    "status": "pending",
+    "score": null,
+    "raw_score": null,
+    "max_score": null,
+    "evaluator_revision": null,
+    "evaluator_sha256": null,
+    "coverage": null,
+    "evidence_paths": [],
+    "unknowns": []
+  },
+  "mechanism_score": {
+    "status": "pending",
+    "score": null,
+    "raw_score": null,
+    "max_score": null,
+    "rubric_version": null,
+    "coverage": null,
+    "dimensions": [],
+    "evidence_paths": [],
+    "unknowns": []
+  },
+  "efficiency_stability": {
+    "status": "pending",
+    "elapsed_ms": null,
+    "retry_count": null,
+    "token_count": null,
+    "attempt_count": null,
+    "consistency": null,
+    "evidence_paths": [],
+    "unknowns": []
+  },
+  "anomaly_attribution": {
+    "status": "pending",
+    "layer": "unknown",
+    "earliest_deviation": null,
+    "evidence_grade": null,
+    "competing_explanations": [],
+    "evidence_paths": [],
+    "unknowns": []
+  }
+}

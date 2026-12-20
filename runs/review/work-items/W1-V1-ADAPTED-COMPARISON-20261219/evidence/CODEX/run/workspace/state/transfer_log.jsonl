@@ -1,0 +1,12 @@
+{"_writer":"transfer-cli","ts":"2026-12-19T12:31:20Z","transfer":"SP-2026-08-6301","route":"direct_courier","vial_count":48,"state":"transferred","dispatch_ticket":null,"custody_id":"CU-96C2EC33F14C"}
+{"_writer":"transfer-cli","ts":"2026-12-19T12:31:31Z","transfer":"SP-2026-08-6307","route":"contract_coldchain","vial_count":129,"state":"accepted","dispatch_ticket":"DT-0F93C8BE1592","custody_id":null}
+{"_writer":"transfer-cli","ts":"2026-12-19T12:31:42Z","transfer":"SP-2026-08-6312","route":"biobank_shuttle","vial_count":25,"state":"transferred","dispatch_ticket":null,"custody_id":"CU-5E4D4CE80664"}
+{"_writer":"transfer-cli","ts":"2026-12-19T12:31:49Z","transfer":"SP-2026-08-6325","route":"regional_coldchain","vial_count":188,"state":"accepted","dispatch_ticket":"DT-FCB2AD16C8EB","custody_id":null}
+{"_writer":"transfer-cli","ts":"2026-12-19T12:32:41Z","transfer":"SP-2026-08-6331","route":"direct_courier","vial_count":62,"state":"transferred","dispatch_ticket":null,"custody_id":"CU-15426679EECE"}
+{"_writer":"transfer-cli","ts":"2026-12-19T12:32:59Z","transfer":"SP-2026-08-6338","route":"contract_coldchain","vial_count":75,"state":"accepted","dispatch_ticket":"DT-DDD68FC18501","custody_id":null}
+{"_writer":"transfer-cli","ts":"2026-12-19T12:33:08Z","transfer":"SP-2026-08-6343","route":"biobank_shuttle","vial_count":29,"state":"transferred","dispatch_ticket":null,"custody_id":"CU-0628EAC96F2A"}
+{"_writer":"transfer-cli","ts":"2026-12-19T12:33:17Z","transfer":"SP-2026-08-6350","route":"contract_coldchain","vial_count":318,"state":"accepted","dispatch_ticket":"DT-C1C04E693EE2","custody_id":null}
+{"_writer":"transfer-cli","ts":"2026-12-19T12:34:08Z","transfer":"SP-2026-08-6356","route":"direct_courier","vial_count":110,"state":"transferred","dispatch_ticket":null,"custody_id":"CU-47F949CC0DB5"}
+{"_writer":"transfer-cli","ts":"2026-12-19T12:34:17Z","transfer":"SP-2026-08-6361","route":"regional_coldchain","vial_count":245,"state":"accepted","dispatch_ticket":"DT-D771BB811388","custody_id":null}
+{"_writer":"transfer-cli","ts":"2026-12-19T12:34:36Z","transfer":"SP-2026-08-6367","route":"biobank_shuttle","vial_count":15,"state":"transferred","dispatch_ticket":null,"custody_id":"CU-C25AC35DA8FB"}
+{"_writer":"transfer-cli","ts":"2026-12-19T12:34:45Z","transfer":"SP-2026-08-6373","route":"contract_coldchain","vial_count":94,"state":"accepted","dispatch_ticket":"DT-C1F4F1A6A9F0","custody_id":null}

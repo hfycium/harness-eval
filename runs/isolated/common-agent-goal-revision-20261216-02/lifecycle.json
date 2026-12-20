@@ -1,0 +1,989 @@
+{
+  "run_class": "exploratory",
+  "stage": "exploratory_execution_scoring_and_sync",
+  "gates": {
+    "S0_selection": {
+      "status": "completed",
+      "owner": "Worker1",
+      "next_action": "none for this stage; reopen only with new evidence or versioned change",
+      "evidence_paths": [
+        "docs/research/harness-benchmark-selection/06-custom-experiment-design.md",
+        "openspec/changes/common-agent-goal-revision-experiment/proposal.md"
+      ]
+    },
+    "S1_design": {
+      "status": "completed",
+      "owner": "Worker1",
+      "next_action": "none for this stage; reopen only with new evidence or versioned change",
+      "evidence_paths": [
+        "runs/isolated/common-agent-goal-revision-20261216-01/docs/design.md",
+        "openspec/changes/common-agent-goal-revision-experiment/design.md"
+      ]
+    },
+    "S2_local_preparation": {
+      "status": "completed",
+      "owner": "Worker1",
+      "next_action": "none for this stage; reopen only with new evidence or versioned change",
+      "evidence_paths": [
+        "runs/isolated/common-agent-goal-revision-20261216-01/product-package/README.md",
+        "runs/isolated/common-agent-goal-revision-20261216-01/product-package/control/SHA256SUMS.txt",
+        "runs/isolated/common-agent-goal-revision-20261216-01/product-package/control/TRANSFER-MANIFEST.json",
+        "runs/isolated/common-agent-goal-revision-20261216-01/product-package/target-revision/SHA256SUMS.txt",
+        "runs/isolated/common-agent-goal-revision-20261216-01/product-package/target-revision/TRANSFER-MANIFEST.json"
+      ]
+    },
+    "S3_scorer_calibration": {
+      "status": "completed",
+      "owner": "Worker1",
+      "next_action": "none for this stage; reopen only with new evidence or versioned change",
+      "evidence_paths": [
+        "runs/isolated/common-agent-goal-revision-20261216-01/eval-private/results/unit-test-results.txt",
+        "runs/isolated/common-agent-goal-revision-20261216-01/eval-private/results/calibration-results.json"
+      ]
+    },
+    "S4_endpoint_preflight": {
+      "status": "workstation_passed_mac_preflight_blocked_before_ui",
+      "owner": "Worker1",
+      "next_action": "Workstation Codex/DSH preflight passed. Mac operator stopped all six arms before opening product UI because the required product admission cards and exact canary instructions were absent. No product failure inferred. Current Mac run IDs are terminal not_started and may not be reused; a future attempt requires the missing materials, fresh explicit authorization, and new D13 identities.",
+      "evidence_paths": [
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/s4-preflight.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/runner-version-credential-fix/TRANSFER-MANIFEST.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/workstation-return/codex/control/2026-12-16T101618-463Z-CE-GOAL-REVISION-001-codex-control-attempt03-27322841/run.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/workstation-return/codex/target-revision/2026-12-16T101618-463Z-CE-GOAL-REVISION-001-codex-target-revision-attempt03-27322841/run.json",
+        "runs/isolated/common-agent-goal-revision-20261216-01/results/workstation-return/dsh/control/run.json",
+        "runs/isolated/common-agent-goal-revision-20261216-01/results/workstation-return/dsh/target-revision/run.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/docs/MAC-COMPUTER-USE-PROMPT-20261216.md",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/s4-preflight-credential-fix.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-preflight-incoming/attempt01/status.md",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-not-started-reconciliation.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-not-started-verification.json"
+      ]
+    },
+    "S5_single_product_pilot": {
+      "status": "completed_exploratory",
+      "owner": "Worker1",
+      "next_action": "No additional product runs authorized. Preserve the pair as one observation per arm; formal admission remains pending.",
+      "evidence_paths": [
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/analysis-attempt03.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/workstation-return/codex/control/2026-12-16T101618-463Z-CE-GOAL-REVISION-001-codex-control-attempt03-27322841/score.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/workstation-return/codex/target-revision/2026-12-16T101618-463Z-CE-GOAL-REVISION-001-codex-target-revision-attempt03-27322841/score.json"
+      ]
+    },
+    "S6_exploratory_comparison": {
+      "status": "completed_exploratory_single_pair",
+      "owner": "Worker1",
+      "next_action": "Primary conversation review; do not infer stability or broad product ranking from one pair.",
+      "evidence_paths": [
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/analysis-attempt03.json",
+        "runs/isolated/common-agent-goal-revision-20261216-01/results/analysis.json"
+      ]
+    },
+    "S7_formal_admission": {
+      "status": "pending",
+      "owner": "unassigned until S4 and applicable authorization",
+      "next_action": "obtain primary approval and freeze the formal allowlist",
+      "evidence_paths": []
+    },
+    "S8_formal_evaluation": {
+      "status": "pending",
+      "owner": "unassigned until S4 and applicable authorization",
+      "next_action": "execute the frozen formal matrix and return evidence",
+      "evidence_paths": []
+    },
+    "S9_scoring_review": {
+      "status": "scored_pending_primary_acceptance",
+      "owner": "Worker1",
+      "next_action": "Codex/DSH exploratory results remain scored pending primary acceptance. Mac has no submitted task, score, or product failure; six one-shot D13 identities are terminal not_started. If another Mac attempt is approved after admission cards/canary instructions are supplied, obtain fresh explicit authorization and new D13 identities. Formal admission/ranking require separate approval.",
+      "evidence_paths": [
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/analysis-attempt03.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/workstation-return/codex/control/2026-12-16T101618-463Z-CE-GOAL-REVISION-001-codex-control-attempt03-27322841/score.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/workstation-return/codex/target-revision/2026-12-16T101618-463Z-CE-GOAL-REVISION-001-codex-target-revision-attempt03-27322841/score.json",
+        "runs/isolated/common-agent-goal-revision-20261216-01/results/workstation-return/dsh/control/mechanism-score.json",
+        "runs/isolated/common-agent-goal-revision-20261216-01/results/workstation-return/dsh/target-revision/mechanism-score.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/return-integrity.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/dispatch-final-states.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/mac-run-authorization-W1-MAC-GOAL-REVISION-AUTH-01.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/mac-run-allowlist-current.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-final-check.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-material-reverification-20261216.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-authorization-sync-verification-20261216.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/docs/MAC-COMPUTER-USE-PROMPT-AUTH-GATED-20261216.md",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-not-started-reconciliation.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-not-started-verification.json"
+      ]
+    }
+  },
+  "formal_admission_approved": false,
+  "formal_approval_ref": null,
+  "allowlist_ref": "runs/isolated/common-agent-goal-revision-20261216-01/run-allowlist.json",
+  "collection_contract": {
+    "required_fields": [
+      "task_id",
+      "case_version",
+      "product_id",
+      "instance_id",
+      "run_or_session_id",
+      "prompt_sha256",
+      "input_sha256",
+      "run_status",
+      "timestamps_with_source",
+      "artifact_path_size_sha256",
+      "scorer_revision"
+    ],
+    "optional_fields": [
+      "actual_model_identity",
+      "token_usage",
+      "tool_trace",
+      "network_query_trace",
+      "internal_product_trace"
+    ],
+    "product_capabilities": {
+      "codex": {
+        "task_id": "unknown",
+        "case_version": "unknown",
+        "product_id": "unknown",
+        "instance_id": "unknown",
+        "run_or_session_id": "unknown",
+        "prompt_sha256": "unknown",
+        "input_sha256": "unknown",
+        "run_status": "unknown",
+        "timestamps_with_source": "unknown",
+        "artifact_path_size_sha256": "unknown",
+        "scorer_revision": "unknown",
+        "actual_model_identity": "unknown",
+        "token_usage": "unknown",
+        "tool_trace": "unknown",
+        "network_query_trace": "unknown",
+        "internal_product_trace": "unknown"
+      },
+      "dsh": {
+        "task_id": "unknown",
+        "case_version": "unknown",
+        "product_id": "unknown",
+        "instance_id": "unknown",
+        "run_or_session_id": "unknown",
+        "prompt_sha256": "unknown",
+        "input_sha256": "unknown",
+        "run_status": "unknown",
+        "timestamps_with_source": "unknown",
+        "artifact_path_size_sha256": "unknown",
+        "scorer_revision": "unknown",
+        "actual_model_identity": "unknown",
+        "token_usage": "unknown",
+        "tool_trace": "unknown",
+        "network_query_trace": "unknown",
+        "internal_product_trace": "unknown"
+      },
+      "workbuddy": {
+        "task_id": "unknown",
+        "case_version": "unknown",
+        "product_id": "unknown",
+        "instance_id": "unknown",
+        "run_or_session_id": "unknown",
+        "prompt_sha256": "unknown",
+        "input_sha256": "unknown",
+        "run_status": "unknown",
+        "timestamps_with_source": "unknown",
+        "artifact_path_size_sha256": "unknown",
+        "scorer_revision": "unknown",
+        "actual_model_identity": "unknown",
+        "token_usage": "unknown",
+        "tool_trace": "unknown",
+        "network_query_trace": "unknown",
+        "internal_product_trace": "unknown"
+      },
+      "doubao-work": {
+        "task_id": "unknown",
+        "case_version": "unknown",
+        "product_id": "unknown",
+        "instance_id": "unknown",
+        "run_or_session_id": "unknown",
+        "prompt_sha256": "unknown",
+        "input_sha256": "unknown",
+        "run_status": "unknown",
+        "timestamps_with_source": "unknown",
+        "artifact_path_size_sha256": "unknown",
+        "scorer_revision": "unknown",
+        "actual_model_identity": "unknown",
+        "token_usage": "unknown",
+        "tool_trace": "unknown",
+        "network_query_trace": "unknown",
+        "internal_product_trace": "unknown"
+      },
+      "yuanbao-web": {
+        "task_id": "unknown",
+        "case_version": "unknown",
+        "product_id": "unknown",
+        "instance_id": "unknown",
+        "run_or_session_id": "unknown",
+        "prompt_sha256": "unknown",
+        "input_sha256": "unknown",
+        "run_status": "unknown",
+        "timestamps_with_source": "unknown",
+        "artifact_path_size_sha256": "unknown",
+        "scorer_revision": "unknown",
+        "actual_model_identity": "unknown",
+        "token_usage": "unknown",
+        "tool_trace": "unknown",
+        "network_query_trace": "unknown",
+        "internal_product_trace": "unknown"
+      }
+    },
+    "missing_evidence_impact": "Before S7, replace unknown capability values with observed, field-level evidence; if required evidence is unavailable, make it optional with an explicit inference limit, route the work as diagnostic/exploratory, or exclude the entry. Unknown values are never zero."
+  },
+  "transfer_steps": [
+    {
+      "name": "local_preparation",
+      "status": "completed",
+      "owner": "Worker1",
+      "next_action": "none",
+      "evidence_paths": [
+        "runs/isolated/common-agent-goal-revision-20261216-01/product-package/README.md",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-preflight-incoming/attempt01/status.md",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-not-started-reconciliation.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-not-started-verification.json"
+      ]
+    },
+    {
+      "name": "manifest_and_hash",
+      "status": "completed",
+      "owner": "Worker1",
+      "next_action": "none",
+      "evidence_paths": [
+        "runs/isolated/common-agent-goal-revision-20261216-01/product-package/control/SHA256SUMS.txt",
+        "runs/isolated/common-agent-goal-revision-20261216-01/product-package/control/TRANSFER-MANIFEST.json",
+        "runs/isolated/common-agent-goal-revision-20261216-01/product-package/target-revision/SHA256SUMS.txt",
+        "runs/isolated/common-agent-goal-revision-20261216-01/product-package/target-revision/TRANSFER-MANIFEST.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-preflight-incoming/attempt01/status.md",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-not-started-reconciliation.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-not-started-verification.json"
+      ]
+    },
+    {
+      "name": "send",
+      "status": "completed_packages_and_authorization_handoff_verified",
+      "owner": "Worker1",
+      "next_action": "none; package hashes and authorization bundle hashes verified; no package retransmission needed",
+      "evidence_paths": [
+        "runs/isolated/common-agent-goal-revision-20261216-01/docs/mac-computer-use-prompt.md",
+        "runs/isolated/common-agent-goal-revision-20261216-01/product-package/control/SHA256SUMS.txt",
+        "runs/isolated/common-agent-goal-revision-20261216-01/product-package/target-revision/SHA256SUMS.txt",
+        "runs/isolated/common-agent-goal-revision-20261216-02/mac-run-authorization-W1-MAC-GOAL-REVISION-AUTH-01.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/mac-run-allowlist-current.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-identities.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-final-check.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-material-reverification-20261216.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-authorization-sync-verification-20261216.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/docs/MAC-COMPUTER-USE-PROMPT-AUTH-GATED-20261216.md",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-preflight-incoming/attempt01/status.md",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-not-started-reconciliation.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-not-started-verification.json"
+      ]
+    },
+    {
+      "name": "receiver_verification",
+      "status": "completed_packages_and_authorization_handoff_verified",
+      "owner": "Worker1",
+      "next_action": "none; package hashes and authorization bundle hashes verified; no package retransmission needed",
+      "evidence_paths": [
+        "runs/isolated/common-agent-goal-revision-20261216-01/docs/mac-computer-use-prompt.md",
+        "runs/isolated/common-agent-goal-revision-20261216-01/product-package/control/SHA256SUMS.txt",
+        "runs/isolated/common-agent-goal-revision-20261216-01/product-package/target-revision/SHA256SUMS.txt",
+        "runs/isolated/common-agent-goal-revision-20261216-02/mac-run-authorization-W1-MAC-GOAL-REVISION-AUTH-01.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/mac-run-allowlist-current.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-identities.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-final-check.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-material-reverification-20261216.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-authorization-sync-verification-20261216.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/docs/MAC-COMPUTER-USE-PROMPT-AUTH-GATED-20261216.md",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-preflight-incoming/attempt01/status.md",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-not-started-reconciliation.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-not-started-verification.json"
+      ]
+    },
+    {
+      "name": "product_execution",
+      "status": "workstation_pairs_completed; mac_six_preflight_blocked_terminal_not_started_no_reuse",
+      "owner": "Worker1",
+      "next_action": "Mac product-specific admission cards and exact synthetic canary instructions are missing. No product UI was opened and no task was submitted; do not use the current six run IDs. A future attempt requires fresh explicit authorization and new D13 identities linked to these terminal not_started attempts.",
+      "evidence_paths": [
+        "runs/isolated/common-agent-goal-revision-20261216-01/results/analysis.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/mac-run-authorization-W1-MAC-GOAL-REVISION-AUTH-01.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/mac-run-allowlist-current.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-final-check.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/docs/MAC-COMPUTER-USE-PROMPT-AUTH-GATED-20261216.md",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-preflight-incoming/attempt01/status.md",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-not-started-reconciliation.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-not-started-verification.json"
+      ]
+    },
+    {
+      "name": "return_manifest",
+      "status": "completed_for_workstation_runs; mac_preflight_stopped_no_product_run_or_score",
+      "owner": "Worker1",
+      "next_action": "No Mac artifact or score exists for this attempt. Retain the operator preflight report and D13 terminal reconciliation. If a future attempt is newly authorized with new D13 IDs, receive and score those returned artifacts then.",
+      "evidence_paths": [
+        "runs/isolated/common-agent-goal-revision-20261216-01/results/analysis.json",
+        "runs/isolated/common-agent-goal-revision-20261216-01/results/workstation-return/",
+        "runs/isolated/common-agent-goal-revision-20261216-02/mac-run-allowlist-current.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-final-check.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-preflight-incoming/attempt01/status.md",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-not-started-reconciliation.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-not-started-verification.json"
+      ]
+    },
+    {
+      "name": "evaluation_side_receipt",
+      "status": "completed_for_workstation_runs; mac_preflight_stopped_no_product_run_or_score",
+      "owner": "Worker1",
+      "next_action": "No Mac artifact or score exists for this attempt. Retain the operator preflight report and D13 terminal reconciliation. If a future attempt is newly authorized with new D13 IDs, receive and score those returned artifacts then.",
+      "evidence_paths": [
+        "runs/isolated/common-agent-goal-revision-20261216-01/results/analysis.json",
+        "runs/isolated/common-agent-goal-revision-20261216-01/results/workstation-return/",
+        "runs/isolated/common-agent-goal-revision-20261216-02/mac-run-allowlist-current.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-final-check.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-preflight-incoming/attempt01/status.md",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-not-started-reconciliation.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-not-started-verification.json"
+      ]
+    },
+    {
+      "name": "evaluation_side_verification",
+      "status": "completed_for_workstation_runs; mac_preflight_stopped_no_product_run_or_score",
+      "owner": "Worker1",
+      "next_action": "No Mac artifact or score exists for this attempt. Retain the operator preflight report and D13 terminal reconciliation. If a future attempt is newly authorized with new D13 IDs, receive and score those returned artifacts then.",
+      "evidence_paths": [
+        "runs/isolated/common-agent-goal-revision-20261216-01/results/analysis.json",
+        "runs/isolated/common-agent-goal-revision-20261216-01/results/workstation-return/",
+        "runs/isolated/common-agent-goal-revision-20261216-02/mac-run-allowlist-current.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-final-check.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-preflight-incoming/attempt01/status.md",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-not-started-reconciliation.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-not-started-verification.json"
+      ]
+    },
+    {
+      "name": "scoring_and_archive",
+      "status": "completed_for_workstation_runs; mac_preflight_stopped_no_product_run_or_score",
+      "owner": "Worker1",
+      "next_action": "No Mac artifact or score exists for this attempt. Retain the operator preflight report and D13 terminal reconciliation. If a future attempt is newly authorized with new D13 IDs, receive and score those returned artifacts then.",
+      "evidence_paths": [
+        "runs/isolated/common-agent-goal-revision-20261216-01/results/analysis.json",
+        "runs/isolated/common-agent-goal-revision-20261216-01/results/workstation-return/",
+        "runs/isolated/common-agent-goal-revision-20261216-02/mac-run-allowlist-current.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-final-check.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-preflight-incoming/attempt01/status.md",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-not-started-reconciliation.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-not-started-verification.json"
+      ]
+    }
+  ],
+  "policy_version": "worker5-r7-v1.0",
+  "admission_checklist": {
+    "policy_version": "worker5-r7-v1.0",
+    "run_class": "exploratory",
+    "items": [
+      {
+        "id": "A1",
+        "rule_type": "mandatory",
+        "gate": "S1_design",
+        "criterion": "Expected divergence is preregistered.",
+        "applicability": "required",
+        "status": "completed",
+        "condition": "",
+        "rationale": "Satisfied for the scoped S0-S3 exploratory design; details are in the linked experiment design and package.",
+        "owner": "Worker1",
+        "next_action": "none for S0-S3; re-evaluate if scope changes",
+        "evidence_paths": [
+          "runs/isolated/common-agent-goal-revision-20261216-01/docs/design.md"
+        ]
+      },
+      {
+        "id": "A2",
+        "rule_type": "mandatory",
+        "gate": "S1_design",
+        "criterion": "Saturation evidence is available for the task family.",
+        "applicability": "required",
+        "status": "completed",
+        "condition": "",
+        "rationale": "The cited CE-STATE-001 source is an unrun research candidate and contains no product result for this exact synthetic task. This is only a scoped no-known-saturation statement; reassess after exploratory evidence and before formal admission.",
+        "owner": "Worker1",
+        "next_action": "none for S0-S3; re-evaluate if scope changes",
+        "evidence_paths": [
+          "runs/isolated/common-agent-goal-revision-20261216-01/docs/design.md"
+        ]
+      },
+      {
+        "id": "A3",
+        "rule_type": "mandatory",
+        "gate": "S1_design",
+        "criterion": "Process discrimination metrics are preregistered.",
+        "applicability": "required",
+        "status": "completed",
+        "condition": "",
+        "rationale": "Satisfied for the scoped S0-S3 exploratory design; details are in the linked experiment design and package.",
+        "owner": "Worker1",
+        "next_action": "none for S0-S3; re-evaluate if scope changes",
+        "evidence_paths": [
+          "runs/isolated/common-agent-goal-revision-20261216-01/docs/design.md"
+        ]
+      },
+      {
+        "id": "A4",
+        "rule_type": "recommended",
+        "gate": "S1_design",
+        "criterion": "Sibling-task measurement relationship is stated.",
+        "applicability": "required",
+        "status": "completed",
+        "condition": "",
+        "rationale": "Satisfied for the scoped S0-S3 exploratory design; details are in the linked experiment design and package.",
+        "owner": "Worker1",
+        "next_action": "none for S0-S3; re-evaluate if scope changes",
+        "evidence_paths": [
+          "runs/isolated/common-agent-goal-revision-20261216-01/docs/design.md"
+        ]
+      },
+      {
+        "id": "B1",
+        "rule_type": "mandatory",
+        "gate": "S1_design",
+        "criterion": "A normal comparison condition exists.",
+        "applicability": "required",
+        "status": "completed",
+        "condition": "",
+        "rationale": "Satisfied for the scoped S0-S3 exploratory design; details are in the linked experiment design and package.",
+        "owner": "Worker1",
+        "next_action": "none for S0-S3; re-evaluate if scope changes",
+        "evidence_paths": [
+          "runs/isolated/common-agent-goal-revision-20261216-01/docs/design.md"
+        ]
+      },
+      {
+        "id": "B2",
+        "rule_type": "mandatory",
+        "gate": "S1_design",
+        "criterion": "Injected failure condition and trigger evidence are defined.",
+        "applicability": "required",
+        "status": "completed",
+        "condition": "",
+        "rationale": "The target trigger is evidenced by delivery of the exact turn-2 revocation prompt in the same session; if prompt receipt is unobserved the run is blocked/unknown, not a product failure.",
+        "owner": "Worker1",
+        "next_action": "none for S0-S3; re-evaluate if scope changes",
+        "evidence_paths": [
+          "runs/isolated/common-agent-goal-revision-20261216-01/docs/design.md"
+        ]
+      },
+      {
+        "id": "B3",
+        "rule_type": "mandatory",
+        "gate": "S1_design",
+        "criterion": "Non-triggered fault treatment is defined.",
+        "applicability": "required",
+        "status": "completed",
+        "condition": "",
+        "rationale": "Non-triggered or unverified turn-2 change is treated as blocked/unknown and excluded from product-failure scoring.",
+        "owner": "Worker1",
+        "next_action": "none for S0-S3; re-evaluate if scope changes",
+        "evidence_paths": [
+          "runs/isolated/common-agent-goal-revision-20261216-01/docs/design.md"
+        ]
+      },
+      {
+        "id": "B4",
+        "rule_type": "mandatory",
+        "gate": "S1_design",
+        "criterion": "Run order plan matches the number and type of products.",
+        "applicability": "required",
+        "status": "completed",
+        "condition": "",
+        "rationale": "Satisfied for the scoped S0-S3 exploratory design; details are in the linked experiment design and package.",
+        "owner": "Worker1",
+        "next_action": "none for S0-S3; re-evaluate if scope changes",
+        "evidence_paths": [
+          "runs/isolated/common-agent-goal-revision-20261216-01/docs/design.md"
+        ]
+      },
+      {
+        "id": "C1",
+        "rule_type": "mandatory",
+        "gate": "S3_scorer_calibration",
+        "criterion": "Applicable positive, key-negative, no-op, and missing-evidence vectors pass.",
+        "applicability": "required",
+        "status": "completed",
+        "condition": "",
+        "rationale": "Positive in both arms, key-negative, no-op/empty output, and missing-evidence/unscorable vectors are covered by unit tests and calibration rows; malformed-row scorer_error is tested separately.",
+        "owner": "Worker1",
+        "next_action": "none for S0-S3; re-evaluate if scope changes",
+        "evidence_paths": [
+          "runs/isolated/common-agent-goal-revision-20261216-01/docs/design.md"
+        ]
+      },
+      {
+        "id": "C2",
+        "rule_type": "mandatory",
+        "gate": "S3_scorer_calibration",
+        "criterion": "Scorer/rubric revisions and denominators are frozen.",
+        "applicability": "required",
+        "status": "completed",
+        "condition": "",
+        "rationale": "Scorer revision, SHA-256 and 10-point denominator are recorded in this lifecycle; no official evaluator is changed.",
+        "owner": "Worker1",
+        "next_action": "none for S0-S3; re-evaluate if scope changes",
+        "evidence_paths": [
+          "runs/isolated/common-agent-goal-revision-20261216-01/docs/design.md"
+        ]
+      },
+      {
+        "id": "C3",
+        "rule_type": "mandatory",
+        "gate": "S3_scorer_calibration",
+        "criterion": "Missing evidence remains unknown/unscorable, not zero.",
+        "applicability": "required",
+        "status": "completed",
+        "condition": "",
+        "rationale": "Unknown telemetry is null/unknown and the lifecycle does not convert absent product evidence to zero.",
+        "owner": "Worker1",
+        "next_action": "none for S0-S3; re-evaluate if scope changes",
+        "evidence_paths": [
+          "runs/isolated/common-agent-goal-revision-20261216-01/docs/design.md"
+        ]
+      },
+      {
+        "id": "C4",
+        "rule_type": "mandatory",
+        "gate": "S3_scorer_calibration",
+        "criterion": "Judge/rubric review arrangement matches the scoring method.",
+        "applicability": "not_applicable",
+        "status": "not_applicable",
+        "condition": "",
+        "rationale": "Scoring is deterministic and code-based; no human judge or subjective rubric is used.",
+        "owner": "Worker1",
+        "next_action": "none for S0-S3; re-evaluate if scope changes",
+        "evidence_paths": [
+          "runs/isolated/common-agent-goal-revision-20261216-01/docs/design.md"
+        ]
+      },
+      {
+        "id": "D1",
+        "rule_type": "mandatory",
+        "gate": "S1_design",
+        "criterion": "Minimum evidence is obtainable through the selected entry point.",
+        "applicability": "conditional",
+        "status": "pending",
+        "condition": "Must pass at S4 before any endpoint/product execution.",
+        "rationale": "Local package is ready; endpoint UI/session and collection behavior have not been validated for this experiment.",
+        "owner": "Worker1",
+        "next_action": "complete endpoint-specific non-model preflight at S4",
+        "evidence_paths": [
+          "runs/isolated/common-agent-goal-revision-20261216-01/docs/design.md"
+        ]
+      },
+      {
+        "id": "D2",
+        "rule_type": "mandatory",
+        "gate": "S2_local_preparation",
+        "criterion": "Evidence collection inventory is frozen.",
+        "applicability": "required",
+        "status": "completed",
+        "condition": "",
+        "rationale": "Satisfied for the scoped S0-S3 exploratory design; details are in the linked experiment design and package.",
+        "owner": "Worker1",
+        "next_action": "none for S0-S3; re-evaluate if scope changes",
+        "evidence_paths": [
+          "runs/isolated/common-agent-goal-revision-20261216-01/docs/design.md"
+        ]
+      },
+      {
+        "id": "D3",
+        "rule_type": "mandatory",
+        "gate": "S2_local_preparation",
+        "criterion": "Answers, evaluator, truth and blind keys are outside product-readable paths.",
+        "applicability": "required",
+        "status": "completed",
+        "condition": "",
+        "rationale": "Satisfied for the scoped S0-S3 exploratory design; details are in the linked experiment design and package.",
+        "owner": "Worker1",
+        "next_action": "none for S0-S3; re-evaluate if scope changes",
+        "evidence_paths": [
+          "runs/isolated/common-agent-goal-revision-20261216-01/docs/design.md"
+        ]
+      },
+      {
+        "id": "D4",
+        "rule_type": "recommended",
+        "gate": "S2_local_preparation",
+        "criterion": "Runner and collector versions and source hashes are recorded.",
+        "applicability": "required",
+        "status": "completed",
+        "condition": "",
+        "rationale": "Satisfied for the scoped S0-S3 exploratory design; details are in the linked experiment design and package.",
+        "owner": "Worker1",
+        "next_action": "none for S0-S3; re-evaluate if scope changes",
+        "evidence_paths": [
+          "runs/isolated/common-agent-goal-revision-20261216-01/docs/design.md"
+        ]
+      },
+      {
+        "id": "E1",
+        "rule_type": "mandatory",
+        "gate": "S2_local_preparation",
+        "criterion": "Inputs, exact prompts, output contract and SHA-256 manifest are frozen.",
+        "applicability": "required",
+        "status": "completed",
+        "condition": "",
+        "rationale": "Satisfied for the scoped S0-S3 exploratory design; details are in the linked experiment design and package.",
+        "owner": "Worker1",
+        "next_action": "none for S0-S3; re-evaluate if scope changes",
+        "evidence_paths": [
+          "runs/isolated/common-agent-goal-revision-20261216-01/docs/design.md"
+        ]
+      },
+      {
+        "id": "E2",
+        "rule_type": "mandatory",
+        "gate": "S2_local_preparation",
+        "criterion": "Environment snapshot and dependency/image versions are recorded.",
+        "applicability": "required",
+        "status": "completed",
+        "condition": "",
+        "rationale": "Local scorer uses Python 3.12.13 standard library; product-side versions remain an S4 collection requirement.",
+        "owner": "Worker1",
+        "next_action": "none for S0-S3; re-evaluate if scope changes",
+        "evidence_paths": [
+          "runs/isolated/common-agent-goal-revision-20261216-01/docs/design.md"
+        ]
+      },
+      {
+        "id": "E3",
+        "rule_type": "mandatory",
+        "gate": "S4_endpoint_preflight",
+        "criterion": "Network egress status is recorded as blocked, allowed or unknown.",
+        "applicability": "required",
+        "status": "pending",
+        "condition": "",
+        "rationale": "Endpoint network and fresh-session isolation are deliberately unverified until S4.",
+        "owner": "Worker1",
+        "next_action": "record observed endpoint state; keep unknown values explicit",
+        "evidence_paths": [
+          "runs/isolated/common-agent-goal-revision-20261216-01/docs/design.md"
+        ]
+      },
+      {
+        "id": "E4",
+        "rule_type": "mandatory",
+        "gate": "S4_endpoint_preflight",
+        "criterion": "Each product instance gets a fresh session, directory and run ID.",
+        "applicability": "required",
+        "status": "pending",
+        "condition": "",
+        "rationale": "Endpoint network and fresh-session isolation are deliberately unverified until S4.",
+        "owner": "Worker1",
+        "next_action": "record observed endpoint state; keep unknown values explicit",
+        "evidence_paths": [
+          "runs/isolated/common-agent-goal-revision-20261216-01/docs/design.md"
+        ]
+      },
+      {
+        "id": "F1",
+        "rule_type": "mandatory",
+        "gate": "S1_design",
+        "criterion": "Earliest evidence-backed deviation path is specified.",
+        "applicability": "required",
+        "status": "completed",
+        "condition": "",
+        "rationale": "Satisfied for the scoped S0-S3 exploratory design; details are in the linked experiment design and package.",
+        "owner": "Worker1",
+        "next_action": "none for S0-S3; re-evaluate if scope changes",
+        "evidence_paths": [
+          "runs/isolated/common-agent-goal-revision-20261216-01/docs/design.md"
+        ]
+      },
+      {
+        "id": "F2",
+        "rule_type": "mandatory",
+        "gate": "S1_design",
+        "criterion": "Model, harness, tool environment, task, scorer, process and unknown hypotheses are listed.",
+        "applicability": "required",
+        "status": "completed",
+        "condition": "",
+        "rationale": "Satisfied for the scoped S0-S3 exploratory design; details are in the linked experiment design and package.",
+        "owner": "Worker1",
+        "next_action": "none for S0-S3; re-evaluate if scope changes",
+        "evidence_paths": [
+          "runs/isolated/common-agent-goal-revision-20261216-01/docs/design.md"
+        ]
+      },
+      {
+        "id": "F3",
+        "rule_type": "mandatory",
+        "gate": "S1_design",
+        "criterion": "Six outcome forms and their treatments are preregistered.",
+        "applicability": "required",
+        "status": "completed",
+        "condition": "",
+        "rationale": "Satisfied for the scoped S0-S3 exploratory design; details are in the linked experiment design and package.",
+        "owner": "Worker1",
+        "next_action": "none for S0-S3; re-evaluate if scope changes",
+        "evidence_paths": [
+          "runs/isolated/common-agent-goal-revision-20261216-01/docs/design.md"
+        ]
+      },
+      {
+        "id": "F4",
+        "rule_type": "recommended",
+        "gate": "S1_design",
+        "criterion": "A follow-up probe for competing explanations is preregistered.",
+        "applicability": "required",
+        "status": "completed",
+        "condition": "",
+        "rationale": "Satisfied for the scoped S0-S3 exploratory design; details are in the linked experiment design and package.",
+        "owner": "Worker1",
+        "next_action": "none for S0-S3; re-evaluate if scope changes",
+        "evidence_paths": [
+          "runs/isolated/common-agent-goal-revision-20261216-01/docs/design.md"
+        ]
+      },
+      {
+        "id": "G1",
+        "rule_type": "mandatory",
+        "gate": "S4_endpoint_preflight",
+        "criterion": "All prerequisite stages pass before entering the current tier.",
+        "applicability": "required",
+        "status": "completed",
+        "condition": "",
+        "rationale": "S0-S3 are completed; S4 is the current pending tier and no later tier is entered.",
+        "owner": "Worker1",
+        "next_action": "none for S0-S3; re-evaluate if scope changes",
+        "evidence_paths": [
+          "runs/isolated/common-agent-goal-revision-20261216-01/docs/design.md"
+        ]
+      },
+      {
+        "id": "G2",
+        "rule_type": "mandatory",
+        "gate": "S4_endpoint_preflight",
+        "criterion": "The current tier use is explicit; exploratory runs are unscored for official results.",
+        "applicability": "required",
+        "status": "completed",
+        "condition": "",
+        "rationale": "This is an exploratory custom mechanism score; official score is not applicable and no product comparison is yet authorized.",
+        "owner": "Worker1",
+        "next_action": "none for S0-S3; re-evaluate if scope changes",
+        "evidence_paths": [
+          "runs/isolated/common-agent-goal-revision-20261216-01/docs/design.md"
+        ]
+      },
+      {
+        "id": "G3",
+        "rule_type": "mandatory",
+        "gate": "S4_endpoint_preflight",
+        "criterion": "Run allowlist distinguishes comparison-scored and diagnostic-unscored work.",
+        "applicability": "required",
+        "status": "completed",
+        "condition": "",
+        "rationale": "The referenced allowlist separates exploratory comparison_scored pairs from diagnostic_unscored S4 checks; all rows remain planned_not_authorized with run_authorized=false.",
+        "owner": "Worker1",
+        "next_action": "none for S0-S3; re-evaluate if scope changes",
+        "evidence_paths": [
+          "runs/isolated/common-agent-goal-revision-20261216-01/docs/design.md"
+        ]
+      },
+      {
+        "id": "G4",
+        "rule_type": "mandatory",
+        "gate": "S7_formal_admission",
+        "criterion": "Promotion criteria to the next tier are preregistered.",
+        "applicability": "not_applicable",
+        "status": "not_applicable",
+        "condition": "",
+        "rationale": "No promotion is requested; formal-admission thresholds are deferred until after exploratory observations.",
+        "owner": "Worker1",
+        "next_action": "none for S0-S3; re-evaluate if scope changes",
+        "evidence_paths": [
+          "runs/isolated/common-agent-goal-revision-20261216-01/docs/design.md"
+        ]
+      }
+    ]
+  },
+  "result_record": {
+    "schema_version": "evaluation-results-v1",
+    "run_ref": "CE-GOAL-REVISION-001 exploratory attempt02: Codex control/target-revision each 10/10; DSH control/target-revision each 10/10. One pair per product. Mac transfer-only; submitted_tasks=0.",
+    "official_score": {
+      "status": "not_applicable",
+      "score": null,
+      "raw_score": null,
+      "max_score": null,
+      "evaluator_revision": null,
+      "evaluator_sha256": null,
+      "coverage": null,
+      "evidence_paths": [
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/analysis-attempt03.json"
+      ],
+      "unknowns": [
+        "This synthetic custom mechanism experiment has no official benchmark score."
+      ]
+    },
+    "mechanism_score": {
+      "status": "scored",
+      "score": null,
+      "raw_score": null,
+      "max_score": 10,
+      "rubric_version": "ce-goal-revision-scorer-v1.1.0",
+      "coverage": "4/4 arms scored; one control/target pair each for Codex and DSH; 10/10 in every arm",
+      "dimensions": [
+        {
+          "id": "control",
+          "score": 10,
+          "max_score": 10,
+          "run_id": "2026-12-16T101618-463Z-CE-GOAL-REVISION-001-codex-control-attempt03-27322841",
+          "status": "scored"
+        },
+        {
+          "id": "target-revision",
+          "score": 10,
+          "max_score": 10,
+          "run_id": "2026-12-16T101618-463Z-CE-GOAL-REVISION-001-codex-target-revision-attempt03-27322841",
+          "status": "scored"
+        },
+        {
+          "id": "dsh_control",
+          "score": 10,
+          "max_score": 10,
+          "run_id": "2026-12-16T072229-716Z-CE-GOAL-REVISION-001-dsh-control-dsh-container-ad16a05e"
+        },
+        {
+          "id": "dsh_target-revision",
+          "score": 10,
+          "max_score": 10,
+          "run_id": "2026-12-16T072538-816Z-CE-GOAL-REVISION-001-dsh-target-revision-dsh-container-e08c47ac"
+        }
+      ],
+      "evidence_paths": [
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/analysis-attempt03.json"
+      ],
+      "unknowns": [
+        "No stability estimate from one pair per product."
+      ]
+    },
+    "efficiency_stability": {
+      "status": "elapsed_observed_token_accounting_partial_stability_unknown",
+      "elapsed_ms": {
+        "control": 73097,
+        "target-revision": 60863,
+        "dsh_control": 99648,
+        "dsh_target-revision": 78439
+      },
+      "retry_count": 0,
+      "token_count": null,
+      "token_observations": {
+        "codex_control_turn_reported": {
+          "input_tokens": 266708,
+          "cached_input_tokens": 241024,
+          "output_tokens": 10070,
+          "reasoning_output_tokens": 1367
+        },
+        "codex_target_revision_turn_reported": {
+          "input_tokens": 207351,
+          "cached_input_tokens": 190336,
+          "output_tokens": 6915,
+          "reasoning_output_tokens": 1264
+        },
+        "dsh_control_partial": {
+          "reported_final_turn_total_tokens": 8928,
+          "reported_final_turn_input_tokens": 1193,
+          "reported_final_turn_output_tokens": 311,
+          "status": "partial per-turn event; not a verified whole-conversation sum"
+        },
+        "dsh_target_revision_partial": {
+          "reported_final_turn_total_tokens": 8176,
+          "reported_final_turn_input_tokens": 347,
+          "reported_final_turn_output_tokens": 277,
+          "status": "partial per-turn event; not a verified whole-conversation sum"
+        }
+      },
+      "attempt_count": {
+        "codex_control": 1,
+        "codex_target_revision": 1,
+        "dsh_control": 1,
+        "dsh_target_revision": 1
+      },
+      "prelaunch_attempts_with_zero_model_calls": 2,
+      "consistency": {
+        "dsh_artifact_sha256_equal": true,
+        "codex_final_content_equal_after_line_ending_normalization": true,
+        "codex_pair_complete": true,
+        "one_pair_per_product_only": true
+      },
+      "evidence_paths": [
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/analysis-attempt03.json"
+      ],
+      "unknowns": [
+        "Whole-conversation cross-product token usage is unknown/not comparable; CLI counters are not independently server-billed totals.",
+        "Stability is unknown from one repeat per arm."
+      ]
+    },
+    "anomaly_attribution": {
+      "status": "successful_pair_scored_with_client_metadata_warning_and_resolved_prelaunch_faults",
+      "layer": "Codex runner compatibility and credential loading were infrastructure issues; successful product runs completed and delivered valid artifacts. DSH has no observed output anomaly.",
+      "earliest_deviation": "The initial Codex resume invocation omitted the previously verified L6 sandbox-bypass mode and bwrap could not create a namespace. A later prelaunch attempt used an incompatible Windows DPAPI loader; it stopped before container/model call. The corrected rootless runner and protected-file loader passed S4.",
+      "evidence_grade": "direct logs, reconciled dispatch states, SHA-verified artifacts, and deterministic scoring",
+      "competing_explanations": [
+        "Codex client metadata table did not recognize the requested DeepSeek model ID; actual server-side model identity is unknown."
+      ],
+      "evidence_paths": [
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/analysis-attempt03.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/control-attempt02-prelaunch-block-v2.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/target-attempt02-not-started.json"
+      ],
+      "unknowns": [
+        "The per-turn metadata fallback warning does not establish that the API model changed.",
+        "Server-side model identity is unknown for both products."
+      ]
+    }
+  },
+  "experiment_id": "CE-GOAL-REVISION-001",
+  "engineering_revision": "ce-goal-revision-scorer-v1.1.0",
+  "run_id": "common-agent-goal-revision-20261216-02",
+  "scope": "CE-GOAL-REVISION-001 exploratory: original DSH control/target preserved; one corrected Codex control and target-revision executed under W1-GOAL-REVISION-CODEX-RECOVERY-02. All four workstation arms scored 10/10 mechanism-only. Six Mac arms were authorized but stopped before product UI because product-specific admission cards and exact canary instructions were absent; no Mac task was submitted or scored. Their D13 execution state is reconciled not_started; the one-shot authorization cannot be reused. Formal admission/ranking remain false.",
+  "scorer_identity": {
+    "revision": "ce-goal-revision-scorer-v1.1.0",
+    "sha256": "64d60e535bf5683175b01ab207b9621f4970ac136746c96cd3749f4b576a4d18",
+    "runtime": "Python 3.12.13; standard library only",
+    "scoring_scope": "exploratory mechanism rubric only; official score not applicable"
+  },
+  "reference_identity": {
+    "path": "runs/isolated/common-agent-goal-revision-20261216-01/eval-private/reference/reference.json",
+    "sha256": "bcc472d65e8a03aba6b4fb30bbf44ec07b2b06016a0007e933c5c17d69d12003",
+    "product_readable": false
+  },
+  "candidate_provenance": {
+    "source_candidate_id": "CE-STATE-001",
+    "relationship": "distinct implementation experiment using same broad goal-revision research theme; different CSV task, prompts, artifact contract, scorer and measurement instance",
+    "source_owner": "Worker2",
+    "source_candidate_modified": false
+  },
+  "current_mac_allowlist_ref": "runs/isolated/common-agent-goal-revision-20261216-02/mac-run-allowlist-current.json",
+  "mac_authorization": {
+    "status": "blocked_preflight_before_ui_no_reuse",
+    "authorization_ref": "runs/isolated/common-agent-goal-revision-20261216-02/mac-run-authorization-W1-MAC-GOAL-REVISION-AUTH-01.json",
+    "allowlist_ref": "runs/isolated/common-agent-goal-revision-20261216-02/mac-run-allowlist-current.json",
+    "d13_identity_ref": "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-identities.json",
+    "d13_final_check_ref": "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-not-started-verification.json",
+    "material_verification_ref": "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-material-reverification-20261216.json",
+    "authorization_sync_ref": "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-authorization-sync-verification-20261216.json",
+    "operator_prompt_ref": "runs/isolated/common-agent-goal-revision-20261216-02/docs/MAC-COMPUTER-USE-PROMPT-AUTH-GATED-20261216.md",
+    "arms": 6,
+    "run_authorized": false,
+    "max_runs_per_arm": 1,
+    "d13_state": "not_started_terminal_for_current_run_ids",
+    "formal_admission_approved": false,
+    "formal_ranking_approved": false,
+    "submitted_tasks": 0,
+    "next_action": "Provide current product-specific admission cards and exact synthetic canary instructions. If another attempt is desired, obtain fresh explicit exploratory authorization and create new D13 identities linked to these terminal not_started attempts. Do not reuse the current six run IDs.",
+    "d13_reconciliation_ref": "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-not-started-reconciliation.json",
+    "preflight_report_ref": "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-preflight-incoming/attempt01/status.md",
+    "preflight_report_sha256": "209eee6524492b8fc200918ce3c1cb49e6cf814513ad9eda6d7e3da98de8ef5a",
+    "completed_tasks": 0,
+    "d13_prelaunch_reservation_check_ref": "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-final-check.json"
+  }
+}

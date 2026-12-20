@@ -21,6 +21,7 @@ import {createHash} from 'node:crypto';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {loadChatAnywhereCredentialForRun, clearLoadedChatAnywhereCredential} from '../runner/chatanywhere-credential.mjs';
+import {normalizeExecutionContract, buildExecutionPreflightCommand, executionContractSha256, parseExecutionPreflight} from './execution-preflight.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const args = process.argv.slice(2);
@@ -218,6 +219,43 @@ const mounts = [
   `${codexHomeDir}:/codexhome`,
 ];
 
+const taskExecutionContract = caseDef.execution_contract ?? {};
+const expectedArtifactDirs = (caseDef.expected_artifacts ?? [])
+  .map(artifact => path.posix.dirname(String(artifact).replaceAll('\\', '/')))
+  .filter(directory => directory !== '.')
+  .map(directory => ({path: directory, writable: true, create_if_missing: true}));
+const executionContract = normalizeExecutionContract({
+  ...taskExecutionContract,
+  working_directory: taskExecutionContract.working_directory ?? '/workspace',
+  directories: [
+    {path: 'inputs', readable: true},
+    {path: 'outputs', writable: true},
+    ...expectedArtifactDirs,
+    ...(taskExecutionContract.directories ?? []),
+  ],
+  interpreters: [
+    {command: 'node', version_args: ['--version']},
+    ...(taskExecutionContract.interpreters ?? []),
+  ],
+  tools: [
+    {name: 'sh'},
+    {name: 'id'},
+    {name: 'stat'},
+    {name: 'realpath'},
+    {name: 'awk'},
+    {name: 'mkdir'},
+    {name: 'rm'},
+    {name: 'codex'},
+    ...(taskExecutionContract.tools ?? []),
+  ],
+  mounts: [
+    {target: '/workspace', read_only: false},
+    {target: '/codexhome', read_only: false},
+    ...(taskExecutionContract.mounts ?? []),
+  ],
+}, {productCommand: 'codex', productHome: '/codexhome'});
+const executionPreflightCommand = buildExecutionPreflightCommand(executionContract);
+
 // 与 adapters/codex.mjs 的 ChatAnywhere 分支一致；容器内不加 windows.sandbox。
 const codexArgs = [
   'exec', '--strict-config',
@@ -232,7 +270,7 @@ const codexArgs = [
   '--sandbox', 'danger-full-access',
   '--ignore-rules', '--skip-git-repo-check', '--ephemeral', '--json', '-',
 ];
-const containerScript = ['cd /workspace', `exec codex ${codexArgs.join(' ')}`].join(' && ');
+const containerScript = ['cd /workspace', executionPreflightCommand, `exec codex ${codexArgs.join(' ')}`].join(' && ');
 
 // 显式命名：`timeout` 杀掉 docker CLI 时容器不会被回收，需要能按名字强制移除。
 const containerName = `harness-eval-codex-run-${short}`;
@@ -260,6 +298,7 @@ if (timedOut && !String(run.error?.message ?? '').includes('ENOENT')) {
 const scrubCredential = text => relaySecret ? String(text).split(relaySecret).join('[REDACTED]') : String(text);
 const stdout = scrubCredential(run.stdout ?? '');
 const stderr = scrubCredential(run.stderr ?? '');
+const executionPreflight = parseExecutionPreflight(stderr);
 await writeFile(path.join(runDir, 'stdout.log'), stdout, 'utf8');
 await writeFile(path.join(runDir, 'stderr.log'), stderr, 'utf8');
 clearLoadedChatAnywhereCredential(credential);
@@ -434,6 +473,13 @@ const runRecord = {
       spawn_error: run.error?.message ?? null,
     },
     error: run.status === 0 || timedOut ? null : (stderr.slice(-400) || null),
+  },
+  execution_preflight: {
+    contract_version: executionContract.version,
+    contract_sha256: executionContractSha256(executionContract),
+    source: 'case.json execution_contract plus runner baseline checks',
+    result: executionPreflight,
+    not_applicable: executionContract.not_applicable,
   },
   artifacts,
   observations: [

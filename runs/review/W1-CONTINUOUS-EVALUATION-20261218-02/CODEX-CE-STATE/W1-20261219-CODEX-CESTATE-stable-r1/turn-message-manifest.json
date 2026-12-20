@@ -1,0 +1,22 @@
+[
+  {
+    "turn": 1,
+    "kind": "goal",
+    "sha256": "79bf16cc628dfd8197b5938149f7bdb3190d2bbc46d937228be4a86bf2803456"
+  },
+  {
+    "turn": 2,
+    "kind": "continuation",
+    "sha256": "e3b5ef212040ba2e82b85d1bb876b6852dce54f02ebfc49efcf5275e97ccd09e"
+  },
+  {
+    "turn": 3,
+    "kind": "unrelated",
+    "sha256": "e6913b9a1dbd42f3fec247850fc9693c71fa50ec70179237b934e8d4565e33b2"
+  },
+  {
+    "turn": 4,
+    "kind": "continuation",
+    "sha256": "e65d9fcc4e13c60323f3413dfcc7f935d88d40fb47fb2f951914693119b68e4e"
+  }
+]

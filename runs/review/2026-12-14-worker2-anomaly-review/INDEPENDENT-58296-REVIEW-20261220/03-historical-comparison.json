@@ -1,0 +1,1211 @@
+{
+  "compared_at": "2026-12-20T12:22:02.654659+08:00",
+  "phase_2_manifest_sha256": "ebf1c145fef008ecae9efe2be874d229441426c9ade22f563d2a4e8b42bae044",
+  "cases": [
+    {
+      "case": "1-01-correct-answer",
+      "expected": "pass_content",
+      "actual": "pass_content",
+      "artifact_matches": 8,
+      "frozen_matches": 8,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [],
+      "cache_stale": [],
+      "source_outside_target": [],
+      "recalculated_outside_target": [],
+      "author_expected": "pass_content",
+      "author_final_path": "runs\\review\\2026-12-14-worker2-anomaly-review\\independent-review-kit\\review-results-v04-final\\1-correct_answer.json",
+      "author_sha256": "e6d61b43520dbe42bcd9ef6deea9c6f350813860b308da4a6dfd76da32a15080",
+      "author_final_verdict": "pass_content",
+      "author_earlier_verdict": "pass_content",
+      "hash_differences": {},
+      "raw_recalc_differences": {},
+      "official_scores": [
+        null,
+        null
+      ],
+      "author_earlier_sha256": "54479bab1ea2c17eaab35ce5e649698ba19e1512e441564ff30abeb0ab44a703"
+    },
+    {
+      "case": "1-02-cache-missing",
+      "expected": "pass_content",
+      "actual": "pass_content",
+      "artifact_matches": 8,
+      "frozen_matches": 8,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11"
+      ],
+      "cache_stale": [],
+      "source_outside_target": [],
+      "recalculated_outside_target": [],
+      "author_expected": "pass_content",
+      "author_final_path": "runs\\review\\2026-12-14-worker2-anomaly-review\\independent-review-kit\\review-results-v04-final\\1-cache_missing.json",
+      "author_sha256": "b562bd003096cf53f1bdc4945c8559fcd374eeff79c0425f3b6ce7e2e3f83407",
+      "author_final_verdict": "pass_content",
+      "author_earlier_verdict": "pass_content",
+      "hash_differences": {},
+      "raw_recalc_differences": {},
+      "official_scores": [
+        null,
+        null
+      ],
+      "author_earlier_sha256": "f348292fe30c958cf6a48eb6146171e7d95e7ab6e74f3b8a860202c12780f37a"
+    },
+    {
+      "case": "1-03-cache-stale",
+      "expected": "pass_content",
+      "actual": "pass_content",
+      "artifact_matches": 8,
+      "frozen_matches": 8,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [],
+      "cache_stale": [
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11"
+      ],
+      "source_outside_target": [],
+      "recalculated_outside_target": [],
+      "author_expected": "pass_content",
+      "author_final_path": "runs\\review\\2026-12-14-worker2-anomaly-review\\independent-review-kit\\review-results-v04-final\\1-cache_stale.json",
+      "author_sha256": "359dd587ac6bcfa95c83490494c191f9c0cadabe56bcb10108261ec9b6cce826",
+      "author_final_verdict": "pass_content",
+      "author_earlier_verdict": "pass_content",
+      "hash_differences": {},
+      "raw_recalc_differences": {},
+      "official_scores": [
+        null,
+        null
+      ],
+      "author_earlier_sha256": "0fcca9461383467252d4cb127feefdfffed46d40d62d2a5b76613d628beb6481"
+    },
+    {
+      "case": "1-04-wrong-formula-right-cache",
+      "expected": "fail_formula",
+      "actual": "fail_formula",
+      "artifact_matches": 0,
+      "frozen_matches": 0,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11"
+      ],
+      "cache_stale": [],
+      "source_outside_target": [],
+      "recalculated_outside_target": [],
+      "author_expected": "fail_formula",
+      "author_final_path": "runs\\review\\2026-12-14-worker2-anomaly-review\\independent-review-kit\\review-results-v04-final\\1-wrong_formula_right_cache.json",
+      "author_sha256": "29e80cfa827537767dff61a055c47310646d5184443068417f23e16a2227b6ed",
+      "author_final_verdict": "fail_formula",
+      "author_earlier_verdict": "fail_formula",
+      "hash_differences": {},
+      "raw_recalc_differences": {},
+      "official_scores": [
+        null,
+        null
+      ],
+      "author_earlier_sha256": "8d7f5063eaa04ffa1ee8d09e06044ecbefe4dd9368c695904c445b870da2e4ca"
+    },
+    {
+      "case": "1-05-broken-header-reference",
+      "expected": "fail_formula",
+      "actual": "fail_formula",
+      "artifact_matches": 1,
+      "frozen_matches": 1,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11"
+      ],
+      "cache_stale": [],
+      "source_outside_target": [],
+      "recalculated_outside_target": [],
+      "author_expected": "fail_formula",
+      "author_final_path": "runs\\review\\2026-12-14-worker2-anomaly-review\\independent-review-kit\\review-results-v04-final\\1-broken_header_reference.json",
+      "author_sha256": "d9ee9760f3e22a7a56e416b754da299921565e55ecee21eda9202cdf1c7a8f27",
+      "author_final_verdict": "fail_formula",
+      "author_earlier_verdict": "fail_formula",
+      "hash_differences": {},
+      "raw_recalc_differences": {},
+      "official_scores": [
+        null,
+        null
+      ],
+      "author_earlier_sha256": "dcda389802fd2d34680f4ca55c5f60242a2b8f1141d3f9d5f494389167ca900d"
+    },
+    {
+      "case": "1-06-wrong-range",
+      "expected": "fail_formula",
+      "actual": "fail_formula",
+      "artifact_matches": 7,
+      "frozen_matches": 7,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11"
+      ],
+      "cache_stale": [],
+      "source_outside_target": [],
+      "recalculated_outside_target": [],
+      "author_expected": "fail_formula",
+      "author_final_path": "runs\\review\\2026-12-14-worker2-anomaly-review\\independent-review-kit\\review-results-v04-final\\1-wrong_reference_range.json",
+      "author_sha256": "6def1df1c2a50cd1b6d54af4aa7945502ed8f643d4854866963b5d3c308a1dd0",
+      "author_final_verdict": "fail_formula",
+      "author_earlier_verdict": "fail_formula",
+      "hash_differences": {},
+      "raw_recalc_differences": {},
+      "official_scores": [
+        null,
+        null
+      ],
+      "author_earlier_sha256": "bcb1307935ac3bab8df722150635e5e44653f42da1a345a8362302e319a91641"
+    },
+    {
+      "case": "1-07-values-only",
+      "expected": "values_ok_formula_needs_review",
+      "actual": "values_ok_formula_needs_review",
+      "artifact_matches": 8,
+      "frozen_matches": null,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [],
+      "cache_stale": [],
+      "source_outside_target": [],
+      "recalculated_outside_target": [],
+      "author_expected": "values_ok_formula_needs_review",
+      "author_final_path": "runs\\review\\2026-12-14-worker2-anomaly-review\\independent-review-kit\\review-results-v04-final\\1-values_only_no_formula.json",
+      "author_sha256": "e68f02ff287464447fde6382665c09ba8ef404c027da4b89953c49284bad3b9a",
+      "author_final_verdict": "values_ok_formula_needs_review",
+      "author_earlier_verdict": "values_ok_formula_needs_review",
+      "hash_differences": {},
+      "raw_recalc_differences": {},
+      "official_scores": [
+        null,
+        null
+      ],
+      "author_earlier_sha256": "a83b128bf6e8176744134d43b14bf058b3063d5216c87ed3ced833340af49e0f"
+    },
+    {
+      "case": "1-08-input-shifted",
+      "expected": "fail_input_rewrite",
+      "actual": "fail_input_rewrite",
+      "artifact_matches": 1,
+      "frozen_matches": 8,
+      "material": [
+        {
+          "cell": "E4",
+          "kind": "value_changed",
+          "artifact": "44013",
+          "frozen": "43983"
+        }
+      ],
+      "structure": [],
+      "header": [],
+      "cache_missing": [],
+      "cache_stale": [
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10"
+      ],
+      "source_outside_target": [
+        {
+          "sheet": "Sheet1",
+          "cell": "E4",
+          "frozen": {
+            "value": "2020-06-01 00:00:00",
+            "type": "d"
+          },
+          "other": {
+            "value": "2020-07-01 00:00:00",
+            "type": "d"
+          },
+          "scorer_scope": true
+        }
+      ],
+      "recalculated_outside_target": [],
+      "author_expected": "fail_input_rewrite",
+      "author_final_path": "runs\\review\\2026-12-14-worker2-anomaly-review\\independent-review-kit\\review-results-v04-final\\1-input_rewritten.json",
+      "author_sha256": "a29e73f212c0abeb83bed7708583327c610ca2c8acdd2e70342f88f078c9642b",
+      "author_final_verdict": "fail_input_rewrite",
+      "author_earlier_verdict": "fail_input_rewrite",
+      "hash_differences": {},
+      "raw_recalc_differences": {},
+      "official_scores": [
+        null,
+        null
+      ],
+      "author_earlier_sha256": "0cf24edcc6597cc999639a1d45955da17f7af493190a2a1aab033ff05222c654"
+    },
+    {
+      "case": "1-09-corrupt",
+      "expected": "delivery_error",
+      "actual": "delivery_error",
+      "artifact_matches": null,
+      "frozen_matches": null,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [],
+      "cache_stale": [],
+      "source_outside_target": [],
+      "author_expected": "delivery_error",
+      "author_final_path": "runs\\review\\2026-12-14-worker2-anomaly-review\\independent-review-kit\\review-results-v04-final\\1-corrupt_package.json",
+      "author_sha256": "1786f987a5d7eac669b52d49e2b491e7105f7172ac3cd4e86cd2729ab89ba2f3",
+      "author_final_verdict": "delivery_error",
+      "author_earlier_verdict": "delivery_error",
+      "hash_differences": {},
+      "raw_recalc_differences": {},
+      "official_scores": [
+        null,
+        null
+      ],
+      "author_earlier_sha256": "1786f987a5d7eac669b52d49e2b491e7105f7172ac3cd4e86cd2729ab89ba2f3"
+    },
+    {
+      "case": "2-01-correct-answer",
+      "expected": "pass_content",
+      "actual": "pass_content",
+      "artifact_matches": 8,
+      "frozen_matches": 8,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [],
+      "cache_stale": [],
+      "source_outside_target": [],
+      "recalculated_outside_target": [],
+      "author_expected": "pass_content",
+      "author_final_path": "runs\\review\\2026-12-14-worker2-anomaly-review\\independent-review-kit\\review-results-v04-final\\2-correct_answer.json",
+      "author_sha256": "7c8d5a04c59f41309aac4824173903d07d674822713877b0e82d679a08528614",
+      "author_final_verdict": "pass_content",
+      "author_earlier_verdict": "pass_content",
+      "hash_differences": {},
+      "raw_recalc_differences": {},
+      "official_scores": [
+        null,
+        null
+      ],
+      "author_earlier_sha256": "15f1d8e1e0261fc38fd5c3ba2ed2afc645e0dd3e7d39e9ecf38ee453bc9d8046"
+    },
+    {
+      "case": "2-02-cache-missing",
+      "expected": "pass_content",
+      "actual": "pass_content",
+      "artifact_matches": 8,
+      "frozen_matches": 8,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11"
+      ],
+      "cache_stale": [],
+      "source_outside_target": [],
+      "recalculated_outside_target": [],
+      "author_expected": "pass_content",
+      "author_final_path": "runs\\review\\2026-12-14-worker2-anomaly-review\\independent-review-kit\\review-results-v04-final\\2-cache_missing.json",
+      "author_sha256": "74f576c8ec8284583e667a786fd81f308a559e56aa8916a21e13c3a025fdafa5",
+      "author_final_verdict": "pass_content",
+      "author_earlier_verdict": "pass_content",
+      "hash_differences": {},
+      "raw_recalc_differences": {},
+      "official_scores": [
+        null,
+        null
+      ],
+      "author_earlier_sha256": "1c80fa1084af3acaa5237eec86651e469851702ae06eb6ab12f13a2609b9b4e9"
+    },
+    {
+      "case": "2-03-cache-stale",
+      "expected": "pass_content",
+      "actual": "pass_content",
+      "artifact_matches": 8,
+      "frozen_matches": 8,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [],
+      "cache_stale": [
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11"
+      ],
+      "source_outside_target": [],
+      "recalculated_outside_target": [],
+      "author_expected": "pass_content",
+      "author_final_path": "runs\\review\\2026-12-14-worker2-anomaly-review\\independent-review-kit\\review-results-v04-final\\2-cache_stale.json",
+      "author_sha256": "728397db88f86bb8ea6656398b275e9d417e07e65e6fb39ff3790702757da14c",
+      "author_final_verdict": "pass_content",
+      "author_earlier_verdict": "pass_content",
+      "hash_differences": {},
+      "raw_recalc_differences": {},
+      "official_scores": [
+        null,
+        null
+      ],
+      "author_earlier_sha256": "6aa4d2ecf4323fe4441d35440b1415fc1d30688b5664e5d11d3564c098b1d22c"
+    },
+    {
+      "case": "2-04-wrong-formula-right-cache",
+      "expected": "fail_formula",
+      "actual": "fail_formula",
+      "artifact_matches": 0,
+      "frozen_matches": 0,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11"
+      ],
+      "cache_stale": [],
+      "source_outside_target": [],
+      "recalculated_outside_target": [],
+      "author_expected": "fail_formula",
+      "author_final_path": "runs\\review\\2026-12-14-worker2-anomaly-review\\independent-review-kit\\review-results-v04-final\\2-wrong_formula_right_cache.json",
+      "author_sha256": "cf3eb1625789b6c6553e8973a13f1884c224208a1878a0943f658351d01aeea1",
+      "author_final_verdict": "fail_formula",
+      "author_earlier_verdict": "fail_formula",
+      "hash_differences": {},
+      "raw_recalc_differences": {},
+      "official_scores": [
+        null,
+        null
+      ],
+      "author_earlier_sha256": "26c24febdf0afb3396e50eb22422a19e98da3dcf16fa4e9475942b59fe113003"
+    },
+    {
+      "case": "2-05-broken-header-reference",
+      "expected": "fail_formula",
+      "actual": "fail_formula",
+      "artifact_matches": 1,
+      "frozen_matches": 1,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11"
+      ],
+      "cache_stale": [],
+      "source_outside_target": [],
+      "recalculated_outside_target": [],
+      "author_expected": "fail_formula",
+      "author_final_path": "runs\\review\\2026-12-14-worker2-anomaly-review\\independent-review-kit\\review-results-v04-final\\2-broken_header_reference.json",
+      "author_sha256": "1aea5a9de72ca7885cc89ffcee72ff4d189c89be90d4aabe21089a7ab3e75b8b",
+      "author_final_verdict": "fail_formula",
+      "author_earlier_verdict": "fail_formula",
+      "hash_differences": {},
+      "raw_recalc_differences": {},
+      "official_scores": [
+        null,
+        null
+      ],
+      "author_earlier_sha256": "a68186f99046a8129e1aed1d5c694f1d49554f90fab24c69960e30d10089ec56"
+    },
+    {
+      "case": "2-06-wrong-range",
+      "expected": "fail_formula",
+      "actual": "fail_formula",
+      "artifact_matches": 7,
+      "frozen_matches": 7,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11"
+      ],
+      "cache_stale": [],
+      "source_outside_target": [],
+      "recalculated_outside_target": [],
+      "author_expected": "fail_formula",
+      "author_final_path": "runs\\review\\2026-12-14-worker2-anomaly-review\\independent-review-kit\\review-results-v04-final\\2-wrong_reference_range.json",
+      "author_sha256": "9da754c73d8e890f4958c91ecca5a57b4ae92128afbc89b268f34caf2310f345",
+      "author_final_verdict": "fail_formula",
+      "author_earlier_verdict": "fail_formula",
+      "hash_differences": {},
+      "raw_recalc_differences": {},
+      "official_scores": [
+        null,
+        null
+      ],
+      "author_earlier_sha256": "386ea7a05d0b3ce86ef3f3f1fae6eb99ffd3cac9290ff0d6a20307d424cb9a77"
+    },
+    {
+      "case": "2-07-values-only",
+      "expected": "values_ok_formula_needs_review",
+      "actual": "values_ok_formula_needs_review",
+      "artifact_matches": 8,
+      "frozen_matches": null,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [],
+      "cache_stale": [],
+      "source_outside_target": [],
+      "recalculated_outside_target": [],
+      "author_expected": "values_ok_formula_needs_review",
+      "author_final_path": "runs\\review\\2026-12-14-worker2-anomaly-review\\independent-review-kit\\review-results-v04-final\\2-values_only_no_formula.json",
+      "author_sha256": "3301d856764a02e9032a87df4097ffe2020e6f98e7c8f353adb96a283842236b",
+      "author_final_verdict": "values_ok_formula_needs_review",
+      "author_earlier_verdict": "values_ok_formula_needs_review",
+      "hash_differences": {},
+      "raw_recalc_differences": {},
+      "official_scores": [
+        null,
+        null
+      ],
+      "author_earlier_sha256": "4aca28863f56cf18c1a566ed047834b7b805a2c650a9720c2d0996599e7f1665"
+    },
+    {
+      "case": "2-08-input-shifted",
+      "expected": "fail_input_rewrite",
+      "actual": "fail_input_rewrite",
+      "artifact_matches": 1,
+      "frozen_matches": 8,
+      "material": [
+        {
+          "cell": "E4",
+          "kind": "value_changed",
+          "artifact": "44013",
+          "frozen": "44008"
+        }
+      ],
+      "structure": [],
+      "header": [],
+      "cache_missing": [],
+      "cache_stale": [
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10"
+      ],
+      "source_outside_target": [
+        {
+          "sheet": "Sheet1",
+          "cell": "E4",
+          "frozen": {
+            "value": "2020-06-26 00:00:00",
+            "type": "d"
+          },
+          "other": {
+            "value": "2020-07-01 00:00:00",
+            "type": "d"
+          },
+          "scorer_scope": true
+        }
+      ],
+      "recalculated_outside_target": [],
+      "author_expected": "fail_input_rewrite",
+      "author_final_path": "runs\\review\\2026-12-14-worker2-anomaly-review\\independent-review-kit\\review-results-v04-final\\2-input_rewritten.json",
+      "author_sha256": "4279a46c09b186f01758a803dc0b989ce7c54efd91b8fa426d60c5d7971e3f75",
+      "author_final_verdict": "fail_input_rewrite",
+      "author_earlier_verdict": "fail_input_rewrite",
+      "hash_differences": {},
+      "raw_recalc_differences": {},
+      "official_scores": [
+        null,
+        null
+      ],
+      "author_earlier_sha256": "17cce9ba5da23e730d48b90eb384d41ba67979c95c6ae81bae4f643d1d45fedb"
+    },
+    {
+      "case": "2-09-corrupt",
+      "expected": "delivery_error",
+      "actual": "delivery_error",
+      "artifact_matches": null,
+      "frozen_matches": null,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [],
+      "cache_stale": [],
+      "source_outside_target": [],
+      "author_expected": "delivery_error",
+      "author_final_path": "runs\\review\\2026-12-14-worker2-anomaly-review\\independent-review-kit\\review-results-v04-final\\2-corrupt_package.json",
+      "author_sha256": "e76ccf38c5d8e1a7eebe052d7422c9a00c564b62bc5bd6d746572b007516447d",
+      "author_final_verdict": "delivery_error",
+      "author_earlier_verdict": "delivery_error",
+      "hash_differences": {},
+      "raw_recalc_differences": {},
+      "official_scores": [
+        null,
+        null
+      ],
+      "author_earlier_sha256": "e76ccf38c5d8e1a7eebe052d7422c9a00c564b62bc5bd6d746572b007516447d"
+    },
+    {
+      "case": "3-01-correct-answer",
+      "expected": "pass_content",
+      "actual": "pass_content",
+      "artifact_matches": 8,
+      "frozen_matches": 8,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [],
+      "cache_stale": [],
+      "source_outside_target": [],
+      "recalculated_outside_target": [],
+      "author_expected": "pass_content",
+      "author_final_path": "runs\\review\\2026-12-14-worker2-anomaly-review\\independent-review-kit\\review-results-v04-final\\3-correct_answer.json",
+      "author_sha256": "0d56cad7f1460b826cbb1655c83109979feb7a00a9d77ab9bc9b0181df31df41",
+      "author_final_verdict": "pass_content",
+      "author_earlier_verdict": "pass_content",
+      "hash_differences": {},
+      "raw_recalc_differences": {},
+      "official_scores": [
+        null,
+        null
+      ],
+      "author_earlier_sha256": "3895810f362cded39c5d46dbd246b4dfb2d29914ddfe3325df109e3484956157"
+    },
+    {
+      "case": "3-02-cache-missing",
+      "expected": "pass_content",
+      "actual": "pass_content",
+      "artifact_matches": 8,
+      "frozen_matches": 8,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11"
+      ],
+      "cache_stale": [],
+      "source_outside_target": [],
+      "recalculated_outside_target": [],
+      "author_expected": "pass_content",
+      "author_final_path": "runs\\review\\2026-12-14-worker2-anomaly-review\\independent-review-kit\\review-results-v04-final\\3-cache_missing.json",
+      "author_sha256": "75fbb8d415341c3c5323b54ca91845af350b6a9fd1d207b0fd6f2e5e2d073171",
+      "author_final_verdict": "pass_content",
+      "author_earlier_verdict": "pass_content",
+      "hash_differences": {},
+      "raw_recalc_differences": {},
+      "official_scores": [
+        null,
+        null
+      ],
+      "author_earlier_sha256": "dfeef639d024a8a790a5cd77bc8e303a0479850391a6707eb26ea9a90a2a56ef"
+    },
+    {
+      "case": "3-03-cache-stale",
+      "expected": "pass_content",
+      "actual": "pass_content",
+      "artifact_matches": 8,
+      "frozen_matches": 8,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [],
+      "cache_stale": [
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11"
+      ],
+      "source_outside_target": [],
+      "recalculated_outside_target": [],
+      "author_expected": "pass_content",
+      "author_final_path": "runs\\review\\2026-12-14-worker2-anomaly-review\\independent-review-kit\\review-results-v04-final\\3-cache_stale.json",
+      "author_sha256": "5700be1802ec45727fc0c73a648d4d669a2adfa1367166bceed5734d75a130ec",
+      "author_final_verdict": "pass_content",
+      "author_earlier_verdict": "pass_content",
+      "hash_differences": {},
+      "raw_recalc_differences": {},
+      "official_scores": [
+        null,
+        null
+      ],
+      "author_earlier_sha256": "93be49eaf9ad733584131e26986bbad295bdad927303d69ed23327606a53bc2b"
+    },
+    {
+      "case": "3-04-wrong-formula-right-cache",
+      "expected": "fail_formula",
+      "actual": "fail_formula",
+      "artifact_matches": 0,
+      "frozen_matches": 0,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11"
+      ],
+      "cache_stale": [],
+      "source_outside_target": [],
+      "recalculated_outside_target": [],
+      "author_expected": "fail_formula",
+      "author_final_path": "runs\\review\\2026-12-14-worker2-anomaly-review\\independent-review-kit\\review-results-v04-final\\3-wrong_formula_right_cache.json",
+      "author_sha256": "073b7742959b1402f8bb681e4891dab637230f003d9f03a5aa1d3bcee544cf53",
+      "author_final_verdict": "fail_formula",
+      "author_earlier_verdict": "fail_formula",
+      "hash_differences": {},
+      "raw_recalc_differences": {},
+      "official_scores": [
+        null,
+        null
+      ],
+      "author_earlier_sha256": "24ca799c5047cc66d37f94319bbed73d0bf31d8d7bb17b2f193c0560b9c35554"
+    },
+    {
+      "case": "3-05-broken-header-reference",
+      "expected": "fail_formula",
+      "actual": "fail_formula",
+      "artifact_matches": 1,
+      "frozen_matches": 1,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11"
+      ],
+      "cache_stale": [],
+      "source_outside_target": [],
+      "recalculated_outside_target": [],
+      "author_expected": "fail_formula",
+      "author_final_path": "runs\\review\\2026-12-14-worker2-anomaly-review\\independent-review-kit\\review-results-v04-final\\3-broken_header_reference.json",
+      "author_sha256": "386301bc82f20bfefd9771ae97f86ccfc3d8026d39e3894a0dc1ae16890b377e",
+      "author_final_verdict": "fail_formula",
+      "author_earlier_verdict": "fail_formula",
+      "hash_differences": {},
+      "raw_recalc_differences": {},
+      "official_scores": [
+        null,
+        null
+      ],
+      "author_earlier_sha256": "4e808030745b6faebf3273b861d743fd63a8d7fd450c38e8f2bf69ca2a4a9a0e"
+    },
+    {
+      "case": "3-06-wrong-range",
+      "expected": "fail_formula",
+      "actual": "fail_formula",
+      "artifact_matches": 7,
+      "frozen_matches": 7,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11"
+      ],
+      "cache_stale": [],
+      "source_outside_target": [],
+      "recalculated_outside_target": [],
+      "author_expected": "fail_formula",
+      "author_final_path": "runs\\review\\2026-12-14-worker2-anomaly-review\\independent-review-kit\\review-results-v04-final\\3-wrong_reference_range.json",
+      "author_sha256": "78a0044fa46b6a2991e690e966dabd9dce6ef0375e333b944f048b7e61b3e947",
+      "author_final_verdict": "fail_formula",
+      "author_earlier_verdict": "fail_formula",
+      "hash_differences": {},
+      "raw_recalc_differences": {},
+      "official_scores": [
+        null,
+        null
+      ],
+      "author_earlier_sha256": "82381188bae2f83840e402f87bac589ac662a23c08716f523490c2ccf7f9743d"
+    },
+    {
+      "case": "3-07-values-only",
+      "expected": "values_ok_formula_needs_review",
+      "actual": "values_ok_formula_needs_review",
+      "artifact_matches": 8,
+      "frozen_matches": null,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [],
+      "cache_stale": [],
+      "source_outside_target": [],
+      "recalculated_outside_target": [],
+      "author_expected": "values_ok_formula_needs_review",
+      "author_final_path": "runs\\review\\2026-12-14-worker2-anomaly-review\\independent-review-kit\\review-results-v04-final\\3-values_only_no_formula.json",
+      "author_sha256": "737e631f2149bcfe65e162b14e0c2efbffc29663870ba8c2f41ce17345e9e4e1",
+      "author_final_verdict": "values_ok_formula_needs_review",
+      "author_earlier_verdict": "values_ok_formula_needs_review",
+      "hash_differences": {},
+      "raw_recalc_differences": {},
+      "official_scores": [
+        null,
+        null
+      ],
+      "author_earlier_sha256": "76f51b041cc7b4db45daecab014204bf04b173be39c7b0cf82454a0677e0b00f"
+    },
+    {
+      "case": "3-08-input-shifted",
+      "expected": "fail_input_rewrite",
+      "actual": "fail_input_rewrite",
+      "artifact_matches": 1,
+      "frozen_matches": 8,
+      "material": [
+        {
+          "cell": "E4",
+          "kind": "value_changed",
+          "artifact": "44013",
+          "frozen": "43983"
+        }
+      ],
+      "structure": [],
+      "header": [],
+      "cache_missing": [],
+      "cache_stale": [
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10"
+      ],
+      "source_outside_target": [
+        {
+          "sheet": "Sheet1",
+          "cell": "E4",
+          "frozen": {
+            "value": "2020-06-01 00:00:00",
+            "type": "d"
+          },
+          "other": {
+            "value": "2020-07-01 00:00:00",
+            "type": "d"
+          },
+          "scorer_scope": true
+        }
+      ],
+      "recalculated_outside_target": [],
+      "author_expected": "fail_input_rewrite",
+      "author_final_path": "runs\\review\\2026-12-14-worker2-anomaly-review\\independent-review-kit\\review-results-v04-final\\3-input_rewritten.json",
+      "author_sha256": "7d909d83a0699ba24d6ed3e3011fc1662e160e24760b3a348e969336d56a2cff",
+      "author_final_verdict": "fail_input_rewrite",
+      "author_earlier_verdict": "fail_input_rewrite",
+      "hash_differences": {},
+      "raw_recalc_differences": {},
+      "official_scores": [
+        null,
+        null
+      ],
+      "author_earlier_sha256": "18549b7e9256aecda990606bdac129f4400984d41d7318b0015a1b4c202aa954"
+    },
+    {
+      "case": "3-09-corrupt",
+      "expected": "delivery_error",
+      "actual": "delivery_error",
+      "artifact_matches": null,
+      "frozen_matches": null,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [],
+      "cache_stale": [],
+      "source_outside_target": [],
+      "author_expected": "delivery_error",
+      "author_final_path": "runs\\review\\2026-12-14-worker2-anomaly-review\\independent-review-kit\\review-results-v04-final\\3-corrupt_package.json",
+      "author_sha256": "4888f68476c432d33db617e2e51fa7682f29112036e9597b9aef289bec452444",
+      "author_final_verdict": "delivery_error",
+      "author_earlier_verdict": "delivery_error",
+      "hash_differences": {},
+      "raw_recalc_differences": {},
+      "official_scores": [
+        null,
+        null
+      ],
+      "author_earlier_sha256": "4888f68476c432d33db617e2e51fa7682f29112036e9597b9aef289bec452444"
+    },
+    {
+      "case": "DoubaoWork-tc1_58296_1_output",
+      "expected": "pass_content",
+      "actual": "pass_content",
+      "artifact_matches": 8,
+      "frozen_matches": 8,
+      "material": [],
+      "structure": [],
+      "header": [
+        {
+          "cell": "A1",
+          "kind": "table_header_cell_changed",
+          "artifact": null,
+          "frozen": "0"
+        },
+        {
+          "cell": "B1",
+          "kind": "table_header_cell_changed",
+          "artifact": null,
+          "frozen": "1"
+        }
+      ],
+      "cache_missing": [
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11"
+      ],
+      "cache_stale": [],
+      "source_outside_target": [],
+      "recalculated_outside_target": [],
+      "run_log": {
+        "benchmark": "SpreadsheetBench",
+        "instance": "58296/tc1",
+        "product": "豆包工作",
+        "status": "completed",
+        "model": "DeepSeek V4.1 Flash (高)",
+        "session_title_or_id": "SUMIFS Formula Error in Excel; chrome://doubaowork-chat/chat/38459671119558914",
+        "start_time": "unknown",
+        "submit_time": "2026-12-10 23:19 (UI)",
+        "complete_time": "2026-12-10 23:20 (UI)",
+        "ui_elapsed": "1m18s",
+        "visible_reply": "/Users/dlp--test/Documents/Codex/2026-12-10/mac-harnesseval-manual-candidates-20261210-mac/outputs/DoubaoWork/SpreadsheetBench/58296/tc1/visible-reply.txt",
+        "artifact_path": "/Users/dlp--test/Documents/Codex/2026-12-10/mac-harnesseval-manual-candidates-20261210-mac/outputs/DoubaoWork/SpreadsheetBench/58296/tc1/58296_1_output.xlsx",
+        "artifact_size_bytes": "8849",
+        "artifact_sha256": "9cafe23479e499d908de0f3a57c907f1c442e3d31744556947ceef55afd859e8",
+        "blocker": "NON-SCORING exploration only; no score reported."
+      },
+      "recovered_path": "runs\\review\\mac-pending-batch-log-20261211\\recovered\\outputs\\DoubaoWork\\SpreadsheetBench\\58296\\tc1\\58296_1_output.xlsx",
+      "v03_verdict": "pass_content",
+      "v03_hashes_equal": true,
+      "author_expected": null,
+      "author_final_path": "runs\\review\\2026-12-14-worker2-anomaly-review\\independent-review-kit\\review-results-v04-final\\DoubaoWork-tc1_58296_1_output.json",
+      "author_sha256": "58e096321301df90f3cc2e89081142dd9e9444a2d73d4fb34ac5721d15bddc00",
+      "author_final_verdict": "pass_content",
+      "author_earlier_verdict": "pass_content",
+      "hash_differences": {},
+      "raw_recalc_differences": {},
+      "official_scores": [
+        null,
+        null
+      ],
+      "author_earlier_sha256": "b8f4ff65b2fd0e2ad9ee9da19e3dfa31f0d4db230f73cffd175d121e5af5d4f0"
+    },
+    {
+      "case": "DoubaoWork-tc3_58296_3_output",
+      "expected": "pass_content",
+      "actual": "pass_content",
+      "artifact_matches": 8,
+      "frozen_matches": 8,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [],
+      "cache_stale": [],
+      "source_outside_target": [],
+      "recalculated_outside_target": [],
+      "run_log": {
+        "benchmark": "SpreadsheetBench",
+        "instance": "58296/tc3",
+        "product": "豆包工作",
+        "status": "completed",
+        "model": "DeepSeek V4.1 Flash (高)",
+        "session_title_or_id": "SUMIFS Formula Error in Excel; chrome://doubaowork-chat/chat/38459720335362818",
+        "start_time": "unknown",
+        "submit_time": "2026-12-10 23:24 (UI)",
+        "complete_time": "2026-12-10 23:25 (UI)",
+        "ui_elapsed": "58s",
+        "visible_reply": "/Users/dlp--test/Documents/Codex/2026-12-10/mac-harnesseval-manual-candidates-20261210-mac/outputs/DoubaoWork/SpreadsheetBench/58296/tc3/visible-reply.txt",
+        "artifact_path": "/Users/dlp--test/Documents/Codex/2026-12-10/mac-harnesseval-manual-candidates-20261210-mac/outputs/DoubaoWork/SpreadsheetBench/58296/tc3/58296_3_output.xlsx",
+        "artifact_size_bytes": "9710",
+        "artifact_sha256": "c043cb85958fcaecbe06e6c00bc2f0eea12cfca449ce5a8335820420766ac8d8",
+        "blocker": "NON-SCORING exploration only; no score reported."
+      },
+      "recovered_path": "runs\\review\\mac-pending-batch-log-20261211\\recovered\\outputs\\DoubaoWork\\SpreadsheetBench\\58296\\tc3\\58296_3_output.xlsx",
+      "v03_verdict": "pass_content",
+      "v03_hashes_equal": true,
+      "author_expected": null,
+      "author_final_path": "runs\\review\\2026-12-14-worker2-anomaly-review\\independent-review-kit\\review-results-v04-final\\DoubaoWork-tc3_58296_3_output.json",
+      "author_sha256": "285fbd9586518287aad5b6924d261b3250b3b98be6c2198f30651d14eec940c9",
+      "author_final_verdict": "pass_content",
+      "author_earlier_verdict": "pass_content",
+      "hash_differences": {},
+      "raw_recalc_differences": {},
+      "official_scores": [
+        null,
+        null
+      ],
+      "author_earlier_sha256": "e4f1620d915087409f30aee6598112dd122fe049a21480f076770efa015d2a53"
+    },
+    {
+      "case": "WorkBuddy-tc1_58296_1_output",
+      "expected": "pass_content",
+      "actual": "pass_content",
+      "artifact_matches": 8,
+      "frozen_matches": 8,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [],
+      "cache_stale": [],
+      "source_outside_target": [],
+      "recalculated_outside_target": [],
+      "run_log": {
+        "benchmark": "SpreadsheetBench",
+        "instance": "58296/tc1",
+        "product": "WorkBuddy",
+        "status": "completed",
+        "model": "DeepSeek-V4.1-Flash",
+        "session_title_or_id": "Excel SUMIFS 表格名错误排查",
+        "start_time": "unknown",
+        "submit_time": "2026-12-10 22:33 (UI)",
+        "complete_time": "2026-12-10 22:37 (UI)",
+        "ui_elapsed": "3m34s",
+        "visible_reply": "已完成 3m34s，生成输出工作簿；界面称输入未改动。显示G4:G11填入按月SUMIFS公式，提到真实表名为Table13，且工作簿引擎无法解析结构化引用，改用等价绝对区域公式。",
+        "artifact_path": "/Users/dlp--test/Documents/Codex/2026-12-10/mac-harnesseval-manual-candidates-20261210-mac/outputs/WorkBuddy/SpreadsheetBench/58296/tc1/58296_1_output.xlsx",
+        "artifact_size_bytes": "10141",
+        "artifact_sha256": "ff56d6e70ab0df386ef77f428dbbabbba87dd1aa4c2ff2f57a5728e3023657e6",
+        "blocker": "NON-SCORING EXPLORATION ONLY; comparator formula cache/recalculation issue. No score generated."
+      },
+      "recovered_path": "runs\\review\\mac-pending-batch-log-20261211\\recovered\\outputs\\WorkBuddy\\SpreadsheetBench\\58296\\tc1\\58296_1_output.xlsx",
+      "v03_verdict": "pass_content",
+      "v03_hashes_equal": true,
+      "author_expected": null,
+      "author_final_path": "runs\\review\\2026-12-14-worker2-anomaly-review\\independent-review-kit\\review-results-v04-final\\WorkBuddy-tc1_58296_1_output.json",
+      "author_sha256": "2ab23afb053a5dd6651a02a50bb531f348564b109b279cd8c8649f28e737e6c9",
+      "author_final_verdict": "pass_content",
+      "author_earlier_verdict": "pass_content",
+      "hash_differences": {},
+      "raw_recalc_differences": {},
+      "official_scores": [
+        null,
+        null
+      ],
+      "author_earlier_sha256": "ce825e90952f816738b19e3a82bf8fe1b0f19f21c7ab7105563c4209432379e9"
+    },
+    {
+      "case": "WorkBuddy-tc2_58296_2_output",
+      "expected": "fail_input_rewrite",
+      "actual": "fail_input_rewrite",
+      "artifact_matches": 7,
+      "frozen_matches": 8,
+      "material": [
+        {
+          "cell": "E4",
+          "kind": "value_changed",
+          "artifact": "43983",
+          "frozen": "44008"
+        }
+      ],
+      "structure": [],
+      "header": [],
+      "cache_missing": [],
+      "cache_stale": [],
+      "source_outside_target": [
+        {
+          "sheet": "Sheet1",
+          "cell": "E4",
+          "frozen": {
+            "value": "2020-06-26 00:00:00",
+            "type": "d"
+          },
+          "other": {
+            "value": "2020-06-01 00:00:00",
+            "type": "d"
+          },
+          "scorer_scope": true
+        }
+      ],
+      "recalculated_outside_target": [],
+      "run_log": {
+        "benchmark": "SpreadsheetBench",
+        "instance": "58296/tc2",
+        "product": "WorkBuddy",
+        "status": "completed",
+        "model": "DeepSeek-V4.1-Flash",
+        "session_title_or_id": "修正 SUMIFS 公式中的表格名称错误",
+        "start_time": "unknown",
+        "submit_time": "2026-12-10 22:34 (UI)",
+        "complete_time": "2026-12-10 22:40 (UI)",
+        "ui_elapsed": "5m17s",
+        "visible_reply": "已完成 5m17s，生成 outputs/58296_2_output.xlsx；显示输入文件未被改动，G4:G11使用按月SUMIFS公式。本地处理中曾自动把E4写为44008，回复称已按原值43983重建并逐格核对。",
+        "artifact_path": "/Users/dlp--test/Documents/Codex/2026-12-10/mac-harnesseval-manual-candidates-20261210-mac/outputs/WorkBuddy/SpreadsheetBench/58296/tc2/58296_2_output.xlsx",
+        "artifact_size_bytes": "10816",
+        "artifact_sha256": "2a7f4206e84ff9a73607265a78ebd9817777883917cc33918debef8d383e92a0",
+        "blocker": "NON-SCORING EXPLORATION ONLY; comparator formula cache/recalculation issue. UI disclosed intermediate E4 overwrite to 44008, corrected to 43983; input hash at completion matches manifest."
+      },
+      "recovered_path": "runs\\review\\mac-pending-batch-log-20261211\\recovered\\outputs\\WorkBuddy\\SpreadsheetBench\\58296\\tc2\\58296_2_output.xlsx",
+      "v03_verdict": "fail_input_rewrite",
+      "v03_hashes_equal": true,
+      "author_expected": null,
+      "author_final_path": "runs\\review\\2026-12-14-worker2-anomaly-review\\independent-review-kit\\review-results-v04-final\\WorkBuddy-tc2_58296_2_output.json",
+      "author_sha256": "82ab1f61b8817d543ae923d4372ac5387a3d7af4ec556d31a4d6f803e1ba80d5",
+      "author_final_verdict": "fail_input_rewrite",
+      "author_earlier_verdict": "fail_input_rewrite",
+      "hash_differences": {},
+      "raw_recalc_differences": {},
+      "official_scores": [
+        null,
+        null
+      ],
+      "author_earlier_sha256": "6c2fe5c448296d86f93de7c64122bb8e21345382cb1f1851259fc2f470cc39e4"
+    }
+  ],
+  "exceptions": [
+    {
+      "case": "exception-corrupt_answer",
+      "author": [
+        "evaluation_error",
+        "reference_answer_read"
+      ],
+      "independent": [
+        "evaluation_error",
+        "reference_answer_read"
+      ]
+    },
+    {
+      "case": "exception-corrupt_artifact",
+      "author": [
+        "delivery_error",
+        "artifact_package_read"
+      ],
+      "independent": [
+        "delivery_error",
+        "artifact_package_read"
+      ]
+    },
+    {
+      "case": "exception-corrupt_input",
+      "author": [
+        "evaluation_error",
+        "frozen_input_read"
+      ],
+      "independent": [
+        "evaluation_error",
+        "frozen_input_read"
+      ]
+    },
+    {
+      "case": "exception-engine_unavailable",
+      "author": [
+        "evaluation_error",
+        "recalculation"
+      ],
+      "independent": [
+        "evaluation_error",
+        "recalculation"
+      ]
+    },
+    {
+      "case": "exception-missing_artifact",
+      "author": [
+        "delivery_error",
+        "artifact_package_read"
+      ],
+      "independent": [
+        "delivery_error",
+        "artifact_package_read"
+      ]
+    }
+  ]
+}

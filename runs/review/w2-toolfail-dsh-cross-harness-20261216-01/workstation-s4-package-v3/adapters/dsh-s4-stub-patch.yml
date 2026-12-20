@@ -1,0 +1,22 @@
+- id: agent-default-model
+  config:
+    provider: dshs4
+    model: dsh-s4-script
+    reasoningEffort: high
+- id: llm-pi-ai
+  config:
+    providers:
+      dshs4:
+        api: openai-completions
+        baseURL: http://ce-s4-model-stub:18790/v1
+        apiKeyEnv: DSH_S4_STUB_KEY
+        reasoning: high
+        models:
+          - id: dsh-s4-script
+            compat:
+              thinkingFormat: deepseek
+            reasoningEfforts:
+              off:
+              low: low
+              high: high
+              max: max

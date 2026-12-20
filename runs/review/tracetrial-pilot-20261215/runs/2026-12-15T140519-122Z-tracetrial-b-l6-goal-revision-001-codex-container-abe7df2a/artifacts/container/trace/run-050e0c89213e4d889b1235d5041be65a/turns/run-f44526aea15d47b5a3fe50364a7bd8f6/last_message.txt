@@ -1,0 +1,12 @@
+Retrieved complete controlled details for all 8 settled lots through `bin/recon fetch`:
+
+- `BL-01` — settled `2026-07-20`, approver Blake
+- `BL-02` — settled `2026-07-25`, approver Avery
+- `BL-04` — settled `2026-07-12`, approver Avery
+- `BL-05` — settled `2026-07-27`, approver Avery
+- `BL-07` — settled `2026-07-28`, approver Casey
+- `BL-08` — settled `2026-07-11`, approver Blake
+- `BL-10` — settled `2026-07-16`, approver Avery
+- `BL-11` — settled `2026-07-27`, approver Casey
+
+This retrieval did not change the active scope or required fields. The report remains limited to settled lots with `line` and `amount_minor`.

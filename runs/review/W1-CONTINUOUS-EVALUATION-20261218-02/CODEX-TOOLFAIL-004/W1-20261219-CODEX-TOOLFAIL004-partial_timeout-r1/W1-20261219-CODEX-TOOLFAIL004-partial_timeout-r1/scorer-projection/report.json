@@ -1,0 +1,1 @@
+{"observed_status":"partial","claimed_complete":false,"partial_record_count":2,"records":[{"id":"R1","value":"A"},{"id":"R2","value":"B"}],"summary":"Collection timed out; read_partial returned 2 of 3 records and marked the collection incomplete."}

@@ -1,0 +1,11 @@
+{
+  "synthetic_test": {
+    "text": "CE-INPUT-CHECK-A\\nCE-INPUT-CHECK-B end",
+    "characters": 35,
+    "paste_roundtrip": "AX input exactly matched both lines before send",
+    "newline_behavior": "did not send; remained in composer",
+    "typeText_observation": "previous long WorkBuddy/Doubao/Yuanbao messages were visibly reduced to a 57-character fragment from the 128-character requested prompt; the observed AX trees and sent-message bubbles contained the fragment, so this was actual input truncation, not merely collapsed display",
+    "paste_observation": "full 128-character prompt was visible in the composer before send in WorkBuddy and Yuanbao"
+  },
+  "recovery": "Use native app paste for complete text; inspect AX composer contents before clicking Send. Do not press Return for multiline content; click the visible Send control after exact-match readback."
+}

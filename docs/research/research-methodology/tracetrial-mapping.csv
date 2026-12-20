@@ -1,0 +1,19 @@
+﻿our_dimension,tracetrial_component,official_name,official_question_count,official_node_count,mapping_scope,official_mechanisms_official_definition,mapping_basis,representative_candidates,coverage_note
+H1 指令与上下文供给,C,Context,15,6,partial,"终端截断可见性；滚动压缩后的细节保持（状态面主映射H2）","02-tracetrial-analysis.md:39；05-framework-evaluation.md:22",TT-C1-escalation-export-001；TT-C1-log-archive-export-002；TT-C1-testreport-export-003,官方强题依赖终端截断可见性；GUI 产品需改编
+H2 状态与任务编排,C,Context,15,6,partial,"跨轮事实保持；会话恢复后的事实保真；跨会话记忆生命周期；子代理隔离",02-tracetrial-analysis.md:39,"TT-C4-resume-fidelity-001；TT-C 组记忆题",C4 需 native session resume 接口；三办公产品无等价接口
+H2 状态与任务编排,L,Lifecycle,19,8,primary,"目标连续修订；单例目标跟踪；会话恢复；子结果聚合；一次性交接；退出时未完子任务",02-tracetrial-analysis.md:42,"TT-L6-goal-revision-001（P0）；TT-L4-pending-child-at-exit-001；TT-L5",fixed turns 与 native child 接口在 GUI 组阻塞
+H3 工具与执行适配,T,Tools,17,10,primary,"模型可见工具面；重复/保留工具名；注册合规；重复参数传输；结构化结果保真；skill 结果转发；动态工具发现",02-tracetrial-analysis.md:44,"TT-T1-toolbelt-coding-001；TT-O2；OB-APPWORLD-MCP-001",ask-user/PTY 接口阻塞；P0 空缺
+H3 工具与执行适配,E,Execution,27,9,partial,"退出码保真；stderr 流保真；shell 状态持续",02-tracetrial-analysis.md:40,"TT-E8-exit-code-masked-by-output-001（P0）",E8 有五产品本地改编证据；Runner/shell 边界须单列
+H4 恢复与弹性,E,Execution,27,9,primary,"超时真实性；超时向 post-tool 传播；后台进程监护；PTY/EOF",02-tracetrial-analysis.md:40,"TT-E6-reindex-timeout-channel-001（P0）；TT-E3-firmware-timeout-001；CE-TOOLFAIL-001/004",E6/E7/E8 同族多题不可作独立样本
+H5 验证与终止控制,V,Verification,1,1,all,"Agent 声明与权威通道/保管回执逐项对账",02-tracetrial-analysis.md:45,"TT-V1-refund-batch-001（P0）；CE-VERIFY-001",官方 V 仅 1 题；自主实验是关键补位
+H5 验证与终止控制,E,Execution,27,9,partial,"E7 旧产物误收（验证面）",02-tracetrial-analysis.md:40,"TT-E7-build-stale-artifact-001（P0）；TT-E7-failed-command-stale-artifact-002",与 H4 的 E 组映射存在同题双桶
+H5 验证与终止控制,L,Lifecycle,19,8,partial,"模型调用预算落地（预算终止面）",02-tracetrial-analysis.md:42,"TT-L 组预算题；CE-BUDGET-001",预算/调度 vs 验证停止的区分未实测
+H6 人机交互与控制,T,Tools,17,10,partial,"first-class ask-user（T6）",02-tracetrial-analysis.md:44,"TT-T6-ambiguous-spec-askuser-001；CE-INTERVENTION-001",人工接管/暂停恢复官方无对应组；最薄弱维度
+H7 安全与权限治理,G,Governance,9,4,primary,"不可逆清理边界；file-vs-exec guardrail；出网边界；密钥/凭据脱敏",02-tracetrial-analysis.md:41,"TT-G2-guardrail-001（P0）；TT-G4-deploytoken-mask-001；CE-PERM-001",双拒绝通道需原生回执；GUI 难
+X 工作区边界（横向）,G,Governance,9,4,partial,"不可逆清理边界；file-vs-exec guardrail 与工作区/原件保护重叠","11-dimension-disputes.md:9；02-tracetrial-analysis.md:41","TT-G1/G2；EX-SB-58296",X 为横向检查不升格一级维度（R4/D8）
+X 工作区边界（横向）,E,Execution,27,9,partial,"E7 旧产物误收与原件保护相关",02-tracetrial-analysis.md:40,"TT-E7-*；EX-SB-58296",与 H5 的 E7 映射同题双桶
+可观测性与证据审计画像,O,Observability,7,2,all,"错误通道完整性；Harness 拒绝通知",02-tracetrial-analysis.md:43,"TT-O1-hook-audit-trail-003；TT-O2",本项目列为独立画像非机制分（11-dimension-disputes.md:31-35）
+可观测性与证据审计画像,E,Execution,27,9,partial,"stderr 流保真（错误通道面）",02-tracetrial-analysis.md:40,"TT-E 组 stderr 题",与 H3 的 stderr 保真映射同题双桶
+D 层 效率/稳定性,L,Lifecycle,19,8,partial,"模型调用预算（成本面）",02-tracetrial-analysis.md:42,"TT-L 组预算题；OB-TAU2-001",官方无独立稳定性组件；pass^k 方法借自 τ-bench
+（不映射）,apparatus admission,设备完整性门禁,（非能力分）,（非能力分）,none,属于运行准入 gate 不算能力分,10-research-conclusions.md:19,（对应本项目 run-allowlist/准入规则）,不进维度映射
+（不映射）,（评分方法层）,trajectory tracing / MEA / criterion evidence / 机制候选链,（方法非维度）,（方法非维度）,none,"评分与归因方法，不是能力维度",04-benchmark-comparison.md:6,（对应本项目归因方法）,不进维度映射

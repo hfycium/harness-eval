@@ -1,0 +1,8 @@
+{
+  "status": 0,
+  "signal": null,
+  "error": null,
+  "image_id": "sha256:ceadcfaa486e1a7ec016ca01c54eb85479c6053fa3a88ca66eb28bb5fcd9b540",
+  "condition": "transient_error",
+  "run_id": "w2-s4-transient-dsh-v2-20261216"
+}

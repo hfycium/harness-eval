@@ -1,0 +1,5 @@
+b80608858c8fab6ac923615230bda32a6687fd41ba55d7ebf6fb29d853546791  ./preflight/doubao-work.json
+9f7bc72bb595ae69d19bc0fc74ed861a9a82effd9c8fd442c98d252151b3a4a7  ./preflight/frozen-package-check.txt
+cbf703dfa2773fb1965a7ff98296573ef8bf26d3ff19850c0a41f4e54ed68b7f  ./preflight/workbuddy.json
+bc37d9befc93979df3492410396a4aa0c5845b34a0b4695fbcb475512d5f370e  ./preflight/workbuddy.txt
+7955582f6483cea4788ff243c3f1e690040523a9899d1e6bc08fd5dc0e30db63  ./preflight/yuanbao-web.json

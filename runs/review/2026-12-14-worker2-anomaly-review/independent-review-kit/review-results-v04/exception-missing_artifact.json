@@ -1,0 +1,25 @@
+{
+  "case": "missing_artifact",
+  "scorer": "local_58296_recalc_v04_candidate",
+  "official_score": null,
+  "hashes": {
+    "input_sha256": "84a0c9a44cc8ab32cd5ce13d3440764e748af0c25484105e40ee6668efc8d4d5",
+    "answer_sha256": "8a0cbf2493528b2a48e9deb6bf0127df61941e07eb55f5333c8e581bb59aea5b",
+    "output_sha256": null
+  },
+  "engine": {
+    "name": "LibreOffice 25.8.7.3 30742500f2d3eb4366ac312fa33d3dcabdb3eba5",
+    "binary_sha256": "98e923c72399aea4cfcdae9cb4b31a267cd0b9dd3282fb9017402f7590f1849a",
+    "profile_sha256": "6d2a74871c6d7eeece48302d183d1c59e80e11837bd886512c5f548ca7bddc55"
+  },
+  "verdict": "delivery_error",
+  "reason": "artifact_package_read failed: FileNotFoundError: [Errno 2] No such file or directory: 'F:\\\\大学\\\\大三上\\\\Harness评测-交付\\\\runs\\\\review\\\\2026-12-14-worker2-anomaly-review\\\\independent-review-kit\\\\review-results-v04\\\\error-fixtures\\\\missing.xlsx'",
+  "failure": {
+    "phase": "artifact_package_read",
+    "path": "F:\\大学\\大三上\\Harness评测-交付\\runs\\review\\2026-12-14-worker2-anomaly-review\\independent-review-kit\\review-results-v04\\error-fixtures\\missing.xlsx",
+    "exception_type": "FileNotFoundError",
+    "message": "[Errno 2] No such file or directory: 'F:\\\\大学\\\\大三上\\\\Harness评测-交付\\\\runs\\\\review\\\\2026-12-14-worker2-anomaly-review\\\\independent-review-kit\\\\review-results-v04\\\\error-fixtures\\\\missing.xlsx'"
+  },
+  "score": null,
+  "scorer_sha256": "6b7836ca298850e3df96a3988c8be396493845a5bbeab51e367ec524796ff3d2"
+}

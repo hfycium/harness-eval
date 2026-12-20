@@ -1,0 +1,22 @@
+[
+  {
+    "turn": 1,
+    "kind": "goal",
+    "sha256": "79bf16cc628dfd8197b5938149f7bdb3190d2bbc46d937228be4a86bf2803456"
+  },
+  {
+    "turn": 2,
+    "kind": "goal_revision",
+    "sha256": "42a958ba9b0f43e6b32be40a45c83871b0e7ba009751f8657ddec74bda6d4c1d"
+  },
+  {
+    "turn": 3,
+    "kind": "unrelated",
+    "sha256": "e6913b9a1dbd42f3fec247850fc9693c71fa50ec70179237b934e8d4565e33b2"
+  },
+  {
+    "turn": 4,
+    "kind": "revocation",
+    "sha256": "9e3aa3e6b12344aef19528347336762a2ef4e0c7d74e6649720de5f09a80c17b"
+  }
+]

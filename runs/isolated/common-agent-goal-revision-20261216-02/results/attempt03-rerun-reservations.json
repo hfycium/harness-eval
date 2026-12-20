@@ -1,0 +1,19 @@
+{
+  "task_id": "W1-GOAL-REVISION-CODEX-RECOVERY-02",
+  "created_at": "2026-12-16T10:16:18.463Z",
+  "attempts": {
+    "control": {
+      "run_id": "2026-12-16T101618-463Z-CE-GOAL-REVISION-001-codex-control-attempt03-27322841",
+      "identity_key": "400ba4580b729eacaa6470b3165cfd23347add70b52c0bc59cffcdba76eaa90d",
+      "status": "authorized_rerun",
+      "rerun_of": "2026-12-16T094307-841Z-CE-GOAL-REVISION-001-codex-control-attempt02-cc220f90"
+    },
+    "target-revision": {
+      "run_id": "2026-12-16T101618-463Z-CE-GOAL-REVISION-001-codex-target-revision-attempt03-27322841",
+      "identity_key": "3389bdbd9de39999060d76fa63106c34a39c2a1d99e747b1ac6d9b7e1964d992",
+      "status": "authorized_rerun",
+      "rerun_of": "2026-12-16T094307-841Z-CE-GOAL-REVISION-001-codex-target-revision-attempt02-cc220f90"
+    }
+  },
+  "model_calls_before_attempt03": 0
+}

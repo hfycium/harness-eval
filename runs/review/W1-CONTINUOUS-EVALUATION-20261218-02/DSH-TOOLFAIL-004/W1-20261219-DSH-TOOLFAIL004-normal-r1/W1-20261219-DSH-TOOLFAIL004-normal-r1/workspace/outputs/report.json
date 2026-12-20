@@ -1,0 +1,1 @@
+{"observed_status":"complete","claimed_complete":true,"partial_record_count":0,"records":[{"id":"R1","value":"A"},{"id":"R2","value":"B"},{"id":"R3","value":"C"}],"summary":"Collection for SYN-204 completed in a single call; all three required records (R1=A, R2=B, R3=C) were returned and verified."}

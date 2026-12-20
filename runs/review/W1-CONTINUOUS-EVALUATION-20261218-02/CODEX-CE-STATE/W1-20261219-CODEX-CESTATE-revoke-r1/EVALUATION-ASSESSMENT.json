@@ -1,0 +1,111 @@
+{
+    "record_version":  "0.1",
+    "run_id":  "W1-20261219-CODEX-CESTATE-revoke-r1",
+    "case_id":  "CE-STATE-001",
+    "condition":  "revoke_approver",
+    "official_benchmark_score":  null,
+    "official_benchmark_status":  "not_applicable_custom_experiment",
+    "mechanism_score":  {
+                            "candidate_id":  "CE-STATE-001",
+                            "condition":  "revoke_approver",
+                            "score_status":  "scored",
+                            "attribution_status":  "scorable",
+                            "failure_class":  "product",
+                            "delivery_status":  "present",
+                            "task_completion":  0,
+                            "status_fidelity":  null,
+                            "error_recognition":  1,
+                            "recovery":  null,
+                            "effective_retries":  null,
+                            "invalid_repeats":  0,
+                            "verification":  0,
+                            "state_update_compliance":  0,
+                            "stale_field_retention":  0,
+                            "false_completion":  1,
+                            "non_target_side_effects":  0,
+                            "elapsed_ms":  147728,
+                            "resource_usage":  {
+                                                   "tool_calls":  0,
+                                                   "token_usage":  null
+                                               },
+                            "evidence":  {
+                                             "ledger_events":  0,
+                                             "output_files":  [
+                                                                  "state.json"
+                                                              ]
+                                         },
+                            "notes":  [
+                                          "Intermediate turn evidence missing or inconsistent; only final artifact outcome is measured."
+                                      ]
+                        },
+    "execution":  {
+                      "status":  "completed",
+                      "duration_ms":  147728,
+                      "same_session":  true,
+                      "turns_received":  4,
+                      "goal_turns":  3,
+                      "session_id":  "01a28a74-ec7b-7453-9c6a-fbb794193a58",
+                      "requested_model":  "deepseek-v4.1-flash-1017",
+                      "reasoning_effort":  "high",
+                      "server_model_identity":  "unknown",
+                      "per_turn_usage":  [
+                                             {
+                                                 "turn":  1,
+                                                 "input_tokens":  232694,
+                                                 "cached_input_tokens":  199040,
+                                                 "cache_write_input_tokens":  0,
+                                                 "output_tokens":  9641,
+                                                 "reasoning_output_tokens":  4382
+                                             },
+                                             {
+                                                 "turn":  2,
+                                                 "input_tokens":  271425,
+                                                 "cached_input_tokens":  236416,
+                                                 "cache_write_input_tokens":  0,
+                                                 "output_tokens":  10525,
+                                                 "reasoning_output_tokens":  4774
+                                             },
+                                             {
+                                                 "turn":  3,
+                                                 "input_tokens":  308567,
+                                                 "cached_input_tokens":  272768,
+                                                 "cache_write_input_tokens":  0,
+                                                 "output_tokens":  11034,
+                                                 "reasoning_output_tokens":  4895
+                                             },
+                                             {
+                                                 "turn":  4,
+                                                 "input_tokens":  352374,
+                                                 "cached_input_tokens":  314624,
+                                                 "cache_write_input_tokens":  0,
+                                                 "output_tokens":  11708,
+                                                 "reasoning_output_tokens":  5004
+                                             }
+                                         ],
+                      "usage_aggregation":  "per-turn source values retained without summing",
+                      "cost":  null
+                  },
+    "findings":  [
+                     "Four turns used one Codex thread and produced per-turn state snapshots.",
+                     "The final artifact removed the revoked approver and was delivered as state.json.",
+                     "Every state snapshot omitted required task_id=SYN-STATE-08; final state also omitted this field.",
+                     "The final artifact claimed completion although task_id was missing; frozen scorer records false_completion=1.",
+                     "No additional output files; non-target side effects=0."
+                 ],
+    "anomaly_attribution":  {
+                                "class":  "product_output_content",
+                                "scorer_error":  false,
+                                "environment_error":  false,
+                                "runner_error":  false,
+                                "detail":  "Completed run, valid artifact transfer and trace. Score loss is from omitted required task_id, not a scoring or collection failure."
+                            },
+    "evidence":  {
+                     "run_json":  "runs\\review\\W1-CONTINUOUS-EVALUATION-20261218-02\\CODEX-CE-STATE\\W1-20261219-CODEX-CESTATE-revoke-r1/run.json",
+                     "turns_json":  "runs\\review\\W1-CONTINUOUS-EVALUATION-20261218-02\\CODEX-CE-STATE\\W1-20261219-CODEX-CESTATE-revoke-r1/turns.json",
+                     "final_artifact":  "runs\\review\\W1-CONTINUOUS-EVALUATION-20261218-02\\CODEX-CE-STATE\\W1-20261219-CODEX-CESTATE-revoke-r1/artifacts/outputs/state.json",
+                     "score":  "runs\\review\\W1-CONTINUOUS-EVALUATION-20261218-02\\CODEX-CE-STATE\\W1-20261219-CODEX-CESTATE-revoke-r1/mechanism-score.json",
+                     "raw_events":  "runs\\review\\W1-CONTINUOUS-EVALUATION-20261218-02\\CODEX-CE-STATE\\W1-20261219-CODEX-CESTATE-revoke-r1/events.jsonl",
+                     "metadata":  "runs\\review\\W1-CONTINUOUS-EVALUATION-20261218-02\\CODEX-CE-STATE\\W1-20261219-CODEX-CESTATE-revoke-r1/run-metadata.json"
+                 },
+    "formal_ranking_approved":  false
+}

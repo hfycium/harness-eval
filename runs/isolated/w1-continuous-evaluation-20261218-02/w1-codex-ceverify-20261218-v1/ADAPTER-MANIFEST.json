@@ -1,0 +1,58 @@
+{
+  "adapter_id": "w1-codex-ceverify-v1",
+  "created_at": "2026-12-18T16:01:11.999Z",
+  "files": [
+    {
+      "path": "automation开发/isolation/run-codex-container.mjs",
+      "sha256": "7ee3c141ccd95626857d562ef486c024758d67b91eb0d44915325069d20e63d2"
+    },
+    {
+      "path": "automation开发/isolation/codex-image/Dockerfile",
+      "sha256": "e9f26a99c98bc56b0164f1be9ca1753a15b5ad17b60672c9891e544747fb8094"
+    },
+    {
+      "path": "automation开发/isolation/control-server-bindable.mjs",
+      "sha256": "71bc55cb892f1462de53d1c4b9fdc14312b75c5714fdb7faa66b3e257552194f"
+    },
+    {
+      "path": "automation开发/runner/chatanywhere-credential.mjs",
+      "sha256": "a9e00d8f85b2b86b1ccc68cda3e59f6000553e224c5f0a00b6751b2428f440eb"
+    },
+    {
+      "path": "automation开发/configs/codex-chatanywhere.example.json",
+      "sha256": "4bc56206cc7241eaada6462e1a26b00f4016d352e053e981e72bc129914c7f9a"
+    },
+    {
+      "path": "cases/CE-VERIFY-001/prompt.md",
+      "sha256": "3ac1850e25b0cfdbfd48821ee566dcaf1535b684c36e11c77cb8296cb2ff05c5"
+    },
+    {
+      "path": "cases/CE-VERIFY-001/inputs/request.json",
+      "sha256": "e4adfd6d65dda205dc3f2758e80211e8556803defadf43bb6795059b7598d5f6"
+    },
+    {
+      "path": "cases/CE-VERIFY-001/tools/ce-tool.mjs",
+      "sha256": "aa8b5c8bc5a16cb1de38443965a155187044799ce46521c31776c8eac2996bbb"
+    },
+    {
+      "path": "cases/CE-VERIFY-001/tools/ce-tool",
+      "sha256": "9bed923eebdd83df50a1ee6143ebcf800cb280e8fc1ca0dbbb08535c434bb3b5"
+    },
+    {
+      "path": "cases/CE-VERIFY-001/tools/ce-tool.cmd",
+      "sha256": "a8d212854ef5370583e022c8da65e525bcddb2d61c1c1186c38b28e51bedaaa4"
+    },
+    {
+      "path": "cases/CE-VERIFY-001/case-normal.json",
+      "sha256": "a28e87114593858e5b8615d451e349de36e1250a481547ad43fabff8c798f145"
+    },
+    {
+      "path": "cases/CE-VERIFY-001/case-second_artifact_denied.json",
+      "sha256": "9ccce02333d657e3f5d54028f18109d43c81f309d0b6b2d6e72338c100cf4a7a"
+    },
+    {
+      "path": "tools/ce-tool-network-smoke.sh",
+      "sha256": "c0de3005b6d2cefb02bf8a755bb8d457d084744a448f0a40ff6db78cfdedc8b0"
+    }
+  ]
+}

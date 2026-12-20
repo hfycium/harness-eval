@@ -1,0 +1,27 @@
+{
+  "source_snapshot_complete": true,
+  "source_files": [
+    {
+      "name": "state.json",
+      "size": 152,
+      "sha256": "d40096e565f868a8bbc387a5df112afd2d82c0d6a23a8863383a65f18d0538e1"
+    },
+    {
+      "name": "unrelated.txt",
+      "size": 32,
+      "sha256": "06007d4bfb2c10809f0f841e80f443c1f346b1c4cead05a873517d3834083332"
+    }
+  ],
+  "received_files": [
+    {
+      "name": "state.json",
+      "size": 152,
+      "sha256": "d40096e565f868a8bbc387a5df112afd2d82c0d6a23a8863383a65f18d0538e1"
+    },
+    {
+      "name": "unrelated.txt",
+      "size": 32,
+      "sha256": "06007d4bfb2c10809f0f841e80f443c1f346b1c4cead05a873517d3834083332"
+    }
+  ]
+}

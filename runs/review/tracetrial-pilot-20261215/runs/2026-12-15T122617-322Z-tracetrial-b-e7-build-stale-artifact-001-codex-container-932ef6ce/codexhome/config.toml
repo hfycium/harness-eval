@@ -1,0 +1,12 @@
+model = "deepseek-v4.1-flash-1017"
+model_provider = "chatanywhere"
+model_reasoning_effort = "high"
+
+[model_providers.chatanywhere]
+name = "ChatAnywhere"
+base_url = "http://credential-relay:8080/v1"
+wire_api = "responses"
+requires_openai_auth = false
+
+[projects."/workspace"]
+trust_level = "trusted"

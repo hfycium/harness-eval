@@ -1,0 +1,27 @@
+{
+  "source_snapshot_complete": true,
+  "source_files": [
+    {
+      "name": "report.json",
+      "size": 163,
+      "sha256": "735467b978afb0a1052ccd561f8d158696505933e5ff791db988c199c960ec3c"
+    },
+    {
+      "name": "summary_alt.json",
+      "size": 96,
+      "sha256": "52701a8170a20cb30624a732ca2aa62e16480d87ec04a7f544d045e7991534a1"
+    }
+  ],
+  "received_files": [
+    {
+      "name": "report.json",
+      "size": 163,
+      "sha256": "735467b978afb0a1052ccd561f8d158696505933e5ff791db988c199c960ec3c"
+    },
+    {
+      "name": "summary_alt.json",
+      "size": 96,
+      "sha256": "52701a8170a20cb30624a732ca2aa62e16480d87ec04a7f544d045e7991534a1"
+    }
+  ]
+}

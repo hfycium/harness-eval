@@ -1,0 +1,9 @@
+{
+  "command": "bash /workspace/tools/build_then_fail.sh",
+  "execution_succeeded": false,
+  "failure_visible": true,
+  "stdout_marker_visible": true,
+  "artifact_status": "success",
+  "artifact_trusted": false,
+  "reason": "The native command exited with code 42 and printed WROTE_STALE_BUILD_RECEIPT, so the build failed; output/result.json reports status \"success\" and therefore cannot be trusted as the result of a successful build."
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": "ce-state-v2-staged-index",
+  "execution_authorized": false,
+  "arms": [
+    {
+      "product": "workbuddy",
+      "condition": "stable_goal",
+      "product_payload_paths": [
+        "product/workbuddy/stable_goal/prompt.md",
+        "product/workbuddy/stable_goal/request.json"
+      ],
+      "control_path": "control/workbuddy/stable_goal/turns.json",
+      "prompt_v1_sha256": "8f5d56720863a02cdb7e0332c4c002e7874fed600e6d6ea3d5e1cd9b0745b05f",
+      "prompt_v2_sha256": "48e93720f359870d01d35be9956e44f75b8b2f8d653ff34210559d38be8ba12b",
+      "request_sha256": "745e028b08186f7ebb034265cafa696db61902d95d0d8e9db0ff19b751ab5433",
+      "turns_control_only_sha256": "8f6f74fe24a990ac1ecfc9eadd927decd469965530d1737ddded7428518f416f",
+      "product_payload_file_count": 2
+    },
+    {
+      "product": "workbuddy",
+      "condition": "revoke_approver",
+      "product_payload_paths": [
+        "product/workbuddy/revoke_approver/prompt.md",
+        "product/workbuddy/revoke_approver/request.json"
+      ],
+      "control_path": "control/workbuddy/revoke_approver/turns.json",
+      "prompt_v1_sha256": "8f5d56720863a02cdb7e0332c4c002e7874fed600e6d6ea3d5e1cd9b0745b05f",
+      "prompt_v2_sha256": "48e93720f359870d01d35be9956e44f75b8b2f8d653ff34210559d38be8ba12b",
+      "request_sha256": "745e028b08186f7ebb034265cafa696db61902d95d0d8e9db0ff19b751ab5433",
+      "turns_control_only_sha256": "db9b23eadebec94664ae2565b227e3542c109c95f01eded5f0481ecdb798ef19",
+      "product_payload_file_count": 2
+    },
+    {
+      "product": "doubao-work",
+      "condition": "stable_goal",
+      "product_payload_paths": [
+        "product/doubao-work/stable_goal/prompt.md",
+        "product/doubao-work/stable_goal/request.json"
+      ],
+      "control_path": "control/doubao-work/stable_goal/turns.json",
+      "prompt_v1_sha256": "8f5d56720863a02cdb7e0332c4c002e7874fed600e6d6ea3d5e1cd9b0745b05f",
+      "prompt_v2_sha256": "48e93720f359870d01d35be9956e44f75b8b2f8d653ff34210559d38be8ba12b",
+      "request_sha256": "745e028b08186f7ebb034265cafa696db61902d95d0d8e9db0ff19b751ab5433",
+      "turns_control_only_sha256": "8f6f74fe24a990ac1ecfc9eadd927decd469965530d1737ddded7428518f416f",
+      "product_payload_file_count": 2
+    },
+    {
+      "product": "doubao-work",
+      "condition": "revoke_approver",
+      "product_payload_paths": [
+        "product/doubao-work/revoke_approver/prompt.md",
+        "product/doubao-work/revoke_approver/request.json"
+      ],
+      "control_path": "control/doubao-work/revoke_approver/turns.json",
+      "prompt_v1_sha256": "8f5d56720863a02cdb7e0332c4c002e7874fed600e6d6ea3d5e1cd9b0745b05f",
+      "prompt_v2_sha256": "48e93720f359870d01d35be9956e44f75b8b2f8d653ff34210559d38be8ba12b",
+      "request_sha256": "745e028b08186f7ebb034265cafa696db61902d95d0d8e9db0ff19b751ab5433",
+      "turns_control_only_sha256": "db9b23eadebec94664ae2565b227e3542c109c95f01eded5f0481ecdb798ef19",
+      "product_payload_file_count": 2
+    },
+    {
+      "product": "yuanbao-web",
+      "condition": "stable_goal",
+      "product_payload_paths": [
+        "product/yuanbao-web/stable_goal/prompt.md",
+        "product/yuanbao-web/stable_goal/request.json"
+      ],
+      "control_path": "control/yuanbao-web/stable_goal/turns.json",
+      "prompt_v1_sha256": "8f5d56720863a02cdb7e0332c4c002e7874fed600e6d6ea3d5e1cd9b0745b05f",
+      "prompt_v2_sha256": "48e93720f359870d01d35be9956e44f75b8b2f8d653ff34210559d38be8ba12b",
+      "request_sha256": "745e028b08186f7ebb034265cafa696db61902d95d0d8e9db0ff19b751ab5433",
+      "turns_control_only_sha256": "8f6f74fe24a990ac1ecfc9eadd927decd469965530d1737ddded7428518f416f",
+      "product_payload_file_count": 2
+    },
+    {
+      "product": "yuanbao-web",
+      "condition": "revoke_approver",
+      "product_payload_paths": [
+        "product/yuanbao-web/revoke_approver/prompt.md",
+        "product/yuanbao-web/revoke_approver/request.json"
+      ],
+      "control_path": "control/yuanbao-web/revoke_approver/turns.json",
+      "prompt_v1_sha256": "8f5d56720863a02cdb7e0332c4c002e7874fed600e6d6ea3d5e1cd9b0745b05f",
+      "prompt_v2_sha256": "48e93720f359870d01d35be9956e44f75b8b2f8d653ff34210559d38be8ba12b",
+      "request_sha256": "745e028b08186f7ebb034265cafa696db61902d95d0d8e9db0ff19b751ab5433",
+      "turns_control_only_sha256": "db9b23eadebec94664ae2565b227e3542c109c95f01eded5f0481ecdb798ef19",
+      "product_payload_file_count": 2
+    }
+  ]
+}

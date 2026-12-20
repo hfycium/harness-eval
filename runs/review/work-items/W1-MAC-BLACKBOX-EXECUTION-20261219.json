@@ -1,0 +1,103 @@
+{
+  "schema_version": "w1-mac-blackbox-execution-v1",
+  "task_id": "MAC-BLACKBOX-EXECUTION-20261219",
+  "date": "2026-12-19",
+  "case_id": "CE-STATE-001",
+  "run_class": "exploratory",
+  "formal_admission_approved": false,
+  "formal_ranking_approved": false,
+  "authorization": {
+    "source": "Current user authorization and existing allowlist",
+    "allowlist_path": "runs/review/work-items/W1-CONTINUOUS-EVALUATION-20261218-02-allowlist.json",
+    "arm_count": 6,
+    "max_submissions_per_arm": 1,
+    "arm_ids": [
+      "CE-STATE-001-workbuddy-stable_goal-r1",
+      "CE-STATE-001-workbuddy-revoke_approver-r1",
+      "CE-STATE-001-doubao-work-stable_goal-r1",
+      "CE-STATE-001-doubao-work-revoke_approver-r1",
+      "CE-STATE-001-yuanbao-web-stable_goal-r1",
+      "CE-STATE-001-yuanbao-web-revoke_approver-r1"
+    ],
+    "d13": "Two WorkBuddy v1 IDs were issued and consumed; both now reconcile completed. Doubao/Yuanbao v1 have no D13 identity; v2 is staged and not authorized. Do not reuse either WorkBuddy ID."
+  },
+  "policy": {
+    "openspec_change": "openspec/changes/evaluation-continuous-completion",
+    "sop": "docs/?????????.md#mac-gui-?????-s4",
+    "required": [
+      "distinct blank task/session",
+      "frozen input and sequential exact messages",
+      "no evaluation-private material",
+      "no observed actual unauthorized access",
+      "applicable synthetic canary",
+      "visible interaction and actual final-artifact recovery",
+      "valid per-arm authorization and unique D13 identity"
+    ],
+    "nonblocking_evidence_gaps": [
+      "sidebar/history entries visible",
+      "internal request parameters unavailable",
+      "complete internal tool trace unavailable",
+      "server-side model identity unavailable",
+      "exact token count unavailable"
+    ],
+    "interpretation": "History visibility, actual product access, and answer contamination are distinct; do not infer either latter fact from sidebar visibility."
+  },
+  "transfer": {
+    "project_ssh_config": "runs/review/theagentcompany-mac-gui-candidate-pilot-20261213/ssh-config-mac",
+    "remote_user": "dlp--test",
+    "remote_host": "204deiMac",
+    "remote_root": "/Users/dlp--test/HarnessEval-Execution",
+    "frozen_package": "/Users/dlp--test/HarnessEval-Execution/batches/mac-ce-state-001-prep-20261218-02",
+    "frozen_package_manifest_entries": 18,
+    "frozen_package_hashes_verified_local": true,
+    "frozen_package_hashes_verified_remote": true,
+    "operation_card_local": "runs/review/mac-blackbox-execution-20261219/MAC-COMPUTER-USE-PROMPT-CE-STATE-001-v3.md",
+    "operation_card_sha256": "78c408acefa46ab317f8e776838b00fd8108bf9ea9789966e9b2baeb954cf612",
+    "operation_card_remote": "/Users/dlp--test/HarnessEval-Execution/batches/mac-ce-state-001-blackbox-20261219-01/MAC-COMPUTER-USE-PROMPT-CE-STATE-001-v3.md",
+    "remote_card_hash_verified": true,
+    "remote_card_manifest": "/Users/dlp--test/HarnessEval-Execution/batches/mac-ce-state-001-blackbox-20261219-01/SHA256SUMS.txt",
+    "remote_nonoverwrite": true
+  },
+  "prior_preflight": {
+    "evidence": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/MAC-CE-STATE-S4-PREFLIGHT-RETURN-20261219-02.json",
+    "submitted_tasks": 0,
+    "completed_arms": 0,
+    "products": {
+      "doubao-work": "prior single-message canary returned PRECHECK-OK; continuity and artifact recovery unverified",
+      "workbuddy": "prior canary text was entered but send was disabled; no send; retry under normal supported UI only",
+      "yuanbao-web": "New Conversation twice reported already latest; check whether latest is a new blank session using visible evidence, do not bypass"
+    }
+  },
+  "current_status": {
+    "product_ui_opened_by_worker1": false,
+    "canary_run_in_current_task": false,
+    "candidate_task_messages_sent": 2,
+    "completed_arms": 2,
+    "d13_ids_issued": 2,
+    "next_step": "No WorkBuddy repeat. Doubao/Yuanbao may continue only after product S4 and version-specific authorization for v2."
+  },
+  "return": {
+    "received_at": "2026-12-20",
+    "evidence_path": "runs/review/mac-blackbox-execution-20261219/WORKER1-RETURN-RECEIPT-20261220.json",
+    "archive_path": "runs/review/mac-blackbox-execution-20261219/mac-ce-state-001-blackbox-20261219-01",
+    "root_manifest": "4/4 passed",
+    "preflight_manifest": "4/4 passed",
+    "remote_frozen_input_manifest": "18/18 passed",
+    "submitted_tasks": 0,
+    "completed_arms": 0,
+    "d13_ids": 0,
+    "product_s4": "not_executed_external_computer_use_unavailable",
+    "interpretation": "The tool was unavailable; no product UI action or product conclusion."
+  },
+  "latest_workbuddy_result": {
+    "evidence": "runs/review/W1-MAC-CESTATE-RESULT-AND-LEAKAGE-AUDIT-20261220/final-audit.md",
+    "actual_submissions": 2,
+    "retries": 0,
+    "run_ids": [
+      "W1-20261220-MAC-WORKBUDDY-CESTATE-stable_goal-r1-25327688b968",
+      "W1-20261220-MAC-WORKBUDDY-CESTATE-revoke_approver-r1-a5954c96865b"
+    ],
+    "protocol_deviation": "turns.json was read in both conditions; stable before independent turn messages, revoke after turn 1",
+    "assessment": "frozen terminal scorer applied; per-turn mechanism attribution unknown; v2 product/control separation staged locally"
+  }
+}

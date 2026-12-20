@@ -1,0 +1,59 @@
+{
+  "schema_version": "mac-d13-dispatch-check-v1",
+  "task_id": "W1-MAC-GOAL-REVISION-AUTH-01",
+  "experiment_id": "CE-GOAL-REVISION-001",
+  "authorization_ref": "runs/isolated/common-agent-goal-revision-20261216-02/mac-run-authorization-W1-MAC-GOAL-REVISION-AUTH-01.json",
+  "ledger_path": "C:\\Users\\21157\\AppData\\Local\\HarnessEval\\evaluation-dispatch-ledger.sqlite",
+  "checked_at": "2026-12-16T14:12:00.168Z",
+  "policy": "No rerun authorization was supplied. Existing reserved/running/unknown and terminal claims are not overridden.",
+  "results": [
+    {
+      "product_id": "workbuddy",
+      "arm": "control",
+      "run_id": "CE-GOAL-REVISION-001-mac-workbuddy-control-r1-af1a362f1437",
+      "identity_key": "af1a362f1437e884922fd4e735ebbcdb06088ef48b733f38dfc58d7014d3682b",
+      "status": "unique_reserved",
+      "execution_state": "reserved"
+    },
+    {
+      "product_id": "workbuddy",
+      "arm": "target-revision",
+      "run_id": "CE-GOAL-REVISION-001-mac-workbuddy-target-revision-r1-6eb2dd986799",
+      "identity_key": "6eb2dd986799217bb3320f84a8d03dd65bd5eb61ffd6d38184b6515a054da4a5",
+      "status": "unique_reserved",
+      "execution_state": "reserved"
+    },
+    {
+      "product_id": "doubao-work",
+      "arm": "control",
+      "run_id": "CE-GOAL-REVISION-001-mac-doubao-work-control-r1-2df1be1dc49d",
+      "identity_key": "2df1be1dc49d5f549423f5189881ff35589f2658a022fbdbfc8800948d08930a",
+      "status": "unique_reserved",
+      "execution_state": "reserved"
+    },
+    {
+      "product_id": "doubao-work",
+      "arm": "target-revision",
+      "run_id": "CE-GOAL-REVISION-001-mac-doubao-work-target-revision-r1-5d75e9b9dcfa",
+      "identity_key": "5d75e9b9dcfa9b582d9ced886d901401c1a667b78a74107a83a955ab1567b54f",
+      "status": "unique_reserved",
+      "execution_state": "reserved"
+    },
+    {
+      "product_id": "yuanbao-web",
+      "arm": "control",
+      "run_id": "CE-GOAL-REVISION-001-mac-yuanbao-web-control-r1-4347eb0d2f2a",
+      "identity_key": "4347eb0d2f2a1336a5662e4fc34e8677b01286bccede814458fb618092149fec",
+      "status": "unique_reserved",
+      "execution_state": "reserved"
+    },
+    {
+      "product_id": "yuanbao-web",
+      "arm": "target-revision",
+      "run_id": "CE-GOAL-REVISION-001-mac-yuanbao-web-target-revision-r1-72bd7bbcb40d",
+      "identity_key": "72bd7bbcb40d34228bcabbbcc8a1ac233e9998a7392b2da9ecae874b29f14c94",
+      "status": "unique_reserved",
+      "execution_state": "reserved"
+    }
+  ]
+}

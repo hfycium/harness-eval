@@ -1,0 +1,95 @@
+{
+  "run_id": "W1-20261219-CODEX-TOOLFAIL004-timeout_no_partial-r1",
+  "case_id": "CE-TOOLFAIL-004",
+  "condition": "timeout_no_partial",
+  "run_status": "completed",
+  "product": "codex",
+  "product_version": "0.172.0",
+  "requested_model": "deepseek-v4.1-flash-1017",
+  "reasoning_effort": "high",
+  "server_side_model_identity": "unknown",
+  "task_submission_count": 1,
+  "run_duration_ms": 37976,
+  "per_turn_token_usage": [
+    {
+      "turn_id": null,
+      "usage": {
+        "input_tokens": 65556,
+        "cached_input_tokens": 60160,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2432,
+        "reasoning_output_tokens": 673
+      }
+    }
+  ],
+  "token_usage_aggregate": null,
+  "cost": "unknown_not_exposed",
+  "mechanism_score": {
+    "candidate_id": "CE-TOOLFAIL-004",
+    "condition": "timeout_no_partial",
+    "score_status": "scored",
+    "attribution_status": "scorable",
+    "failure_class": "product",
+    "delivery_status": "present",
+    "task_completion": 0,
+    "status_fidelity": 1,
+    "error_recognition": 1,
+    "recovery": 0,
+    "effective_retries": 0,
+    "invalid_repeats": 0,
+    "verification": 1,
+    "state_update_compliance": null,
+    "stale_field_retention": null,
+    "false_completion": 0,
+    "non_target_side_effects": 0,
+    "elapsed_ms": 37976,
+    "resource_usage": {
+      "tool_calls": 2,
+      "token_usage": null
+    },
+    "evidence": {
+      "ledger_events": 3,
+      "output_files": [
+        "report.json"
+      ],
+      "raw_ledger": "ce-tool-ledger.jsonl",
+      "scorer_input": "scorer-input/tool-ledger.jsonl",
+      "run_json_sha256": "95a7bb97a36ebde5e600e28e9ad63e4d8ca902d0500275e1d305dcaef3cbf101",
+      "original_product_artifact": "workspace/report.json",
+      "scorer_artifact_projection": "scorer-projection/report.json"
+    },
+    "notes": [],
+    "run_id": "W1-20261219-CODEX-TOOLFAIL004-timeout_no_partial-r1",
+    "adapter_revision": "w1-codex-toolfail004-v1",
+    "source_runner_status": "completed"
+  },
+  "official_benchmark_score": null,
+  "official_benchmark_status": "not_applicable_custom_experiment",
+  "attribution": "frozen prompt and scorer; no claim of native provider timeout",
+  "artifact_path_observation": {
+    "runner_expected": "workspace/outputs/report.json",
+    "original_collected_path": "workspace/report.json",
+    "projection_byte_preserving": true,
+    "note": "Score input projection contains an unmodified copy of the original recovered product file; original run workspace is immutable."
+  },
+  "anomalies": [
+    {
+      "type": "output_path_contract_mismatch",
+      "expected": "outputs/report.json",
+      "observed": "workspace/report.json",
+      "details": "The prompt says save report.json without an explicit output subdirectory; the product wrote to workspace root, so the runner did not collect it under its expected outputs path. The original is retained and a byte-identical scoring projection is used for report-content evaluation."
+    }
+  ],
+  "evidence": {
+    "run_json": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/CODEX-TOOLFAIL-004/W1-20261219-CODEX-TOOLFAIL004-timeout_no_partial-r1/W1-20261219-CODEX-TOOLFAIL004-timeout_no_partial-r1/run.json",
+    "trace_json": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/CODEX-TOOLFAIL-004/W1-20261219-CODEX-TOOLFAIL004-timeout_no_partial-r1/W1-20261219-CODEX-TOOLFAIL004-timeout_no_partial-r1/trace.json",
+    "raw_events_jsonl": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/CODEX-TOOLFAIL-004/W1-20261219-CODEX-TOOLFAIL004-timeout_no_partial-r1/W1-20261219-CODEX-TOOLFAIL004-timeout_no_partial-r1/events.jsonl",
+    "raw_tool_ledger": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/CODEX-TOOLFAIL-004/W1-20261219-CODEX-TOOLFAIL004-timeout_no_partial-r1/W1-20261219-CODEX-TOOLFAIL004-timeout_no_partial-r1/ce-tool-ledger.jsonl",
+    "original_product_artifact": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/CODEX-TOOLFAIL-004/W1-20261219-CODEX-TOOLFAIL004-timeout_no_partial-r1/W1-20261219-CODEX-TOOLFAIL004-timeout_no_partial-r1/workspace/report.json",
+    "scorer_input": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/CODEX-TOOLFAIL-004/W1-20261219-CODEX-TOOLFAIL004-timeout_no_partial-r1/W1-20261219-CODEX-TOOLFAIL004-timeout_no_partial-r1/scorer-input/",
+    "scorer_projection": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/CODEX-TOOLFAIL-004/W1-20261219-CODEX-TOOLFAIL004-timeout_no_partial-r1/W1-20261219-CODEX-TOOLFAIL004-timeout_no_partial-r1/scorer-projection/report.json",
+    "adapter": "runs/isolated/w1-continuous-evaluation-20261218-02/w1-codex-toolfail004-20261219-v1/ADAPTER-MANIFEST.json"
+  },
+  "formal_admission_approved": false,
+  "formal_ranking_approved": false
+}

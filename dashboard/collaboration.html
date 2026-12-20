@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:,">
   <title>Harness 评测 · 协作任务</title>
-  <link rel="stylesheet" href="./collaboration.css?v=collab-todos-20261213-1">
-  <script src="./collaboration-store.js?v=collab-todos-20261213-1" defer></script>
-  <script src="./collaboration-api-store.js?v=collab-todos-20261213-1" defer></script>
-  <script src="./collaboration.js?v=collab-todos-20261213-1" defer></script>
+  <link rel="stylesheet" href="./collaboration.css?v=collab-manual-20261214-1">
+  <script src="./collaboration-store.js?v=collab-manual-20261214-1" defer></script>
+  <script src="./collaboration-api-store.js?v=collab-manual-20261214-1" defer></script>
+  <script src="./collaboration.js?v=collab-manual-20261214-3" defer></script>
 </head>
 <body>
   <header class="collab-top">
@@ -40,7 +41,7 @@
     <div id="notice" class="collab-notice" role="status" aria-live="polite" hidden></div>
     <section id="todos-view" class="detail-section" hidden aria-live="polite">
       <div class="collab-list-head"><h2>当前待办</h2><button class="button button-small" id="refresh-todos">刷新</button></div>
-      <p class="field-help" id="todo-summary">待办由共享 SQLite 与 runs/review 工作项实时生成；此视图不写回源记录。</p>
+      <p class="field-help" id="todo-summary">待办由共享 SQLite 与 runs/review 工作项实时生成；此视图不写回源记录。分类按“等待验收 / 等待Mac手动操作 / 等待评分 / 等待异常处理”显示，跨批冲突单列且不自动选胜者。</p>
       <label>类型筛选<select id="todo-filter"><option value="all">全部</option><option value="personal">个人</option><option value="collaboration">协作</option><option value="evaluation">评测工作项</option></select></label>
       <div id="todo-list" class="collab-task-list"></div>
       <div id="todo-warnings" class="field-help"></div>
@@ -131,6 +132,17 @@
     <p class="field-help">复制后发送给指定执行对话；执行结果由对方按结构化格式回传。</p>
     <textarea id="handoff-prompt" rows="18" readonly></textarea>
     <div class="dialog-actions"><button type="button" class="button" data-close-dialog>关闭</button><button type="button" class="button button-primary" id="copy-prompt">复制提示词</button></div>
+  </dialog>
+
+  <dialog id="manual-dialog" class="collab-dialog">
+    <form id="manual-form" method="dialog">
+      <div class="dialog-heading"><div><p class="collab-eyebrow">手动通道</p><h2>回填 Worker 结果</h2></div><button type="button" class="icon-button" data-close-dialog aria-label="关闭">×</button></div>
+      <input type="hidden" id="manual-task-id">
+      <label>执行 Worker<input id="manual-worker" required maxlength="160" placeholder="哪个 Worker 实际执行了该任务"></label>
+      <label>RESULT 回填 <span class="field-help">粘贴 Worker 返回的 RESULT 块；留空则读取该派发的中继结果文件。提交后停在待验收。</span><textarea id="manual-result-text" rows="12" maxlength="200000"></textarea></label>
+      <p class="field-help">手动通道不发送任何消息、不伪造 Host turn/message，也不代替主对话验收。</p>
+      <div class="dialog-actions"><button type="button" class="button" data-close-dialog>取消</button><button type="submit" class="button button-primary">确认回填</button></div>
+    </form>
   </dialog>
 
   <dialog id="import-dialog" class="collab-dialog">

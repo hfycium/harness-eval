@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { listAdapters } from '../adapters/registry.mjs';
 import { completedBatchStatus } from './batch-status.mjs';
-import { buildRunIdentity, openEvaluationDispatchLedger, DispatchGateError } from '../workflow/evaluation-dispatch-ledger.mjs';
+import { buildRunIdentity, effectiveRunConfiguration, openEvaluationDispatchLedger, DispatchGateError } from '../workflow/evaluation-dispatch-ledger.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const batchRoot = process.env.HARNESS_EVAL_BATCH_ROOT ? path.resolve(process.env.HARNESS_EVAL_BATCH_ROOT) : path.join(root, 'runs', '批次');
@@ -28,10 +28,13 @@ async function validatePlan(plan) {
   if (!['stop', 'continue'].includes(plan.on_failure ?? 'stop')) throw new Error('on_failure 只能为 stop 或 continue');
   for (const [i, job] of plan.jobs.entries()) {
     if (!job || typeof job !== 'object' || Array.isArray(job)) throw new Error(`jobs[${i}] 无效`);
-    const allowed = ['case', 'harness', 'config', 'timeout', 'verification', 'instance_id', 'repeat_authorization', 'unknown_identity_authorization'];
+    const allowed = ['case', 'harness', 'config', 'timeout', 'profile', 'verification', 'instance_id', 'condition_id', 'repeat_index', 'repeat_authorization', 'unknown_identity_authorization'];
     if (Object.keys(job).some(k => !allowed.includes(k))) throw new Error(`jobs[${i}] 含不支持的字段`);
     if (!listAdapters().includes(job.harness)) throw new Error(`jobs[${i}] Harness 未注册`);
     if (job.instance_id !== undefined && (typeof job.instance_id !== 'string' || !job.instance_id.trim())) throw new Error(`jobs[${i}] instance_id 必须是非空字符串`);
+    if (job.condition_id !== undefined && (typeof job.condition_id !== 'string' || !job.condition_id.trim())) throw new Error(`jobs[${i}] condition_id 必须是非空字符串`);
+    if (job.repeat_index !== undefined && (!Number.isSafeInteger(job.repeat_index) || job.repeat_index < 1)) throw new Error(`jobs[${i}] repeat_index 必须为正整数`);
+    if (job.profile !== undefined && (typeof job.profile !== 'string' || !job.profile.trim())) throw new Error(`jobs[${i}] profile 必须为非空字符串`);
     for (const [field, required] of [['repeat_authorization', ['rerun_of','reason','authorized_by']], ['unknown_identity_authorization', ['reason','authorized_by']]]) {
       const value = job[field];
       if (value !== undefined && (!value || typeof value !== 'object' || Array.isArray(value) || Object.keys(value).some(key => !required.includes(key)) || required.some(key => typeof value[key] !== 'string' || !value[key].trim()))) throw new Error(`jobs[${i}] ${field} 字段无效`);
@@ -117,7 +120,8 @@ async function run(planPath) {
   for (const job of state.jobs) {
     if (interrupted) { state.status = 'needs_reconciliation'; break; }
     const caseDocument = await json(file(job.case, 'case'));
-    const identity = buildRunIdentity({ caseDocument, productId: job.harness, instanceId: job.instance_id });
+    const configuration = await json(file(job.config, 'config'));
+    const identity = buildRunIdentity({ caseDocument, productId: job.harness, instanceId: job.instance_id, conditionId: job.condition_id, repeatIndex: job.repeat_index, runConfiguration: effectiveRunConfiguration(configuration, { profile: job.profile, timeoutSeconds: job.timeout, tempWorkspace: configuration.temp_workspace === true }) });
     try {
       const claim = ledger.claim({ runId: job.run_id, identity, repeatAuthorization: job.repeat_authorization, unknownAuthorization: job.unknown_identity_authorization });
       job.dedup_gate = claim;
@@ -138,6 +142,9 @@ async function run(planPath) {
     if (['workbuddy','doubao-work','yuanbao-web'].includes(job.harness)) console.log('此产品可能需要人工登录、领取或确认；请按下方提示操作。');
     const args = [path.join(root, 'automation开发', 'run-eval.mjs'), 'run', '--case', job.case, '--harness', job.harness, '--config', job.config, '--timeout', String(job.timeout), '--run-id', job.run_id];
     if (job.instance_id) args.push('--instance-id', job.instance_id);
+    if (job.condition_id) args.push('--condition-id', job.condition_id);
+    if (job.repeat_index !== undefined) args.push('--repeat-index', String(job.repeat_index));
+    if (job.profile) args.push('--profile', job.profile);
     if (job.verification?.type === 'text_exact') args.push('--verify-text-artifact', job.verification.artifact, '--verify-text-expected', job.verification.expected, '--verification-output', job.verification_dir, ...(job.verification.python ? ['--verify-python', job.verification.python] : []));
     const outcome = await new Promise(resolve => {
       const child = spawn(process.execPath, args, { cwd: root, stdio: 'inherit', shell: false });

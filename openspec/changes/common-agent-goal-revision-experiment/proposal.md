@@ -1,0 +1,5 @@
+# Proposal: implement CE-GOAL-REVISION-001 common goal-revision experiment
+
+Create the distinct implementation experiment CE-GOAL-REVISION-001, conceptually derived from (but not an engineering revision of) Worker2's CE-STATE-001 research candidate. Freeze a synthetic CSV order-filter task, paired three-turn prompts, an evaluator-private independent answer, deterministic scorer, calibration fixtures/tests, endpoint operation contracts, product-package hashes, and an R7 lifecycle record.
+
+This change began with S0–S3 preparation and calibration. A later task-specific authorization permitted one Codex control run and one DSH control/target pair; both DSH artifacts were collected and mechanism-scored, while Codex control ended without a final artifact because the resumed-session container sandbox could not create a bwrap namespace. The Codex pair remains incomplete and no retry was made. Six public Mac arms were transferred and hash-verified; Mac product submissions remain unauthorized. Formal admission and official benchmark scoring remain out of scope.

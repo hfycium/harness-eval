@@ -1,0 +1,59 @@
+{
+  "schema_version": "w1-mac-blackbox-return-receipt-v2",
+  "task_id": "MAC-BLACKBOX-EXECUTION-20261219",
+  "received_at": "2026-12-20",
+  "operation_card": {
+    "version": "v4",
+    "local_path": "runs/review/mac-blackbox-execution-20261219/MAC-COMPUTER-USE-PROMPT-CE-STATE-001-v4.md",
+    "sha256": "69bb19d787980848cfd75f265f33246e97f1a4eabb960fe6e0f3ed7f78d2589b",
+    "remote_sha256_verified": true
+  },
+  "remote": {
+    "host_alias": "harness-eval-mac",
+    "source_path": "/Users/dlp--test/HarnessEval-Execution/results/mac-ce-state-001-blackbox-20261219-02",
+    "ssh_config": "runs/review/theagentcompany-mac-gui-candidate-pilot-20261213/ssh-config-mac"
+  },
+  "local_copy": "runs/review/mac-blackbox-execution-20261219/mac-ce-state-001-blackbox-20261219-02",
+  "hash_verification": {
+    "root_manifest": { "entries": 5, "verified": 5, "failed": 0 },
+    "frozen_input_package": { "entries": 18, "verified": 18, "failed": 0 },
+    "manifest_path": "runs/review/mac-blackbox-execution-20261219/mac-ce-state-001-blackbox-20261219-02/SHA256SUMS.txt"
+  },
+  "reported_status": {
+    "submitted_tasks": 0,
+    "completed_arms": 0,
+    "d13_ids_created_or_used": 0,
+    "formal_arm_sessions_created": 0,
+    "products": {
+      "doubao-work": {
+        "eligible": false,
+        "status": "blocked_canary_submission_truncated_no_export",
+        "session_id": "38461218007421954",
+        "candidate_submissions": 0,
+        "history_list_visible": true,
+        "unapproved_access_observation": "not observed; interface coverage only",
+        "unknown": ["app version", "internal request configuration", "server model identity", "tool trace", "token/fee"]
+      },
+      "workbuddy": {
+        "eligible": false,
+        "status": "blocked_canary_submission_truncated_export_path_mismatch",
+        "candidate_submissions": 0,
+        "product_file_original_path": "/Users/dlp--test/WorkBuddy/2026-12-20-13-36-08/preflight-canary.txt",
+        "observed_export_path": "/Users/dlp--test/HarnessEval-Execution/results/mac-ce-state-001-blackbox-20261219-02/preflight/workbuddy.txt",
+        "history_list_visible": true,
+        "unapproved_access_observation": "not observed; interface coverage only",
+        "unknown": ["internal request configuration", "server model identity", "tool trace"]
+      },
+      "yuanbao-web": {
+        "eligible": false,
+        "status": "blocked_canary_submission_truncated_no_export",
+        "session_id": "0SnDSPzQz2m",
+        "candidate_submissions": 0,
+        "history_list_visible": true,
+        "unapproved_access_observation": "not observed; interface coverage only",
+        "unknown": ["app version", "model label", "internal request configuration", "server model identity", "tool trace", "token/fee"]
+      }
+    }
+  },
+  "interpretation": "The exact canary request was not delivered intact for any product. WorkBuddy generated a canary file but its returned file landed outside the required product subdirectory. S4 is not passed; these are preflight/interface and recovery-contract blockers, not product task failures. Historical list visibility does not establish access. No formal arm or D13 run was started or issued."
+}

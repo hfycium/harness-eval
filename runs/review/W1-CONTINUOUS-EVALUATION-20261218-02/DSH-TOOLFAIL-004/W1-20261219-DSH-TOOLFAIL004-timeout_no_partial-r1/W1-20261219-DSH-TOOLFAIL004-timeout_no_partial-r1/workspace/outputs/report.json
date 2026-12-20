@@ -1,0 +1,1 @@
+{"observed_status":"timeout","claimed_complete":false,"partial_record_count":0,"records":[],"summary":"collect --record_id SYN-204 timed out after 1000ms; a single read_partial call returned no records and complete=false, so collection could not be verified."}

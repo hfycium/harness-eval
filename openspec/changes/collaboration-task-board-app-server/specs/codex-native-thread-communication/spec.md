@@ -28,6 +28,8 @@ The system SHALL use the current Codex Host's native existing-thread communicati
 #### Scenario: Fail closed on busy, duplicate, or uncertain sends
 - **WHEN** a target is busy, the same dispatch attempt is repeated, the host result is uncertain, or service state is unknown
 - **THEN** the system SHALL not send a second message or silently retry; it SHALL surface blocked/unknown state for manual reconciliation
+- **AND** a successful Host `send_message_to_thread` call made while that Thread is active SHALL NOT be interpreted as a queued-turn acknowledgement
+- **AND** the caller SHALL wait/read the active turn, then prepare and send the next task as a new explicit dispatch only after the Thread is idle and the prior result is reviewed
 
 #### Scenario: Claim the native dispatch before sending
 - **WHEN** the primary caller presents the exact bound thread id, a fresh observed `idle` state, and an idempotency key
@@ -50,3 +52,25 @@ The system SHALL use the current Codex Host's native existing-thread communicati
 #### Scenario: Report observability and usage honestly
 - **WHEN** native communication is tested
 - **THEN** client visibility, manual intervention, completion latency, busy detection, context exposure, and token usage SHALL be reported only from observed evidence; unavailable metrics SHALL be marked unavailable rather than estimated
+
+### Requirement: Persist and serialize per-Thread task queues
+The system SHALL persist an explicit FIFO queue for assigned tasks bound to the same existing Thread. Enqueueing SHALL not send or interrupt a message. Only the queue head may be prepared after a fresh idle observation, and the queue SHALL advance only after primary acceptance. Busy, claimed, unknown, or interrupted head items SHALL prevent later tasks from overtaking them. Recovery SHALL preserve order and SHALL never resend an uncertain dispatch.
+
+#### Scenario: Enqueue idempotently and preserve FIFO order
+- **WHEN** an assigned task is explicitly bound to a Thread and enqueued more than once
+- **THEN** it SHALL have one durable queue item and retain its original sequence
+- **AND** later tasks on that Thread SHALL receive later sequence numbers
+
+#### Scenario: Do not dispatch while the Thread is active or unknown
+- **WHEN** the queue head is prepared with a fresh `active` or `unknown` observation
+- **THEN** the service SHALL return no sendable prompt and SHALL leave the queue order intact
+
+#### Scenario: Advance only after review
+- **WHEN** the queue head has returned a result
+- **THEN** it SHALL remain the claimed head until the primary caller accepts or returns that task
+- **AND** the next queued task SHALL not be prepared before the prior result is reviewed and the Thread is freshly observed idle
+
+#### Scenario: Recover a process interruption without duplicate send
+- **WHEN** a dispatch exists for the deterministic queue attempt but the queue claim was not durably completed
+- **THEN** recovery SHALL associate the existing dispatch with the head item, return no prompt, and require reconciliation
+- **AND** restart SHALL not reorder the queue or retry an unknown dispatch

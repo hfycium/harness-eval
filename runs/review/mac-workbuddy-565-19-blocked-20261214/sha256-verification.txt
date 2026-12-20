@@ -1,0 +1,16 @@
+# 本机重算 SHA-256（与 Mac 端 results/SHA256SUMS.txt 对照）
+# 采集时间：2026-12-14 22:56 CST  采集人：Worker1
+# 来源：Mac dlp--test:/Users/dlp--test/HarnessEval-Manual-Candidates-20261214/spreadsheetbench-565-19-workbuddy-candidate-v2/results
+
+dec87543ed57b0dc090d29a7ab8b18173527099918ca7f239b56d629ba6dd615 *run-record.md
+cbd42897a59f45a98ed246155966c379ff55b1efac9832e0899b29b9a8feab83 *evidence/preflight.md
+16e89ca17b6d3f092ceb0e0cf71e6c3792ce7bacd86a6363737d997c0e454e59 *tc1/run-record.md
+882176481def0368bd5919c7206426e6ed5932abdfff21cfb6762c114ab9fbcb *tc2/run-record.md
+e8f2ba7559db650956ec871ba6e39be3f1e217b3c54f9560814f1391ff2b0ef2 *tc3/run-record.md
+
+# Mac 端原始清单（逐行保留）：
+# dec87543ed57b0dc090d29a7ab8b18173527099918ca7f239b56d629ba6dd615  run-record.md
+# cbd42897a59f45a98ed246155966c379ff55b1efac9832e0899b29b9a8feab83  evidence/preflight.md
+# 16e89ca17b6d3f092ceb0e0cf71e6c3792ce7bacd86a6363737d997c0e454e59  tc1/run-record.md
+# 882176481def0368bd5919c7206426e6ed5932abdfff21cfb6762c114ab9fbcb  tc2/run-record.md
+# e8f2ba7559db650956ec871ba6e39be3f1e217b3c54f9560814f1391ff2b0ef2  tc3/run-record.md

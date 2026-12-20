@@ -1,0 +1,12 @@
+{
+  "product": "doubao-work",
+  "eligible": false,
+  "attempt": "attempt-02",
+  "entry": "native client",
+  "session_id": "not created",
+  "input_method": "not attempted",
+  "visible_observation": "normal new-conversation buttons were disabled or had no effect; the existing canary conversation remained active with prior messages",
+  "history_list": "visible; no historical item opened or searched",
+  "blocker": "Unable to confirm a new blank candidate canary session through the normal enabled UI. Existing canary session was not reused.",
+  "candidate_submissions": 0
+}

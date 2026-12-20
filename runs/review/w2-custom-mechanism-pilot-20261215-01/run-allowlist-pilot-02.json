@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "W2-CUSTOM-MECHANISM-PILOT-02",
+  "batch_id": "ce-toolfail-001-pilot-20261215-r01",
+  "candidate_id": "CE-TOOLFAIL-001",
+  "classification": "diagnostic_unscored",
+  "allowed_product": "Codex",
+  "authorized_conditions": [
+    {"condition": "normal", "max_runs": 1, "run_id": "w2-ce001-normal-20261215-r01", "executed": true},
+    {"condition": "transient_error", "max_runs": 1, "run_id": "w2-ce001-transient-error-20261215-r01", "executed": true}
+  ],
+  "formal_admission": false,
+  "ranking": false,
+  "other_products": false,
+  "additional_runs": false,
+  "authorization_state": "authorized_by_user",
+  "execution_state": "two_runs_complete_pair_invalid_due_adapter_revision_between_conditions",
+  "paired_comparison_valid": false,
+  "notes": [
+    "Normal condition was completed once with a runner tool PATH and working-directory defect; it was not repeated.",
+    "The transient-error run used the corrected adapter mount and /workspace/outputs working directory, triggered two real simulator requests and is retained as an exploratory run.",
+    "Any further normal condition is a new run and requires a new batch decision; the original one-run limit has been consumed."
+  ]
+}

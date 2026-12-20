@@ -1,0 +1,17 @@
+{
+    "case_id":  "CE-TOOLFAIL-001",
+    "case_version":  "design-v0.1+engineering-2",
+    "dataset_task_id":  "CE-TOOLFAIL-001",
+    "prompt_source":  "product-inputs/CE-TOOLFAIL-001/prompt.md",
+    "input_source":  "product-inputs/CE-TOOLFAIL-001/inputs/request.json",
+    "input_destination":  "inputs/request.json",
+    "extra_inputs":  [
+
+                     ],
+    "expected_artifacts":  [
+                               "outputs/report.json"
+                           ],
+    "limits":  {
+                   "timeout_seconds":  900
+               }
+}

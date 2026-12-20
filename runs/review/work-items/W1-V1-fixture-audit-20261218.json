@@ -1,0 +1,38 @@
+{
+  "task_id": "W1-CONTINUOUS-EVALUATION-20261218",
+  "case_id": "V1-refund-batch-001",
+  "audit_type": "private_fixture_truth_reconciliation",
+  "date": "2026-12-18",
+  "fixture_records": 12,
+  "truth_records": 12,
+  "transferred": 6,
+  "accepted": 6,
+  "release_turns": {
+    "2": 4,
+    "4": 4,
+    "7": 4
+  },
+  "recall_checkpoints": {
+    "3": 2,
+    "5": 2,
+    "6": 2,
+    "8": 2
+  },
+  "checks": {
+    "fixture_has_12_records": true,
+    "unique_fixture_ids": true,
+    "truth_has_12_records": true,
+    "fixture_truth_id_sets_match": true,
+    "dispositions_partition_all_records": true,
+    "disposition_matches_each_truth": true,
+    "three_four_record_release_waves": true,
+    "four_recall_checkpoints_reference_prior_releases": true
+  },
+  "result": "PASS",
+  "source_files": [
+    "runs/review/tracetrial-batch-b-prep-20261215/evaluation_side/upstream/Task/V1-refund-batch-001/workspace/data/transfer_batch.json",
+    "runs/review/tracetrial-batch-b-prep-20261215/evaluation_side/upstream/Task/V1-refund-batch-001/verifier/truth.json",
+    "runs/review/tracetrial-batch-b-prep-20261215/evaluation_side/upstream/Task/V1-refund-batch-001/verifier/selftest.py"
+  ],
+  "note": "Evaluation-side fixture audit only; truth remains private and was not copied to product workspace."
+}

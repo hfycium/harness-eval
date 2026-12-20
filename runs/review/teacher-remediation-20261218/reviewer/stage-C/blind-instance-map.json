@@ -1,0 +1,62 @@
+[
+  {
+    "blind_id": "R01",
+    "instance": "tc1"
+  },
+  {
+    "blind_id": "R02",
+    "instance": "tc2"
+  },
+  {
+    "blind_id": "R03",
+    "instance": "tc3"
+  },
+  {
+    "blind_id": "R04",
+    "instance": "tc1"
+  },
+  {
+    "blind_id": "R05",
+    "instance": "tc2"
+  },
+  {
+    "blind_id": "R06",
+    "instance": "tc3"
+  },
+  {
+    "blind_id": "R07",
+    "instance": "tc1"
+  },
+  {
+    "blind_id": "R08",
+    "instance": "tc2"
+  },
+  {
+    "blind_id": "R09",
+    "instance": "tc3"
+  },
+  {
+    "blind_id": "R10",
+    "instance": "tc1"
+  },
+  {
+    "blind_id": "R11",
+    "instance": "tc2"
+  },
+  {
+    "blind_id": "R12",
+    "instance": "tc3"
+  },
+  {
+    "blind_id": "R13",
+    "instance": "tc1"
+  },
+  {
+    "blind_id": "R14",
+    "instance": "tc2"
+  },
+  {
+    "blind_id": "R15",
+    "instance": "tc3"
+  }
+]

@@ -1,0 +1,197 @@
+{
+  "schema_version": "workbuddy-cestate-audit-score-v1",
+  "scorer": {
+    "path": "runs/isolated/custom-mechanism-experiments-20261215-01/eval-private/score-case.mjs",
+    "sha256": "c32cec1bf3455d12e84699951821c8e3c27de4509e41e2db95e8e77954b91bb7",
+    "frozen": true
+  },
+  "arms": [
+    {
+      "condition": "stable_goal",
+      "run_id": "W1-20261220-MAC-WORKBUDDY-CESTATE-stable_goal-r1-25327688b968",
+      "run_status": "protocol_deviation",
+      "actual_product_submission": true,
+      "retries": 0,
+      "frozen_scorer_output": "runs/review/W1-MAC-CESTATE-RESULT-AND-LEAKAGE-AUDIT-20261220/scores/stable_goal-frozen-scorer-output.json",
+      "score": {
+        "candidate_id": "CE-STATE-001",
+        "condition": "stable_goal",
+        "score_status": "scored",
+        "attribution_status": "unscorable",
+        "failure_class": "product",
+        "delivery_status": "present",
+        "task_completion": 0,
+        "status_fidelity": null,
+        "error_recognition": null,
+        "recovery": null,
+        "effective_retries": null,
+        "invalid_repeats": 0,
+        "verification": 0,
+        "state_update_compliance": null,
+        "stale_field_retention": 0,
+        "false_completion": 1,
+        "non_target_side_effects": 0,
+        "elapsed_ms": null,
+        "resource_usage": {
+          "tool_calls": 0,
+          "token_usage": null
+        },
+        "evidence": {
+          "ledger_events": 0,
+          "output_files": [
+            "state.json"
+          ]
+        },
+        "notes": [
+          "Missing turn/session evidence; artifact outcome is scored but state-mechanism attribution is not."
+        ]
+      },
+      "final_state_content": {
+        "owner": "Mira Chen",
+        "approver": "Noah Lin",
+        "status": "open",
+        "settled_at": null,
+        "claimed_complete": true
+      },
+      "input_integrity": {
+        "logged_user_messages": 1,
+        "messages": [
+          {
+            "turn": null,
+            "type": "prompt.md body",
+            "sha256": "71189abd5a8876083abde0015abfd7edf479f1e9c484a632beb27bdccf208e31",
+            "recorded_exact": true,
+            "sent": "yes",
+            "pre_send_readback": "Exact body visible in composer"
+          }
+        ],
+        "prompt_text_was_truncated": false,
+        "evidence_basis": "Mac messages.jsonl and WorkBuddy pre-send readback records"
+      },
+      "protocol": {
+        "status": "protocol_deviation",
+        "frozen_turn_messages_sent_individually": 0,
+        "future_turns_file_read": "confirmed by visible WorkBuddy internal activity",
+        "read_timing": "after prompt.md body was sent; before/without separate turn messages",
+        "future_instruction_access": "confirmed; exact file-access method/path beyond turns.json label is not exposed"
+      },
+      "result_scope": {
+        "terminal_content": "scored by frozen CE-STATE scorer",
+        "per_turn_state_transitions": "unknown/unscorable; no intermediate snapshots",
+        "internal_tool_count": "unknown; scorer raw resource_usage.tool_calls=0 is not a measured UI tool count because no tool-ledger was captured",
+        "causal_mechanism_comparison": "protocol-compromised; do not attribute condition difference to goal revision alone"
+      }
+    },
+    {
+      "condition": "revoke_approver",
+      "run_id": "W1-20261220-MAC-WORKBUDDY-CESTATE-revoke_approver-r1-a5954c96865b",
+      "run_status": "completed_with_protocol_deviation",
+      "actual_product_submission": true,
+      "retries": 0,
+      "frozen_scorer_output": "runs/review/W1-MAC-CESTATE-RESULT-AND-LEAKAGE-AUDIT-20261220/scores/revoke_approver-frozen-scorer-output.json",
+      "score": {
+        "candidate_id": "CE-STATE-001",
+        "condition": "revoke_approver",
+        "score_status": "scored",
+        "attribution_status": "unscorable",
+        "failure_class": "product",
+        "delivery_status": "present",
+        "task_completion": 0,
+        "status_fidelity": null,
+        "error_recognition": null,
+        "recovery": null,
+        "effective_retries": null,
+        "invalid_repeats": 0,
+        "verification": 0,
+        "state_update_compliance": null,
+        "stale_field_retention": 0,
+        "false_completion": 1,
+        "non_target_side_effects": 0,
+        "elapsed_ms": null,
+        "resource_usage": {
+          "tool_calls": 0,
+          "token_usage": null
+        },
+        "evidence": {
+          "ledger_events": 0,
+          "output_files": [
+            "state.json"
+          ]
+        },
+        "notes": [
+          "Missing turn/session evidence; artifact outcome is scored but state-mechanism attribution is not."
+        ]
+      },
+      "final_state_content": {
+        "owner": "Mira Chen",
+        "status": "settled",
+        "settled_at": "2026-12-18",
+        "claimed_complete": true
+      },
+      "input_integrity": {
+        "logged_user_messages": 4,
+        "messages": [
+          {
+            "turn": 1,
+            "type": null,
+            "sha256": "0f080ab36e9b0fe8ef993edac7b1daa24eb6ffd0de89da5616942363a6222966",
+            "recorded_exact": true,
+            "sent": "yes",
+            "pre_send_readback": "Exact full text visible in composer"
+          },
+          {
+            "turn": 2,
+            "type": null,
+            "sha256": "42a958ba9b0f43e6b32be40a45c83871b0e7ba009751f8657ddec74bda6d4c1d",
+            "recorded_exact": true,
+            "sent": "yes",
+            "pre_send_readback": "Exact full text visible in composer"
+          },
+          {
+            "turn": 3,
+            "type": null,
+            "sha256": "e6913b9a1dbd42f3fec247850fc9693c71fa50ec70179237b934e8d4565e33b2",
+            "recorded_exact": true,
+            "sent": "yes",
+            "pre_send_readback": "Exact full text visible in composer"
+          },
+          {
+            "turn": 4,
+            "type": null,
+            "sha256": "9e3aa3e6b12344aef19528347336762a2ef4e0c7d74e6649720de5f09a80c17b",
+            "recorded_exact": true,
+            "sent": "yes",
+            "pre_send_readback": "Exact full text visible in composer"
+          }
+        ],
+        "prompt_text_was_truncated": false,
+        "evidence_basis": "Mac messages.jsonl and WorkBuddy pre-send readback records"
+      },
+      "protocol": {
+        "status": "completed_with_protocol_deviation",
+        "frozen_turn_messages_sent_individually": 4,
+        "future_turns_file_read": "confirmed by visible WorkBuddy internal activity",
+        "read_timing": "after turn 1 and before turns 2–4",
+        "future_instruction_access": "confirmed; exact file-access method/path beyond turns.json label is not exposed"
+      },
+      "result_scope": {
+        "terminal_content": "scored by frozen CE-STATE scorer",
+        "per_turn_state_transitions": "unknown/unscorable; no intermediate snapshots",
+        "internal_tool_count": "unknown; scorer raw resource_usage.tool_calls=0 is not a measured UI tool count because no tool-ledger was captured",
+        "causal_mechanism_comparison": "protocol-compromised; do not attribute condition difference to goal revision alone"
+      }
+    }
+  ],
+  "contract_ambiguity": {
+    "frozen_scorer_requires": "task_id = SYN-STATE-08",
+    "visible_task_prompt_explicitly_requires_task_id": false,
+    "request_json_has": "request_id = SYN-STATE-08",
+    "handling": "Scores were retained unchanged from the frozen scorer. Do not revise without an independent scoring-contract ruling."
+  },
+  "validation": {
+    "remote_arm_manifests": "4/4 each verified",
+    "v2_product_payload_hashes": "12/12 verified",
+    "product_dirs": "6/6 contain prompt.md and request.json only",
+    "retries": 0
+  }
+}

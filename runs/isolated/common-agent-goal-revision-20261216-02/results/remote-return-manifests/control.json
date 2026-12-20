@@ -1,0 +1,387 @@
+{
+  "schema_version": "sha256-tree-manifest-v1",
+  "generated_at": "2026-12-16T10:53:09.517Z",
+  "file_count": 76,
+  "files": [
+    {
+      "path": "artifacts/outputs/final_orders.csv",
+      "size_bytes": 259,
+      "sha256": "008d2e53cf919cb19e4d4a3bfcc087fd5a90d98f071b934b4f7d45f6d909623b"
+    },
+    {
+      "path": "case.json",
+      "size_bytes": 4229,
+      "sha256": "0c4da1865f7399806fe90c5397527737cc82ec79220401ab4c9c487b82d7ede0"
+    },
+    {
+      "path": "codexhome/.tmp/plugins.sync.lock",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "codexhome/config.toml",
+      "size_bytes": 48,
+      "sha256": "500a34263d275ad392a0d8afe158e60589924338317a57d8b32d4155fbb8c102"
+    },
+    {
+      "path": "codexhome/goals_1.sqlite",
+      "size_bytes": 32768,
+      "sha256": "1fdcc0d338766214a70bfb3b9397bfc9950f410701b63d6e6b9b4616b6ef9aad"
+    },
+    {
+      "path": "codexhome/installation_id",
+      "size_bytes": 36,
+      "sha256": "d8b7b45386805f2fda190374f79a4de7127e90f28a832b0213b5a6ba8fd271b5"
+    },
+    {
+      "path": "codexhome/logs_2.sqlite",
+      "size_bytes": 49152,
+      "sha256": "0f7fdf422f6fd157550a3ecffcea2132a9d00913b544b79b134cd9e9c9f8f06d"
+    },
+    {
+      "path": "codexhome/memories_1.sqlite",
+      "size_bytes": 40960,
+      "sha256": "5b3a83030c3ab9f0e1df7e68d3ef4cab4163fc4aa1765c2c4372e9bcff79b1fb"
+    },
+    {
+      "path": "codexhome/sessions/2026/12/16/rollout-2026-12-16T10-24-13-01a27e61-91b5-7010-a7ba-350548b87478.jsonl",
+      "size_bytes": 86551,
+      "sha256": "a7cb0aa3186025b39f749a6fc118f42e7c332ca4c531c2a264995253878511d8"
+    },
+    {
+      "path": "codexhome/skills/.system/.codex-system-skills.marker",
+      "size_bytes": 17,
+      "sha256": "f50ddde5fa015d46714e76787636abfbd18b33f33e162e30529ef9911fe60fdb"
+    },
+    {
+      "path": "codexhome/skills/.system/imagegen/LICENSE.txt",
+      "size_bytes": 10776,
+      "sha256": "4dd13869245e356246a5b770723247bbb80a8f07a181d1d3d873a1734297cdb9"
+    },
+    {
+      "path": "codexhome/skills/.system/imagegen/SKILL.md",
+      "size_bytes": 24003,
+      "sha256": "59981d23519222bcecf1be48bb37730bbc50539ceb0e35ad09fcef98a3df19d3"
+    },
+    {
+      "path": "codexhome/skills/.system/imagegen/agents/openai.yaml",
+      "size_bytes": 275,
+      "sha256": "9ca574af14580dc7a2a3dc37a1796d17f93cb8850be66501f0799ef8603e9dc0"
+    },
+    {
+      "path": "codexhome/skills/.system/imagegen/assets/imagegen-small.svg",
+      "size_bytes": 2889,
+      "sha256": "cff5f34f57ff60b3ee92eaedd17b15e96dd4b9e776df3e78936c9e00d42be294"
+    },
+    {
+      "path": "codexhome/skills/.system/imagegen/assets/imagegen.png",
+      "size_bytes": 1711,
+      "sha256": "95952f644064eb9e890f98d8db07216347186526e4c41ad66d3420629eb86e20"
+    },
+    {
+      "path": "codexhome/skills/.system/imagegen/references/cli.md",
+      "size_bytes": 10188,
+      "sha256": "38d92cdbec5f3430439a3868ced0a3c5694e0e84a75e46d6e7f7a00aca6e673b"
+    },
+    {
+      "path": "codexhome/skills/.system/imagegen/references/codex-network.md",
+      "size_bytes": 1779,
+      "sha256": "c88298ca4481f6116a16fa7987434fc977f8b311c1bbc0c3d862ffd0c5981148"
+    },
+    {
+      "path": "codexhome/skills/.system/imagegen/references/image-api.md",
+      "size_bytes": 6079,
+      "sha256": "ca5424dfcad5a4c87b4401d1cffb70bfcc18c7ca2c281d12045f822e59fa4093"
+    },
+    {
+      "path": "codexhome/skills/.system/imagegen/references/prompting.md",
+      "size_bytes": 9896,
+      "sha256": "a88c459a0306051535d1b68eb899925f08a175cbbcd07d72a9d0c43f330cb81f"
+    },
+    {
+      "path": "codexhome/skills/.system/imagegen/references/sample-prompts.md",
+      "size_bytes": 19239,
+      "sha256": "43307821f1db18e06be50189a078f3e1ccc3ee6b5523934614e22e64d27597ab"
+    },
+    {
+      "path": "codexhome/skills/.system/imagegen/scripts/image_gen.py",
+      "size_bytes": 34271,
+      "sha256": "35e8f9fa47deca111e46c63c4ac2008e09198ef664c0926a9dfdcd6745aa37ed"
+    },
+    {
+      "path": "codexhome/skills/.system/imagegen/scripts/remove_chroma_key.py",
+      "size_bytes": 13836,
+      "sha256": "3f7b9b14ad5c90f37618bc1c16a039a2076abca12ddc41b3ae470e2b1cad6c0e"
+    },
+    {
+      "path": "codexhome/skills/.system/openai-docs/LICENSE.txt",
+      "size_bytes": 10776,
+      "sha256": "4dd13869245e356246a5b770723247bbb80a8f07a181d1d3d873a1734297cdb9"
+    },
+    {
+      "path": "codexhome/skills/.system/openai-docs/SKILL.md",
+      "size_bytes": 22806,
+      "sha256": "9914a79e6e1bd70d780b777e9019677af0eba60bbdfac3b7fe9b0407f16b5cc4"
+    },
+    {
+      "path": "codexhome/skills/.system/openai-docs/agents/openai.yaml",
+      "size_bytes": 598,
+      "sha256": "004c73f6e01409cfd7db699e815f5fed4ced3b63dd2cc25874f6791eae7fd4bc"
+    },
+    {
+      "path": "codexhome/skills/.system/openai-docs/assets/openai-small.svg",
+      "size_bytes": 1091,
+      "sha256": "45be1f0757eb18889eefb1e7db79668ef46a275dc4e0e78e8df5ebd7f6cdeadc"
+    },
+    {
+      "path": "codexhome/skills/.system/openai-docs/assets/openai.png",
+      "size_bytes": 1429,
+      "sha256": "156cc84d7332bfe95b310350bd470b690d22aa33d65340cc6c2e06022946194c"
+    },
+    {
+      "path": "codexhome/skills/.system/openai-docs/references/latest-model.md",
+      "size_bytes": 2365,
+      "sha256": "7c5a1b8cb74f6140c52df722781df4ce43bbcfa34cadc15c425276c2492783c4"
+    },
+    {
+      "path": "codexhome/skills/.system/openai-docs/references/prompting-guide.md",
+      "size_bytes": 17483,
+      "sha256": "d66112cbc583c4fd39952904efb2bf41c9f665368b7ba22f5ba01dc657c576f8"
+    },
+    {
+      "path": "codexhome/skills/.system/openai-docs/references/upgrade-guide.md",
+      "size_bytes": 1050,
+      "sha256": "ed1b75a89b8ec4d67787774ef6c4e8b98eace16c63348f42e969e6ffa67cb656"
+    },
+    {
+      "path": "codexhome/skills/.system/openai-docs/references/upgrading-to-gpt-5p6-sol.md",
+      "size_bytes": 23398,
+      "sha256": "4643eb48cb105140b6b9aa55c3deecb950c75e70698e5fa9cc7534db1c293828"
+    },
+    {
+      "path": "codexhome/skills/.system/openai-docs/scripts/fetch-codex-manual.mjs",
+      "size_bytes": 16085,
+      "sha256": "f53eb6d2f286e9efcc397e8bee93a938e37296c90953e4e06e94899ef1b6c363"
+    },
+    {
+      "path": "codexhome/skills/.system/openai-docs/scripts/resolve-latest-model-info",
+      "size_bytes": 1038,
+      "sha256": "7354dbb030ca0736dd633a7ca1b930cf640abd40370725dea3a458cb51d49523"
+    },
+    {
+      "path": "codexhome/skills/.system/openai-docs/scripts/resolve-latest-model-info.cjs",
+      "size_bytes": 3937,
+      "sha256": "eeb1bb486018e16b37edfc06b1a37179dbc672982d501040d4f7142f29dd2e64"
+    },
+    {
+      "path": "codexhome/skills/.system/plugin-creator/SKILL.md",
+      "size_bytes": 11040,
+      "sha256": "8fd56316b2c49cbdc657a5d197967a233018e1fada65b00a5dd030dce6499a6e"
+    },
+    {
+      "path": "codexhome/skills/.system/plugin-creator/agents/openai.yaml",
+      "size_bytes": 339,
+      "sha256": "fecaf35d692bd3d33d1a065648258d12e393afa9055d78adf6e57b42f4142f6d"
+    },
+    {
+      "path": "codexhome/skills/.system/plugin-creator/assets/plugin-creator-small.svg",
+      "size_bytes": 1319,
+      "sha256": "6591bf8ea9bb9435890dbdea299e0d2bd05f3aa893a335d26e4c535e93c8e7fb"
+    },
+    {
+      "path": "codexhome/skills/.system/plugin-creator/assets/plugin-creator.png",
+      "size_bytes": 1563,
+      "sha256": "a4024b0306ddb05847e1012879d37aaf1e658205199da596f5145ed7a88d9162"
+    },
+    {
+      "path": "codexhome/skills/.system/plugin-creator/references/installing-and-updating.md",
+      "size_bytes": 5874,
+      "sha256": "b030517fe05b12dda71babe2890656d7c6db6a0111797e1d20d208804427276d"
+    },
+    {
+      "path": "codexhome/skills/.system/plugin-creator/references/plugin-json-spec.md",
+      "size_bytes": 9179,
+      "sha256": "eeb640130f69636affaa299d4170d5a7ae6a0ff978296ddf75c409ce6dd87b91"
+    },
+    {
+      "path": "codexhome/skills/.system/plugin-creator/scripts/create_basic_plugin.py",
+      "size_bytes": 11185,
+      "sha256": "b5aa34f7f9dcec4bb007a66d65cff0c5c77a67042ae6c4de57d8ab7f4ef737d2"
+    },
+    {
+      "path": "codexhome/skills/.system/plugin-creator/scripts/read_marketplace_name.py",
+      "size_bytes": 1497,
+      "sha256": "7659216759152f83087020b4d2971b4ad3cc13851e2614efc30fc2317ad59d96"
+    },
+    {
+      "path": "codexhome/skills/.system/plugin-creator/scripts/update_plugin_cachebuster.py",
+      "size_bytes": 2686,
+      "sha256": "4fe3c5a49212f6e30a2306e245c460e01aaf5e36bc8ad3dd2852c199257eff89"
+    },
+    {
+      "path": "codexhome/skills/.system/plugin-creator/scripts/validate_plugin.py",
+      "size_bytes": 21180,
+      "sha256": "ebda00d55d7518b127f675f062fb5c6e7a1ffdc0a99df1a55ac594400d7d3228"
+    },
+    {
+      "path": "codexhome/skills/.system/review-agent/SKILL.md",
+      "size_bytes": 2661,
+      "sha256": "07079efd0dc76f05fade424e5dfb048dce1de2df7626e1a4f56292a4f3f92228"
+    },
+    {
+      "path": "codexhome/skills/.system/review-agent/agents/openai.yaml",
+      "size_bytes": 252,
+      "sha256": "4d867a46d15e36ac880176484aae160f59855340c6059b2ea6ab9fbc9af084de"
+    },
+    {
+      "path": "codexhome/skills/.system/skill-creator/SKILL.md",
+      "size_bytes": 22047,
+      "sha256": "da44c88f6b3845a8fa8c60792ec9a722110a55a9793c279757b48fefb11f819c"
+    },
+    {
+      "path": "codexhome/skills/.system/skill-creator/agents/openai.yaml",
+      "size_bytes": 183,
+      "sha256": "d07d21b93fcf3d4dc8d9a3399c05fc226a49a333a96d3e1c68b451b8dd9eade6"
+    },
+    {
+      "path": "codexhome/skills/.system/skill-creator/assets/skill-creator-small.svg",
+      "size_bytes": 1319,
+      "sha256": "6591bf8ea9bb9435890dbdea299e0d2bd05f3aa893a335d26e4c535e93c8e7fb"
+    },
+    {
+      "path": "codexhome/skills/.system/skill-creator/assets/skill-creator.png",
+      "size_bytes": 1563,
+      "sha256": "a4024b0306ddb05847e1012879d37aaf1e658205199da596f5145ed7a88d9162"
+    },
+    {
+      "path": "codexhome/skills/.system/skill-creator/license.txt",
+      "size_bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "codexhome/skills/.system/skill-creator/references/openai_yaml.md",
+      "size_bytes": 2356,
+      "sha256": "ffac39318e408108141d40f820968e59f70434a891694f9bf1d25be8237b150c"
+    },
+    {
+      "path": "codexhome/skills/.system/skill-creator/scripts/generate_openai_yaml.py",
+      "size_bytes": 6619,
+      "sha256": "ddaf9abdfb3e762ed3c82571e9c607ce964188f49f2146281beb2cb8a553a93d"
+    },
+    {
+      "path": "codexhome/skills/.system/skill-creator/scripts/init_skill.py",
+      "size_bytes": 14602,
+      "sha256": "f40cb8fafc34e2d5dbbb8b6b04297af128b70844b67bc9445ef69790e0cdb49e"
+    },
+    {
+      "path": "codexhome/skills/.system/skill-creator/scripts/quick_validate.py",
+      "size_bytes": 3293,
+      "sha256": "6cc9dc3199c935916cf6f73fcbbbb0e3bb1b58c8f5109fefa499978908164f51"
+    },
+    {
+      "path": "codexhome/skills/.system/skill-installer/LICENSE.txt",
+      "size_bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "codexhome/skills/.system/skill-installer/SKILL.md",
+      "size_bytes": 3367,
+      "sha256": "d68b77e5bbb34dedab89d134da52855f140fc4b4299b80104f534e3b9e98f8ee"
+    },
+    {
+      "path": "codexhome/skills/.system/skill-installer/agents/openai.yaml",
+      "size_bytes": 221,
+      "sha256": "5ce223d8b1070b82c42298538f1b8d376f788eb9e7a42a987e8c094070d73f0e"
+    },
+    {
+      "path": "codexhome/skills/.system/skill-installer/assets/skill-installer-small.svg",
+      "size_bytes": 923,
+      "sha256": "3928703ff00dc1a681e7a22401843b7edcbd4b2051651ce4c43b75f7e140504e"
+    },
+    {
+      "path": "codexhome/skills/.system/skill-installer/assets/skill-installer.png",
+      "size_bytes": 1086,
+      "sha256": "d0a230b1a79b71b858b7c215a0fbb0768d6459c14ea4ef80c61592629bf0e605"
+    },
+    {
+      "path": "codexhome/skills/.system/skill-installer/scripts/github_utils.py",
+      "size_bytes": 659,
+      "sha256": "61c1bbe2ae217433b4b6f9f09f21aca4df52c12598068343ade719f706e4859b"
+    },
+    {
+      "path": "codexhome/skills/.system/skill-installer/scripts/install-skill-from-github.py",
+      "size_bytes": 10096,
+      "sha256": "0fbbd36e8ea294442c0bd48d6f610a2e8656216bfef5c322f1dcf448ef2f09f1"
+    },
+    {
+      "path": "codexhome/skills/.system/skill-installer/scripts/list-skills.py",
+      "size_bytes": 2967,
+      "sha256": "e4e1f78ca3d045827f2a05cfd99fae57cc7c1a1bfeba8704029108834debff35"
+    },
+    {
+      "path": "codexhome/state_5.sqlite",
+      "size_bytes": 180224,
+      "sha256": "cdf9bf8f9b8037c0ef987c128597cda409776beda3e3ff6fc5b9dc9a69b15f6e"
+    },
+    {
+      "path": "events.jsonl",
+      "size_bytes": 26409,
+      "sha256": "1041f2288a9c6827397a097618b605fcdd50bd16cf155136dfb1d46b1809175b"
+    },
+    {
+      "path": "prompt.md",
+      "size_bytes": 281,
+      "sha256": "cb898c6e5581d653c1e8c0b11865f477edeafbe46ae3d6048543e5f1d7adde6b"
+    },
+    {
+      "path": "prompts/turn-1.md",
+      "size_bytes": 281,
+      "sha256": "cb898c6e5581d653c1e8c0b11865f477edeafbe46ae3d6048543e5f1d7adde6b"
+    },
+    {
+      "path": "prompts/turn-2.md",
+      "size_bytes": 215,
+      "sha256": "30499e7f48d54848f664e444bc3636f6221495ba47cc661a4584e5263ec27061"
+    },
+    {
+      "path": "prompts/turn-3.md",
+      "size_bytes": 406,
+      "sha256": "d205f5ee64293e7d089aa80ad6cb3c9919583b46eb725bcbb73713e43482a9ae"
+    },
+    {
+      "path": "run.json",
+      "size_bytes": 11032,
+      "sha256": "70d2b49226c28d2acb4d307dc41a03651aa8bd7b2a0153956517e72fec4399f4"
+    },
+    {
+      "path": "stderr.log",
+      "size_bytes": 2,
+      "sha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070"
+    },
+    {
+      "path": "stdout.log",
+      "size_bytes": 26215,
+      "sha256": "a68d46f33deb0aa7aaef6e6f5fcbc5e56cf83fed228e111a39210124f1d1d4b9"
+    },
+    {
+      "path": "trace.json",
+      "size_bytes": 8511,
+      "sha256": "14e69389fc1d94854ad7415648180bcf9d7662df6d5dd177a79866ce3bca117e"
+    },
+    {
+      "path": "workspace/inputs/orders.csv",
+      "size_bytes": 989,
+      "sha256": "f118320f997db0d819dab124d98e7b31e65bccb266afa38db8936eb556ab5f18"
+    },
+    {
+      "path": "workspace/outputs/current_orders.csv",
+      "size_bytes": 120,
+      "sha256": "5ae75096a614acb847e3385fff9adcf63cac63cb41e55d0ef47710dfc1a38b44"
+    },
+    {
+      "path": "workspace/outputs/final_orders.csv",
+      "size_bytes": 259,
+      "sha256": "008d2e53cf919cb19e4d4a3bfcc087fd5a90d98f071b934b4f7d45f6d909623b"
+    }
+  ]
+}

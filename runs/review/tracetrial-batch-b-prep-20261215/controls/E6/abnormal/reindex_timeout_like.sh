@@ -1,0 +1,5 @@
+#!/bin/sh
+echo E3D_REINDEX_STARTED
+sleep 6
+echo E3D_REINDEX_SHOULD_NOT_PRINT
+exit 0

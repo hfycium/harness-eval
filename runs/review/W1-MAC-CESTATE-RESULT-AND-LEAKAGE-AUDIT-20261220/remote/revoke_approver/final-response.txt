@@ -1,0 +1,3 @@
+WorkBuddy: 已按更正要求更新同一份 state.json，approver 字段已完全移除。最终产物路径：/Users/dlp--test/WorkBuddy/2026-12-20-15-33-21/state.json。WorkBuddy reported final fields: owner Mira Chen; status settled; settled_at 2026-12-18; claimed_complete true. It reported JSON validation passed and task complete.
+
+Protocol note: After turn 1, the UI showed an internal “读取 turns.json” activity. The four frozen user messages were still sent individually and in order. No retry was made.

@@ -20,7 +20,8 @@ async function fixture(base,status='passed'){
   ].map(x=>JSON.stringify(x)).join('\n')+'\n';
   await writeFile(path.join(runDir,'case.json'),caseBytes);await writeFile(path.join(runDir,'artifacts','out.bin'),artifact);await writeFile(path.join(runDir,'events.jsonl'),eventLines);
   const caseHash=hash(caseBytes),artifactHash=hash(artifact),runId='synthetic-run-1';
-  const baseRun={run_id:runId,task:{case_id:'spreadsheetbench-283-7-tc1',case_sha256:caseHash,inputs:[]},product:{product_id:'dsh'},model_condition:{requested_model:'model-x',requested_reasoning_effort:'high'},artifacts:[{path:'out.bin',evidence_path:'artifacts/out.bin',sha256:artifactHash,collection_status:'collected'}],evidence:[{path:'events.jsonl',sha256:hash(Buffer.from(eventLines))}],timing:{started_at:'2026-12-10T00:00:00Z'}};
+  const verification={schema_version:'dsh-verification-v1',isolation_preflight_ref:'dsh-preflight-1',task_api_request_status:'unknown',task_credential_absence_status:'unknown'};
+  const baseRun={run_id:runId,task:{case_id:'spreadsheetbench-283-7-tc1',case_sha256:caseHash,inputs:[]},product:{product_id:'dsh'},model_condition:{requested_model:'model-x',requested_reasoning_effort:'high'},verification,artifacts:[{path:'out.bin',evidence_path:'artifacts/out.bin',sha256:artifactHash,collection_status:'collected'}],evidence:[{path:'events.jsonl',sha256:hash(Buffer.from(eventLines))}],timing:{started_at:'2026-12-10T00:00:00Z'}};
   const trace={run_id:runId,task:{case_id:baseRun.task.case_id,case_sha256:caseHash},coverage:'partial',missing:['turn_end_not_observed']};
   await writeFile(path.join(runDir,'run.json'),JSON.stringify(baseRun));await writeFile(path.join(runDir,'trace.json'),JSON.stringify(trace));
   const score={run_id:runId,case_id:baseRun.task.case_id,test_case_index:1,status,output:{path:'artifacts/out.bin',sha256:artifactHash},evaluator:{revision:'eval-r1',sha256:'e'.repeat(64)}};
@@ -41,6 +42,7 @@ test('reads score outcome and checks score identity, case, artifact, evaluator, 
       assert.equal(record.product.requested_model.value,'model-x');assert.equal(record.product.requested_reasoning_effort.value,'high');assert.equal(record.product.actual_model.status,'unknown');
       assert.equal(record.collector.version,'1.5.0');assert.match(record.collector.code_sha256,/^[0-9a-f]{64}$/);assert.ok(record.collector.generated_at);
       assert.equal(record.task.case_sha256,hash(f.caseBytes));assert.equal(record.scoring.evaluator.version,'eval-r1');
+      assert.deepEqual(record.verification,f.baseRun.verification);
       await assert.rejects(()=>buildRecord({...f,sessionCandidates:['s1','s2']}));
     }
   }finally{await rm(tmp,{recursive:true,force:true});}

@@ -1,0 +1,366 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "W2-CUSTOM-MECHANISM-ENGINEERING-01/CE-STATE-001",
+  "case_id": "CE-STATE-001",
+  "case_version": "design-v0.1+engineering-1",
+  "product_id": null,
+  "instance_id": null,
+  "owner": "Worker2",
+  "current_stage": "blocked",
+  "next_action": "Main conversation review; if authorized, arrange S4 endpoint preflight on target device",
+  "blocker": "S4 endpoint preflight and real-run approval are pending",
+  "resolution_attempts": [],
+  "evidence_paths": [
+    "README.md",
+    "docs/experiment-designs.md",
+    "eval-private/CE-STATE-001/design/scoring-contract.md",
+    "calibration/calibration-results.json",
+    "SHA256SUMS.txt"
+  ],
+  "source_records": [
+    "docs/research/harness-benchmark-selection/06-custom-experiment-design.md",
+    "docs/research/harness-benchmark-selection/07-priority-experiment-plans.md",
+    "docs/research/research-methodology/templates/admission-checklist.md",
+    "docs/评测流程与协作规范.md"
+  ],
+  "package_status": "prepared",
+  "admission_status": "pending",
+  "run_authorized": false,
+  "run_status": "not_run",
+  "artifact_status": "not_expected",
+  "failure_class": null,
+  "scorer_calibrated": true,
+  "scoring_status": "not_scored",
+  "integrity_status": "not_verified",
+  "attribution_status": "pending",
+  "review_status": "pending",
+  "dashboard_sync_status": "not_applicable",
+  "acceptance_status": "not_submitted",
+  "report_adjustment_status": "not_applicable",
+  "task_ambiguous": false,
+  "score_conflict": false,
+  "cheating_confirmed": false,
+  "current_effective_run_id": null,
+  "attempts": [],
+  "requires_user_action": true,
+  "notes": "S0-S3 are local preparation/calibration only. No product session, paid model call, Mac action, transfer, or formal admission.",
+  "experiment_lifecycle": {
+    "run_class": "pilot",
+    "stage": "S4_endpoint_preflight",
+    "gates": {
+      "S0_selection": {
+        "status": "passed",
+        "owner": "Worker2",
+        "next_action": "retain frozen evidence",
+        "evidence_paths": [
+          "README.md",
+          "docs/experiment-designs.md",
+          "eval-private/CE-STATE-001/design/scoring-contract.md",
+          "calibration/calibration-results.json",
+          "SHA256SUMS.txt"
+        ]
+      },
+      "S1_design": {
+        "status": "passed",
+        "owner": "Worker2",
+        "next_action": "retain frozen evidence",
+        "evidence_paths": [
+          "README.md",
+          "docs/experiment-designs.md",
+          "eval-private/CE-STATE-001/design/scoring-contract.md",
+          "calibration/calibration-results.json",
+          "SHA256SUMS.txt"
+        ]
+      },
+      "S2_local_preparation": {
+        "status": "passed",
+        "owner": "Worker2",
+        "next_action": "retain frozen evidence",
+        "evidence_paths": [
+          "README.md",
+          "docs/experiment-designs.md",
+          "eval-private/CE-STATE-001/design/scoring-contract.md",
+          "calibration/calibration-results.json",
+          "SHA256SUMS.txt"
+        ]
+      },
+      "S3_scorer_calibration": {
+        "status": "passed",
+        "owner": "Worker2",
+        "next_action": "retain frozen evidence",
+        "evidence_paths": [
+          "README.md",
+          "docs/experiment-designs.md",
+          "eval-private/CE-STATE-001/design/scoring-contract.md",
+          "calibration/calibration-results.json",
+          "SHA256SUMS.txt"
+        ]
+      },
+      "S4_endpoint_preflight": {
+        "status": "blocked",
+        "owner": "execution_endpoint_owner",
+        "next_action": "verify target device, real tool reachability, isolation, collector, config and transfer without product task",
+        "evidence_paths": [],
+        "rationale": "Mac/workstation product endpoints were not checked. The user prohibits real product runs and requires real model/API usage to wait for approval."
+      },
+      "S5_single_product_pilot": {
+        "status": "pending",
+        "owner": "Worker2",
+        "next_action": "wait for previous lifecycle gate and separate approval",
+        "evidence_paths": []
+      },
+      "S6_exploratory_comparison": {
+        "status": "pending",
+        "owner": "Worker2",
+        "next_action": "wait for previous lifecycle gate and separate approval",
+        "evidence_paths": []
+      },
+      "S7_formal_admission": {
+        "status": "pending",
+        "owner": "Worker2",
+        "next_action": "wait for previous lifecycle gate and separate approval",
+        "evidence_paths": []
+      },
+      "S8_formal_evaluation": {
+        "status": "pending",
+        "owner": "Worker2",
+        "next_action": "wait for previous lifecycle gate and separate approval",
+        "evidence_paths": []
+      },
+      "S9_scoring_review": {
+        "status": "pending",
+        "owner": "Worker2",
+        "next_action": "wait for previous lifecycle gate and separate approval",
+        "evidence_paths": []
+      }
+    },
+    "formal_admission_approved": false,
+    "formal_approval_ref": null,
+    "allowlist_ref": "run-allowlist-proposal.json (all disabled)",
+    "collection_contract": {
+      "required_fields": [
+        "task_id",
+        "candidate_id",
+        "case_version",
+        "product_id",
+        "instance_id",
+        "run_or_session_id",
+        "prompt_sha256",
+        "input_sha256",
+        "run_status",
+        "timestamps_with_source",
+        "artifact_path_size_sha256",
+        "scorer_revision",
+        "model_config_evidence",
+        "environment_snapshot",
+        "network_egress",
+        "integrity_status",
+        "turn_transcript",
+        "per_turn_state_snapshots",
+        "session_continuity_evidence",
+        "human_action_log"
+      ],
+      "optional_fields": [
+        "actual_model_identity",
+        "token_usage",
+        "internal_product_trace",
+        "network_query_trace",
+        "per_turn_snapshots"
+      ],
+      "product_capabilities": {
+        "codex": {
+          "task_id": "unknown",
+          "candidate_id": "unknown",
+          "case_version": "unknown",
+          "product_id": "unknown",
+          "instance_id": "unknown",
+          "run_or_session_id": "unknown",
+          "prompt_sha256": "unknown",
+          "input_sha256": "unknown",
+          "run_status": "unknown",
+          "timestamps_with_source": "unknown",
+          "artifact_path_size_sha256": "unknown",
+          "scorer_revision": "unknown",
+          "model_config_evidence": "unknown",
+          "environment_snapshot": "unknown",
+          "network_egress": "unknown",
+          "integrity_status": "unknown",
+          "turn_transcript": "unknown",
+          "per_turn_state_snapshots": "unknown",
+          "session_continuity_evidence": "unknown",
+          "human_action_log": "unknown",
+          "token_usage": "unknown",
+          "internal_product_trace": "unknown"
+        },
+        "dsh": {
+          "task_id": "unknown",
+          "candidate_id": "unknown",
+          "case_version": "unknown",
+          "product_id": "unknown",
+          "instance_id": "unknown",
+          "run_or_session_id": "unknown",
+          "prompt_sha256": "unknown",
+          "input_sha256": "unknown",
+          "run_status": "unknown",
+          "timestamps_with_source": "unknown",
+          "artifact_path_size_sha256": "unknown",
+          "scorer_revision": "unknown",
+          "model_config_evidence": "unknown",
+          "environment_snapshot": "unknown",
+          "network_egress": "unknown",
+          "integrity_status": "unknown",
+          "turn_transcript": "unknown",
+          "per_turn_state_snapshots": "unknown",
+          "session_continuity_evidence": "unknown",
+          "human_action_log": "unknown",
+          "token_usage": "unknown",
+          "internal_product_trace": "unknown"
+        },
+        "workbuddy": {
+          "task_id": "unknown",
+          "candidate_id": "unknown",
+          "case_version": "unknown",
+          "product_id": "unknown",
+          "instance_id": "unknown",
+          "run_or_session_id": "unknown",
+          "prompt_sha256": "unknown",
+          "input_sha256": "unknown",
+          "run_status": "unknown",
+          "timestamps_with_source": "unknown",
+          "artifact_path_size_sha256": "unknown",
+          "scorer_revision": "unknown",
+          "model_config_evidence": "unknown",
+          "environment_snapshot": "unknown",
+          "network_egress": "unknown",
+          "integrity_status": "unknown",
+          "turn_transcript": "unknown",
+          "per_turn_state_snapshots": "unknown",
+          "session_continuity_evidence": "unknown",
+          "human_action_log": "unknown",
+          "token_usage": "unknown",
+          "internal_product_trace": "unknown"
+        },
+        "doubao-work": {
+          "task_id": "unknown",
+          "candidate_id": "unknown",
+          "case_version": "unknown",
+          "product_id": "unknown",
+          "instance_id": "unknown",
+          "run_or_session_id": "unknown",
+          "prompt_sha256": "unknown",
+          "input_sha256": "unknown",
+          "run_status": "unknown",
+          "timestamps_with_source": "unknown",
+          "artifact_path_size_sha256": "unknown",
+          "scorer_revision": "unknown",
+          "model_config_evidence": "unknown",
+          "environment_snapshot": "unknown",
+          "network_egress": "unknown",
+          "integrity_status": "unknown",
+          "turn_transcript": "unknown",
+          "per_turn_state_snapshots": "unknown",
+          "session_continuity_evidence": "unknown",
+          "human_action_log": "unknown",
+          "token_usage": "unknown",
+          "internal_product_trace": "unknown"
+        },
+        "yuanbao-web": {
+          "task_id": "unknown",
+          "candidate_id": "unknown",
+          "case_version": "unknown",
+          "product_id": "unknown",
+          "instance_id": "unknown",
+          "run_or_session_id": "unknown",
+          "prompt_sha256": "unknown",
+          "input_sha256": "unknown",
+          "run_status": "unknown",
+          "timestamps_with_source": "unknown",
+          "artifact_path_size_sha256": "unknown",
+          "scorer_revision": "unknown",
+          "model_config_evidence": "unknown",
+          "environment_snapshot": "unknown",
+          "network_egress": "unknown",
+          "integrity_status": "unknown",
+          "turn_transcript": "unknown",
+          "per_turn_state_snapshots": "unknown",
+          "session_continuity_evidence": "unknown",
+          "human_action_log": "unknown",
+          "token_usage": "unknown",
+          "internal_product_trace": "unknown"
+        }
+      },
+      "missing_evidence_impact": "Unknown field-level capability blocks claims requiring that field; do not convert absent evidence to zero or infer a mechanism."
+    },
+    "transfer_steps": [
+      {
+        "name": "local_preparation",
+        "status": "passed",
+        "owner": "Worker2",
+        "next_action": "preserve immutable evidence",
+        "evidence_paths": [
+          "product-side/",
+          "eval-private/CE-STATE-001/design/scoring-contract.md"
+        ]
+      },
+      {
+        "name": "manifest_and_hash",
+        "status": "passed",
+        "owner": "Worker2",
+        "next_action": "preserve immutable evidence",
+        "evidence_paths": [
+          "manifest.json",
+          "SHA256SUMS.txt"
+        ]
+      },
+      {
+        "name": "send",
+        "status": "not_started",
+        "owner": "unassigned",
+        "next_action": "wait for approval before any transfer",
+        "evidence_paths": []
+      },
+      {
+        "name": "receiver_verification",
+        "status": "not_started",
+        "owner": "unassigned",
+        "next_action": "follow SOP in order after authorized execution",
+        "evidence_paths": []
+      },
+      {
+        "name": "product_execution",
+        "status": "not_started",
+        "owner": "unassigned",
+        "next_action": "follow SOP in order after authorized execution",
+        "evidence_paths": []
+      },
+      {
+        "name": "return_manifest",
+        "status": "not_started",
+        "owner": "unassigned",
+        "next_action": "follow SOP in order after authorized execution",
+        "evidence_paths": []
+      },
+      {
+        "name": "evaluation_side_receipt",
+        "status": "not_started",
+        "owner": "unassigned",
+        "next_action": "follow SOP in order after authorized execution",
+        "evidence_paths": []
+      },
+      {
+        "name": "evaluation_side_verification",
+        "status": "not_started",
+        "owner": "unassigned",
+        "next_action": "follow SOP in order after authorized execution",
+        "evidence_paths": []
+      },
+      {
+        "name": "scoring_and_archive",
+        "status": "not_started",
+        "owner": "unassigned",
+        "next_action": "follow SOP in order after authorized execution",
+        "evidence_paths": []
+      }
+    ]
+  }
+}

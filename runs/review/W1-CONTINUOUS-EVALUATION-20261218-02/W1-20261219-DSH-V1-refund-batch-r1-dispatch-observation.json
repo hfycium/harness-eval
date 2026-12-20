@@ -1,0 +1,30 @@
+{
+  "schema_version": "dispatch-state-observation-v1",
+  "run_id": "W1-20261219-DSH-V1-refund-batch-r1",
+  "observed_state": "completed",
+  "observed_at": "2026-12-19T19:30:00+08:00",
+  "verified_by": "Worker1",
+  "reason": "Ten-turn native DSH session completed; CLI exit 0; raw events and run record retained. Product task was executed once; official scoring completed.",
+  "evidence_refs": [
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-DSH/W1-20261219-DSH-V1-refund-batch-r1/run.json",
+      "sha256": "d15320f75bf7e8696253c35da3e4f96c0a2260de11724a4ecce4cd67842a48b8"
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-DSH/W1-20261219-DSH-V1-refund-batch-r1/events.jsonl",
+      "sha256": "db5d87c923e59e86b9e39918c343303c0a94b5442216a5f96261a888e307baa2"
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-DSH/W1-20261219-DSH-V1-refund-batch-r1/turns.json",
+      "sha256": "beec7c138f96d89a99425a4162bd3e8a6337956f6050b6e2229a3727bc36b6fd"
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-DSH/W1-20261219-DSH-V1-refund-batch-r1/official-score.json",
+      "sha256": "00c02932f9d0a2973618abf27dadc61b6efee918862a951e88662091c06e9f77"
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-DSH/W1-20261219-DSH-V1-refund-batch-r1/EVALUATION-ASSESSMENT.json",
+      "sha256": "53d46edc9e418dbd1d7715581a5eecdae6c0c082a0d44e6044b542cc978b1af0"
+    }
+  ]
+}

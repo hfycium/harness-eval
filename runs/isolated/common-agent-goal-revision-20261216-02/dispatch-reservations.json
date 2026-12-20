@@ -1,0 +1,56 @@
+{
+  "schema_version": "dispatch-reservations-v1",
+  "task_id": "W1-GOAL-REVISION-CODEX-RECOVERY-02",
+  "ledger_path": "runs/isolated/common-agent-goal-revision-20261216-02/dispatch-ledger.sqlite",
+  "previous_attempt": {
+    "run_id": "2026-12-16T063830-238Z-CE-GOAL-REVISION-001-codex-control-codex-container-eaf3e920",
+    "identity_key": "d82ba414a1ec674b0e42cc824ff4273ecf18cefffc55ca8a8753a8d3eda1ba92",
+    "terminal_state": "failed",
+    "evidence_path": "runs/isolated/common-agent-goal-revision-20261216-02/results/prior-run-state-observation.json"
+  },
+  "current_attempts": {
+    "control": {
+      "run_id": "2026-12-16T094307-841Z-CE-GOAL-REVISION-001-codex-control-attempt02-cc220f90",
+      "identity_key": "400ba4580b729eacaa6470b3165cfd23347add70b52c0bc59cffcdba76eaa90d",
+      "claim": "unique_reserved",
+      "previous_run_id": "2026-12-16T063830-238Z-CE-GOAL-REVISION-001-codex-control-codex-container-eaf3e920",
+      "explicit_retry_authorization_ref": "W1-GOAL-REVISION-CODEX-RECOVERY-02",
+      "distinct_run_config_reason": "Codex resume sandbox invocation corrected; outer isolation and paired task/model conditions unchanged."
+    },
+    "target-revision": {
+      "run_id": "2026-12-16T094307-841Z-CE-GOAL-REVISION-001-codex-target-revision-attempt02-cc220f90",
+      "identity_key": "3389bdbd9de39999060d76fa63106c34a39c2a1d99e747b1ac6d9b7e1964d992",
+      "claim": "unique_reserved"
+    },
+    "attempt02_prelaunch": {
+      "control": {
+        "run_id": "2026-12-16T094307-841Z-CE-GOAL-REVISION-001-codex-control-attempt02-cc220f90",
+        "terminal_state": "failed",
+        "evidence": "runs/isolated/common-agent-goal-revision-20261216-02/results/control-attempt02-prelaunch-block-v2.json",
+        "model_calls": 0
+      },
+      "target-revision": {
+        "run_id": "2026-12-16T094307-841Z-CE-GOAL-REVISION-001-codex-target-revision-attempt02-cc220f90",
+        "terminal_state": "not_started",
+        "evidence": "runs/isolated/common-agent-goal-revision-20261216-02/results/target-attempt02-not-started.json",
+        "model_calls": 0
+      }
+    },
+    "attempt03": {
+      "control": {
+        "run_id": "2026-12-16T101618-463Z-CE-GOAL-REVISION-001-codex-control-attempt03-27322841",
+        "identity_key": "400ba4580b729eacaa6470b3165cfd23347add70b52c0bc59cffcdba76eaa90d",
+        "status": "authorized_rerun",
+        "rerun_of": "2026-12-16T094307-841Z-CE-GOAL-REVISION-001-codex-control-attempt02-cc220f90"
+      },
+      "target-revision": {
+        "run_id": "2026-12-16T101618-463Z-CE-GOAL-REVISION-001-codex-target-revision-attempt03-27322841",
+        "identity_key": "3389bdbd9de39999060d76fa63106c34a39c2a1d99e747b1ac6d9b7e1964d992",
+        "status": "authorized_rerun",
+        "rerun_of": "2026-12-16T094307-841Z-CE-GOAL-REVISION-001-codex-target-revision-attempt02-cc220f90"
+      }
+    }
+  },
+  "retry_authorization_ref": "W1-GOAL-REVISION-CODEX-RECOVERY-02",
+  "identity_note": "The previous per-arm case ID is normalized to dataset_task_id CE-GOAL-REVISION-001; arm is condition_id, with same frozen input/prompt/scorer and repeat_index=1. The D13 identity has a different run-configuration fingerprint because the prior resume fell back to Codex internal bwrap while the corrected run uses the already verified L6 container-bypass mode; the corrected control is linked to the prior run through previous_run_id and the explicit task authorization."
+}

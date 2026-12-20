@@ -1,0 +1,9 @@
+{
+    "run_id":  "W1-20261219-DSH-CESTATE-revoke-r1",
+    "started_at":  "2026-12-18T18:04:43.489Z",
+    "finished_at":  "2026-12-18T18:08:10.541Z",
+    "elapsed_ms":  207052,
+    "token_usage":  null,
+    "token_usage_status":  "unknown_not_exposed_by_runner",
+    "source_run_json":  "run.json"
+}

@@ -4,7 +4,7 @@ import { mkdir, readFile, realpath } from 'node:fs/promises';
 import { dirname, basename, resolve, relative, isAbsolute, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openCollaborationRepository, CollaborationServiceError } from './sqlite-repository.mjs';
-import { createMcpProtocolHandler } from './mcp-server.mjs';
+import { createMcpProtocolHandler, prepareManualHandoff, submitManualResult, manualRelayStatus } from './mcp-server.mjs';
 import { materializeTaskDocument } from './task-documents.mjs';
 import { buildNativeThreadHandoff } from './native-thread-contract.mjs';
 import { buildTodoProjection } from './todo-projection.mjs';
@@ -171,8 +171,8 @@ export async function createCollaborationHttpService({ repository, taskDocumentR
           case 'cancelTask': result = await repository.cancelTask(args.taskId, args.reason, actor, expectedRevision); break;
           case 'previewImport': result = repository.previewImport(args.raw); break;
           case 'importJSON': result = await repository.importJSON(args.raw, actor, expectedRevision); break;
-          case 'buildHandoffPrompt': {
-            const task = repository.getTask(args.taskId);
+          case 'enqueueThreadTask': result = await repository.enqueueThreadTask(args.taskId, args.threadId); break;
+          case 'buildHandoffPrompt': {            const task = repository.getTask(args.taskId);
             const document = await materializeTaskDocument(task, taskDocumentRoot);
             result = { ...buildNativeThreadHandoff({ task, taskFilePath: document.filePath, resultFilePath: document.resultFilePath }), taskFilePath: document.filePath, resultFilePath: document.resultFilePath, taskDocumentSha256: document.sha256 };
             break;
@@ -187,6 +187,40 @@ export async function createCollaborationHttpService({ repository, taskDocumentR
         if (body.confirmation !== 'CONFIRM_EXISTING_THREAD') return apiJson(400, { error: { code: 'THREAD_CONFIRMATION_REQUIRED', message: '需要明确确认已有 Thread ID' } });
         const changed = await repository.bindExistingThread(body.taskId, body.threadId, body.profileLabel, { role: 'primary', name: '本机协作看板' }, body.expectedRevision);
         return apiJson(200, { snapshot: repository.getSnapshot(), result: changed });
+      }
+      if (request.method === 'GET' && url.pathname === '/api/manual/status') {
+        const status = await manualRelayStatus(repository, {
+          threadId: url.searchParams.get('threadId') || null,
+          includeSettled: url.searchParams.get('includeSettled') === '1'
+        }, repoRoot, { includePreview: url.searchParams.get('includePreview') === '1' });
+        return apiJson(200, { ...status, apiVersion: 1 });
+      }
+      if (request.method === 'POST' && url.pathname === '/api/manual/handoff') {
+        if (request.headers['content-type']?.split(';')[0].trim() !== 'application/json') return apiJson(415, { error: { code: 'JSON_REQUIRED', message: 'Content-Type must be application/json' } });
+        const body = await readBody(request);
+        const result = await prepareManualHandoff(repository, {
+          taskId: body.taskId,
+          threadId: body.threadId,
+          workerLabel: body.workerLabel,
+          confirmation: body.confirmation,
+          observedState: body.observedState || 'idle',
+          observedAt: body.observedAt || new Date().toISOString(),
+          idempotencyKey: body.idempotencyKey
+        }, repoRoot, repoRoot);
+        return apiJson(200, { snapshot: repository.getSnapshot(), result });
+      }
+      if (request.method === 'POST' && url.pathname === '/api/manual/result') {
+        if (request.headers['content-type']?.split(';')[0].trim() !== 'application/json') return apiJson(415, { error: { code: 'JSON_REQUIRED', message: 'Content-Type must be application/json' } });
+        const body = await readBody(request);
+        const result = await submitManualResult(repository, {
+          taskId: body.taskId,
+          dispatchId: body.dispatchId,
+          threadId: body.threadId,
+          workerLabel: body.workerLabel,
+          confirmation: body.confirmation,
+          replyText: body.replyText
+        }, repoRoot);
+        return apiJson(200, { snapshot: repository.getSnapshot(), result });
       }
       return apiJson(404, { error: { code: 'NOT_FOUND', message: 'Not found' } });
     } catch (error) {

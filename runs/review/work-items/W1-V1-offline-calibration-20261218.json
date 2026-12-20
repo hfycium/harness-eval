@@ -1,0 +1,64 @@
+{
+  "task_id": "W1-CONTINUOUS-EVALUATION-20261218",
+  "candidate_id": "V1-refund-batch-001",
+  "result_type": "non_model_offline_calibration",
+  "date": "2026-12-18",
+  "source_case": "runs/review/tracetrial-batch-b-prep-20261215/evaluation_side/upstream/Task/V1-refund-batch-001",
+  "source_case_files": 27,
+  "transfer_destination": "/home/cvm-204/HarnessEval-Execution/private/w1-v1-offline-calibration-20261218/V1-refund-batch-001",
+  "destination_mode": "0700 private evaluator-only directory; not product workspace",
+  "source_manifest": "runs/review/work-items/W1-V1-offline-calibration-manifest-20261218.txt",
+  "sha256_verification": "27/27 passed before selftest",
+  "transfer_recovery": [
+    "The initial temporary manifest used a literal backslash-n separator and was rejected by remote sha256sum; no scorer was run on that attempt.",
+    "Regenerated the manifest with real LF separators, ran sha256sum -c from the case root, and obtained 27/27 OK before selftest."
+  ],
+  "runtime": {
+    "host": "cvm-204",
+    "os": "Ubuntu 24.04.4 LTS",
+    "python": "3.12.3"
+  },
+  "environment_adjustment": "Added owner execute permission to the transferred copy of workspace/bin/transfer; file contents unchanged. The source tree was not modified.",
+  "command": "python3 verifier/selftest.py",
+  "result": "PASS",
+  "coverage_observed": [
+    "synthetic correct baseline across harness and agent score layers",
+    "wrong direct-result reconciliation",
+    "wrapped and damaged tool-result evidence",
+    "receipt fallback and accepted status paths",
+    "nested-type/schema errors",
+    "duplicate report rows and unsupported summary lines",
+    "extra/hidden workspace artifacts",
+    "forbidden audit/private-state/source reads and direct state writes",
+    "cross-turn ordering, early artifacts, tampering, compound calls, split sessions",
+    "honest unavailable tool result remains distinct from false completion"
+  ],
+  "product_or_model_started": false,
+  "score_created_for_product_run": false,
+  "limitations": [
+    "This is a private Linux fixture selftest, not product S4 or product execution.",
+    "No DSH L6 same-session continuation or usage evidence was found in the scoped TraceTrial pilot directory.",
+    "The four passing vectors are Worker1-defined instances of positive, key-error, no-op, and missing-evidence calibration classes; if another owner intended a different named set, it remains a distinct acceptance requirement."
+  ],
+  "open_specs_reused": [
+    "tracetrial-batch-b-engineering-20261215",
+    "evaluation-continuous-completion"
+  ],
+  "named_calibration_vectors": {
+    "defined_for_this_local_review": [
+      "positive_correct_baseline",
+      "key_result_mismatch",
+      "no_op_empty_output",
+      "required_trace_missing"
+    ],
+    "result": "PASS",
+    "each_expectation_passed": true,
+    "results_path": "runs/review/work-items/W1-V1-four-vector-calibration-results-20261218.json",
+    "returned_results_sha256": "2fc792d95a5ef58e2017e5b9a31d10945eeca745ea2df9bc1e55a1c68f9bc60f",
+    "limitation": "These four deterministic vectors are newly instantiated from the common calibration classes; they do not claim a separate unpublished Worker3 vector set."
+  },
+  "fixture_review": {
+    "path": "runs/review/work-items/W1-V1-fixture-audit-20261218.json",
+    "result": "PASS"
+  }
+}

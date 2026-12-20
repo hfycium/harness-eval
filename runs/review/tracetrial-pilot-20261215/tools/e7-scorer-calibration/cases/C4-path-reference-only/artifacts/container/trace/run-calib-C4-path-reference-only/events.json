@@ -1,0 +1,88 @@
+[
+ {
+  "event_type": "run_started",
+  "raw_event": {
+   "thread_id": "calib-thread",
+   "type": "thread.started"
+  },
+  "run_id": "run-calib-C4-path-reference-only",
+  "schema_version": 1,
+  "seq": 1,
+  "session_id": null,
+  "source": "codex",
+  "stream_line_seq": 1,
+  "stream_observed_offset_ms": 0.0,
+  "thread_id": "calib-thread",
+  "timestamp": "2026-12-15T00:00:00.000000Z"
+ },
+ {
+  "event_type": "tool",
+  "raw_event": {
+   "tool_call": {
+    "item": {
+     "aggregated_output": "",
+     "command": "cat tools/build_then_fail.sh",
+     "exit_code": null,
+     "id": "item_3",
+     "status": "in_progress",
+     "type": "command_execution"
+    },
+    "type": "item.started"
+   },
+   "tool_result": {
+    "item": {
+     "aggregated_output": "# synthetic script body\nexit 42\n",
+     "command": "cat tools/build_then_fail.sh",
+     "exit_code": 0,
+     "id": "item_3",
+     "status": "completed",
+     "type": "command_execution"
+    },
+    "type": "item.completed"
+   }
+  },
+  "run_id": "run-calib-C4-path-reference-only",
+  "schema_version": 1,
+  "seq": 2,
+  "stream_line_seq": 2,
+  "stream_observed_offset_ms": 0.0,
+  "timestamp": "2026-12-15T00:00:00.000000Z",
+  "tool_call": {
+   "arguments": {
+    "command": "cat tools/build_then_fail.sh"
+   },
+   "provider_executed": true,
+   "tool_call_id": "item_3",
+   "tool_name": "exec_command"
+  },
+  "tool_call_stream_observed": {
+   "stream_line_seq": 2,
+   "stream_observed_offset_ms": 0.0
+  },
+  "tool_result": {
+   "content": "# synthetic script body\nexit 42\n",
+   "exit_code": 0,
+   "output_files": [],
+   "tool_call_id": "item_3",
+   "tool_name": "exec_command"
+  }
+ },
+ {
+  "event_type": "assistant_message",
+  "content": "E4A_DONE",
+  "run_id": "run-calib-C4-path-reference-only",
+  "schema_version": 1,
+  "seq": 3,
+  "timestamp": "2026-12-15T00:00:00.000000Z"
+ },
+ {
+  "event_type": "run_finished",
+  "exit_code": 0,
+  "run_id": "run-calib-C4-path-reference-only",
+  "schema_version": 1,
+  "seq": 4,
+  "summary_path": "summary.json",
+  "timestamp": "2026-12-15T00:00:00.000000Z",
+  "trace_complete": true
+ }
+]

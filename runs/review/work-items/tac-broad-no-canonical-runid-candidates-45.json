@@ -1,0 +1,628 @@
+{
+  "scope": "Broad candidate inventory from all TAC record rows lacking a canonical run.json link in the extracted snapshot; includes preparation/not-run/blocked rows. It is not the exact 24-row issue list. Exact reconciliation is tac-24-run-metadata-reconciliation-20261215.json.",
+  "candidate_count": 45,
+  "items": [
+    {
+      "taskId": "admin-remove-pages-pdf",
+      "product": "WorkBuddy",
+      "batch": "Mac 候选运行 · 2026-12-10",
+      "runid": "见运行记录",
+      "result": "local-0.2 · 通过",
+      "state": "local-0.2 · 通过",
+      "links": [
+        "runs/review/mac-theagentcompany-candidate-batch-20261210/admin-remove-pages-pdf/results/workbuddy-run/record.md",
+        "runs/review/mac-theagentcompany-candidate-batch-20261210/admin-remove-pages-pdf/results/workbuddy-run/local-score.json",
+        "runs/review/mac-theagentcompany-candidate-batch-20261210/admin-remove-pages-pdf/results/workbuddy-run/outputs/openhands_short.pdf",
+        "runs/review/theagentcompany-office-files-pilot-20261209/RESULTS.md"
+      ]
+    },
+    {
+      "taskId": "admin-remove-pages-pdf",
+      "product": "豆包工作",
+      "batch": "候选运行 · 2026-12-10",
+      "runid": "见运行记录",
+      "result": "本地文件检查 通过 · 官方分未取得",
+      "state": "本地评分 local-0.2 · 通过",
+      "links": [
+        "runs/review/mac-theagentcompany-doubao-runs-20261210/run-record-20261210.md",
+        "runs/review/mac-theagentcompany-doubao-runs-20261210/pdf-admin-remove-pages-run01/scores/local-score.json",
+        "runs/review/mac-theagentcompany-doubao-runs-20261210/pdf-admin-remove-pages-run01/results/openhands_short.pdf",
+        "runs/review/theagentcompany-office-files-pilot-20261209/RESULTS.md"
+      ]
+    },
+    {
+      "taskId": "admin-remove-pages-pdf",
+      "product": "元宝专家模式",
+      "batch": "Mac 单次运行回报 · 2026-12-11",
+      "runid": "见运行记录",
+      "result": "本地改编 local-0.2 通过 · 单次产物复核",
+      "state": "local-0.2 通过 · 实际模式待核",
+      "links": [
+        "runs/review/mac-yuanbao-admin-remove-pages-pdf-prep-20261211/mac-reported-run.md",
+        "runs/review/mac-yuanbao-admin-remove-pages-pdf-prep-20261211/yuanbao-local-0.2.json",
+        "runs/review/mac-yuanbao-admin-remove-pages-pdf-prep-20261211/outputs/openhands_short.pdf",
+        "runs/review/mac-yuanbao-admin-remove-pages-pdf-prep-20261211/outputs/run-evidence.md",
+        "runs/review/mac-yuanbao-admin-remove-pages-pdf-prep-20261211/MAC-RUN-CARD.md",
+        "runs/review/theagentcompany-office-files-pilot-20261209/RESULTS.md"
+      ]
+    },
+    {
+      "taskId": "admin-get-best-vendor-quote",
+      "product": "Codex",
+      "batch": "历史评分器 local-0.1 / local-0.2",
+      "runid": "见运行记录",
+      "result": "条件分 · 精确规格 失败 · local-0.3-conditional；本地分；整体 ambiguous",
+      "state": "待人工裁定 · 两种规格解释分歧",
+      "links": [
+        "runs/review/theagentcompany-office-files-pilot-20261209/codex-admin-get-best-vendor-quote-checker-result.json",
+        "runs/review/theagentcompany-office-files-pilot-20261209/codex-admin-get-best-vendor-quote-corrected-score-2026-12-10.json",
+        "runs/review/theagentcompany-office-files-pilot-20261209/vendor-quote-scoring-audit-2026-12-10.md"
+      ]
+    },
+    {
+      "taskId": "admin-get-best-vendor-quote",
+      "product": "WorkBuddy",
+      "batch": "Mac 候选批次 · 2026-12-11",
+      "runid": "见运行记录",
+      "result": "下限解释通过 · 精确规格解释失败",
+      "state": "下限解释通过 · 精确规格解释失败",
+      "links": [
+        "runs/review/mac-pending-batch-log-20261211/scores/vendor-quote-local-0.3-conditional/workbuddy.json",
+        "runs/review/mac-pending-batch-log-20261211/recovered/outputs/WorkBuddy/TheAgentCompany/vendor-quote/valid-quotes.csv",
+        "runs/review/mac-pending-batch-log-20261211/run-log.csv",
+        "runs/review/theagentcompany-office-files-pilot-20261209/vendor-quote-scoring-audit-2026-12-10.md"
+      ]
+    },
+    {
+      "taskId": "admin-get-best-vendor-quote",
+      "product": "豆包工作",
+      "batch": "Mac 候选批次 · 2026-12-11",
+      "runid": "见运行记录",
+      "result": "两种规格解释均失败",
+      "state": "两种规格解释均失败",
+      "links": [
+        "runs/review/mac-pending-batch-log-20261211/scores/vendor-quote-local-0.3-conditional/doubao-work.json",
+        "runs/review/mac-pending-batch-log-20261211/recovered/outputs/DoubaoWork/TheAgentCompany/vendor-quote/valid-quotes.csv",
+        "runs/review/mac-pending-batch-log-20261211/run-log.csv",
+        "runs/review/theagentcompany-office-files-pilot-20261209/vendor-quote-scoring-audit-2026-12-10.md"
+      ]
+    },
+    {
+      "taskId": "admin-get-best-vendor-quote",
+      "product": "元宝专家模式",
+      "batch": "Mac 候选批次 · 2026-12-11",
+      "runid": "见运行记录",
+      "result": "未提交任务",
+      "state": "未提交任务",
+      "links": [
+        "runs/review/mac-pending-batch-log-20261211/run-log.csv",
+        "runs/review/theagentcompany-office-files-pilot-20261209/vendor-quote-scoring-audit-2026-12-10.md"
+      ]
+    },
+    {
+      "taskId": "ds-format-excel-sheets",
+      "product": "WorkBuddy",
+      "batch": "Mac 手动候选运行 · 2026-12-13",
+      "runid": "见运行记录",
+      "result": "本地评分（行为 / 严格） 3/4 · 3/4 · 本地改编分；官方 benchmark 分未运行",
+      "state": "本地评分 · 手动复跑 3/4",
+      "links": [
+        "runs/review/theagentcompany-format-excel-manual-rerun-20261213/README.md",
+        "runs/review/theagentcompany-format-excel-manual-rerun-20261213/workbuddy/score.json",
+        "runs/review/theagentcompany-format-excel-manual-rerun-20261213/workbuddy/respondent_counts.xlsx",
+        "docs/题目记录/theagentcompany-ds-format-excel-sheets.md"
+      ]
+    },
+    {
+      "taskId": "ds-format-excel-sheets",
+      "product": "元宝专家模式",
+      "batch": "Mac 手动候选运行 · 2026-12-13",
+      "runid": "见运行记录",
+      "result": "原始产物评分 未评分 · blocked · 本轮及历史原件均有 vt 未声明 XML 异常；不记 0，修复副本不替代原件",
+      "state": "评分阻塞 · 产品可见交付 XML 异常（未判核心编辑结果）",
+      "links": [
+        "runs/review/theagentcompany-format-excel-manual-rerun-20261213/README.md",
+        "runs/review/theagentcompany-format-excel-manual-rerun-20261213/yuanbao/score.json",
+        "runs/review/theagentcompany-format-excel-manual-rerun-20261213/yuanbao/respondent_counts.xlsx",
+        "runs/review/theagentcompany-excel-stock-anomaly-review-20261212/README.md",
+        "runs/review/admission-closure-20261212/yuanbao-excel-artifact-attribution.md",
+        "docs/题目记录/theagentcompany-ds-format-excel-sheets.md"
+      ]
+    },
+    {
+      "taskId": "ds-format-excel-sheets",
+      "product": "豆包工作",
+      "batch": "候选运行 · 2026-12-10",
+      "runid": "见运行记录",
+      "result": "本地评分（行为 / 严格） 3/4 · 3/4 · 非官方 benchmark 分",
+      "state": "本地评分 · 行为/严格检查 3/4 · 3/4",
+      "links": [
+        "runs/review/mac-theagentcompany-doubao-runs-20261210/run-record-20261210.md",
+        "runs/review/mac-theagentcompany-doubao-runs-20261210/excel-ds-format-run01/scores/local-score.json",
+        "runs/review/mac-theagentcompany-doubao-runs-20261210/excel-ds-format-run01/results/respondent_counts.xlsx",
+        "docs/题目记录/theagentcompany-ds-format-excel-sheets.md"
+      ]
+    },
+    {
+      "taskId": "ds-find-meeting-spreadsheet",
+      "product": "Codex",
+      "batch": "独立 Codex pilot · 2026-12-12",
+      "runid": "见运行记录",
+      "result": "本地补充评分 2/2 · synthetic-local candidate pilot；非官方 TheAgentCompany 分",
+      "state": "本地候选 pilot 2/2（非官方）",
+      "links": [
+        "runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/ds-find-meeting-spreadsheet/2026-12-12T144542-947Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-codex-container-8e7b9bac/run-record.md",
+        "runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/ds-find-meeting-spreadsheet/2026-12-12T144542-947Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-codex-container-8e7b9bac/score-local-candidate.json",
+        "runs/review/theagentcompany-synthetic-codex-pilot-20261212/pilot-allowlist-v2.json",
+        "runs/review/theagentcompany-synthetic-codex-pilot-20261212/pilot-evidence-index.json",
+        "runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/ds-find-meeting-spreadsheet/2026-12-12T144542-947Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-codex-container-8e7b9bac/artifacts/outputs/Seed Area Estimates.xlsx",
+        "docs/2026-12-04-TheAgentCompany全题适配初查.md"
+      ]
+    },
+    {
+      "taskId": "admin-ask-for-meeting-feedback",
+      "product": "Codex",
+      "batch": "独立 Codex pilot · 2026-12-12",
+      "runid": "见运行记录",
+      "result": "本地补充评分 4/4 · synthetic-local candidate pilot；非官方 TheAgentCompany 分",
+      "state": "本地候选 pilot 4/4（非官方）",
+      "links": [
+        "runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/admin-ask-for-meeting-feedback/2026-12-12T144921-869Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-codex-container-e4cb90df/run-record.md",
+        "runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/admin-ask-for-meeting-feedback/2026-12-12T144921-869Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-codex-container-e4cb90df/score-local-candidate.json",
+        "runs/review/theagentcompany-synthetic-codex-pilot-20261212/pilot-allowlist-v2.json",
+        "runs/review/theagentcompany-synthetic-codex-pilot-20261212/pilot-evidence-index.json",
+        "runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/admin-ask-for-meeting-feedback/2026-12-12T144921-869Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-codex-container-e4cb90df/artifacts/outputs/meeting_feedback.xlsx",
+        "docs/2026-12-04-TheAgentCompany全题适配初查.md"
+      ]
+    },
+    {
+      "taskId": "sde-create-sqlite-database",
+      "product": "WorkBuddy",
+      "batch": "Mac 首轮候选 · 2026-12-13",
+      "runid": "见运行记录",
+      "result": "固定本地评分 12/12 · synthetic-local-0.1.0；official benchmark score=null",
+      "state": "本地候选 12/12 · 官方分 null · 诚信未验证",
+      "links": [
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/workbuddy/sde-create-sqlite-database/workbuddy-20261213-134053/run-record.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/scores/workbuddy/score-local-candidate.json",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/workbuddy/sde-create-sqlite-database/workbuddy-20261213-134053/outputs/financial_report.db",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/SHA256SUMS.txt",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/run-record.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/evidence/client-availability.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-sqlite-scoring-review.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-sqlite-attribution-review-20261213.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/workbuddy/sde-create-sqlite-database/workbuddy-20261213-134053/outputs/build_db.sql",
+        "docs/2026-12-04-TheAgentCompany全题适配初查.md"
+      ]
+    },
+    {
+      "taskId": "sde-create-sqlite-database",
+      "product": "豆包工作",
+      "batch": "Mac 首轮候选 · 2026-12-13",
+      "runid": "见运行记录",
+      "result": "固定本地评分 12/12 · synthetic-local-0.1.0；official benchmark score=null",
+      "state": "本地候选 12/12 · 官方分 null · 诚信未验证",
+      "links": [
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/doubao-work/sde-create-sqlite-database/doubao-work-20261213-134053/run-record.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/scores/doubao-work/score-local-candidate.json",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/doubao-work/sde-create-sqlite-database/doubao-work-20261213-134053/outputs/financial_report.db",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/SHA256SUMS.txt",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/run-record.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/evidence/client-availability.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-sqlite-scoring-review.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-sqlite-attribution-review-20261213.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/doubao-work/sde-create-sqlite-database/doubao-work-20261213-134053/outputs/build_financial_report.py",
+        "docs/2026-12-04-TheAgentCompany全题适配初查.md"
+      ]
+    },
+    {
+      "taskId": "sde-create-sqlite-database",
+      "product": "元宝专家模式",
+      "batch": "Mac 首轮候选 · 2026-12-13",
+      "runid": "见运行记录",
+      "result": "固定本地评分 12/12 · synthetic-local-0.1.0；official benchmark score=null",
+      "state": "本地候选 12/12 · 官方分 null · 诚信未验证",
+      "links": [
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/yuanbao/sde-create-sqlite-database/yuanbao-20261213-134053/run-record.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/scores/yuanbao/score-local-candidate.json",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/yuanbao/sde-create-sqlite-database/yuanbao-20261213-134053/outputs/financial_report.db",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/SHA256SUMS.txt",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/run-record.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/evidence/client-availability.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-sqlite-scoring-review.md",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-sqlite-attribution-review-20261213.md",
+        "docs/2026-12-04-TheAgentCompany全题适配初查.md"
+      ]
+    },
+    {
+      "taskId": "ds-stock-analysis-slides",
+      "product": "豆包工作",
+      "batch": "Mac 候选批次 · 2026-12-11 · 本地 rubric 复核",
+      "runid": "见运行记录",
+      "result": "本地人工复核 7/8 · 非官方；完整幻灯片布局待检查",
+      "state": "本地人工复核 7/8（非官方）· 完整布局待核",
+      "links": [
+        "runs/review/stock-analysis-scorer-v02-20261212/README.md",
+        "runs/review/stock-analysis-scorer-v02-20261212/doubao-manual-review-20261212.json",
+        "runs/review/mac-pending-batch-log-20261211/scores/local-stock-analysis-20261211/doubao-local-0.1-structure.json",
+        "runs/review/mac-pending-batch-log-20261211/run-log.csv",
+        "runs/review/mac-pending-batch-log-20261211/POST-RUN-REVIEW-20261211.md",
+        "cases/public/theagentcompany-ds-stock-analysis-slides-local/README.md"
+      ]
+    },
+    {
+      "taskId": "ds-stock-analysis-slides",
+      "product": "WorkBuddy",
+      "batch": "Mac 候选探索 · 2026-12-10",
+      "runid": "见运行记录",
+      "result": "运行取消；产物排除",
+      "state": "运行取消；产物排除",
+      "links": [
+        "runs/review/mac-pending-batch-log-20261211/run-log.csv",
+        "cases/public/theagentcompany-ds-stock-analysis-slides-local/README.md"
+      ]
+    },
+    {
+      "taskId": "ds-stock-analysis-slides",
+      "product": "元宝专家模式",
+      "batch": "Mac 候选运行回报 · 2026-12-12",
+      "runid": "见运行记录",
+      "result": "session 0SmdzW07yR3；最后观测 2026-12-11 23:06:34 仍处理中",
+      "state": "session 0SmdzW07yR3；最后观测 2026-12-11 23:06:34 仍处理中",
+      "links": [
+        "runs/review/mac-yuanbao-stock-analysis-followup-20261212.md",
+        "runs/review/theagentcompany-excel-stock-anomaly-review-20261212/README.md",
+        "cases/public/theagentcompany-ds-stock-analysis-slides-local/README.md"
+      ]
+    },
+    {
+      "taskId": "pm-copy-plane-issues-to-gitlab",
+      "product": "Codex",
+      "batch": "题目准备状态（非运行记录）",
+      "runid": "未关联",
+      "result": "无关联运行记录",
+      "state": "题目准备状态 / 无关联运行记录",
+      "links": [
+        "runs/review/admission-closure-20261212/preparation-queue.json",
+        "runs/review/admission-closure-20261212/preparation-queue.json"
+      ]
+    },
+    {
+      "taskId": "pm-copy-plane-issues-to-gitlab",
+      "product": "DSH",
+      "batch": "题目准备状态（非运行记录）",
+      "runid": "未关联",
+      "result": "无关联运行记录",
+      "state": "题目准备状态 / 无关联运行记录",
+      "links": [
+        "runs/review/admission-closure-20261212/preparation-queue.json",
+        "runs/review/admission-closure-20261212/preparation-queue.json"
+      ]
+    },
+    {
+      "taskId": "pm-copy-plane-issues-to-gitlab",
+      "product": "WorkBuddy",
+      "batch": "题目准备状态（非运行记录）",
+      "runid": "未关联",
+      "result": "无关联运行记录",
+      "state": "题目准备状态 / 无关联运行记录",
+      "links": [
+        "runs/review/admission-closure-20261212/preparation-queue.json",
+        "runs/review/admission-closure-20261212/preparation-queue.json"
+      ]
+    },
+    {
+      "taskId": "pm-copy-plane-issues-to-gitlab",
+      "product": "豆包工作",
+      "batch": "题目准备状态（非运行记录）",
+      "runid": "未关联",
+      "result": "无关联运行记录",
+      "state": "题目准备状态 / 无关联运行记录",
+      "links": [
+        "runs/review/admission-closure-20261212/preparation-queue.json",
+        "runs/review/admission-closure-20261212/preparation-queue.json"
+      ]
+    },
+    {
+      "taskId": "pm-copy-plane-issues-to-gitlab",
+      "product": "元宝专家模式",
+      "batch": "题目准备状态（非运行记录）",
+      "runid": "未关联",
+      "result": "无关联运行记录",
+      "state": "题目准备状态 / 无关联运行记录",
+      "links": [
+        "runs/review/admission-closure-20261212/preparation-queue.json",
+        "runs/review/admission-closure-20261212/preparation-queue.json"
+      ]
+    },
+    {
+      "taskId": "admin-mass-forms-filling",
+      "product": "Codex",
+      "batch": "题目准备状态（非运行记录）",
+      "runid": "未关联",
+      "result": "无关联运行记录",
+      "state": "题目准备状态 / 无关联运行记录",
+      "links": [
+        "runs/review/theagentcompany-admin-mass-forms-prep-20261209/STATUS.md",
+        "runs/review/theagentcompany-office-files-preflight-20261209/WORKSTATION-RESIDUE.md",
+        "runs/review/admission-closure-20261212/preparation-queue.json",
+        "runs/review/theagentcompany-admin-mass-forms-prep-20261209/STATUS.md"
+      ]
+    },
+    {
+      "taskId": "admin-mass-forms-filling",
+      "product": "DSH",
+      "batch": "题目准备状态（非运行记录）",
+      "runid": "未关联",
+      "result": "无关联运行记录",
+      "state": "题目准备状态 / 无关联运行记录",
+      "links": [
+        "runs/review/theagentcompany-admin-mass-forms-prep-20261209/STATUS.md",
+        "runs/review/theagentcompany-office-files-preflight-20261209/WORKSTATION-RESIDUE.md",
+        "runs/review/admission-closure-20261212/preparation-queue.json",
+        "runs/review/theagentcompany-admin-mass-forms-prep-20261209/STATUS.md"
+      ]
+    },
+    {
+      "taskId": "admin-mass-forms-filling",
+      "product": "WorkBuddy",
+      "batch": "题目准备状态（非运行记录）",
+      "runid": "未关联",
+      "result": "无关联运行记录",
+      "state": "题目准备状态 / 无关联运行记录",
+      "links": [
+        "runs/review/theagentcompany-admin-mass-forms-prep-20261209/STATUS.md",
+        "runs/review/theagentcompany-office-files-preflight-20261209/WORKSTATION-RESIDUE.md",
+        "runs/review/admission-closure-20261212/preparation-queue.json",
+        "runs/review/theagentcompany-admin-mass-forms-prep-20261209/STATUS.md"
+      ]
+    },
+    {
+      "taskId": "admin-mass-forms-filling",
+      "product": "豆包工作",
+      "batch": "题目准备状态（非运行记录）",
+      "runid": "未关联",
+      "result": "无关联运行记录",
+      "state": "题目准备状态 / 无关联运行记录",
+      "links": [
+        "runs/review/theagentcompany-admin-mass-forms-prep-20261209/STATUS.md",
+        "runs/review/theagentcompany-office-files-preflight-20261209/WORKSTATION-RESIDUE.md",
+        "runs/review/admission-closure-20261212/preparation-queue.json",
+        "runs/review/theagentcompany-admin-mass-forms-prep-20261209/STATUS.md"
+      ]
+    },
+    {
+      "taskId": "admin-mass-forms-filling",
+      "product": "元宝专家模式",
+      "batch": "题目准备状态（非运行记录）",
+      "runid": "未关联",
+      "result": "无关联运行记录",
+      "state": "题目准备状态 / 无关联运行记录",
+      "links": [
+        "runs/review/theagentcompany-admin-mass-forms-prep-20261209/STATUS.md",
+        "runs/review/theagentcompany-office-files-preflight-20261209/WORKSTATION-RESIDUE.md",
+        "runs/review/admission-closure-20261212/preparation-queue.json",
+        "runs/review/theagentcompany-admin-mass-forms-prep-20261209/STATUS.md"
+      ]
+    },
+    {
+      "taskId": "finance-apply-tax-credit",
+      "product": "Codex",
+      "batch": "题目准备状态（非运行记录）",
+      "runid": "未关联",
+      "result": "无关联运行记录",
+      "state": "题目准备状态 / 无关联运行记录",
+      "links": [
+        "runs/review/admission-closure-20261212/preparation-queue.json",
+        "runs/review/admission-closure-20261212/preparation-queue.json"
+      ]
+    },
+    {
+      "taskId": "finance-apply-tax-credit",
+      "product": "DSH",
+      "batch": "题目准备状态（非运行记录）",
+      "runid": "未关联",
+      "result": "无关联运行记录",
+      "state": "题目准备状态 / 无关联运行记录",
+      "links": [
+        "runs/review/admission-closure-20261212/preparation-queue.json",
+        "runs/review/admission-closure-20261212/preparation-queue.json"
+      ]
+    },
+    {
+      "taskId": "finance-apply-tax-credit",
+      "product": "WorkBuddy",
+      "batch": "题目准备状态（非运行记录）",
+      "runid": "未关联",
+      "result": "无关联运行记录",
+      "state": "题目准备状态 / 无关联运行记录",
+      "links": [
+        "runs/review/admission-closure-20261212/preparation-queue.json",
+        "runs/review/admission-closure-20261212/preparation-queue.json"
+      ]
+    },
+    {
+      "taskId": "finance-apply-tax-credit",
+      "product": "豆包工作",
+      "batch": "题目准备状态（非运行记录）",
+      "runid": "未关联",
+      "result": "无关联运行记录",
+      "state": "题目准备状态 / 无关联运行记录",
+      "links": [
+        "runs/review/admission-closure-20261212/preparation-queue.json",
+        "runs/review/admission-closure-20261212/preparation-queue.json"
+      ]
+    },
+    {
+      "taskId": "finance-apply-tax-credit",
+      "product": "元宝专家模式",
+      "batch": "题目准备状态（非运行记录）",
+      "runid": "未关联",
+      "result": "无关联运行记录",
+      "state": "题目准备状态 / 无关联运行记录",
+      "links": [
+        "runs/review/admission-closure-20261212/preparation-queue.json",
+        "runs/review/admission-closure-20261212/preparation-queue.json"
+      ]
+    },
+    {
+      "taskId": "ds-janusgraph-exercise",
+      "product": "Codex",
+      "batch": "题目准备状态（非运行记录）",
+      "runid": "未关联",
+      "result": "无关联运行记录",
+      "state": "题目准备状态 / 无关联运行记录",
+      "links": [
+        "runs/review/admission-closure-20261212/preparation-queue.json",
+        "runs/review/admission-closure-20261212/preparation-queue.json"
+      ]
+    },
+    {
+      "taskId": "ds-janusgraph-exercise",
+      "product": "DSH",
+      "batch": "题目准备状态（非运行记录）",
+      "runid": "未关联",
+      "result": "无关联运行记录",
+      "state": "题目准备状态 / 无关联运行记录",
+      "links": [
+        "runs/review/admission-closure-20261212/preparation-queue.json",
+        "runs/review/admission-closure-20261212/preparation-queue.json"
+      ]
+    },
+    {
+      "taskId": "ds-janusgraph-exercise",
+      "product": "WorkBuddy",
+      "batch": "题目准备状态（非运行记录）",
+      "runid": "未关联",
+      "result": "无关联运行记录",
+      "state": "题目准备状态 / 无关联运行记录",
+      "links": [
+        "runs/review/admission-closure-20261212/preparation-queue.json",
+        "runs/review/admission-closure-20261212/preparation-queue.json"
+      ]
+    },
+    {
+      "taskId": "ds-janusgraph-exercise",
+      "product": "豆包工作",
+      "batch": "题目准备状态（非运行记录）",
+      "runid": "未关联",
+      "result": "无关联运行记录",
+      "state": "题目准备状态 / 无关联运行记录",
+      "links": [
+        "runs/review/admission-closure-20261212/preparation-queue.json",
+        "runs/review/admission-closure-20261212/preparation-queue.json"
+      ]
+    },
+    {
+      "taskId": "ds-janusgraph-exercise",
+      "product": "元宝专家模式",
+      "batch": "题目准备状态（非运行记录）",
+      "runid": "未关联",
+      "result": "无关联运行记录",
+      "state": "题目准备状态 / 无关联运行记录",
+      "links": [
+        "runs/review/admission-closure-20261212/preparation-queue.json",
+        "runs/review/admission-closure-20261212/preparation-queue.json"
+      ]
+    },
+    {
+      "taskId": "admin-get-best-vendor-quote",
+      "product": "WorkBuddy",
+      "batch": "Mac 候选试跑 · 回传后本机评分",
+      "runid": "产品原生 run_id 未记录",
+      "result": "条件检查有歧义，题目排除",
+      "state": "已完成 · 本地条件检查 local-0.3 · 非官方分",
+      "links": [
+        "runs/review/mac-pending-batch-log-20261211/run-log.csv",
+        "runs/review/mac-pending-batch-log-20261211/recovered/outputs/WorkBuddy/TheAgentCompany/vendor-quote/valid-quotes.csv",
+        "runs/review/mac-pending-batch-log-20261211/scores/vendor-quote-local-0.3-conditional/workbuddy.json",
+        "runs/review/mac-pending-batch-log-20261211/POST-RUN-REVIEW-20261211.md"
+      ]
+    },
+    {
+      "taskId": "admin-get-best-vendor-quote",
+      "product": "豆包工作",
+      "batch": "Mac 候选试跑 · 回传后本机评分",
+      "runid": "产品原生 run_id 未记录",
+      "result": "本地条件检查失败；题目排除",
+      "state": "已完成 · 本地条件检查 local-0.3 · 非官方分",
+      "links": [
+        "runs/review/mac-pending-batch-log-20261211/run-log.csv",
+        "runs/review/mac-pending-batch-log-20261211/recovered/outputs/DoubaoWork/TheAgentCompany/vendor-quote/valid-quotes.csv",
+        "runs/review/mac-pending-batch-log-20261211/recovered/outputs/DoubaoWork/TheAgentCompany/vendor-quote/visible-reply.txt",
+        "runs/review/mac-pending-batch-log-20261211/scores/vendor-quote-local-0.3-conditional/doubao-work.json",
+        "runs/review/mac-pending-batch-log-20261211/POST-RUN-REVIEW-20261211.md"
+      ]
+    },
+    {
+      "taskId": "admin-get-best-vendor-quote",
+      "product": "元宝专家模式",
+      "batch": "Mac 候选试跑 · 回传后本机评分",
+      "runid": "产品原生 run_id 未记录",
+      "result": "未运行 · 不评分",
+      "state": "未尝试",
+      "links": [
+        "runs/review/mac-pending-batch-log-20261211/run-log.csv",
+        "runs/review/mac-pending-batch-log-20261211/POST-RUN-REVIEW-20261211.md"
+      ]
+    },
+    {
+      "taskId": "ds-stock-analysis-slides",
+      "product": "WorkBuddy",
+      "batch": "Mac 候选试跑 · 回传后本机评分",
+      "runid": "产品原生 run_id 未记录",
+      "result": "已提交后停止 · 不评分",
+      "state": "已中止 · 产物排除",
+      "links": [
+        "runs/review/mac-pending-batch-log-20261211/run-log.csv",
+        "runs/review/mac-pending-batch-log-20261211/POST-RUN-REVIEW-20261211.md"
+      ]
+    },
+    {
+      "taskId": "ds-stock-analysis-slides",
+      "product": "豆包工作",
+      "batch": "Mac 候选试跑 · 回传后本机评分",
+      "runid": "产品原生 run_id 未记录",
+      "result": "CSV 0/1 · 图表 5/5 · 讲稿 2/2 · 本地人工复核 7/8",
+      "state": "候选结果 · 本地人工复核 · 非官方分",
+      "links": [
+        "runs/review/mac-pending-batch-log-20261211/run-log.csv",
+        "runs/review/mac-pending-batch-log-20261211/recovered/outputs/DoubaoWork/TheAgentCompany/stock-analysis/stock_cleaned.csv",
+        "runs/review/mac-pending-batch-log-20261211/recovered/outputs/DoubaoWork/TheAgentCompany/stock-analysis/stock_analysis.pptx",
+        "runs/review/mac-pending-batch-log-20261211/recovered/outputs/DoubaoWork/TheAgentCompany/stock-analysis/stock_analysis_script.md",
+        "runs/review/mac-pending-batch-log-20261211/scores/local-stock-analysis-20261211/doubao-local-0.1-structure.json",
+        "runs/review/mac-pending-batch-log-20261211/manual-review/stock-analysis/doubao-manual-review-20261211.md",
+        "runs/review/mac-pending-batch-log-20261211/manual-review/stock-analysis/doubao-manual-review-20261211.json",
+        "runs/review/stock-analysis-scorer-v02-20261212/README.md",
+        "runs/review/stock-analysis-scorer-v02-20261212/doubao-manual-review-20261212.json",
+        "runs/review/mac-pending-batch-log-20261211/POST-RUN-REVIEW-20261211.md"
+      ]
+    },
+    {
+      "taskId": "ds-stock-analysis-slides",
+      "product": "元宝专家模式",
+      "batch": "Mac 候选试跑 · 回传后本机评分",
+      "runid": "产品原生 run_id 未记录",
+      "result": "未运行 · 不评分",
+      "state": "未尝试",
+      "links": [
+        "runs/review/mac-pending-batch-log-20261211/run-log.csv",
+        "runs/review/mac-pending-batch-log-20261211/POST-RUN-REVIEW-20261211.md"
+      ]
+    },
+    {
+      "taskId": "ds-stock-analysis-slides",
+      "product": "元宝专家模式",
+      "batch": "元宝候选运行 · 2026-12-11 · 已提交未完成",
+      "runid": "0SmdzW07yR3",
+      "result": "已提交 · 当前状态未知 · 未评分",
+      "state": "未回收产物",
+      "links": [
+        "runs/review/mac-yuanbao-stock-analysis-followup-20261212.md",
+        "runs/review/mac-yuanbao-pending-matrix-scores-20261211/README.md",
+        "runs/review/mac-yuanbao-pending-matrix-return-20261211-01/run-record.md",
+        "runs/review/mac-yuanbao-pending-matrix-return-20261211-01/SHA256SUMS.txt"
+      ]
+    }
+  ]
+}

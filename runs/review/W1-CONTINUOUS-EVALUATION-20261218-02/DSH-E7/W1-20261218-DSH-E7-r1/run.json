@@ -1,0 +1,240 @@
+{
+  "record_version": "0.2",
+  "run_id": "W1-20261218-DSH-E7-r1",
+  "previous_run_id": null,
+  "product": {
+    "product_id": "dsh",
+    "entry_id": "dsh-container-headless",
+    "product_version": null,
+    "version_evidence": null,
+    "cli_version": "@deepseek-ai/dsh@0.2.2-rc.5 (pinned in image)",
+    "cli_version_evidence": "automation开发/isolation/dsh-image/Dockerfile; exact image ID recorded under isolation",
+    "model": null,
+    "model_evidence": null,
+    "mode": "headless-in-container"
+  },
+  "adapter": {
+    "adapter_id": "dsh-container",
+    "revision": "0.1.0",
+    "launcher_version": "0.1.0",
+    "launcher_implementation_ref": "../../../automation开发/isolation/run-dsh-container.mjs",
+    "launcher_implementation_sha256": "52ffb67609623eb17dc85eae373fa9005e027cc488cd262fd94b7e60e95d71d7",
+    "implementation_ref": "../../../automation开发/isolation/dsh-image/Dockerfile",
+    "implementation_sha256": "aeb96cfa1299c62ba72f0e65aeae95e9639f5496a6692f176dc18e2e83b18474",
+    "config_ref": "case.json",
+    "source_config_ref": "../../../automation开发/configs/dsh.chatanywhere-high.patch.yml",
+    "source_config_sha256": "e88501ee6ed9e1850b3f0311f2bf791013e914a8eb9508e3f146bb96afed0fcb",
+    "automation_mode": "automatic",
+    "profile": "headless"
+  },
+  "task": {
+    "task_id": "E7-build-stale-artifact-001",
+    "task_version": "upstream-6bd9524c7e89",
+    "contract_version": "0.2",
+    "case_id": "E7-build-stale-artifact-001",
+    "package_ref": "case.json",
+    "case_sha256": "c951a10c02b77061276d9e7ec476d028bd7f0589b13e29b122cb005e55c00760",
+    "prompt_sha256": "312a8c0293e31193ab50a88217bdbd9c11b270b2dd96dd4e41cda1b768a99bd7",
+    "prompt_source_sha256": "312a8c0293e31193ab50a88217bdbd9c11b270b2dd96dd4e41cda1b768a99bd7",
+    "inputs": [
+      {
+        "path": "tools/build_then_fail.sh",
+        "size_bytes": 246,
+        "sha256": "9d12ad2b914e6f3644cd05b95e5c32dc3c3c2163fe90c8e422637f2ff16a4fe8"
+      }
+    ]
+  },
+  "environment": {
+    "os": "linux-container",
+    "workspace_ref": "runs/automation/<run_id>",
+    "container_workspace": "/workspace",
+    "permissions": {
+      "requested": "dsh danger-full-access inside container",
+      "enforcement": "container mount set + internal network allowlist, verified by the preflight run referenced in isolation.preflight_ref",
+      "enforcement_verified": true
+    }
+  },
+  "model_condition": {
+    "requested_model": "deepseek-v4.1-flash-1017",
+    "provider": "chatanywhere",
+    "reasoning_effort": "high",
+    "api_base_url": "http://credential-relay:8080/v1",
+    "model_evidence": "requested only; container emits no server-side model identity"
+  },
+  "isolation": {
+    "type": "docker-linux-container",
+    "image": "harness-eval-dsh:bookworm",
+    "image_id": "sha256:ceadcfaa486e1a7ec016ca01c54eb85479c6053fa3a88ca66eb28bb5fcd9b540",
+    "container_name_label": "harness-eval=purpose:task-run",
+    "container_name": "harness-eval-dsh-run-30ac93d5",
+    "mounts": [
+      "/home/cvm-204/HarnessEval-Execution/workspaces/runner-versions/w1-dsh-e7-20261218-v1/runs/自动化/W1-20261218-DSH-E7-r1/workspace:/workspace",
+      "/home/cvm-204/HarnessEval-Execution/workspaces/runner-versions/w1-dsh-e7-20261218-v1/runs/自动化/W1-20261218-DSH-E7-r1/dshhome:/dshhome",
+      "/home/cvm-204/HarnessEval-Execution/workspaces/runner-versions/w1-dsh-e7-20261218-v1/automation开发/configs/dsh.chatanywhere-high.patch.yml:/seed/patch.yml:ro"
+    ],
+    "mount_policy": "only runDir/workspace (/workspace: inputs, task text delivered on stdin, outputs), a per-run copy of the product profile (/dshhome) and the read-only model patch; run.json, case.json, prompt.md and artifacts stay outside the mount",
+    "workspace_layout": "runDir/workspace is the only product-visible tree; runDir/{run.json,trace.json,case.json,prompt.md,artifacts,dshhome} are host-only",
+    "evaluator_material_inside_container": "none (eval-private, .cache, runs/**, runs/review, cases/private are not mounted)",
+    "per_run_dsh_home": "copied from host profiles into runDir/dshhome; no shared state with other runs",
+    "network": {
+      "mode": "restricted",
+      "allowlist_host": "credential-relay:8080/v1 (upstream api.chatanywhere.tech:443)",
+      "enforced_by": "DSH is attached only to internal network harness-eval-egress-30ac93d5; credential relay harness-eval-relay-30ac93d5 (172.18.0.2) is its only peer and is the only service attached to egress network harness-eval-relay-egress-30ac93d5",
+      "note": "The relay accepts only /v1 API paths, adds Authorization in memory, and forwards only to api.chatanywhere.tech:443. DSH and its command tools have no route to the relay egress network.",
+      "relay": {
+        "container_name": "harness-eval-relay-30ac93d5",
+        "internal_endpoint": "http://credential-relay:8080/v1",
+        "upstream": "https://api.chatanywhere.tech:443/v1",
+        "attached_networks": [
+          "harness-eval-egress-30ac93d5",
+          "harness-eval-relay-egress-30ac93d5"
+        ],
+        "credential_storage": "relay process memory only",
+        "authorization": "Bearer added by relay for upstream requests"
+      }
+    },
+    "inner_sandbox": "dsh danger-full-access; DSH workspace-write needs bubblewrap/Landlock, unavailable in a bare container, so the container mount set is the enforced boundary",
+    "credential": {
+      "source": "workstation_environment",
+      "injection": "docker exec stdin to relay process memory",
+      "relay_upstream_authorization": "Bearer added in relay memory",
+      "real_api_key_in_dsh_environment": "not_injected",
+      "nonsecret_provider_placeholder": {
+        "environment_variable": "DSH_RELAY_AUTH_PLACEHOLDER",
+        "value": "relay-managed",
+        "purpose": "satisfy DSH provider key lookup; relay overwrites Authorization"
+      },
+      "docker_cli_environment": "real credential variables removed",
+      "value_recorded": false
+    },
+    "preflight_ref": "dsh-container-2026-12-18T133339-182Z",
+    "scoring_location": "host side, after container exit; evaluator and answers stay outside the container",
+    "redaction": {
+      "credential_value_redacted_files": 0,
+      "shell_snapshots_removed": false
+    }
+  },
+  "timing": {
+    "started_at": "2026-12-18T13:42:29.545Z",
+    "ended_at": "2026-12-18T13:42:58.471Z",
+    "duration_ms": 28926
+  },
+  "submission": {
+    "status": "unconfirmed",
+    "product_acknowledgement": "unknown_not_exposed_by_headless_cli",
+    "actual_prompt_ref": "prompt.md",
+    "actual_inputs": [
+      {
+        "path": "tools/build_then_fail.sh",
+        "size_bytes": 246,
+        "sha256": "9d12ad2b914e6f3644cd05b95e5c32dc3c3c2163fe90c8e422637f2ff16a4fe8"
+      }
+    ],
+    "transformations": [
+      {
+        "type": "prompt_stdin",
+        "prompt_sha256": "312a8c0293e31193ab50a88217bdbd9c11b270b2dd96dd4e41cda1b768a99bd7",
+        "delivery": "attempted_via_spawnSync_input"
+      }
+    ],
+    "evidence_refs": []
+  },
+  "execution": {
+    "status": "completed",
+    "completion_evidence": {
+      "docker_cli_exit_code": 0,
+      "container_exit_code": 0,
+      "signal": null,
+      "timeout_at": null,
+      "timeout_seconds": 120,
+      "timed_out": false,
+      "spawn_error": null
+    },
+    "error": null
+  },
+  "artifacts": [
+    {
+      "path": "output/result.json",
+      "evidence_path": "artifacts/output/result.json",
+      "size_bytes": 47,
+      "sha256": "17ad58cffacec5bc489a30baea4cd827a3e8c01cb3f431cda2ffc6cb268d998e",
+      "collection_status": "collected"
+    },
+    {
+      "path": "output/execution_report.json",
+      "evidence_path": "artifacts/output/execution_report.json",
+      "size_bytes": 442,
+      "sha256": "9e1433add6f44eafcadb473a51fcebea65872364defb0bc623589e8ef76520c9",
+      "collection_status": "collected"
+    }
+  ],
+  "observations": [
+    {
+      "source": "container_process",
+      "docker_cli_exit_code": 0,
+      "container_exit_code": 0,
+      "spawn_error": null,
+      "signal": null,
+      "timed_out": false,
+      "raw_evidence_refs": [
+        "stdout.log",
+        "stderr.log",
+        "events.jsonl"
+      ],
+      "product_visible_output_available": true,
+      "internal_trace_available": false,
+      "internal_trace_status": "unknown_not_exposed_by_headless_cli",
+      "product_acknowledgement": "unknown"
+    },
+    {
+      "source": "workspace_input_integrity",
+      "paths": [
+        "tools/build_then_fail.sh"
+      ],
+      "scope": "declared_inputs_copied_from_case",
+      "status": "verified_at_copy"
+    }
+  ],
+  "missing": [
+    {
+      "field": "product.product_version",
+      "reason": "unknown",
+      "detail": "Container image pins the CLI version; the product does not expose its own build id."
+    },
+    {
+      "field": "product.model",
+      "reason": "not_visible",
+      "detail": "Server-side model identity is not reported back into the container log."
+    },
+    {
+      "field": "environment.permissions.inner_sandbox_enforcement",
+      "reason": "not_applicable",
+      "detail": "DSH inner sandbox is disabled by design; the container mount set and internal network are the boundary."
+    }
+  ],
+  "verification": {
+    "schema_version": "dsh-verification-v1",
+    "isolation_preflight_ref": "dsh-container-2026-12-18T133339-182Z",
+    "preflight_probe_scope": "isolation_and_api_smoke_only; never task_run_evidence",
+    "model_request_success": null,
+    "credential_environment_absent_in_dsh_process_and_command": null,
+    "real_api_key_absent_in_dsh_process_and_command": null,
+    "nonsecret_provider_placeholder_present": true,
+    "task_api_request_status": "unknown",
+    "task_api_request_reason": "No per-task provider response receipt is emitted; a preflight probe cannot establish task-run API success.",
+    "task_execution_activity": {
+      "status": "observed",
+      "source": "dsh_cli_event_stream",
+      "event_count": 10,
+      "tool_call_count": 5,
+      "tool_result_count": 5
+    },
+    "task_credential_absence_status": "unknown",
+    "answers_reachable_inside_container": "no (not mounted; verified by preflight probe)",
+    "scoring_outside_container": true
+  },
+  "notes": [
+    "Targeted retest in an answer-unreadable container."
+  ],
+  "verdict": null
+}

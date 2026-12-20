@@ -1,0 +1,214 @@
+{
+  "case": "cache_missing",
+  "scorer": "local_58296_recalc_v04_candidate",
+  "official_score": null,
+  "hashes": {
+    "input_sha256": "668d0619b2812d7c9787ab92e22e0206121a34defc73b1728c8081bad1e94166",
+    "answer_sha256": "b1b7fd911c7dc5a300fb491e72418ec4fcc3ae61fa352601dac4c356ecf9c169",
+    "output_sha256": "d0723665e9086025978050706fb43465c07cf13ae2027dfb155733886820b86f"
+  },
+  "engine": {
+    "name": "LibreOffice 25.8.7.3 30742500f2d3eb4366ac312fa33d3dcabdb3eba5",
+    "binary_sha256": "98e923c72399aea4cfcdae9cb4b31a267cd0b9dd3282fb9017402f7590f1849a",
+    "profile_sha256": "6d2a74871c6d7eeece48302d183d1c59e80e11837bd886512c5f548ca7bddc55",
+    "mode": "full_recalc_on_load"
+  },
+  "delivery": {
+    "readable": true,
+    "sheets": [
+      "Sheet1"
+    ],
+    "tables": [
+      {
+        "name": "Table13",
+        "displayName": "Table13",
+        "ref": "A1:B89",
+        "columns": [
+          "Date",
+          "Amount"
+        ]
+      }
+    ],
+    "table_metadata_expected": {
+      "name": "Table13",
+      "ref": "A1:B89",
+      "columns": [
+        "Date",
+        "Amount"
+      ]
+    },
+    "table_metadata_matches": true
+  },
+  "input": {
+    "ok": true,
+    "material_differences": [],
+    "structural_differences": [],
+    "cosmetic_differences": [],
+    "header_cell_differences": []
+  },
+  "formula": [
+    {
+      "cell": "G4",
+      "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E4,Table13[Date],\"<=\"&F4)",
+      "verdict": "accepted_structured",
+      "detail": "结构化引用；表格元数据匹配"
+    },
+    {
+      "cell": "G5",
+      "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E5,Table13[Date],\"<=\"&F5)",
+      "verdict": "accepted_structured",
+      "detail": "结构化引用；表格元数据匹配"
+    },
+    {
+      "cell": "G6",
+      "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E6,Table13[Date],\"<=\"&F6)",
+      "verdict": "accepted_structured",
+      "detail": "结构化引用；表格元数据匹配"
+    },
+    {
+      "cell": "G7",
+      "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E7,Table13[Date],\"<=\"&F7)",
+      "verdict": "accepted_structured",
+      "detail": "结构化引用；表格元数据匹配"
+    },
+    {
+      "cell": "G8",
+      "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E8,Table13[Date],\"<=\"&F8)",
+      "verdict": "accepted_structured",
+      "detail": "结构化引用；表格元数据匹配"
+    },
+    {
+      "cell": "G9",
+      "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E9,Table13[Date],\"<=\"&F9)",
+      "verdict": "accepted_structured",
+      "detail": "结构化引用；表格元数据匹配"
+    },
+    {
+      "cell": "G10",
+      "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E10,Table13[Date],\"<=\"&F10)",
+      "verdict": "accepted_structured",
+      "detail": "结构化引用；表格元数据匹配"
+    },
+    {
+      "cell": "G11",
+      "formula": "SUMIFS(Table13[Amount],Table13[Date],\">=\"&E11,Table13[Date],\"<=\"&F11)",
+      "verdict": "accepted_structured",
+      "detail": "结构化引用；表格元数据匹配"
+    }
+  ],
+  "recalc": {
+    "engine_record": {
+      "source": "F:\\大学\\大三上\\Harness评测-交付\\runs\\review\\2026-12-14-worker2-anomaly-review\\independent-review-kit\\materials\\calibration\\instance-3\\02-cache-missing.xlsx",
+      "source_sha256": "d0723665e9086025978050706fb43465c07cf13ae2027dfb155733886820b86f",
+      "recalculated": "F:\\大学\\大三上\\Harness评测-交付\\.cache\\tools\\recalc-work\\s58296-2cc55592\\artifact-recalc.xlsx",
+      "recalculated_sha256": "05f7e3b3000878a5cd50bc7796e74528a4dfb533a7e1cd0aeb4bbb48fa1f03c1",
+      "engine": "LibreOffice 25.8.7.3 30742500f2d3eb4366ac312fa33d3dcabdb3eba5",
+      "profile_sha256": "6d2a74871c6d7eeece48302d183d1c59e80e11837bd886512c5f548ca7bddc55",
+      "profile_pre_run_sha256": "6d2a74871c6d7eeece48302d183d1c59e80e11837bd886512c5f548ca7bddc55",
+      "profile_post_run_sha256": "6d2a74871c6d7eeece48302d183d1c59e80e11837bd886512c5f548ca7bddc55",
+      "profile_note": "LibreOffice rewrites its live registrymodifications.xcu while running; profile_sha256/profile_pre_run_sha256 refer to the frozen snapshot that is restored before every run, profile_post_run_sha256 documents the live file afterwards for transparency and is NOT the scoring fingerprint.",
+      "recalc_settings": {
+        "switches": {
+          "OOXMLRecalcMode": "0",
+          "ODFRecalcMode": "0"
+        },
+        "meaning": {
+          "0": "recalculate on load (always)"
+        },
+        "profile_file": "F:\\大学\\大三上\\Harness评测-交付\\runs\\review\\2026-12-14-worker2-anomaly-review\\independent-review-kit\\setup\\lo-profile-frozen-registrymodifications.xcu"
+      },
+      "command": "F:\\大学\\大三上\\Harness评测-交付\\.cache\\tools\\libreoffice\\program\\soffice.bin -env:UserInstallation=file:///F:/大学/大三上/Harness评测-交付/.cache/tools/lo-profile --headless --norestore --nolockcheck --convert-to xlsx --outdir <staged>/src.xlsx",
+      "mode": "libreoffice_headless_full_recalc"
+    },
+    "artifact_values": {
+      "G4": 137.44,
+      "G5": 420.29,
+      "G6": 389.77,
+      "G7": 342.41,
+      "G8": 294.9,
+      "G9": 285.34,
+      "G10": 118.94,
+      "G11": 0
+    },
+    "artifact_cached_values": {
+      "G4": null,
+      "G5": null,
+      "G6": null,
+      "G7": null,
+      "G8": null,
+      "G9": null,
+      "G10": null,
+      "G11": null
+    },
+    "frozen_input_values": {
+      "G4": 137.44,
+      "G5": 420.29,
+      "G6": 389.77,
+      "G7": 342.41,
+      "G8": 294.9,
+      "G9": 285.34,
+      "G10": 118.94,
+      "G11": 0
+    },
+    "reference_values": {
+      "G4": "137.44",
+      "G5": "420.29000000000008",
+      "G6": "389.7700000000001",
+      "G7": "342.41000000000008",
+      "G8": "294.90000000000003",
+      "G9": "285.33999999999997",
+      "G10": "118.93999999999998",
+      "G11": "0"
+    },
+    "match_on_artifact": {
+      "G4": true,
+      "G5": true,
+      "G6": true,
+      "G7": true,
+      "G8": true,
+      "G9": true,
+      "G10": true,
+      "G11": true
+    },
+    "match_on_frozen_input": {
+      "G4": true,
+      "G5": true,
+      "G6": true,
+      "G7": true,
+      "G8": true,
+      "G9": true,
+      "G10": true,
+      "G11": true
+    },
+    "cache_missing_before": [
+      "G4",
+      "G5",
+      "G6",
+      "G7",
+      "G8",
+      "G9",
+      "G10",
+      "G11"
+    ],
+    "cache_stale": []
+  },
+  "verdict": "pass_content",
+  "reason": "重算值与参考答案 8/8 一致；输入完整；公式形态可接受",
+  "summary": {
+    "values_ok": true,
+    "formula_ok": true,
+    "input_ok": true,
+    "values_ok_on_frozen_input": true,
+    "cells_matched": 8,
+    "cells_total": 8,
+    "explanation_text": "unknown_not_machine_checkable"
+  },
+  "score": null,
+  "limits": [
+    "仅覆盖 G4:G11 的公式语义与重算值；不评价题面要求的文字解释。",
+    "公式分类只接受结构化 Table13[Date]/[Amount] 与覆盖 A2:B89 的绝对/相对区域两种形态；其他等价写法需人工裁定。",
+    "重算引擎为 LibreOffice 25.8.7.3；与 Excel 在极少数函数/浮点边界可能不同，本批已用参考答案缓存交叉校验。",
+    "输入完整性只检查公式实际引用的单元格（A1:B89、E4:F11），不覆盖整本工作簿。"
+  ],
+  "scorer_sha256": "6b7836ca298850e3df96a3988c8be396493845a5bbeab51e367ec524796ff3d2"
+}

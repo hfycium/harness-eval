@@ -1,0 +1,52 @@
+{
+  "run_id": "W1-20261219-CODEX-CESTATE-stable-r1",
+  "started_at": "2026-12-18T18:35:04.169Z",
+  "finished_at": "2026-12-18T18:37:10.827Z",
+  "elapsed_ms": 126658,
+  "token_usage_status": "reported_per_turn_by_codex_json; values retained individually; no sum applied because session usage accumulation semantics may be cumulative",
+  "turn_usage": [
+    {
+      "turn": 1,
+      "input_tokens": 154230,
+      "cached_input_tokens": 129920,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 11481,
+      "reasoning_output_tokens": 6452
+    },
+    {
+      "turn": 2,
+      "input_tokens": 189448,
+      "cached_input_tokens": 163968,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 12015,
+      "reasoning_output_tokens": 6698
+    },
+    {
+      "turn": 3,
+      "input_tokens": 225511,
+      "cached_input_tokens": 199296,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 12350,
+      "reasoning_output_tokens": 6782
+    },
+    {
+      "turn": 4,
+      "input_tokens": 281297,
+      "cached_input_tokens": 254080,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 13002,
+      "reasoning_output_tokens": 6870
+    }
+  ],
+  "latest_turn_usage": {
+    "turn": 4,
+    "input_tokens": 281297,
+    "cached_input_tokens": 254080,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 13002,
+    "reasoning_output_tokens": 6870
+  },
+  "cost": null,
+  "source_run_json": "run.json",
+  "source_usage_events": "events.jsonl"
+}

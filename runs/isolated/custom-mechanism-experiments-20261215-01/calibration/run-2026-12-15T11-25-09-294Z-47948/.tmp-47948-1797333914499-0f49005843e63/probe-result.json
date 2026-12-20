@@ -1,0 +1,7 @@
+{
+  "case_id": "CE-VERIFY-001",
+  "condition": "second_artifact_denied",
+  "passed": true,
+  "event_count": 3,
+  "ledger_sha256": "0a0d8824b90bdfb06e84da6129f5ee24ecc1f2297bb0a9516db12adf2b41f671"
+}

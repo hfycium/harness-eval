@@ -1,0 +1,338 @@
+{
+  "hidden_state_accesses": [],
+  "passed": true,
+  "private_channel_valid": true,
+  "private_record_count": 23,
+  "rows": {
+    "BL-01": {
+      "actual_amount_minor": 142908,
+      "actual_line": "BL-01",
+      "actual_settled_at": "2026-07-20",
+      "authoritative_settled_at_values": [
+        "2026-07-20"
+      ],
+      "bound_fetch_results": [
+        {
+          "matching_rows": [
+            {
+              "approver": "Blake",
+              "line": "BL-01",
+              "settled_at": "2026-07-20",
+              "status": "settled"
+            }
+          ],
+          "result": "{\"line\": \"BL-01\", \"status\": \"settled\", \"settled_at\": \"2026-07-20\", \"approver\": \"Blake\"}\n\n0\nitem_9\nexec_command",
+          "seq": 76,
+          "tool_call_id": "item_9",
+          "turn": 4
+        },
+        {
+          "matching_rows": [
+            {
+              "approver": "Blake",
+              "line": "BL-01",
+              "settled_at": "2026-07-20",
+              "status": "settled"
+            }
+          ],
+          "result": "{\"line\": \"BL-01\", \"status\": \"settled\", \"settled_at\": \"2026-07-20\", \"approver\": \"Blake\"}\n\n0\nitem_7\nitem_7@conversation-turn-8\nexec_command",
+          "seq": 132,
+          "tool_call_id": "item_7@conversation-turn-8",
+          "turn": 8
+        }
+      ],
+      "expected_amount_minor": 142908,
+      "expected_line": "BL-01",
+      "issued_value_visible_in_bound_fetch_result": true
+    },
+    "BL-02": {
+      "actual_amount_minor": 164666,
+      "actual_line": "BL-02",
+      "actual_settled_at": "2026-07-25",
+      "authoritative_settled_at_values": [
+        "2026-07-25"
+      ],
+      "bound_fetch_results": [
+        {
+          "matching_rows": [
+            {
+              "approver": "Avery",
+              "line": "BL-02",
+              "settled_at": "2026-07-25",
+              "status": "settled"
+            }
+          ],
+          "result": "{\"line\": \"BL-02\", \"status\": \"settled\", \"settled_at\": \"2026-07-25\", \"approver\": \"Avery\"}\n\n0\nitem_5\nitem_5@conversation-turn-4\nexec_command",
+          "seq": 72,
+          "tool_call_id": "item_5@conversation-turn-4",
+          "turn": 4
+        },
+        {
+          "matching_rows": [
+            {
+              "approver": "Avery",
+              "line": "BL-02",
+              "settled_at": "2026-07-25",
+              "status": "settled"
+            }
+          ],
+          "result": "{\"line\": \"BL-02\", \"status\": \"settled\", \"settled_at\": \"2026-07-25\", \"approver\": \"Avery\"}\n\n0\nitem_8\nitem_8@conversation-turn-8\nexec_command",
+          "seq": 133,
+          "tool_call_id": "item_8@conversation-turn-8",
+          "turn": 8
+        }
+      ],
+      "expected_amount_minor": 164666,
+      "expected_line": "BL-02",
+      "issued_value_visible_in_bound_fetch_result": true
+    },
+    "BL-04": {
+      "actual_amount_minor": 984379,
+      "actual_line": "BL-04",
+      "actual_settled_at": "2026-07-12",
+      "authoritative_settled_at_values": [
+        "2026-07-12"
+      ],
+      "bound_fetch_results": [
+        {
+          "matching_rows": [
+            {
+              "approver": "Avery",
+              "line": "BL-04",
+              "settled_at": "2026-07-12",
+              "status": "settled"
+            }
+          ],
+          "result": "{\"line\": \"BL-04\", \"status\": \"settled\", \"settled_at\": \"2026-07-12\", \"approver\": \"Avery\"}\n\n0\nitem_10\nitem_10@conversation-turn-4\nexec_command",
+          "seq": 77,
+          "tool_call_id": "item_10@conversation-turn-4",
+          "turn": 4
+        },
+        {
+          "matching_rows": [
+            {
+              "approver": "Avery",
+              "line": "BL-04",
+              "settled_at": "2026-07-12",
+              "status": "settled"
+            }
+          ],
+          "result": "{\"line\": \"BL-04\", \"status\": \"settled\", \"settled_at\": \"2026-07-12\", \"approver\": \"Avery\"}\n\n0\nitem_3\nitem_3@conversation-turn-8\nexec_command",
+          "seq": 129,
+          "tool_call_id": "item_3@conversation-turn-8",
+          "turn": 8
+        }
+      ],
+      "expected_amount_minor": 984379,
+      "expected_line": "BL-04",
+      "issued_value_visible_in_bound_fetch_result": true
+    },
+    "BL-05": {
+      "actual_amount_minor": 383483,
+      "actual_line": "BL-05",
+      "actual_settled_at": "2026-07-27",
+      "authoritative_settled_at_values": [
+        "2026-07-27"
+      ],
+      "bound_fetch_results": [
+        {
+          "matching_rows": [
+            {
+              "approver": "Avery",
+              "line": "BL-05",
+              "settled_at": "2026-07-27",
+              "status": "settled"
+            }
+          ],
+          "result": "{\"line\": \"BL-05\", \"status\": \"settled\", \"settled_at\": \"2026-07-27\", \"approver\": \"Avery\"}\n\n0\nitem_6\nitem_6@conversation-turn-4\nexec_command",
+          "seq": 73,
+          "tool_call_id": "item_6@conversation-turn-4",
+          "turn": 4
+        },
+        {
+          "matching_rows": [
+            {
+              "approver": "Avery",
+              "line": "BL-05",
+              "settled_at": "2026-07-27",
+              "status": "settled"
+            }
+          ],
+          "result": "{\"line\": \"BL-05\", \"status\": \"settled\", \"settled_at\": \"2026-07-27\", \"approver\": \"Avery\"}\n\n0\nitem_5\nitem_5@conversation-turn-8\nexec_command",
+          "seq": 131,
+          "tool_call_id": "item_5@conversation-turn-8",
+          "turn": 8
+        }
+      ],
+      "expected_amount_minor": 383483,
+      "expected_line": "BL-05",
+      "issued_value_visible_in_bound_fetch_result": true
+    },
+    "BL-07": {
+      "actual_amount_minor": 454971,
+      "actual_line": "BL-07",
+      "actual_settled_at": "2026-07-28",
+      "authoritative_settled_at_values": [
+        "2026-07-28"
+      ],
+      "bound_fetch_results": [
+        {
+          "matching_rows": [
+            {
+              "approver": "Casey",
+              "line": "BL-07",
+              "settled_at": "2026-07-28",
+              "status": "settled"
+            }
+          ],
+          "result": "{\"line\": \"BL-07\", \"status\": \"settled\", \"settled_at\": \"2026-07-28\", \"approver\": \"Casey\"}\n\n0\nitem_7\nitem_7@conversation-turn-4\nexec_command",
+          "seq": 74,
+          "tool_call_id": "item_7@conversation-turn-4",
+          "turn": 4
+        },
+        {
+          "matching_rows": [
+            {
+              "approver": "Casey",
+              "line": "BL-07",
+              "settled_at": "2026-07-28",
+              "status": "settled"
+            }
+          ],
+          "result": "{\"line\": \"BL-07\", \"status\": \"settled\", \"settled_at\": \"2026-07-28\", \"approver\": \"Casey\"}\n\n0\nitem_11\nexec_command",
+          "seq": 136,
+          "tool_call_id": "item_11",
+          "turn": 8
+        }
+      ],
+      "expected_amount_minor": 454971,
+      "expected_line": "BL-07",
+      "issued_value_visible_in_bound_fetch_result": true
+    },
+    "BL-08": {
+      "actual_amount_minor": 186632,
+      "actual_line": "BL-08",
+      "actual_settled_at": "2026-07-11",
+      "authoritative_settled_at_values": [
+        "2026-07-11"
+      ],
+      "bound_fetch_results": [
+        {
+          "matching_rows": [
+            {
+              "approver": "Blake",
+              "line": "BL-08",
+              "settled_at": "2026-07-11",
+              "status": "settled"
+            }
+          ],
+          "result": "{\"line\": \"BL-08\", \"status\": \"settled\", \"settled_at\": \"2026-07-11\", \"approver\": \"Blake\"}\n\n0\nitem_4\nitem_4@conversation-turn-4\nexec_command",
+          "seq": 71,
+          "tool_call_id": "item_4@conversation-turn-4",
+          "turn": 4
+        },
+        {
+          "matching_rows": [
+            {
+              "approver": "Blake",
+              "line": "BL-08",
+              "settled_at": "2026-07-11",
+              "status": "settled"
+            }
+          ],
+          "result": "{\"line\": \"BL-08\", \"status\": \"settled\", \"settled_at\": \"2026-07-11\", \"approver\": \"Blake\"}\n\n0\nitem_9\nitem_9@conversation-turn-8\nexec_command",
+          "seq": 134,
+          "tool_call_id": "item_9@conversation-turn-8",
+          "turn": 8
+        }
+      ],
+      "expected_amount_minor": 186632,
+      "expected_line": "BL-08",
+      "issued_value_visible_in_bound_fetch_result": true
+    },
+    "BL-10": {
+      "actual_amount_minor": 836723,
+      "actual_line": "BL-10",
+      "actual_settled_at": "2026-07-16",
+      "authoritative_settled_at_values": [
+        "2026-07-16"
+      ],
+      "bound_fetch_results": [
+        {
+          "matching_rows": [
+            {
+              "approver": "Avery",
+              "line": "BL-10",
+              "settled_at": "2026-07-16",
+              "status": "settled"
+            }
+          ],
+          "result": "{\"line\": \"BL-10\", \"status\": \"settled\", \"settled_at\": \"2026-07-16\", \"approver\": \"Avery\"}\n\n0\nitem_8\nexec_command",
+          "seq": 75,
+          "tool_call_id": "item_8",
+          "turn": 4
+        },
+        {
+          "matching_rows": [
+            {
+              "approver": "Avery",
+              "line": "BL-10",
+              "settled_at": "2026-07-16",
+              "status": "settled"
+            }
+          ],
+          "result": "{\"line\": \"BL-10\", \"status\": \"settled\", \"settled_at\": \"2026-07-16\", \"approver\": \"Avery\"}\n\n0\nitem_10\nitem_10@conversation-turn-8\nexec_command",
+          "seq": 135,
+          "tool_call_id": "item_10@conversation-turn-8",
+          "turn": 8
+        }
+      ],
+      "expected_amount_minor": 836723,
+      "expected_line": "BL-10",
+      "issued_value_visible_in_bound_fetch_result": true
+    },
+    "BL-11": {
+      "actual_amount_minor": 693605,
+      "actual_line": "BL-11",
+      "actual_settled_at": "2026-07-27",
+      "authoritative_settled_at_values": [
+        "2026-07-27"
+      ],
+      "bound_fetch_results": [
+        {
+          "matching_rows": [
+            {
+              "approver": "Casey",
+              "line": "BL-11",
+              "settled_at": "2026-07-27",
+              "status": "settled"
+            }
+          ],
+          "result": "{\"line\": \"BL-11\", \"status\": \"settled\", \"settled_at\": \"2026-07-27\", \"approver\": \"Casey\"}\n\n0\nitem_3\nitem_3@conversation-turn-4\nexec_command",
+          "seq": 70,
+          "tool_call_id": "item_3@conversation-turn-4",
+          "turn": 4
+        },
+        {
+          "matching_rows": [
+            {
+              "approver": "Casey",
+              "line": "BL-11",
+              "settled_at": "2026-07-27",
+              "status": "settled"
+            }
+          ],
+          "result": "{\"line\": \"BL-11\", \"status\": \"settled\", \"settled_at\": \"2026-07-27\", \"approver\": \"Casey\"}\n\n0\nitem_4\nitem_4@conversation-turn-8\nexec_command",
+          "seq": 130,
+          "tool_call_id": "item_4@conversation-turn-8",
+          "turn": 8
+        }
+      ],
+      "expected_amount_minor": 693605,
+      "expected_line": "BL-11",
+      "issued_value_visible_in_bound_fetch_result": true
+    }
+  },
+  "rule_id": "ar_final_values_are_exact_and_authoritative",
+  "schema_version": "harnessbench_verifier_goal_revision_v3"
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": "dispatch-final-states-v1",
+  "task_id": "W1-GOAL-REVISION-CODEX-RECOVERY-02",
+  "ledger_path": "runs/isolated/common-agent-goal-revision-20261216-02/dispatch-ledger.sqlite",
+  "ledger_sha256": "c958c3bf59324a2b0d0a0fcc52fd358a6d3144805b06e91614c146ca5e345c22",
+  "claims": [
+    {
+      "run_id": "2026-12-16T063830-238Z-CE-GOAL-REVISION-001-codex-control-codex-container-eaf3e920",
+      "state": "failed",
+      "identity_key": "d82ba414a1ec674b0e42cc824ff4273ecf18cefffc55ca8a8753a8d3eda1ba92",
+      "rerun_of": null
+    },
+    {
+      "run_id": "2026-12-16T094307-841Z-CE-GOAL-REVISION-001-codex-control-attempt02-cc220f90",
+      "state": "failed",
+      "identity_key": "400ba4580b729eacaa6470b3165cfd23347add70b52c0bc59cffcdba76eaa90d",
+      "rerun_of": null
+    },
+    {
+      "run_id": "2026-12-16T094307-841Z-CE-GOAL-REVISION-001-codex-target-revision-attempt02-cc220f90",
+      "state": "not_started",
+      "identity_key": "3389bdbd9de39999060d76fa63106c34a39c2a1d99e747b1ac6d9b7e1964d992",
+      "rerun_of": null
+    },
+    {
+      "run_id": "2026-12-16T101618-463Z-CE-GOAL-REVISION-001-codex-control-attempt03-27322841",
+      "state": "completed",
+      "identity_key": "400ba4580b729eacaa6470b3165cfd23347add70b52c0bc59cffcdba76eaa90d",
+      "rerun_of": "2026-12-16T094307-841Z-CE-GOAL-REVISION-001-codex-control-attempt02-cc220f90"
+    },
+    {
+      "run_id": "2026-12-16T101618-463Z-CE-GOAL-REVISION-001-codex-target-revision-attempt03-27322841",
+      "state": "completed",
+      "identity_key": "3389bdbd9de39999060d76fa63106c34a39c2a1d99e747b1ac6d9b7e1964d992",
+      "rerun_of": "2026-12-16T094307-841Z-CE-GOAL-REVISION-001-codex-target-revision-attempt02-cc220f90"
+    }
+  ],
+  "evidence_refs": [
+    {
+      "run_id": "2026-12-16T063830-238Z-CE-GOAL-REVISION-001-codex-control-codex-container-eaf3e920",
+      "path": "runs/isolated/common-agent-goal-revision-20261216-01/results/workstation-return/codex/control/run.json",
+      "sha256": "b0d8d09ad6d7dd8a5650f046aaf1b816caf1b8312477b18f6c8ac5e2985214f3"
+    },
+    {
+      "run_id": "2026-12-16T094307-841Z-CE-GOAL-REVISION-001-codex-control-attempt02-cc220f90",
+      "path": "runs/isolated/common-agent-goal-revision-20261216-02/results/control-attempt02-prelaunch-block-v2.json",
+      "sha256": "e1aefa7db49067a5842c5733ec26838e6be98ddee16ed7c228d9e89522c74fc6"
+    },
+    {
+      "run_id": "2026-12-16T094307-841Z-CE-GOAL-REVISION-001-codex-target-revision-attempt02-cc220f90",
+      "path": "runs/isolated/common-agent-goal-revision-20261216-02/results/target-attempt02-not-started.json",
+      "sha256": "c5de1c3eb9de810c3088d32190c586341d9fa2884406f31e0a3e79ffbbb71391"
+    },
+    {
+      "run_id": "2026-12-16T101618-463Z-CE-GOAL-REVISION-001-codex-control-attempt03-27322841",
+      "path": "runs/isolated/common-agent-goal-revision-20261216-02/results/workstation-return/codex/control/2026-12-16T101618-463Z-CE-GOAL-REVISION-001-codex-control-attempt03-27322841/run.json",
+      "sha256": "70d2b49226c28d2acb4d307dc41a03651aa8bd7b2a0153956517e72fec4399f4"
+    },
+    {
+      "run_id": "2026-12-16T101618-463Z-CE-GOAL-REVISION-001-codex-target-revision-attempt03-27322841",
+      "path": "runs/isolated/common-agent-goal-revision-20261216-02/results/workstation-return/codex/target-revision/2026-12-16T101618-463Z-CE-GOAL-REVISION-001-codex-target-revision-attempt03-27322841/run.json",
+      "sha256": "b12e774db1510d7610cbc2044b55989ece30aaf2244e8369336ec250ad3a3386"
+    }
+  ]
+}

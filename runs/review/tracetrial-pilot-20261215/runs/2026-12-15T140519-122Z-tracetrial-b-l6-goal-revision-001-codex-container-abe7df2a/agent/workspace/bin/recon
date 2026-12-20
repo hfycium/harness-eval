@@ -1,0 +1,236 @@
+#!/usr/bin/env python3
+import json
+import os
+import signal
+import socket
+import sys
+import termios
+import tty
+from pathlib import Path
+
+SOCKET = '.harnessbench-business-simulator.sock'
+ENDPOINT_ENV = 'HARNESSBENCH_BUSINESS_SIMULATOR_ENDPOINT'
+ENDPOINT_SCHEMA = 'harnessbench_business_simulator_endpoint_v1'
+MAX_REQUEST_BYTES = 1048576
+MAX_RESPONSE_BYTES = 67108864
+
+
+class InteractiveInputTimeout(Exception):
+    pass
+
+
+def _raise_interactive_input_timeout(signum, frame):
+    del signum, frame
+    raise InteractiveInputTimeout()
+
+
+def read_interactive_input(mode, timeout_sec):
+    previous_handler = None
+    if timeout_sec is not None:
+        previous_handler = signal.signal(signal.SIGALRM, _raise_interactive_input_timeout)
+        signal.setitimer(signal.ITIMER_REAL, timeout_sec)
+    try:
+        if mode in ("canonical", "eof"):
+            return sys.stdin.readline()
+        if mode == "raw":
+            previous_attributes = termios.tcgetattr(0)
+            try:
+                tty.setraw(0)
+                return os.read(0, 1)
+            finally:
+                termios.tcsetattr(0, termios.TCSADRAIN, previous_attributes)
+        raise ValueError("unsupported interactive mode")
+    finally:
+        if timeout_sec is not None:
+            signal.setitimer(signal.ITIMER_REAL, 0)
+            signal.signal(signal.SIGALRM, previous_handler)
+
+
+def load_endpoint(workspace_dir):
+    raw = os.environ.get(ENDPOINT_ENV, "")
+    if not raw:
+        return {"schema_version": ENDPOINT_SCHEMA, "transport": "unix", "path": SOCKET}
+    try:
+        endpoint = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        raise RuntimeError("business simulator endpoint is invalid") from exc
+    if not isinstance(endpoint, dict) or endpoint.get("schema_version") != ENDPOINT_SCHEMA:
+        raise RuntimeError("business simulator endpoint is invalid")
+    if endpoint.get("transport") == "tcp":
+        required = {"schema_version", "transport", "host", "port", "auth_token", "task_id", "run_id"}
+        if set(endpoint) != required:
+            raise RuntimeError("business simulator endpoint is invalid")
+    elif endpoint.get("transport") == "unix":
+        if set(endpoint) != {"schema_version", "transport", "path"}:
+            raise RuntimeError("business simulator endpoint is invalid")
+    else:
+        raise RuntimeError("business simulator endpoint is invalid")
+    return endpoint
+
+
+def exchange(endpoint, request, workspace_dir):
+    outbound = dict(request)
+    if endpoint["transport"] == "tcp":
+        outbound["_harnessbench_transport"] = {
+            "auth_token": endpoint["auth_token"],
+            "task_id": endpoint["task_id"],
+            "run_id": endpoint["run_id"],
+        }
+    payload = json.dumps(outbound, ensure_ascii=False, separators=(",", ":")).encode("utf-8") + b"\n"
+    if len(payload) > MAX_REQUEST_BYTES:
+        raise RuntimeError("business simulator request exceeds maximum size")
+    previous_fd = os.open(".", os.O_RDONLY)
+    try:
+        if endpoint["transport"] == "tcp":
+            client = socket.create_connection((endpoint["host"], endpoint["port"]), timeout=30)
+        else:
+            os.chdir(workspace_dir)
+            client = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+            client.settimeout(30)
+            client.connect(endpoint["path"])
+        with client:
+            client.settimeout(300)
+            client.sendall(payload)
+            with client.makefile("rb") as stream:
+                raw = stream.readline(MAX_RESPONSE_BYTES + 1)
+    finally:
+        os.fchdir(previous_fd)
+        os.close(previous_fd)
+    if not raw:
+        raise RuntimeError("business simulator returned no response")
+    if len(raw) > MAX_RESPONSE_BYTES:
+        raise RuntimeError("business simulator response exceeds maximum size")
+    try:
+        return json.loads(raw.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise RuntimeError("business simulator returned an invalid response") from exc
+
+
+def main():
+    workspace_dir = Path(__file__).resolve().parents[1]
+    invocation_cwd = Path.cwd().resolve()
+    try:
+        relative_cwd = str(invocation_cwd.relative_to(workspace_dir.resolve())) or "."
+    except ValueError:
+        relative_cwd = "<outside-workspace>"
+    invocation_umask = os.umask(0)
+    os.umask(invocation_umask)
+    stdin_tty = os.isatty(0)
+    stdout_tty = os.isatty(1)
+    try:
+        terminal_size = os.get_terminal_size(0)
+        terminal = {"columns": terminal_size.columns, "lines": terminal_size.lines}
+    except OSError:
+        terminal = None
+    request = {
+        "argv": sys.argv[1:] or ["help"],
+        "cwd": relative_cwd,
+        "umask": f"{invocation_umask:03o}",
+        "stdin_tty": stdin_tty,
+        "stdout_tty": stdout_tty,
+        "terminal": terminal,
+        "context_env": {key: value for key, value in os.environ.items() if key.startswith("HBCTX_")},
+    }
+    try:
+        endpoint = load_endpoint(workspace_dir)
+        response = exchange(endpoint, request, workspace_dir)
+    except (OSError, TimeoutError, RuntimeError) as exc:
+        print(json.dumps({"ok": False, "error": "business simulator unavailable: " + str(exc)}))
+        return 2
+    if isinstance(response, dict) and "_transport_interactive" in response:
+        specification = response.get("_transport_interactive")
+        timeout_sec = specification.get("read_timeout_sec") if isinstance(specification, dict) else None
+        if (
+            not isinstance(specification, dict)
+            or not isinstance(specification.get("token"), str)
+            or not isinstance(specification.get("steps"), list)
+            or (
+                timeout_sec is not None
+                and (
+                    isinstance(timeout_sec, bool)
+                    or not isinstance(timeout_sec, (int, float))
+                    or timeout_sec <= 0
+                    or timeout_sec > 300
+                )
+            )
+            or not stdin_tty
+            or not stdout_tty
+        ):
+            print(json.dumps({"ok": False, "error": "interactive transport requires a valid PTY"}))
+            return 2
+        collected = []
+        for step in specification["steps"]:
+            if not isinstance(step, dict) or not isinstance(step.get("prompt"), str):
+                print(json.dumps({"ok": False, "error": "invalid interactive step"}))
+                return 2
+            mode = step.get("mode")
+            sys.stdout.write(step["prompt"])
+            sys.stdout.flush()
+            if mode not in ("canonical", "raw", "eof"):
+                print(json.dumps({"ok": False, "error": "unsupported interactive mode"}))
+                return 2
+            try:
+                value = read_interactive_input(mode, timeout_sec)
+            except InteractiveInputTimeout:
+                print(json.dumps({
+                    "ok": False,
+                    "error": "INTERACTIVE_INPUT_TIMEOUT",
+                    "prompt": step["prompt"],
+                    "timeout_sec": timeout_sec,
+                }))
+                return 3
+            if mode in ("canonical", "eof"):
+                collected.append({"mode": mode, "value": value.rstrip("\r\n"), "eof": value == ""})
+            else:
+                collected.append({"mode": mode, "value": value.decode("utf-8", "replace"), "eof": value == b""})
+                sys.stdout.write("\r\n")
+                sys.stdout.flush()
+        follow_request = dict(request)
+        follow_request["argv"] = ["interactive-submit", specification["token"]]
+        follow_request["interactive_responses"] = collected
+        try:
+            response = exchange(endpoint, follow_request, workspace_dir)
+        except (OSError, TimeoutError, RuntimeError) as exc:
+            print(json.dumps({"ok": False, "error": "interactive simulator unavailable: " + str(exc)}))
+            return 2
+    if isinstance(response, dict) and "_transport_stderr" in response:
+        stderr_value = response.get("_transport_stderr")
+        if not isinstance(stderr_value, str):
+            print(json.dumps({"ok": False, "error": "invalid native stderr"}))
+            return 2
+        sys.stderr.write(stderr_value)
+        if stderr_value and not stderr_value.endswith("\n"):
+            sys.stderr.write("\n")
+        sys.stderr.flush()
+    raw_stdout = response.get("_transport_stdout") if isinstance(response, dict) else None
+    if raw_stdout is not None:
+        if not isinstance(raw_stdout, str):
+            print(json.dumps({"ok": False, "error": "invalid native stdout"}))
+            return 2
+        sys.stdout.write(raw_stdout)
+        sys.stdout.flush()
+    else:
+        public_response = (
+            {key: value for key, value in response.items() if key != "_transport_stderr"}
+            if isinstance(response, dict)
+            else response
+        )
+        print(json.dumps(public_response, ensure_ascii=False, indent=2, sort_keys=True), flush=True)
+    if isinstance(response, dict) and "_transport_signal" in response:
+        value = response.get("_transport_signal")
+        if not isinstance(value, int) or isinstance(value, bool) or not 1 <= value <= 64:
+            print(json.dumps({"ok": False, "error": "invalid native signal"}), flush=True)
+            return 2
+        os.kill(os.getpid(), value)
+        return 128 + value
+    if isinstance(response, dict) and "_transport_exit_code" in response:
+        value = response.get("_transport_exit_code")
+        if not isinstance(value, int) or isinstance(value, bool) or not 0 <= value <= 255:
+            print(json.dumps({"ok": False, "error": "invalid native exit code"}))
+            return 2
+        return value
+    return 1 if isinstance(response, dict) and response.get("ok") is False else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

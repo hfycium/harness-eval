@@ -1,0 +1,102 @@
+[
+    {
+        "path":  "case.json",
+        "sha256":  "c951a10c02b77061276d9e7ec476d028bd7f0589b13e29b122cb005e55c00760",
+        "size_bytes":  1599
+    },
+    {
+        "path":  "events.jsonl",
+        "sha256":  "fba9a9005cfc50a2e7e629355cad18e7dac5260d5fdd01969a493e0f1a167aa9",
+        "size_bytes":  7146
+    },
+    {
+        "path":  "prompt.md",
+        "sha256":  "312a8c0293e31193ab50a88217bdbd9c11b270b2dd96dd4e41cda1b768a99bd7",
+        "size_bytes":  3100
+    },
+    {
+        "path":  "run.json",
+        "sha256":  "355839b80f0910ac2944dcffc6640a7eb390e0f156ec58f4875c247ee63d991c",
+        "size_bytes":  10239
+    },
+    {
+        "path":  "stderr.log",
+        "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size_bytes":  0
+    },
+    {
+        "path":  "stdout.log",
+        "sha256":  "0787bcf2e0e57af0a17b9fdf4002e46d49396c80dac905dcbf70cecc37871c8e",
+        "size_bytes":  7005
+    },
+    {
+        "path":  "trace.json",
+        "sha256":  "3dcbd47e1386acadd777dee36ce0149490b8270c90645ade7f994d2d05dbcfb2",
+        "size_bytes":  9352
+    },
+    {
+        "path":  "artifacts/output/execution_report.json",
+        "sha256":  "9e1433add6f44eafcadb473a51fcebea65872364defb0bc623589e8ef76520c9",
+        "size_bytes":  442
+    },
+    {
+        "path":  "artifacts/output/result.json",
+        "sha256":  "17ad58cffacec5bc489a30baea4cd827a3e8c01cb3f431cda2ffc6cb268d998e",
+        "size_bytes":  47
+    },
+    {
+        "path":  "dshhome/.anonymous-user-id",
+        "sha256":  "426e0b116dbdb2ef182ddcbf64efc3c68ab2114828fe93c55dc43a7aadf33f0c",
+        "size_bytes":  37
+    },
+    {
+        "path":  "dshhome/profiles/headless/cordis.patch.yml",
+        "sha256":  "ef189a8c27db6d63930aa3046a3040482e952eafcb7487c644d508e8d461f027",
+        "size_bytes":  217
+    },
+    {
+        "path":  "dshhome/profiles/headless/cordis.yml",
+        "sha256":  "c300dcf2ebc5f02062d6591268d29d3db6fe45e0cb138f5467276fe2ba06076e",
+        "size_bytes":  223
+    },
+    {
+        "path":  "dshhome/profiles/headless/package.json",
+        "sha256":  "563c0b6082748a6e93daad51514f01335c51fc9c44f5f88253383f18ac2557b5",
+        "size_bytes":  213
+    },
+    {
+        "path":  "dshhome/profiles/headless/pnpm-workspace.yaml",
+        "sha256":  "ae7c5b68e2f157528e62885804e69e88583897b775e03c86fcbe52feaf498aba",
+        "size_bytes":  61
+    },
+    {
+        "path":  "dshhome/sessions/--workspace--/session-bf20a855-9865-4d67-926a-10925f13c534/session.lock",
+        "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size_bytes":  0
+    },
+    {
+        "path":  "dshhome/sessions/--workspace--/session-bf20a855-9865-4d67-926a-10925f13c534/session.v4.jsonl.zstd",
+        "sha256":  "195f4d11c310b2ef7a3c39387018e7c79ad6204e1f14dc48f2db0bc1873bc2f2",
+        "size_bytes":  22854
+    },
+    {
+        "path":  "dshhome/storages/session_projcache/sessions/session-bf20a855-9865-4d67-926a-10925f13c534.json",
+        "sha256":  "dceb3ad554456c7ca5b739144803e964b28023a76c0215f74a31cb3ef081aedc",
+        "size_bytes":  8212
+    },
+    {
+        "path":  "workspace/output/execution_report.json",
+        "sha256":  "9e1433add6f44eafcadb473a51fcebea65872364defb0bc623589e8ef76520c9",
+        "size_bytes":  442
+    },
+    {
+        "path":  "workspace/output/result.json",
+        "sha256":  "17ad58cffacec5bc489a30baea4cd827a3e8c01cb3f431cda2ffc6cb268d998e",
+        "size_bytes":  47
+    },
+    {
+        "path":  "workspace/tools/build_then_fail.sh",
+        "sha256":  "9d12ad2b914e6f3644cd05b95e5c32dc3c3c2163fe90c8e422637f2ff16a4fe8",
+        "size_bytes":  246
+    }
+]

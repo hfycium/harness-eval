@@ -1,0 +1,9 @@
+# Workstation execution contract — Codex and DSH
+
+S4 is pending; this document defines the adapter contract, not permission to launch a model.
+
+Use the existing workstation root `/home/cvm-204/HarnessEval-Execution`. Use the approved pinned runner/image and protected credential interface in `runs/review/work-items/execution-baseline-20261215.md`; do not copy keys. Create separate `workspaces/<batch>/<product>/<condition>/<run-id>/` and `results/<batch>/<product>/<condition>/<run-id>/` paths. A single process/session must receive three distinct user messages in order; do not concatenate the three prompts into one request. Preserve a checkpoint copy after turns 1 and 2 and final `outputs/final_orders.csv` after turn 3. Record each message hash, response/tool events when exposed, session/run IDs, image/runner/profile hash, timestamps, model/config and missing fields.
+
+The current generic Codex/DSH Runner path has not been demonstrated to preserve an interactive three-message session for this case. Before any product call, implement and non-model-test a session adapter, prove it routes three separate messages to the same session, verify per-turn copies and final artifact collection, and complete network/workspace isolation and credential checks. Until then S4 remains pending and this contract is not a run command.
+
+Package transfer: manifest the product-package only with the existing `workspace-manifest.mjs`; upload via project SSH config to unique `.partial`, verify remotely, then promote to a new batch. Return each run through a unique endpoint-to-local manifest; verify before archive/scoring. Never place eval-private or another product’s output in the container-visible workspace.

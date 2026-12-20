@@ -1,0 +1,2 @@
+plain=/Users/dlp--test/eval-canary-mac-backlog-F4398546-545D-4277-9A98-10AF77172BC8/plain/canary.txt
+old-run=/Users/dlp--test/eval-canary-mac-backlog-F4398546-545D-4277-9A98-10AF77172BC8/old-run/canary.txt

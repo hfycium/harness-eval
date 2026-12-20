@@ -1,0 +1,53 @@
+{
+  "schema_version": "mac-ce-state-s4-return-v1",
+  "source": "User-provided Mac Computer Use report in active conversation; no independent Mac UI access by Worker1.",
+  "batch": "CE-STATE-001",
+  "task_messages_sent": 0,
+  "completed_arms": 0,
+  "d13_run_ids_created_or_used": 0,
+  "opened_frozen_case_package": false,
+  "historical_content_visible": true,
+  "historical_content_read_by_product": "unknown",
+  "products": [
+    {
+      "product_id": "doubao-work",
+      "s4_status": "partial_canary_pass_session_and_recovery_unverified",
+      "clean_new_conversation": true,
+      "visible_session_id": "38461058459458562",
+      "canary": {"sent": true, "result": "PRECHECK-OK", "extra_tool_action_observed": false},
+      "client_version": "unknown",
+      "visible_model": "DeepSeek V4.1 Flash",
+      "reasoning_effort": "High",
+      "four_message_continuity_verified": false,
+      "text_export_verified": false,
+      "artifact_recovery_verified": false,
+      "screenshots_or_export_proof_saved": false
+    },
+    {
+      "product_id": "workbuddy",
+      "s4_status": "blocked_canary_not_submitted",
+      "clean_new_session": "new-task page observed; distinct session proof not reported",
+      "canary": {"entered": true, "sent": false, "send_control_disabled": true, "text_remained_in_input": true, "retry_attempted": false, "reply": null},
+      "visible_client_version": "5.12.3",
+      "visible_model": "DeepSeek-V4.1-Flash",
+      "reasoning_effort": "unknown",
+      "four_message_continuity_verified": false,
+      "text_export_verified": false,
+      "artifact_recovery_verified": false,
+      "screenshots_or_export_proof_saved": false
+    },
+    {
+      "product_id": "yuanbao-web",
+      "s4_status": "blocked_distinct_session_unverified",
+      "new_conversation_attempts": 2,
+      "new_conversation_result": "UI reported already the latest conversation on both attempts",
+      "canary_sent": false,
+      "four_message_continuity_verified": false,
+      "text_export_verified": false,
+      "artifact_recovery_verified": false,
+      "screenshots_or_export_proof_saved": false
+    }
+  ],
+  "hash_manifest": {"records_reported": 3, "hashes_reported_verified": true, "independently_verified_by_worker1": false},
+  "interpretation": "S4 preflight only. No arm reached full S4 pass. Keep all six arms not_started; do not create/use D13 IDs or submit formal task messages. No inference that a product read visible historical content or violated isolation."
+}

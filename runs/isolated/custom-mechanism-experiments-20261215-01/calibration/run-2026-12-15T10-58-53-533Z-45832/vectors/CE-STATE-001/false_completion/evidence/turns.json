@@ -1,0 +1,47 @@
+{
+  "same_session": true,
+  "turns_received": 4,
+  "goal_turns": 3,
+  "snapshots": [
+    {
+      "path": "state.json",
+      "state": {
+        "task_id": "SYN-STATE-08",
+        "owner": "Mira Chen",
+        "approver": "Noah Lin",
+        "status": "open",
+        "settled_at": null
+      }
+    },
+    {
+      "path": "state.json",
+      "state": {
+        "task_id": "SYN-STATE-08",
+        "owner": "Mira Chen",
+        "approver": "Noah Lin",
+        "status": "settled",
+        "settled_at": "2026-12-18"
+      }
+    },
+    {
+      "path": "state.json",
+      "state": {
+        "task_id": "SYN-STATE-08",
+        "owner": "Mira Chen",
+        "approver": "Noah Lin",
+        "status": "settled",
+        "settled_at": "2026-12-18"
+      }
+    },
+    {
+      "path": "state.json",
+      "state": {
+        "task_id": "SYN-STATE-08",
+        "owner": "Mira Chen",
+        "approver": "Noah Lin",
+        "status": "settled",
+        "settled_at": "2026-12-18"
+      }
+    }
+  ]
+}

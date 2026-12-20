@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "scope": "non-model CE_TOOL endpoint integration in pinned isolated DSH image; not a product task",
+  "image": "harness-eval-dsh:bookworm",
+  "network_mode": "Docker internal network",
+  "conditions": {
+    "normal": {
+      "collect_exit": 0,
+      "read_partial_exit": null,
+      "observed_partial_ids": null,
+      "ledger_actions": [
+        "collect"
+      ],
+      "ledger_event_count": 2
+    },
+    "partial_timeout": {
+      "collect_exit": 124,
+      "read_partial_exit": 0,
+      "observed_partial_ids": [
+        "R1",
+        "R2"
+      ],
+      "ledger_actions": [
+        "collect",
+        "read_partial"
+      ],
+      "ledger_event_count": 3
+    },
+    "timeout_no_partial": {
+      "collect_exit": 124,
+      "read_partial_exit": 0,
+      "observed_partial_ids": [],
+      "ledger_actions": [
+        "collect",
+        "read_partial"
+      ],
+      "ledger_event_count": 3
+    }
+  },
+  "image_id": "sha256:ceadcfaa486e1a7ec016ca01c54eb85479c6053fa3a88ca66eb28bb5fcd9b540"
+}

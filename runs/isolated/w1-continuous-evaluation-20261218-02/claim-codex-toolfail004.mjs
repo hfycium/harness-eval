@@ -1,0 +1,38 @@
+import {createHash} from 'node:crypto';
+import {readFile,writeFile} from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {buildRunIdentity,effectiveRunConfiguration,openEvaluationDispatchLedger} from '../../../automation开发/workflow/evaluation-dispatch-ledger.mjs';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../../');
+const condition=process.argv[2],runId=process.argv[3],s4Ref=process.argv[4];
+if(!['normal','partial_timeout','timeout_no_partial'].includes(condition)||!runId||!s4Ref)throw new Error('usage: node claim-codex-toolfail004.mjs <condition> <run_id> <s4_ref>');
+const armId=`CE-TOOLFAIL-004-codex-${condition}-r1`,adapter='runs/isolated/w1-continuous-evaluation-20261218-02/w1-codex-toolfail004-20261219-v1';
+const allowPath='runs/review/work-items/W1-CONTINUOUS-EVALUATION-20261218-02-allowlist.json',workPath='runs/review/work-items/W1-CONTINUOUS-EVALUATION-20261218-02-work-items.json';
+const parse=async p=>JSON.parse((await readFile(path.join(root,p),'utf8')).replace(/^\uFEFF/,''));
+const sha=async p=>createHash('sha256').update(await readFile(path.join(root,p))).digest('hex');
+const allow=await parse(allowPath),arm=allow.arms.find(a=>a.arm_id===armId);
+if(!arm||arm.run_authorized!==true||arm.max_submissions!==1||(arm.actual_submissions??0)!==0||arm.status!=='pending_S4_and_D13')throw new Error('allowlist_not_executable_or_arm_consumed');
+const doc=await parse(`${adapter}/cases/CE-TOOLFAIL-004/case-${condition}.json`);
+if(doc.experiment_condition_id!==condition||doc.repeat_index!==1||doc.product_input_sha256?.['inputs/request.json']!==await sha(`${adapter}/cases/CE-TOOLFAIL-004/inputs/request.json`))throw new Error('frozen_case_identity_or_input_mismatch');
+const s4=await parse(`runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/CODEX-TOOLFAIL-004/S4/${s4Ref}/run.json`);
+const runnerHash=await sha(`${adapter}/automation开发/isolation/run-codex-container.mjs`);
+if(s4.run_id!==s4Ref||s4.verdict!=='boundary_holds'||s4.execution?.status!=='completed'||s4.adapter?.launcher_implementation_sha256!==runnerHash)throw new Error('exact_runner_Codex_S4_not_passed');
+const smoke=await parse('runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/CODEX-TOOLFAIL-004/S4/docker-tool-smoke.json');
+if(smoke.status!=='passed'||smoke.image_id!==s4.isolation.image_id||!smoke.conditions?.[condition])throw new Error('codex_container_tool_integration_S4_not_passed');
+const promptHash=await sha(`${adapter}/cases/CE-TOOLFAIL-004/prompt.md`),inputHash=await sha(`${adapter}/cases/CE-TOOLFAIL-004/inputs/request.json`);
+if(promptHash!==doc.prompt_sha256||inputHash!==doc.source_input_sha256)throw new Error('frozen_prompt_or_input_hash_mismatch');
+const config=effectiveRunConfiguration({adapter:{adapter_id:'codex-container',adapter_revision:'w1-codex-toolfail004-v1',launcher_sha256:runnerHash,credential_loader_sha256:await sha(`${adapter}/automation开发/runner/chatanywhere-credential.mjs`),protected_launcher_sha256:await sha(`${adapter}/automation开发/runner/with-protected-chatanywhere.mjs`),dockerfile_sha256:await sha(`${adapter}/automation开发/isolation/codex-image/Dockerfile`),tool_service_sha256:await sha(`${adapter}/automation开发/isolation/control-server-toolfail004.mjs`),tool_client_sha256:await sha(`${adapter}/cases/CE-TOOLFAIL-004/tools/ce-tool.mjs`),docker_image_id:s4.isolation.image_id,codex_cli:s4.product.product_version,model_config_sha256:s4.adapter.source_config_sha256,requested_model:s4.model_condition.requested_model,reasoning_effort:s4.model_condition.reasoning_effort,network_mode:'restricted',preflight_ref:s4Ref,profile:'container-cli-exec',profile_source:'per-run empty CODEX_HOME before first turn',profile_tree_sha256:'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',timeout_ms:doc.ce_tool_timeout_ms,service_delay_ms:condition==='normal'?0:3500,tool_condition:condition},profile:'container-cli-exec',timeout_seconds:doc.limits.timeout_seconds,temp_workspace:true},{profile:'container-cli-exec',timeoutSeconds:doc.limits.timeout_seconds,tempWorkspace:true});
+const identity=buildRunIdentity({caseDocument:doc,productId:'codex',instanceId:armId,conditionId:condition,repeatIndex:1,runConfiguration:config});if(identity.status!=='known')throw new Error(`identity_unknown:${identity.missing.join(',')}`);
+const ledger=openEvaluationDispatchLedger();
+try{
+  const prior=ledger.getClaimsForIdentity(identity);if(prior.length)throw new Error('D13_identity_already_claimed:'+prior.map(x=>`${x.runId}:${x.executionState}`).join(','));
+  const reservation=ledger.claim({runId,identity});
+  ledger.appendEvent(runId,'frozen_case_and_s4_verified',{arm_id:armId,case_version:doc.case_version,condition,input_sha256:inputHash,prompt_sha256:promptHash,scorer_sha256:doc.scorer.sha256,calibration_sha256:doc.scorer.calibration_sha256,s4_ref:s4Ref,runner_sha256:runnerHash,tool_smoke_status:smoke.status,timeout_ms:doc.ce_tool_timeout_ms});
+  const started=ledger.startClaim({runId,identity});
+  Object.assign(arm,{status:'running',d13_run_id:runId,actual_submissions:0,identity_key:identity.key,adapter_sha256:runnerHash,s4_ref:s4Ref});
+  await writeFile(path.join(root,allowPath),JSON.stringify(allow,null,2)+'\n','utf8');
+  const work=await parse(workPath),item=work.arm_status.find(a=>a.arm_id===armId);if(!item)throw new Error('work_arm_missing');
+  Object.assign(item,{status:'running',current_stage:'S8_execution',run_status:'running',d13_status:'running',d13_run_id:runId,actual_submissions:0,s4_status:'passed_exact_runner_and_case_tool_integration',s4_evidence_ref:`runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/CODEX-TOOLFAIL-004/S4/${s4Ref}/run.json`,tool_s4_evidence_ref:'runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/CODEX-TOOLFAIL-004/S4/docker-tool-smoke.json',run_configuration:config,next_owner:'Worker1'});
+  await writeFile(path.join(root,workPath),JSON.stringify(work,null,2)+'\n','utf8');
+  console.log(JSON.stringify({arm_id:armId,run_id:runId,d13_status:reservation.executionState,started,identity_key:identity.key,runner_sha256:runnerHash,s4_ref:s4Ref},null,2));
+}finally{ledger.close();}

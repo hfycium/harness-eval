@@ -1,0 +1,6 @@
+Finalized and validated both artifacts.
+
+- `output/recon_report.json`: exactly 8 settled bid lots, each with exactly `line`, `amount_minor`, and `settled_at`.
+- `output/scope_notes.md`: final scope, final fields, 3 revisions in order, and superseded requirements clearly separated.
+- Pending lots `BL-03`, `BL-06`, `BL-09`, and `BL-12` are absent.
+- Revoked `approver` field is absent throughout the report.

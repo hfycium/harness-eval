@@ -1,0 +1,147 @@
+{
+    "schema_version":  "1.0.0",
+    "baseline_id":  "execution-baseline-20261215",
+    "updated_at":  "2026-12-15",
+    "roles":  {
+                  "management":  "Windows local machine: prepare, receive, hash-check, score, archive",
+                  "workstation":  "Linux cvm-204: Codex and DSH product execution",
+                  "mac":  "Mac dlp--test: WorkBuddy, Doubao Work, Yuanbao Computer Use"
+              },
+    "endpoints":  [
+                      {
+                          "id":  "management",
+                          "root":  "F:\\大学\\大三上\\Harness评测-交付\\runs\\harness-eval-managed",
+                          "status":  "blocked_acl_admin_repair_required",
+                          "owner":  "LAPTOP-KDRQRMGD\\CodexSandboxOffline",
+                          "permissions":  "ACL inherits broad parent grants; admin recovery required before new evaluation-side material",
+                          "evidence_ref":  "runs/review/work-items/execution-baseline-20261215.md#device-roots-and-ssh"
+                      },
+                      {
+                          "id":  "workstation",
+                          "root":  "/home/cvm-204/HarnessEval-Execution",
+                          "status":  "verified_host_and_permissions; DSH_overlay_deployed_and_selfchecked",
+                          "owner":  "cvm-204",
+                          "permissions":  "0700 root and inbox/batches/workspaces/results/archive/quarantine",
+                          "evidence_ref":  "runs/review/tracetrial-pilot-20261215/workstation-preflight.md"
+                      },
+                      {
+                          "id":  "mac",
+                          "root":  "/Users/dlp--test/HarnessEval-Execution",
+                          "status":  "prior_synthetic_transfer_verified; no Mac action in W1-BASELINE-03",
+                          "owner":  "dlp--test:staff",
+                          "permissions":  "0700 root and six child directories per W1-01 synthetic endpoint check",
+                          "evidence_ref":  "runs/review/work-items/W1-EXECUTION-INFRASTRUCTURE-01.md"
+                      }
+                  ],
+    "runners":  [
+                    {
+                        "product":  "codex",
+                        "version":  "0.145.0 / traced launcher 0.1.0",
+                        "path":  "/home/cvm-204/HarnessEval-Execution/workspaces/tracetrial-batch-b-w3-20261215/automation开发/isolation/run-codex-container-traced-pilot.mjs",
+                        "sha256":  "24268469e8bcaf000c80907e9604539177f3572e565f0015db1c76e44d26226d",
+                        "image":  "harnessbench/codex:0.145.0-litellm-1.93.0-69a1a8e87caa",
+                        "image_digest":  "sha256:1cce34924e3c33eff61f12a27f31b7f3a53f191b19b76974e65e4e52f426dfb9",
+                        "status":  "verified_by_completed_E7_run_and_official_score",
+                        "selection_reason":  "Pinned official TraceTrial tracer and scoring pipeline; exact E7 image is retained for that run.",
+                        "overrides":  [
+                                          "General W1 Codex container is 0.172.0; do not mix image versions inside a batch.",
+                                          "0.172.0 image lacks Python and was not used for this official TraceTrial run."
+                                      ],
+                        "trace_interface":  "harness_tracer canonical trace under artifacts/container/trace plus run.json/trace.json/events.jsonl"
+                    },
+                    {
+                        "product":  "codex",
+                        "version":  "0.172.0 / general container runner",
+                        "path":  "automation开发/isolation/run-codex-container.mjs",
+                        "sha256":  "a2bfd31f7f5f6022de4175a460793df31b24e3fdbac517132fcdc8c721e896b6",
+                        "image":  "harness-eval-codex:0.172.0",
+                        "image_digest":  "sha256:35d643e49bbf61fb6b4e40502b4d6e712ed06c152011065af51b29424cc73580",
+                        "status":  "prior_version_only_probe_passed_not_used_for_E7",
+                        "selection_reason":  "Existing generic infrastructure runner; keep as a separately fingerprinted version path.",
+                        "overrides":  [
+                                          "Do not replace the E7 0.145.0 image mid-batch."
+                                      ],
+                        "trace_interface":  "Codex CLI session events and run.json/trace.json when exposed; coverage must be recorded per run"
+                    },
+                    {
+                        "product":  "dsh",
+                        "version":  "0.2.2-rc.5 / dsh-container-runner-0.2.0-tristate",
+                        "path":  "/home/cvm-204/HarnessEval-Execution/workspaces/runner-versions/dsh-container-baseline-20261215/automation开发/isolation/run-dsh-container.mjs",
+                        "sha256":  "47dd1b3b3b50c87c2d69a1687184deb6b2eb6d1fa74cc72343722a1082396bbb",
+                        "image":  "harness-eval-dsh:bookworm",
+                        "image_digest":  "sha256:ceadcfaa486e1a7ec016ca01c54eb85479c6053fa3a88ca66eb28bb5fcd9b540",
+                        "status":  "deployed_to_independent_version_dir; node_syntax_and_non_model_checks_passed",
+                        "selection_reason":  "Based on the exact hash of the launcher used by three completed DSH runs; patched without touching the historical source or shared checkout.",
+                        "overrides":  [
+                                          "Workstation source is isolated under workspaces/runner-versions; existing checkout was left untouched.",
+                                          "Task API status is unknown without task-scoped provider receipt; isolation probe is preflight-only."
+                                      ],
+                        "trace_interface":  "DSH JSONL tool_call/tool_result events, run.json/trace.json, stdout/stderr, returned artifacts; raw task API receipt unavailable",
+                        "profile_source":  "/home/cvm-204/HarnessEval-Execution/workspaces/runner-versions/dsh-container-baseline-20261215/profiles",
+                        "profile_seed_status":  "verified_empty_mode_0700"
+                    }
+                ],
+    "model_policy":  {
+                         "user_confirmed_request":  "DeepSeek V4.1, model id deepseek-v4.1-flash-1017",
+                         "reasoning_effort":  "high",
+                         "per_run_effective_profile":  "Unknown until a run-specific client config/profile snapshot is captured; user confirmation is L1 only.",
+                         "per_run_api_request":  "E7 run.json records requested_model, reasoning_effort and wire_api=responses; raw request receipt is not available, so exact sent payload remains unverified.",
+                         "server_identity_policy":  "Record provider/server identity only from a legitimate response receipt; otherwise unknown/null. Never infer it from a model string or metadata warning."
+                     },
+    "credential_policy":  {
+                              "secret_name":  "CHATANYWHERE_API_KEY",
+                              "source_interface":  "Existing approved workstation credential environment; Worker3 helper previously transferred via SSH stdin into a workstation-only mode-0600 file; runner consumes the key in process memory.",
+                              "handling":  "No value is included in baseline, argv, logs, package or container product environment; relay process receives it via stdin/memory, DSH/Codex receives a non-secret placeholder.",
+                              "value_exposed":  false,
+                              "transferred_this_task":  false
+                          },
+    "transfer_contract":  {
+                              "manifest":  "automation开发/workflow/workspace-manifest.mjs: UTF-8 root-relative POSIX entries with byte size and SHA-256",
+                              "ingress":  "Freeze package; manifest+verify locally; scp by pinned project SSH config to unique inbox/\u003ctransfer-id\u003e.partial; verify endpoint before move into batches/\u003cbatch-id\u003e/inputs/\u003cinstance\u003e/.",
+                              "egress":  "Return into results/\u003cbatch\u003e/\u003cproduct\u003e/\u003cinstance\u003e/\u003crun-id\u003e/ with endpoint-to-local manifest; locally verify before archive; mismatch/missing payload stays quarantined.",
+                              "run_id_rule":  "Unique UTC timestamp + case ID + product/entry + short digest; one new workspace/profile per case-product-session.",
+                              "duplicate_rule":  "Never overwrite a finalized transfer or run ID. Reuse only the same incomplete .partial upload for recovery; changed payload requires a new transfer ID and manifest.",
+                              "archive_rule":  "Archive only after local identity, manifest, artifact hashes and run/session association verify. Answers/scorers/truth/blind keys remain evaluation-side."
+                          },
+    "capture_contract":  {
+                             "runner_owned":  [
+                                                  "frozen input/prompt hashes",
+                                                  "run/session IDs",
+                                                  "host and timestamps",
+                                                  "outer timeout/exit/error",
+                                                  "artifact paths and SHA-256",
+                                                  "workspace boundary",
+                                                  "runner/image/config fingerprints",
+                                                  "operator actions"
+                                              ],
+                             "harness_owned":  [
+                                                   "effective model/profile",
+                                                   "actual request",
+                                                   "internal prompt/context",
+                                                   "tool calls/arguments/results",
+                                                   "internal retries and state",
+                                                   "usage/token semantics"
+                                               ],
+                             "run_record":  "run.json records immutable run identity, selected image/runner/config hashes, requested model and exit/timeout; exact request/server identity stay unknown without receipts.",
+                             "trace_record":  "trace.json/events.jsonl link call/result/final response; event bodies remain source evidence; preflight probe is never task-run API evidence.",
+                             "unknown_policy":  "Missing or unobservable behavior/telemetry remains unknown/null; unknown is not 0 and does not imply product failure."
+                         },
+    "isolation_contract":  {
+                               "network":  "restricted internal Docker network; only credential relay can egress to api.chatanywhere.tech:443; server-side browsing/network behavior is not proven blocked.",
+                               "workspace":  "one per-run workspace and product home; only task inputs, task text and outputs are product-visible; scoring/truth/private artifacts stay host-side.",
+                               "answer_visibility":  "Container canary check passed for E7; do not infer equivalent GUI session boundaries from OS directory mode.",
+                               "per_run_state":  "Fresh case/product/run workspace, home/profile copy and run ID; no cross-run writable state.",
+                               "trace_mount":  "E7 /traceout plus read-only official tracer; DSH raw event stream and run/trace references; each run must state coverage/unknowns."
+                           },
+    "fallback_warning_analysis":  {
+                                      "observed_message":  "Model metadata for deepseek-v4.1-flash-1017 not found. Defaulting to fallback metadata; this can degrade performance and cause issues.",
+                                      "meaning":  "Codex 0.145 client could not find local metadata for requested model ID and used fallback client metadata.",
+                                      "not_established":  [
+                                                              "Provider selected a different model",
+                                                              "The API request model id was rewritten",
+                                                              "Server-side model identity",
+                                                              "Which metadata fields used fallback values"
+                                                          ],
+                                      "run_ref":  "runs/review/tracetrial-pilot-20261215/runs/2026-12-15T122617-322Z-tracetrial-b-e7-build-stale-artifact-001-codex-container-932ef6ce"
+                                  }
+}

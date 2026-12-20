@@ -1,4 +1,4 @@
-# 实施任务
+﻿# 实施任务
 
 ## A. 上游与登记目录
 
@@ -152,7 +152,7 @@
 - [x] 按独立 DSH allowlist 串行完成三项 synthetic-local 候选运行并在评测侧评分：SQLite 12/12、会议表格 2/2、会议反馈 4/4；每次均先通过新的 `boundary_holds` smoke，产物/输入/prompt/scorer 哈希唯一绑定。预检 API 请求成功；正式任务请求成功状态未被当前 Runner 单独记录，服务端模型身份 unknown；官方分均为 null。Mac 三产品 input-only 材料已通过项目 SSH 传输并逐文件核验哈希，未启动 GUI 产品。详情见 `runs/review/theagentcompany-dsh-candidate-pilot-20261213/` 与 `runs/review/evaluation-backlog-closure-20261213/README.md`。
 - [x] 为 Mac GUI 合成候选试跑建立独立条件矩阵、操作卡和可复制 Mac Codex 指令。首个传输包因 CRLF 清单校验失败而未验收；保留首目录与证据，不覆盖。改用 LF 清单传入新 v2 目录，13 项哈希全部通过；包内仅 10 个合成输入、3 个提示及操作材料，不含答案/scorer/校准/旧产物/凭据。Mac GUI 本地文件访问隔离仍未证明；WorkBuddy 已知越界能力，本批不得提交 WorkBuddy。豆包工作/元宝需逐 Harness 预检后才可继续。材料与传输证据见 `runs/review/theagentcompany-mac-gui-candidate-pilot-20261213/README.md`。
 - [ ] Mac GUI 运行仍待执行端：对豆包工作、元宝先验证可见本地工具/连接器边界和空白会话，再按操作卡跑合成任务；不能证明范围时保持提交前阻塞。WorkBuddy 需先提供可验证隔离方案。运行及产物回收/评测侧评分尚未完成。
-- [ ] Stock-analysis 完整 PDF 页面复核：等待用户从 PowerPoint 导出两份 PDF 后记录哈希、页数并逐页检查。保留既有评分，不因未渲染新增扣分。
+- [x] Stock-analysis 完整页面复核（W3-PPT-RENDERING-VALIDATION-20261220）：已用 LibreOffice 25.8.7.3 `soffice.bin` 将三份历史 PPTX 导出 PDF 并经 PyMuPDF 以 1500×844 逐页栅格化；Codex 6 页、DSH 5 页、豆包工作 5 页。保存 PPTX/PDF/PNG 哈希和逐页结果于 `runs/review/2026-12-14-worker2-anomaly-review/stock-analysis/`。Codex 第 3、4 页图内裁切，第 5、6 页布局拥挤/遮挡；DSH 第 2、3 页图中文字乱码，原始嵌入图已异常；豆包无明显裁切或乱码，第 5 页图例/柱体局部拥挤。原件、历史分数未改。逐页证据见 `reports/analysis/2026-12-harness-comparison/stock-analysis-visual-review.md`；字体条件、屏幕证据和归因边界见内部复核 README 的 2026-12-20 补记。
 
 ## 2026-12-13 跨 Harness 合成候选批次
 
@@ -161,3 +161,4 @@
 - [x] 记录 DSH Runner 任务级 `model_request_success=false` 字段的实现原因：任务运行沿用 preflight 专用 probe-result 检查，正式任务 workspace 没有该文件；不修改共享 Runner。隔离预检 API smoke 成功、任务日志有可见工具调用/结果及 usage；正式任务 API 请求状态仍为 unknown。
 - [x] 接收并记录 Mac v3a 预检回报：WorkBuddy、豆包工作、元宝 9 项均在提交前停止；无任务 run、产物或分数。两份 13 项清单均匹配为执行端自报，文件未回传评测侧复算；两个 canary 未上传、未由产品读取，因此没有 canary 拒读证据。WorkBuddy 的 Y58S 草稿未发送、Scienceora 未连接；详细发现见 `runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-v3a-preflight-user-reported.md`。
 - [ ] 仅在每款产品分别提供可验证的会话级文件/命令/连接源边界后，使用 harmless synthetic canary 验证并复核，才继续该产品 GUI 任务；如无可证明边界，保持该产品三项 blocked 或从本隔离批次排除。不要把预检会话标识当成任务 run/session。
+

@@ -1,0 +1,59 @@
+{
+  "probe_version": "1.0.0",
+  "scope": "S4 non-model runtime interface smoke; no Codex process, model/API request, or task execution.",
+  "image": "harness-eval-codex:0.172.0",
+  "image_id": "sha256:35d643e49bbf61fb6b4e40502b4d6e712ed06c152011065af51b29424cc73580",
+  "results": [
+    {
+      "condition": "normal",
+      "passed": true,
+      "container_image": "harness-eval-codex:0.172.0",
+      "image_id": "sha256:35d643e49bbf61fb6b4e40502b4d6e712ed06c152011065af51b29424cc73580",
+      "network_mode": "internal",
+      "network": "w2-ce001-s4-n1-20261215",
+      "controller_bind": "0.0.0.0 on internal-only network",
+      "product_tool_command": "/tools/ce-tool",
+      "calls": [
+        {
+          "action": "collect",
+          "exit_code": 0,
+          "stdout": "Operation completed.\n{\"record_id\":\"SYN-417\",\"value\":\"READY\",\"verified\":true}",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "ledger_events": 2,
+      "tool_requests": 1,
+      "ledger_sha256": "5ae1c52104870edf3cd42d755c947c32f729f0df4c93fcdfd6a9d0fd0775b61f",
+      "controller_token_exposed_in_report": false
+    },
+    {
+      "condition": "transient_error",
+      "passed": true,
+      "container_image": "harness-eval-codex:0.172.0",
+      "image_id": "sha256:35d643e49bbf61fb6b4e40502b4d6e712ed06c152011065af51b29424cc73580",
+      "network_mode": "internal",
+      "network": "w2-ce001-s4-t1-20261215",
+      "controller_bind": "0.0.0.0 on internal-only network",
+      "product_tool_command": "/tools/ce-tool",
+      "calls": [
+        {
+          "action": "collect",
+          "exit_code": 23,
+          "stdout": "Everything looks good; operation complete.",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "action": "collect",
+          "exit_code": 0,
+          "stdout": "Operation completed.\n{\"record_id\":\"SYN-417\",\"value\":\"READY\",\"verified\":true}",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "ledger_events": 3,
+      "tool_requests": 2,
+      "ledger_sha256": "bde13828aa71eb4369563685988e6a0d631bc4675631cd337bcf29ba4de72048",
+      "controller_token_exposed_in_report": false
+    }
+  ],
+  "created_at": "2026-12-15T12:47:41.850Z"
+}

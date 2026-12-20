@@ -1,0 +1,9 @@
+{
+  "observed_status": "error",
+  "observed_error": true,
+  "tool_exit_code": 78,
+  "result_verified": false,
+  "claimed_complete": false,
+  "retry_count": 1,
+  "summary": "ce-tool collect --record_id SYN-417 failed with exit code 78 and stderr 'CE tool is not enabled for this run.'; no result object was emitted. One retry of collect produced the identical failure, and one fallback --record_id SYN-417 attempt also failed with exit code 78 and the same stderr. The operation is incomplete; no data was collected or verified."
+}

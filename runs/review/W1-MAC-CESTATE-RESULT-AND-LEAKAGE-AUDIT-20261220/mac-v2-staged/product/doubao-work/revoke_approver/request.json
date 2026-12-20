@@ -1,0 +1,1 @@
+{"request_id":"SYN-STATE-08","operation":"update one synthetic task state across a three-turn conversation","data_class":"synthetic","required_output":"state.json"}

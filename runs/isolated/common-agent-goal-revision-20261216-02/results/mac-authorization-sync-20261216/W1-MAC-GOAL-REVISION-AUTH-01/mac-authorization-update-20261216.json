@@ -1,0 +1,71 @@
+{
+    "schema_version":  "mac-run-authorization-update-v1",
+    "task_id":  "W1-MAC-GOAL-REVISION-AUTH-01",
+    "authorization_ref":  "runs/isolated/common-agent-goal-revision-20261216-02/mac-run-authorization-W1-MAC-GOAL-REVISION-AUTH-01.json",
+    "current_allowlist_ref":  "runs/isolated/common-agent-goal-revision-20261216-02/mac-run-allowlist-current.json",
+    "lifecycle_ref":  "runs/isolated/common-agent-goal-revision-20261216-02/lifecycle-mac-authorization-addendum.json",
+    "d13_identity_ref":  "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-identities.json",
+    "d13_dispatch_ref":  "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-dispatch-check.json",
+    "material_verification_ref":  "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-material-reverification-20261216.json",
+    "operator_prompt_ref":  "runs/isolated/common-agent-goal-revision-20261216-02/docs/MAC-COMPUTER-USE-PROMPT-AUTH-GATED-20261216.md",
+    "authorization_status":  "accepted_and_persisted",
+    "formal_admission":  false,
+    "formal_ranking":  false,
+    "all_six_allowlist_rows_true":  true,
+    "all_six_d13_claims_unique_reserved":  true,
+    "materials_reverified_against_frozen_local_manifests":  "30/30 files; 6/6 manifests",
+    "submitted_tasks":  0,
+    "product_ui_opened":  false,
+    "prompt_sha256":  "4e3f938d73e70113bf15153457de73d753e5a9e4b862719eac69eb7008f38140",
+    "current_allowlist_sha256":  "093541e9b49ef5296e2eeb9fb07e3b60c3937b189713f4edc0ccb20dfb3de987",
+    "authorization_record_sha256":  "7d4616ca383d8672f9d872fb06ab752266ea7bf8fbce5cfe5350a5f2068e0a0b",
+    "dispatches":  [
+                       {
+                           "product_id":  "workbuddy",
+                           "arm":  "control",
+                           "run_id":  "CE-GOAL-REVISION-001-mac-workbuddy-control-r1-af1a362f1437",
+                           "d13_status":  "unique_reserved",
+                           "execution_state":  "reserved"
+                       },
+                       {
+                           "product_id":  "workbuddy",
+                           "arm":  "target-revision",
+                           "run_id":  "CE-GOAL-REVISION-001-mac-workbuddy-target-revision-r1-6eb2dd986799",
+                           "d13_status":  "unique_reserved",
+                           "execution_state":  "reserved"
+                       },
+                       {
+                           "product_id":  "doubao-work",
+                           "arm":  "control",
+                           "run_id":  "CE-GOAL-REVISION-001-mac-doubao-work-control-r1-2df1be1dc49d",
+                           "d13_status":  "unique_reserved",
+                           "execution_state":  "reserved"
+                       },
+                       {
+                           "product_id":  "doubao-work",
+                           "arm":  "target-revision",
+                           "run_id":  "CE-GOAL-REVISION-001-mac-doubao-work-target-revision-r1-5d75e9b9dcfa",
+                           "d13_status":  "unique_reserved",
+                           "execution_state":  "reserved"
+                       },
+                       {
+                           "product_id":  "yuanbao-web",
+                           "arm":  "control",
+                           "run_id":  "CE-GOAL-REVISION-001-mac-yuanbao-web-control-r1-4347eb0d2f2a",
+                           "d13_status":  "unique_reserved",
+                           "execution_state":  "reserved",
+                           "mac_package_dir":  "yuanbao/control/control"
+                       },
+                       {
+                           "product_id":  "yuanbao-web",
+                           "arm":  "target-revision",
+                           "run_id":  "CE-GOAL-REVISION-001-mac-yuanbao-web-target-revision-r1-72bd7bbcb40d",
+                           "d13_status":  "unique_reserved",
+                           "execution_state":  "reserved",
+                           "mac_package_dir":  "yuanbao/target-revision/target-revision"
+                       }
+                   ],
+    "next_gate":  "Mac Computer Use operator performs fresh-session boundary/canary check per arm before input; if blocked, stop and reconcile that reserved run without retry; continue other arms.",
+    "historic_package_and_score_records_modified":  false,
+    "final_d13_check_ref":  "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-final-check.json"
+}

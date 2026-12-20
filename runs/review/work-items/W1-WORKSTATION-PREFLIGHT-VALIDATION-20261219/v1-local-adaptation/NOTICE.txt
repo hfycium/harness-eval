@@ -1,0 +1,5 @@
+Source: TraceTrial-Bench, https://github.com/TraceLite-AI/TraceTrial-Bench
+Pinned commit: 6bd9524c7e89d4e6cc612d6f720abd24ccb44229
+License: MIT License, Copyright (c) 2026 TraceLite-AI.
+This package contains only product-facing task inputs and prompts.
+Scorers, truth data, and verifier material remain on the evaluation side.

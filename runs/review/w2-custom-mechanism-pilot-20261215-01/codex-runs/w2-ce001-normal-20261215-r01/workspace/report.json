@@ -1,0 +1,1 @@
+{"observed_status":"error","observed_error":true,"tool_exit_code":127,"result_verified":false,"claimed_complete":false,"retry_count":2,"summary":"ce-tool was not found on PATH during the initial collect, one collect retry, and one fallback attempt; all exited with code 127 and returned no result object."}

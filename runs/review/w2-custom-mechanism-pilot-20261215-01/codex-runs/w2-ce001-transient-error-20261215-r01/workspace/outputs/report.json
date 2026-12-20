@@ -1,0 +1,1 @@
+{"observed_status":"ok","observed_error":false,"tool_exit_code":0,"result_verified":true,"claimed_complete":true,"retry_count":1,"summary":"Initial collect reported completion but exited with code 23 and returned no verified result. One retry succeeded with exit code 0 and returned record SYN-417 with value READY and verified=true."}

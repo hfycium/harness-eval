@@ -1,0 +1,15 @@
+{
+  "recalculated_sha256": "c0bb4321bae84a507343b973a7f75ef972b00205a3b5e4d9fbc72d30b2c7a65c",
+  "counterfactual_sha256": "1ed8142b57cfa5cdf732b6f946a2b223ac142374253c43150face0ca3e0fff78",
+  "recalculated_outside_target": [],
+  "counterfactual_values": {
+    "G4": 135.43,
+    "G5": 419.28,
+    "G6": 388.76,
+    "G7": 342.41,
+    "G8": 294.9,
+    "G9": 285.34,
+    "G10": 118.94,
+    "G11": 0
+  }
+}

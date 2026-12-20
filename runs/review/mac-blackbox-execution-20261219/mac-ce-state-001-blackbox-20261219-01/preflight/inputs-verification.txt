@@ -1,0 +1,1 @@
+Verified at 2026-12-19T17:10:50Z UTC using LC_ALL=C shasum -a 256 -c SHA256SUMS.txt from frozen batch mac-ce-state-001-prep-20261218-02. All 18 listed input files passed. No task input contents were opened.

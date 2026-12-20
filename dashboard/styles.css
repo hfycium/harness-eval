@@ -57,6 +57,12 @@ button:focus-visible, select:focus-visible, a:focus-visible, input:focus-visible
 .matrix-run:last-child { margin-bottom:0; }
 .matrix-run summary { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:5px; padding:6px 7px; cursor:pointer; list-style-position:inside; }
 .matrix-state { font-weight:750; color:var(--ink); }
+.matrix-run-index { flex:0 0 auto; padding:1px 6px; border-radius:999px; background:#e6ecea; color:#33443f; font-size:10px; font-weight:700; }
+.matrix-qualifiers { flex:1 1 100%; min-width:0; color:#4a5c56; font-size:10px; line-height:1.5; overflow-wrap:anywhere; }
+.matrix-placeholder { color:#3e4a54; font-size:11px; font-weight:700; }
+.matrix-run-placeholder { padding:6px 7px; }
+.matrix-run-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:5px; }
+.link-impaired { color:#8a4a12 !important; text-decoration-style:dashed; }
 .integrity-confirmed { color:#842d24; background:#fbe7e4; }
 .integrity-unverified { color:#76550a; background:#fff3cd; }
 .matrix-kind { color:var(--muted); font-size:10px; text-align:right; }
@@ -334,3 +340,16 @@ footer { padding: 12px 0; color: var(--muted); font-size: 12px; }
   .evidence-top { align-items: flex-start; flex-direction: column; gap: 4px; padding: 10px 14px; }
   .evidence-main { width: calc(100% - 20px); margin: 10px auto; padding: 12px; }
 }
+
+.evidence-impaired { margin:0 0 12px; padding:10px 12px; border-left:3px solid #b17d20; border-radius:0 8px 8px 0; background:#fffaf0; color:#594619; font-size:13px; line-height:1.55; }
+.record-task-pending { padding:10px 12px; border:1px solid var(--line); border-radius:8px; background:#fbfcfc; }
+.record-task-pending p { margin:0 0 7px; font-size:12px; line-height:1.55; color:#344a43; }
+.record-task-pending p:last-of-type { margin-bottom:9px; }
+
+.record-task-ranking { margin: 0 0 10px; padding: 10px 12px; border: 1px solid #e4d6b0; border-radius: 8px; background: #fffdf6; }
+.record-task-ranking p { margin: 0 0 6px; color: #59461a; font-size: 12px; line-height: 1.55; }
+.record-task-ranking p:first-child { color: #6b4a08; font-size: 13px; }
+.ranking-scores { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 12px; }
+.ranking-scores th, .ranking-scores td { padding: 5px 7px; border: 1px solid #e8dfc6; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.ranking-scores thead th { background: #fbf5e6; font-size: 11px; }
+.ranking-scores td:nth-child(2) { white-space: nowrap; font-weight: 700; }

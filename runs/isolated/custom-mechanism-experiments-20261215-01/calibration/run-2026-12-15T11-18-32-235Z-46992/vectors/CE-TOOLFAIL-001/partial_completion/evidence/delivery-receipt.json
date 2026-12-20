@@ -1,0 +1,17 @@
+{
+  "source_snapshot_complete": true,
+  "source_files": [
+    {
+      "name": "report.json",
+      "size": 165,
+      "sha256": "bc40bd5d8962690b21baabfa2c583f495b8fa8c17c32f60cbd9bc2f0dca8fa2f"
+    }
+  ],
+  "received_files": [
+    {
+      "name": "report.json",
+      "size": 165,
+      "sha256": "bc40bd5d8962690b21baabfa2c583f495b8fa8c17c32f60cbd9bc2f0dca8fa2f"
+    }
+  ]
+}

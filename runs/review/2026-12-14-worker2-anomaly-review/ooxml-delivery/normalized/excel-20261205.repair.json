@@ -1,0 +1,24 @@
+{
+  "src": "runs\\自动化\\2026-12-05T165326-526Z-theagentcompany-ds-format-excel-sheets-local-yuanbao-web-2568f8a2\\artifacts\\outputs\\respondent_counts.xlsx",
+  "src_sha256": "3749dd5a4d7b3d53e035bc6625aba10811d60b9e76174277fa5210f6d3347859",
+  "dst": "runs\\review\\2026-12-14-worker2-anomaly-review\\ooxml-delivery\\normalized\\excel-20261205-respondent_counts.xlsx",
+  "dst_sha256": "5c9e1e0c4cf8db32024a7dd94b851abbfa3252d67cf47725e5a892d441288a16",
+  "members_total": 11,
+  "members_changed": [
+    {
+      "member": "docProps/custom.xml",
+      "prefix": "vt",
+      "namespace_uri": "http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes",
+      "before_bytes": 4504,
+      "after_bytes": 4584,
+      "before_sha256": "50203121bc9ace8e11e161c7a0b995c4f502d8caa0dcbaaece8f5f51d4774145",
+      "after_sha256": "ed54d0d8e6245e1bb4d01b11782a46342170e63f06e89d23f9ce9961129e30ff",
+      "parse_error_before": "unbound prefix: line 4, column 4",
+      "parse_error_after": null
+    }
+  ],
+  "members_other_byte_identical": 10,
+  "rule": "namespace_declaration_insertion_only_docProps",
+  "original_status": "blocked_delivery_defect",
+  "normalized_status": "scored_diagnostic"
+}

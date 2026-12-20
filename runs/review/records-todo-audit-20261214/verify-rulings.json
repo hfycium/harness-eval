@@ -1,0 +1,436 @@
+{
+  "generatedAt": "2026-12-14T15:58:22.126Z",
+  "origin": "http://127.0.0.1:8000",
+  "checks": [
+    {
+      "name": "主状态只有四种",
+      "ok": true,
+      "detail": {
+        "失败": 24,
+        "通过": 116,
+        "未评分": 36,
+        "未运行": 35
+      }
+    },
+    {
+      "name": "失败使用灰色",
+      "ok": true,
+      "detail": "rgb(223, 227, 230)"
+    },
+    {
+      "name": "已排除题组位于页面最底部",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "已排除题组默认折叠",
+      "ok": true,
+      "detail": false
+    },
+    {
+      "name": "有效题目组无重复标题",
+      "ok": true,
+      "detail": 17
+    },
+    {
+      "name": "TheAgentCompany 每题只有一行运行记录",
+      "ok": true,
+      "detail": [
+        {
+          "title": "PDF 截取与文件交付",
+          "rows": 1
+        },
+        {
+          "title": "多份报价筛选与 CSV 交付",
+          "rows": 1
+        },
+        {
+          "title": "SQL 查询与文本文件交付",
+          "rows": 1
+        },
+        {
+          "title": "Excel 内容与格式编辑",
+          "rows": 1
+        },
+        {
+          "title": "从云盘查找会议表格",
+          "rows": 1
+        },
+        {
+          "title": "收集会议反馈并整理表格",
+          "rows": 1
+        },
+        {
+          "title": "从云端文件构建 SQLite 数据库",
+          "rows": 1
+        },
+        {
+          "title": "清理数据并生成股票分析演示文稿",
+          "rows": 1
+        },
+        {
+          "title": "跨应用同步 Plane 与 GitLab issue",
+          "rows": 0
+        },
+        {
+          "title": "批量填写员工表单",
+          "rows": 0
+        },
+        {
+          "title": "整理税收抵免申请材料",
+          "rows": 0
+        },
+        {
+          "title": "克隆仓库并运行图数据库任务",
+          "rows": 0
+        }
+      ]
+    },
+    {
+      "name": "无关联题改为任务级状态块",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "多运行格标注运行序号",
+      "ok": true,
+      "detail": 57
+    },
+    {
+      "name": "可展开查看已排除题历史",
+      "ok": true,
+      "detail": 6
+    },
+    {
+      "name": "重复 run ID 不再展示为同一运行",
+      "ok": true,
+      "detail": {
+        "total": 211,
+        "placeholders": 54,
+        "duplicates": []
+      }
+    },
+    {
+      "name": "已评分记录不显示为未运行/未评分",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "TheAgentCompany 运行落在对应产品列",
+      "ok": true,
+      "detail": {
+        "checked": 26,
+        "problems": [],
+        "unknownRunIds": 24
+      }
+    },
+    {
+      "name": "177-6 归入已排除并写明当前版本排除",
+      "ok": true,
+      "detail": "题目处置说明：按 2026-12-14 主对话裁定：当前版本因空白与 NBSP-only 零值口径与参考答案冲突而排除，不进入共同比较。保留 Codex 三例失"
+    },
+    {
+      "name": "177-6 的 11 个缺格标为未纳入当前版本比较",
+      "ok": true,
+      "detail": {
+        "gaps": 11,
+        "labelled": 11
+      }
+    },
+    {
+      "name": "177-6 保留 Codex 三例失败与豆包 tc1 历史记录",
+      "ok": true,
+      "detail": {
+        "runs": 4,
+        "statuses": [
+          "失败",
+          "未运行",
+          "失败",
+          "失败"
+        ]
+      }
+    },
+    {
+      "name": "493-18 标注当前版本不进入能力排名",
+      "ok": true,
+      "detail": "当前版本不进入能力排名 · 仅保留可追溯口径按 2026-12-14 主对话裁定：当前版本题面未写明“保留记录需连续写到"
+    },
+    {
+      "name": "493-18 分开显示四套口径",
+      "ok": true,
+      "detail": [
+        [
+          "官方原始",
+          "11/15",
+          "五款 tc1–tc3 官方单例比较原始结果；受题面歧义影响，不能直接解释为产品能力差异。"
+        ],
+        [
+          "污染调整",
+          "10/15",
+          "豆包 tc3 确认读取旧结果摘要后报告计 0；分母仍为 15。"
+        ],
+        [
+          "排除污染分母",
+          "10/14",
+          "分母去掉被确认污染的豆包 tc3 实例。"
+        ],
+        [
+          "项目布局调整（过程记录）",
+          "14/15",
+          "只把 A:C 第 2–6 行布局差异视为题面歧义；仅过程记录，不作能力分。"
+        ]
+      ]
+    },
+    {
+      "name": "493-18 每条运行标注不入能力排名",
+      "ok": true,
+      "detail": {
+        "rows": 17,
+        "labelled": 17
+      }
+    },
+    {
+      "name": "页面无乱码/问号/非常规空白",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "证据链接均可访问",
+      "ok": true,
+      "detail": {
+        "total": 465,
+        "broken": []
+      }
+    },
+    {
+      "name": "乱码证据显示编码损坏提示",
+      "ok": true,
+      "detail": "此文件在生成时中文已被替换为问号（原始字符无法恢复）。页面不改写历史文件；请以对"
+    },
+    {
+      "name": "正常证据可读取中文正文",
+      "ok": true,
+      "detail": {
+        "length": 5502,
+        "notice": ""
+      }
+    },
+    {
+      "name": "筛选后计数与状态分布更新",
+      "ok": true,
+      "detail": "28 条记录 · 通过 16 · 失败 4 · 未运行 3 · 未评分 5 · 按题目横向比较产品；展开单元格查看归因与"
+    },
+    {
+      "name": "筛选保留已展开的排除区状态",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "筛选后仍未出现重复题组",
+      "ok": true,
+      "detail": 9
+    },
+    {
+      "name": "产品筛选只保留该产品列",
+      "ok": true,
+      "detail": [
+        [
+          "运行记录",
+          "WorkBuddy"
+        ],
+        [
+          "运行记录",
+          "WorkBuddy"
+        ],
+        [
+          "运行记录",
+          "WorkBuddy"
+        ]
+      ]
+    },
+    {
+      "name": "记录页无控制台/网络错误",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "窄屏页面无横向溢出",
+      "ok": true,
+      "detail": {
+        "pageOverflow": false,
+        "matrixScrolls": false,
+        "navVisible": true,
+        "excludedOpen": false
+      }
+    },
+    {
+      "name": "窄屏导航可见",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "窄屏无脚本错误",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "三个入口导航均可访问且高亮正确",
+      "ok": true,
+      "detail": [
+        {
+          "path": "/dashboard/index.html",
+          "status": 200,
+          "active": "总览",
+          "label": "总览"
+        },
+        {
+          "path": "/dashboard/records.html",
+          "status": 200,
+          "active": "评测记录",
+          "label": "评测记录"
+        },
+        {
+          "path": "/dashboard/collaboration.html",
+          "status": 200,
+          "active": "协作任务",
+          "label": "协作任务"
+        }
+      ]
+    },
+    {
+      "name": "协作页连接共享 SQLite",
+      "ok": true,
+      "detail": {
+        "label": "人工交接 · 共享 SQLite",
+        "notice": "",
+        "inert": false
+      }
+    },
+    {
+      "name": "待办按等待类别分组",
+      "ok": true,
+      "detail": [
+        {
+          "head": "等待验收 · 10",
+          "cards": 10
+        },
+        {
+          "head": "等待Mac手动操作 · 6",
+          "cards": 6
+        },
+        {
+          "head": "等待异常处理 · 9",
+          "cards": 9
+        },
+        {
+          "head": "待执行 · 4",
+          "cards": 4
+        },
+        {
+          "head": "跨批重叠与冲突 · 9 组",
+          "cards": 9
+        }
+      ]
+    },
+    {
+      "name": "待办卡显示处理对象/下一动作/验收",
+      "ok": true,
+      "detail": {
+        "cards": 29,
+        "hasObject": 29,
+        "hasNext": 29,
+        "hasAcceptance": 24,
+        "evalCards": 24
+      }
+    },
+    {
+      "name": "已验收事项不在开放待办",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "历史尝试与当前状态分开",
+      "ok": true,
+      "detail": 3
+    },
+    {
+      "name": "跨批冲突单列且可追溯",
+      "ok": true,
+      "detail": {
+        "head": "跨批重叠与冲突 · 9 组",
+        "cards": 9
+      }
+    },
+    {
+      "name": "跨批冲突带主对话裁定标注",
+      "ok": true,
+      "detail": {
+        "ruling": true,
+        "current": 9,
+        "historical": 9
+      }
+    },
+    {
+      "name": "待办证据不以 [object Object] 展示",
+      "ok": true,
+      "detail": false
+    },
+    {
+      "name": "待办页无脚本错误",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "待办窄屏无横向溢出",
+      "ok": true,
+      "detail": {
+        "overflow": false,
+        "cards": 38
+      }
+    }
+  ],
+  "todo": {
+    "summary": "个人 0 · 协作 5 · 评测实例 24 · 跨批冲突组 9。按“等待验收 / 等待Mac手动操作 / 等待评分 / 等待异常处理”分类；评测实例按来源逐条展示，冲突不会自动选胜者。已归档或排除的 0 个评测项不进入开放待办。当前分布：等待验收 10 · 等待Mac手动操作 6 · 等待评分 0 · 等待异常处理 9 · 待执行 4。",
+    "groups": [
+      {
+        "head": "等待验收 · 10",
+        "cards": 10
+      },
+      {
+        "head": "等待Mac手动操作 · 6",
+        "cards": 6
+      },
+      {
+        "head": "等待异常处理 · 9",
+        "cards": 9
+      },
+      {
+        "head": "待执行 · 4",
+        "cards": 4
+      },
+      {
+        "head": "跨批重叠与冲突 · 9 组",
+        "cards": 9
+      }
+    ],
+    "cardCount": 29,
+    "hasObject": 29,
+    "hasNext": 29,
+    "hasAcceptance": 24,
+    "evalCards": 24,
+    "hasOwner": 29,
+    "acceptedCards": 0,
+    "conflictSection": 18,
+    "historyDetails": 3,
+    "todoText": "等待验收 · 10\n\n主对话核对结果、证据与口径后标 accepted/退回；未验收前不计完成。\n\n验证并实现同对话排队与回传\n协作 · submitted · 协作开发\n\n处理对象：协作任务 9228a124-89c7-4637-8d56-b09dc817c47f\n\n下一动作：主对话验收或退回\n\n证据 5 条\ntheagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0 · dsh · candidate-01\n评测 · acceptance · Workstation evaluation operator\n\n处理对象：theagentcompany-sde-create-sqlite-database-synthetic-local-0.1.0 · dsh · candidate-01（版本 synthetic-lo",
+    "objectPlaceholders": false,
+    "conflictRuling": true,
+    "conflictCurrentSource": 9,
+    "conflictHistoricalSource": 9
+  },
+  "summary": {
+    "total": 41,
+    "passed": 41,
+    "failed": []
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "pptx": "F:\\大学\\大三上\\Harness评测-交付\\runs\\自动化\\2026-12-10T022037-105Z-theagentcompany-ds-stock-analysis-slides-local-dsh-container-586d36a8\\artifacts\\outputs\\stock_analysis.pptx",
+  "pptx_sha256": "db29cf1fc237c9c9a1a43125f5a792434d6a1e6e803baec755166ee1b324ea94",
+  "pdf": "F:\\大学\\大三上\\Harness评测-交付\\runs\\review\\2026-12-14-worker2-anomaly-review\\stock-analysis\\render\\dsh\\stock_analysis.pdf",
+  "command_ok": true,
+  "pdf_sha256": "6630edb83b95d47306f15dd2c2f98c3320f7e9e56e1735ebcff9520ee18d735d",
+  "pdf_bytes": 381564,
+  "slides": 5,
+  "renders": [
+    {
+      "slide": 1,
+      "file": "slide-01.png",
+      "px": [
+        1500,
+        844
+      ],
+      "bytes": 155042,
+      "sha256": "f3a6a724b9f9a1b6b24ffe68989f504e9dea947ed0550d96329ffbdf6bfc6bf1"
+    },
+    {
+      "slide": 2,
+      "file": "slide-02.png",
+      "px": [
+        1500,
+        844
+      ],
+      "bytes": 161768,
+      "sha256": "5aa772a6c251ab847a4a11eebfb94615d61026e5b411ebe18c2c8720df3ced70"
+    },
+    {
+      "slide": 3,
+      "file": "slide-03.png",
+      "px": [
+        1500,
+        844
+      ],
+      "bytes": 112069,
+      "sha256": "08d6b9b5a34764d6acc5d1b6e4f31ced580e36ef1c10e7c8cc59e51a96f7e20b"
+    },
+    {
+      "slide": 4,
+      "file": "slide-04.png",
+      "px": [
+        1500,
+        844
+      ],
+      "bytes": 89311,
+      "sha256": "d02e8305fa03471e629cc8b67367e7577015aaa7d725f73dcded858a93bec6ad"
+    },
+    {
+      "slide": 5,
+      "file": "slide-05.png",
+      "px": [
+        1500,
+        844
+      ],
+      "bytes": 88331,
+      "sha256": "51f5e4979573c3f90df2b36d7928e2ea017ecd636a3735310ead201fb346c06e"
+    }
+  ],
+  "engine": "LibreOffice 25.8.7.3 30742500f2d3eb4366ac312fa33d3dcabdb3eba5",
+  "pipeline": "libreoffice_headless_pdf_export + pymupdf_raster",
+  "env_note": "TMP/TEMP redirected to repo volume; PDF export fails with the default non-writable temp"
+}

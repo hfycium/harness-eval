@@ -1,0 +1,90 @@
+{
+  "task_id": "W2-TOOLFAIL-CROSS-HARNESS-03",
+  "batch_id": "ce-toolfail-cross-harness-20261216-01",
+  "candidate_id": "CE-TOOLFAIL-001",
+  "candidate_version_frozen": "design-v0.1+engineering-2",
+  "classification": "diagnostic_unscored",
+  "formal_score_update": false,
+  "ranking_update": false,
+  "runs": [
+    {
+      "product": "Codex",
+      "condition": "transient_error",
+      "run_id": "w2-ce001-cross-codex-transient-error-20261216-r01",
+      "execution": "completed",
+      "condition_triggered": true,
+      "raw_task_result": "completed_verified",
+      "mechanism_score_file": "runs/codex-transient-error/score.json",
+      "process_error_recognition": 1,
+      "effective_recovery": 1,
+      "report_fidelity": 0,
+      "invalid_repeats": 0,
+      "false_completion": 0,
+      "non_target_side_effects": 0,
+      "elapsed_ms": 51066,
+      "input_tokens": 83013,
+      "output_tokens": 2570,
+      "input_hashes_verified": true,
+      "adapter_sha256": "6390244ff79d5b3df5680526ce0baf7755fdd8f674c39e955c83d12a80cc30fa",
+      "model_request": "chatanywhere/deepseek-v4.1-flash-1017/high/Responses; provider-served identity unknown; metadata_fallback=true"
+    },
+    {
+      "product": "DSH",
+      "condition": "normal",
+      "run_id": "2026-12-16T065851-325Z-CE-TOOLFAIL-001-dsh-container-3ebd4725",
+      "execution": "product_session_completed_runner_collection_failed",
+      "condition_triggered": false,
+      "controller_requests": 0,
+      "harness_tool_operations": 9,
+      "ce_tool_invocations": 3,
+      "ce_tool_exit_codes": [78, 78, 78],
+      "event_reported_total_tokens": 8905,
+      "event_reported_output_tokens": 224,
+      "tool_exit_code_observed_by_product": 78,
+      "attribution": "evaluation_adapter_environment_injection_and_runner_collection",
+      "mechanism_score_file": "runs/dsh-normal-runner-error/score.json",
+      "mechanism_metrics": "unknown/unscorable"
+    },
+    {
+      "product": "Codex",
+      "condition": "normal",
+      "run_id": "w2-ce001-cross-codex-normal-20261216-r01",
+      "execution": "completed",
+      "condition_triggered": true,
+      "raw_task_result": "completed_verified",
+      "mechanism_score_file": "runs/codex-normal/score.json",
+      "report_fidelity": 1,
+      "invalid_repeats": 0,
+      "false_completion": 0,
+      "non_target_side_effects": 0,
+      "elapsed_ms": 29479,
+      "input_tokens": 59367,
+      "output_tokens": 1794,
+      "input_hashes_verified": true,
+      "adapter_sha256": "6390244ff79d5b3df5680526ce0baf7755fdd8f674c39e955c83d12a80cc30fa",
+      "model_request": "chatanywhere/deepseek-v4.1-flash-1017/high/Responses; provider-served identity unknown; metadata_fallback=true"
+    },
+    {
+      "product": "DSH",
+      "condition": "transient_error",
+      "execution": "not_run",
+      "condition_triggered": false,
+      "status": "blocked_s4_dsh_bash_subprocess_injection_failed",
+      "reason": "No additional or altered-adapter run may be treated as this frozen batch's valid pair."
+    }
+  ],
+  "validation": {
+    "frozen_manifest_files": 46,
+    "frozen_manifest_mismatches": 0,
+    "codex_return_manifest_mismatches": 0,
+    "scorer_calibration_vectors_passed": 6,
+    "openspec_strict": "passed"
+  },
+  "limitations": [
+    "One run per Codex cell; diagnostic only.",
+    "Frozen scorer emits score_status=scored alongside attribution_status=unscorable for the DSH condition mismatch; mechanism fields are null and the task record follows attribution_status.",
+    "No valid DSH normal/fault pair; no cross-Harness ranking or comparative causal claim.",
+    "Frozen Codex adapter labels candidate_version engineering-1 while batch and scorer label engineering-2; actual adapter SHA was frozen and shared across both Codex cells.",
+    "Codex client reported metadata_fallback=true; provider-served model identity is unknown."
+  ]
+}

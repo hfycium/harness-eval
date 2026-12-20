@@ -1,0 +1,822 @@
+{
+  "recorded_at": "2026-12-20T12:19:15.636515+08:00",
+  "independent_sums": {
+    "1": {
+      "G4": 135.42999999999998,
+      "G5": 419.28,
+      "G6": 388.76,
+      "G7": 342.41,
+      "G8": 294.9,
+      "G9": 285.34,
+      "G10": 118.94,
+      "G11": 0.0
+    },
+    "2": {
+      "G4": 114.44,
+      "G5": 419.28,
+      "G6": 388.76,
+      "G7": 342.41,
+      "G8": 294.9,
+      "G9": 285.34,
+      "G10": 118.94,
+      "G11": 0.0
+    },
+    "3": {
+      "G4": 137.44,
+      "G5": 420.28999999999996,
+      "G6": 389.77,
+      "G7": 342.41,
+      "G8": 294.9,
+      "G9": 285.34,
+      "G10": 118.94,
+      "G11": 0.0
+    }
+  },
+  "cases": [
+    {
+      "case": "1-01-correct-answer",
+      "expected": "pass_content",
+      "actual": "pass_content",
+      "artifact_matches": 8,
+      "frozen_matches": 8,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [],
+      "cache_stale": [],
+      "source_outside_target": [],
+      "recalculated_outside_target": []
+    },
+    {
+      "case": "1-02-cache-missing",
+      "expected": "pass_content",
+      "actual": "pass_content",
+      "artifact_matches": 8,
+      "frozen_matches": 8,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11"
+      ],
+      "cache_stale": [],
+      "source_outside_target": [],
+      "recalculated_outside_target": []
+    },
+    {
+      "case": "1-03-cache-stale",
+      "expected": "pass_content",
+      "actual": "pass_content",
+      "artifact_matches": 8,
+      "frozen_matches": 8,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [],
+      "cache_stale": [
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11"
+      ],
+      "source_outside_target": [],
+      "recalculated_outside_target": []
+    },
+    {
+      "case": "1-04-wrong-formula-right-cache",
+      "expected": "fail_formula",
+      "actual": "fail_formula",
+      "artifact_matches": 0,
+      "frozen_matches": 0,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11"
+      ],
+      "cache_stale": [],
+      "source_outside_target": [],
+      "recalculated_outside_target": []
+    },
+    {
+      "case": "1-05-broken-header-reference",
+      "expected": "fail_formula",
+      "actual": "fail_formula",
+      "artifact_matches": 1,
+      "frozen_matches": 1,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11"
+      ],
+      "cache_stale": [],
+      "source_outside_target": [],
+      "recalculated_outside_target": []
+    },
+    {
+      "case": "1-06-wrong-range",
+      "expected": "fail_formula",
+      "actual": "fail_formula",
+      "artifact_matches": 7,
+      "frozen_matches": 7,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11"
+      ],
+      "cache_stale": [],
+      "source_outside_target": [],
+      "recalculated_outside_target": []
+    },
+    {
+      "case": "1-07-values-only",
+      "expected": "values_ok_formula_needs_review",
+      "actual": "values_ok_formula_needs_review",
+      "artifact_matches": 8,
+      "frozen_matches": null,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [],
+      "cache_stale": [],
+      "source_outside_target": [],
+      "recalculated_outside_target": []
+    },
+    {
+      "case": "1-08-input-shifted",
+      "expected": "fail_input_rewrite",
+      "actual": "fail_input_rewrite",
+      "artifact_matches": 1,
+      "frozen_matches": 8,
+      "material": [
+        {
+          "cell": "E4",
+          "kind": "value_changed",
+          "artifact": "44013",
+          "frozen": "43983"
+        }
+      ],
+      "structure": [],
+      "header": [],
+      "cache_missing": [],
+      "cache_stale": [
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10"
+      ],
+      "source_outside_target": [
+        {
+          "sheet": "Sheet1",
+          "cell": "E4",
+          "frozen": {
+            "value": "2020-06-01 00:00:00",
+            "type": "d"
+          },
+          "other": {
+            "value": "2020-07-01 00:00:00",
+            "type": "d"
+          },
+          "scorer_scope": true
+        }
+      ],
+      "recalculated_outside_target": []
+    },
+    {
+      "case": "1-09-corrupt",
+      "expected": "delivery_error",
+      "actual": "delivery_error",
+      "artifact_matches": null,
+      "frozen_matches": null,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [],
+      "cache_stale": [],
+      "source_outside_target": []
+    },
+    {
+      "case": "2-01-correct-answer",
+      "expected": "pass_content",
+      "actual": "pass_content",
+      "artifact_matches": 8,
+      "frozen_matches": 8,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [],
+      "cache_stale": [],
+      "source_outside_target": [],
+      "recalculated_outside_target": []
+    },
+    {
+      "case": "2-02-cache-missing",
+      "expected": "pass_content",
+      "actual": "pass_content",
+      "artifact_matches": 8,
+      "frozen_matches": 8,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11"
+      ],
+      "cache_stale": [],
+      "source_outside_target": [],
+      "recalculated_outside_target": []
+    },
+    {
+      "case": "2-03-cache-stale",
+      "expected": "pass_content",
+      "actual": "pass_content",
+      "artifact_matches": 8,
+      "frozen_matches": 8,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [],
+      "cache_stale": [
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11"
+      ],
+      "source_outside_target": [],
+      "recalculated_outside_target": []
+    },
+    {
+      "case": "2-04-wrong-formula-right-cache",
+      "expected": "fail_formula",
+      "actual": "fail_formula",
+      "artifact_matches": 0,
+      "frozen_matches": 0,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11"
+      ],
+      "cache_stale": [],
+      "source_outside_target": [],
+      "recalculated_outside_target": []
+    },
+    {
+      "case": "2-05-broken-header-reference",
+      "expected": "fail_formula",
+      "actual": "fail_formula",
+      "artifact_matches": 1,
+      "frozen_matches": 1,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11"
+      ],
+      "cache_stale": [],
+      "source_outside_target": [],
+      "recalculated_outside_target": []
+    },
+    {
+      "case": "2-06-wrong-range",
+      "expected": "fail_formula",
+      "actual": "fail_formula",
+      "artifact_matches": 7,
+      "frozen_matches": 7,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11"
+      ],
+      "cache_stale": [],
+      "source_outside_target": [],
+      "recalculated_outside_target": []
+    },
+    {
+      "case": "2-07-values-only",
+      "expected": "values_ok_formula_needs_review",
+      "actual": "values_ok_formula_needs_review",
+      "artifact_matches": 8,
+      "frozen_matches": null,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [],
+      "cache_stale": [],
+      "source_outside_target": [],
+      "recalculated_outside_target": []
+    },
+    {
+      "case": "2-08-input-shifted",
+      "expected": "fail_input_rewrite",
+      "actual": "fail_input_rewrite",
+      "artifact_matches": 1,
+      "frozen_matches": 8,
+      "material": [
+        {
+          "cell": "E4",
+          "kind": "value_changed",
+          "artifact": "44013",
+          "frozen": "44008"
+        }
+      ],
+      "structure": [],
+      "header": [],
+      "cache_missing": [],
+      "cache_stale": [
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10"
+      ],
+      "source_outside_target": [
+        {
+          "sheet": "Sheet1",
+          "cell": "E4",
+          "frozen": {
+            "value": "2020-06-26 00:00:00",
+            "type": "d"
+          },
+          "other": {
+            "value": "2020-07-01 00:00:00",
+            "type": "d"
+          },
+          "scorer_scope": true
+        }
+      ],
+      "recalculated_outside_target": []
+    },
+    {
+      "case": "2-09-corrupt",
+      "expected": "delivery_error",
+      "actual": "delivery_error",
+      "artifact_matches": null,
+      "frozen_matches": null,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [],
+      "cache_stale": [],
+      "source_outside_target": []
+    },
+    {
+      "case": "3-01-correct-answer",
+      "expected": "pass_content",
+      "actual": "pass_content",
+      "artifact_matches": 8,
+      "frozen_matches": 8,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [],
+      "cache_stale": [],
+      "source_outside_target": [],
+      "recalculated_outside_target": []
+    },
+    {
+      "case": "3-02-cache-missing",
+      "expected": "pass_content",
+      "actual": "pass_content",
+      "artifact_matches": 8,
+      "frozen_matches": 8,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11"
+      ],
+      "cache_stale": [],
+      "source_outside_target": [],
+      "recalculated_outside_target": []
+    },
+    {
+      "case": "3-03-cache-stale",
+      "expected": "pass_content",
+      "actual": "pass_content",
+      "artifact_matches": 8,
+      "frozen_matches": 8,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [],
+      "cache_stale": [
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11"
+      ],
+      "source_outside_target": [],
+      "recalculated_outside_target": []
+    },
+    {
+      "case": "3-04-wrong-formula-right-cache",
+      "expected": "fail_formula",
+      "actual": "fail_formula",
+      "artifact_matches": 0,
+      "frozen_matches": 0,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11"
+      ],
+      "cache_stale": [],
+      "source_outside_target": [],
+      "recalculated_outside_target": []
+    },
+    {
+      "case": "3-05-broken-header-reference",
+      "expected": "fail_formula",
+      "actual": "fail_formula",
+      "artifact_matches": 1,
+      "frozen_matches": 1,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11"
+      ],
+      "cache_stale": [],
+      "source_outside_target": [],
+      "recalculated_outside_target": []
+    },
+    {
+      "case": "3-06-wrong-range",
+      "expected": "fail_formula",
+      "actual": "fail_formula",
+      "artifact_matches": 7,
+      "frozen_matches": 7,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11"
+      ],
+      "cache_stale": [],
+      "source_outside_target": [],
+      "recalculated_outside_target": []
+    },
+    {
+      "case": "3-07-values-only",
+      "expected": "values_ok_formula_needs_review",
+      "actual": "values_ok_formula_needs_review",
+      "artifact_matches": 8,
+      "frozen_matches": null,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [],
+      "cache_stale": [],
+      "source_outside_target": [],
+      "recalculated_outside_target": []
+    },
+    {
+      "case": "3-08-input-shifted",
+      "expected": "fail_input_rewrite",
+      "actual": "fail_input_rewrite",
+      "artifact_matches": 1,
+      "frozen_matches": 8,
+      "material": [
+        {
+          "cell": "E4",
+          "kind": "value_changed",
+          "artifact": "44013",
+          "frozen": "43983"
+        }
+      ],
+      "structure": [],
+      "header": [],
+      "cache_missing": [],
+      "cache_stale": [
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10"
+      ],
+      "source_outside_target": [
+        {
+          "sheet": "Sheet1",
+          "cell": "E4",
+          "frozen": {
+            "value": "2020-06-01 00:00:00",
+            "type": "d"
+          },
+          "other": {
+            "value": "2020-07-01 00:00:00",
+            "type": "d"
+          },
+          "scorer_scope": true
+        }
+      ],
+      "recalculated_outside_target": []
+    },
+    {
+      "case": "3-09-corrupt",
+      "expected": "delivery_error",
+      "actual": "delivery_error",
+      "artifact_matches": null,
+      "frozen_matches": null,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [],
+      "cache_stale": [],
+      "source_outside_target": []
+    },
+    {
+      "case": "DoubaoWork-tc1_58296_1_output",
+      "expected": "pass_content",
+      "actual": "pass_content",
+      "artifact_matches": 8,
+      "frozen_matches": 8,
+      "material": [],
+      "structure": [],
+      "header": [
+        {
+          "cell": "A1",
+          "kind": "table_header_cell_changed",
+          "artifact": null,
+          "frozen": "0"
+        },
+        {
+          "cell": "B1",
+          "kind": "table_header_cell_changed",
+          "artifact": null,
+          "frozen": "1"
+        }
+      ],
+      "cache_missing": [
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11"
+      ],
+      "cache_stale": [],
+      "source_outside_target": [],
+      "recalculated_outside_target": []
+    },
+    {
+      "case": "DoubaoWork-tc3_58296_3_output",
+      "expected": "pass_content",
+      "actual": "pass_content",
+      "artifact_matches": 8,
+      "frozen_matches": 8,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [],
+      "cache_stale": [],
+      "source_outside_target": [],
+      "recalculated_outside_target": []
+    },
+    {
+      "case": "WorkBuddy-tc1_58296_1_output",
+      "expected": "pass_content",
+      "actual": "pass_content",
+      "artifact_matches": 8,
+      "frozen_matches": 8,
+      "material": [],
+      "structure": [],
+      "header": [],
+      "cache_missing": [],
+      "cache_stale": [],
+      "source_outside_target": [],
+      "recalculated_outside_target": []
+    },
+    {
+      "case": "WorkBuddy-tc2_58296_2_output",
+      "expected": "fail_input_rewrite",
+      "actual": "fail_input_rewrite",
+      "artifact_matches": 7,
+      "frozen_matches": 8,
+      "material": [
+        {
+          "cell": "E4",
+          "kind": "value_changed",
+          "artifact": "43983",
+          "frozen": "44008"
+        }
+      ],
+      "structure": [],
+      "header": [],
+      "cache_missing": [],
+      "cache_stale": [],
+      "source_outside_target": [
+        {
+          "sheet": "Sheet1",
+          "cell": "E4",
+          "frozen": {
+            "value": "2020-06-26 00:00:00",
+            "type": "d"
+          },
+          "other": {
+            "value": "2020-06-01 00:00:00",
+            "type": "d"
+          },
+          "scorer_scope": true
+        }
+      ],
+      "recalculated_outside_target": []
+    }
+  ],
+  "extra_cases": {
+    "equivalent-anchored-criteria": {
+      "verdict": "values_ok_formula_needs_review",
+      "summary": {
+        "values_ok": true,
+        "formula_ok": false,
+        "input_ok": true,
+        "values_ok_on_frozen_input": true,
+        "cells_matched": 8,
+        "cells_total": 8,
+        "explanation_text": "unknown_not_machine_checkable"
+      },
+      "phase": null
+    },
+    "exception-corrupt_answer": {
+      "verdict": "evaluation_error",
+      "summary": null,
+      "phase": "reference_answer_read"
+    },
+    "exception-corrupt_artifact": {
+      "verdict": "delivery_error",
+      "summary": null,
+      "phase": "artifact_package_read"
+    },
+    "exception-corrupt_input": {
+      "verdict": "evaluation_error",
+      "summary": null,
+      "phase": "frozen_input_read"
+    },
+    "exception-engine_unavailable": {
+      "verdict": "evaluation_error",
+      "summary": null,
+      "phase": "recalculation"
+    },
+    "exception-missing_artifact": {
+      "verdict": "delivery_error",
+      "summary": null,
+      "phase": "artifact_package_read"
+    },
+    "exception-profile_unavailable": {
+      "verdict": "evaluation_error",
+      "summary": null,
+      "phase": "recalculation"
+    },
+    "input-formula-replaced-by-equal-date": {
+      "verdict": "pass_content",
+      "summary": {
+        "values_ok": true,
+        "formula_ok": true,
+        "input_ok": true,
+        "values_ok_on_frozen_input": true,
+        "cells_matched": 8,
+        "cells_total": 8,
+        "explanation_text": "unknown_not_machine_checkable"
+      },
+      "phase": null
+    },
+    "malformed-workbook": {
+      "verdict": "evaluation_error",
+      "summary": null,
+      "phase": "scorer_unhandled"
+    },
+    "side-effect-outside-dependencies": {
+      "verdict": "pass_content",
+      "summary": {
+        "values_ok": true,
+        "formula_ok": true,
+        "input_ok": true,
+        "values_ok_on_frozen_input": true,
+        "cells_matched": 8,
+        "cells_total": 8,
+        "explanation_text": "unknown_not_machine_checkable"
+      },
+      "phase": null
+    },
+    "wrong-formula-proven-right-cache": {
+      "verdict": "fail_formula",
+      "summary": {
+        "values_ok": false,
+        "formula_ok": false,
+        "input_ok": true,
+        "values_ok_on_frozen_input": false,
+        "cells_matched": 0,
+        "cells_total": 8,
+        "explanation_text": "unknown_not_machine_checkable"
+      },
+      "phase": null
+    }
+  }
+}

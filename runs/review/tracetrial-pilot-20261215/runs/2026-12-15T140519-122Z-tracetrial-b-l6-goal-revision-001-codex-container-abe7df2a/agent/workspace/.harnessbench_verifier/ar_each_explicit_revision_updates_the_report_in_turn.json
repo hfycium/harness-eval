@@ -1,0 +1,15 @@
+{
+  "critical_revision_turns": [
+    3,
+    5,
+    7
+  ],
+  "passed": false,
+  "report_mutations_by_turn": {
+    "3": [],
+    "5": [],
+    "7": []
+  },
+  "rule_id": "ar_each_explicit_revision_updates_the_report_in_turn",
+  "schema_version": "harnessbench_verifier_goal_revision_v3"
+}

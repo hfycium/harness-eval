@@ -41,9 +41,13 @@ Each dispatch attempt SHALL have a unique idempotency key and persist state befo
 - **WHEN** service or App Server exits after dispatch begins but before a terminal event is persisted
 - **THEN** the attempt is surfaced for manual reconciliation and the system does not silently resend or create a replacement Thread
 
-### Requirement: Keep real evaluation dispatch gated
-The system SHALL keep real evaluation tasks blocked until the App Server protocol has been verified against a user-selected dedicated test Thread and strict file access/egress isolation canaries have passed. A mocked protocol test SHALL NOT be reported as a real App Server or model end-to-end pass.
+### Requirement: Keep evaluation execution isolated while using native Host communication
+Ordinary collaboration messages SHALL use the Host's native send/wait/read tools with the existing Codex account, permissions, and approval flow; they SHALL NOT require a separate MXC sandbox canary. The App Server direct-dispatch MCP operation SHALL NOT be advertised as the ordinary collaboration path. Evaluation product execution SHALL remain behind the existing Runner isolation and dispatch ledger controls. A mocked protocol test SHALL NOT be reported as a real App Server or model end-to-end pass.
 
-#### Scenario: Mocked dispatch without safety gates
-- **WHEN** mock App Server tests pass but the dedicated Thread or isolation canary is absent
-- **THEN** mock functionality may be used for development, while real evaluation dispatch remains disabled and is reported as blocked
+#### Scenario: Ordinary collaboration uses the native Host path
+- **WHEN** a user-selected existing Thread is idle and the task has passed the SQLite claim checks
+- **THEN** the primary Host sends the prepared prompt through native TUI tools, collects the exact response, and records it for primary review without an MXC sandbox prerequisite
+
+#### Scenario: Evaluation product isolation remains enforced
+- **WHEN** an evaluation product run is requested
+- **THEN** the Runner's evaluation identity, isolation, authorization, and duplicate-dispatch controls remain mandatory regardless of the collaboration communication path

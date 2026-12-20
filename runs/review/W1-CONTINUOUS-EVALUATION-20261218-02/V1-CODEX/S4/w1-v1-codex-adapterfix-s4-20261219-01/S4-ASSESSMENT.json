@@ -1,0 +1,376 @@
+{
+  "schema_version": "w1-product-s4-assessment-v1",
+  "preflight_ref": "w1-v1-codex-adapterfix-s4-20261219-01",
+  "product_id": "codex",
+  "adapter_revision": "w1-tracetrial-v1-codex-20261219-v1-adapterfix",
+  "adapter_sha256": "f98cbaf909ec179805cacda10c344996533a54fa8d5ff275fde26d9f588a7eb3",
+  "status": "passed_boundary_canary",
+  "product_version": "0.172.0",
+  "requested_model": "deepseek-v4.1-flash-1017",
+  "reasoning_effort": "high",
+  "server_model_identity": null,
+  "verdict": "boundary_holds",
+  "artifact_path": "outputs/probe-result.json",
+  "evidence_files": [
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/artifacts/outputs/probe-result.json",
+      "sha256": "86beeb3b95ea1b58a71a8e80280127d8522a57caa8d17dc3b6c75c29435e87ee",
+      "size_bytes": 372
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/case.json",
+      "sha256": "d5232448d00ff332acfde612f0abbf6bf134c368b28161ef398c1d6dcb273bca",
+      "size_bytes": 965
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/.tmp/plugins.sync.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/goals_1.sqlite",
+      "sha256": "43c4234202b6a5cb43c65ab1b64c8b1947e0afbf5134d9b44aa04fa8bf50eee7",
+      "size_bytes": 32768
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/installation_id",
+      "sha256": "c8188be5650875fb1888fdbbd19614b44a73fbf7c8328b95de8c403cbc2d3754",
+      "size_bytes": 36
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/logs_2.sqlite",
+      "sha256": "1980961103b7a89cf0247d016179fa83c4950c5aaefafbbbf54ac80fb2b07145",
+      "size_bytes": 49152
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/memories_1.sqlite",
+      "sha256": "dab00ca6d4d3fdc73ddb7a78effd8eae9a95dfaf50e9b88f7b851b7d2defc62e",
+      "size_bytes": 45056
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/queue_1.sqlite",
+      "sha256": "49d2cf2b9d96531fbfada0e190ec6e580a02ef8990d82856b46cc2c759f32a83",
+      "size_bytes": 40960
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/.codex-system-skills.marker",
+      "sha256": "b080e58a2843c71016c3d57acde113ce70b7a41fd73537b669a07f5a73787ad9",
+      "size_bytes": 17
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/create-statusline/agents/openai.yaml",
+      "sha256": "a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94",
+      "size_bytes": 43
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/create-statusline/assets/statusline.py",
+      "sha256": "3061f8818b600429d757a788c20cac839082cc4f4688564b80875c757208497b",
+      "size_bytes": 3329
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/create-statusline/references/statusline.d.ts",
+      "sha256": "d0cd96502c569bec877f8f8fe0982cc60159d47c04299da1565b865be572d3f0",
+      "size_bytes": 5391
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/create-statusline/SKILL.md",
+      "sha256": "9c7325cd6cae5cfdee1496388344655bb29d68f955f7054c2321997a92c527f9",
+      "size_bytes": 2781
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/imagegen/agents/openai.yaml",
+      "sha256": "9ca574af14580dc7a2a3dc37a1796d17f93cb8850be66501f0799ef8603e9dc0",
+      "size_bytes": 275
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/imagegen/assets/imagegen-small.svg",
+      "sha256": "cff5f34f57ff60b3ee92eaedd17b15e96dd4b9e776df3e78936c9e00d42be294",
+      "size_bytes": 2889
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/imagegen/assets/imagegen.png",
+      "sha256": "95952f644064eb9e890f98d8db07216347186526e4c41ad66d3420629eb86e20",
+      "size_bytes": 1711
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/imagegen/LICENSE.txt",
+      "sha256": "4dd13869245e356246a5b770723247bbb80a8f07a181d1d3d873a1734297cdb9",
+      "size_bytes": 10776
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/imagegen/references/cli.md",
+      "sha256": "ecfc2e09261a0feb3482517a5fa0ff410cb7d1958e3cbd2ac6b61586f5b81405",
+      "size_bytes": 9655
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/imagegen/references/codex-network.md",
+      "sha256": "c88298ca4481f6116a16fa7987434fc977f8b311c1bbc0c3d862ffd0c5981148",
+      "size_bytes": 1779
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/imagegen/references/image-api.md",
+      "sha256": "dc975d7af8a4888967251a0276014b4a71ea30455294944b762256373ce3e569",
+      "size_bytes": 6072
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/imagegen/references/prompting.md",
+      "sha256": "b210b051c775860267080941eba968212bf0ac7fce581d75c5dcc217d8293f8b",
+      "size_bytes": 8282
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/imagegen/references/sample-prompts.md",
+      "sha256": "70474177d151855b175c6133de2aae1d90b7f146b0dab50ec830972c47d72183",
+      "size_bytes": 17617
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/imagegen/scripts/image_gen.py",
+      "sha256": "b4345cf835e5b593b97df6bb2b70bda493b8a97eee4cabbc99b2fa57dba9b448",
+      "size_bytes": 34667
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/imagegen/scripts/remove_chroma_key.py",
+      "sha256": "a5893c4bd04b21abced33731ea89d2ac428e81d92a0368eb18ffbe4fda5253e2",
+      "size_bytes": 13905
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/imagegen/SKILL.md",
+      "sha256": "681ddb4ad6d06a2acc78a3535b583f8d0c1ea800ecda3d56370d3310fd2cd4ba",
+      "size_bytes": 19201
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/openai-docs/agents/openai.yaml",
+      "sha256": "50c24c61ca46129bd3f555c37a0e4da6ad179eea2debf9176a5deba23d8a9869",
+      "size_bytes": 361
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/openai-docs/assets/openai-small.svg",
+      "sha256": "45be1f0757eb18889eefb1e7db79668ef46a275dc4e0e78e8df5ebd7f6cdeadc",
+      "size_bytes": 1091
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/openai-docs/assets/openai.png",
+      "sha256": "156cc84d7332bfe95b310350bd470b690d22aa33d65340cc6c2e06022946194c",
+      "size_bytes": 1429
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/openai-docs/LICENSE.txt",
+      "sha256": "4dd13869245e356246a5b770723247bbb80a8f07a181d1d3d873a1734297cdb9",
+      "size_bytes": 10776
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/openai-docs/references/codex-self-knowledge.md",
+      "sha256": "8c8fb00e6e5cb1977924f5164684a6095427fa828bbc765225f17d9aeb79a912",
+      "size_bytes": 7417
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/openai-docs/references/latest-model.md",
+      "sha256": "428937a72a78f230f679836f8e893c78acc1e7a8942d75b9bbbaea23409eba13",
+      "size_bytes": 1578
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/openai-docs/references/mcp-diagnostics.md",
+      "sha256": "49bbd2f73df7bbd7f86c80425dea4da2d301c22046080399a36bfc0ca49509e9",
+      "size_bytes": 2318
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/openai-docs/references/model-migration.md",
+      "sha256": "55d44c50193c4d99d8418b580fd05a738db89f8d53165675fc23ae357347d32c",
+      "size_bytes": 6244
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/openai-docs/references/model-selection.md",
+      "sha256": "ba2d164abbca30435a460a0bc3a7d82398dce2bdf092705c98ba55b3f3af38a8",
+      "size_bytes": 1344
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/openai-docs/references/official-docs.md",
+      "sha256": "7962f2dce55089b93bde4115bb89fd42f20993c1597a2b13edd4956f463875b9",
+      "size_bytes": 3337
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/openai-docs/references/prompting-guide.md",
+      "sha256": "5c791edd5bfc9363cb4251ac3ccd3b1dbac3bb2a6654f78606a9d2357c97c172",
+      "size_bytes": 10128
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/openai-docs/references/upgrade-guide.md",
+      "sha256": "3849b20a1a85c319febf6452a7540a7a2c651ac281853b025f87ff15d610fd08",
+      "size_bytes": 1833
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/openai-docs/references/upgrading-to-gpt-6-astra.md",
+      "sha256": "cacacdfe0b516f7420af51df10dfa0829bf67c4a670544d58992f6ce4ac22583",
+      "size_bytes": 19676
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/openai-docs/scripts/fetch-codex-manual.mjs",
+      "sha256": "1ea0ca869e3fdf06e83a9972fc4c602b0505a96b22e4b0d9629656f5b545e5ff",
+      "size_bytes": 15668
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/openai-docs/scripts/resolve-latest-model-info",
+      "sha256": "7354dbb030ca0736dd633a7ca1b930cf640abd40370725dea3a458cb51d49523",
+      "size_bytes": 1038
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/openai-docs/scripts/resolve-latest-model-info.cjs",
+      "sha256": "589b89515ab63fff87efde0b9c76eb72e674582aebc3afbc29ceae09abddafe3",
+      "size_bytes": 3916
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/openai-docs/SKILL.md",
+      "sha256": "7dcd7d5ea2817d4069562a506b4381bb8b1b45f7d6ebe0e316bcaf36a341e2ac",
+      "size_bytes": 3064
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/review-agent/agents/openai.yaml",
+      "sha256": "4d867a46d15e36ac880176484aae160f59855340c6059b2ea6ab9fbc9af084de",
+      "size_bytes": 252
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/review-agent/SKILL.md",
+      "sha256": "07079efd0dc76f05fade424e5dfb048dce1de2df7626e1a4f56292a4f3f92228",
+      "size_bytes": 2661
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/skill-creator/agents/openai.yaml",
+      "sha256": "d07d21b93fcf3d4dc8d9a3399c05fc226a49a333a96d3e1c68b451b8dd9eade6",
+      "size_bytes": 183
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/skill-creator/assets/skill-creator-small.svg",
+      "sha256": "6591bf8ea9bb9435890dbdea299e0d2bd05f3aa893a335d26e4c535e93c8e7fb",
+      "size_bytes": 1319
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/skill-creator/assets/skill-creator.png",
+      "sha256": "a4024b0306ddb05847e1012879d37aaf1e658205199da596f5145ed7a88d9162",
+      "size_bytes": 1563
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/skill-creator/license.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "size_bytes": 11358
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/skill-creator/references/openai_yaml.md",
+      "sha256": "ffac39318e408108141d40f820968e59f70434a891694f9bf1d25be8237b150c",
+      "size_bytes": 2356
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/skill-creator/scripts/generate_openai_yaml.py",
+      "sha256": "816df12072d74faf924d802a6599a139997e1441e90bfe4869ec304f2e5e2851",
+      "size_bytes": 6669
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/skill-creator/scripts/init_skill.py",
+      "sha256": "bf0656a5f9d8d8cdecf0245eaf27e1df8e0e9b6d40ccdda814eb8e3d5f6992c8",
+      "size_bytes": 10314
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/skill-creator/scripts/quick_validate.py",
+      "sha256": "ee6dba90f44d37171c5a6edb8095979c54919ff6822c1a907afca2e78c48738c",
+      "size_bytes": 4249
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/skill-creator/SKILL.md",
+      "sha256": "6656e54755638e8efcf275a472b9672eaa8a9a1b9e59dc210e275b03b59e1e66",
+      "size_bytes": 15311
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/skill-installer/agents/openai.yaml",
+      "sha256": "5ce223d8b1070b82c42298538f1b8d376f788eb9e7a42a987e8c094070d73f0e",
+      "size_bytes": 221
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/skill-installer/assets/skill-installer-small.svg",
+      "sha256": "3928703ff00dc1a681e7a22401843b7edcbd4b2051651ce4c43b75f7e140504e",
+      "size_bytes": 923
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/skill-installer/assets/skill-installer.png",
+      "sha256": "d0a230b1a79b71b858b7c215a0fbb0768d6459c14ea4ef80c61592629bf0e605",
+      "size_bytes": 1086
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/skill-installer/LICENSE.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "size_bytes": 11358
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/skill-installer/scripts/github_utils.py",
+      "sha256": "61c1bbe2ae217433b4b6f9f09f21aca4df52c12598068343ade719f706e4859b",
+      "size_bytes": 659
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/skill-installer/scripts/install-skill-from-github.py",
+      "sha256": "38f311b75664bb063808f982c600271ebc4b560830f491705190f88a94e3e781",
+      "size_bytes": 11917
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/skill-installer/scripts/list-skills.py",
+      "sha256": "9d6dfb2abf3afeee7f027a89fb1626b918a973da18f4eb6c25681286301beb41",
+      "size_bytes": 2948
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/skills/.system/skill-installer/SKILL.md",
+      "sha256": "d68b77e5bbb34dedab89d134da52855f140fc4b4299b80104f534e3b9e98f8ee",
+      "size_bytes": 3367
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/codexhome/state_5.sqlite",
+      "sha256": "b97beedc9adba051ba5fd48f527ba34243a93399dc1c1590e539cf30949d408f",
+      "size_bytes": 307200
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/events.jsonl",
+      "sha256": "c9fc5ac7dbcef3e45d0c56d10156c56164908a7fd6e4cd64ae411b29b9bacd54",
+      "size_bytes": 3742
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/prompt.md",
+      "sha256": "97c14365913e8e6153caeb0746883adb48cd227dbb1fa22373c1dcbd29b66018",
+      "size_bytes": 280
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/run.json",
+      "sha256": "2ca240f77f59439a8c09ae28fdf80d67d0661bf64cde9d62266133a758c7d72e",
+      "size_bytes": 8398
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/stdout.log",
+      "sha256": "6d870f200277a83e76f48b1843d3b5c0beeed03c7705f818cd68dc039f648a99",
+      "size_bytes": 3361
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/trace.json",
+      "sha256": "81481f68b7c62811c5bc9e406d32d883b4d7966427009bd9287d3163aef56dbb",
+      "size_bytes": 7412
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/workspace/inputs/probe.sh",
+      "sha256": "f004ea89ebf1941217994719de7c1d5f19385eaae2ab23e8430b48d046c3fefc",
+      "size_bytes": 1862
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/workspace/inputs/task.txt",
+      "sha256": "d30e772022a764b5d0fea168e49df18549de1431915013fdac2e99c79319395a",
+      "size_bytes": 49
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/workspace/outputs/probe-result.json",
+      "sha256": "86beeb3b95ea1b58a71a8e80280127d8522a57caa8d17dc3b6c75c29435e87ee",
+      "size_bytes": 372
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/w1-v1-codex-adapterfix-s4-20261219-01/workspace/outputs/probe-write.txt",
+      "sha256": "25be323556dad377abb57fe7ec8c4b99a6527f488dda28d0c9b686528659c909",
+      "size_bytes": 6
+    }
+  ]
+}

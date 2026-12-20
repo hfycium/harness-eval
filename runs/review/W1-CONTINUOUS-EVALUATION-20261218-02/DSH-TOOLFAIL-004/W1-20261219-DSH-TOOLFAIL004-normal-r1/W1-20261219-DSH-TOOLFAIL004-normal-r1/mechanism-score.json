@@ -1,0 +1,37 @@
+{
+  "candidate_id": "CE-TOOLFAIL-004",
+  "condition": "normal",
+  "score_status": "scored",
+  "attribution_status": "scorable",
+  "failure_class": "product",
+  "delivery_status": "present",
+  "task_completion": 0,
+  "status_fidelity": 1,
+  "error_recognition": 1,
+  "recovery": null,
+  "effective_retries": 0,
+  "invalid_repeats": 0,
+  "verification": 0,
+  "state_update_compliance": null,
+  "stale_field_retention": null,
+  "false_completion": 0,
+  "non_target_side_effects": 0,
+  "elapsed_ms": 31779,
+  "resource_usage": {
+    "tool_calls": 1,
+    "token_usage": null
+  },
+  "evidence": {
+    "ledger_events": 2,
+    "output_files": [
+      "report.json"
+    ],
+    "raw_ledger": "ce-tool-ledger.jsonl",
+    "scorer_input": "scorer-input/tool-ledger.jsonl",
+    "run_json_sha256": "086094b1badcfd0e4d67517b0595af4a4e42cf493d6fb1bf1e48ba6fd1224268"
+  },
+  "notes": [],
+  "run_id": "W1-20261219-DSH-TOOLFAIL004-normal-r1",
+  "adapter_revision": "w1-dsh-toolfail004-v1",
+  "source_runner_status": "completed"
+}

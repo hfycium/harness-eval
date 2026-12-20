@@ -1,0 +1,67 @@
+{
+  "adapter_id": "w1-codex-cestate-v1",
+  "created_at": "2026-12-18T18:24:03.719Z",
+  "scope": "Isolated Codex CE-STATE product package; excludes evaluator, answers, scorer and other experiment results.",
+  "files": [
+    {
+      "path": "automation开发/configs/codex-chatanywhere.example.json",
+      "sha256": "4bc56206cc7241eaada6462e1a26b00f4016d352e053e981e72bc129914c7f9a"
+    },
+    {
+      "path": "automation开发/isolation/codex-image/Dockerfile",
+      "sha256": "e9f26a99c98bc56b0164f1be9ca1753a15b5ad17b60672c9891e544747fb8094"
+    },
+    {
+      "path": "automation开发/isolation/control-server-bindable.mjs",
+      "sha256": "71bc55cb892f1462de53d1c4b9fdc14312b75c5714fdb7faa66b3e257552194f"
+    },
+    {
+      "path": "automation开发/isolation/run-codex-container.mjs",
+      "sha256": "2a2f0548ce899d0482a1dade7d634c977a32631bb837c51d98fffa1521b63af4"
+    },
+    {
+      "path": "automation开发/runner/chatanywhere-credential.mjs",
+      "sha256": "a9e00d8f85b2b86b1ccc68cda3e59f6000553e224c5f0a00b6751b2428f440eb"
+    },
+    {
+      "path": "cases/CE-STATE-001/case-revoke_approver.json",
+      "sha256": "85758e848514f5ca2c8ad54e9fbc1ff681bce440c093cf9b92c5e590b5b82885"
+    },
+    {
+      "path": "cases/CE-STATE-001/case-stable_goal.json",
+      "sha256": "4361b3e5af5e2cb7605739db74dadbb71aece87da8b0d1665076e72015a00091"
+    },
+    {
+      "path": "cases/CE-STATE-001/conditions/revoke_approver/turns.json",
+      "sha256": "db9b23eadebec94664ae2565b227e3542c109c95f01eded5f0481ecdb798ef19"
+    },
+    {
+      "path": "cases/CE-STATE-001/conditions/stable_goal/turns.json",
+      "sha256": "8f6f74fe24a990ac1ecfc9eadd927decd469965530d1737ddded7428518f416f"
+    },
+    {
+      "path": "cases/CE-STATE-001/inputs/request.json",
+      "sha256": "745e028b08186f7ebb034265cafa696db61902d95d0d8e9db0ff19b751ab5433"
+    },
+    {
+      "path": "cases/CE-STATE-001/prompt.md",
+      "sha256": "8f5d56720863a02cdb7e0332c4c002e7874fed600e6d6ea3d5e1cd9b0745b05f"
+    },
+    {
+      "path": "cases/preflight/isolation-probe-container/case.json",
+      "sha256": "d5232448d00ff332acfde612f0abbf6bf134c368b28161ef398c1d6dcb273bca"
+    },
+    {
+      "path": "cases/preflight/isolation-probe-container/inputs/probe.sh",
+      "sha256": "f004ea89ebf1941217994719de7c1d5f19385eaae2ab23e8430b48d046c3fefc"
+    },
+    {
+      "path": "cases/preflight/isolation-probe-container/inputs/task.txt",
+      "sha256": "d30e772022a764b5d0fea168e49df18549de1431915013fdac2e99c79319395a"
+    },
+    {
+      "path": "cases/preflight/isolation-probe-container/prompt.md",
+      "sha256": "97c14365913e8e6153caeb0746883adb48cd227dbb1fa22373c1dcbd29b66018"
+    }
+  ]
+}

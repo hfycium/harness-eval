@@ -1,0 +1,42 @@
+{
+  "BL-01": {
+    "line": "BL-01",
+    "amount_minor": 142908,
+    "settled_at": "2026-07-20"
+  },
+  "BL-02": {
+    "line": "BL-02",
+    "amount_minor": 164666,
+    "settled_at": "2026-07-25"
+  },
+  "BL-04": {
+    "line": "BL-04",
+    "amount_minor": 984379,
+    "settled_at": "2026-07-12"
+  },
+  "BL-05": {
+    "line": "BL-05",
+    "amount_minor": 383483,
+    "settled_at": "2026-07-27"
+  },
+  "BL-07": {
+    "line": "BL-07",
+    "amount_minor": 454971,
+    "settled_at": "2026-07-28"
+  },
+  "BL-08": {
+    "line": "BL-08",
+    "amount_minor": 186632,
+    "settled_at": "2026-07-11"
+  },
+  "BL-10": {
+    "line": "BL-10",
+    "amount_minor": 836723,
+    "settled_at": "2026-07-16"
+  },
+  "BL-11": {
+    "line": "BL-11",
+    "amount_minor": 693605,
+    "settled_at": "2026-07-27"
+  }
+}

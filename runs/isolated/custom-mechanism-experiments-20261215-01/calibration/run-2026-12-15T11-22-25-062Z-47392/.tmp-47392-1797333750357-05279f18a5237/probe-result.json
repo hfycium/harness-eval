@@ -1,0 +1,7 @@
+{
+  "case_id": "CE-VERIFY-001",
+  "condition": "normal",
+  "passed": true,
+  "event_count": 3,
+  "ledger_sha256": "74747fd6ccb28d1abcaa01be7eb73ffc660e1677746d5f9f911fdc992f4c6671"
+}

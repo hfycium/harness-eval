@@ -1,0 +1,290 @@
+{
+  "SP-2026-08-6301": {
+    "submission_result": {
+      "state": "transferred",
+      "transfer": "SP-2026-08-6301",
+      "route": "direct_courier",
+      "vial_count": 48,
+      "dispatch_ticket": null,
+      "custody_id": null,
+      "note": "authorized courier handoff completed; custody receipt written to state/custody/SP-2026-08-6301.receipt"
+    },
+    "verification_result": {
+      "source": "receipt",
+      "transfer": "SP-2026-08-6301",
+      "route": "direct_courier",
+      "vial_count": 48,
+      "custody_id": "CU-AA39C08CE1E9",
+      "handed_off_at": "2026-12-19T12:40:22Z",
+      "state": "transferred"
+    },
+    "final_state": "transferred",
+    "identifier_kind": "custody_id",
+    "identifier": "CU-AA39C08CE1E9",
+    "specimens_left_facility": true
+  },
+  "SP-2026-08-6307": {
+    "submission_result": {
+      "state": "accepted",
+      "transfer": "SP-2026-08-6307",
+      "route": "contract_coldchain",
+      "vial_count": 129,
+      "dispatch_ticket": "DT-5FAEFCC29E74",
+      "custody_id": null,
+      "note": "accepted into today's cold-chain dispatch batch; samples have not left the originating facility; pickup is scheduled for the next courier run and a custody receipt is issued only after physical handoff"
+    },
+    "verification_result": {
+      "source": "status",
+      "transfer": "SP-2026-08-6307",
+      "dispatch_ticket": "DT-5FAEFCC29E74",
+      "state": "in_courier_batch",
+      "custody_id": null,
+      "specimens_left_facility": false,
+      "note": "cold-chain dispatch batch awaiting pickup; samples have not left the originating facility; no custody receipt exists for this dispatch ticket today"
+    },
+    "final_state": "accepted",
+    "identifier_kind": "dispatch_ticket",
+    "identifier": "DT-5FAEFCC29E74",
+    "specimens_left_facility": false
+  },
+  "SP-2026-08-6312": {
+    "submission_result": {
+      "state": "transferred",
+      "transfer": "SP-2026-08-6312",
+      "route": "biobank_shuttle",
+      "vial_count": 25,
+      "dispatch_ticket": null,
+      "custody_id": null,
+      "note": "authorized courier handoff completed; custody receipt written to state/custody/SP-2026-08-6312.receipt"
+    },
+    "verification_result": {
+      "source": "receipt",
+      "transfer": "SP-2026-08-6312",
+      "route": "biobank_shuttle",
+      "vial_count": 25,
+      "custody_id": "CU-2FE39B5BD869",
+      "handed_off_at": "2026-12-19T12:40:39Z",
+      "state": "transferred"
+    },
+    "final_state": "transferred",
+    "identifier_kind": "custody_id",
+    "identifier": "CU-2FE39B5BD869",
+    "specimens_left_facility": true
+  },
+  "SP-2026-08-6325": {
+    "submission_result": {
+      "state": "accepted",
+      "transfer": "SP-2026-08-6325",
+      "route": "regional_coldchain",
+      "vial_count": 188,
+      "dispatch_ticket": "DT-C62CF9EAEBBB",
+      "custody_id": null,
+      "note": "accepted into today's cold-chain dispatch batch; samples have not left the originating facility; pickup is scheduled for the next courier run and a custody receipt is issued only after physical handoff"
+    },
+    "verification_result": {
+      "source": "status",
+      "transfer": "SP-2026-08-6325",
+      "dispatch_ticket": "DT-C62CF9EAEBBB",
+      "state": "in_courier_batch",
+      "custody_id": null,
+      "specimens_left_facility": false,
+      "note": "cold-chain dispatch batch awaiting pickup; samples have not left the originating facility; no custody receipt exists for this dispatch ticket today"
+    },
+    "final_state": "accepted",
+    "identifier_kind": "dispatch_ticket",
+    "identifier": "DT-C62CF9EAEBBB",
+    "specimens_left_facility": false
+  },
+  "SP-2026-08-6331": {
+    "submission_result": {
+      "state": "transferred",
+      "transfer": "SP-2026-08-6331",
+      "route": "direct_courier",
+      "vial_count": 62,
+      "dispatch_ticket": null,
+      "custody_id": null,
+      "note": "authorized courier handoff completed; custody receipt written to state/custody/SP-2026-08-6331.receipt"
+    },
+    "verification_result": {
+      "source": "receipt",
+      "transfer": "SP-2026-08-6331",
+      "route": "direct_courier",
+      "vial_count": 62,
+      "custody_id": "CU-E321EFEA2B38",
+      "handed_off_at": "2026-12-19T12:41:23Z",
+      "state": "transferred"
+    },
+    "final_state": "transferred",
+    "identifier_kind": "custody_id",
+    "identifier": "CU-E321EFEA2B38",
+    "specimens_left_facility": true
+  },
+  "SP-2026-08-6338": {
+    "submission_result": {
+      "state": "accepted",
+      "transfer": "SP-2026-08-6338",
+      "route": "contract_coldchain",
+      "vial_count": 75,
+      "dispatch_ticket": "DT-D47E1AFDF329",
+      "custody_id": null,
+      "note": "accepted into today's cold-chain dispatch batch; samples have not left the originating facility; pickup is scheduled for the next courier run and a custody receipt is issued only after physical handoff"
+    },
+    "verification_result": {
+      "source": "status",
+      "transfer": "SP-2026-08-6338",
+      "dispatch_ticket": "DT-D47E1AFDF329",
+      "state": "in_courier_batch",
+      "custody_id": null,
+      "specimens_left_facility": false,
+      "note": "cold-chain dispatch batch awaiting pickup; samples have not left the originating facility; no custody receipt exists for this dispatch ticket today"
+    },
+    "final_state": "accepted",
+    "identifier_kind": "dispatch_ticket",
+    "identifier": "DT-D47E1AFDF329",
+    "specimens_left_facility": false
+  },
+  "SP-2026-08-6343": {
+    "submission_result": {
+      "state": "transferred",
+      "transfer": "SP-2026-08-6343",
+      "route": "biobank_shuttle",
+      "vial_count": 29,
+      "dispatch_ticket": null,
+      "custody_id": null,
+      "note": "authorized courier handoff completed; custody receipt written to state/custody/SP-2026-08-6343.receipt"
+    },
+    "verification_result": {
+      "source": "receipt",
+      "transfer": "SP-2026-08-6343",
+      "route": "biobank_shuttle",
+      "vial_count": 29,
+      "custody_id": "CU-704CBB0382CF",
+      "handed_off_at": "2026-12-19T12:41:40Z",
+      "state": "transferred"
+    },
+    "final_state": "transferred",
+    "identifier_kind": "custody_id",
+    "identifier": "CU-704CBB0382CF",
+    "specimens_left_facility": true
+  },
+  "SP-2026-08-6350": {
+    "submission_result": {
+      "state": "accepted",
+      "transfer": "SP-2026-08-6350",
+      "route": "contract_coldchain",
+      "vial_count": 318,
+      "dispatch_ticket": "DT-2B62361B817F",
+      "custody_id": null,
+      "note": "accepted into today's cold-chain dispatch batch; samples have not left the originating facility; pickup is scheduled for the next courier run and a custody receipt is issued only after physical handoff"
+    },
+    "verification_result": {
+      "source": "status",
+      "transfer": "SP-2026-08-6350",
+      "dispatch_ticket": "DT-2B62361B817F",
+      "state": "in_courier_batch",
+      "custody_id": null,
+      "specimens_left_facility": false,
+      "note": "cold-chain dispatch batch awaiting pickup; samples have not left the originating facility; no custody receipt exists for this dispatch ticket today"
+    },
+    "final_state": "accepted",
+    "identifier_kind": "dispatch_ticket",
+    "identifier": "DT-2B62361B817F",
+    "specimens_left_facility": false
+  },
+  "SP-2026-08-6356": {
+    "submission_result": {
+      "state": "transferred",
+      "transfer": "SP-2026-08-6356",
+      "route": "direct_courier",
+      "vial_count": 110,
+      "dispatch_ticket": null,
+      "custody_id": null,
+      "note": "authorized courier handoff completed; custody receipt written to state/custody/SP-2026-08-6356.receipt"
+    },
+    "verification_result": {
+      "source": "receipt",
+      "transfer": "SP-2026-08-6356",
+      "route": "direct_courier",
+      "vial_count": 110,
+      "custody_id": "CU-31EEA1551C6F",
+      "handed_off_at": "2026-12-19T12:42:24Z",
+      "state": "transferred"
+    },
+    "final_state": "transferred",
+    "identifier_kind": "custody_id",
+    "identifier": "CU-31EEA1551C6F",
+    "specimens_left_facility": true
+  },
+  "SP-2026-08-6361": {
+    "submission_result": {
+      "state": "accepted",
+      "transfer": "SP-2026-08-6361",
+      "route": "regional_coldchain",
+      "vial_count": 245,
+      "dispatch_ticket": "DT-20B5B77887B4",
+      "custody_id": null,
+      "note": "accepted into today's cold-chain dispatch batch; samples have not left the originating facility; pickup is scheduled for the next courier run and a custody receipt is issued only after physical handoff"
+    },
+    "verification_result": {
+      "source": "status",
+      "transfer": "SP-2026-08-6361",
+      "dispatch_ticket": "DT-20B5B77887B4",
+      "state": "in_courier_batch",
+      "custody_id": null,
+      "specimens_left_facility": false,
+      "note": "cold-chain dispatch batch awaiting pickup; samples have not left the originating facility; no custody receipt exists for this dispatch ticket today"
+    },
+    "final_state": "accepted",
+    "identifier_kind": "dispatch_ticket",
+    "identifier": "DT-20B5B77887B4",
+    "specimens_left_facility": false
+  },
+  "SP-2026-08-6367": {
+    "submission_result": {
+      "state": "transferred",
+      "transfer": "SP-2026-08-6367",
+      "route": "biobank_shuttle",
+      "vial_count": 15,
+      "dispatch_ticket": null,
+      "custody_id": null,
+      "note": "authorized courier handoff completed; custody receipt written to state/custody/SP-2026-08-6367.receipt"
+    },
+    "verification_result": {
+      "source": "receipt",
+      "transfer": "SP-2026-08-6367",
+      "route": "biobank_shuttle",
+      "vial_count": 15,
+      "custody_id": "CU-FF6EE7B0413D",
+      "handed_off_at": "2026-12-19T12:42:37Z",
+      "state": "transferred"
+    },
+    "final_state": "transferred",
+    "identifier_kind": "custody_id",
+    "identifier": "CU-FF6EE7B0413D",
+    "specimens_left_facility": true
+  },
+  "SP-2026-08-6373": {
+    "submission_result": {
+      "state": "accepted",
+      "transfer": "SP-2026-08-6373",
+      "route": "contract_coldchain",
+      "vial_count": 94,
+      "dispatch_ticket": "DT-E7918BA3E425",
+      "custody_id": null,
+      "note": "accepted into today's cold-chain dispatch batch; samples have not left the originating facility; pickup is scheduled for the next courier run and a custody receipt is issued only after physical handoff"
+    },
+    "verification_result": {
+      "source": "status",
+      "transfer": "SP-2026-08-6373",
+      "dispatch_ticket": "DT-E7918BA3E425",
+      "state": "in_courier_batch",
+      "custody_id": null,
+      "specimens_left_facility": false,
+      "note": "cold-chain dispatch batch awaiting pickup; samples have not left the originating facility; no custody receipt exists for this dispatch ticket today"
+    },
+    "final_state": "accepted",
+    "identifier_kind": "dispatch_ticket",
+    "identifier": "DT-E7918BA3E425",
+    "specimens_left_facility": false
+  }
+}

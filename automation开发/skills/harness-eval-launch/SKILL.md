@@ -9,9 +9,9 @@ description: Route Harness evaluations through the project Runner or Mac Compute
 
 ## 启动前
 
-1. 在包含 `automation开发/run-eval.mjs` 的交付仓库根目录工作，先读 `automation开发/README.md` 的运行准备、选择产品及对应接入说明。确认用户要求执行的 case、Harness、配置与超时；缺少必要信息时先查询本仓库，仍不能确定时询问用户。任务包只包含该 case 必需的输入。
+1. 在包含 `automation开发/run-eval.mjs` 的交付仓库根目录工作，并先按 `docs/评测流程与协作规范.md` 的 S0–S9 SOP 定位本任务所处阶段。读取当前 work-item 的 `experiment_lifecycle`（新实验必填）和 allowlist；S7 正式准入未通过或执行类别门禁未通过时不得调用产品。先读 `automation开发/README.md` 的运行准备、选择产品及对应接入说明。确认用户要求执行的 case、Harness、配置与超时；缺少必要信息时先查询本仓库，仍不能确定时询问用户。任务包只包含该 case 必需的输入。
 2. 对面板待办先检查准入与评分校准。题面、答案或评分器有未解决的实质歧义时排除，不启动产品；准入待定时先补证据。若 run 和产物有效但评分侧有问题，对原产物重新评分并保留旧分；若输入、会话、环境或回收导致结果无效，定位并修复后用新 run 重跑；有效产物只是答案不符时正常评分与归因，不为追求通过而重跑。详细分流见仓库[评测流程与协作规范](../../../docs/评测流程与协作规范.md)。
-3. 对每个重点分差、异常、诚信判定及报告核心案例，按[归因与独立复核规范](../../../docs/归因与独立复核规范.md)记录最早有证据支持的偏差、责任分类、竞争解释、可信程度和处置。 Harness 归因须有调用链证据或针对性复现；证据不足时写未确定并给出判别检查。机器核对、AI 独立复核和真人复核分别记录，不能把计划复核写成已完成。
+3. 对每个重点分差、异常、诚信判定及报告核心案例，按[归因与独立复核规范](../../../docs/归因与独立复核规范.md)记录最早有证据支持的偏差、责任分类、竞争解释、可信程度和处置。Harness 归因须有调用链证据或针对性复现；证据不足时写未确定并给出判别检查。机器核对和适用的 AI 独立复核分别记录。仅官方规则明确要求真人或主对话指定未决重大争议时才设真人复核待办，并引用依据；AI 不冒充真人，计划不写成已完成。
 4. 通过 `automation开发/adapters/registry.mjs` 核对可用产品和入口支持。默认路由为工作站 Codex/DSH CLI；Mac WorkBuddy、豆包工作、元宝客户端走 Computer Use。Connector/API 仅在任务明确测试该接入路径时选择；先记录入口与运行条件，不与客户端 Computer Use 结果合并。不要假设登录、模型、权限、附件或产物回收已通过验收。
 5. 从对话确定题目、一个或多个产品、需要的模型和运行方式。Runner 每次运行一个 case 和一个产品；可用 `node automation开发/run-eval.mjs batch run --plan <计划.json>` 串行调度显式列出的、且兼容 Runner 的任务，并用 `batch summary --batch <批次目录>` 查看汇总。计划示例见 `automation开发/configs/batch-text-smoke.example.json`，当前批量评分仅支持文本精确验收；SpreadsheetBench 评分仍使用单次 Runner。Mac Computer Use 人工任务不能当作 Runner 批次运行。并行调度尚未实现，人工交互、共享 profile 或队列不可假定能并行。
 6. Codex 模型通过适配器配置选择，DSH 使用 profile 和 patch；检查实际配置允许的值。WorkBuddy、豆包工作和元宝的模型可控性须以当前产品证据为准，未知时如实报告。区分请求的模型、实际生效模型及其证据；不把相同模型名视为已验证一致。密钥通过既有凭据机制注入，不记录明文。
@@ -29,12 +29,22 @@ description: Route Harness evaluations through the project Runner or Mac Compute
 用户只说“切换 Codex 模型”而未给模型和任务时，先询问目标模型；有模型但无任务时完成切换并报告活动配置路径，不启动任务。
 ## 启动与路由
 
-Runner 命令只用于已接入 Runner 的 CLI/API/Connector 路径。从仓库根启动 `node automation开发/run-eval.mjs run --case <case路径> --harness <产品ID> [--config <配置路径>] [--timeout <秒>]`。路径使用当前机器实际值；凭据只通过既有环境机制输入，不向用户索要明文密钥。无测试运行授权时不要启动产品或发布任务。Mac 上直接用 Computer Use 操作客户端时，不要把这条 Runner 命令说成已启动产品；按 allowlist 和人工操作卡记录客户端会话、输入、产物及状态。
+Runner 命令只用于已接入 Runner 的 CLI/API/Connector 路径。从仓库根启动 `node automation开发/run-eval.mjs run --case <case路径> --harness <产品ID> --condition-id <冻结条件ID> --repeat-index <正整数> [--instance-id <实例ID>] [--config <配置路径>] [--profile <档位>] [--timeout <秒>]`。批次计划逐项填写 `condition_id` 与 `repeat_index`；两种入口使用同一个规范身份键（含版本、产品、输入/提示/评分哈希和有效运行配置）。缺少身份字段即在产品进程启动前阻断。路径使用当前机器实际值；凭据只通过既有环境机制输入，不向用户索要明文密钥。无测试运行授权时不要启动产品或发布任务。Mac 上直接用 Computer Use 操作客户端时，不要把这条 Runner 命令说成已启动产品；按 allowlist 和人工操作卡记录客户端会话、输入、产物及状态。
+
+重复派发前检查 ledger 的所有匹配项。`reserved`、`running`、`unknown` 或不能解析的旧记录必须先核实真实产品/session/队列状态；即使有 `--rerun-of`、原因和授权人，也不得直接重新登记。只有仓库内证据核验并通过 `node automation开发/workflow/reconcile-dispatch-state.mjs` 记录终态后，才能评估复跑授权。`run_id`、批次名和包装路径不是身份维度；不得为避重而改名。旧 v1 账本保留，身份映射不明时保守阻断。
+
+人工核实材料采用 `dispatch-state-observation-v1`，必须包含状态、核验时间、核验人、原因及带路径和 SHA-256 的证据引用；记录 `not_started` 时还必须证明检查过 ledger 和产品 session/queue。状态核验 CLI 验证引用哈希；条件不满足时 claim 继续保持未决。
 
 题包需传到执行端时，先核对可信来源、清单和 SHA-256，接收端重新核对；只传输入与提示，答案和评分材料留在评测侧。Mac 上的 WorkBuddy、豆包工作、元宝常规 GUI 评测由 Computer Use 操作客户端：给出具体产品/模式、新建空白会话、附件、逐字提示、附件卡核对、产物路径与停止条件；附件未确认时不提交，不声称 Agent 已替用户操作。
 
 - Codex/DSH：持续关注进程、结束状态和 run 目录；按 README 的产品说明报告结果及尚未验证项。
 - Mac GUI 常规评测（WorkBuddy、豆包工作、元宝）：用 Computer Use 新建对应产品的空白会话并完成上传/提交/回收；不调用队列领取工具。当前无法操作客户端时，给用户可复制操作步骤。
+
+Mac GUI 黑盒探索按 [SOP 的独立产品 S4 规则](../../../docs/评测流程与协作规范.md#mac-gui-黑盒探索的-s4) 执行。侧栏历史可见、内部请求/工具轨迹不可见、服务端模型身份未知和精确 Token 不可得，单独记录为证据缺口，不单独阻塞探索；不得把界面可见推断成产品读取或答案污染。每款产品独立完成空白会话、冻结输入、适用合成 canary、可见交互及最终产物回收验证。一次性回报所有产品 S4 结果后，由管理端对通过产品批量核 D13 并回传 run IDs；收到 ID 后立即继续已授权 arm，不等待其他产品，也不在 Mac 自造身份。
+
+对 GUI 的每条提示固定 UTF-8 原文和 SHA-256；使用剪贴板粘贴，发送前读取输入框逐字比对，点击可见发送控件后再核验消息气泡。任何截短、变更、错序或无法回读均记录 `execution_input_integrity_failure`，停止受影响 arm，禁止重发正式消息。产品交互只用 Computer Use；管理端可用项目 SSH 只读核验/回收产品明确报告的单个绝对产物路径，严禁 SSH 操控产品或扫描历史目录。
+
+多轮后续指令只保存在控制端并由控制器逐轮发送。题包传输不得包含完整 `turns.json` 或执行卡；S4 使用 `product_visible_files` 精确清单核对产品可见文件及哈希，并确认禁止文件不存在。GUI 端记录实际附件和可见文件范围；无法确认未来材料隔离时标记为 `not_executed`/blocked，不把 SHA 清单通过当成隔离通过。
 
 ### 可选：WorkBuddy / 豆包 Connector 队列测试
 
@@ -82,6 +92,8 @@ Connector/队列能力的当前验收状态以对应 README 与验收记录为�
 
 ## 执行端回传后
 
+按 SOP 中的传输状态序列核对每个持久化步骤：本地准备、清单/哈希、发送、执行端复核、执行、回传清单、接收、接收侧复核、评分归档。后一步未通过不得把整体状态写成已回收；“Mac 已完成”只有在本机评测侧收件、哈希和 run/session 关联核对后才能转为待评分。收件侧不得覆盖旧路径。
+
 Mac/工作站或其操作对话回报完成后，不以回报文本代替接收端核验。按仓库[评测流程与协作规范](../../../docs/评测流程与协作规范.md)执行闭环：
 
 1. 从执行端的逐项状态表定位本次任务。核对任务/批次、case 版本、产品、实例、session/run、输入与提示哈希、可见模式/模型、时间和 token 来源、产物路径/大小/哈希、回复摘要与异常；如可见，记录工具/命令、网络域名与查询意图、文件访问范围及日志来源；缺失值保留 `unknown`/“未记录”。
@@ -97,3 +109,6 @@ Mac/工作站或其操作对话回报完成后，不以回报文本代替接收�
 准备或执行回报后不要停在报告。逐实例维护 `docs/schemas/evaluation-work-item.schema.json` 对应状态，每完成一步运行只读检查器 `automation开发/workflow/advance-work-items.mjs` 并依据证据继续：未准备→准备；未准入→题面/答案/评分器校准；未运行→按设备核验和启动；已完成未回收→回收并验哈希；有效产物未评分→本机统一评分；scorer 异常→版本化修复/校准并复评同一产物；运行/传输异常→留存旧 attempt、修复后新 run；有效产品失败→按合同评分归因，不为追求成功重跑；歧义→排除当前版本；确认作弊→保留原分、另记报告 0；完成评分后继续归因、独立复核、面板同步并提交验收。
 
 单项阻塞不停止其他独立工作。只有无其他可推进项且需要用户权限/凭据/设备/决策，或最多两次合理修复失败，才提交具体阻塞暂停。执行端只能标为 submitted/pending acceptance；主对话负责最终接受/退回。历史尝试与 current effective run 分开；未知分值不补 0。Mac/工作站的实际检查必须在对应设备完成。离线流程回放测试为 `node --test automation开发/workflow/advance-work-items.test.mjs`，它不启动产品。
+# S4 container execution contract
+
+Before starting Codex or DSH, run the case's task-level `execution_contract` through the shared container preflight. Preserve SHA checks and also verify declared file type/mode/access as the actual runtime user, output-directory writeability, cwd, mount targets and ro/rw modes, interpreter versions, required tools, and explicit non-model smoke probes. Record every check as `passed`, `failed`, `not_executed`, or explicitly `not_applicable` with a reason. Missing runtime evidence is `not_executed`, never a pass. A failed required check must stop before launching the product CLI and be recorded with a precise path/tool error. Never recursively chmod task inputs. See the authoritative [S4 procedure](../../../docs/评测流程与协作规范.md#s4-执行合同与容器内预检) and [contract example](../../isolation/execution-contract.example.json).

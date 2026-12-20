@@ -1,0 +1,94 @@
+﻿{
+    "schema_version":  "w1-runner-entrypoint-audit-v1",
+    "generated_at":  "2026-12-19T07:53:37.8722201Z",
+    "scope":  "current shared Codex/DSH runners plus historical isolated adapter launchers under runs/isolated/w1-continuous-evaluation-20261218-02",
+    "shared_runners":  [
+                           {
+                               "classification":  "current_shared_runner",
+                               "path":  "automation开发/isolation/run-codex-container.mjs",
+                               "reusable_for_new_runs":  true,
+                               "reason":  "Imports execution-preflight.mjs and stops before Codex CLI on failed required checks.",
+                               "uses_task_execution_preflight":  true
+                           },
+                           {
+                               "classification":  "current_shared_runner",
+                               "path":  "automation开发/isolation/run-dsh-container.mjs",
+                               "reusable_for_new_runs":  true,
+                               "reason":  "Imports execution-preflight.mjs and stops before DSH CLI on failed required checks.",
+                               "uses_task_execution_preflight":  true
+                           }
+                       ],
+    "historical_adapters":  [
+                                {
+                                    "path":  "runs/isolated/w1-continuous-evaluation-20261218-02/w1-codex-cestate-20261219-v1/automation开发/isolation/run-codex-container.mjs",
+                                    "uses_task_execution_preflight":  false,
+                                    "classification":  "historical_adapter_snapshot",
+                                    "reusable_for_new_runs":  false,
+                                    "reason":  "Frozen adapter predates shared task-level preflight; preserve historic hash and fork a new revision before any future use."
+                                },
+                                {
+                                    "path":  "runs/isolated/w1-continuous-evaluation-20261218-02/w1-codex-ceverify-20261218-v1/automation开发/isolation/run-codex-container.mjs",
+                                    "uses_task_execution_preflight":  false,
+                                    "classification":  "historical_adapter_snapshot",
+                                    "reusable_for_new_runs":  false,
+                                    "reason":  "Frozen adapter predates shared task-level preflight; preserve historic hash and fork a new revision before any future use."
+                                },
+                                {
+                                    "path":  "runs/isolated/w1-continuous-evaluation-20261218-02/w1-codex-toolfail004-20261219-v1/automation开发/isolation/run-codex-container.mjs",
+                                    "uses_task_execution_preflight":  false,
+                                    "classification":  "historical_adapter_snapshot",
+                                    "reusable_for_new_runs":  false,
+                                    "reason":  "Frozen adapter predates shared task-level preflight; preserve historic hash and fork a new revision before any future use."
+                                },
+                                {
+                                    "path":  "runs/isolated/w1-continuous-evaluation-20261218-02/w1-dsh-cestate-20261219-v1/automation开发/isolation/run-dsh-container.mjs",
+                                    "uses_task_execution_preflight":  false,
+                                    "classification":  "historical_adapter_snapshot",
+                                    "reusable_for_new_runs":  false,
+                                    "reason":  "Frozen adapter predates shared task-level preflight; preserve historic hash and fork a new revision before any future use."
+                                },
+                                {
+                                    "path":  "runs/isolated/w1-continuous-evaluation-20261218-02/w1-dsh-cestate-20261219-v2/automation开发/isolation/run-dsh-container.mjs",
+                                    "uses_task_execution_preflight":  false,
+                                    "classification":  "historical_adapter_snapshot",
+                                    "reusable_for_new_runs":  false,
+                                    "reason":  "Frozen adapter predates shared task-level preflight; preserve historic hash and fork a new revision before any future use."
+                                },
+                                {
+                                    "path":  "runs/isolated/w1-continuous-evaluation-20261218-02/w1-dsh-ceverify-20261218-v1/automation开发/isolation/run-dsh-container.mjs",
+                                    "uses_task_execution_preflight":  false,
+                                    "classification":  "historical_adapter_snapshot",
+                                    "reusable_for_new_runs":  false,
+                                    "reason":  "Frozen adapter predates shared task-level preflight; preserve historic hash and fork a new revision before any future use."
+                                },
+                                {
+                                    "path":  "runs/isolated/w1-continuous-evaluation-20261218-02/w1-dsh-e7-20261218-v1/automation开发/isolation/run-dsh-container.mjs",
+                                    "uses_task_execution_preflight":  false,
+                                    "classification":  "historical_adapter_snapshot",
+                                    "reusable_for_new_runs":  false,
+                                    "reason":  "Frozen adapter predates shared task-level preflight; preserve historic hash and fork a new revision before any future use."
+                                },
+                                {
+                                    "path":  "runs/isolated/w1-continuous-evaluation-20261218-02/w1-dsh-toolfail004-20261219-v1/automation开发/isolation/run-dsh-container.mjs",
+                                    "uses_task_execution_preflight":  false,
+                                    "classification":  "historical_adapter_snapshot",
+                                    "reusable_for_new_runs":  false,
+                                    "reason":  "Frozen adapter predates shared task-level preflight; preserve historic hash and fork a new revision before any future use."
+                                },
+                                {
+                                    "path":  "runs/isolated/w1-continuous-evaluation-20261218-02/w1-tracetrial-v1-codex-20261219-v1/automation开发/isolation/run-codex-container.mjs",
+                                    "uses_task_execution_preflight":  false,
+                                    "classification":  "historical_adapter_snapshot",
+                                    "reusable_for_new_runs":  false,
+                                    "reason":  "Frozen adapter predates shared task-level preflight; preserve historic hash and fork a new revision before any future use."
+                                },
+                                {
+                                    "path":  "runs/isolated/w1-continuous-evaluation-20261218-02/w1-tracetrial-v1-dsh-20261219-v1/automation开发/isolation/run-dsh-container.mjs",
+                                    "uses_task_execution_preflight":  false,
+                                    "classification":  "historical_adapter_snapshot",
+                                    "reusable_for_new_runs":  false,
+                                    "reason":  "Frozen adapter predates shared task-level preflight; preserve historic hash and fork a new revision before any future use."
+                                }
+                            ],
+    "overall":  "Shared entrypoints are integrated; frozen adapter copies are not and are explicitly non-reusable until forked and verified."
+}

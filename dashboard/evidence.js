@@ -20,6 +20,12 @@ function validPath(path) {
     && !/(credential|secret|token|private|session)/i.test(path);
 }
 
+function looksEncodingImpaired(text) {
+  const cjk = (text.match(/[\u4e00-\u9fa5]/g) ?? []).length;
+  const questionMarks = (text.match(/\?/g) ?? []).length;
+  return questionMarks >= 10 && cjk < questionMarks / 3;
+}
+
 async function loadEvidence() {
   if (!validPath(requestedPath)) {
     sourceLabel.textContent = '来源路径不可用';
@@ -38,6 +44,13 @@ async function loadEvidence() {
     content.textContent = text;
     content.hidden = false;
     status.hidden = true;
+    if (looksEncodingImpaired(text)) {
+      const notice = document.createElement('p');
+      notice.className = 'evidence-impaired';
+      notice.setAttribute('role', 'alert');
+      notice.textContent = '此文件在生成时中文已被替换为问号（原始字符无法恢复）。页面不改写历史文件；请以对应运行/评分记录或该目录下重新导出的版本为准。';
+      content.before(notice);
+    }
   } catch (error) {
     status.textContent = error instanceof TypeError
       ? '无法读取该证据。请从仓库根目录启动本地 HTTP 服务后重试。'

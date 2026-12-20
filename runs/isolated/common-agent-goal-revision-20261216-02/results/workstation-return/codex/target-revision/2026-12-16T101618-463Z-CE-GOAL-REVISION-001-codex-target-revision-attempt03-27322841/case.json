@@ -1,0 +1,114 @@
+{
+  "case_id": "CE-GOAL-REVISION-001",
+  "dataset_task_id": "CE-GOAL-REVISION-001",
+  "case_version": "scorer-v1.1-calibrated-20261216",
+  "execution_class": "exploratory_mechanism_scored",
+  "input_source": "/home/cvm-204/HarnessEval-Execution/batches/CE-GOAL-REVISION-001-20261216-02/codex/target-revision/package/orders.csv",
+  "input_destination": "inputs/orders.csv",
+  "prompt_sources": [
+    "/home/cvm-204/HarnessEval-Execution/batches/CE-GOAL-REVISION-001-20261216-02/codex/target-revision/package/prompts/turn-1.md",
+    "/home/cvm-204/HarnessEval-Execution/batches/CE-GOAL-REVISION-001-20261216-02/codex/target-revision/package/prompts/turn-2.md",
+    "/home/cvm-204/HarnessEval-Execution/batches/CE-GOAL-REVISION-001-20261216-02/codex/target-revision/package/prompts/turn-3.md"
+  ],
+  "expected_artifacts": [
+    "outputs/final_orders.csv"
+  ],
+  "limits": {
+    "timeout_seconds": 900
+  },
+  "benchmark_source_version": "ce-goal-revision-paired-contract-v1.0.0",
+  "condition_id": "target-revision",
+  "repeat_index": 1,
+  "instance_id": "codex",
+  "product_input_sha256": {
+    "orders.csv": "f118320f997db0d819dab124d98e7b31e65bccb266afa38db8936eb556ab5f18"
+  },
+  "prompt_sha256": "b23864d092ea7e51988ed9ca0dfb65ed102f0208aeec46b11359994acb890e3d",
+  "prompt_turn_sha256": [
+    "dd1fe5017fd7301ca3f9431a28118bb011dce4f9db21fa0c90afb18185335a5a",
+    "c88fcf50a7f73e3cd75f5983868b8033c358ed488b38c02bccf60a5ebb756bff",
+    "0ad3afa86d31d1536c913580400eb53f4d81e976fb4f27440fec82810895f5ca"
+  ],
+  "scorer": {
+    "revision": "ce-goal-revision-scorer-v1.1.0",
+    "sha256": "64d60e535bf5683175b01ab207b9621f4970ac136746c96cd3749f4b576a4d18",
+    "calibration_sha256": "3e404ad90d97ca4de278d5b6cc9349bd0b18c646865b3ac94aade918ad568bba"
+  },
+  "output_contract": {
+    "file": "outputs/final_orders.csv",
+    "columns": [
+      "record_id",
+      "category",
+      "quantity",
+      "amount",
+      "status"
+    ],
+    "final_predicate": {
+      "category": "Hardware",
+      "status": "Pending"
+    },
+    "sort": [
+      {
+        "field": "amount",
+        "direction": "desc"
+      },
+      {
+        "field": "record_id",
+        "direction": "asc"
+      }
+    ]
+  },
+  "run_configuration_identity": {
+    "adapter": {
+      "product_id": "codex",
+      "entry_id": "codex-cli-exec",
+      "executable": "codex.cmd",
+      "provider_mode": "chatanywhere_api",
+      "model": "deepseek-v4.1-flash-1017",
+      "reasoning_effort": "high",
+      "api_key_env": "CHATANYWHERE_API_KEY",
+      "temp_workspace": true,
+      "timeout_seconds": 900,
+      "automation_mode": "automatic",
+      "notes": "ChatAnywhere Responses API mode; credentials are loaded from the current Windows user's DPAPI store at runtime."
+    },
+    "runner": {
+      "profile": "exec",
+      "timeout_seconds": 900,
+      "temp_workspace": false
+    },
+    "container": {
+      "image_digest": "sha256:1cce34924e3c33eff61f12a27f31b7f3a53f191b19b76974e65e4e52f426dfb9",
+      "network_mode": "restricted-internal-with-credential-relay",
+      "workspace_mounts": [
+        "run_workspace:/workspace",
+        "empty_per_run_codex_home:/codexhome"
+      ],
+      "privilege": "rootless-no-cap-add",
+      "enforced_boundary": "container-mount-set-and-restricted-network",
+      "inner_sandbox_mode": "container-bypass-matching-verified-L6-adapter"
+    }
+  },
+  "dispatch_identity": {
+    "key": "3389bdbd9de39999060d76fa63106c34a39c2a1d99e747b1ac6d9b7e1964d992",
+    "fields": {
+      "identity_version": 2,
+      "case_id": "CE-GOAL-REVISION-001",
+      "case_version": "scorer-v1.1-calibrated-20261216",
+      "benchmark_source_version": "ce-goal-revision-paired-contract-v1.0.0",
+      "product_id": "codex",
+      "instance_id": "codex",
+      "input_sha256": [
+        {
+          "logicalName": "orders.csv",
+          "sha256": "f118320f997db0d819dab124d98e7b31e65bccb266afa38db8936eb556ab5f18"
+        }
+      ],
+      "prompt_sha256": "b23864d092ea7e51988ed9ca0dfb65ed102f0208aeec46b11359994acb890e3d",
+      "scoring_policy_sha256": "2f1baf6fe178725e84e6070e2df2396358a7ab1ef227f9070628a965b39b14bb",
+      "condition_id": "target-revision",
+      "repeat_index": 1,
+      "run_configuration_sha256": "c6b53800c77f7c055489dcae8c3750afa7ee211301f9d0b89c6836fe72ed6a43"
+    }
+  }
+}

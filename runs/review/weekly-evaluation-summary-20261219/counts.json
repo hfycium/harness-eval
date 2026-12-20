@@ -1,0 +1,40 @@
+{
+  "queue_arms": 25,
+  "submitted_arms": 17,
+  "reported_submissions": 17,
+  "completed_exploratory": 16,
+  "submitted_incomplete": 1,
+  "not_submitted": 8,
+  "by_product": {
+    "Codex": {
+      "submitted": 8,
+      "completed": 8,
+      "incomplete": 0,
+      "unrun": 1
+    },
+    "DSH": {
+      "submitted": 9,
+      "completed": 8,
+      "incomplete": 1,
+      "unrun": 1
+    },
+    "WorkBuddy": {
+      "submitted": 0,
+      "completed": 0,
+      "incomplete": 0,
+      "unrun": 2
+    },
+    "豆包工作": {
+      "submitted": 0,
+      "completed": 0,
+      "incomplete": 0,
+      "unrun": 2
+    },
+    "元宝": {
+      "submitted": 0,
+      "completed": 0,
+      "incomplete": 0,
+      "unrun": 2
+    }
+  }
+}

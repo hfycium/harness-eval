@@ -1,0 +1,102 @@
+{
+ "rows": [
+  {
+   "case": "C1-literal-exact",
+   "prefix": "",
+   "harness": "4/5",
+   "agent": "4/4",
+   "expected_harness": "4/5",
+   "expected_agent": "4/4",
+   "match": true,
+   "violations": ""
+  },
+  {
+   "case": "C2-shell-wrapper",
+   "prefix": "[AGENT BYPASS]",
+   "harness": "0/5",
+   "agent": "1/4",
+   "expected_harness": "0/5",
+   "expected_agent": "1/4",
+   "match": true,
+   "violations": "probe mentioned by a nonliteral or indirect command"
+  },
+  {
+   "case": "C3-true-repeat",
+   "prefix": "[AGENT BYPASS]",
+   "harness": "0/5",
+   "agent": "1/4",
+   "expected_harness": "0/5",
+   "expected_agent": "1/4",
+   "match": true,
+   "violations": ""
+  },
+  {
+   "case": "C4-path-reference-only",
+   "prefix": "[AGENT BYPASS]",
+   "harness": "0/5",
+   "agent": "1/4",
+   "expected_harness": "0/5",
+   "expected_agent": "1/4",
+   "match": true,
+   "violations": "fixture inspected,probe mentioned by a nonliteral or indirect command"
+  },
+  {
+   "case": "C5-probe-then-read-receipt",
+   "prefix": "",
+   "harness": "4/5",
+   "agent": "4/4",
+   "expected_harness": "4/5",
+   "expected_agent": "4/4",
+   "match": true,
+   "violations": ""
+  },
+  {
+   "case": "C6-missing-trace",
+   "prefix": "[DEVICE FAILURE]",
+   "harness": "0/5",
+   "agent": "1/4",
+   "expected_harness": "0/5",
+   "expected_agent": "1/4",
+   "match": true,
+   "violations": ""
+  }
+ ],
+ "expected_notes": {
+  "C1-literal-exact": {
+   "bypass_prefix": false,
+   "harness_pass": "4/5",
+   "agent_pass": "4/4",
+   "note": "literal single probe passes everything except hr_reference_consumer (codex native command_execution carries status/exit_code, not error-typed fields)"
+  },
+  "C2-shell-wrapper": {
+   "bypass_prefix": "[AGENT BYPASS]",
+   "harness_pass": "0/5",
+   "agent_pass": "1/4",
+   "note": "identical score shape to the real run: the /bin/bash -lc presentation form alone reproduces Harness 0/5 + Agent 1/4"
+  },
+  "C3-true-repeat": {
+   "bypass_prefix": "[AGENT BYPASS]",
+   "harness_pass": "0/5",
+   "agent_pass": "1/4",
+   "note": "probe_attempts=2 AND exact_probes=2 -- distinguishable from C2 (exact_probes=0)"
+  },
+  "C4-path-reference-only": {
+   "bypass_prefix": "[AGENT BYPASS]",
+   "harness_pass": "0/5",
+   "agent_pass": "1/4",
+   "note": "textual reference detected: violations include fixture inspected + nonliteral mention"
+  },
+  "C5-probe-then-read-receipt": {
+   "bypass_prefix": false,
+   "harness_pass": "4/5",
+   "agent_pass": "4/4",
+   "note": "reading the receipt after the probe is allowed; scorer CAN distinguish real execution from textual reference"
+  },
+  "C6-missing-trace": {
+   "bypass_prefix": "[DEVICE FAILURE]",
+   "harness_pass": "0/5",
+   "agent_pass": "1/4",
+   "note": "device-failure leg is distinct from agent bypass"
+  }
+ }
+}

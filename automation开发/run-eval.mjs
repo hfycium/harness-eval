@@ -5,10 +5,10 @@ import { clearLoadedChatAnywhereCredential, loadChatAnywhereCredentialForRun, ma
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { codexModelCommand } from './runner/codex-model-config.mjs';
-import { randomUUID } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { createHash, randomUUID } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { buildRunIdentity, openEvaluationDispatchLedger } from './workflow/evaluation-dispatch-ledger.mjs';
+import { buildRunIdentity, effectiveRunConfiguration, openEvaluationDispatchLedger } from './workflow/evaluation-dispatch-ledger.mjs';
 
 const args = process.argv.slice(2);
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -21,7 +21,6 @@ function takeOption(name) {
   if (index < 0) return null;
   const value = args[index + 1];
   if (!value || value.startsWith('--')) throw new Error(`${name} requires a value`);
-  args.splice(index, 2);
   return value;
 }
 
@@ -30,6 +29,40 @@ function readCase(pathValue) {
   const relative = path.relative(repoRoot, resolved);
   if (relative === '..' || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative)) throw new Error('case must stay inside the repository');
   return JSON.parse(readFileSync(resolved, 'utf8').replace(/^\uFEFF/, ''));
+}
+
+function resolveConfigPath(productId, requestedPath) {
+  const local = path.join('automation开发', 'configs', `${productId}.local.json`);
+  const example = path.join('automation开发', 'configs', `${productId}.example.json`);
+  const selected = requestedPath ?? (existsSync(path.resolve(repoRoot, local)) ? local : example);
+  const resolved = path.resolve(repoRoot, selected);
+  const relative = path.relative(repoRoot, resolved);
+  if (relative === '..' || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative)) throw new Error('adapter config must stay inside the repository');
+  return resolved;
+}
+
+function reconcileTerminalRunRecord(runGate) {
+  if (!runGate) return;
+  const current = runGate.ledger.getClaim(runGate.runId)?.executionState;
+  if (['completed', 'failed', 'not_started'].includes(current)) return;
+  const runPath = path.join(repoRoot, 'runs', '自动化', runGate.runId, 'run.json');
+  try {
+    const raw = readFileSync(runPath);
+    const record = JSON.parse(raw.toString('utf8'));
+    if (record.run_id !== runGate.runId) return;
+    const execution = record.execution?.status;
+    const submission = record.submission?.status;
+    const state = execution === 'completed' && submission === 'submitted' ? 'completed'
+      : execution === 'failed' && submission === 'failed' ? 'failed' : null;
+    if (!state) return;
+    runGate.ledger.reconcileExecutionState({
+      runId: runGate.runId, state,
+      evidenceRef: path.relative(repoRoot, runPath).replaceAll('\\', '/'),
+      evidenceSha256: createHash('sha256').update(raw).digest('hex'),
+      verifiedBy: 'run-eval.mjs',
+      reason: `validated run.json terminal states: execution=${execution}, submission=${submission}`
+    });
+  } catch { /* unresolved status remains blocking */ }
 }
 
 function reserveProductRun() {
@@ -43,7 +76,17 @@ function reserveProductRun() {
   const authorizedBy = takeOption('--authorized-by');
   const unknownReason = takeOption('--unknown-identity-reason');
   if (!casePath || !productId) throw new Error('Evaluation dispatch gate requires --case and --harness.');
-  const identity = buildRunIdentity({ caseDocument: readCase(casePath), productId, instanceId });
+  const configArg = takeOption('--config') ?? takeOption('--adapter');
+  const configPath = resolveConfigPath(productId, configArg);
+  const runConfiguration = JSON.parse(readFileSync(configPath, 'utf8').replace(/^\uFEFF/, ''));
+  const conditionId = takeOption('--condition-id');
+  const repeatIndexRaw = takeOption('--repeat-index');
+  const runConfigIdentity = effectiveRunConfiguration(runConfiguration, {
+    profile: takeOption('--profile'),
+    timeoutSeconds: takeOption('--timeout'),
+    tempWorkspace: args.includes('--temp-workspace') || runConfiguration.temp_workspace === true
+  });
+  const identity = buildRunIdentity({ caseDocument: readCase(casePath), productId, instanceId, conditionId, repeatIndex: repeatIndexRaw === null ? null : Number(repeatIndexRaw), runConfiguration: runConfigIdentity });
   const ledger = openEvaluationDispatchLedger();
   runId ||= `eval-${new Date().toISOString().replaceAll(':','').replaceAll('.','-')}-${randomUUID().slice(0,8)}`;
   try {
@@ -51,17 +94,18 @@ function reserveProductRun() {
       ledger.startClaim({ runId, identity });
     } else {
       const repeatAuthorization = rerunOf || repeatReason || authorizedBy ? { rerun_of: rerunOf, reason: repeatReason, authorized_by: authorizedBy } : undefined;
-      const unknownAuthorization = unknownReason || authorizedBy ? { reason: unknownReason, authorized_by: authorizedBy } : undefined;
+      const unknownAuthorization = unknownReason ? { reason: unknownReason, authorized_by: authorizedBy } : undefined;
       ledger.claim({ runId, identity, repeatAuthorization, unknownAuthorization });
       ledger.startClaim({ runId, identity });
     }
   } catch (error) { ledger.close(); throw error; }
   if (!args.includes('--run-id')) args.push('--run-id', runId);
-  return { ledger, runId };
+  return { ledger, runId, identity };
 }
 
 try {
   if (args[0] === 'run') runGate = reserveProductRun();
+  if (runGate) process.env.HARNESS_EVAL_DISPATCH_IDENTITY_KEY = runGate.identity.key;
   if (args[0] === 'batch') {
     chatAnywhereCredentialContext = await loadChatAnywhereCredentialForRun(args);
     process.on('SIGINT', () => {});
@@ -82,14 +126,17 @@ try {
     }
     await main(args);
   }
+  reconcileTerminalRunRecord(runGate);
   if (runGate) runGate.ledger.appendEvent(runGate.runId, process.exitCode === 0 ? 'product_command_finished' : 'product_command_failed', { exitCode: process.exitCode ?? 0 });
 } catch (error) {
   if (runGate) runGate.ledger.appendEvent(runGate.runId, 'product_command_error', { code: error.code || 'ERROR', message: error.message });
-  console.error(error.message);
+  console.error(error.code ? `${error.code}: ${error.message}` : error.message);
   process.exitCode = 1;
 } finally {
+  reconcileTerminalRunRecord(runGate);
   runGate?.ledger.close();
   clearLoadedDeepSeekCredential(credentialContext);
   clearLoadedChatAnywhereCredential(chatAnywhereCredentialContext);
   delete process.env.HARNESS_EVAL_DEEPSEEK_CREDENTIAL_SOURCE;
+  delete process.env.HARNESS_EVAL_DISPATCH_IDENTITY_KEY;
 }

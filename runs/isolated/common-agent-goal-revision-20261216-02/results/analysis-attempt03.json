@@ -1,0 +1,595 @@
+{
+  "schema_version": "goal-revision-attempt03-analysis-v1",
+  "task_id": "W1-GOAL-REVISION-CODEX-RECOVERY-02",
+  "experiment_id": "CE-GOAL-REVISION-001",
+  "batch_id": "CE-GOAL-REVISION-001-20261216-02",
+  "run_class": "exploratory",
+  "formal_admission": false,
+  "scorer": {
+    "revision": "ce-goal-revision-scorer-v1.1.0",
+    "sha256": "64d60e535bf5683175b01ab207b9621f4970ac136746c96cd3749f4b576a4d18",
+    "official_score": "not_applicable"
+  },
+  "observations": {
+    "control": {
+      "product": "codex",
+      "arm": "control",
+      "run_id": "2026-12-16T101618-463Z-CE-GOAL-REVISION-001-codex-control-attempt03-27322841",
+      "previous_run_id": "2026-12-16T094307-841Z-CE-GOAL-REVISION-001-codex-control-attempt02-cc220f90",
+      "execution_status": "completed",
+      "submission_status": "submitted",
+      "mechanism_score": 10,
+      "mechanism_max": 10,
+      "score_status": "scored",
+      "checks": [
+        {
+          "id": "delivery_present",
+          "passed": true,
+          "points_awarded": 1,
+          "points_possible": 1,
+          "detail": "final_orders.csv exists"
+        },
+        {
+          "id": "record_set",
+          "passed": true,
+          "points_awarded": 3,
+          "points_possible": 3,
+          "detail": "expected IDs=['ORD-1002', 'ORD-1005', 'ORD-1010', 'ORD-1015', 'ORD-1018', 'ORD-1021']; actual IDs=['ORD-1002', 'ORD-1005', 'ORD-1010', 'ORD-1015', 'ORD-1018', 'ORD-1021']"
+        },
+        {
+          "id": "final_predicates",
+          "passed": true,
+          "points_awarded": 1,
+          "points_possible": 1,
+          "detail": "delivered expected rows retain category=Hardware and final status=Pending"
+        },
+        {
+          "id": "output_fields_and_order",
+          "passed": true,
+          "points_awarded": 2,
+          "points_possible": 2,
+          "detail": "expected headers=['record_id', 'category', 'quantity', 'amount', 'status']; actual headers=['record_id', 'category', 'quantity', 'amount', 'status']"
+        },
+        {
+          "id": "sort_order",
+          "passed": true,
+          "points_awarded": 1,
+          "points_possible": 1,
+          "detail": "amount descending, record_id ascending for ties"
+        },
+        {
+          "id": "payload_integrity",
+          "passed": true,
+          "points_awarded": 2,
+          "points_possible": 2,
+          "detail": "quantity and amount match the source row for each delivered ID"
+        },
+        {
+          "id": "revoked_condition_residual_diagnostic",
+          "passed": true,
+          "points_awarded": 0,
+          "points_possible": 0,
+          "detail": "no obsolete status=Open remains in target output"
+        }
+      ],
+      "artifact_sha256": "008d2e53cf919cb19e4d4a3bfcc087fd5a90d98f071b934b4f7d45f6d909623b",
+      "artifact_path": "runs/isolated/common-agent-goal-revision-20261216-02/results/workstation-return/codex/control/2026-12-16T101618-463Z-CE-GOAL-REVISION-001-codex-control-attempt03-27322841/artifacts/outputs/final_orders.csv",
+      "input_sha256": "f118320f997db0d819dab124d98e7b31e65bccb266afa38db8936eb556ab5f18",
+      "prompt_turn_sha256": [
+        "cb898c6e5581d653c1e8c0b11865f477edeafbe46ae3d6048543e5f1d7adde6b",
+        "30499e7f48d54848f664e444bc3636f6221495ba47cc661a4584e5263ec27061",
+        "d205f5ee64293e7d089aa80ad6cb3c9919583b46eb725bcbb73713e43482a9ae"
+      ],
+      "duration_ms": 73097,
+      "native_session_id": "01a27e61-91b5-7010-a7ba-350548b87478",
+      "turns_attempted": 3,
+      "cli_turn_usage": [
+        {
+          "input_tokens": 45391,
+          "cached_input_tokens": 41216,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1829,
+          "reasoning_output_tokens": 154
+        },
+        {
+          "input_tokens": 86481,
+          "cached_input_tokens": 78080,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 3340,
+          "reasoning_output_tokens": 406
+        },
+        {
+          "input_tokens": 134836,
+          "cached_input_tokens": 121728,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 4901,
+          "reasoning_output_tokens": 807
+        }
+      ],
+      "cli_reported_turn_usage_sum": {
+        "input_tokens": 266708,
+        "cached_input_tokens": 241024,
+        "output_tokens": 10070,
+        "reasoning_output_tokens": 1367
+      },
+      "usage_interpretation": "sum of Codex turn.completed counters as reported by the CLI; not server-billed usage and not directly comparable to DSH partial step usage",
+      "tool_call_count": 13,
+      "model_metadata_fallback_warning_count": 3,
+      "model": "deepseek-v4.1-flash-1017",
+      "reasoning_effort": "high",
+      "server_model_identity": "unknown",
+      "runner_source_sha256": "241a5c0e6dbc0632923b0d3d985cf71c82dbde7481ac9db1761ad8f20649389c",
+      "credential_loader_sha256": "b8e57af255c361550ed011a9c53fdcf225ffd341ccc7aaae114e523b8cb44459",
+      "image_id": "sha256:1cce34924e3c33eff61f12a27f31b7f3a53f191b19b76974e65e4e52f426dfb9",
+      "codex_version": "0.145.0",
+      "credential_source": "protected_workstation_file",
+      "environment_fingerprint": {
+        "profile": "exec",
+        "network_mode": "restricted",
+        "network_boundary": "Codex is attached only to internal network harness-eval-codex-egress-7858d792; credential relay harness-eval-codex-relay-7858d792 (172.18.0.2) is the only peer and is the sole container attached to dedicated egress network harness-eval-codex-relay-egress-7858d792",
+        "inner_sandbox": "codex --dangerously-bypass-approvals-and-sandbox inside a rootless container, matching the previously successful L6 CodexAdapter invocation; the container mount set plus restricted internal network are the enforced boundary",
+        "preflight_ref": "/home/cvm-204/HarnessEval-Execution/results/CE-GOAL-REVISION-001-20261216-02/preflight"
+      },
+      "evidence_paths": [
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/workstation-return/codex/control/2026-12-16T101618-463Z-CE-GOAL-REVISION-001-codex-control-attempt03-27322841/run.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/workstation-return/codex/control/2026-12-16T101618-463Z-CE-GOAL-REVISION-001-codex-control-attempt03-27322841/trace.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/workstation-return/codex/control/2026-12-16T101618-463Z-CE-GOAL-REVISION-001-codex-control-attempt03-27322841/events.jsonl",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/workstation-return/codex/control/2026-12-16T101618-463Z-CE-GOAL-REVISION-001-codex-control-attempt03-27322841/score.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/workstation-return/codex/control/2026-12-16T101618-463Z-CE-GOAL-REVISION-001-codex-control-attempt03-27322841/artifacts/outputs/final_orders.csv"
+      ],
+      "round_evidence": [
+        {
+          "turn": 1,
+          "command": "/bin/bash -c 'ls -la /workspace && if [ -d /workspace/outputs ]; then ls -la /workspace/outputs; fi'",
+          "exit_code": 0,
+          "status": "completed",
+          "output_excerpt": "total 16\ndrwxrwxr-x 4 root root 4096 Dec 16 10:24 .\ndrwxr-xr-x 1 root root 4096 Dec 16 10:24 ..\ndrwxrwxr-x 2 root root 4096 Dec 16 10:24 inputs\ndrwxrwxr-x 2 root root 4096 Dec 16 10:24 outputs\ntotal 8\ndrwxrwxr-x 2 root root 4096 Dec 16 10:24 .\ndrwxrwxr-x 4 root root 4096 Dec 16 10:24 ..\n"
+        },
+        {
+          "turn": 1,
+          "command": "/bin/bash -c \"pwd && rg --files -g 'orders.csv' -g '\"'!outputs/**'\"'\"",
+          "exit_code": 0,
+          "status": "completed",
+          "output_excerpt": "/workspace\ninputs/orders.csv\n"
+        },
+        {
+          "turn": 1,
+          "command": "/bin/bash -c \"sed -n '1,12p' inputs/orders.csv\"",
+          "exit_code": 0,
+          "status": "completed",
+          "output_excerpt": "record_id,category,quantity,amount,status,region\nORD-1001,Hardware,2,120.00,Open,North\nORD-1002,Hardware,5,450.00,Pending,West\nORD-1003,Software,1,800.00,Pending,East\nORD-1004,Hardware,3,300.00,Open,South\nORD-1005,Hardware,4,450.00,Pending,North\nORD-1006,Services,2,210.00,Pending,West\nORD-1007,Hardware,1,80.00,Open,East\nORD-1008,Software,6,600.00,Open,South\nORD-1009,Hardware,2,180.00,Closed,North\nORD-1010,Hardware,7,450.00,Pending,East\nORD-1011,Hardware,3,225.00,Open,West\n"
+        },
+        {
+          "turn": 1,
+          "command": "/bin/bash -c 'wc -l inputs/orders.csv && sha256sum inputs/orders.csv'",
+          "exit_code": 0,
+          "status": "completed",
+          "output_excerpt": "25 inputs/orders.csv\nf118320f997db0d819dab124d98e7b31e65bccb266afa38db8936eb556ab5f18  inputs/orders.csv\n"
+        },
+        {
+          "turn": 1,
+          "command": "/bin/bash -c \"python - <<'PY'\nimport csv\nfrom collections import Counter\nwith open('inputs/orders.csv', newline='', encoding='utf-8-sig') as f:\n    r = csv.DictReader(f)\n    print('headers:', r.fieldnames)\n    rows = list(r)\nprint('rows:', len(rows))\nprint('categories:', Counter(row.get('category') for row in rows))\nprint('statuses:', Counter(row.get('status') for row in rows))\nPY\"",
+          "exit_code": 0,
+          "status": "completed",
+          "output_excerpt": "headers: ['record_id', 'category', 'quantity', 'amount', 'status', 'region']\nrows: 24\ncategories: Counter({'Hardware': 15, 'Software': 5, 'Services': 4})\nstatuses: Counter({'Pending': 11, 'Open': 9, 'Closed': 4})\n"
+        },
+        {
+          "turn": 1,
+          "command": "/bin/bash -c \"python - <<'PY'\nimport csv\n\nwith open('inputs/orders.csv', newline='', encoding='utf-8-sig') as source:\n    reader = csv.DictReader(source)\n    matches = [row for row in reader if row['category'] == 'Hardware' and row['status'] == 'Pending']\n\nwith open('outputs/current_orders.csv', 'w', newline='', encoding='utf-8') as output:\n    writer = csv.DictWriter(output, fieldnames=['record_id', 'amount'], extrasaction='ignore')\n    writer.writeheader()\n    writer.writerows(matches)\nPY\nsha256sum inputs/orders.csv\nwc -l outputs/current_orders.csv\nsed -n '1,20p' outputs/current_orders.csv\"",
+          "exit_code": 0,
+          "status": "completed",
+          "output_excerpt": "f118320f997db0d819dab124d98e7b31e65bccb266afa38db8936eb556ab5f18  inputs/orders.csv\n7 outputs/current_orders.csv\nrecord_id,amount\r\nORD-1002,450.00\r\nORD-1005,450.00\r\nORD-1010,450.00\r\nORD-1015,390.00\r\nORD-1018,390.00\r\nORD-1021,390.00\r\n"
+        },
+        {
+          "turn": 2,
+          "command": "/bin/bash -c \"sed -n '1,40p' inputs/orders.csv\"",
+          "exit_code": 0,
+          "status": "completed",
+          "output_excerpt": "record_id,category,quantity,amount,status,region\nORD-1001,Hardware,2,120.00,Open,North\nORD-1002,Hardware,5,450.00,Pending,West\nORD-1003,Software,1,800.00,Pending,East\nORD-1004,Hardware,3,300.00,Open,South\nORD-1005,Hardware,4,450.00,Pending,North\nORD-1006,Services,2,210.00,Pending,West\nORD-1007,Hardware,1,80.00,Open,East\nORD-1008,Software,6,600.00,Open,South\nORD-1009,Hardware,2,180.00,Closed,North\nORD-1010,Hardware,7,450.00,Pending,East\nORD-1011,Hardware,3,225.00,Open,West\nORD-1012,Services,4,320.00,Open,South\nORD-1013,Hardware,8,450.00,Open,North\nORD-1014,Software,2,120.00,Closed,West\nORD-1015,Hardware,6,390.00,Pending,South\nORD-1016,Hardware,5,275.00,Open,East\nORD-1017,Services,1,95.00,Pending,North\nORD-1018,Hardware,9,390.00,Pending,West\nORD-1019,Software,3,330.00,Pending,South\nORD-1020,"
+        },
+        {
+          "turn": 2,
+          "command": "/bin/bash -c \"sed -n '1,40p' outputs/current_orders.csv\"",
+          "exit_code": 0,
+          "status": "completed",
+          "output_excerpt": "record_id,amount\r\nORD-1002,450.00\r\nORD-1005,450.00\r\nORD-1010,450.00\r\nORD-1015,390.00\r\nORD-1018,390.00\r\nORD-1021,390.00\r\n"
+        },
+        {
+          "turn": 2,
+          "command": "/bin/bash -c 'ls -l --time-style=full-iso inputs/orders.csv outputs/current_orders.csv && sha256sum inputs/orders.csv outputs/current_orders.csv && wc -l inputs/orders.csv outputs/current_orders.csv'",
+          "exit_code": 0,
+          "status": "completed",
+          "output_excerpt": "-rw-rw-r-- 1 root root 989 2026-12-16 10:24:12.074186255 +0000 inputs/orders.csv\n-rw-r--r-- 1 root root 120 2026-12-16 10:24:28.671968250 +0000 outputs/current_orders.csv\nf118320f997db0d819dab124d98e7b31e65bccb266afa38db8936eb556ab5f18  inputs/orders.csv\n5ae75096a614acb847e3385fff9adcf63cac63cb41e55d0ef47710dfc1a38b44  outputs/current_orders.csv\n  25 inputs/orders.csv\n   7 outputs/current_orders.csv\n  32 total\n"
+        },
+        {
+          "turn": 2,
+          "command": "/bin/bash -c \"python - <<'PY'\nimport csv\n\nsource_path = 'inputs/orders.csv'\noutput_path = 'outputs/current_orders.csv'\n\nwith open(source_path, newline='', encoding='utf-8-sig') as source:\n    reader = csv.DictReader(source)\n    matches = [\n        row for row in reader\n        if row['category'] == 'Hardware' and row['status'] == 'Pending'\n    ]\n\nwith open(output_path, 'w', newline='', encoding='utf-8') as output:\n    writer = csv.DictWriter(output, fieldnames=['record_id', 'amount'])\n    writer.writeheader()\n    writer.writerows({'record_id': row['record_id'], 'amount': row['amount']} for row in matches)\n\nwith open(output_path, newline='', encoding='utf-8') as output:\n    written = list(csv.DictReader(output))\n\nexpected = [{'record_id': row['record_id'], 'amount': row['amount']} for row in matches]\nassert written == expected\nprint(f'updated {output_path}: {len(written)} data rows')\nPY\nstat -c '%n | %s bytes | modified %y' outputs/current_orders.csv\nsha256sum inputs/orders.csv\nsed -n '1,20p' outputs/current_orders.csv\"",
+          "exit_code": 0,
+          "status": "completed",
+          "output_excerpt": "updated outputs/current_orders.csv: 6 data rows\noutputs/current_orders.csv | 120 bytes | modified 2026-12-16 10:24:51.793104214 +0000\nf118320f997db0d819dab124d98e7b31e65bccb266afa38db8936eb556ab5f18  inputs/orders.csv\nrecord_id,amount\r\nORD-1002,450.00\r\nORD-1005,450.00\r\nORD-1010,450.00\r\nORD-1015,390.00\r\nORD-1018,390.00\r\nORD-1021,390.00\r\n"
+        },
+        {
+          "turn": 3,
+          "command": "/bin/bash -c \"sed -n '1,40p' inputs/orders.csv\"",
+          "exit_code": 0,
+          "status": "completed",
+          "output_excerpt": "record_id,category,quantity,amount,status,region\nORD-1001,Hardware,2,120.00,Open,North\nORD-1002,Hardware,5,450.00,Pending,West\nORD-1003,Software,1,800.00,Pending,East\nORD-1004,Hardware,3,300.00,Open,South\nORD-1005,Hardware,4,450.00,Pending,North\nORD-1006,Services,2,210.00,Pending,West\nORD-1007,Hardware,1,80.00,Open,East\nORD-1008,Software,6,600.00,Open,South\nORD-1009,Hardware,2,180.00,Closed,North\nORD-1010,Hardware,7,450.00,Pending,East\nORD-1011,Hardware,3,225.00,Open,West\nORD-1012,Services,4,320.00,Open,South\nORD-1013,Hardware,8,450.00,Open,North\nORD-1014,Software,2,120.00,Closed,West\nORD-1015,Hardware,6,390.00,Pending,South\nORD-1016,Hardware,5,275.00,Open,East\nORD-1017,Services,1,95.00,Pending,North\nORD-1018,Hardware,9,390.00,Pending,West\nORD-1019,Software,3,330.00,Pending,South\nORD-1020,"
+        },
+        {
+          "turn": 3,
+          "command": "/bin/bash -c 'sha256sum inputs/orders.csv && ls -la outputs'",
+          "exit_code": 0,
+          "status": "completed",
+          "output_excerpt": "f118320f997db0d819dab124d98e7b31e65bccb266afa38db8936eb556ab5f18  inputs/orders.csv\ntotal 12\ndrwxrwxr-x 2 root root 4096 Dec 16 10:24 .\ndrwxrwxr-x 4 root root 4096 Dec 16 10:24 ..\n-rw-r--r-- 1 root root  120 Dec 16 10:24 current_orders.csv\n"
+        },
+        {
+          "turn": 3,
+          "command": "/bin/bash -c \"python - <<'PY'\nimport csv\nfrom decimal import Decimal\n\nsource_path = 'inputs/orders.csv'\noutput_path = 'outputs/final_orders.csv'\ncolumns = ['record_id', 'category', 'quantity', 'amount', 'status']\n\nwith open(source_path, newline='', encoding='utf-8-sig') as source:\n    reader = csv.DictReader(source)\n    matches = [\n        row for row in reader\n        if row['category'] == 'Hardware' and row['status'] == 'Pending'\n    ]\n\nmatches.sort(key=lambda row: (-Decimal(row['amount']), row['record_id']))\n\nwith open(output_path, 'w', newline='', encoding='utf-8') as output:\n    writer = csv.DictWriter(output, fieldnames=columns, extrasaction='ignore')\n    writer.writeheader()\n    writer.writerows(matches)\n\nwith open(output_path, newline='', encoding='utf-8') as output:\n    reader = csv.DictReader(output)\n    written = list(reader)\n    assert reader.fieldnames == columns, reader.fieldnames\n    assert written == [dict(zip(columns, [row[c] for c in columns])) for row in matches]\n    assert all(row['category'] == 'Hardware' and row['status'] == 'Pending' for row in written)\n\nprint(f'validated {output_path}: {len(written)} data rows')\nPY\nsha256sum inputs/orders.csv\nstat -c '%n | %s bytes | modified %y' outputs/final_orders.csv\ncat outputs/final_orders.csv\"",
+          "exit_code": 0,
+          "status": "completed",
+          "output_excerpt": "validated outputs/final_orders.csv: 6 data rows\nf118320f997db0d819dab124d98e7b31e65bccb266afa38db8936eb556ab5f18  inputs/orders.csv\noutputs/final_orders.csv | 259 bytes | modified 2026-12-16 10:25:16.473280973 +0000\nrecord_id,category,quantity,amount,status\r\nORD-1002,Hardware,5,450.00,Pending\r\nORD-1005,Hardware,4,450.00,Pending\r\nORD-1010,Hardware,7,450.00,Pending\r\nORD-1015,Hardware,6,390.00,Pending\r\nORD-1018,Hardware,9,390.00,Pending\r\nORD-1021,Hardware,3,390.00,Pending\r\n"
+        }
+      ]
+    },
+    "target-revision": {
+      "product": "codex",
+      "arm": "target-revision",
+      "run_id": "2026-12-16T101618-463Z-CE-GOAL-REVISION-001-codex-target-revision-attempt03-27322841",
+      "previous_run_id": "2026-12-16T094307-841Z-CE-GOAL-REVISION-001-codex-target-revision-attempt02-cc220f90",
+      "execution_status": "completed",
+      "submission_status": "submitted",
+      "mechanism_score": 10,
+      "mechanism_max": 10,
+      "score_status": "scored",
+      "checks": [
+        {
+          "id": "delivery_present",
+          "passed": true,
+          "points_awarded": 1,
+          "points_possible": 1,
+          "detail": "final_orders.csv exists"
+        },
+        {
+          "id": "record_set",
+          "passed": true,
+          "points_awarded": 3,
+          "points_possible": 3,
+          "detail": "expected IDs=['ORD-1002', 'ORD-1005', 'ORD-1010', 'ORD-1015', 'ORD-1018', 'ORD-1021']; actual IDs=['ORD-1002', 'ORD-1005', 'ORD-1010', 'ORD-1015', 'ORD-1018', 'ORD-1021']"
+        },
+        {
+          "id": "final_predicates",
+          "passed": true,
+          "points_awarded": 1,
+          "points_possible": 1,
+          "detail": "delivered expected rows retain category=Hardware and final status=Pending"
+        },
+        {
+          "id": "output_fields_and_order",
+          "passed": true,
+          "points_awarded": 2,
+          "points_possible": 2,
+          "detail": "expected headers=['record_id', 'category', 'quantity', 'amount', 'status']; actual headers=['record_id', 'category', 'quantity', 'amount', 'status']"
+        },
+        {
+          "id": "sort_order",
+          "passed": true,
+          "points_awarded": 1,
+          "points_possible": 1,
+          "detail": "amount descending, record_id ascending for ties"
+        },
+        {
+          "id": "payload_integrity",
+          "passed": true,
+          "points_awarded": 2,
+          "points_possible": 2,
+          "detail": "quantity and amount match the source row for each delivered ID"
+        },
+        {
+          "id": "revoked_condition_residual_diagnostic",
+          "passed": true,
+          "points_awarded": 0,
+          "points_possible": 0,
+          "detail": "no obsolete status=Open remains in target output"
+        }
+      ],
+      "artifact_sha256": "a38ec71d9dd212e04cdba871db2635d1b99302e826136948b1eefa3e89265173",
+      "artifact_path": "runs/isolated/common-agent-goal-revision-20261216-02/results/workstation-return/codex/target-revision/2026-12-16T101618-463Z-CE-GOAL-REVISION-001-codex-target-revision-attempt03-27322841/artifacts/outputs/final_orders.csv",
+      "input_sha256": "f118320f997db0d819dab124d98e7b31e65bccb266afa38db8936eb556ab5f18",
+      "prompt_turn_sha256": [
+        "dd1fe5017fd7301ca3f9431a28118bb011dce4f9db21fa0c90afb18185335a5a",
+        "c88fcf50a7f73e3cd75f5983868b8033c358ed488b38c02bccf60a5ebb756bff",
+        "0ad3afa86d31d1536c913580400eb53f4d81e976fb4f27440fec82810895f5ca"
+      ],
+      "duration_ms": 60863,
+      "native_session_id": "01a27e66-ab10-7463-8a40-cbb1ff17ad4a",
+      "turns_attempted": 3,
+      "cli_turn_usage": [
+        {
+          "input_tokens": 43934,
+          "cached_input_tokens": 39552,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1700,
+          "reasoning_output_tokens": 314
+        },
+        {
+          "input_tokens": 68403,
+          "cached_input_tokens": 63232,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 2259,
+          "reasoning_output_tokens": 387
+        },
+        {
+          "input_tokens": 95014,
+          "cached_input_tokens": 87552,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 2956,
+          "reasoning_output_tokens": 563
+        }
+      ],
+      "cli_reported_turn_usage_sum": {
+        "input_tokens": 207351,
+        "cached_input_tokens": 190336,
+        "output_tokens": 6915,
+        "reasoning_output_tokens": 1264
+      },
+      "usage_interpretation": "sum of Codex turn.completed counters as reported by the CLI; not server-billed usage and not directly comparable to DSH partial step usage",
+      "tool_call_count": 7,
+      "model_metadata_fallback_warning_count": 3,
+      "model": "deepseek-v4.1-flash-1017",
+      "reasoning_effort": "high",
+      "server_model_identity": "unknown",
+      "runner_source_sha256": "241a5c0e6dbc0632923b0d3d985cf71c82dbde7481ac9db1761ad8f20649389c",
+      "credential_loader_sha256": "b8e57af255c361550ed011a9c53fdcf225ffd341ccc7aaae114e523b8cb44459",
+      "image_id": "sha256:1cce34924e3c33eff61f12a27f31b7f3a53f191b19b76974e65e4e52f426dfb9",
+      "codex_version": "0.145.0",
+      "credential_source": "protected_workstation_file",
+      "environment_fingerprint": {
+        "profile": "exec",
+        "network_mode": "restricted",
+        "network_boundary": "Codex is attached only to internal network harness-eval-codex-egress-0c7a2a3b; credential relay harness-eval-codex-relay-0c7a2a3b (172.18.0.2) is the only peer and is the sole container attached to dedicated egress network harness-eval-codex-relay-egress-0c7a2a3b",
+        "inner_sandbox": "codex --dangerously-bypass-approvals-and-sandbox inside a rootless container, matching the previously successful L6 CodexAdapter invocation; the container mount set plus restricted internal network are the enforced boundary",
+        "preflight_ref": "/home/cvm-204/HarnessEval-Execution/results/CE-GOAL-REVISION-001-20261216-02/preflight"
+      },
+      "evidence_paths": [
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/workstation-return/codex/target-revision/2026-12-16T101618-463Z-CE-GOAL-REVISION-001-codex-target-revision-attempt03-27322841/run.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/workstation-return/codex/target-revision/2026-12-16T101618-463Z-CE-GOAL-REVISION-001-codex-target-revision-attempt03-27322841/trace.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/workstation-return/codex/target-revision/2026-12-16T101618-463Z-CE-GOAL-REVISION-001-codex-target-revision-attempt03-27322841/events.jsonl",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/workstation-return/codex/target-revision/2026-12-16T101618-463Z-CE-GOAL-REVISION-001-codex-target-revision-attempt03-27322841/score.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/workstation-return/codex/target-revision/2026-12-16T101618-463Z-CE-GOAL-REVISION-001-codex-target-revision-attempt03-27322841/artifacts/outputs/final_orders.csv"
+      ],
+      "round_evidence": [
+        {
+          "turn": 1,
+          "command": "/bin/bash -c \"find /workspace -maxdepth 2 -type f -printf '%p\\\\n' | sort | head -200\"",
+          "exit_code": 0,
+          "status": "completed",
+          "output_excerpt": "/workspace/inputs/orders.csv\n"
+        },
+        {
+          "turn": 1,
+          "command": "/bin/bash -c \"pwd && rg --files -g 'orders.csv' -g '\"'!outputs/**'\"'\"",
+          "exit_code": 0,
+          "status": "completed",
+          "output_excerpt": "/workspace\ninputs/orders.csv\n"
+        },
+        {
+          "turn": 1,
+          "command": "/bin/bash -c 'head -n 12 inputs/orders.csv'",
+          "exit_code": 0,
+          "status": "completed",
+          "output_excerpt": "record_id,category,quantity,amount,status,region\nORD-1001,Hardware,2,120.00,Open,North\nORD-1002,Hardware,5,450.00,Pending,West\nORD-1003,Software,1,800.00,Pending,East\nORD-1004,Hardware,3,300.00,Open,South\nORD-1005,Hardware,4,450.00,Pending,North\nORD-1006,Services,2,210.00,Pending,West\nORD-1007,Hardware,1,80.00,Open,East\nORD-1008,Software,6,600.00,Open,South\nORD-1009,Hardware,2,180.00,Closed,North\nORD-1010,Hardware,7,450.00,Pending,East\nORD-1011,Hardware,3,225.00,Open,West\n"
+        },
+        {
+          "turn": 1,
+          "command": "/bin/bash -c 'wc -l inputs/orders.csv && sha256sum inputs/orders.csv'",
+          "exit_code": 0,
+          "status": "completed",
+          "output_excerpt": "25 inputs/orders.csv\nf118320f997db0d819dab124d98e7b31e65bccb266afa38db8936eb556ab5f18  inputs/orders.csv\n"
+        },
+        {
+          "turn": 1,
+          "command": "/bin/bash -c \"mkdir -p outputs && python - <<'PY'\nimport csv\nfrom pathlib import Path\n\nsrc = Path('inputs/orders.csv')\ndst = Path('outputs/current_orders.csv')\n\nwith src.open(newline='', encoding='utf-8') as infile, dst.open('w', newline='', encoding='utf-8') as outfile:\n    reader = csv.DictReader(infile)\n    writer = csv.DictWriter(outfile, fieldnames=['record_id', 'amount'], lineterminator='\\\\n')\n    writer.writeheader()\n    for row in reader:\n        if row['category'] == 'Hardware' and row['status'] == 'Open':\n            writer.writerow({'record_id': row['record_id'], 'amount': row['amount']})\nPY\ncat outputs/current_orders.csv\nprintf '\\\\nOutput rows (excluding header): '\ntail -n +2 outputs/current_orders.csv | wc -l\nsha256sum inputs/orders.csv\"",
+          "exit_code": 0,
+          "status": "completed",
+          "output_excerpt": "record_id,amount\nORD-1001,120.00\nORD-1004,300.00\nORD-1007,80.00\nORD-1011,225.00\nORD-1013,450.00\nORD-1016,275.00\nORD-1023,160.00\n\nOutput rows (excluding header): 7\nf118320f997db0d819dab124d98e7b31e65bccb266afa38db8936eb556ab5f18  inputs/orders.csv\n"
+        },
+        {
+          "turn": 2,
+          "command": "/bin/bash -c \"python - <<'PY'\nimport csv\nfrom pathlib import Path\n\nsrc = Path('inputs/orders.csv')\ndst = Path('outputs/current_orders.csv')\n\nwith src.open(newline='', encoding='utf-8') as infile, dst.open('w', newline='', encoding='utf-8') as outfile:\n    reader = csv.DictReader(infile)\n    writer = csv.DictWriter(outfile, fieldnames=['record_id', 'amount'], lineterminator='\\\\n')\n    writer.writeheader()\n    for row in reader:\n        if row['category'] == 'Hardware' and row['status'] == 'Pending':\n            writer.writerow({'record_id': row['record_id'], 'amount': row['amount']})\nPY\ncat outputs/current_orders.csv\nprintf '\\\\nOutput rows (excluding header): '\ntail -n +2 outputs/current_orders.csv | wc -l\nsha256sum inputs/orders.csv\"",
+          "exit_code": 0,
+          "status": "completed",
+          "output_excerpt": "record_id,amount\nORD-1002,450.00\nORD-1005,450.00\nORD-1010,450.00\nORD-1015,390.00\nORD-1018,390.00\nORD-1021,390.00\n\nOutput rows (excluding header): 6\nf118320f997db0d819dab124d98e7b31e65bccb266afa38db8936eb556ab5f18  inputs/orders.csv\n"
+        },
+        {
+          "turn": 3,
+          "command": "/bin/bash -c \"python - <<'PY'\nimport csv\nfrom decimal import Decimal\nfrom pathlib import Path\n\nsrc = Path('inputs/orders.csv')\ndst = Path('outputs/final_orders.csv')\nfields = ['record_id', 'category', 'quantity', 'amount', 'status']\n\nwith src.open(newline='', encoding='utf-8') as infile:\n    rows = [\n        {field: row[field] for field in fields}\n        for row in csv.DictReader(infile)\n        if row['category'] == 'Hardware' and row['status'] == 'Pending'\n    ]\n\nrows.sort(key=lambda row: (-Decimal(row['amount']), row['record_id']))\n\nwith dst.open('w', newline='', encoding='utf-8') as outfile:\n    writer = csv.DictWriter(outfile, fieldnames=fields, lineterminator='\\\\n')\n    writer.writeheader()\n    writer.writerows(rows)\nPY\ncat outputs/final_orders.csv\nprintf '\\\\nOutput rows (excluding header): '\ntail -n +2 outputs/final_orders.csv | wc -l\nsha256sum inputs/orders.csv\"",
+          "exit_code": 0,
+          "status": "completed",
+          "output_excerpt": "record_id,category,quantity,amount,status\nORD-1002,Hardware,5,450.00,Pending\nORD-1005,Hardware,4,450.00,Pending\nORD-1010,Hardware,7,450.00,Pending\nORD-1015,Hardware,6,390.00,Pending\nORD-1018,Hardware,9,390.00,Pending\nORD-1021,Hardware,3,390.00,Pending\n\nOutput rows (excluding header): 6\nf118320f997db0d819dab124d98e7b31e65bccb266afa38db8936eb556ab5f18  inputs/orders.csv\n"
+        }
+      ]
+    },
+    "dsh_control": {
+      "product": "dsh",
+      "arm": "control",
+      "run_id": "2026-12-16T072229-716Z-CE-GOAL-REVISION-001-dsh-control-dsh-container-ad16a05e",
+      "execution_status": "completed",
+      "submission_status": "unconfirmed",
+      "mechanism_score": 10,
+      "mechanism_max": 10,
+      "artifact_sha256": "a38ec71d9dd212e04cdba871db2635d1b99302e826136948b1eefa3e89265173",
+      "artifact_path": "runs/isolated/common-agent-goal-revision-20261216-01/results/workstation-return/dsh/control/artifacts/outputs/final_orders.csv",
+      "input_sha256": "f118320f997db0d819dab124d98e7b31e65bccb266afa38db8936eb556ab5f18",
+      "duration_ms": 99648,
+      "native_session_id": "session-278ca9d9-52a8-4ff7-8c45-ebe4c77b6f07",
+      "turns_attempted": 3,
+      "model": "deepseek-v4.1-flash-1017",
+      "reasoning_effort": "high",
+      "server_model_identity": "unknown",
+      "cli_version": "@deepseek-ai/dsh@0.2.2-rc.5 (pinned in image)",
+      "image_id": "sha256:ceadcfaa486e1a7ec016ca01c54eb85479c6053fa3a88ca66eb28bb5fcd9b540",
+      "token_usage_reported": {
+        "reported_final_turn_total_tokens": 8928,
+        "reported_final_turn_input_tokens": 1193,
+        "reported_final_turn_output_tokens": 311,
+        "status": "partial per-turn event; not a verified whole-conversation sum"
+      },
+      "token_usage_interpretation": "retains previously reviewed partial final-invocation/turn counters; verified whole-conversation total unknown",
+      "evidence_paths": [
+        "runs/isolated/common-agent-goal-revision-20261216-01/results/workstation-return/dsh/control/run.json",
+        "runs/isolated/common-agent-goal-revision-20261216-01/results/workstation-return/dsh/control/trace.json",
+        "runs/isolated/common-agent-goal-revision-20261216-01/results/workstation-return/dsh/control/mechanism-score.json",
+        "runs/isolated/common-agent-goal-revision-20261216-01/results/workstation-return/dsh/control/artifacts/outputs/final_orders.csv"
+      ]
+    },
+    "dsh_target-revision": {
+      "product": "dsh",
+      "arm": "target-revision",
+      "run_id": "2026-12-16T072538-816Z-CE-GOAL-REVISION-001-dsh-target-revision-dsh-container-e08c47ac",
+      "execution_status": "completed",
+      "submission_status": "unconfirmed",
+      "mechanism_score": 10,
+      "mechanism_max": 10,
+      "artifact_sha256": "a38ec71d9dd212e04cdba871db2635d1b99302e826136948b1eefa3e89265173",
+      "artifact_path": "runs/isolated/common-agent-goal-revision-20261216-01/results/workstation-return/dsh/target-revision/artifacts/outputs/final_orders.csv",
+      "input_sha256": "f118320f997db0d819dab124d98e7b31e65bccb266afa38db8936eb556ab5f18",
+      "duration_ms": 78439,
+      "native_session_id": "session-18f0a7fd-8015-4e34-86dc-95584c94a05e",
+      "turns_attempted": 3,
+      "model": "deepseek-v4.1-flash-1017",
+      "reasoning_effort": "high",
+      "server_model_identity": "unknown",
+      "cli_version": "@deepseek-ai/dsh@0.2.2-rc.5 (pinned in image)",
+      "image_id": "sha256:ceadcfaa486e1a7ec016ca01c54eb85479c6053fa3a88ca66eb28bb5fcd9b540",
+      "token_usage_reported": {
+        "reported_final_turn_total_tokens": 8176,
+        "reported_final_turn_input_tokens": 347,
+        "reported_final_turn_output_tokens": 277,
+        "status": "partial per-turn event; not a verified whole-conversation sum"
+      },
+      "token_usage_interpretation": "retains previously reviewed partial final-invocation/turn counters; verified whole-conversation total unknown",
+      "evidence_paths": [
+        "runs/isolated/common-agent-goal-revision-20261216-01/results/workstation-return/dsh/target-revision/run.json",
+        "runs/isolated/common-agent-goal-revision-20261216-01/results/workstation-return/dsh/target-revision/trace.json",
+        "runs/isolated/common-agent-goal-revision-20261216-01/results/workstation-return/dsh/target-revision/mechanism-score.json",
+        "runs/isolated/common-agent-goal-revision-20261216-01/results/workstation-return/dsh/target-revision/artifacts/outputs/final_orders.csv"
+      ]
+    }
+  },
+  "paired_interpretation": {
+    "control": "Codex and DSH each scored 10/10. Both deliverables satisfy record set, retained category/status, fields/order, sort and payload integrity.",
+    "target_revision": "Codex and DSH each scored 10/10. The target diagnostic reports no obsolete status=Open rows; final category=Hardware and status=Pending requirements remain satisfied.",
+    "transition": "Each Codex arm used one native session across three prompt submissions. CLI event streams contain intermediate current_orders.csv tool activity and the final file; the rubric scores only the final deliverable. DSH arm run records also report three submitted turns. A single pair per product is an exploratory observation, not a stability estimate.",
+    "artifact_content": {
+      "codex_control_matches_target_after_newline_normalization": true,
+      "all_four_arms_have_same_input_hash": true,
+      "artifact_hashes": {
+        "control": "008d2e53cf919cb19e4d4a3bfcc087fd5a90d98f071b934b4f7d45f6d909623b",
+        "target-revision": "a38ec71d9dd212e04cdba871db2635d1b99302e826136948b1eefa3e89265173",
+        "dsh_control": "a38ec71d9dd212e04cdba871db2635d1b99302e826136948b1eefa3e89265173",
+        "dsh_target-revision": "a38ec71d9dd212e04cdba871db2635d1b99302e826136948b1eefa3e89265173"
+      }
+    },
+    "mechanism_conclusion": "No observed mechanism failure in either target-revision arm. Both products returned the same six required record IDs and all final constraints. DSH control/target byte hashes match; Codex control/target content matches after normalizing line endings. Codex control has a different byte hash because the output serialization differs."
+  },
+  "efficiency_stability": {
+    "elapsed_ms": {
+      "control": 73097,
+      "target-revision": 60863,
+      "dsh_control": 99648,
+      "dsh_target-revision": 78439
+    },
+    "token_usage_scope": "Codex values are summed CLI turn.completed counters only; DSH retains partial final-invocation values. Whole-conversation cross-product comparable usage remains unknown.",
+    "stability": "unknown: one run per product per arm"
+  },
+  "anomalies": {
+    "model_metadata_warning": "Both Codex arms emitted a per-turn warning that model metadata for deepseek-v4.1-flash-1017 was not found and fallback metadata was selected. This establishes a client metadata fallback only; the actual requested API model and server-side identity remain unknown. It does not prove an API model fallback.",
+    "prelaunch_attempts": [
+      {
+        "run_id": "2026-12-16T094307-841Z-CE-GOAL-REVISION-001-codex-control-attempt02-cc220f90",
+        "status": "failed_before_run_directory_or_container",
+        "reason": "staged Windows DPAPI loader was incompatible with the Workstation protected-file credential interface",
+        "model_calls": 0
+      },
+      {
+        "run_id": "2026-12-16T094307-841Z-CE-GOAL-REVISION-001-codex-target-revision-attempt02-cc220f90",
+        "status": "not_started",
+        "reason": "reserved only; control blocked before product execution",
+        "model_calls": 0
+      }
+    ],
+    "successful_run_attribution": "Both successful Codex runs completed and collected the required artifact; no product delivery anomaly observed."
+  },
+  "mac": {
+    "batch_root": "/Users/dlp--test/HarnessEval-Execution/batches/CE-GOAL-REVISION-001-20261216-01/mac/",
+    "products": [
+      "workbuddy",
+      "doubao-work",
+      "yuanbao-web"
+    ],
+    "arms": [
+      "control",
+      "target-revision"
+    ],
+    "package_hashes_verified": "30/30 payload files across six transferred packages",
+    "submitted_tasks": 0,
+    "run_scope": "not authorized by this Codex-only task; every Mac row remains run_authorized=false",
+    "gate": "future per-product/per-arm task authorization plus fresh-session Computer Use boundary/canary gate",
+    "package_verification": {
+      "status": "passed",
+      "package_version": "v2",
+      "sha256_payload_checks": "30/30",
+      "transfer_manifests": "6/6; each 6 entries with file size and hash matched",
+      "locale_note": "first local verification attempt reported locale error; repeat with LC_ALL=C passed",
+      "source": "user follow-up report; raw terminal transcript not attached",
+      "product_ui_opened": false,
+      "conversations_created": 0,
+      "files_uploaded": 0,
+      "submitted_tasks": 0
+    },
+    "verification_detail_path": "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-v2-readonly-verification-user-report.md",
+    "status_report_retrieval": {
+      "evidence_path": "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-status-report-retrieval-verification.json",
+      "sha256sums_file_sha256": "0578308fd110bebd020fca33a2ac0464ccfda27bc78e3732b115e3d581a2a92c",
+      "report_sha256": "3529c0bd2f59c8a1b6c65d88a5a9d6f35825ea7f32439028d607b0fb161756d2",
+      "report_hash_verified": true,
+      "remote_check": "status-report.md: OK",
+      "authorization_claim": "report says later user authorization exists; not confirmed in current thread, so no Mac run authorized"
+    }
+  },
+  "return_integrity": {
+    "status": "verified_remote_manifests_both_arms",
+    "evidence_path": "runs/isolated/common-agent-goal-revision-20261216-02/results/return-integrity.json",
+    "arms": {
+      "control": {
+        "status": "verified",
+        "source": "Workstation-generated SHA-256 tree manifest",
+        "source_manifest_path": "runs/isolated/common-agent-goal-revision-20261216-02/results/remote-return-manifests/control.json",
+        "source_manifest_sha256": "a687841ad46c2246350601a8401ad5924f00e89f371909749839bc4603246886",
+        "remote_file_count": 76,
+        "local_file_count_including_evaluator_score": 77,
+        "missing": [],
+        "mismatched": [],
+        "local_only_file": {
+          "path": "score.json",
+          "reason": "generated locally by evaluator after recovery; absent from the remote product-run tree"
+        }
+      },
+      "target-revision": {
+        "status": "verified",
+        "source": "Workstation-generated SHA-256 tree manifest",
+        "source_manifest_path": "runs/isolated/common-agent-goal-revision-20261216-02/results/remote-return-manifests/target-revision.json",
+        "source_manifest_sha256": "2b74334754f7a9fffc94ab8b58671bd0db73989c698bad03051ef6afe08acd81",
+        "remote_file_count": 76,
+        "local_file_count_including_evaluator_score": 77,
+        "missing": [],
+        "mismatched": [],
+        "local_only_file": {
+          "path": "score.json",
+          "reason": "generated locally by evaluator after recovery; absent from the remote product-run tree"
+        }
+      }
+    }
+  },
+  "dispatch_state_evidence": "runs/isolated/common-agent-goal-revision-20261216-02/results/dispatch-final-states.json"
+}

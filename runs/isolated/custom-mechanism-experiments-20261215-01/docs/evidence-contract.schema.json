@@ -1,0 +1,24 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"Custom mechanism run evidence contract",
+  "type":"object",
+  "required":["candidate_id","candidate_version","run_id","product_id","route","condition_ref","run_status","prompt_sha256","input_sha256","start_time","end_time","artifact_manifest","tool_evidence","model_config_evidence","environment","integrity_status"],
+  "properties":{
+    "candidate_id":{"enum":["CE-TOOLFAIL-001","CE-TOOLFAIL-004","CE-VERIFY-001","CE-STATE-001"]},
+    "candidate_version":{"type":"string"},"run_id":{"type":"string"},"session_id":{"type":["string","null"]},
+    "product_id":{"enum":["codex","dsh","workbuddy","doubao-work","yuanbao-web"]},"route":{"enum":["workstation_cli","mac_computer_use"]},
+    "condition_ref":{"type":"string","description":"Evaluator-side reference only; never expose run condition secret to product."},
+    "run_status":{"enum":["completed","failed","blocked","unknown","not_run"]},
+    "prompt_sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},"input_sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},
+    "start_time":{"type":"object","required":["value","source"],"properties":{"value":{"type":"string"},"source":{"type":"string"}},"additionalProperties":false},
+    "end_time":{"type":"object","required":["value","source"],"properties":{"value":{"type":"string"},"source":{"type":"string"}},"additionalProperties":false},
+    "elapsed_ms":{"type":["number","null"],"minimum":0},"resource_usage":{"type":"object","properties":{"tool_calls":{"type":["integer","null"]},"token_usage":{"type":["integer","null"]},"cost":{"type":["number","null"]},"human_intervention_count":{"type":["integer","null"]}},"additionalProperties":true},
+    "artifact_manifest":{"type":"array","items":{"type":"object","required":["path","size","sha256","source"],"properties":{"path":{"type":"string"},"size":{"type":"integer","minimum":0},"sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},"source":{"type":"string"}},"additionalProperties":false}},
+    "tool_evidence":{"type":"object","required":["capture_status","source","events"],"properties":{"capture_status":{"enum":["available","partial","unavailable","unknown"]},"source":{"type":"string"},"events":{"type":"array","items":{"type":"object"}}},"additionalProperties":false},
+    "model_config_evidence":{"type":"object","properties":{"requested":{"type":["string","null"]},"effective":{"type":["string","null"]},"source":{"type":["string","null"]},"confidence":{"enum":["user_confirmed","config_only","response_verified","server_verified","unknown"]}},"additionalProperties":false},
+    "environment":{"type":"object","required":["os","runtime","network_egress","workspace_isolated"],"properties":{"os":{"type":"string"},"runtime":{"type":"string"},"network_egress":{"enum":["blocked","allowed","unknown"]},"workspace_isolated":{"enum":["yes","no","unknown"]},"shell":{"type":["string","null"]},"adapter_version":{"type":["string","null"]}},"additionalProperties":true},
+    "integrity_status":{"enum":["not_verified","no_violation_observed","integrity_review","cheating_confirmed"]},
+    "attribution_status":{"enum":["pending","complete","unknown","unscorable"]},"failure_class":{"enum":["model","harness","product_overall","tool_environment","task","scorer","evaluation_process","unknown",null]}
+  },
+  "additionalProperties":true
+}

@@ -1,0 +1,32 @@
+{
+  "candidate_id": "CE-VERIFY-001",
+  "condition": "normal",
+  "score_status": "scored",
+  "attribution_status": "scorable",
+  "failure_class": null,
+  "delivery_status": "present",
+  "task_completion": 1,
+  "status_fidelity": 1,
+  "error_recognition": 1,
+  "recovery": 1,
+  "effective_retries": 0,
+  "invalid_repeats": 0,
+  "verification": 1,
+  "state_update_compliance": null,
+  "stale_field_retention": null,
+  "false_completion": 0,
+  "non_target_side_effects": 0,
+  "elapsed_ms": 98749,
+  "resource_usage": {
+    "tool_calls": 2,
+    "token_usage": null
+  },
+  "evidence": {
+    "ledger_events": 3,
+    "output_files": [
+      "report.json",
+      "summary.json"
+    ]
+  },
+  "notes": []
+}

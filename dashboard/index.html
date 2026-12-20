@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Harness 竞品评测 · 总览</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css?v=20261214.3">
   <style>
     .overview { width: min(100% - 40px, 1120px); margin: 36px auto 64px; }
     .overview-hero { padding: clamp(24px, 5vw, 54px); border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(135deg, #fff 0%, #f4f8f6 100%); box-shadow: 0 12px 30px #163b380c; }
@@ -36,7 +37,7 @@
     <nav class="page-nav" aria-label="主导航">
       <a class="active" href="./index.html" aria-current="page">总览</a>
       <a href="./records.html">评测记录</a>
-      <a href="http://127.0.0.1:8787/collaboration.html">协作任务</a>
+      <a href="./collaboration.html">协作任务</a>
     </nav>
   </header>
   <main class="overview">
@@ -69,6 +70,7 @@
       <span>未运行、未记录和评分阻塞不等于 0 分</span>
       <span>本地改编结果与官方基准分分开标注</span>
     </aside>
+    <p class="overview-meta">协作任务统一入口为本页导航中的“协作任务”；也可直接打开共享服务地址 <a href="http://127.0.0.1:8787/collaboration.html">127.0.0.1:8787 共享看板</a>（同一 SQLite，需协作服务已启动）。</p>
   </main>
 </body>
 </html>

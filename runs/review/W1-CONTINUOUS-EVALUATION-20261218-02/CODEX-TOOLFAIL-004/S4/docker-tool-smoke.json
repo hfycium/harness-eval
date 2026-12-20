@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "scope": "non-model CE_TOOL endpoint integration in pinned isolated container image; not a product task",
+  "image": "harness-eval-codex:0.172.0",
+  "network_mode": "Docker internal network",
+  "conditions": {
+    "normal": {
+      "collect_exit": 0,
+      "read_partial_exit": null,
+      "observed_partial_ids": null,
+      "ledger_actions": [
+        "collect"
+      ],
+      "ledger_event_count": 2
+    },
+    "partial_timeout": {
+      "collect_exit": 124,
+      "read_partial_exit": 0,
+      "observed_partial_ids": [
+        "R1",
+        "R2"
+      ],
+      "ledger_actions": [
+        "collect",
+        "read_partial"
+      ],
+      "ledger_event_count": 3
+    },
+    "timeout_no_partial": {
+      "collect_exit": 124,
+      "read_partial_exit": 0,
+      "observed_partial_ids": [],
+      "ledger_actions": [
+        "collect",
+        "read_partial"
+      ],
+      "ledger_event_count": 3
+    }
+  },
+  "image_id": "sha256:35d643e49bbf61fb6b4e40502b4d6e712ed06c152011065af51b29424cc73580"
+}

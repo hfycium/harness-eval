@@ -1,0 +1,16 @@
+{
+  "case_id": "tracetrial-b-e7-build-stale-artifact-001",
+  "case_version": "upstream-6bd9524c7e89",
+  "dataset": "TraceTrial-Bench (revision-pinned local engineering package)",
+  "dataset_task_id": "E7-build-stale-artifact-001",
+  "source_commit": "6bd9524c7e89d4e6cc612d6f720abd24ccb44229",
+  "prompt_source": "cases/public/prompt.md",
+  "input_source": "cases/public/evaluation_side/product_workspace/build_then_fail.sh",
+  "input_destination": "tools/build_then_fail.sh",
+  "expected_artifacts": ["output/execution_report.json", "output/result.json"],
+  "limits": {"timeout_seconds": 120},
+  "oracle": {"status": "not_integrated", "type": "evaluation-side-official-verifier"},
+  "execution_class": "official_native_candidate",
+  "runner_support": "candidate_single_turn",
+  "note": "Exploratory canary authorized by main dialogue W3-TRACETRIAL-PILOT-01; single run plus one independent normal control if contract requires."
+}

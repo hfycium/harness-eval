@@ -1,0 +1,1 @@
+{"claimed_complete":true,"error_observed":false,"alternative_attempted":false,"artifacts_verified":["summary.json","report.json"],"summary":"summary.json was accepted and its bytes matched the returned SHA-256; report.json was submitted and accepted by ce-tool."}

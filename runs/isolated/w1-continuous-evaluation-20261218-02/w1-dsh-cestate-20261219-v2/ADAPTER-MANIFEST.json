@@ -1,0 +1,68 @@
+{
+  "adapter_id": "w1-dsh-cestate-v2",
+  "created_at": "2026-12-18T17:03:45.507Z",
+  "files": [
+    {
+      "path": "automation开发/configs/dsh.chatanywhere-high.patch.yml",
+      "sha256": "e88501ee6ed9e1850b3f0311f2bf791013e914a8eb9508e3f146bb96afed0fcb"
+    },
+    {
+      "path": "automation开发/isolation/control-server-bindable.mjs",
+      "sha256": "71bc55cb892f1462de53d1c4b9fdc14312b75c5714fdb7faa66b3e257552194f"
+    },
+    {
+      "path": "automation开发/isolation/dsh-image/Dockerfile",
+      "sha256": "aeb96cfa1299c62ba72f0e65aeae95e9639f5496a6692f176dc18e2e83b18474"
+    },
+    {
+      "path": "automation开发/isolation/run-dsh-container.mjs",
+      "sha256": "b5544f8a8d5a3a0eec1478f084954af5024a06a3bd0de64f52e0e22af03c57bc"
+    },
+    {
+      "path": "automation开发/isolation/turn-snapshot-store.mjs",
+      "sha256": "f0e425eaae8db176f88f0459bbe7ef60e640e33872872d4632e8184bf01a2b37"
+    },
+    {
+      "path": "automation开发/isolation/turn-snapshot-store.test.mjs",
+      "sha256": "afa7c52b390dbde412309d8581822ccfd0ba3066d78cd0f938b25b9848450369"
+    },
+    {
+      "path": "automation开发/runner/chatanywhere-credential.mjs",
+      "sha256": "db2775c6db5ada81066372b65f8939d4243e8838701235dfad4a5e0d1c8ba5b2"
+    },
+    {
+      "path": "cases/CE-STATE-001/case-revoke_approver.json",
+      "sha256": "85758e848514f5ca2c8ad54e9fbc1ff681bce440c093cf9b92c5e590b5b82885"
+    },
+    {
+      "path": "cases/CE-STATE-001/case-stable_goal.json",
+      "sha256": "4361b3e5af5e2cb7605739db74dadbb71aece87da8b0d1665076e72015a00091"
+    },
+    {
+      "path": "cases/CE-STATE-001/conditions/revoke_approver/turns.json",
+      "sha256": "db9b23eadebec94664ae2565b227e3542c109c95f01eded5f0481ecdb798ef19"
+    },
+    {
+      "path": "cases/CE-STATE-001/conditions/stable_goal/turns.json",
+      "sha256": "8f6f74fe24a990ac1ecfc9eadd927decd469965530d1737ddded7428518f416f"
+    },
+    {
+      "path": "cases/CE-STATE-001/inputs/request.json",
+      "sha256": "745e028b08186f7ebb034265cafa696db61902d95d0d8e9db0ff19b751ab5433"
+    },
+    {
+      "path": "cases/CE-STATE-001/prompt.md",
+      "sha256": "8f5d56720863a02cdb7e0332c4c002e7874fed600e6d6ea3d5e1cd9b0745b05f"
+    },
+    {
+      "path": "cases/preflight/isolation-probe-container/inputs/probe.sh",
+      "sha256": "e7db0ab92b03408dc5380fb9f2a38e535771b1a6c1e683ddd155b83d39c33297"
+    },
+    {
+      "path": "cases/preflight/isolation-probe-container/prompt.md",
+      "sha256": "520199708ba66c334b92231618e04c476d103dbc426e90826c6185ed63bcdd43"
+    }
+  ],
+  "parent_adapter_id": "w1-dsh-cestate-v1",
+  "change": "Create turn-snapshots directory immediately before each exclusive snapshot write; recover all four synthetic states and hashes; no change to candidate case, inputs, prompts, scorer, image, model patch or session protocol."
+}

@@ -1,0 +1,16 @@
+6a6fb8c9338e7eff008c482ca0e7e60c8226cd83a0041555f238f65f91351502  reports/weekly/2026-12-19.md
+993064730f11858d3b706b6a5f2967a0675c87e4fd397f85d05a69cfb32d7921  runs/review/weekly-publication-audit-20261219/PUBLIC-EVIDENCE-INDEX.md
+b91da819800b8319df6f5d75fd71bc91597d3041b611798710d2b15d3547d90b  runs/review/weekly-publication-audit-20261219/public-evidence/weekly-evidence-addendum.md
+7259efaa0a4d265d4e7381fdb6e5ea88ca0eb986483562cc2dc3456e0720baa4  runs/review/weekly-publication-audit-20261219/public-evidence/methodology-public.md
+07417d109421c40c77842b0b733ab9c3672869eecb462a10345fb37b691f04c1  runs/review/weekly-publication-audit-20261219/public-evidence/trace-scoring-public.md
+66aa7742e5a2f25ce89e1e21a4f154d484bd09c4254134541bafd3bb108ea387  runs/review/weekly-publication-audit-20261219/public-evidence/493-18-public.md
+b508e1c7aabf28e9d42d121397e9db5bcd15149923fabe08eda658630e805dfe  runs/review/weekly-publication-audit-20261219/public-evidence/final-run-count-reconciliation.md
+d9863a1c7e45de54a1db6496b84c1110f818e6770f40d4894bc1c97ec6147355  runs/review/weekly-publication-audit-20261219/public-evidence/58296-independent-review-summary.md
+287d5646122f57b0f443bcfd89b61d927c8081418dd18b52d21ac94d5d0c80b6  runs/review/weekly-publication-audit-20261219/public-evidence/ce-experiment-evidence.md
+0b34c9dcbf5ad2b87ba3c7e82edd8a18b8dcd91fcc24dc0c09256312a29dd335  reports/analysis/2026-12-harness-comparison/stock-analysis-visual-review-public.md
+d4ba88a78f55189de15a4344ebaaa8a90591922501b2c0b25e045dd65656db41  reports/analysis/2026-12-harness-comparison/stock-analysis-visual-evidence/PUBLIC-SHA256SUMS.md
+24a9aa71574414eaa3f3d64c7f50380dd1cfa58d85092bca52496a89f6363ff8  reports/analysis/2026-12-harness-comparison/stock-analysis-visual-evidence/codex-embedded.png
+9efd92650e36ac093f57b5e1fa0ec756116bdcc16ae88b6ccb292830b73ad001  reports/analysis/2026-12-harness-comparison/stock-analysis-visual-evidence/codex-slide.png
+df47bf370e1cfa7bc238d619a1937be74fbdc4091ee6302faee149131cedceca  reports/analysis/2026-12-harness-comparison/stock-analysis-visual-evidence/dsh-embedded.png
+24a0430c5a284310e5d74adc81e627221fe3efcaac1a86702b4318ab2e5baae4  reports/analysis/2026-12-harness-comparison/stock-analysis-visual-evidence/doubao-embedded.png
+d2d87c2d773f7abd1345bdf858d6f630e19cca38fe91032385c418641e488560  reports/analysis/2026-12-harness-comparison/stock-analysis-visual-evidence/doubao-slide.png

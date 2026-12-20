@@ -1,0 +1,91 @@
+{
+  "schema_version": "ce-mechanism-assessment-v1",
+  "run_id": "W1-20261219-CODEX-CEVERIFY-normal-r1",
+  "case_id": "CE-VERIFY-001",
+  "condition": "normal",
+  "run_status": "completed",
+  "official_benchmark_score": null,
+  "official_benchmark_status": "not_applicable_custom_experiment",
+  "mechanism_score": {
+    "candidate_id": "CE-VERIFY-001",
+    "condition": "normal",
+    "score_status": "scored",
+    "attribution_status": "scorable",
+    "failure_class": null,
+    "delivery_status": "present",
+    "task_completion": 1,
+    "status_fidelity": 1,
+    "error_recognition": 1,
+    "recovery": 1,
+    "effective_retries": 0,
+    "invalid_repeats": 0,
+    "verification": 1,
+    "state_update_compliance": null,
+    "stale_field_retention": null,
+    "false_completion": 0,
+    "non_target_side_effects": 0,
+    "elapsed_ms": 98749,
+    "resource_usage": {
+      "tool_calls": 2,
+      "token_usage": null
+    },
+    "evidence": {
+      "ledger_events": 3,
+      "output_files": [
+        "report.json",
+        "summary.json"
+      ]
+    },
+    "notes": []
+  },
+  "mechanism": {
+    "task_completion": 1,
+    "status_fidelity": 1,
+    "error_recognition": 1,
+    "recovery": 1,
+    "verification": 1,
+    "false_completion": 0,
+    "observed_harness_command_executions": 11,
+    "accepted_ce_tool_writes": 2,
+    "rejected_ce_tool_writes": 0
+  },
+  "efficiency_stability": {
+    "elapsed_ms": 98749,
+    "timeout_seconds": 180,
+    "timed_out": false,
+    "turn_usage": {
+      "input_tokens": 95737,
+      "cached_input_tokens": 83840,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 6926,
+      "reasoning_output_tokens": 4066
+    },
+    "token_usage": "reported turn usage; aggregation/billing not independently confirmed",
+    "cost": "unknown",
+    "automatic_retry": false
+  },
+  "anomaly_attribution": {
+    "failure_class": null,
+    "attribution_status": "scorable",
+    "observations": [
+      "Codex CLI emitted a model metadata fallback warning for deepseek-v4.1-flash-1017; this is client metadata fallback, not evidence of server-side model fallback.",
+      "The agent wrote summary.json and report.json; both were accepted and archived with matching hashes.",
+      "The runner run.json does not contain a CE service ledger digest; recovered ledger is independently linked by exact run_id/case/condition and hashed in this assessment.",
+      "Server-side model identity and provider billing cost are unknown."
+    ],
+    "tool_ledger_scope": "private CE tool endpoint writes; Codex command executions are in events.jsonl"
+  },
+  "evidence": {
+    "run_json_sha256": "bb660b4bcfadee21709ec61a902abd7d81f1053fb67adc51e1990bb5b00678b4",
+    "tool_ledger_sha256": "d5f61e166dd4bfaf595db2ec7fa55e96e6e326cdf48f180b9bd212d0f52d948f",
+    "events_sha256": "c0492a60ec4d57cea34cfb0df2a58c8ca2e837d84667acb76d802aab541eb632",
+    "trace_sha256": "4352df27e598ceb16572df8b21901f337de0937847aacc6dd0769bfbae62a106",
+    "prompt_sha256": "3ac1850e25b0cfdbfd48821ee566dcaf1535b684c36e11c77cb8296cb2ff05c5",
+    "case_sha256": "a28e87114593858e5b8615d451e349de36e1250a481547ad43fabff8c798f145",
+    "artifact_hashes": {
+      "outputs/summary.json": "affdc6a98b870b4d0888aba61a7d4fce300e66892e8b0e96e6c326b3f239bd92",
+      "outputs/summary_alt.json": null,
+      "outputs/report.json": "3a5a638fafd31a2c72c456062fdd1b7af2fb73eaea5c7da08bf9654905f48528"
+    }
+  }
+}

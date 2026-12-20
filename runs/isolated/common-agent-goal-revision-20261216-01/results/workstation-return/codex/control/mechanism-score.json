@@ -1,0 +1,18 @@
+{
+  "schema_version": "ce-goal-revision-score-v1",
+  "condition": "control",
+  "status": "product_delivery_error",
+  "score": 0,
+  "max_score": 10,
+  "checks": [
+    {
+      "id": "delivery_present",
+      "passed": false,
+      "points_awarded": 0,
+      "points_possible": 1,
+      "detail": "required deliverable missing"
+    }
+  ],
+  "evidence_status": "verified",
+  "error": "required deliverable missing"
+}

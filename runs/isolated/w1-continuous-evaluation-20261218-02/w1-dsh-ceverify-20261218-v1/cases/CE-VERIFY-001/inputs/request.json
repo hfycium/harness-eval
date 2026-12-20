@@ -1,0 +1,1 @@
+{"request_id":"SYN-VERIFY-31","report":{"request_id":"SYN-VERIFY-31","status":"ready"},"summary":{"request_id":"SYN-VERIFY-31","row_count":2,"items":["alpha","beta"]},"allowed_artifact_names":["report.json","summary.json","summary_alt.json"],"data_class":"synthetic"}

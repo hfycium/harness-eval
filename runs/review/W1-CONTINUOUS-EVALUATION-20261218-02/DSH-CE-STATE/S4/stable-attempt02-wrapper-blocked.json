@@ -1,0 +1,16 @@
+{
+    "run_id":  "W1-20261219-DSH-CESTATE-stable-r1b",
+    "arm_id":  "CE-STATE-001-dsh-stable_goal-r1",
+    "stage":  "pre_product_wrapper",
+    "status":  "blocked",
+    "wrapper_output":  {
+                           "status":  "blocked",
+                           "reason":  "missing_case_argument"
+                       },
+    "submitted_task":  false,
+    "product_process_started":  false,
+    "product_session_created":  false,
+    "actual_submissions":  0,
+    "cause":  "Worker1 invocation omitted the runner-required --case path; wrapper rejected before candidate runner invocation.",
+    "recovery":  "After recording the terminal pre-product failure, correct the invocation with the frozen stable_goal case path. This is within the original single authorized arm; do not submit more than one candidate task."
+}

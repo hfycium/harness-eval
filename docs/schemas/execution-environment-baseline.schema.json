@@ -1,0 +1,344 @@
+{
+    "$schema":  "https://json-schema.org/draft/2020-12/schema",
+    "$id":  "https://harness-eval.local/schemas/execution-environment-baseline.schema.json",
+    "title":  "Harness execution environment baseline",
+    "type":  "object",
+    "required":  [
+                     "schema_version",
+                     "baseline_id",
+                     "updated_at",
+                     "roles",
+                     "endpoints",
+                     "runners",
+                     "model_policy",
+                     "credential_policy",
+                     "transfer_contract",
+                     "capture_contract",
+                     "isolation_contract",
+                     "fallback_warning_analysis"
+                 ],
+    "properties":  {
+                       "schema_version":  {
+                                              "const":  "1.0.0"
+                                          },
+                       "baseline_id":  {
+                                           "type":  "string",
+                                           "minLength":  1
+                                       },
+                       "updated_at":  {
+                                          "type":  "string",
+                                          "format":  "date"
+                                      },
+                       "roles":  {
+                                     "type":  "object",
+                                     "required":  [
+                                                      "management",
+                                                      "workstation",
+                                                      "mac"
+                                                  ],
+                                     "properties":  {
+                                                        "management":  {
+                                                                           "type":  "string"
+                                                                       },
+                                                        "workstation":  {
+                                                                            "type":  "string"
+                                                                        },
+                                                        "mac":  {
+                                                                    "type":  "string"
+                                                                }
+                                                    },
+                                     "additionalProperties":  false
+                                 },
+                       "endpoints":  {
+                                         "type":  "array",
+                                         "minItems":  3,
+                                         "items":  {
+                                                       "type":  "object",
+                                                       "required":  [
+                                                                        "id",
+                                                                        "root",
+                                                                        "status",
+                                                                        "owner",
+                                                                        "permissions",
+                                                                        "evidence_ref"
+                                                                    ],
+                                                       "properties":  {
+                                                                          "id":  {
+                                                                                     "enum":  [
+                                                                                                  "management",
+                                                                                                  "workstation",
+                                                                                                  "mac"
+                                                                                              ]
+                                                                                 },
+                                                                          "root":  {
+                                                                                       "type":  "string"
+                                                                                   },
+                                                                          "status":  {
+                                                                                         "type":  "string"
+                                                                                     },
+                                                                          "owner":  {
+                                                                                        "type":  [
+                                                                                                     "string",
+                                                                                                     "null"
+                                                                                                 ]
+                                                                                    },
+                                                                          "permissions":  {
+                                                                                              "type":  [
+                                                                                                           "string",
+                                                                                                           "null"
+                                                                                                       ]
+                                                                                          },
+                                                                          "evidence_ref":  {
+                                                                                               "type":  "string"
+                                                                                           }
+                                                                      },
+                                                       "additionalProperties":  false
+                                                   }
+                                     },
+                       "runners":  {
+                                       "type":  "array",
+                                       "minItems":  2,
+                                       "items":  {
+                                                     "type":  "object",
+                                                     "required":  [
+                                                                      "product",
+                                                                      "version",
+                                                                      "path",
+                                                                      "sha256",
+                                                                      "image",
+                                                                      "image_digest",
+                                                                      "status",
+                                                                      "selection_reason"
+                                                                  ],
+                                                     "properties":  {
+                                                                        "product":  {
+                                                                                        "enum":  [
+                                                                                                     "codex",
+                                                                                                     "dsh"
+                                                                                                 ]
+                                                                                    },
+                                                                        "version":  {
+                                                                                        "type":  "string"
+                                                                                    },
+                                                                        "path":  {
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                        "sha256":  {
+                                                                                       "type":  [
+                                                                                                    "string",
+                                                                                                    "null"
+                                                                                                ],
+                                                                                       "pattern":  "^[a-f0-9]{64}$"
+                                                                                   },
+                                                                        "image":  {
+                                                                                      "type":  "string"
+                                                                                  },
+                                                                        "image_digest":  {
+                                                                                             "type":  "string",
+                                                                                             "pattern":  "^sha256:[a-f0-9]{64}$"
+                                                                                         },
+                                                                        "status":  {
+                                                                                       "type":  "string"
+                                                                                   },
+                                                                        "selection_reason":  {
+                                                                                                 "type":  "string"
+                                                                                             },
+                                                                        "overrides":  {
+                                                                                          "type":  "array",
+                                                                                          "items":  {
+                                                                                                        "type":  "string"
+                                                                                                    }
+                                                                                      },
+                                                                        "trace_interface":  {
+                                                                                                "type":  "string"
+                                                                                            },
+                                                                        "profile_source":  {
+                                                                                               "type":  "string"
+                                                                                           },
+                                                                        "profile_seed_status":  {
+                                                                                                    "type":  "string"
+                                                                                                }
+                                                                    },
+                                                     "additionalProperties":  false
+                                                 }
+                                   },
+                       "model_policy":  {
+                                            "type":  "object",
+                                            "required":  [
+                                                             "user_confirmed_request",
+                                                             "reasoning_effort",
+                                                             "per_run_effective_profile",
+                                                             "per_run_api_request",
+                                                             "server_identity_policy"
+                                                         ],
+                                            "properties":  {
+                                                               "user_confirmed_request":  {
+                                                                                              "type":  "string"
+                                                                                          },
+                                                               "reasoning_effort":  {
+                                                                                        "type":  "string"
+                                                                                    },
+                                                               "per_run_effective_profile":  {
+                                                                                                 "type":  "string"
+                                                                                             },
+                                                               "per_run_api_request":  {
+                                                                                           "type":  "string"
+                                                                                       },
+                                                               "server_identity_policy":  {
+                                                                                              "type":  "string"
+                                                                                          }
+                                                           },
+                                            "additionalProperties":  false
+                                        },
+                       "credential_policy":  {
+                                                 "type":  "object",
+                                                 "required":  [
+                                                                  "secret_name",
+                                                                  "source_interface",
+                                                                  "handling",
+                                                                  "value_exposed",
+                                                                  "transferred_this_task"
+                                                              ],
+                                                 "properties":  {
+                                                                    "secret_name":  {
+                                                                                        "type":  "string"
+                                                                                    },
+                                                                    "source_interface":  {
+                                                                                             "type":  "string"
+                                                                                         },
+                                                                    "handling":  {
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                    "value_exposed":  {
+                                                                                          "const":  false
+                                                                                      },
+                                                                    "transferred_this_task":  {
+                                                                                                  "const":  false
+                                                                                              }
+                                                                },
+                                                 "additionalProperties":  false
+                                             },
+                       "transfer_contract":  {
+                                                 "type":  "object",
+                                                 "required":  [
+                                                                  "manifest",
+                                                                  "ingress",
+                                                                  "egress",
+                                                                  "run_id_rule",
+                                                                  "duplicate_rule",
+                                                                  "archive_rule"
+                                                              ],
+                                                 "properties":  {
+                                                                    "manifest":  {
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                    "ingress":  {
+                                                                                    "type":  "string"
+                                                                                },
+                                                                    "egress":  {
+                                                                                   "type":  "string"
+                                                                               },
+                                                                    "run_id_rule":  {
+                                                                                        "type":  "string"
+                                                                                    },
+                                                                    "duplicate_rule":  {
+                                                                                           "type":  "string"
+                                                                                       },
+                                                                    "archive_rule":  {
+                                                                                         "type":  "string"
+                                                                                     }
+                                                                },
+                                                 "additionalProperties":  false
+                                             },
+                       "capture_contract":  {
+                                                "type":  "object",
+                                                "required":  [
+                                                                 "runner_owned",
+                                                                 "harness_owned",
+                                                                 "run_record",
+                                                                 "trace_record",
+                                                                 "unknown_policy"
+                                                             ],
+                                                "properties":  {
+                                                                   "runner_owned":  {
+                                                                                        "type":  "array",
+                                                                                        "items":  {
+                                                                                                      "type":  "string"
+                                                                                                  }
+                                                                                    },
+                                                                   "harness_owned":  {
+                                                                                         "type":  "array",
+                                                                                         "items":  {
+                                                                                                       "type":  "string"
+                                                                                                   }
+                                                                                     },
+                                                                   "run_record":  {
+                                                                                      "type":  "string"
+                                                                                  },
+                                                                   "trace_record":  {
+                                                                                        "type":  "string"
+                                                                                    },
+                                                                   "unknown_policy":  {
+                                                                                          "type":  "string"
+                                                                                      }
+                                                               },
+                                                "additionalProperties":  false
+                                            },
+                       "isolation_contract":  {
+                                                  "type":  "object",
+                                                  "required":  [
+                                                                   "network",
+                                                                   "workspace",
+                                                                   "answer_visibility",
+                                                                   "per_run_state",
+                                                                   "trace_mount"
+                                                               ],
+                                                  "properties":  {
+                                                                     "network":  {
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                     "workspace":  {
+                                                                                       "type":  "string"
+                                                                                   },
+                                                                     "answer_visibility":  {
+                                                                                               "type":  "string"
+                                                                                           },
+                                                                     "per_run_state":  {
+                                                                                           "type":  "string"
+                                                                                       },
+                                                                     "trace_mount":  {
+                                                                                         "type":  "string"
+                                                                                     }
+                                                                 },
+                                                  "additionalProperties":  false
+                                              },
+                       "fallback_warning_analysis":  {
+                                                         "type":  "object",
+                                                         "required":  [
+                                                                          "observed_message",
+                                                                          "meaning",
+                                                                          "not_established",
+                                                                          "run_ref"
+                                                                      ],
+                                                         "properties":  {
+                                                                            "observed_message":  {
+                                                                                                     "type":  "string"
+                                                                                                 },
+                                                                            "meaning":  {
+                                                                                            "type":  "string"
+                                                                                        },
+                                                                            "not_established":  {
+                                                                                                    "type":  "array",
+                                                                                                    "items":  {
+                                                                                                                  "type":  "string"
+                                                                                                              }
+                                                                                                },
+                                                                            "run_ref":  {
+                                                                                            "type":  "string"
+                                                                                        }
+                                                                        },
+                                                         "additionalProperties":  false
+                                                     }
+                   },
+    "additionalProperties":  false
+}

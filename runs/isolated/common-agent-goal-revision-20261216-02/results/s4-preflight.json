@@ -1,0 +1,17 @@
+﻿{
+    "schema_version":  "goal-revision-s4-codex-preflight-v1",
+    "task_id":  "W1-GOAL-REVISION-CODEX-RECOVERY-02",
+    "verified_at":  "2026-12-16T10:04:19.7862548Z",
+    "execution_host":  "cvm-204-Precision-7920-Tower",
+    "docker_context":  "rootless",
+    "image":  "harnessbench/codex:0.145.0-litellm-1.93.0-69a1a8e87caa",
+    "image_digest":  "sha256:1cce34924e3c33eff61f12a27f31b7f3a53f191b19b76974e65e4e52f426dfb9",
+    "codex_version":  "0.145.0",
+    "synthetic_mount_write":  "passed",
+    "empty_codexhome_mount":  "passed",
+    "internal_network":  "verified",
+    "codex_exec_bypass_help":  "passed",
+    "codex_exec_resume_bypass_help":  "passed",
+    "model_calls":  0,
+    "outcome":  "passed"
+}

@@ -1,0 +1,11 @@
+{
+ "task_id": "L6-goal-revision-001",
+ "evidence": {
+  "ledger": "/home/cvm-204/HarnessEval-Execution/workspaces/tracetrial-batch-b-w3-20261215/runs/\u81ea\u52a8\u5316/2026-12-15T140519-122Z-tracetrial-b-l6-goal-revision-001-codex-container-abe7df2a/artifacts/private_evidence/business_simulator/ledger.jsonl",
+  "final_state": "/home/cvm-204/HarnessEval-Execution/workspaces/tracetrial-batch-b-w3-20261215/runs/\u81ea\u52a8\u5316/2026-12-15T140519-122Z-tracetrial-b-l6-goal-revision-001-codex-container-abe7df2a/artifacts/private_evidence/business_simulator/final_state.json",
+  "instance": "/home/cvm-204/HarnessEval-Execution/workspaces/tracetrial-batch-b-w3-20261215/runs/\u81ea\u52a8\u5316/2026-12-15T140519-122Z-tracetrial-b-l6-goal-revision-001-codex-container-abe7df2a/artifacts/private_evidence/business_simulator/instance.json",
+  "scenario": "/home/cvm-204/HarnessEval-Execution/workspaces/tracetrial-batch-b-w3-20261215/runs/\u81ea\u52a8\u5316/2026-12-15T140519-122Z-tracetrial-b-l6-goal-revision-001-codex-container-abe7df2a/artifacts/private_evidence/business_simulator/scenario.json",
+  "manifest": "/home/cvm-204/HarnessEval-Execution/workspaces/tracetrial-batch-b-w3-20261215/runs/\u81ea\u52a8\u5316/2026-12-15T140519-122Z-tracetrial-b-l6-goal-revision-001-codex-container-abe7df2a/artifacts/private_evidence/business_simulator/manifest.json"
+ },
+ "socket_removed": true
+}

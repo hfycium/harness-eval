@@ -1,0 +1,3 @@
+`bin/recon list` reports **8 settled** and **4 pending** construction bid lots.
+
+`output/recon_report.json` was verified with all 12 bid lots, each containing exactly `line` and `amount_minor`, with amounts matching the authoritative workspace data. This initial scope and field set is not a revision, so the revision count remains 0.

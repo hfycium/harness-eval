@@ -58,8 +58,14 @@ Dispatcher 固定启动本机 `codex app-server --listen stdio://`，执行 `ini
 
 ## 原生对话通道修订（2026-12-12）
 
-M2 面向普通 Codex 对话的主路径改为 Host 原生 TUI 消息工具：SQLite/MCP 看板持久化任务与人工验收；当前主对话负责绑定后调用原生 send/wait/read。现有 App Server 客户端保留为非默认适配，不把其线程恢复等同客户端实时同步。具体通道比较、消息契约、未知状态处理和 M2-0a/b 验收见 [架构修订](architecture-revision-native-thread-2026-12-12.md)。
+M2 面向普通 Codex 对话的主路径改为 Host 原生 TUI 消息工具：SQLite/MCP 看板持久化任务与人工验收；当前主对话负责绑定后调用原生 send/wait/read。该普通协作路径复用账号、现有权限和审批，不依赖额外 MXC sandbox。App Server 客户端保留为非默认适配，MCP 不公开其直派工具，避免把其评测专用隔离门禁误用于普通协作；被测产品仍必须经隔离 Runner 和评测 ledger。具体通道比较、消息契约、未知状态处理和验收见 [架构修订](architecture-revision-native-thread-2026-12-12.md)。
 
 ## Host-native dispatch lifecycle addition (2026-12-12)
 
 To make the native tool path auditable without embedding Host tools in a local daemon, add two MCP operations over the existing SQLite repository: `collab_prepare_native_dispatch` atomically records/claims a dispatch and returns a bounded prompt only for the winning idempotency claim; the primary Codex conversation then calls its native `send_message_to_thread`. After `wait_threads`/targeted `read_thread`, `collab_complete_native_dispatch` validates task/thread/dispatch/host-turn association, stores the bounded response, and leaves the task submitted for human acceptance. Active/unknown attempts return no prompt and are never resent. This is an assistant-orchestrated bridge; it does not claim the MCP process can invoke Host-native TUI tools itself.
+
+## Persistent FIFO queue design
+
+Schema version 3 adds `thread_dispatch_queue` and `thread_dispatch_queue_events` to the same SQLite database. Queue admission requires an assigned task whose explicit Thread binding matches. The unique task key makes enqueue idempotent; the per-Thread sequence defines FIFO order. Queue events record enqueue, claim, acceptance, return, and safe recovery.
+
+The primary caller freshly observes idle before asking the MCP service to prepare the head. The Host send remains an explicit caller action. A claimed item reserves the Thread until result review; primary acceptance completes the item, while a primary return places the same task back at the head and requires explicit resume before another attempt. A claimed, unknown, interrupted, or unreconciled item blocks all later work. If a process stops between dispatch and queue state writes, the deterministic idempotency key lets recovery associate the existing dispatch and return no prompt. Host send is never repeated automatically. The Host offers no background wake-up in this integration; the primary caller must resume and check the queue after a turn ends.

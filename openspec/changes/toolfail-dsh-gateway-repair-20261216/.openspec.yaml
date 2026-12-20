@@ -1,0 +1,3 @@
+schema: spec-driven
+created: 2026-12-16
+goal: Repair the DSH-only CE-TOOLFAIL-001 transport and capture path, validate through DSH-managed Bash without model calls, then run only the authorized DSH normal and transient-error cells if S4 passes

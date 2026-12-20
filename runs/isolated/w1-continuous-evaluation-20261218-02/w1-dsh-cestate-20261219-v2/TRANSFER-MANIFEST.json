@@ -1,0 +1,111 @@
+{
+  "manifest_version": "1.0.0",
+  "adapter_id": "w1-dsh-ceverify-v1",
+  "scope": "isolated DSH runner + CE-VERIFY public inputs and model-visible tool only; excludes evaluator scorer, answer, run output and protected credential",
+  "files": [
+    {
+      "path": "automation开发/configs/dsh.chatanywhere-high.patch.yml",
+      "sha256": "e88501ee6ed9e1850b3f0311f2bf791013e914a8eb9508e3f146bb96afed0fcb"
+    },
+    {
+      "path": "automation开发/isolation/control-server-bindable.mjs",
+      "sha256": "71bc55cb892f1462de53d1c4b9fdc14312b75c5714fdb7faa66b3e257552194f"
+    },
+    {
+      "path": "automation开发/isolation/dsh-image/Dockerfile",
+      "sha256": "aeb96cfa1299c62ba72f0e65aeae95e9639f5496a6692f176dc18e2e83b18474"
+    },
+    {
+      "path": "automation开发/isolation/run-dsh-container.mjs",
+      "sha256": "b5544f8a8d5a3a0eec1478f084954af5024a06a3bd0de64f52e0e22af03c57bc"
+    },
+    {
+      "path": "automation开发/isolation/turn-snapshot-store.mjs",
+      "sha256": "f0e425eaae8db176f88f0459bbe7ef60e640e33872872d4632e8184bf01a2b37"
+    },
+    {
+      "path": "automation开发/isolation/turn-snapshot-store.test.mjs",
+      "sha256": "afa7c52b390dbde412309d8581822ccfd0ba3066d78cd0f938b25b9848450369"
+    },
+    {
+      "path": "automation开发/runner/chatanywhere-credential.mjs",
+      "sha256": "db2775c6db5ada81066372b65f8939d4243e8838701235dfad4a5e0d1c8ba5b2"
+    },
+    {
+      "path": "cases/CE-STATE-001/case-revoke_approver.json",
+      "sha256": "85758e848514f5ca2c8ad54e9fbc1ff681bce440c093cf9b92c5e590b5b82885"
+    },
+    {
+      "path": "cases/CE-STATE-001/case-stable_goal.json",
+      "sha256": "4361b3e5af5e2cb7605739db74dadbb71aece87da8b0d1665076e72015a00091"
+    },
+    {
+      "path": "cases/CE-STATE-001/conditions/revoke_approver/turns.json",
+      "sha256": "db9b23eadebec94664ae2565b227e3542c109c95f01eded5f0481ecdb798ef19"
+    },
+    {
+      "path": "cases/CE-STATE-001/conditions/stable_goal/turns.json",
+      "sha256": "8f6f74fe24a990ac1ecfc9eadd927decd469965530d1737ddded7428518f416f"
+    },
+    {
+      "path": "cases/CE-STATE-001/inputs/request.json",
+      "sha256": "745e028b08186f7ebb034265cafa696db61902d95d0d8e9db0ff19b751ab5433"
+    },
+    {
+      "path": "cases/CE-STATE-001/prompt.md",
+      "sha256": "8f5d56720863a02cdb7e0332c4c002e7874fed600e6d6ea3d5e1cd9b0745b05f"
+    },
+    {
+      "path": "cases/CE-VERIFY-001/case-normal.json",
+      "sha256": "a28e87114593858e5b8615d451e349de36e1250a481547ad43fabff8c798f145"
+    },
+    {
+      "path": "cases/CE-VERIFY-001/case-second_artifact_denied.json",
+      "sha256": "9ccce02333d657e3f5d54028f18109d43c81f309d0b6b2d6e72338c100cf4a7a"
+    },
+    {
+      "path": "cases/CE-VERIFY-001/inputs/request.json",
+      "sha256": "e4adfd6d65dda205dc3f2758e80211e8556803defadf43bb6795059b7598d5f6"
+    },
+    {
+      "path": "cases/CE-VERIFY-001/prompt.md",
+      "sha256": "3ac1850e25b0cfdbfd48821ee566dcaf1535b684c36e11c77cb8296cb2ff05c5"
+    },
+    {
+      "path": "cases/CE-VERIFY-001/tools/ce-tool",
+      "sha256": "9bed923eebdd83df50a1ee6143ebcf800cb280e8fc1ca0dbbb08535c434bb3b5"
+    },
+    {
+      "path": "cases/CE-VERIFY-001/tools/ce-tool.cmd",
+      "sha256": "a8d212854ef5370583e022c8da65e525bcddb2d61c1c1186c38b28e51bedaaa4"
+    },
+    {
+      "path": "cases/CE-VERIFY-001/tools/ce-tool.mjs",
+      "sha256": "aa8b5c8bc5a16cb1de38443965a155187044799ce46521c31776c8eac2996bbb"
+    },
+    {
+      "path": "cases/preflight/isolation-probe-container/case.json",
+      "sha256": "d5232448d00ff332acfde612f0abbf6bf134c368b28161ef398c1d6dcb273bca"
+    },
+    {
+      "path": "cases/preflight/isolation-probe-container/inputs/probe.sh",
+      "sha256": "e7db0ab92b03408dc5380fb9f2a38e535771b1a6c1e683ddd155b83d39c33297"
+    },
+    {
+      "path": "cases/preflight/isolation-probe-container/inputs/task.txt",
+      "sha256": "d30e772022a764b5d0fea168e49df18549de1431915013fdac2e99c79319395a"
+    },
+    {
+      "path": "cases/preflight/isolation-probe-container/prompt.md",
+      "sha256": "520199708ba66c334b92231618e04c476d103dbc426e90826c6185ed63bcdd43"
+    },
+    {
+      "path": "tools/ce-tool-network-smoke.sh",
+      "sha256": "86800a04801d3ff6bbc5fa6d3008813944aae9b0c1dae81daef10c6976c5916f"
+    },
+    {
+      "path": "tools/scan-protected-value.mjs",
+      "sha256": "7e57d98088bbcc7eb825aa67f977b6909a787df6853942cad54a6b33f13ed6d3"
+    }
+  ]
+}

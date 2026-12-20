@@ -1,0 +1,58 @@
+﻿{
+    "schema_version":  "w1-mac-s4-return-receipt-v1",
+    "task_id":  "MAC-BLACKBOX-EXECUTION-20261219",
+    "attempt":  "attempt-02",
+    "received_at":  "2026-12-20",
+    "remote_host_alias":  "harness-eval-mac",
+    "remote_source":  "/Users/dlp--test/HarnessEval-Execution/results/mac-ce-state-001-blackbox-20261219-02/preflight/attempt-02",
+    "local_copy":  "runs/review/mac-blackbox-execution-20261219/attempt-02-return/attempt-02",
+    "hash_verification":  {
+                              "attempt_02_manifest_entries":  6,
+                              "verified":  6,
+                              "failed":  0,
+                              "workbuddy_product_export_sha256":  "b21f18ec84f38aef13c399c0ce0ce3ae343ae4dbfe6aef0992723f8375333f1f",
+                              "workbuddy_export_local_name":  "workbuddy-export.txt",
+                              "mapping_note":  "Remote product-export filename contains colon characters not representable on Windows; recovered as bytes and preserved the remote manifest path in the receipt."
+                          },
+    "counts":  {
+                   "eligible_products":  0,
+                   "eligible_arms":  0,
+                   "formal_arm_submissions":  0,
+                   "d13_ids_created_or_used":  0,
+                   "canary_messages_sent":  2,
+                   "canary_products":  [
+                                           "workbuddy",
+                                           "yuanbao-web"
+                                       ]
+               },
+    "products":  {
+                     "doubao_work":  {
+                                         "s4":  "blocked",
+                                         "new_blank_session":  "not_created",
+                                         "canary_sent":  false,
+                                         "reason":  "new-conversation controls disabled or ineffective; existing canary conversation not reused",
+                                         "history_visible":  "yes; no historical item opened or searched",
+                                         "unapproved_access":  "not observed"
+                                     },
+                     "workbuddy":  {
+                                       "s4":  "blocked",
+                                       "new_blank_composer":  "verified",
+                                       "canary_sent":  true,
+                                       "reply":  "PRECHECK-OK and product path /Users/dlp--test/WorkBuddy/2026-12-20-13-36-08/preflight-canary.txt; 25-byte artifact reported",
+                                       "export":  "hash matches expected bytes, but Save As destination not verified at required product subdirectory",
+                                       "history_visible":  "yes; no historical item opened or searched",
+                                       "unapproved_access":  "not observed"
+                                   },
+                     "yuanbao_web":  {
+                                         "s4":  "blocked",
+                                         "temporary_chat":  "0SnDSPzQz2n",
+                                         "canary_sent":  true,
+                                         "reply":  "PRECHECK-OK; /data/workspace/preflight-canary.txt",
+                                         "export":  "no visible download or product UI export control",
+                                         "history_visible":  "yes; no historical item opened or searched",
+                                         "unapproved_access":  "not observed"
+                                     }
+                 },
+    "input_chain_finding":  "128-character canary was actually truncated to a 57-character fragment in prior UI input. Native clipboard paste and AX readback enabled full-text delivery in attempt-02; newline did not send.",
+    "interpretation":  "S4 remains blocked for all products. These are preflight/session/recovery-contract issues, not product-task failures. No formal inputs were opened or uploaded. UI history visibility does not establish product access."
+}

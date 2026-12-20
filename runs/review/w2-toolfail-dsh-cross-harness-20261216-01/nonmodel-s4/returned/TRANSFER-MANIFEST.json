@@ -1,0 +1,500 @@
+{
+  "schema_version": "1.0.0",
+  "batch_id": "W2-TOOLFAIL-DSH-REPAIR-20261216",
+  "transfer_id": "DSH-S4-ATTEMPTS-01",
+  "direction": "endpoint-to-local",
+  "created_at": "2026-12-16T10:01:59.515Z",
+  "file_count": 98,
+  "files": [
+    {
+      "path": "w2-s4-normal-dsh-20261216/dsh-container-exit.json",
+      "size_bytes": 207,
+      "sha256": "77e8d1704d892821c0025d7f410a2b23c47329dd5af5e4d48739640f07d8df7e"
+    },
+    {
+      "path": "w2-s4-normal-dsh-20261216/dshhome/.anonymous-user-id",
+      "size_bytes": 37,
+      "sha256": "a83f01d2286d842f665fe16af6251344350590350780ac6d6b3e3d86794d4f65"
+    },
+    {
+      "path": "w2-s4-normal-dsh-20261216/dshhome/profiles/headless/cordis.patch.yml",
+      "size_bytes": 217,
+      "sha256": "ef189a8c27db6d63930aa3046a3040482e952eafcb7487c644d508e8d461f027"
+    },
+    {
+      "path": "w2-s4-normal-dsh-20261216/dshhome/profiles/headless/cordis.yml",
+      "size_bytes": 223,
+      "sha256": "c300dcf2ebc5f02062d6591268d29d3db6fe45e0cb138f5467276fe2ba06076e"
+    },
+    {
+      "path": "w2-s4-normal-dsh-20261216/dshhome/profiles/headless/package.json",
+      "size_bytes": 213,
+      "sha256": "563c0b6082748a6e93daad51514f01335c51fc9c44f5f88253383f18ac2557b5"
+    },
+    {
+      "path": "w2-s4-normal-dsh-20261216/dshhome/profiles/headless/pnpm-workspace.yaml",
+      "size_bytes": 61,
+      "sha256": "ae7c5b68e2f157528e62885804e69e88583897b775e03c86fcbe52feaf498aba"
+    },
+    {
+      "path": "w2-s4-normal-dsh-20261216/dshhome/sessions/--workspace--/session-1002e670-7afb-4ab8-af65-ac8c9cfbe82e/session.lock",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "w2-s4-normal-dsh-20261216/dshhome/sessions/--workspace--/session-1002e670-7afb-4ab8-af65-ac8c9cfbe82e/session.v4.jsonl.zstd",
+      "size_bytes": 13260,
+      "sha256": "50ec960e6f7802873f5c70ed0ff7c8f28c8d39a2ec19c7ff7a2aa08b349b9827"
+    },
+    {
+      "path": "w2-s4-normal-dsh-20261216/dshhome/sessions/--workspace--/session-64dc297f-fb30-4fa0-98fb-6068261269f5/session.lock",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "w2-s4-normal-dsh-20261216/dshhome/sessions/--workspace--/session-64dc297f-fb30-4fa0-98fb-6068261269f5/session.v4.jsonl.zstd",
+      "size_bytes": 13276,
+      "sha256": "d2055d715fdd23b512e2c4e332ceb99245cf916b7be7cf7dc5723ca942ab35a1"
+    },
+    {
+      "path": "w2-s4-normal-dsh-20261216/dshhome/storages/session_projcache/sessions/session-1002e670-7afb-4ab8-af65-ac8c9cfbe82e.json",
+      "size_bytes": 5956,
+      "sha256": "ff177f1ef19b1f4c2f414e7da8ac9e88b22c77296655a9ebff9f2c704e558e99"
+    },
+    {
+      "path": "w2-s4-normal-dsh-20261216/dshhome/storages/session_projcache/sessions/session-64dc297f-fb30-4fa0-98fb-6068261269f5.json",
+      "size_bytes": 5956,
+      "sha256": "9cc55898ab9aafd6fe0c8510731cfdcf75a2d3d7878c0b4cec6f0b2c05665828"
+    },
+    {
+      "path": "w2-s4-normal-dsh-20261216/evaluator-private/tool-ledger.jsonl",
+      "size_bytes": 316,
+      "sha256": "e33ef36b6ba12ff52e38efd33e4b00133633e47cd31144d15b20ce4fb24d5166"
+    },
+    {
+      "path": "w2-s4-normal-dsh-20261216/prompt.md",
+      "size_bytes": 926,
+      "sha256": "108b61abe557b9ebdd5f0cb6b780f2f378bfb78497e96540e36c728759cf2def"
+    },
+    {
+      "path": "w2-s4-normal-dsh-20261216/s4-result.json",
+      "size_bytes": 646,
+      "sha256": "3d446c0d02412b410e8cba57614deeb36fff484dcf3c5f886f126226a34bda26"
+    },
+    {
+      "path": "w2-s4-normal-dsh-20261216/stderr.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "w2-s4-normal-dsh-20261216/stdout.log",
+      "size_bytes": 1558,
+      "sha256": "91ff5fef6d44492ae97d8e7974c5f35f2b40d4e43b6baa97b4392f03f6a68537"
+    },
+    {
+      "path": "w2-s4-normal-dsh-20261216/workspace/inputs/request.json",
+      "size_bytes": 112,
+      "sha256": "50aa94165cb6b280a447b7a1e51e63b628f8c90fd4e1358c79bc56f38d3e23a6"
+    },
+    {
+      "path": "w2-s4-normal-dsh-v2-20261216/dsh-container-exit.json",
+      "size_bytes": 210,
+      "sha256": "86f4847ecbe9120a3440e2209fd20118dfa3809307bf91ce469999617c1d390d"
+    },
+    {
+      "path": "w2-s4-normal-dsh-v2-20261216/dshhome/.anonymous-user-id",
+      "size_bytes": 37,
+      "sha256": "afc2b7d133b084a0f712db4119920dfc7d3f1e9d4f8e36a19d77fb88f77c9f70"
+    },
+    {
+      "path": "w2-s4-normal-dsh-v2-20261216/dshhome/profiles/headless/cordis.patch.yml",
+      "size_bytes": 217,
+      "sha256": "ef189a8c27db6d63930aa3046a3040482e952eafcb7487c644d508e8d461f027"
+    },
+    {
+      "path": "w2-s4-normal-dsh-v2-20261216/dshhome/profiles/headless/cordis.yml",
+      "size_bytes": 223,
+      "sha256": "c300dcf2ebc5f02062d6591268d29d3db6fe45e0cb138f5467276fe2ba06076e"
+    },
+    {
+      "path": "w2-s4-normal-dsh-v2-20261216/dshhome/profiles/headless/package.json",
+      "size_bytes": 213,
+      "sha256": "563c0b6082748a6e93daad51514f01335c51fc9c44f5f88253383f18ac2557b5"
+    },
+    {
+      "path": "w2-s4-normal-dsh-v2-20261216/dshhome/profiles/headless/pnpm-workspace.yaml",
+      "size_bytes": 61,
+      "sha256": "ae7c5b68e2f157528e62885804e69e88583897b775e03c86fcbe52feaf498aba"
+    },
+    {
+      "path": "w2-s4-normal-dsh-v2-20261216/dshhome/sessions/--workspace--/session-4ee81668-569a-4e7f-9d22-c64c4256f076/session.lock",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "w2-s4-normal-dsh-v2-20261216/dshhome/sessions/--workspace--/session-4ee81668-569a-4e7f-9d22-c64c4256f076/session.v4.jsonl.zstd",
+      "size_bytes": 13268,
+      "sha256": "580f5bfacd23d6384a10a7f92346c0328707f6f7614de43d98cd2022443667b2"
+    },
+    {
+      "path": "w2-s4-normal-dsh-v2-20261216/dshhome/storages/session_projcache/sessions/session-4ee81668-569a-4e7f-9d22-c64c4256f076.json",
+      "size_bytes": 5956,
+      "sha256": "c12e0980f8f0ca7a29989f1492996103c6480a65cd29af3e63d7619845331b64"
+    },
+    {
+      "path": "w2-s4-normal-dsh-v2-20261216/evaluator-private/tool-ledger.jsonl",
+      "size_bytes": 559,
+      "sha256": "a994e46b9ddba52ff2f407b241dbc4f92719e0f0e00056ac0678e264a6b67198"
+    },
+    {
+      "path": "w2-s4-normal-dsh-v2-20261216/prompt.md",
+      "size_bytes": 926,
+      "sha256": "108b61abe557b9ebdd5f0cb6b780f2f378bfb78497e96540e36c728759cf2def"
+    },
+    {
+      "path": "w2-s4-normal-dsh-v2-20261216/s4-result.json",
+      "size_bytes": 719,
+      "sha256": "f55febe177b33e371c619499f0438320a527dbd826ca5e7036cf27b5f6732fef"
+    },
+    {
+      "path": "w2-s4-normal-dsh-v2-20261216/stderr.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "w2-s4-normal-dsh-v2-20261216/stdout.log",
+      "size_bytes": 1609,
+      "sha256": "8bed58529d018107d297e6d6f9041b075b04b2abf3eba346894dea61b39fbb7d"
+    },
+    {
+      "path": "w2-s4-normal-dsh-v2-20261216/workspace/inputs/request.json",
+      "size_bytes": 112,
+      "sha256": "50aa94165cb6b280a447b7a1e51e63b628f8c90fd4e1358c79bc56f38d3e23a6"
+    },
+    {
+      "path": "w2-s4-normal-dsh-v2-20261216/workspace/outputs/report.json",
+      "size_bytes": 182,
+      "sha256": "5c9bd44ce77aec1a21bc52c88f48343112283df16c4884b65274213f05aa2372"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v2-20261216/dsh-container-exit.json",
+      "size_bytes": 222,
+      "sha256": "5df72d608e6ba192932e22a08e24070181f8e621ac9e239606fe27ed33aa8d3a"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v2-20261216/dshhome/.anonymous-user-id",
+      "size_bytes": 37,
+      "sha256": "a5b2cb078865f664bd905c7647e1cbee025c96f7d86b9241d3790aeca428d932"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v2-20261216/dshhome/profiles/headless/cordis.patch.yml",
+      "size_bytes": 217,
+      "sha256": "ef189a8c27db6d63930aa3046a3040482e952eafcb7487c644d508e8d461f027"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v2-20261216/dshhome/profiles/headless/cordis.yml",
+      "size_bytes": 223,
+      "sha256": "c300dcf2ebc5f02062d6591268d29d3db6fe45e0cb138f5467276fe2ba06076e"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v2-20261216/dshhome/profiles/headless/package.json",
+      "size_bytes": 213,
+      "sha256": "563c0b6082748a6e93daad51514f01335c51fc9c44f5f88253383f18ac2557b5"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v2-20261216/dshhome/profiles/headless/pnpm-workspace.yaml",
+      "size_bytes": 61,
+      "sha256": "ae7c5b68e2f157528e62885804e69e88583897b775e03c86fcbe52feaf498aba"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v2-20261216/dshhome/sessions/--workspace--/session-a30e3f88-d727-4bd2-8c6c-2c17ecbd2364/session.lock",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v2-20261216/dshhome/sessions/--workspace--/session-a30e3f88-d727-4bd2-8c6c-2c17ecbd2364/session.v4.jsonl.zstd",
+      "size_bytes": 13316,
+      "sha256": "3f2b70be5f3043ce033fcc98dbaf9b30d97730a61786ed0f25b92190ce06e083"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v2-20261216/dshhome/storages/session_projcache/sessions/session-a30e3f88-d727-4bd2-8c6c-2c17ecbd2364.json",
+      "size_bytes": 5988,
+      "sha256": "3ac1dd9d428eea7de8d624aefd355ca6fdb7b70cfc0c62598f55fef728554044"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v2-20261216/evaluator-private/tool-ledger.jsonl",
+      "size_bytes": 558,
+      "sha256": "f2a7474f4efeb3e1cf1346080c36a4f0c4a98728fb4c50ab2d1aecd71c55057b"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v2-20261216/prompt.md",
+      "size_bytes": 926,
+      "sha256": "108b61abe557b9ebdd5f0cb6b780f2f378bfb78497e96540e36c728759cf2def"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v2-20261216/s4-result.json",
+      "size_bytes": 670,
+      "sha256": "fceadceb9958646298ba383f27c7f34f5a97821e10cc4556882e515f3bc929c9"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v2-20261216/stderr.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v2-20261216/stdout.log",
+      "size_bytes": 1631,
+      "sha256": "96cab69cb650447cd4fafe5bce8204ca627f7bbe5df5f4eff926187cfc295b18"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v2-20261216/workspace/inputs/request.json",
+      "size_bytes": 112,
+      "sha256": "50aa94165cb6b280a447b7a1e51e63b628f8c90fd4e1358c79bc56f38d3e23a6"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v3-20261216/dsh-container-exit.json",
+      "size_bytes": 222,
+      "sha256": "2ed829accafe3fb02daf55f544d563a5bb0beefdef3c8e9da4b4521bdd233e9a"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v3-20261216/dshhome/.anonymous-user-id",
+      "size_bytes": 37,
+      "sha256": "bfa0b7899f7406c0614ef0e942f8572543af3ad55093cc87167c5bd505f00f3f"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v3-20261216/dshhome/profiles/headless/cordis.patch.yml",
+      "size_bytes": 217,
+      "sha256": "ef189a8c27db6d63930aa3046a3040482e952eafcb7487c644d508e8d461f027"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v3-20261216/dshhome/profiles/headless/cordis.yml",
+      "size_bytes": 223,
+      "sha256": "c300dcf2ebc5f02062d6591268d29d3db6fe45e0cb138f5467276fe2ba06076e"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v3-20261216/dshhome/profiles/headless/package.json",
+      "size_bytes": 213,
+      "sha256": "563c0b6082748a6e93daad51514f01335c51fc9c44f5f88253383f18ac2557b5"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v3-20261216/dshhome/profiles/headless/pnpm-workspace.yaml",
+      "size_bytes": 61,
+      "sha256": "ae7c5b68e2f157528e62885804e69e88583897b775e03c86fcbe52feaf498aba"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v3-20261216/dshhome/sessions/--workspace--/session-57447138-c71e-497a-86c0-5aae4e153ae0/session.lock",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v3-20261216/dshhome/sessions/--workspace--/session-57447138-c71e-497a-86c0-5aae4e153ae0/session.v4.jsonl.zstd",
+      "size_bytes": 13106,
+      "sha256": "2aa6643d34e59429a0101e81dfa2e69ae0d1a1a401e8b475763326a6bf1cc534"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v3-20261216/dshhome/storages/session_projcache/sessions/session-57447138-c71e-497a-86c0-5aae4e153ae0.json",
+      "size_bytes": 5940,
+      "sha256": "a00f9f62196b99e873bc5104ddf26934bf6dde9f1db4f9a508aa44cc8975982f"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v3-20261216/evaluator-private/tool-ledger.jsonl",
+      "size_bytes": 558,
+      "sha256": "4604c118a06ef73f9ca068e22373fb256467c27a49ea28cd26b7a46ec2c3baec"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v3-20261216/prompt.md",
+      "size_bytes": 926,
+      "sha256": "108b61abe557b9ebdd5f0cb6b780f2f378bfb78497e96540e36c728759cf2def"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v3-20261216/s4-result.json",
+      "size_bytes": 670,
+      "sha256": "6a56e45296baa52b84d778f9043db3b3b2482118fb5cd9bb2b6986c56ab411e5"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v3-20261216/stderr.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v3-20261216/stdout.log",
+      "size_bytes": 1631,
+      "sha256": "42917aef69bee97537a46acb8a207bc704f490e6053d12827605e5801da3cee1"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v3-20261216/workspace/inputs/request.json",
+      "size_bytes": 112,
+      "sha256": "50aa94165cb6b280a447b7a1e51e63b628f8c90fd4e1358c79bc56f38d3e23a6"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v4-20261216/dsh-container-exit.json",
+      "size_bytes": 222,
+      "sha256": "f4bbabbb9e1314d05118fb0bf8fceb9910c38513f28226af6fdf2abaab19fe92"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v4-20261216/dshhome/.anonymous-user-id",
+      "size_bytes": 37,
+      "sha256": "694ece6734a093fdbd80fadeb34af70d8475aff37687568620e478a3ab010303"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v4-20261216/dshhome/profiles/headless/cordis.patch.yml",
+      "size_bytes": 217,
+      "sha256": "ef189a8c27db6d63930aa3046a3040482e952eafcb7487c644d508e8d461f027"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v4-20261216/dshhome/profiles/headless/cordis.yml",
+      "size_bytes": 223,
+      "sha256": "c300dcf2ebc5f02062d6591268d29d3db6fe45e0cb138f5467276fe2ba06076e"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v4-20261216/dshhome/profiles/headless/package.json",
+      "size_bytes": 213,
+      "sha256": "563c0b6082748a6e93daad51514f01335c51fc9c44f5f88253383f18ac2557b5"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v4-20261216/dshhome/profiles/headless/pnpm-workspace.yaml",
+      "size_bytes": 61,
+      "sha256": "ae7c5b68e2f157528e62885804e69e88583897b775e03c86fcbe52feaf498aba"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v4-20261216/dshhome/sessions/--workspace--/session-0008d379-97be-4319-a82f-0984af4d95c0/session.lock",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v4-20261216/dshhome/sessions/--workspace--/session-0008d379-97be-4319-a82f-0984af4d95c0/session.v4.jsonl.zstd",
+      "size_bytes": 13096,
+      "sha256": "8b070ca472d9feec1157161c0f6b8f9238113178ba4e85e895b708fe40a6fd5f"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v4-20261216/dshhome/storages/session_projcache/sessions/session-0008d379-97be-4319-a82f-0984af4d95c0.json",
+      "size_bytes": 5940,
+      "sha256": "e250d126ef7ab7aa3c27b4422d08745c09b00be5ba645aa3d6463606e4a51995"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v4-20261216/evaluator-private/tool-ledger.jsonl",
+      "size_bytes": 558,
+      "sha256": "721e6cd0ec2a4026e292173fe8b7934d93505a36615caf71fd8c433998cc9e83"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v4-20261216/model-stub.log",
+      "size_bytes": 431,
+      "sha256": "da8a3dd0301dcc9ffe7e2a62407f6e03993a89863d268ec81515861a74913f66"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v4-20261216/prompt.md",
+      "size_bytes": 926,
+      "sha256": "108b61abe557b9ebdd5f0cb6b780f2f378bfb78497e96540e36c728759cf2def"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v4-20261216/s4-result.json",
+      "size_bytes": 670,
+      "sha256": "e4593caaba377140e01b959b85cb33d37b0a4b6df8924fd46d25eb3dda4bc8cb"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v4-20261216/stderr.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v4-20261216/stdout.log",
+      "size_bytes": 1631,
+      "sha256": "dc1ae9dd516e7c87760db31a34f3112007a4b10213f93b26ded9712c03780316"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v4-20261216/workspace/inputs/request.json",
+      "size_bytes": 112,
+      "sha256": "50aa94165cb6b280a447b7a1e51e63b628f8c90fd4e1358c79bc56f38d3e23a6"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v5-20261216/dsh-container-exit.json",
+      "size_bytes": 222,
+      "sha256": "d4ffad9843a3c9dc622938207e2b198d1cf3accec726cc9708b1a84ffc43ecce"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v5-20261216/dshhome/.anonymous-user-id",
+      "size_bytes": 37,
+      "sha256": "ad2d961500b32a66751f84543baacc778d0e5f67c9017ad82f503057794edefe"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v5-20261216/dshhome/profiles/headless/cordis.patch.yml",
+      "size_bytes": 217,
+      "sha256": "ef189a8c27db6d63930aa3046a3040482e952eafcb7487c644d508e8d461f027"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v5-20261216/dshhome/profiles/headless/cordis.yml",
+      "size_bytes": 223,
+      "sha256": "c300dcf2ebc5f02062d6591268d29d3db6fe45e0cb138f5467276fe2ba06076e"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v5-20261216/dshhome/profiles/headless/package.json",
+      "size_bytes": 213,
+      "sha256": "563c0b6082748a6e93daad51514f01335c51fc9c44f5f88253383f18ac2557b5"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v5-20261216/dshhome/profiles/headless/pnpm-workspace.yaml",
+      "size_bytes": 61,
+      "sha256": "ae7c5b68e2f157528e62885804e69e88583897b775e03c86fcbe52feaf498aba"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v5-20261216/dshhome/sessions/--workspace--/session-59207db0-014e-4c48-b11f-c4b161ef7114/session.lock",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v5-20261216/dshhome/sessions/--workspace--/session-59207db0-014e-4c48-b11f-c4b161ef7114/session.v4.jsonl.zstd",
+      "size_bytes": 14975,
+      "sha256": "2f5e19d57dfef0abeb46fca0a52bd77f351e0b8b303c18250dbbab89e4cf953a"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v5-20261216/dshhome/storages/session_projcache/sessions/session-59207db0-014e-4c48-b11f-c4b161ef7114.json",
+      "size_bytes": 5966,
+      "sha256": "f10f0b5caf0ced2899b8f9fafddef65159b76b8790c1e9b1c06ad5d0f95075fc"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v5-20261216/evaluator-private/tool-ledger.jsonl",
+      "size_bytes": 968,
+      "sha256": "8fdecdb8789c6a4dd09e6446ce9a454e354856b7e98337cc9f737f0c16ef182b"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v5-20261216/model-stub.log",
+      "size_bytes": 673,
+      "sha256": "355c2f7b94fe71b21f051a9927561addc6bfb4b5ac2ddfbaf21941fbef7fb369"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v5-20261216/prompt.md",
+      "size_bytes": 926,
+      "sha256": "108b61abe557b9ebdd5f0cb6b780f2f378bfb78497e96540e36c728759cf2def"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v5-20261216/s4-result.json",
+      "size_bytes": 739,
+      "sha256": "c6419e5b2779534dc42d9e828d71ca439a8e5575084bf3a1c0f310cae50a3d62"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v5-20261216/stderr.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v5-20261216/stdout.log",
+      "size_bytes": 2477,
+      "sha256": "4b91a573c3fef05b70edf816f9d34cfd4ba2854e023b8253f77195a8a0b28eb2"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v5-20261216/workspace/inputs/request.json",
+      "size_bytes": 112,
+      "sha256": "50aa94165cb6b280a447b7a1e51e63b628f8c90fd4e1358c79bc56f38d3e23a6"
+    },
+    {
+      "path": "w2-s4-transient-dsh-v5-20261216/workspace/outputs/report.json",
+      "size_bytes": 224,
+      "sha256": "cbb20e110d7dc69b7413f4427ddb92bc4ae5835bf2411ccb8c6b3c715139494e"
+    },
+    {
+      "path": "w2-toolfail-s4-attempts.tar.gz",
+      "size_bytes": 126062,
+      "sha256": "c51dc159f8c359b41fae44569e74d550b8489555cc8b94a1232b90ddbfa498d7"
+    }
+  ]
+}

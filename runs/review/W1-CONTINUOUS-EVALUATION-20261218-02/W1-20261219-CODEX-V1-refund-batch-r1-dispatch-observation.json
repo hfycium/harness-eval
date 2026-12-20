@@ -1,0 +1,14 @@
+{
+  "schema_version": "dispatch-state-observation-v1",
+  "run_id": "W1-20261219-CODEX-V1-refund-batch-r1",
+  "observed_state": "failed",
+  "observed_at": "2026-12-19T19:30:00+08:00",
+  "verified_by": "Worker1",
+  "reason": "Runner case validation failed before product task invocation; product_task_invocation=not_reached and actual_candidate_submissions=0. No retry was performed.",
+  "evidence_refs": [
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/S4/pre-dispatch-adapter-error-20261219-01.txt",
+      "sha256": "92d51d7907144ce106356d4ad3a8ac3cd3a477db7b082073ca96bcc1b622e982"
+    }
+  ]
+}

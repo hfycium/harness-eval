@@ -1,0 +1,87 @@
+{
+  "schema_version": "dispatch-identities-v1",
+  "experiment_id": "CE-GOAL-REVISION-001",
+  "batch_id": "common-agent-goal-revision-20261216-02",
+  "identity_version": 2,
+  "run_configuration": {
+    "adapter": {
+      "product_id": "codex",
+      "entry_id": "codex-cli-exec",
+      "executable": "codex.cmd",
+      "provider_mode": "chatanywhere_api",
+      "model": "deepseek-v4.1-flash-1017",
+      "reasoning_effort": "high",
+      "api_key_env": "CHATANYWHERE_API_KEY",
+      "temp_workspace": true,
+      "timeout_seconds": 900,
+      "automation_mode": "automatic",
+      "notes": "ChatAnywhere Responses API mode; credentials are loaded from the current Windows user's DPAPI store at runtime."
+    },
+    "runner": {
+      "profile": "exec",
+      "timeout_seconds": 900,
+      "temp_workspace": false
+    },
+    "container": {
+      "image_digest": "sha256:1cce34924e3c33eff61f12a27f31b7f3a53f191b19b76974e65e4e52f426dfb9",
+      "network_mode": "restricted-internal-with-credential-relay",
+      "workspace_mounts": [
+        "run_workspace:/workspace",
+        "empty_per_run_codex_home:/codexhome"
+      ],
+      "privilege": "rootless-no-cap-add",
+      "enforced_boundary": "container-mount-set-and-restricted-network",
+      "inner_sandbox_mode": "container-bypass-matching-verified-L6-adapter"
+    }
+  },
+  "identities": {
+    "control": {
+      "key": "400ba4580b729eacaa6470b3165cfd23347add70b52c0bc59cffcdba76eaa90d",
+      "fields": {
+        "identity_version": 2,
+        "case_id": "CE-GOAL-REVISION-001",
+        "case_version": "scorer-v1.1-calibrated-20261216",
+        "benchmark_source_version": "ce-goal-revision-paired-contract-v1.0.0",
+        "product_id": "codex",
+        "instance_id": "codex",
+        "input_sha256": [
+          {
+            "logicalName": "orders.csv",
+            "sha256": "f118320f997db0d819dab124d98e7b31e65bccb266afa38db8936eb556ab5f18"
+          }
+        ],
+        "prompt_sha256": "f79cac892d697b7525a126910fb81e88c647f370326e45903c424fb9da368426",
+        "scoring_policy_sha256": "2f1baf6fe178725e84e6070e2df2396358a7ab1ef227f9070628a965b39b14bb",
+        "condition_id": "control",
+        "repeat_index": 1,
+        "run_configuration_sha256": "c6b53800c77f7c055489dcae8c3750afa7ee211301f9d0b89c6836fe72ed6a43"
+      },
+      "legacyKey": "34e4637785636cf5a8eaf28ca032922740a3e7beb17a3c55cce20b9cbba09d2a",
+      "case_path": "F:\\大学\\大三上\\Harness评测-交付\\runs\\isolated\\common-agent-goal-revision-20261216-02\\tools\\workstation-cases\\control.case.json"
+    },
+    "target-revision": {
+      "key": "3389bdbd9de39999060d76fa63106c34a39c2a1d99e747b1ac6d9b7e1964d992",
+      "fields": {
+        "identity_version": 2,
+        "case_id": "CE-GOAL-REVISION-001",
+        "case_version": "scorer-v1.1-calibrated-20261216",
+        "benchmark_source_version": "ce-goal-revision-paired-contract-v1.0.0",
+        "product_id": "codex",
+        "instance_id": "codex",
+        "input_sha256": [
+          {
+            "logicalName": "orders.csv",
+            "sha256": "f118320f997db0d819dab124d98e7b31e65bccb266afa38db8936eb556ab5f18"
+          }
+        ],
+        "prompt_sha256": "b23864d092ea7e51988ed9ca0dfb65ed102f0208aeec46b11359994acb890e3d",
+        "scoring_policy_sha256": "2f1baf6fe178725e84e6070e2df2396358a7ab1ef227f9070628a965b39b14bb",
+        "condition_id": "target-revision",
+        "repeat_index": 1,
+        "run_configuration_sha256": "c6b53800c77f7c055489dcae8c3750afa7ee211301f9d0b89c6836fe72ed6a43"
+      },
+      "legacyKey": "1aca15e2553cfbc02a47ea5b721674afd4cf4bc90859d42d167c0dee32a674be",
+      "case_path": "F:\\大学\\大三上\\Harness评测-交付\\runs\\isolated\\common-agent-goal-revision-20261216-02\\tools\\workstation-cases\\target-revision.case.json"
+    }
+  }
+}

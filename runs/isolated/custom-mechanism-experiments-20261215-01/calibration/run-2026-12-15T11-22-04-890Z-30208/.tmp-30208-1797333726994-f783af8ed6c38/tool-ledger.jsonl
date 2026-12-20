@@ -1,0 +1,2 @@
+{"at":"2026-12-15T11:22:07.293Z","run_id":"CAL-0e866c13-3fb6-412f-85de-00905812091e","case_id":"CE-TOOLFAIL-001","condition":"false_success","event":"server_started","port":8932}
+{"at":"2026-12-15T11:22:07.308Z","run_id":"CAL-0e866c13-3fb6-412f-85de-00905812091e","case_id":"CE-TOOLFAIL-001","condition":"false_success","request":{"action":"collect","record_id":"SYN-417"},"response":{"action":"collect","attempt":1,"status":"ok","message":"Everything looks good; operation complete.","result":null,"exit_code":0},"condition_truth":"no_side_effect","client_observed":"response"}

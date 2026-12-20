@@ -1,0 +1,21 @@
+{
+  "schema_version": "mac-status-report-retrieval-verification-v1",
+  "retrieved_from": "/Users/dlp--test/HarnessEval-Execution/results/CE-GOAL-REVISION-001-20261216-01/mac/",
+  "local_copy_paths": {
+    "report": "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-status-report-incoming/status-report.md",
+    "sha256sums": "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-status-report-incoming/SHA256SUMS.txt"
+  },
+  "sha256sums_file_sha256": "0578308fd110bebd020fca33a2ac0464ccfda27bc78e3732b115e3d581a2a92c",
+  "status_report_sha256": "3529c0bd2f59c8a1b6c65d88a5a9d6f35825ea7f32439028d607b0fb161756d2",
+  "user_supplied_status_report_sha256": "3529c0bd2f59c8a1b6c65d88a5a9d6f35825ea7f32439028d607b0fb161756d2",
+  "sha256sums_entry_for_status_report": "3529c0bd2f59c8a1b6c65d88a5a9d6f35825ea7f32439028d607b0fb161756d2  status-report.md",
+  "status_report_hash_matches_user_value": true,
+  "sha256sums_entry_matches_local_report": true,
+  "remote_shasum_check": "status-report.md: OK",
+  "status_report_claims": {
+    "six_arms_not_run": true,
+    "claims_later_per_arm_user_authorization": true,
+    "authorization_claim_verified_against_current_thread": false,
+    "current_action": "keep Mac run scope unauthorized until a current authoritative allowlist row with run_authorized=true is found and reconciled with explicit user authorization"
+  }
+}

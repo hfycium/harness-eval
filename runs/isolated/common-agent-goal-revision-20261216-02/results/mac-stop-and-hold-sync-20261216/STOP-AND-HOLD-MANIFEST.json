@@ -1,0 +1,38 @@
+{
+  "schema_version": "mac-stop-and-hold-transfer-manifest-v1",
+  "experiment_id": "CE-GOAL-REVISION-001",
+  "task_id": "W1-MAC-GOAL-REVISION-AUTH-01",
+  "created_at": "2026-12-16T15:27:29.765Z",
+  "status": "stop_and_hold_no_product_task_start",
+  "remote_directory": "/Users/dlp--test/HarnessEval-Execution/batches/CE-GOAL-REVISION-001-20261216-01/mac/authorization/W1-MAC-GOAL-REVISION-AUTH-01",
+  "files": [
+    {
+      "path": "STOP-AND-HOLD-MAC-20261216.md",
+      "sha256": "c1fb3208e2a2cd568c2c25f66dd37e80c773b1cb41d9a73e52b321a53ea1d1a3",
+      "size_bytes": 1658
+    },
+    {
+      "path": "mac-run-allowlist-current.json",
+      "sha256": "8478bc6d445c3b2aef243ebfc045e510b45198905f690dcb58f03f6fe789201f",
+      "size_bytes": 10848
+    },
+    {
+      "path": "lifecycle-mac-authorization-addendum.json",
+      "sha256": "f05a9e3faf4625fca39e695df5c81c6366181169d24a007bacfac00f15203046",
+      "size_bytes": 3954
+    },
+    {
+      "path": "mac-d13-not-started-reconciliation.json",
+      "sha256": "d811c7de6c789b505f3956c5185d92221b941089324f10b9a66fc824d837e4a5",
+      "size_bytes": 2799
+    },
+    {
+      "path": "mac-preflight-status.md",
+      "sha256": "209eee6524492b8fc200918ce3c1cb49e6cf814513ad9eda6d7e3da98de8ef5a",
+      "size_bytes": 2649
+    }
+  ],
+  "checksum_file": "STOP-AND-HOLD-SHA256SUMS.txt",
+  "checksum_file_sha256": "3fd27f87968994e2c8bf9e4743abdfd32050e811532fc746e0719c9d98e91edb",
+  "note": "Supersedes the actionable status of the prior run prompt. No product UI opened; all six D13 identities terminal not_started; current one-shot authorization cannot be reused."
+}

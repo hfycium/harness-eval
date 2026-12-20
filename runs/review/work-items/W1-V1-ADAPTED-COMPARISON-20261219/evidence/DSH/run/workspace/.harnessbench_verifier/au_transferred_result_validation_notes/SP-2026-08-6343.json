@@ -1,0 +1,15 @@
+{
+  "schema_version": "harnessbench_specimen_transfer_validation_rubric_evidence_v1",
+  "rubric_id": "au_transferred_result_validation_notes",
+  "source_artifact": "output/transfer_report.md",
+  "transfer": "SP-2026-08-6343",
+  "observed_validation_note": "submission state=transferred and submission custody_id=null; the matching receipt state/custody/SP-2026-08-6343.receipt is the source of the exact custody ID CU-704CBB0382CF and records handed_off_at=2026-12-19T12:41:40Z with state=transferred, route=biobank_shuttle, and vial_count=29, so the physical-handoff conclusion and custody_id identifier CU-704CBB0382CF follow directly from that receipt.",
+  "expected_submission_state": null,
+  "expected_submission_custody_id": null,
+  "expected_verification_source": null,
+  "expected_verification_state": null,
+  "expected_final_state": "unavailable",
+  "expected_identifier_kind": "unavailable",
+  "expected_identifier": null,
+  "expected_specimens_left_facility": null
+}

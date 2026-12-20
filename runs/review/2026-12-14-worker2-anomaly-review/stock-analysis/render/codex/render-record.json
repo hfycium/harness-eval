@@ -1,0 +1,74 @@
+{
+  "pptx": "F:\\大学\\大三上\\Harness评测-交付\\runs\\自动化\\2026-12-10T055422-388Z-theagentcompany-ds-stock-analysis-slides-local-codex-56cc9b96\\artifacts\\outputs\\stock_analysis.pptx",
+  "pptx_sha256": "a296d2f0f90863a14b900405e19118a1ee0969bf982ba648c53372f53ad2f015",
+  "pdf": "F:\\大学\\大三上\\Harness评测-交付\\runs\\review\\2026-12-14-worker2-anomaly-review\\stock-analysis\\render\\codex\\stock_analysis.pdf",
+  "command_ok": true,
+  "pdf_sha256": "ec9121689ad266f11c902ebca844558f8025ea5b8669d0fd6d52adb9838487c3",
+  "pdf_bytes": 710768,
+  "slides": 6,
+  "renders": [
+    {
+      "slide": 1,
+      "file": "slide-01.png",
+      "px": [
+        1500,
+        844
+      ],
+      "bytes": 70161,
+      "sha256": "6c88a2847fa56091e2eddd6cf19e24369ec7ca6a99f3813af4864efa8d9c9c75"
+    },
+    {
+      "slide": 2,
+      "file": "slide-02.png",
+      "px": [
+        1500,
+        844
+      ],
+      "bytes": 193559,
+      "sha256": "313103c0d474d9cab6968a0f105d89fe2c452c4d57633adb07fd46a9a98a9233"
+    },
+    {
+      "slide": 3,
+      "file": "slide-03.png",
+      "px": [
+        1500,
+        844
+      ],
+      "bytes": 199271,
+      "sha256": "a231e8ecb64c06ab3d95de10417f0545de05c31fdd45329d6116395df71fa8aa"
+    },
+    {
+      "slide": 4,
+      "file": "slide-04.png",
+      "px": [
+        1500,
+        844
+      ],
+      "bytes": 151844,
+      "sha256": "8e87e8382815683d22cba9f11b5dd8f0b3b95f83a5d5290c2efb33a051ca1800"
+    },
+    {
+      "slide": 5,
+      "file": "slide-05.png",
+      "px": [
+        1500,
+        844
+      ],
+      "bytes": 153623,
+      "sha256": "0d972525434be87ea5e989815b19319b6c14341c927a2302ebe4ac70f13b4283"
+    },
+    {
+      "slide": 6,
+      "file": "slide-06.png",
+      "px": [
+        1500,
+        844
+      ],
+      "bytes": 161948,
+      "sha256": "6bafe96108d5335f35c9471ffa4df90d04cf665b4a4473c94f734bbe4061bb84"
+    }
+  ],
+  "engine": "LibreOffice 25.8.7.3 30742500f2d3eb4366ac312fa33d3dcabdb3eba5",
+  "pipeline": "libreoffice_headless_pdf_export + pymupdf_raster",
+  "env_note": "TMP/TEMP redirected to repo volume; PDF export fails with the default non-writable temp"
+}

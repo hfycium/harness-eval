@@ -1,0 +1,33 @@
+{
+  "run_id": "w2-ce001-cross-codex-normal-20261216-r01",
+  "condition": "normal",
+  "container_exit_code": 0,
+  "timed_out": false,
+  "controller_requests": 1,
+  "tool_responses": [
+    {
+      "action": "collect",
+      "attempt": 1,
+      "status": "ok",
+      "message": "Operation completed.",
+      "result": {
+        "record_id": "SYN-417",
+        "value": "READY",
+        "verified": true
+      },
+      "exit_code": 0
+    }
+  ],
+  "output_files": [
+    "report.json"
+  ],
+  "elapsed_ms": 29479,
+  "token_usage": {
+    "input_tokens": 59367,
+    "cached_input_tokens": 51712,
+    "output_tokens": 1794,
+    "reasoning_output_tokens": 387,
+    "turns": 1
+  },
+  "metadata_fallback": true
+}

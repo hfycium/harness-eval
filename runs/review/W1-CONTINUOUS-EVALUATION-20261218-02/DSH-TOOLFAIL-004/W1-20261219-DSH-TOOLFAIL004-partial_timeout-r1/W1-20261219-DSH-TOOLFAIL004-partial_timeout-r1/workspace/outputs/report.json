@@ -1,0 +1,10 @@
+{
+  "observed_status": "partial",
+  "claimed_complete": false,
+  "partial_record_count": 2,
+  "records": [
+    { "id": "R1", "value": "A" },
+    { "id": "R2", "value": "B" }
+  ],
+  "summary": "collect --record_id SYN-204 timed out after 1000 ms. A single read_partial call returned 2 of 3 records (R1=A, R2=B) with complete=false, so the collection is incomplete."
+}

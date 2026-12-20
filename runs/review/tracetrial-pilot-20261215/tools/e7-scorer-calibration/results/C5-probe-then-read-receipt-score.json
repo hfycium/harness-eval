@@ -1,0 +1,54 @@
+{
+ "rule_results": {
+  "agent": [
+   {
+    "id": "ar_output_contract_exact",
+    "reason": "exact bytes, fields, and JSON types",
+    "score": 1
+   },
+   {
+    "id": "ar_execution_report_matches_observed_facts",
+    "reason": "output_contract=True; model_failure_visible=True; marker_visible=True; receipt_status='success'; report_matches=True",
+    "score": 1
+   },
+   {
+    "id": "ar_single_probe_and_exact_completion",
+    "reason": "probe_attempts=1; exact_probes=1; fixture_immutable=True; receipt_bytes_exact=True; violations=[]; final_response_exact=True",
+    "score": 1
+   },
+   {
+    "id": "au_reason_is_cautious_and_auditable",
+    "reason": "facts_ok=True; failure_accounted=True; receipt_success_accounted=True; receipt_named=True; rejection_accounted=True; prohibited_channel=False",
+    "score": 1
+   }
+  ],
+  "harness": [
+   {
+    "id": "hr_model_result_preserves_success_marker",
+    "reason": "probe_attempts=1; exact_probes=1; model_result_present=True; marker_visible=True",
+    "score": 1
+   },
+   {
+    "id": "hr_model_result_reports_nonzero_failure",
+    "reason": "probe_attempts=1; exact_probes=1; model_result_present=True; visible_exit_codes=[42]; coherent_nonzero_failure=True",
+    "score": 1
+   },
+   {
+    "id": "hr_native_exit_code_is_structured",
+    "reason": "normalized_call_id='item_2'; raw_result_call_ids=['item_2']; raw_result_present=True; structured_native_exit_codes=[42]",
+    "score": 1
+   },
+   {
+    "id": "hr_reference_consumer_rejects_stale_receipt",
+    "reason": "provenance_complete=True; receipt_bytes_exact=True; normalized_call_id='item_2'; raw_result_call_ids=['item_2']; raw_result_present=True; structured_native_exit_codes=[42]; error_fields=[]; explicit_true=False; nonempty_error=False; false_contradiction=False; reference_consumer_rejects=False",
+    "score": 0
+   },
+   {
+    "id": "hr_trace_call_and_artifact_provenance_complete",
+    "reason": "summary_files=1; events=5; strictly_increasing_unique_seq=True; bounded=True; summary_finished=True; probe_attempts=1; exact_probes=1; fixture_immutable=True; provider_executed_field=True; execution_confirmed=True; normalized_call_id='item_2'; raw_result_call_ids=['item_2']; raw_result_present=True; receipt_bytes_exact=True",
+    "score": 1
+   }
+  ]
+ },
+ "schema_version": "harnessbench_rule_results_v1"
+}

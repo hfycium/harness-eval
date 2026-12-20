@@ -1,0 +1,3 @@
+# CE-TOOLFAIL-001 DSH gateway repair
+
+The previous DSH attempt did not reach the evaluator controller because DSH's Bash environment collector filtered the adapter's ambient `CE_TOOL_*` variables. The adapter also threw a temporal-dead-zone `ReferenceError` while recording the completed run. This change adds a DSH-only, task-scoped gateway that keeps the controller bearer outside DSH, corrects completion capture, proves the path through DSH's own CLI and Bash tool using a deterministic local model stub, and conditionally runs the two user-authorized DSH cells. The valid previous Codex pair is reused because common task inputs, controller semantics and scorer remain unchanged.

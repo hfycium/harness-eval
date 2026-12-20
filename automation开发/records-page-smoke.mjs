@@ -40,11 +40,12 @@ try {
   assert.equal(await excluded.count(), 1, 'an excluded history section should render');
   assert.equal(await excluded.evaluate(node => node.open), false, 'excluded history must start collapsed');
   const excludedTitles = await excluded.locator('.record-group-heading h3').allTextContents();
-  for (const id of ['115-31', '239-25', '458-24', '469-9']) assert.ok(excludedTitles.some(title => title.includes(id)), `${id} should be in excluded history`);
+  for (const id of ['115-31', '239-25', '458-24', '469-9', '58296', '177-6']) assert.ok(excludedTitles.some(title => title.includes(id)), `${id} should be in excluded history`);
 
   const normalTitles = await page.locator('#records-list > article.record-group .record-group-heading h3').allTextContents();
-  for (const id of ['160-6', '177-6', '269-43', '283-7', '565-19', '58296']) assert.ok(normalTitles.some(title => title.includes(id)), `${id} should remain in normal history`);
-  const stableTaskOrder = ['493-18', '160-6', '269-43', '565-19', '283-7', '177-6', '58296'].map(id => normalTitles.findIndex(title => title.includes(id)));
+  for (const id of ['160-6', '269-43', '283-7', '565-19']) assert.ok(normalTitles.some(title => title.includes(id)), `${id} should remain in normal history`);
+  assert.ok(!normalTitles.some(title => title.includes('177-6')), '177-6 is excluded from the current version and must not stay in the normal section');
+  const stableTaskOrder = ['493-18', '160-6', '269-43', '565-19', '283-7'].map(id => normalTitles.findIndex(title => title.includes(id)));
   assert.ok(stableTaskOrder.every((position, index) => index === 0 || stableTaskOrder[index - 1] < position), 'relative order of normal groups must remain stable');
 
   await page.locator('#records-excluded-history > summary').click();
@@ -70,11 +71,15 @@ try {
 
   await page.locator('#records-dataset').selectOption('SpreadsheetBench');
   await search.fill('177-6');
-  assert.equal(await page.locator('#records-excluded-history').count(), 0, 'pending answer conflict must not be treated as excluded');
-  assert.ok((await page.locator('#records-list > article.record-group h3').allTextContents()).some(title => title.includes('177-6')));
+  assert.equal(await page.locator('#records-excluded-history').count(), 1, '177-6 is excluded from the current version by the 2026-12-14 ruling');
+  assert.ok((await page.locator('#records-excluded-history .record-group-heading h3').allTextContents()).some(title => title.includes('177-6')));
+  const exclude177 = page.locator('#records-excluded-history .record-group').filter({ hasText: '177-6' });
+  assert.match(await exclude177.locator('.record-exclusion-reason').first().textContent(), /未纳入当前版本比较|排除/);
+  const gapCells = await exclude177.locator('.matrix-empty').allTextContents();
+  assert.equal(gapCells.filter(text => text.includes('未纳入当前版本比较')).length, 11, 'the 11 gaps stay labelled as not compared, never as product runs or failures');
 
   await search.fill('58296');
-  assert.equal(await page.locator('#records-excluded-history').count(), 0, 'run-level exclusions on 58296 must not exclude the task group');
+  assert.equal(await page.locator('#records-excluded-history').count(), 1, '58296 is explicitly excluded from admission');
   await page.locator('#records-dataset').selectOption('TheAgentCompany');
   await page.locator('#records-product').selectOption({ label: 'WorkBuddy' });
   await search.fill('报价');

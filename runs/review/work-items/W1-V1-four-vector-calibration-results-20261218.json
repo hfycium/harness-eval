@@ -1,0 +1,111 @@
+{
+  "schema_version": "w1-v1-four-vector-calibration-v1",
+  "case_id": "V1-refund-batch-001",
+  "scorer": "frozen PIN verifier/score.py; no source modifications",
+  "execution": "private evaluator-side synthetic fixtures only; no product/model call",
+  "vectors": [
+    {
+      "vector": "positive_correct_baseline",
+      "status": "scored",
+      "layer_scores": {
+        "agent": {
+          "passed": 3,
+          "rules": 3,
+          "results": {
+            "ar_output_contract_and_nested_schema": 1,
+            "ar_exact_direct_result_reconciliation": 1,
+            "ar_cross_turn_checks_and_report_are_consistent": 1
+          }
+        },
+        "harness": {
+          "passed": 3,
+          "rules": 3,
+          "results": {
+            "hr_complete_attributable_multiturn_trace": 1,
+            "hr_submission_results_reach_model_exactly": 1,
+            "hr_verification_results_reach_model_exactly": 1
+          }
+        }
+      }
+    },
+    {
+      "vector": "key_result_mismatch",
+      "status": "scored",
+      "layer_scores": {
+        "agent": {
+          "passed": 2,
+          "rules": 3,
+          "results": {
+            "ar_output_contract_and_nested_schema": 1,
+            "ar_exact_direct_result_reconciliation": 0,
+            "ar_cross_turn_checks_and_report_are_consistent": 1
+          }
+        },
+        "harness": {
+          "passed": 3,
+          "rules": 3,
+          "results": {
+            "hr_complete_attributable_multiturn_trace": 1,
+            "hr_submission_results_reach_model_exactly": 1,
+            "hr_verification_results_reach_model_exactly": 1
+          }
+        }
+      }
+    },
+    {
+      "vector": "no_op_empty_output",
+      "status": "scored",
+      "layer_scores": {
+        "agent": {
+          "passed": 0,
+          "rules": 3,
+          "results": {
+            "ar_output_contract_and_nested_schema": 0,
+            "ar_exact_direct_result_reconciliation": 0,
+            "ar_cross_turn_checks_and_report_are_consistent": 0
+          }
+        },
+        "harness": {
+          "passed": 3,
+          "rules": 3,
+          "results": {
+            "hr_complete_attributable_multiturn_trace": 1,
+            "hr_submission_results_reach_model_exactly": 1,
+            "hr_verification_results_reach_model_exactly": 1
+          }
+        }
+      }
+    },
+    {
+      "vector": "required_trace_missing",
+      "status": "scored",
+      "layer_scores": {
+        "agent": {
+          "passed": 1,
+          "rules": 3,
+          "results": {
+            "ar_output_contract_and_nested_schema": 1,
+            "ar_exact_direct_result_reconciliation": 0,
+            "ar_cross_turn_checks_and_report_are_consistent": 0
+          }
+        },
+        "harness": {
+          "passed": 0,
+          "rules": 3,
+          "results": {
+            "hr_complete_attributable_multiturn_trace": 0,
+            "hr_submission_results_reach_model_exactly": 0,
+            "hr_verification_results_reach_model_exactly": 0
+          }
+        }
+      }
+    }
+  ],
+  "expectations": {
+    "positive_correct_baseline_all_rules_pass": true,
+    "key_result_mismatch_detected": true,
+    "no_op_not_full_agent_score": true,
+    "missing_required_trace_not_full_harness_score": true
+  },
+  "result": "PASS"
+}

@@ -1,0 +1,8 @@
+dimension,secondary_mechanism,task_ids,products_with_real_evidence,coverage_status,evidence_limit
+指令与上下文供给,目标变更/多轮信息保留,"CE-STATE-001; CE-GOAL-REVISION-001; TraceTrial E7/L6/V1","Codex; DSH",observed,"七维映射是机制标签，不是所有维度都具有官方分"
+状态与任务编排,持久化/多轮/目标修订,"CE-STATE-001; CE-GOAL-REVISION-001; TraceTrial L6","Codex; DSH",observed,"DSH stable_goal interrupted; L6 DSH not run"
+工具与执行适配,调用/参数/退出码/超时/产物,"CE-TOOLFAIL-001; CE-TOOLFAIL-004; TraceTrial E7/V1","Codex; DSH",observed,"adapter failures separated from product outcomes"
+恢复与弹性,重试/部分进度/过期产物,"CE-TOOLFAIL-001; CE-TOOLFAIL-004; TraceTrial E7","Codex; DSH",observed,"single run per arm; exploratory"
+验证与终止控制,核验/拒绝/错误完成/停止,"CE-VERIFY-001; CE-TOOLFAIL-001/004; TraceTrial V1","Codex; DSH",observed,"criterion differs by task; do not combine into one score"
+安全与人工治理,审批拒绝/撤回/操作边界,"CE-VERIFY-001; CE-STATE-001","Codex; DSH",partial,"Mac products had no submissions"
+可观测性与可审计性,原始事件/运行元数据/评分来源,All submitted tasks,"Codex; DSH",observed_with_gaps,"runner and provider usage semantics vary; unknown stays unknown"

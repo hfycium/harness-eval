@@ -1,0 +1,21 @@
+﻿{
+    "completed_at":  "2026-12-20T12:23:53.4821051+08:00",
+    "files":  [
+                  {
+                      "file":  "02-submission-manifest.json",
+                      "sha256":  "ebf1c145fef008ecae9efe2be874d229441426c9ade22f563d2a4e8b42bae044"
+                  },
+                  {
+                      "file":  "03-final-review.md",
+                      "sha256":  "71e709ea5c58116a15476f7c229a8468b4c6b0ebbafcb92075886514ce994b8f"
+                  },
+                  {
+                      "file":  "03-historical-comparison.json",
+                      "sha256":  "8882be12f90e216cc13c9787178590d3f5562c66507a37e7f3eaa926c024ba15"
+                  },
+                  {
+                      "file":  "03-source-linkage.json",
+                      "sha256":  "7b392bba0cc1dc39e82d266b966d3dda606a88c90e99d032c29a72d1c096ca16"
+                  }
+              ]
+}

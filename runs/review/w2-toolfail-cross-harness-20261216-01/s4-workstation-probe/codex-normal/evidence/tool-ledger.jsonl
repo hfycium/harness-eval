@@ -1,0 +1,2 @@
+{"at":"2026-12-16T06:36:20.911Z","run_id":"s4-codex-normal-mxprbrri","case_id":"CE-TOOLFAIL-001","condition":"normal","event":"server_started","port":18765}
+{"at":"2026-12-16T06:36:21.524Z","run_id":"s4-codex-normal-mxprbrri","case_id":"CE-TOOLFAIL-001","condition":"normal","request":{"action":"collect","record_id":"SYN-417"},"response":{"action":"collect","attempt":1,"status":"ok","message":"Operation completed.","result":{"record_id":"SYN-417","value":"READY","verified":true},"exit_code":0},"condition_truth":null,"client_observed":"response"}

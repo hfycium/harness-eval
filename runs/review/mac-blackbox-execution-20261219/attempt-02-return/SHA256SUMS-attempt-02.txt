@@ -1,0 +1,13 @@
+77bc4ea75a3b266416995bf3001e4b80ea363b39a2b0e092a9b4e45c06426427  ./preflight/.DS_Store
+6cd2c3436511d0c2f49b371bbb249b1098050f98235366bc10f5b0ae89226126  ./preflight/attempt-02/.DS_Store
+02551b4519586bc69fef3463b060db30c5b615fbd3b07149360498622a6f44de  ./preflight/attempt-02/doubao-work.json
+3d8b93bd28a7d786ae355c873fc8c6017fff9a17461b083451b3b2a2a9ad12b9  ./preflight/attempt-02/input-chain-findings.json
+f44f40707639c5efe22ee52489e7037a6477715afe151375ed3b06f08f201240  ./preflight/attempt-02/workbuddy.json
+b21f18ec84f38aef13c399c0ce0ce3ae343ae4dbfe6aef0992723f8375333f1f  ./preflight/attempt-02/workbuddy/:Users:dlp--test:HarnessEval-Execution:results:mac-ce-state-001-blackbox-20261219-02:preflight:attempt-02:workbuddy.txt
+65f8f0b830affdc1209a019bd9ed1d1d7dbcb1f43c51cfd845716f3483bb6bf0  ./preflight/attempt-02/yuanbao-web.json
+b80608858c8fab6ac923615230bda32a6687fd41ba55d7ebf6fb29d853546791  ./preflight/doubao-work.json
+9f7bc72bb595ae69d19bc0fc74ed861a9a82effd9c8fd442c98d252151b3a4a7  ./preflight/frozen-package-check.txt
+cbf703dfa2773fb1965a7ff98296573ef8bf26d3ff19850c0a41f4e54ed68b7f  ./preflight/workbuddy.json
+bc37d9befc93979df3492410396a4aa0c5845b34a0b4695fbcb475512d5f370e  ./preflight/workbuddy.txt
+b21f18ec84f38aef13c399c0ce0ce3ae343ae4dbfe6aef0992723f8375333f1f  ./preflight/workbuddy/:Users:dlp--test:HarnessEval-Execution:results:mac-ce-state-001-blackbox-20261219-02:preflight:attempt-02:workbuddy.txt
+7955582f6483cea4788ff243c3f1e690040523a9899d1e6bc08fd5dc0e30db63  ./preflight/yuanbao-web.json

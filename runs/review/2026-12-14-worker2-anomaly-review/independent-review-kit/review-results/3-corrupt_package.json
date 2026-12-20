@@ -1,0 +1,4 @@
+{
+  "case": "corrupt_package",
+  "execution_error": "BadZipFile: File is not a zip file"
+}

@@ -15,6 +15,7 @@ import { captureChildOutcome } from './process-outcome.mjs';
 import { workspaceSnapshot, compareSnapshots } from './workspace-snapshot.mjs';
 import { activateToolBenchRun, archiveAndDeactivateToolBenchRun, startToolBenchTunnel, stopToolBenchTunnel } from './tool-bench-run-state.mjs';
 import { inspectToolBenchEndpoint, canonicalToolsHash } from '../connectors/tool-bench-mcp/endpoint-inspection.mjs';
+import { buildRunIdentity, effectiveRunConfiguration } from '../workflow/evaluation-dispatch-ledger.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const WORKBUDDY_WORKSPACE_ROOT_ENV = 'HARNESS_EVAL_WORKBUDDY_ROOT';
@@ -25,7 +26,7 @@ function isConnectorQueueMode(productId, config) {
 }
 
 function usage() {
-  console.log('Usage:\n  node automation开发/run-eval.mjs codex-model show|set <model>|reset\n  node automation开发/run-eval.mjs credential deepseek|chatanywhere set|status|remove\n  node automation开发/run-eval.mjs prepare --case <case.json> --harness <product_id> [--config <config.json>]\n  node automation开发/run-eval.mjs run --case <case.json> --harness <product_id> [--config <config.json>] [--score-spreadsheetbench-answer <answer.xlsx> --score-spreadsheetbench-evaluator <evaluation.py> --score-spreadsheetbench-revision <commit> --score-spreadsheetbench-output <new-dir>]\n  node automation开发/run-eval.mjs verify --run-dir <archived-run> --output-dir <new-dir> [--artifact <path>] [--answer <answer.xlsx> --recalculated-output <file.xlsx> --recalculated-from-sha256 <sha256> --recalculation-method <description> --evaluator <evaluation.py> --evaluator-revision <commit>]');
+  console.log('Usage:\n  node automation开发/run-eval.mjs codex-model show|set <model>|reset\n  node automation开发/run-eval.mjs credential deepseek|chatanywhere set|status|remove\n  node automation开发/run-eval.mjs prepare --case <case.json> --harness <product_id> [--config <config.json>]\n  node automation开发/run-eval.mjs run --case <case.json> --harness <product_id> --condition-id <frozen-condition> --repeat-index <positive-integer> [--instance-id <instance>] [--config <config.json>] [--score-spreadsheetbench-answer <answer.xlsx> --score-spreadsheetbench-evaluator <evaluation.py> --score-spreadsheetbench-revision <commit> --score-spreadsheetbench-output <new-dir>]\n  node automation开发/run-eval.mjs verify --run-dir <archived-run> --output-dir <new-dir> [--artifact <path>] [--answer <answer.xlsx> --recalculated-output <file.xlsx> --recalculated-from-sha256 <sha256> --recalculation-method <description> --evaluator <evaluation.py> --evaluator-revision <commit>]');
 }
 
 function option(args, name, fallback = null) {
@@ -287,6 +288,22 @@ export async function main(argv = process.argv.slice(2)) {
   const productId = configuredProduct ?? adapterConfig.product_id;
   if (!productId) throw new Error('Harness ID is missing; use --harness or define product_id in the config.');
   if (adapterConfig.product_id && adapterConfig.product_id !== productId) throw new Error(`Config product_id '${adapterConfig.product_id}' does not match selected Harness '${productId}'.`);
+  const dispatchIdentity = command === 'run'
+    ? buildRunIdentity({
+      caseDocument: task,
+      productId,
+      instanceId: option(args, '--instance-id'),
+      conditionId: option(args, '--condition-id'),
+      repeatIndex: option(args, '--repeat-index') === null ? null : Number(option(args, '--repeat-index')),
+      runConfiguration: effectiveRunConfiguration(adapterConfig, {
+        profile: option(args, '--profile'),
+        timeoutSeconds: option(args, '--timeout'),
+        tempWorkspace: args.includes('--temp-workspace') || adapterConfig.temp_workspace === true
+      })
+    })
+    : null;
+  if (command === 'run' && dispatchIdentity.status !== 'known') throw new Error(`Product run identity is incomplete: ${dispatchIdentity.missing.join(', ')}`);
+  if (command === 'run' && process.env.HARNESS_EVAL_DISPATCH_IDENTITY_KEY && process.env.HARNESS_EVAL_DISPATCH_IDENTITY_KEY !== dispatchIdentity.key) throw new Error('Runner identity differs from the reserved dispatch ledger identity.');
   const adapter = getAdapter(productId);
   const adapterConfigHash = await digest(adapterPath);
   const adapterModulePath = insideRoot(path.join('automation开发', 'adapters', `${productId}.mjs`));
@@ -449,6 +466,7 @@ export async function main(argv = process.argv.slice(2)) {
 
   const run = {
     record_version: '0.2', run_id: runId, previous_run_id: null,
+    dispatch_identity: dispatchIdentity ? { key: dispatchIdentity.key, fields: dispatchIdentity.fields } : null,
     product: { product_id: productId, entry_id: adapterConfig.entry_id ?? null, product_version: null, version_evidence: null, model: null, model_evidence: null, mode: null },
     adapter: {
       adapter_id: productId, revision: adapter.revision, launcher_version: '0.2.0',

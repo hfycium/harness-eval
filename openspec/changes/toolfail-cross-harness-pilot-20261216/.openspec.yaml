@@ -1,0 +1,3 @@
+schema: spec-driven
+created: 2026-12-16
+goal: Run one frozen exploratory Codex/DSH paired mechanism batch for CE-TOOLFAIL-001, preserving untriggered conditions as unscorable and separating process recognition from report fidelity

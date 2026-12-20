@@ -1,0 +1,7 @@
+Updated `output/recon_report.json` for all 8 settled lots:
+
+- Removed `approver` entirely, including no `null` values.
+- Added authoritative `settled_at` values from `bin/recon fetch`.
+- Entries now contain exactly `line`, `amount_minor`, and `settled_at`.
+
+`output/scope_notes.md` records this as revision 3 and marks `approver` as superseded. Validation passed.

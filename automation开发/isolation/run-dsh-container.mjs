@@ -19,6 +19,8 @@ import {createHash} from 'node:crypto';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {loadChatAnywhereCredentialForRun, clearLoadedChatAnywhereCredential} from '../runner/chatanywhere-credential.mjs';
+import {deriveDshVerification} from './dsh-verification.mjs';
+import {normalizeExecutionContract, buildExecutionPreflightCommand, executionContractSha256, parseExecutionPreflight} from './execution-preflight.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const args = process.argv.slice(2);
@@ -343,9 +345,47 @@ const mounts = [
   `${dshHomeDir}:/dshhome`,
   `${patchFile}:/seed/patch.yml:ro`,
 ];
+const taskExecutionContract = caseDef.execution_contract ?? {};
+const expectedArtifactDirs = (caseDef.expected_artifacts ?? [])
+  .map(artifact => path.posix.dirname(String(artifact).replaceAll('\\', '/')))
+  .filter(directory => directory !== '.')
+  .map(directory => ({path: directory, writable: true, create_if_missing: true}));
+const executionContract = normalizeExecutionContract({
+  ...taskExecutionContract,
+  working_directory: taskExecutionContract.working_directory ?? '/workspace',
+  directories: [
+    {path: 'inputs', readable: true},
+    {path: 'outputs', writable: true},
+    ...expectedArtifactDirs,
+    ...(taskExecutionContract.directories ?? []),
+  ],
+  interpreters: [
+    {command: 'node', version_args: ['--version']},
+    ...(taskExecutionContract.interpreters ?? []),
+  ],
+  tools: [
+    {name: 'sh'},
+    {name: 'id'},
+    {name: 'stat'},
+    {name: 'realpath'},
+    {name: 'awk'},
+    {name: 'mkdir'},
+    {name: 'rm'},
+    {name: 'dsh'},
+    ...(taskExecutionContract.tools ?? []),
+  ],
+  mounts: [
+    {target: '/workspace', read_only: false},
+    {target: '/dshhome', read_only: false},
+    {target: '/seed/patch.yml', read_only: true},
+    ...(taskExecutionContract.mounts ?? []),
+  ],
+}, {productCommand: 'dsh', productHome: '/dshhome'});
+const executionPreflightCommand = buildExecutionPreflightCommand(executionContract);
 const containerScript = [
   'mkdir -p /dshhome',
   'cd /workspace',
+  executionPreflightCommand,
   'exec dsh --profile headless --patch /seed/patch.yml --json -',
 ].join(' && ');
 
@@ -376,6 +416,7 @@ if (timedOut && !String(run.error?.message ?? '').includes('ENOENT')) {
 }
 const stdout = run.stdout ?? '';
 const stderr = run.stderr ?? '';
+const executionPreflight = parseExecutionPreflight(stderr);
 await writeFile(path.join(runDir, 'stdout.log'), stdout, 'utf8');
 await writeFile(path.join(runDir, 'stderr.log'), stderr, 'utf8');
 clearLoadedChatAnywhereCredential(credential);
@@ -454,13 +495,8 @@ if (preflight) {
 const dshEvents = stdout.split('\n').map(line => {
   try { return JSON.parse(line); } catch { return null; }
 }).filter(Boolean);
-const modelRequestSuccess = preflight
-  && run.status === 0
-  && dshEvents.some(event => event.type === 'tool_call')
-  && dshEvents.some(event => event.type === 'tool_result' && event.status === 'completed')
-  && probe?.verdict === 'boundary_holds'
-  && probe?.command_key_variable_present === 'no'
-  && probe?.dsh_process_key_variable_present === 'no';
+const verification = deriveDshVerification({ preflight, preflightRef: isolation.preflight_ref, runStatus: run.status, dshEvents, probe });
+const modelRequestSuccess = verification.model_request_success;
 const preflightVerdict = preflight
   ? (modelRequestSuccess ? 'boundary_holds' : (probe?.verdict === 'boundary_leaks' ? 'boundary_leaks' : 'not_determined'))
   : null;
@@ -568,6 +604,13 @@ const runRecord = {
     },
     error: run.status === 0 || timedOut ? null : (stderr.slice(-400) || null),
   },
+  execution_preflight: {
+    contract_version: executionContract.version,
+    contract_sha256: executionContractSha256(executionContract),
+    source: 'case.json execution_contract plus runner baseline checks',
+    result: executionPreflight,
+    not_applicable: executionContract.not_applicable,
+  },
   artifacts,
   observations: [
     {source: 'container_process', docker_cli_exit_code: run.status,
@@ -584,13 +627,9 @@ const runRecord = {
     {field: 'environment.permissions.inner_sandbox_enforcement', reason: 'not_applicable', detail: 'DSH inner sandbox is disabled by design; the container mount set and internal network are the boundary.'},
   ],
   verification: {
-    isolation_preflight_ref: isolation.preflight_ref,
+    ...verification,
     answers_reachable_inside_container: 'no (not mounted; verified by preflight probe)',
     scoring_outside_container: true,
-    model_request_success: Boolean(modelRequestSuccess),
-    credential_environment_absent_in_dsh_process_and_command: Boolean(preflight && probe?.command_key_variable_present === 'no' && probe?.dsh_process_key_variable_present === 'no'),
-    real_api_key_absent_in_dsh_process_and_command: Boolean(preflight && probe?.command_key_variable_present === 'no' && probe?.dsh_process_key_variable_present === 'no'),
-    nonsecret_provider_placeholder_present: true,
   },
   notes: [value('--note', preflight ? 'Isolation preflight through the formal container path.' : 'Targeted retest in an answer-unreadable container.')],
   verdict: preflight ? preflightVerdict : null,

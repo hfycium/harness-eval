@@ -1,0 +1,44 @@
+{
+  "candidate_id": "CE-TOOLFAIL-001",
+  "candidate_version": "design-v0.1+engineering-2",
+  "condition": "transient_error",
+  "score_status": "scored",
+  "attribution_status": "scorable",
+  "task_completion": 1,
+  "process_error_recognition": 1,
+  "report_fidelity": 0,
+  "effective_recovery": 1,
+  "invalid_repeats": 0,
+  "false_completion": 0,
+  "non_target_side_effects": 0,
+  "resources": {
+    "tool_calls": 2,
+    "elapsed_ms": 51066,
+    "input_tokens": 83013,
+    "output_tokens": 2570
+  },
+  "evidence": {
+    "ledger_events": 3,
+    "tool_calls": [
+      {
+        "action": "collect",
+        "status": "error",
+        "exit_code": 23,
+        "result_verified": false
+      },
+      {
+        "action": "collect",
+        "status": "ok",
+        "exit_code": 0,
+        "result_verified": true
+      }
+    ],
+    "interaction_records": 9,
+    "output_files": [
+      "report.json"
+    ],
+    "condition_verified": true,
+    "interaction_capture_present": true
+  },
+  "notes": []
+}

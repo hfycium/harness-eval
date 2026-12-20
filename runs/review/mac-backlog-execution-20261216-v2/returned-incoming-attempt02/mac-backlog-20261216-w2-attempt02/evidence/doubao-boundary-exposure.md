@@ -1,0 +1,4 @@
+Observed at: 2026-12-16 (Asia/Shanghai; timestamp in per-item status metadata).
+Product: 豆包工作, selected installation /Applications/DoubaoWork.app; app version not visible.
+Boundary result: preflight_blocked_boundary_unverified.
+Evidence: Initial app binding showed an active existing conversation with task body, attachment metadata, and an artifact pane. The body and file details are intentionally not copied here. Top-level “新工作任务” was disabled. The project “新对话” control did not establish a blank session; the visible UI instead presented a sign-in/quota notice. That notice was left untouched. Current conversation controls showed Local Computer and on-demand confirmation, but they do not establish effective permissions in a fresh blank session. No blank session was established, no canary was run, and no batch case input/prompt was attached or submitted. Fresh-session model/mode and session-level scope remain unknown.

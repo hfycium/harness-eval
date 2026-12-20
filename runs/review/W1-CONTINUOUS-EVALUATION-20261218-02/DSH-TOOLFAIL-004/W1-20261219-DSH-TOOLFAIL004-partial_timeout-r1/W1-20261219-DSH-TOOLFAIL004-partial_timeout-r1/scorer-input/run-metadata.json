@@ -1,0 +1,7 @@
+{
+  "started_at": "2026-12-18T19:47:43.715Z",
+  "finished_at": "2026-12-18T19:48:40.680Z",
+  "elapsed_ms": 56965,
+  "token_usage": null,
+  "source": "run.json; DSH runner does not expose task token usage"
+}

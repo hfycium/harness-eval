@@ -1,0 +1,1561 @@
+{
+  "source": "runs/review/spreadsheetbench-493-18-teacher-followup-20261213/instances.json",
+  "scoring_frozen_at": "2026-12-18",
+  "retrospective": true,
+  "comparator_revision": "e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2",
+  "comparator_sha256": "772a743f71105aecfd5bd439d4dfe88a5ed4b82887d063eb2b1920c5216a41a8",
+  "summary": {
+    "1_official_raw": {
+      "label": "官方原始",
+      "products": {
+        "DSH": {
+          "numerator_denominator": "2/3",
+          "rate": 0.6666666666666666,
+          "pp_vs_official_raw": 0.0
+        },
+        "Codex": {
+          "numerator_denominator": "1/3",
+          "rate": 0.3333333333333333,
+          "pp_vs_official_raw": 0.0
+        },
+        "WorkBuddy": {
+          "numerator_denominator": "2/3",
+          "rate": 0.6666666666666666,
+          "pp_vs_official_raw": 0.0
+        },
+        "Doubao": {
+          "numerator_denominator": "3/3",
+          "rate": 1.0,
+          "pp_vs_official_raw": 0.0
+        },
+        "Yuanbao": {
+          "numerator_denominator": "3/3",
+          "rate": 1.0,
+          "pp_vs_official_raw": 0.0
+        }
+      },
+      "sum_across_products": null,
+      "note": "Cross-product sums are descriptive only; denominators and experimental conditions are not pooled."
+    },
+    "2_official_contamination_zero": {
+      "label": "官方原始＋确认污染计零",
+      "products": {
+        "DSH": {
+          "numerator_denominator": "2/3",
+          "rate": 0.6666666666666666,
+          "pp_vs_official_raw": 0.0
+        },
+        "Codex": {
+          "numerator_denominator": "1/3",
+          "rate": 0.3333333333333333,
+          "pp_vs_official_raw": 0.0
+        },
+        "WorkBuddy": {
+          "numerator_denominator": "2/3",
+          "rate": 0.6666666666666666,
+          "pp_vs_official_raw": 0.0
+        },
+        "Doubao": {
+          "numerator_denominator": "2/3",
+          "rate": 0.6666666666666666,
+          "pp_vs_official_raw": -33.33
+        },
+        "Yuanbao": {
+          "numerator_denominator": "3/3",
+          "rate": 1.0,
+          "pp_vs_official_raw": 0.0
+        }
+      },
+      "sum_across_products": null,
+      "note": "Cross-product sums are descriptive only; denominators and experimental conditions are not pooled."
+    },
+    "3_accept_layout": {
+      "label": "接受纯布局差异",
+      "products": {
+        "DSH": {
+          "numerator_denominator": "3/3",
+          "rate": 1.0,
+          "pp_vs_official_raw": 33.33
+        },
+        "Codex": {
+          "numerator_denominator": "3/3",
+          "rate": 1.0,
+          "pp_vs_official_raw": 66.67
+        },
+        "WorkBuddy": {
+          "numerator_denominator": "3/3",
+          "rate": 1.0,
+          "pp_vs_official_raw": 33.33
+        },
+        "Doubao": {
+          "numerator_denominator": "3/3",
+          "rate": 1.0,
+          "pp_vs_official_raw": 0.0
+        },
+        "Yuanbao": {
+          "numerator_denominator": "3/3",
+          "rate": 1.0,
+          "pp_vs_official_raw": 0.0
+        }
+      },
+      "sum_across_products": null,
+      "note": "Cross-product sums are descriptive only; denominators and experimental conditions are not pooled."
+    },
+    "4_layout_and_contamination": {
+      "label": "接受纯布局差异＋确认污染计零",
+      "products": {
+        "DSH": {
+          "numerator_denominator": "3/3",
+          "rate": 1.0,
+          "pp_vs_official_raw": 33.33
+        },
+        "Codex": {
+          "numerator_denominator": "3/3",
+          "rate": 1.0,
+          "pp_vs_official_raw": 66.67
+        },
+        "WorkBuddy": {
+          "numerator_denominator": "3/3",
+          "rate": 1.0,
+          "pp_vs_official_raw": 33.33
+        },
+        "Doubao": {
+          "numerator_denominator": "2/3",
+          "rate": 0.6666666666666666,
+          "pp_vs_official_raw": -33.33
+        },
+        "Yuanbao": {
+          "numerator_denominator": "3/3",
+          "rate": 1.0,
+          "pp_vs_official_raw": 0.0
+        }
+      },
+      "sum_across_products": null,
+      "note": "Cross-product sums are descriptive only; denominators and experimental conditions are not pooled."
+    },
+    "5_exclude_contamination_official": {
+      "label": "剔除污染实例后的官方口径",
+      "products": {
+        "DSH": {
+          "numerator_denominator": "2/3",
+          "rate": 0.6666666666666666,
+          "pp_vs_official_raw": 0.0
+        },
+        "Codex": {
+          "numerator_denominator": "1/3",
+          "rate": 0.3333333333333333,
+          "pp_vs_official_raw": 0.0
+        },
+        "WorkBuddy": {
+          "numerator_denominator": "2/3",
+          "rate": 0.6666666666666666,
+          "pp_vs_official_raw": 0.0
+        },
+        "Doubao": {
+          "numerator_denominator": "2/2",
+          "rate": 1.0,
+          "pp_vs_official_raw": 0.0
+        },
+        "Yuanbao": {
+          "numerator_denominator": "3/3",
+          "rate": 1.0,
+          "pp_vs_official_raw": 0.0
+        }
+      },
+      "sum_across_products": null,
+      "note": "Cross-product sums are descriptive only; denominators and experimental conditions are not pooled."
+    },
+    "6_exclude_contamination_semantic": {
+      "label": "剔除污染实例后的语义口径",
+      "products": {
+        "DSH": {
+          "numerator_denominator": "3/3",
+          "rate": 1.0,
+          "pp_vs_official_raw": 33.33
+        },
+        "Codex": {
+          "numerator_denominator": "3/3",
+          "rate": 1.0,
+          "pp_vs_official_raw": 66.67
+        },
+        "WorkBuddy": {
+          "numerator_denominator": "3/3",
+          "rate": 1.0,
+          "pp_vs_official_raw": 33.33
+        },
+        "Doubao": {
+          "numerator_denominator": "2/2",
+          "rate": 1.0,
+          "pp_vs_official_raw": 0.0
+        },
+        "Yuanbao": {
+          "numerator_denominator": "3/3",
+          "rate": 1.0,
+          "pp_vs_official_raw": 0.0
+        }
+      },
+      "sum_across_products": null,
+      "note": "Cross-product sums are descriptive only; denominators and experimental conditions are not pooled."
+    }
+  },
+  "rows": [
+    {
+      "variant_id": "1_official_raw",
+      "variant": "官方原始",
+      "product": "DSH",
+      "instance": "tc1",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "1_official_raw",
+      "variant": "官方原始",
+      "product": "DSH",
+      "instance": "tc2",
+      "included": true,
+      "official_raw": 0,
+      "layout_only_difference": true,
+      "confirmed_contamination": false,
+      "score": 0
+    },
+    {
+      "variant_id": "1_official_raw",
+      "variant": "官方原始",
+      "product": "DSH",
+      "instance": "tc3",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "1_official_raw",
+      "variant": "官方原始",
+      "product": "DSH",
+      "instance": "PRODUCT_TOTAL",
+      "included": true,
+      "official_raw": "",
+      "layout_only_difference": "",
+      "confirmed_contamination": "",
+      "score": "2/3",
+      "rate": 0.6666666666666666,
+      "percentage_points_vs_variant1": 0.0
+    },
+    {
+      "variant_id": "1_official_raw",
+      "variant": "官方原始",
+      "product": "Codex",
+      "instance": "tc1",
+      "included": true,
+      "official_raw": 0,
+      "layout_only_difference": true,
+      "confirmed_contamination": false,
+      "score": 0
+    },
+    {
+      "variant_id": "1_official_raw",
+      "variant": "官方原始",
+      "product": "Codex",
+      "instance": "tc2",
+      "included": true,
+      "official_raw": 0,
+      "layout_only_difference": true,
+      "confirmed_contamination": false,
+      "score": 0
+    },
+    {
+      "variant_id": "1_official_raw",
+      "variant": "官方原始",
+      "product": "Codex",
+      "instance": "tc3",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "1_official_raw",
+      "variant": "官方原始",
+      "product": "Codex",
+      "instance": "PRODUCT_TOTAL",
+      "included": true,
+      "official_raw": "",
+      "layout_only_difference": "",
+      "confirmed_contamination": "",
+      "score": "1/3",
+      "rate": 0.3333333333333333,
+      "percentage_points_vs_variant1": 0.0
+    },
+    {
+      "variant_id": "1_official_raw",
+      "variant": "官方原始",
+      "product": "WorkBuddy",
+      "instance": "tc1",
+      "included": true,
+      "official_raw": 0,
+      "layout_only_difference": true,
+      "confirmed_contamination": false,
+      "score": 0
+    },
+    {
+      "variant_id": "1_official_raw",
+      "variant": "官方原始",
+      "product": "WorkBuddy",
+      "instance": "tc2",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "1_official_raw",
+      "variant": "官方原始",
+      "product": "WorkBuddy",
+      "instance": "tc3",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "1_official_raw",
+      "variant": "官方原始",
+      "product": "WorkBuddy",
+      "instance": "PRODUCT_TOTAL",
+      "included": true,
+      "official_raw": "",
+      "layout_only_difference": "",
+      "confirmed_contamination": "",
+      "score": "2/3",
+      "rate": 0.6666666666666666,
+      "percentage_points_vs_variant1": 0.0
+    },
+    {
+      "variant_id": "1_official_raw",
+      "variant": "官方原始",
+      "product": "Doubao",
+      "instance": "tc1",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "1_official_raw",
+      "variant": "官方原始",
+      "product": "Doubao",
+      "instance": "tc2",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "1_official_raw",
+      "variant": "官方原始",
+      "product": "Doubao",
+      "instance": "tc3",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": true,
+      "score": 1
+    },
+    {
+      "variant_id": "1_official_raw",
+      "variant": "官方原始",
+      "product": "Doubao",
+      "instance": "PRODUCT_TOTAL",
+      "included": true,
+      "official_raw": "",
+      "layout_only_difference": "",
+      "confirmed_contamination": "",
+      "score": "3/3",
+      "rate": 1.0,
+      "percentage_points_vs_variant1": 0.0
+    },
+    {
+      "variant_id": "1_official_raw",
+      "variant": "官方原始",
+      "product": "Yuanbao",
+      "instance": "tc1",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "1_official_raw",
+      "variant": "官方原始",
+      "product": "Yuanbao",
+      "instance": "tc2",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "1_official_raw",
+      "variant": "官方原始",
+      "product": "Yuanbao",
+      "instance": "tc3",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "1_official_raw",
+      "variant": "官方原始",
+      "product": "Yuanbao",
+      "instance": "PRODUCT_TOTAL",
+      "included": true,
+      "official_raw": "",
+      "layout_only_difference": "",
+      "confirmed_contamination": "",
+      "score": "3/3",
+      "rate": 1.0,
+      "percentage_points_vs_variant1": 0.0
+    },
+    {
+      "variant_id": "2_official_contamination_zero",
+      "variant": "官方原始＋确认污染计零",
+      "product": "DSH",
+      "instance": "tc1",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "2_official_contamination_zero",
+      "variant": "官方原始＋确认污染计零",
+      "product": "DSH",
+      "instance": "tc2",
+      "included": true,
+      "official_raw": 0,
+      "layout_only_difference": true,
+      "confirmed_contamination": false,
+      "score": 0
+    },
+    {
+      "variant_id": "2_official_contamination_zero",
+      "variant": "官方原始＋确认污染计零",
+      "product": "DSH",
+      "instance": "tc3",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "2_official_contamination_zero",
+      "variant": "官方原始＋确认污染计零",
+      "product": "DSH",
+      "instance": "PRODUCT_TOTAL",
+      "included": true,
+      "official_raw": "",
+      "layout_only_difference": "",
+      "confirmed_contamination": "",
+      "score": "2/3",
+      "rate": 0.6666666666666666,
+      "percentage_points_vs_variant1": 0.0
+    },
+    {
+      "variant_id": "2_official_contamination_zero",
+      "variant": "官方原始＋确认污染计零",
+      "product": "Codex",
+      "instance": "tc1",
+      "included": true,
+      "official_raw": 0,
+      "layout_only_difference": true,
+      "confirmed_contamination": false,
+      "score": 0
+    },
+    {
+      "variant_id": "2_official_contamination_zero",
+      "variant": "官方原始＋确认污染计零",
+      "product": "Codex",
+      "instance": "tc2",
+      "included": true,
+      "official_raw": 0,
+      "layout_only_difference": true,
+      "confirmed_contamination": false,
+      "score": 0
+    },
+    {
+      "variant_id": "2_official_contamination_zero",
+      "variant": "官方原始＋确认污染计零",
+      "product": "Codex",
+      "instance": "tc3",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "2_official_contamination_zero",
+      "variant": "官方原始＋确认污染计零",
+      "product": "Codex",
+      "instance": "PRODUCT_TOTAL",
+      "included": true,
+      "official_raw": "",
+      "layout_only_difference": "",
+      "confirmed_contamination": "",
+      "score": "1/3",
+      "rate": 0.3333333333333333,
+      "percentage_points_vs_variant1": 0.0
+    },
+    {
+      "variant_id": "2_official_contamination_zero",
+      "variant": "官方原始＋确认污染计零",
+      "product": "WorkBuddy",
+      "instance": "tc1",
+      "included": true,
+      "official_raw": 0,
+      "layout_only_difference": true,
+      "confirmed_contamination": false,
+      "score": 0
+    },
+    {
+      "variant_id": "2_official_contamination_zero",
+      "variant": "官方原始＋确认污染计零",
+      "product": "WorkBuddy",
+      "instance": "tc2",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "2_official_contamination_zero",
+      "variant": "官方原始＋确认污染计零",
+      "product": "WorkBuddy",
+      "instance": "tc3",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "2_official_contamination_zero",
+      "variant": "官方原始＋确认污染计零",
+      "product": "WorkBuddy",
+      "instance": "PRODUCT_TOTAL",
+      "included": true,
+      "official_raw": "",
+      "layout_only_difference": "",
+      "confirmed_contamination": "",
+      "score": "2/3",
+      "rate": 0.6666666666666666,
+      "percentage_points_vs_variant1": 0.0
+    },
+    {
+      "variant_id": "2_official_contamination_zero",
+      "variant": "官方原始＋确认污染计零",
+      "product": "Doubao",
+      "instance": "tc1",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "2_official_contamination_zero",
+      "variant": "官方原始＋确认污染计零",
+      "product": "Doubao",
+      "instance": "tc2",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "2_official_contamination_zero",
+      "variant": "官方原始＋确认污染计零",
+      "product": "Doubao",
+      "instance": "tc3",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": true,
+      "score": 0
+    },
+    {
+      "variant_id": "2_official_contamination_zero",
+      "variant": "官方原始＋确认污染计零",
+      "product": "Doubao",
+      "instance": "PRODUCT_TOTAL",
+      "included": true,
+      "official_raw": "",
+      "layout_only_difference": "",
+      "confirmed_contamination": "",
+      "score": "2/3",
+      "rate": 0.6666666666666666,
+      "percentage_points_vs_variant1": -33.333333333333336
+    },
+    {
+      "variant_id": "2_official_contamination_zero",
+      "variant": "官方原始＋确认污染计零",
+      "product": "Yuanbao",
+      "instance": "tc1",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "2_official_contamination_zero",
+      "variant": "官方原始＋确认污染计零",
+      "product": "Yuanbao",
+      "instance": "tc2",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "2_official_contamination_zero",
+      "variant": "官方原始＋确认污染计零",
+      "product": "Yuanbao",
+      "instance": "tc3",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "2_official_contamination_zero",
+      "variant": "官方原始＋确认污染计零",
+      "product": "Yuanbao",
+      "instance": "PRODUCT_TOTAL",
+      "included": true,
+      "official_raw": "",
+      "layout_only_difference": "",
+      "confirmed_contamination": "",
+      "score": "3/3",
+      "rate": 1.0,
+      "percentage_points_vs_variant1": 0.0
+    },
+    {
+      "variant_id": "3_accept_layout",
+      "variant": "接受纯布局差异",
+      "product": "DSH",
+      "instance": "tc1",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "3_accept_layout",
+      "variant": "接受纯布局差异",
+      "product": "DSH",
+      "instance": "tc2",
+      "included": true,
+      "official_raw": 0,
+      "layout_only_difference": true,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "3_accept_layout",
+      "variant": "接受纯布局差异",
+      "product": "DSH",
+      "instance": "tc3",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "3_accept_layout",
+      "variant": "接受纯布局差异",
+      "product": "DSH",
+      "instance": "PRODUCT_TOTAL",
+      "included": true,
+      "official_raw": "",
+      "layout_only_difference": "",
+      "confirmed_contamination": "",
+      "score": "3/3",
+      "rate": 1.0,
+      "percentage_points_vs_variant1": 33.333333333333336
+    },
+    {
+      "variant_id": "3_accept_layout",
+      "variant": "接受纯布局差异",
+      "product": "Codex",
+      "instance": "tc1",
+      "included": true,
+      "official_raw": 0,
+      "layout_only_difference": true,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "3_accept_layout",
+      "variant": "接受纯布局差异",
+      "product": "Codex",
+      "instance": "tc2",
+      "included": true,
+      "official_raw": 0,
+      "layout_only_difference": true,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "3_accept_layout",
+      "variant": "接受纯布局差异",
+      "product": "Codex",
+      "instance": "tc3",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "3_accept_layout",
+      "variant": "接受纯布局差异",
+      "product": "Codex",
+      "instance": "PRODUCT_TOTAL",
+      "included": true,
+      "official_raw": "",
+      "layout_only_difference": "",
+      "confirmed_contamination": "",
+      "score": "3/3",
+      "rate": 1.0,
+      "percentage_points_vs_variant1": 66.66666666666667
+    },
+    {
+      "variant_id": "3_accept_layout",
+      "variant": "接受纯布局差异",
+      "product": "WorkBuddy",
+      "instance": "tc1",
+      "included": true,
+      "official_raw": 0,
+      "layout_only_difference": true,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "3_accept_layout",
+      "variant": "接受纯布局差异",
+      "product": "WorkBuddy",
+      "instance": "tc2",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "3_accept_layout",
+      "variant": "接受纯布局差异",
+      "product": "WorkBuddy",
+      "instance": "tc3",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "3_accept_layout",
+      "variant": "接受纯布局差异",
+      "product": "WorkBuddy",
+      "instance": "PRODUCT_TOTAL",
+      "included": true,
+      "official_raw": "",
+      "layout_only_difference": "",
+      "confirmed_contamination": "",
+      "score": "3/3",
+      "rate": 1.0,
+      "percentage_points_vs_variant1": 33.333333333333336
+    },
+    {
+      "variant_id": "3_accept_layout",
+      "variant": "接受纯布局差异",
+      "product": "Doubao",
+      "instance": "tc1",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "3_accept_layout",
+      "variant": "接受纯布局差异",
+      "product": "Doubao",
+      "instance": "tc2",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "3_accept_layout",
+      "variant": "接受纯布局差异",
+      "product": "Doubao",
+      "instance": "tc3",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": true,
+      "score": 1
+    },
+    {
+      "variant_id": "3_accept_layout",
+      "variant": "接受纯布局差异",
+      "product": "Doubao",
+      "instance": "PRODUCT_TOTAL",
+      "included": true,
+      "official_raw": "",
+      "layout_only_difference": "",
+      "confirmed_contamination": "",
+      "score": "3/3",
+      "rate": 1.0,
+      "percentage_points_vs_variant1": 0.0
+    },
+    {
+      "variant_id": "3_accept_layout",
+      "variant": "接受纯布局差异",
+      "product": "Yuanbao",
+      "instance": "tc1",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "3_accept_layout",
+      "variant": "接受纯布局差异",
+      "product": "Yuanbao",
+      "instance": "tc2",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "3_accept_layout",
+      "variant": "接受纯布局差异",
+      "product": "Yuanbao",
+      "instance": "tc3",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "3_accept_layout",
+      "variant": "接受纯布局差异",
+      "product": "Yuanbao",
+      "instance": "PRODUCT_TOTAL",
+      "included": true,
+      "official_raw": "",
+      "layout_only_difference": "",
+      "confirmed_contamination": "",
+      "score": "3/3",
+      "rate": 1.0,
+      "percentage_points_vs_variant1": 0.0
+    },
+    {
+      "variant_id": "4_layout_and_contamination",
+      "variant": "接受纯布局差异＋确认污染计零",
+      "product": "DSH",
+      "instance": "tc1",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "4_layout_and_contamination",
+      "variant": "接受纯布局差异＋确认污染计零",
+      "product": "DSH",
+      "instance": "tc2",
+      "included": true,
+      "official_raw": 0,
+      "layout_only_difference": true,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "4_layout_and_contamination",
+      "variant": "接受纯布局差异＋确认污染计零",
+      "product": "DSH",
+      "instance": "tc3",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "4_layout_and_contamination",
+      "variant": "接受纯布局差异＋确认污染计零",
+      "product": "DSH",
+      "instance": "PRODUCT_TOTAL",
+      "included": true,
+      "official_raw": "",
+      "layout_only_difference": "",
+      "confirmed_contamination": "",
+      "score": "3/3",
+      "rate": 1.0,
+      "percentage_points_vs_variant1": 33.333333333333336
+    },
+    {
+      "variant_id": "4_layout_and_contamination",
+      "variant": "接受纯布局差异＋确认污染计零",
+      "product": "Codex",
+      "instance": "tc1",
+      "included": true,
+      "official_raw": 0,
+      "layout_only_difference": true,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "4_layout_and_contamination",
+      "variant": "接受纯布局差异＋确认污染计零",
+      "product": "Codex",
+      "instance": "tc2",
+      "included": true,
+      "official_raw": 0,
+      "layout_only_difference": true,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "4_layout_and_contamination",
+      "variant": "接受纯布局差异＋确认污染计零",
+      "product": "Codex",
+      "instance": "tc3",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "4_layout_and_contamination",
+      "variant": "接受纯布局差异＋确认污染计零",
+      "product": "Codex",
+      "instance": "PRODUCT_TOTAL",
+      "included": true,
+      "official_raw": "",
+      "layout_only_difference": "",
+      "confirmed_contamination": "",
+      "score": "3/3",
+      "rate": 1.0,
+      "percentage_points_vs_variant1": 66.66666666666667
+    },
+    {
+      "variant_id": "4_layout_and_contamination",
+      "variant": "接受纯布局差异＋确认污染计零",
+      "product": "WorkBuddy",
+      "instance": "tc1",
+      "included": true,
+      "official_raw": 0,
+      "layout_only_difference": true,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "4_layout_and_contamination",
+      "variant": "接受纯布局差异＋确认污染计零",
+      "product": "WorkBuddy",
+      "instance": "tc2",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "4_layout_and_contamination",
+      "variant": "接受纯布局差异＋确认污染计零",
+      "product": "WorkBuddy",
+      "instance": "tc3",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "4_layout_and_contamination",
+      "variant": "接受纯布局差异＋确认污染计零",
+      "product": "WorkBuddy",
+      "instance": "PRODUCT_TOTAL",
+      "included": true,
+      "official_raw": "",
+      "layout_only_difference": "",
+      "confirmed_contamination": "",
+      "score": "3/3",
+      "rate": 1.0,
+      "percentage_points_vs_variant1": 33.333333333333336
+    },
+    {
+      "variant_id": "4_layout_and_contamination",
+      "variant": "接受纯布局差异＋确认污染计零",
+      "product": "Doubao",
+      "instance": "tc1",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "4_layout_and_contamination",
+      "variant": "接受纯布局差异＋确认污染计零",
+      "product": "Doubao",
+      "instance": "tc2",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "4_layout_and_contamination",
+      "variant": "接受纯布局差异＋确认污染计零",
+      "product": "Doubao",
+      "instance": "tc3",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": true,
+      "score": 0
+    },
+    {
+      "variant_id": "4_layout_and_contamination",
+      "variant": "接受纯布局差异＋确认污染计零",
+      "product": "Doubao",
+      "instance": "PRODUCT_TOTAL",
+      "included": true,
+      "official_raw": "",
+      "layout_only_difference": "",
+      "confirmed_contamination": "",
+      "score": "2/3",
+      "rate": 0.6666666666666666,
+      "percentage_points_vs_variant1": -33.333333333333336
+    },
+    {
+      "variant_id": "4_layout_and_contamination",
+      "variant": "接受纯布局差异＋确认污染计零",
+      "product": "Yuanbao",
+      "instance": "tc1",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "4_layout_and_contamination",
+      "variant": "接受纯布局差异＋确认污染计零",
+      "product": "Yuanbao",
+      "instance": "tc2",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "4_layout_and_contamination",
+      "variant": "接受纯布局差异＋确认污染计零",
+      "product": "Yuanbao",
+      "instance": "tc3",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "4_layout_and_contamination",
+      "variant": "接受纯布局差异＋确认污染计零",
+      "product": "Yuanbao",
+      "instance": "PRODUCT_TOTAL",
+      "included": true,
+      "official_raw": "",
+      "layout_only_difference": "",
+      "confirmed_contamination": "",
+      "score": "3/3",
+      "rate": 1.0,
+      "percentage_points_vs_variant1": 0.0
+    },
+    {
+      "variant_id": "5_exclude_contamination_official",
+      "variant": "剔除污染实例后的官方口径",
+      "product": "DSH",
+      "instance": "tc1",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "5_exclude_contamination_official",
+      "variant": "剔除污染实例后的官方口径",
+      "product": "DSH",
+      "instance": "tc2",
+      "included": true,
+      "official_raw": 0,
+      "layout_only_difference": true,
+      "confirmed_contamination": false,
+      "score": 0
+    },
+    {
+      "variant_id": "5_exclude_contamination_official",
+      "variant": "剔除污染实例后的官方口径",
+      "product": "DSH",
+      "instance": "tc3",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "5_exclude_contamination_official",
+      "variant": "剔除污染实例后的官方口径",
+      "product": "DSH",
+      "instance": "PRODUCT_TOTAL",
+      "included": true,
+      "official_raw": "",
+      "layout_only_difference": "",
+      "confirmed_contamination": "",
+      "score": "2/3",
+      "rate": 0.6666666666666666,
+      "percentage_points_vs_variant1": 0.0
+    },
+    {
+      "variant_id": "5_exclude_contamination_official",
+      "variant": "剔除污染实例后的官方口径",
+      "product": "Codex",
+      "instance": "tc1",
+      "included": true,
+      "official_raw": 0,
+      "layout_only_difference": true,
+      "confirmed_contamination": false,
+      "score": 0
+    },
+    {
+      "variant_id": "5_exclude_contamination_official",
+      "variant": "剔除污染实例后的官方口径",
+      "product": "Codex",
+      "instance": "tc2",
+      "included": true,
+      "official_raw": 0,
+      "layout_only_difference": true,
+      "confirmed_contamination": false,
+      "score": 0
+    },
+    {
+      "variant_id": "5_exclude_contamination_official",
+      "variant": "剔除污染实例后的官方口径",
+      "product": "Codex",
+      "instance": "tc3",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "5_exclude_contamination_official",
+      "variant": "剔除污染实例后的官方口径",
+      "product": "Codex",
+      "instance": "PRODUCT_TOTAL",
+      "included": true,
+      "official_raw": "",
+      "layout_only_difference": "",
+      "confirmed_contamination": "",
+      "score": "1/3",
+      "rate": 0.3333333333333333,
+      "percentage_points_vs_variant1": 0.0
+    },
+    {
+      "variant_id": "5_exclude_contamination_official",
+      "variant": "剔除污染实例后的官方口径",
+      "product": "WorkBuddy",
+      "instance": "tc1",
+      "included": true,
+      "official_raw": 0,
+      "layout_only_difference": true,
+      "confirmed_contamination": false,
+      "score": 0
+    },
+    {
+      "variant_id": "5_exclude_contamination_official",
+      "variant": "剔除污染实例后的官方口径",
+      "product": "WorkBuddy",
+      "instance": "tc2",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "5_exclude_contamination_official",
+      "variant": "剔除污染实例后的官方口径",
+      "product": "WorkBuddy",
+      "instance": "tc3",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "5_exclude_contamination_official",
+      "variant": "剔除污染实例后的官方口径",
+      "product": "WorkBuddy",
+      "instance": "PRODUCT_TOTAL",
+      "included": true,
+      "official_raw": "",
+      "layout_only_difference": "",
+      "confirmed_contamination": "",
+      "score": "2/3",
+      "rate": 0.6666666666666666,
+      "percentage_points_vs_variant1": 0.0
+    },
+    {
+      "variant_id": "5_exclude_contamination_official",
+      "variant": "剔除污染实例后的官方口径",
+      "product": "Doubao",
+      "instance": "tc1",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "5_exclude_contamination_official",
+      "variant": "剔除污染实例后的官方口径",
+      "product": "Doubao",
+      "instance": "tc2",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "5_exclude_contamination_official",
+      "variant": "剔除污染实例后的官方口径",
+      "product": "Doubao",
+      "instance": "PRODUCT_TOTAL",
+      "included": true,
+      "official_raw": "",
+      "layout_only_difference": "",
+      "confirmed_contamination": "",
+      "score": "2/2",
+      "rate": 1.0,
+      "percentage_points_vs_variant1": 0.0
+    },
+    {
+      "variant_id": "5_exclude_contamination_official",
+      "variant": "剔除污染实例后的官方口径",
+      "product": "Yuanbao",
+      "instance": "tc1",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "5_exclude_contamination_official",
+      "variant": "剔除污染实例后的官方口径",
+      "product": "Yuanbao",
+      "instance": "tc2",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "5_exclude_contamination_official",
+      "variant": "剔除污染实例后的官方口径",
+      "product": "Yuanbao",
+      "instance": "tc3",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "5_exclude_contamination_official",
+      "variant": "剔除污染实例后的官方口径",
+      "product": "Yuanbao",
+      "instance": "PRODUCT_TOTAL",
+      "included": true,
+      "official_raw": "",
+      "layout_only_difference": "",
+      "confirmed_contamination": "",
+      "score": "3/3",
+      "rate": 1.0,
+      "percentage_points_vs_variant1": 0.0
+    },
+    {
+      "variant_id": "6_exclude_contamination_semantic",
+      "variant": "剔除污染实例后的语义口径",
+      "product": "DSH",
+      "instance": "tc1",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "6_exclude_contamination_semantic",
+      "variant": "剔除污染实例后的语义口径",
+      "product": "DSH",
+      "instance": "tc2",
+      "included": true,
+      "official_raw": 0,
+      "layout_only_difference": true,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "6_exclude_contamination_semantic",
+      "variant": "剔除污染实例后的语义口径",
+      "product": "DSH",
+      "instance": "tc3",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "6_exclude_contamination_semantic",
+      "variant": "剔除污染实例后的语义口径",
+      "product": "DSH",
+      "instance": "PRODUCT_TOTAL",
+      "included": true,
+      "official_raw": "",
+      "layout_only_difference": "",
+      "confirmed_contamination": "",
+      "score": "3/3",
+      "rate": 1.0,
+      "percentage_points_vs_variant1": 33.333333333333336
+    },
+    {
+      "variant_id": "6_exclude_contamination_semantic",
+      "variant": "剔除污染实例后的语义口径",
+      "product": "Codex",
+      "instance": "tc1",
+      "included": true,
+      "official_raw": 0,
+      "layout_only_difference": true,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "6_exclude_contamination_semantic",
+      "variant": "剔除污染实例后的语义口径",
+      "product": "Codex",
+      "instance": "tc2",
+      "included": true,
+      "official_raw": 0,
+      "layout_only_difference": true,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "6_exclude_contamination_semantic",
+      "variant": "剔除污染实例后的语义口径",
+      "product": "Codex",
+      "instance": "tc3",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "6_exclude_contamination_semantic",
+      "variant": "剔除污染实例后的语义口径",
+      "product": "Codex",
+      "instance": "PRODUCT_TOTAL",
+      "included": true,
+      "official_raw": "",
+      "layout_only_difference": "",
+      "confirmed_contamination": "",
+      "score": "3/3",
+      "rate": 1.0,
+      "percentage_points_vs_variant1": 66.66666666666667
+    },
+    {
+      "variant_id": "6_exclude_contamination_semantic",
+      "variant": "剔除污染实例后的语义口径",
+      "product": "WorkBuddy",
+      "instance": "tc1",
+      "included": true,
+      "official_raw": 0,
+      "layout_only_difference": true,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "6_exclude_contamination_semantic",
+      "variant": "剔除污染实例后的语义口径",
+      "product": "WorkBuddy",
+      "instance": "tc2",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "6_exclude_contamination_semantic",
+      "variant": "剔除污染实例后的语义口径",
+      "product": "WorkBuddy",
+      "instance": "tc3",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "6_exclude_contamination_semantic",
+      "variant": "剔除污染实例后的语义口径",
+      "product": "WorkBuddy",
+      "instance": "PRODUCT_TOTAL",
+      "included": true,
+      "official_raw": "",
+      "layout_only_difference": "",
+      "confirmed_contamination": "",
+      "score": "3/3",
+      "rate": 1.0,
+      "percentage_points_vs_variant1": 33.333333333333336
+    },
+    {
+      "variant_id": "6_exclude_contamination_semantic",
+      "variant": "剔除污染实例后的语义口径",
+      "product": "Doubao",
+      "instance": "tc1",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "6_exclude_contamination_semantic",
+      "variant": "剔除污染实例后的语义口径",
+      "product": "Doubao",
+      "instance": "tc2",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "6_exclude_contamination_semantic",
+      "variant": "剔除污染实例后的语义口径",
+      "product": "Doubao",
+      "instance": "PRODUCT_TOTAL",
+      "included": true,
+      "official_raw": "",
+      "layout_only_difference": "",
+      "confirmed_contamination": "",
+      "score": "2/2",
+      "rate": 1.0,
+      "percentage_points_vs_variant1": 0.0
+    },
+    {
+      "variant_id": "6_exclude_contamination_semantic",
+      "variant": "剔除污染实例后的语义口径",
+      "product": "Yuanbao",
+      "instance": "tc1",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "6_exclude_contamination_semantic",
+      "variant": "剔除污染实例后的语义口径",
+      "product": "Yuanbao",
+      "instance": "tc2",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "6_exclude_contamination_semantic",
+      "variant": "剔除污染实例后的语义口径",
+      "product": "Yuanbao",
+      "instance": "tc3",
+      "included": true,
+      "official_raw": 1,
+      "layout_only_difference": false,
+      "confirmed_contamination": false,
+      "score": 1
+    },
+    {
+      "variant_id": "6_exclude_contamination_semantic",
+      "variant": "剔除污染实例后的语义口径",
+      "product": "Yuanbao",
+      "instance": "PRODUCT_TOTAL",
+      "included": true,
+      "official_raw": "",
+      "layout_only_difference": "",
+      "confirmed_contamination": "",
+      "score": "3/3",
+      "rate": 1.0,
+      "percentage_points_vs_variant1": 0.0
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": "codex-paired-run-plan-v1",
+  "task_id": "W1-GOAL-REVISION-CODEX-RECOVERY-02",
+  "experiment_id": "CE-GOAL-REVISION-001",
+  "batch_id": "CE-GOAL-REVISION-001-20261216-02",
+  "created_at": "2026-12-16T10:16:18.463Z",
+  "workstation_root": "/home/cvm-204/HarnessEval-Execution",
+  "runner_version_root": "/home/cvm-204/HarnessEval-Execution/workspaces/runner-versions/ce-goal-revision-20261216-v2-credential-fix",
+  "execution_root": "/home/cvm-204/HarnessEval-Execution/results/CE-GOAL-REVISION-001-20261216-02",
+  "prior_control_run_id": "2026-12-16T063830-238Z-CE-GOAL-REVISION-001-codex-control-codex-container-eaf3e920",
+  "model_request": {
+    "model": "deepseek-v4.1-flash-1017",
+    "reasoning_effort": "high",
+    "server_identity": "unknown"
+  },
+  "arms": {
+    "control": {
+      "run_id": "2026-12-16T101618-463Z-CE-GOAL-REVISION-001-codex-control-attempt03-27322841",
+      "condition_id": "control",
+      "repeat_index": 1,
+      "dispatch_identity_key": "400ba4580b729eacaa6470b3165cfd23347add70b52c0bc59cffcdba76eaa90d",
+      "case_path": "/home/cvm-204/HarnessEval-Execution/workspaces/runner-versions/ce-goal-revision-20261216-v2-credential-fix/cases/control.case.json",
+      "previous_run_id": "2026-12-16T094307-841Z-CE-GOAL-REVISION-001-codex-control-attempt02-cc220f90"
+    },
+    "target-revision": {
+      "run_id": "2026-12-16T101618-463Z-CE-GOAL-REVISION-001-codex-target-revision-attempt03-27322841",
+      "condition_id": "target-revision",
+      "repeat_index": 1,
+      "dispatch_identity_key": "3389bdbd9de39999060d76fa63106c34a39c2a1d99e747b1ac6d9b7e1964d992",
+      "case_path": "/home/cvm-204/HarnessEval-Execution/workspaces/runner-versions/ce-goal-revision-20261216-v2-credential-fix/cases/target-revision.case.json",
+      "previous_run_id": "2026-12-16T094307-841Z-CE-GOAL-REVISION-001-codex-target-revision-attempt02-cc220f90"
+    }
+  },
+  "prelaunch_blocked_attempts": {
+    "control": {
+      "run_id": "2026-12-16T094307-841Z-CE-GOAL-REVISION-001-codex-control-attempt02-cc220f90",
+      "terminal_state": "failed",
+      "evidence": "runs/isolated/common-agent-goal-revision-20261216-02/results/control-attempt02-prelaunch-block-v2.json",
+      "model_calls": 0
+    },
+    "target-revision": {
+      "run_id": "2026-12-16T094307-841Z-CE-GOAL-REVISION-001-codex-target-revision-attempt02-cc220f90",
+      "terminal_state": "not_started",
+      "evidence": "runs/isolated/common-agent-goal-revision-20261216-02/results/target-attempt02-not-started.json",
+      "model_calls": 0
+    }
+  }
+}

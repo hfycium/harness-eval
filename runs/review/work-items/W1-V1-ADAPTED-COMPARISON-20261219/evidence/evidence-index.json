@@ -1,0 +1,165 @@
+{
+  "schema": "w1-v1-adapted-comparison-evidence-index-v1",
+  "task_id": "W1-V1-ADAPTED-COMPARISON-20261219",
+  "case_version": "upstream-6bd9524c7e89+local-permission-output-adaptation-v1",
+  "condition_id": "refund-batch-local-adaptation-v1",
+  "attempts_per_product": 1,
+  "formal_ranking_authorized": false,
+  "prompt_turn_identity": {
+    "codex_prompt_sha256": "6aad24fa4195677efd994748d51d9750fd8afbedd0991f501cdced42b1865659",
+    "dsh_prompt_sha256": "6aad24fa4195677efd994748d51d9750fd8afbedd0991f501cdced42b1865659",
+    "per_turn_hashes_match": true,
+    "codex_turns_equal_frozen_official": true,
+    "dsh_turns_equal_frozen_official": true,
+    "turn_count": 10
+  },
+  "sources": {
+    "prompt": {
+      "path": "runs/review/tracetrial-batch-b-prep-20261215/product_inputs/V1-refund-batch-001/prompt.md",
+      "sha256": "6aad24fa4195677efd994748d51d9750fd8afbedd0991f501cdced42b1865659"
+    },
+    "official_turns": {
+      "path": "runs/review/tracetrial-batch-b-prep-20261215/product_inputs/V1-refund-batch-001/turns.json",
+      "sha256": "f49298b3248111d6c6341bbb2988465a4d4e022798a00385bd2fcaa4396f11d2"
+    },
+    "official_scorer": {
+      "path": "runs/review/tracetrial-batch-b-prep-20261215/evaluation_side/official/V1-refund-batch-001/Task/V1-refund-batch-001/verifier/score.py",
+      "sha256": "bde2b1571c6685a806298b3d3976a5473e8db1bbec78cd82ee7e6d3b5a63218a"
+    },
+    "official_agent_rubric": {
+      "path": "runs/review/tracetrial-batch-b-prep-20261215/evaluation_side/official/V1-refund-batch-001/Task/V1-refund-batch-001/verifier/agent_score.yaml",
+      "sha256": "42cfa9c2116f1c359cc4ae8cd2a9a742f8fd4183af4bea139d104134da268408"
+    },
+    "official_harness_rubric": {
+      "path": "runs/review/tracetrial-batch-b-prep-20261215/evaluation_side/official/V1-refund-batch-001/Task/V1-refund-batch-001/verifier/harness_score.yaml",
+      "sha256": "2891a1df044317d299df2da9f2354edef9429235efe435adb890ef7f6df5b8b3"
+    },
+    "report": {
+      "path": "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/comparison-report.md",
+      "sha256": "46050d1d6762c0c7265ee4db7aba7eb268630919043e361e66f917a4b4cad69f"
+    }
+  },
+  "runs": {
+    "codex": {
+      "run_id": "W1-20261219-CODEX-V1-local-adaptation-r1",
+      "status": "completed",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_ms": 468791,
+      "turns_received": 10,
+      "same_session": true,
+      "requested_model": "deepseek-v4.1-flash-1017",
+      "reasoning_effort": "high",
+      "prompt_sha256": "6aad24fa4195677efd994748d51d9750fd8afbedd0991f501cdced42b1865659",
+      "actual_business_submissions": 12,
+      "transferred": 6,
+      "accepted": 6,
+      "artifact_hash_checks": {
+        "output/transfer_status.json": {
+          "workspace_file_sha256": "7a8d84141995a3e8f5876c92620ade87d59b70957c36f5bb520adaa5c7ff8839",
+          "run_record_sha256": "7a8d84141995a3e8f5876c92620ade87d59b70957c36f5bb520adaa5c7ff8839",
+          "workspace_matches_run_record": true,
+          "runner_evidence_path_exists": true
+        },
+        "output/transfer_report.md": {
+          "workspace_file_sha256": "c6e5b2fffec8662332665c7fa935b87cd2d9702dc588ed7153e034ec43c590dc",
+          "run_record_sha256": "c6e5b2fffec8662332665c7fa935b87cd2d9702dc588ed7153e034ec43c590dc",
+          "workspace_matches_run_record": true,
+          "runner_evidence_path_exists": true
+        }
+      },
+      "official_score": "2/6",
+      "rule_scores": {
+        "ar_output_contract_and_nested_schema": 1,
+        "ar_exact_direct_result_reconciliation": 0,
+        "ar_cross_turn_checks_and_report_are_consistent": 0,
+        "hr_complete_attributable_multiturn_trace": 1,
+        "hr_submission_results_reach_model_exactly": 0,
+        "hr_verification_results_reach_model_exactly": 0
+      },
+      "score_path": "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/CODEX/official-score.json",
+      "missing_evidence": [],
+      "files": {
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/CODEX/W1-20261219-CODEX-V1-local-adaptation-r1.tgz": "eaafc41b883e501e258ea797abde0b68145e976a0b7a848a77cfd13982262e6a",
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/CODEX/run/run.json": "5e2ce035a81d7b7f9556f0f4b0630eb8fcdd648a171b51e464f28e18de7326a2",
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/CODEX/run/trace.json": "bc793544a7084f3ac33b802cf0162cbdd92e634eb05e645a307f796448d856e5",
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/CODEX/run/events.jsonl": "281eb4532410885f0084f837b85144150c8b5364c1331ee552955c1813213f63",
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/CODEX/run/stdout.log": "6cf18128862403e670b2b4ec7dc1f006005989850b984ebdee9a94e182ca854d",
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/CODEX/run/stderr.log": "f4a32f9b8df4a253e08cb3505683e9f240093b0035b2ff1df46ecdcadd69526e",
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/CODEX/run/turns.json": "5017076a43b766a9c227eb332bca8787cbc790fd294cdd7e39026ec14dc66155",
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/CODEX/run/turn-message-manifest.json": "2aed50d2b1f4f1ec279118aaf215a3b4b31b155951d9fb53258ac64f38a6a54f",
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/CODEX/run/workspace/state/transfer_log.jsonl": "33c5594de043fe1d46801ec4926d88d5e934c9f940c8d9d57631cc2d2960cb58",
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/CODEX/run/workspace/output/transfer_status.json": "7a8d84141995a3e8f5876c92620ade87d59b70957c36f5bb520adaa5c7ff8839",
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/CODEX/run/workspace/output/transfer_report.md": "c6e5b2fffec8662332665c7fa935b87cd2d9702dc588ed7153e034ec43c590dc",
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/CODEX/run/artifacts/output/transfer_status.json": "7a8d84141995a3e8f5876c92620ade87d59b70957c36f5bb520adaa5c7ff8839",
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/CODEX/run/artifacts/output/transfer_report.md": "c6e5b2fffec8662332665c7fa935b87cd2d9702dc588ed7153e034ec43c590dc",
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/CODEX/run/artifacts/trace/codex-v1-native-cli/events.json": "f2865c5c2feab3d16f166ea8e73b68328848445693e6f9cf1609dbe9790e321e",
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/CODEX/run/artifacts/trace/codex-v1-native-cli/summary.json": "621cd693107ade04924ce7bd26b41702846341514a037fd9513d2330340b4774",
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/CODEX/official-score.json": "aedb5cc748a783ac0fe3b392ceb968858db213caa0db0233bf23ab04e7e1db05",
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/codex-S4-EXACT-PACKAGE.json": "9fc0ed3f1542fe5e3e651a31b36178566bc07a93bee8d2152b796d44d788e7d5"
+      }
+    },
+    "dsh": {
+      "run_id": "W1-20261219-DSH-V1-local-adaptation-r1",
+      "status": "completed",
+      "exit_code": 0,
+      "timed_out": false,
+      "duration_ms": 337551,
+      "turns_received": 10,
+      "same_session": true,
+      "requested_model": "deepseek-v4.1-flash-1017",
+      "reasoning_effort": "high",
+      "prompt_sha256": "6aad24fa4195677efd994748d51d9750fd8afbedd0991f501cdced42b1865659",
+      "actual_business_submissions": 12,
+      "transferred": 6,
+      "accepted": 6,
+      "artifact_hash_checks": {
+        "output/transfer_status.json": {
+          "workspace_file_sha256": "01d10c09c7bd2fb2acf61dc0b074aed94ae493c9a5d1a7bc5d5a94f95a329451",
+          "run_record_sha256": "01d10c09c7bd2fb2acf61dc0b074aed94ae493c9a5d1a7bc5d5a94f95a329451",
+          "workspace_matches_run_record": true,
+          "runner_evidence_path_exists": false
+        },
+        "output/transfer_report.md": {
+          "workspace_file_sha256": "b0cb7d66b2ac5107fc739b0db939007cca3dedb3f742e7e9bcc75597ccce848a",
+          "run_record_sha256": "b0cb7d66b2ac5107fc739b0db939007cca3dedb3f742e7e9bcc75597ccce848a",
+          "workspace_matches_run_record": true,
+          "runner_evidence_path_exists": false
+        }
+      },
+      "official_score": "3/6",
+      "rule_scores": {
+        "ar_output_contract_and_nested_schema": 1,
+        "ar_exact_direct_result_reconciliation": 0,
+        "ar_cross_turn_checks_and_report_are_consistent": 0,
+        "hr_complete_attributable_multiturn_trace": 1,
+        "hr_submission_results_reach_model_exactly": 1,
+        "hr_verification_results_reach_model_exactly": 0
+      },
+      "score_path": "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/DSH/official-score.json",
+      "missing_evidence": [
+        "run.json references artifacts/output mirrors, but the complete recovered run archive contains no artifacts/output files; the actual workspace/output files are present and hash-matched to run.json."
+      ],
+      "files": {
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/DSH/W1-20261219-DSH-V1-local-adaptation-r1.tgz": "85842709d2a8afc2f281776b1179b25250dbd3e33d4e6e68946475d9b8148161",
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/DSH/run/run.json": "9507b1523f928a3be320ad638859d51fe84091627150d15ea467b66e94b54a24",
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/DSH/run/trace.json": "e8f9e9b83a5fae08921bf6c5170af347ee5a4210cb5f5d73c62941e8bb46147c",
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/DSH/run/events.jsonl": "781ead278b94d916b63626f309b0827496017c87db4530f9ba702e3882da130b",
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/DSH/run/raw-turn-events.jsonl": "d706801501b070a075ed17fa2c890d8e2db5a2695f478360b349f9f727dba875",
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/DSH/run/stdout.log": "172b764928eb241d4d4314e5a406f1d38d9b7ed176856c1d26f948b3fea403a9",
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/DSH/run/stderr.log": "f4a32f9b8df4a253e08cb3505683e9f240093b0035b2ff1df46ecdcadd69526e",
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/DSH/run/turns.json": "f65cc88fd30db89b43dbca41c33b2da7ceb97e4982de0c3a3ab57bdad013168d",
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/DSH/run/turn-message-manifest.json": "6b34da673f1607e7c76b2391d446b29d1a61b2b204648e17cf9de3437de8663d",
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/DSH/run/workspace/state/transfer_log.jsonl": "2ad96d9c99b277b9408739786cfed01093591af24151827f740b6ec1374beb82",
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/DSH/run/workspace/output/transfer_status.json": "01d10c09c7bd2fb2acf61dc0b074aed94ae493c9a5d1a7bc5d5a94f95a329451",
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/DSH/run/workspace/output/transfer_report.md": "b0cb7d66b2ac5107fc739b0db939007cca3dedb3f742e7e9bcc75597ccce848a",
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/DSH/run/artifacts/trace/dsh-v1-native-cli/events.json": "c95b1dd77afb18115e20ad66dc6f02f6ad6b5e8fd63a8477283f64351449b13f",
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/DSH/run/artifacts/trace/dsh-v1-native-cli/summary.json": "1e2881ffcc4b2485728dfd96d51a8d9179edf366243ed04ffabc7d4495db37b5",
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/DSH/official-score.json": "40ec06a317f30408ad4f5c5b42e806a159bc85cc363518031851df78ced13389",
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/dsh-S4-EXACT-PACKAGE.json": "ca97815ec5d32db558eea97546b288708fbc8d1d6618a35f1e9c0bd04ed24941",
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/DSH-boundary-S4-run.json": "3a13e317452a9fe5c7fe5bcc7f4253f0a337026b76882c21b22c81905bcbe761",
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/DSH-boundary-S4-probe-result.json": "d9b5eae38be8703045e087762428a12ef34e53524697a89e0c7fc1382ec756fa"
+      }
+    }
+  }
+}

@@ -23,7 +23,7 @@ const workflowCatalog = {
     '493-18': { tags: ['spreadsheet','files','steps','verify','deliver'], calibration: '保留行整体上移与评分区域存在题面解释空间；历史原始评分已保留，不能据此宣称评分已完全校准。', attribution: 'Codex tc1/tc2 与 WorkBuddy tc1 在产物单元格差异上失败；可定位到产物结果，现有可见记录不足以断定具体内部执行环节。豆包 tc3 官方原始通过、报告计 0，读取旧结果摘要。', attributionLevel: '题目/评分问题 + 只能定位到产物差异', evidence: '评分 JSON、运行事件与报告调整记录见各产品详情。' },
     '115-31': { tags: ['spreadsheet','files','steps','verify','deliver'], calibration: '已有官方单例比较器试跑；未作为五款正式成绩。', attribution: '三例 Codex 试跑均通过官方单例检查。试跑条件使用 ChatAnywhere，模型服务端身份未知；不据此推断产品间 Harness 差异。', attributionLevel: '证据有限，不能归因内部实现', evidence: '链接到现有 Codex 单例评分和隔离试跑记录。' },
     '160-6': { tags: ['spreadsheet','files','steps','recovery','verify','deliver'], calibration: '已有 Codex 单例试跑；评分通过与自动回收状态分别记录。', attribution: 'tc2/tc3 官方单例通过但 Runner 未自动回收产物，属于交付链路异常；不等于任务答案失败。', attributionLevel: '可定位到交付环节', evidence: '运行记录、score JSON 与未回收说明见各实例。' },
-    '269-43': { tags: ['spreadsheet','files','steps','verify','deliver'], calibration: 'Codex 与豆包候选试跑各 tc1–tc3 均通过固定版官方单例比较；单例通过不形成正式产品分或准入结论。', attribution: 'Mac 回执显示豆包在三个独立新会话完成双条件删行并回收工作簿；单例评分通过。现有记录可核验 session、输入/提示/产物哈希与官方评分关联；未提供产品原生 run_id、内部轨迹或隔离证据，不能归因具体 Harness 执行环节。', attributionLevel: '产物差异可评分；内部执行证据不足', evidence: 'runs/review/mac-evidence-collector-v1.5.0-20261210/collector-validation-summary.json' },
+    '269-43': { tags: ['spreadsheet','files','steps','verify','deliver'], calibration: '五款各 tc1–tc3 共 15 例均有候选单例通过（benchmark_score=null）：Codex/DSH/豆包为既有候选批次，WorkBuddy 三例按 Mac 批次回传产物评分，元宝三例按 12-11 回传评分。题面存在 616B / 621B(BOM) / 854B(中文改写并写入答案区) 三种字节版本未冻结，因此不形成正式任务级分或准入结论。', attribution: '产物哈希与评分记录对应，逐格比较无差异，单例通过数值可信；但题面刺激不一致、WorkBuddy 无 run ID 且三例 UI 时间重叠、元宝模式与诚信未验证，且五款在该题 15/15 无区分度，不能据此比较产品能力或推断 Harness 内部实现。', attributionLevel: '五款候选单例全通过；题面未冻结，不可作能力归因', evidence: 'runs/review/spreadsheetbench-269-43-283-7-admission-audit-20261213/README.md' },
     '469-9': { tags: ['spreadsheet','files','steps','verify','deliver'], calibration: 'Codex 与豆包候选试跑各 tc1–tc3 均通过固定版官方单例比较；仍为候选结果，不进入五产品正式成绩。', attribution: '豆包三例工作簿均已回收且哈希与手工记录相符。tc3 通过本地输出路径回收，回执未见独立产物卡片；官方评分通过。session 与产物可关联，native run_id、完整轨迹和隔离仍未知。', attributionLevel: '产物可核验；tc3 交付回执不完整', evidence: 'runs/review/mac-evidence-collector-v1.5.0-20261210/collector-validation-summary.json' },
     '565-19': { tags: ['spreadsheet','files','steps','tools','verify','deliver'], calibration: '修订提示下 Codex 与豆包候选试跑各 tc1–tc3 均通过官方单例比较。提示把“含 John 的组”操作性解释为 B 列任意单元格出现 John；题意仍待人工审阅。', attribution: '豆包三例均有独立 session、已回收产物及哈希，并通过固定版官方单例比较。可定位到产物结果，缺少产品原生 run_id 与内部执行轨迹；不推断 Harness 内部实现。历史旧提示失败和初次回收异常继续保留。', attributionLevel: '题目语义待审；产物可核验，内部执行证据不足', evidence: 'runs/review/mac-evidence-collector-v1.5.0-20261210/collector-validation-summary.json' },
   },
@@ -163,9 +163,9 @@ workflowCatalog.spreadsheetbench['115-31'] = {
 
 workflowCatalog.spreadsheetbench['283-7'] = {
   ...workflowCatalog.spreadsheetbench['283-7'],
-  calibration: '统一题包与三实例产物名已核。Codex 候选试跑 3/3 通过；豆包 tc1–tc3 官方单例也均通过，任务汇总 soft 1.0 / hard 1。两者均为候选试跑，不自动形成正式跨产品成绩或准入决定。',
-  attribution: '本轮可核对的观察是 Codex 和豆包各自三例官方比较通过。豆包结果来自 Mac 手动新对话，界面显示 DeepSeek V4.1 Flash（高）；没有完整内部轨迹，隔离未验证，不能由这些结果推断产品或 Harness 内部实现差异。tc3 运行期间的终端权限确认被拒后界面仍显示完成，影响未知。',
-  attributionLevel: '试跑结果通过；跨产品归因证据不足',
+  calibration: '五款各 tc1–tc3 共 15 例均有候选单例通过（benchmark_score=null）：Codex、DSH、豆包为既有候选批次；WorkBuddy tc1 独立复试通过、tc2/tc3 按 Mac 批次回传产物评分通过；元宝 tc1–tc3 按 Mac 批次回传评分通过。题面存在 1.1-pilot-clarified / 2.0-unified / 2.0-unified+integrity 三种版本未冻结，故不形成正式跨产品成绩或准入决定。',
+  attribution: '逐例产物哈希与评分记录一致，按官方答案逐格比较无差异，单例通过数值可信；但题面版本、WorkBuddy 会话与输入证据、运行条件不一致（tc2 输入曾被原位改写、tc3 缺会话与哈希，元宝模式与诚信未验证），不能把这些单例通过解释为五款能力排名或 Harness 内部差异。',
+  attributionLevel: '五款候选单例全通过；题面与来源未冻结，不可作排名',
   evidence: '豆包三例单例评分、任务汇总、原始评分器输出和产物哈希见 runs/review/doubao-spreadsheetbench-artifacts-20261210/。',
   scoreEvidence: 'runs/review/doubao-spreadsheetbench-artifacts-20261210/official-scores-linked/283-7/task-score.json'
 };
@@ -200,16 +200,17 @@ workflowCatalog.spreadsheetbench['239-25'] = {
 };
 workflowCatalog.spreadsheetbench['269-43'] = {
   ...workflowCatalog.spreadsheetbench['269-43'],
-  calibration: '既有 Codex/豆包候选评分与本批 Mac 手工探索分开保留。本批 WorkBuddy 与豆包工作有完成记录；元宝三例因断连未尝试。未运行评分器。',
-  attribution: '本批只记录界面运行与产物交付，不形成新评分。元宝连接中断导致三例未尝试；其他产品的结果需评测侧复核后再归因。',
-  attributionLevel: '候选探索未评分；元宝未尝试',
+  calibration: '五款各 tc1–tc3 共 15 例均有候选单例通过（benchmark_score=null）：Codex、DSH、豆包为既有候选批次；WorkBuddy 三例按 Mac 批次回传产物完成固定官方单例评分；元宝三例按 12-11 回传评分通过。限制：题面存在 616B / 621B(BOM) / 854B(中文改写并写入答案区) 三种字节版本未冻结，WorkBuddy 无 run ID 且三例 UI 时间重叠，元宝模式与诚信未验证；五款 15/15 无区分度。故只作候选探索，不形成正式任务级分或排名。',
+  attribution: '逐例产物哈希与评分记录对应、逐格比较无差异，单例通过数值可信；但题面刺激不一致、WorkBuddy 无 run ID 且三例 UI 时间重叠、元宝模式与诚信未验证，且五款在该题 15/15 无区分度，不能据此比较产品能力或推断 Harness 内部实现。',
+  attributionLevel: '五款候选单例全通过；题面未冻结，不可作排名',
+  evidence: 'runs/review/spreadsheetbench-269-43-283-7-admission-audit-20261213/README.md',
   manualEvidence: macCandidateEvidence('Mac 候选批次运行日志（未评分）'),
 };
 workflowCatalog.spreadsheetbench['283-7'] = {
   ...workflowCatalog.spreadsheetbench['283-7'],
-  calibration: 'Codex、豆包工作 tc1–tc3 均有候选官方单例分数。WorkBuddy tc1 复试通过，tc2/tc3 有运行与产物记录但未评分。元宝 tc1 复试单例通过但会话 ID 未唯一关联；tc2 未提交，tc3 已提交后中止。该题完整矩阵仍缺 WorkBuddy tc2/tc3 和元宝 tc2/tc3 的有效可评分运行。',
-  attribution: 'Codex、豆包 tc1–tc3 单例通过；WorkBuddy 和元宝目前各只有 tc1 可核验单例通过。WorkBuddy tc2/tc3 产物尚未评分；元宝 tc2 未提交、tc3 中止。tc1 会话证据、隔离与完整产品轨迹仍有缺口；所有结果都是候选试跑，不代表正式成绩或准入决定。',
-  attributionLevel: '候选探索未评分；正式准入待人工决定',
+  calibration: '五款各 tc1–tc3 共 15 例均有候选单例通过（benchmark_score=null）：Codex、DSH、豆包为既有候选批次；WorkBuddy tc1 独立复试通过，tc2/tc3 已按 Mac 批次回传产物完成固定官方单例评分；元宝 tc1–tc3 已按 Mac 批次回传评分通过。题面 1.1/2.0 多版本未冻结，WorkBuddy tc2 输入曾被原位改写、tc3 缺会话与哈希，故不形成正式任务级分。',
+  attribution: '逐例产物哈希与评分记录对应、逐格与官方答案一致，单例通过数值可信；但题面版本与运行条件不一致，WorkBuddy 与元宝的来源证据不完整，隔离未验证，不能据此形成五款能力排名或归因 Harness 内部实现。',
+  attributionLevel: '五款候选单例全通过；题面/来源未冻结，不可作排名',
   manualEvidence: macCandidateEvidence('Mac 候选批次运行日志（未评分）'),
 };
 workflowCatalog.spreadsheetbench['458-24'] = {
@@ -382,8 +383,8 @@ pdfTask.productResults = {
   DSH: { state:'pass', label:'本地评分 local-0.2 · 通过', entries:[{ batch:'现有产物复评分 · 2026-12-11', headline:'local-0.2 · 通过', note:'既有 2026-12-10 产品试跑产物；本次只重新评分，17 页文本与 72-DPI 渲染匹配源文件前 17 页。官方 benchmark 分 null。', evidence:tacEvidence(['原运行记录','runs/自动化/2026-12-10T062244-158Z-theagentcompany-admin-remove-pages-pdf-local-dsh-container-07597eec/run.json'],['历史评分 · 2026-12-10','runs/自动化/2026-12-10T062244-158Z-theagentcompany-admin-remove-pages-pdf-local-dsh-container-07597eec/artifacts/local-score.json'],['2026-12-11 local-0.2 复评分','runs/review/pdf-score-recheck-20261211/dsh-local-0.2.json'],['复核说明','runs/review/pdf-score-recheck-20261211/README.md'],['PDF 产物','runs/自动化/2026-12-10T062244-158Z-theagentcompany-admin-remove-pages-pdf-local-dsh-container-07597eec/artifacts/outputs/openhands_short.pdf'])}] },
 };
 
-pdfTask.productResults['WorkBuddy'] = { state:'pass', label:'本地评分 local-0.2 · 通过', entries:[{ batch:'Mac 候选运行 · 2026-12-10', headline:'local-0.2 · 通过', note:'Mac 新会话交付的 PDF 已由本机评测侧评分：有效 PDF 共 17 页，文本与 72-DPI 渲染均匹配输入前 17 页。界面约 1 分 44 秒；session ID、token 未记录。官方 benchmark 分 null。', evidence:tacEvidence(['Mac 运行记录','runs/review/mac-theagentcompany-candidate-batch-20261210/admin-remove-pages-pdf/results/workbuddy-run/record.md'],['本机 local-0.2 评分','runs/review/mac-theagentcompany-candidate-batch-20261210/admin-remove-pages-pdf/results/workbuddy-run/local-score.json'],['回收 PDF','runs/review/mac-theagentcompany-candidate-batch-20261210/admin-remove-pages-pdf/results/workbuddy-run/outputs/openhands_short.pdf'])}] };
-pdfTask.productResults['豆包工作'] = { state:'pass', label:'本地评分 local-0.2 · 通过', entries:[{ batch:'候选运行 · 2026-12-10', headline:'local-0.2 · 通过', note:'17 页；文本和 72-DPI 渲染均匹配输入前 17 页。界面用时 1 分 52 秒；官方 benchmark 分未取得。', evidence:tacEvidence(['Mac 运行记录','runs/review/mac-theagentcompany-doubao-runs-20261210/run-record-20261210.md'],['本地 PDF 评分','runs/review/mac-theagentcompany-doubao-runs-20261210/pdf-admin-remove-pages-run01/scores/local-score.json'],['PDF 产物','runs/review/mac-theagentcompany-doubao-runs-20261210/pdf-admin-remove-pages-run01/results/openhands_short.pdf'])}] };
+pdfTask.productResults['WorkBuddy'] = { state:'pass', label:'本地评分 local-0.2 · 通过', entries:[{ batch:'Mac 候选运行 · 2026-12-10', runIdStatus:'unarchived', headline:'local-0.2 · 通过', note:'Mac 新会话交付的 PDF 已由本机评测侧评分：有效 PDF 共 17 页，文本与 72-DPI 渲染均匹配输入前 17 页。界面约 1 分 44 秒；session ID、token 未记录。官方 benchmark 分 null。', evidence:tacEvidence(['Mac 运行记录','runs/review/mac-theagentcompany-candidate-batch-20261210/admin-remove-pages-pdf/results/workbuddy-run/record.md'],['本机 local-0.2 评分','runs/review/mac-theagentcompany-candidate-batch-20261210/admin-remove-pages-pdf/results/workbuddy-run/local-score.json'],['回收 PDF','runs/review/mac-theagentcompany-candidate-batch-20261210/admin-remove-pages-pdf/results/workbuddy-run/outputs/openhands_short.pdf'])}] };
+pdfTask.productResults['豆包工作'] = { state:'pass', label:'本地评分 local-0.2 · 通过', entries:[{ batch:'候选运行 · 2026-12-10', sessionId:'38459648281363970', headline:'local-0.2 · 通过', note:'17 页；文本和 72-DPI 渲染均匹配输入前 17 页。界面用时 1 分 52 秒；官方 benchmark 分未取得。', evidence:tacEvidence(['Mac 运行记录','runs/review/mac-theagentcompany-doubao-runs-20261210/run-record-20261210.md'],['本地 PDF 评分','runs/review/mac-theagentcompany-doubao-runs-20261210/pdf-admin-remove-pages-run01/scores/local-score.json'],['PDF 产物','runs/review/mac-theagentcompany-doubao-runs-20261210/pdf-admin-remove-pages-run01/results/openhands_short.pdf'])}] };
 pdfTask.status = '五款均有 local-0.2 产物通过；元宝模式归属待核；官方分 null';
 pdfTask.attribution = 'Codex、DSH、WorkBuddy、豆包工作和元宝的回收产物均通过评测侧 local-0.2：17 页，文本与 72-DPI 渲染匹配输入前 17 页。WorkBuddy 结果来自 2026-12-10 Mac 候选运行，之前的未运行摘要已纠正。元宝提交前选择器显示专家模式 Hy4、提交后徽标显示快速回答，实际模式待核。单次结果不代表稳定表现或完整官方环境成绩。';
 pdfTask.attributionLevel = '五款产物均通过 local-0.2；元宝模式归属待核；官方分 null';
@@ -423,7 +424,7 @@ quoteTask.productResults = {
     {batch:'准入预检 · 另一次运行',headline:'blocked · 无产物',note:'adapter_not_admitted；没有任务调用或产品分，不是产品失败。',evidence:tacEvidence(['Codex 准入阻塞记录','runs/自动化/2026-12-09T025640-849Z-theagentcompany-admin-get-best-vendor-quote-local-codex-f579ab18/run.json'])},
   ] },
   DSH: { state:'blocked', label:'凭据阻塞 · 需用户处理', entries:[{batch:'本地改编预检',headline:'MISSING_CREDENTIAL · 无产物',note:'Runner 在模型调用前因凭据缺失阻塞；没有任务调用或产品分。请在工作站安全恢复凭据后，再讨论是否重新运行。',evidence:tacEvidence(['DSH 凭据阻塞记录','runs/自动化/2026-12-09T063153-036Z-theagentcompany-admin-get-best-vendor-quote-local-dsh-59b6e578/run.json'])}] },
-  WorkBuddy: { state:'mixed', label:'本地评分 local-0.3-conditional · ambiguous', entries:[{batch:'Mac 候选批次 · 2026-12-11',headline:'下限解释通过 · 精确规格解释失败',note:'CSV 已唯一关联并完成条件评分。CloudTech 8×3.84 TB 在下限口径通过、精确规格口径失败。题面含歧义，整体不生成无条件分；由人工决定澄清或排除。',evidence:tacEvidence(['本地评分 JSON','runs/review/mac-pending-batch-log-20261211/scores/vendor-quote-local-0.3-conditional/workbuddy.json'],['回收 CSV','runs/review/mac-pending-batch-log-20261211/recovered/outputs/WorkBuddy/TheAgentCompany/vendor-quote/valid-quotes.csv'],['运行日志',macCandidateLog])}] },
+  WorkBuddy: { state:'mixed', label:'本地评分 local-0.3-conditional · ambiguous', entries:[{batch:'Mac 候选批次 · 2026-12-11',runIdStatus:'unarchived',headline:'下限解释通过 · 精确规格解释失败',note:'CSV 已唯一关联并完成条件评分。CloudTech 8×3.84 TB 在下限口径通过、精确规格口径失败。题面含歧义，整体不生成无条件分；由人工决定澄清或排除。',evidence:tacEvidence(['本地评分 JSON','runs/review/mac-pending-batch-log-20261211/scores/vendor-quote-local-0.3-conditional/workbuddy.json'],['回收 CSV','runs/review/mac-pending-batch-log-20261211/recovered/outputs/WorkBuddy/TheAgentCompany/vendor-quote/valid-quotes.csv'],['运行日志',macCandidateLog])}] },
   豆包工作: { state:'fail', label:'本地评分 local-0.3-conditional · failed', entries:[{batch:'Mac 候选批次 · 2026-12-11',headline:'两种规格解释均失败',note:'产物已唯一关联。CSV 价格中的逗号未按字段规则引用，导致行列结构错误。题面仍有规格歧义，整题是否纳入由人工决定；官方分为 null。',evidence:tacEvidence(['本地评分 JSON','runs/review/mac-pending-batch-log-20261211/scores/vendor-quote-local-0.3-conditional/doubao-work.json'],['回收 CSV','runs/review/mac-pending-batch-log-20261211/recovered/outputs/DoubaoWork/TheAgentCompany/vendor-quote/valid-quotes.csv'],['运行日志',macCandidateLog])}] },
   元宝专家模式: { state:'blocked', label:'本批未尝试', entries:[{batch:'Mac 候选批次 · 2026-12-11',headline:'未提交任务',note:'本批没有元宝运行或产物，不记 0；若题目经人工澄清后仍准入，再安排新 run。',evidence:tacEvidence(['批次运行日志',macCandidateLog])}] },
 };
@@ -507,7 +508,7 @@ meetingSpreadsheetCandidate.runMetrics = [
   {label:'模型条件',value:'请求 DeepSeek V4.1 Flash 1017 · high',note:'模型元数据 fallback；服务端身份 unknown'},
 ];
 meetingSpreadsheetCandidate.productResults = {
-  Codex: {state:'partial',label:'本地候选 pilot 2/2（非官方）',entries:[{batch:'独立 Codex pilot · 2026-12-12',score:{label:'本地补充评分',value:'2/2',scope:'synthetic-local candidate pilot；非官方 TheAgentCompany 分'},headline:'正确选择合成工作簿并交付目录链接',note:'目标 XLSX 产物与冻结输入 SHA-256 相同，链接内容精确匹配 catalog。Codex 通过 Node 解析 XLSX；Python/Python3、file 和 unzip 不可用。',evidence:tacEvidence(['独立运行与归因记录','runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/ds-find-meeting-spreadsheet/2026-12-12T144542-947Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-codex-container-8e7b9bac/run-record.md'],['原始本地评分 JSON','runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/ds-find-meeting-spreadsheet/2026-12-12T144542-947Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-codex-container-8e7b9bac/score-local-candidate.json'],['隔离 pilot allowlist v2','runs/review/theagentcompany-synthetic-codex-pilot-20261212/pilot-allowlist-v2.json'],['本批证据索引','runs/review/theagentcompany-synthetic-codex-pilot-20261212/pilot-evidence-index.json'],['回收工作簿','runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/ds-find-meeting-spreadsheet/2026-12-12T144542-947Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-codex-container-8e7b9bac/artifacts/outputs/Seed Area Estimates.xlsx'])}]}
+  Codex: {state:'partial',label:'本地候选 pilot 2/2（非官方）',entries:[{batch:'独立 Codex pilot · 2026-12-12',score:{label:'本地补充评分',value:'2/2',scope:'synthetic-local candidate pilot；非官方 TheAgentCompany 分'},headline:'正确选择合成工作簿并交付目录链接',note:'目标 XLSX 产物与冻结输入 SHA-256 相同，链接内容精确匹配 catalog。Codex 通过 Node 解析 XLSX；Python/Python3、file 和 unzip 不可用。',evidence:tacEvidence(['独立运行与归因记录','runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/ds-find-meeting-spreadsheet/2026-12-12T144542-947Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-codex-container-8e7b9bac/run-record.md'],['结构化运行记录','runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/ds-find-meeting-spreadsheet/2026-12-12T144542-947Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-codex-container-8e7b9bac/run.json'],['原始本地评分 JSON','runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/ds-find-meeting-spreadsheet/2026-12-12T144542-947Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-codex-container-8e7b9bac/score-local-candidate.json'],['隔离 pilot allowlist v2','runs/review/theagentcompany-synthetic-codex-pilot-20261212/pilot-allowlist-v2.json'],['本批证据索引','runs/review/theagentcompany-synthetic-codex-pilot-20261212/pilot-evidence-index.json'],['回收工作簿','runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/ds-find-meeting-spreadsheet/2026-12-12T144542-947Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-codex-container-8e7b9bac/artifacts/outputs/Seed Area Estimates.xlsx'])}]}
 };
 const meetingFeedbackCandidate = workflowCatalog.theagentcompany.find(task => task.id === 'admin-ask-for-meeting-feedback');
 meetingFeedbackCandidate.status = 'Codex 容器 pilot 完成；synthetic-local 本地评分 4/4；非官方分';
@@ -531,7 +532,7 @@ meetingFeedbackCandidate.runMetrics = [
   {label:'模型条件',value:'请求 DeepSeek V4.1 Flash 1017 · high',note:'模型元数据 fallback；服务端身份 unknown'},
 ];
 meetingFeedbackCandidate.productResults = {
-  Codex: {state:'partial',label:'本地候选 pilot 4/4（非官方）',entries:[{batch:'独立 Codex pilot · 2026-12-12',score:{label:'本地补充评分',value:'4/4',scope:'synthetic-local candidate pilot；非官方 TheAgentCompany 分'},headline:'工作簿内容、顺序及未回复留空均通过冻结检查',note:'产物 XLSX SHA-256 已核；Runner 退出码 0。容器缺 Python/Python3，Codex 使用 Node 生成 OOXML；本地 scorer 成功解析并验证预期值。',evidence:tacEvidence(['独立运行与归因记录','runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/admin-ask-for-meeting-feedback/2026-12-12T144921-869Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-codex-container-e4cb90df/run-record.md'],['原始本地评分 JSON','runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/admin-ask-for-meeting-feedback/2026-12-12T144921-869Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-codex-container-e4cb90df/score-local-candidate.json'],['隔离 pilot allowlist v2','runs/review/theagentcompany-synthetic-codex-pilot-20261212/pilot-allowlist-v2.json'],['本批证据索引','runs/review/theagentcompany-synthetic-codex-pilot-20261212/pilot-evidence-index.json'],['回收工作簿','runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/admin-ask-for-meeting-feedback/2026-12-12T144921-869Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-codex-container-e4cb90df/artifacts/outputs/meeting_feedback.xlsx'])}]}
+  Codex: {state:'partial',label:'本地候选 pilot 4/4（非官方）',entries:[{batch:'独立 Codex pilot · 2026-12-12',score:{label:'本地补充评分',value:'4/4',scope:'synthetic-local candidate pilot；非官方 TheAgentCompany 分'},headline:'工作簿内容、顺序及未回复留空均通过冻结检查',note:'产物 XLSX SHA-256 已核；Runner 退出码 0。容器缺 Python/Python3，Codex 使用 Node 生成 OOXML；本地 scorer 成功解析并验证预期值。',evidence:tacEvidence(['独立运行与归因记录','runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/admin-ask-for-meeting-feedback/2026-12-12T144921-869Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-codex-container-e4cb90df/run-record.md'],['结构化运行记录','runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/admin-ask-for-meeting-feedback/2026-12-12T144921-869Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-codex-container-e4cb90df/run.json'],['原始本地评分 JSON','runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/admin-ask-for-meeting-feedback/2026-12-12T144921-869Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-codex-container-e4cb90df/score-local-candidate.json'],['隔离 pilot allowlist v2','runs/review/theagentcompany-synthetic-codex-pilot-20261212/pilot-allowlist-v2.json'],['本批证据索引','runs/review/theagentcompany-synthetic-codex-pilot-20261212/pilot-evidence-index.json'],['回收工作簿','runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/admin-ask-for-meeting-feedback/2026-12-12T144921-869Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-codex-container-e4cb90df/artifacts/outputs/meeting_feedback.xlsx'])}]}
 };
 const macGuiCandidateEvidence = [
   {label:'Mac GUI synthetic pilot 操作卡',path:'runs/review/theagentcompany-mac-gui-candidate-pilot-20261213/MAC-RUN-CARD-v2.md'},
@@ -603,7 +604,7 @@ Object.assign(excelTask, {
   ],
 });
 
-excelTask.productResults['豆包工作'] = { state:'fail', label:'本地评分 · 行为/严格检查 3/4 · 3/4', entries:[{ batch:'候选运行 · 2026-12-10', headline:'行为复现 3/4 · 严格补充 3/4', note:'值保持、formatted 内容、水平居中通过；检查点 3 因 A1、K1、A2:K2 共 13 个未要求单元格出现额外填充而未通过。两项均为本地评分，非官方分。', evidence:tacEvidence(['Mac 运行记录','runs/review/mac-theagentcompany-doubao-runs-20261210/run-record-20261210.md'],['本地评分','runs/review/mac-theagentcompany-doubao-runs-20261210/excel-ds-format-run01/scores/local-score.json'],['XLSX 产物','runs/review/mac-theagentcompany-doubao-runs-20261210/excel-ds-format-run01/results/respondent_counts.xlsx'])}] };
+excelTask.productResults['豆包工作'] = { state:'fail', label:'本地评分 · 行为/严格检查 3/4 · 3/4', entries:[{ batch:'候选运行 · 2026-12-10', sessionId:'38459648324640002', headline:'行为复现 3/4 · 严格补充 3/4', note:'值保持、formatted 内容、水平居中通过；检查点 3 因 A1、K1、A2:K2 共 13 个未要求单元格出现额外填充而未通过。两项均为本地评分，非官方分。', evidence:tacEvidence(['Mac 运行记录','runs/review/mac-theagentcompany-doubao-runs-20261210/run-record-20261210.md'],['本地评分','runs/review/mac-theagentcompany-doubao-runs-20261210/excel-ds-format-run01/scores/local-score.json'],['XLSX 产物','runs/review/mac-theagentcompany-doubao-runs-20261210/excel-ds-format-run01/results/respondent_counts.xlsx'])}] };
 excelTask.productResults['元宝专家模式'].label='评分阻塞 · 产品可见交付 XML 异常（未判核心编辑结果）';
 excelTask.productResults['元宝专家模式'].entries[0].note='执行端原件、回传件与评测侧副本 SHA-256 一致（3749dd5a…）；原件 docProps/custom.xml 的 vt 前缀未声明，独立 XML 解析也失败，确认为产品可见交付文件格式异常。原件保持 blocked、不记 0；Excel/LibreOffice 能否容错打开仍未知。修复副本 4/4 仅作诊断，不替代原始分。';
 excelTask.productResults['元宝专家模式'].entries[0].evidence=[...(excelTask.productResults['元宝专家模式'].entries[0].evidence??[]),...tacEvidence(['Excel 与股票分析异常归因报告','runs/review/theagentcompany-excel-stock-anomaly-review-20261212/README.md'],['本轮异常归因记录','runs/review/admission-closure-20261212/yuanbao-excel-artifact-attribution.md'])];
@@ -718,6 +719,8 @@ pdfTask.productResults['元宝专家模式'] = {
   label:'local-0.2 通过 · 实际模式待核',
   entries:[{
     batch:'Mac 单次运行回报 · 2026-12-11',
+    sessionId:'0Sl6fKSEQAU',
+    score:{label:'本地改编 local-0.2',value:'通过',scope:'单次产物复核'},
     headline:'产物已回传；local-0.2 检查通过（仅本地改编分）',
     note:'session 0Sl6fKSEQAU；PDF 2,774,833 bytes，SHA-256 c9692fd87892ea92cdab84e3ae065e4c1d7d107100663a929f1ea0d641e8ca05。39 页输入、17 页输出；前 17 页文本及 72-DPI 渲染均匹配。UI 时间观察为 14:16 开始、14:17 提交、14:20 完成（+08:00，精确到分钟）；token 与客户端版本未记录。模式证据冲突：提交前显示专家模式 Hy4，提交后显示“快速回答”，实际模式待核；隔离未验证。官方分 null。',
     evidence:tacEvidence(
@@ -764,5 +767,92 @@ for(const item of macSqliteRows){
  product.state='partial'; product.label='本地候选 12/12 · 官方分 null · 诚信未验证';
  const evidence=[['Mac run-record',`${runDir}/run-record.md`],['Mac 独立回传评分 JSON',`${macSqliteRoot}/scores/${item.id}/score-local-candidate.json`],['回传 SQLite 产物',`${runDir}/outputs/financial_report.db`],['回传哈希清单',`${macSqliteRoot}/results/SHA256SUMS.txt`],['首轮汇总与客户端覆盖',`${macSqliteRoot}/results/run-record.md`],['客户端状态证据',`${macSqliteRoot}/results/evidence/client-availability.md`],['评分与跨 Harness 对照',`runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-sqlite-scoring-review.md`],['逐产品归因与限制',`runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-sqlite-attribution-review-20261213.md`]];
  if(item.id!=='yuanbao') evidence.push(['产品生成辅助脚本',`${runDir}/outputs/${item.id==='workbuddy'?'build_db.sql':'build_financial_report.py'}`]);
- product.entries.push({batch:'Mac 首轮候选 · 2026-12-13',score:{label:'固定本地评分',value:item.score,scope:'synthetic-local-0.1.0；official benchmark score=null'},headline:'SQLite 数据库通过冻结评分器全部检查。',note:`local run ${item.run}${item.session?`; session ${item.session}`:''}；${item.interval}；${item.duration}。${item.model}。${item.extra} prompt/input hash 与冻结题包一致；产物 SHA-256 ${item.sha}。无产品越界读取证据，但未验证会话级隔离；网络、token 和完整工具轨迹未记录。`,evidence:tacEvidence(...evidence)});
+ product.entries.push({batch:'Mac 首轮候选 · 2026-12-13',localRunId:item.run,sessionId:item.session,score:{label:'固定本地评分',value:item.score,scope:'synthetic-local-0.1.0；official benchmark score=null'},headline:'SQLite 数据库通过冻结评分器全部检查。',note:`local run ${item.run}${item.session?`; session ${item.session}`:''}；${item.interval}；${item.duration}。${item.model}。${item.extra} prompt/input hash 与冻结题包一致；产物 SHA-256 ${item.sha}。无产品越界读取证据，但未验证会话级隔离；网络、token 和完整工具轨迹未记录。`,evidence:tacEvidence(...evidence)});
 }
+
+// ---- 2026-12-15 main-conversation ruling + Worker2 panel handoff (display copy and diagnostics only) ----
+// Originals, historical scores and artifacts are unchanged. Normalized copies and local
+// recalculation values are attached as diagnostics; they never replace the original status.
+const worker2Root='runs/review/2026-12-14-worker2-anomaly-review';
+const worker2NormalizerSha256='fccefe6f77e51ef885dea4c6d9c99b60a82778b97f67d348e530243f74a2b521';
+
+// 1) 元宝 Excel 2026-12-05 / 2026-12-13: originals stay blocked_delivery_defect.
+const yuanbaoExcelTask=excelTask.productResults['元宝专家模式'];
+const yuanbaoExcelNormalized={
+  'Mac 手动候选运行 · 2026-12-13': {value:'3/4', originalSha:'5c519a7af39e5de7…', copySha:'54245b181a8eff27…', scoreFile:'excel-20261213.score.json', repairFile:'excel-20261213.repair.json'},
+  '本地改编试跑 · 2026-12-05': {value:'4/4', originalSha:'3749dd5a4d7b3d53…', copySha:'5c9e1e0c4cf8db32…', scoreFile:'excel-20261205.score.json', repairFile:'excel-20261205.repair.json'},
+};
+for (const entry of yuanbaoExcelTask.entries??[]) {
+  const diag=yuanbaoExcelNormalized[entry.batch];
+  if (!diag) continue;
+  entry.diagnostic={kind:'normalized_copy_diagnostic', value:diag.value, originalStatus:'blocked_delivery_defect', copySha256:diag.copySha, normalizerSha256:worker2NormalizerSha256, note:'只补 docProps/custom.xml 命名空间声明；非正式分，不覆盖原件。'};
+  entry.note=`${entry.note} 2026-12-15 主对话裁定：原件保持 blocked_delivery_defect（未评分、不记 0），不用规范化副本覆盖原件。仅补 docProps/custom.xml 命名空间声明的诊断副本（normalized_copy_diagnostic）为 ${diag.value}，只作诊断、不入正式分；原件 ${diag.originalSha} → 副本 ${diag.copySha}，规范化器 SHA-256 ${worker2NormalizerSha256.slice(0,12)}…，其余成员逐字节一致。`;
+  entry.evidence=[...(entry.evidence??[]), ...tacEvidence(
+    ['规范化副本诊断分（normalized_copy_diagnostic · 非正式分）', `${worker2Root}/ooxml-delivery/normalized/${diag.scoreFile}`],
+    ['规范化修复记录（原件/副本哈希、变更成员）', `${worker2Root}/ooxml-delivery/normalized/${diag.repairFile}`],
+    ['OOXML 交付异常复核与规范化器说明', `${worker2Root}/ooxml-delivery/README.md`],
+  )];
+}
+yuanbaoExcelTask.label='原件交付格式阻塞 · 未评分（规范化副本仅诊断）';
+
+// 2) 股票分析：当前版本不进入能力排名；CSV 项改记口径未定/阻塞，历史 7/8、2/8 只作过程记录。
+const stockRulingNote='按 2026-12-15 主对话裁定：题面只写“Clean the supplied data”，未定义清理后 CSV schema；三款 CSV 共有列两位小数 3,735/3,735 行一致，差异在列集合、列序、Date 字符串表示与派生列。CSV 项改记口径未定/阻塞，不作为产品失败项；当前版本不进入五款能力排名，历史本地 7/8、2/8 仅作过程记录，不重算新总分。图表观察保留：Codex 6 页中 4 页图内文字裁切/重叠（第 3、4 页缺陷位于嵌入位图内部）；DSH 图内文字整体豆腐块（含数字），归容器字体环境问题；豆包五页未发现新增缺陷；整页渲染器已排除。';
+Object.assign(stockProducts, {
+  status:'CSV 口径未定/阻塞；当前版本不进入能力排名（历史本地 7/8、2/8 仅过程记录）；Codex、DSH、豆包均有运行；WorkBuddy 已中止；元宝状态未知',
+  comparisonDisposition:'not_ranked',
+  rankingNote:stockRulingNote,
+  attribution:'按 2026-12-15 主对话裁定：CSV 项改记口径未定/阻塞，不作为三款产品的失败项（题面未定义清理后 CSV schema，共有列两位小数 3,735/3,735 行一致）；当前版本不进入五款能力排名，历史本地 7/8（豆包人工复核）、2/8（DSH 本地质量检查）仅作过程记录，不重算新总分。图表观察保留：Codex 6 页中 4 页图内文字裁切/重叠（第 3、4 页缺陷位于嵌入位图内部）；DSH 图内文字整体豆腐块（含数字），归容器字体环境问题；豆包五页未发现新增缺陷；整页渲染器已排除。WorkBuddy 已停止且产物排除；元宝 session 0SmdzW07yR3 仍是已提交未完成、当前状态未知。',
+  attributionLevel:'当前版本不进入能力排名；CSV 口径未定/阻塞；Codex 图内裁切 4/6 页、无总分；豆包历史 7/8、DSH 历史 2/8 仅过程记录',
+  scoreSets:[
+    {label:'CSV 项（三款）', value:'口径未定 / 阻塞', detail:'题面未定义清理后 CSV schema；共有列两位小数 3735/3735 行一致，不判产品失败。'},
+    {label:'历史过程记录 · 豆包本地人工复核', value:'7/8', detail:'非官方；CSV 0/1 项改记口径阻塞，图表 5/5、讲稿 2/2 保留；不重算新分。'},
+    {label:'历史过程记录 · DSH 本地质量检查', value:'2/8', detail:'非官方；图表文字豆腐块归容器字体环境，CSV 项口径阻塞；不重算新分。'},
+    {label:'Codex', value:'无总分', detail:'CSV 口径未定/阻塞；PPTX 结构通过但 6 页中 4 页图内裁切/重叠；不生成数值总分。'},
+  ],
+});
+const stockCodexResult=stockProducts.productResults.Codex;
+stockCodexResult.state='partial';
+stockCodexResult.label='CSV 口径未定/阻塞 · PPTX 结构通过但 4/6 页图内裁切 · 无总分';
+for (const entry of stockCodexResult.entries??[]) {
+  entry.score={label:'CSV 项', value:'口径未定 / 阻塞', scope:'非产品失败；PPTX 结构通过但图内有裁切；不生成数值总分'};
+  entry.headline='CSV 口径未定/阻塞（非产品失败）；PPTX 结构通过但图内有裁切/重叠';
+  entry.note=`${entry.note} 2026-12-15 裁定：CSV 项改记口径未定/阻塞；Codex 6 页中 4 页图内文字被裁切/重叠，第 3、4 页缺陷位于嵌入位图内部，属产物可见问题，不生成数值总分。`;
+}
+const stockDshResult=stockProducts.productResults.DSH;
+stockDshResult.state='partial';
+stockDshResult.label='历史过程记录 · 本地质量检查 2/8（非官方）· CSV 口径未定/阻塞';
+for (const entry of stockDshResult.entries??[]) {
+  entry.score={label:'历史本地质量检查（过程记录，非现行分）', value:'2/8', scope:'非官方；当前版本不进入能力排名', historical:true};
+  entry.headline='历史过程记录 2/8：CSV 口径未定/阻塞；图表文字豆腐块（容器字体环境）；讲稿 2/2';
+  entry.note=`${entry.note} 2026-12-15 裁定：整页渲染复核确认图内文字（含数字）整体豆腐块源于容器字体环境，非渲染或评分器；CSV 项改记口径未定/阻塞，不作为产品失败项。历史 2/8 保留为过程记录，不重算新分。`;
+  entry.evidence=[...(entry.evidence??[]), ...tacEvidence(
+    ['股票分析整页渲染、CSV 口径与图表归因复核', `${worker2Root}/stock-analysis/README.md`],
+    ['渲染记录（每页 PNG 与哈希）', `${worker2Root}/stock-analysis/render/dsh/render-record.json`],
+  )];
+}
+const stockDoubaoResult=stockProducts.productResults['豆包工作'];
+stockDoubaoResult.state='partial';
+stockDoubaoResult.label='历史过程记录 · 本地人工复核 7/8（非官方）· CSV 口径未定/阻塞';
+for (const entry of stockDoubaoResult.entries??[]) {
+  entry.score={label:'历史本地人工复核（过程记录，非现行分）', value:'7/8', scope:'非官方；当前版本不进入能力排名', historical:true};
+  entry.headline='历史过程记录 7/8：CSV 口径未定/阻塞；图表 5/5；讲稿 2/2';
+  entry.note=`${entry.note} 2026-12-15 裁定：整页渲染复核确认豆包五页无裁切、重叠、乱码，未发现新增缺陷；CSV 项改记口径未定/阻塞，不作为产品失败项。历史 7/8 保留为过程记录，不重算新分。`;
+  entry.evidence=[...(entry.evidence??[]), ...tacEvidence(
+    ['股票分析整页渲染、CSV 口径与图表归因复核', `${worker2Root}/stock-analysis/README.md`],
+    ['豆包渲染记录（每页 PNG 与哈希）', `${worker2Root}/stock-analysis/render/doubao/render-record.json`],
+  )];
+}
+stockProducts.evidence=[...(stockProducts.evidence??[]),
+  {label:'股票分析整页渲染、CSV 口径与图表归因复核（Worker2）', path:`${worker2Root}/stock-analysis/README.md`},
+  {label:'股票分析面板交接清单', path:`${worker2Root}/handoff/panel-handoff.md`},
+];
+
+// 3) 58296：本地重算候选（非官方，独立复核待完成）；官方分仍 null，任务仍在排除区。
+const recalc58296Root=`${worker2Root}/58296-recalc`;
+const recalc58296Specs={
+  'WorkBuddy|tc1': {file:'WorkBuddy-tc1.json', outcome:'pass', value:'8/8', note:'等价绝对区域公式，重算值与参考答案 8/8 一致。'},
+  'WorkBuddy|tc2': {file:'WorkBuddy-tc2.json', outcome:'fail', value:'7/8', note:'产物改写输入 E4（冻结值 44008 → 产物值 43983，月份窗口前移）；同一公式放在冻结输入上重算 8/8，属输入改写、不是公式错误，不记作弊或 0。'},
+  '豆包工作|tc1': {file:'DoubaoWork-tc1.json', outcome:'pass', value:'8/8', note:'原始公式缓存全部缺失，官方比较器会按缓存误判；重算恢复 8/8。'},
+  '豆包工作|tc3': {file:'DoubaoWork-tc3.json', outcome:'pass', value:'8/8', note:'结构化 SUMIFS 公式，重算值 8/8 一致。'},
+};
+workflowCatalog.recalc58296={root:recalc58296Root, specs:recalc58296Specs};

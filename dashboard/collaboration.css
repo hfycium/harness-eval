@@ -147,3 +147,15 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
   .collab-top-inner { align-items: start; flex-direction: column; padding: 10px 0 6px; }
   .collab-top nav { width: 100%; }
 }
+
+.collab-todo-group { margin: 0 0 18px; padding: 12px 14px; border: 1px solid #e2e9e5; border-radius: 10px; background: #fbfcfb; }
+.collab-todo-group-head { margin: 0 0 4px; font-size: 14px; color: #1f3b33; }
+.collab-todo-group .collab-task-card { padding: 10px 0; border-bottom: 1px solid #edf1ee; }
+.collab-todo-group .collab-task-card:last-child { border-bottom: 0; }
+.collab-todo-history { margin: 6px 0; }
+.collab-todo-history summary { cursor: pointer; color: var(--collab-muted); font-size: 12px; }
+.collab-todo-history p { margin: 4px 0; font-size: 12px; overflow-wrap: anywhere; }
+.collab-todo-conflicts { border-color: #e4d6b0; background: #fffdf6; }
+@media (max-width: 720px) {
+  .collab-todo-group { padding: 10px; }
+}

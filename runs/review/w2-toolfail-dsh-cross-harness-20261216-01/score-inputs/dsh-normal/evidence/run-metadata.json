@@ -1,0 +1,10 @@
+{
+    "elapsed_ms":  33143,
+    "usage":  {
+                  "output_tokens":  1122,
+                  "input_tokens":  4045,
+                  "step_end_events":  7
+              },
+    "usage_source":  "sum of DSH status.step_end event usage; client-reported; provider-served model identity unknown",
+    "tool_events":  6
+}

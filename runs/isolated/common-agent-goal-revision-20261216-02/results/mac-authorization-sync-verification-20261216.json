@@ -1,0 +1,31 @@
+{
+    "schema_version":  "mac-authorization-sync-verification-v1",
+    "task_id":  "W1-MAC-GOAL-REVISION-AUTH-01",
+    "remote_host_alias":  "harness-eval-mac",
+    "ssh_config":  "runs/review/theagentcompany-mac-gui-candidate-pilot-20261213/ssh-config-mac",
+    "remote_directory":  "/Users/dlp--test/HarnessEval-Execution/batches/CE-GOAL-REVISION-001-20261216-01/mac/authorization/W1-MAC-GOAL-REVISION-AUTH-01",
+    "local_staging_directory":  "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-authorization-sync-20261216/W1-MAC-GOAL-REVISION-AUTH-01",
+    "authorization_payload_files":  [
+                                        "mac-run-authorization-W1-MAC-GOAL-REVISION-AUTH-01.json",
+                                        "mac-run-allowlist-current.json",
+                                        "lifecycle-mac-authorization-addendum.json",
+                                        "mac-d13-identities.json",
+                                        "mac-d13-dispatch-check.json",
+                                        "mac-d13-final-check.json",
+                                        "mac-authorization-update-20261216.json",
+                                        "mac-material-reverification-20261216.json",
+                                        "MAC-COMPUTER-USE-PROMPT-AUTH-GATED-20261216.md"
+                                    ],
+    "remote_sha256_check":  "9/9 authorization payload files OK",
+    "remote_manifest_sha256":  "1d6ff1838d2cc7ae6301245543e89ffa41aa4f4927bd0f114347a1647da8bc80",
+    "local_manifest_sha256":  "1d6ff1838d2cc7ae6301245543e89ffa41aa4f4927bd0f114347a1647da8bc80",
+    "transfer_result":  "verified",
+    "format_note":  "The first checksum file was CRLF and shasum treated carriage returns as part of filenames. Replaced only SHA256SUMS.txt and TRANSFER-MANIFEST.json with the LF-corrected versions; final remote verification passed.",
+    "product_ui_opened":  false,
+    "conversations_created":  0,
+    "canaries_run":  0,
+    "inputs_uploaded":  0,
+    "submitted_tasks":  0,
+    "prompt_sha256":  "4e3f938d73e70113bf15153457de73d753e5a9e4b862719eac69eb7008f38140",
+    "final_remote_sha_verification":  "9/9 payload files OK; updated prompt, current allowlist, final D13 check, and authorization summary verified; manifest SHA matched local"
+}

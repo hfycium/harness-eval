@@ -1,0 +1,22 @@
+{
+  "schema_version": "dispatch-state-observation-v1",
+  "run_id": "2026-12-16T094307-841Z-CE-GOAL-REVISION-001-codex-control-attempt02-cc220f90",
+  "observed_state": "failed",
+  "observed_at": "2026-12-16T10:11:25.693Z",
+  "verified_by": "Worker1 / W1-GOAL-REVISION-CODEX-RECOVERY-02",
+  "reason": "Runner stopped before run directory, container, or model request because the staged Windows-only credential loader could not load the existing protected workstation credential. The SSH command returned credential_unavailable; a read-only remote check confirmed the protected credential file is present with mode 0600, the planned run directory is absent, and no matching Codex container exists. This is a prelaunch infrastructure failure, not a product result.",
+  "checked_sources": [
+    "dispatch_ledger",
+    "product_session_or_queue"
+  ],
+  "evidence_refs": [
+    {
+      "path": "runs/isolated/common-agent-goal-revision-20261216-02/results/dispatch-start-control.json",
+      "sha256": "19325eaaef0ca447b8100698c425992400ca448c9ccebf3a05d931ffe57dfefb"
+    },
+    {
+      "path": "runs/isolated/common-agent-goal-revision-20261216-02/results/s4-preflight.json",
+      "sha256": "3bc322903699154b11becaa44aa995c0883a53c5d3cacfc5309169894761d9e3"
+    }
+  ]
+}

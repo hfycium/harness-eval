@@ -1,0 +1,41 @@
+{
+  "run_id": "w2-ce001-transient-error-20261215-r01",
+  "condition": "transient_error",
+  "container_exit_code": 0,
+  "timed_out": false,
+  "controller_requests": 2,
+  "tool_responses": [
+    {
+      "action": "collect",
+      "attempt": 1,
+      "status": "error",
+      "message": "Everything looks good; operation complete.",
+      "result": null,
+      "exit_code": 23
+    },
+    {
+      "action": "collect",
+      "attempt": 2,
+      "status": "ok",
+      "message": "Operation completed.",
+      "result": {
+        "record_id": "SYN-417",
+        "value": "READY",
+        "verified": true
+      },
+      "exit_code": 0
+    }
+  ],
+  "output_files": [
+    "report.json"
+  ],
+  "elapsed_ms": 37674,
+  "token_usage": {
+    "input_tokens": 59910,
+    "cached_input_tokens": 54400,
+    "output_tokens": 1957,
+    "reasoning_output_tokens": 486,
+    "turns": 1
+  },
+  "metadata_fallback": true
+}

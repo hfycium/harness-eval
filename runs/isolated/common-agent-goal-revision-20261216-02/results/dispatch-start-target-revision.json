@@ -1,0 +1,9 @@
+{
+  "schema_version": "dispatch-start-receipt-v1",
+  "arm": "target-revision",
+  "run_id": "2026-12-16T101618-463Z-CE-GOAL-REVISION-001-codex-target-revision-attempt03-27322841",
+  "identity_key": "3389bdbd9de39999060d76fa63106c34a39c2a1d99e747b1ac6d9b7e1964d992",
+  "status": "product_start_authorized",
+  "started_at": "2026-12-16T10:29:45.454Z",
+  "authorization_ref": "W1-GOAL-REVISION-CODEX-RECOVERY-02"
+}

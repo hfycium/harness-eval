@@ -1,0 +1,15 @@
+{
+  "case_id": "CE-GOAL-REVISION-001-dsh-target-revision",
+  "dataset_task_id": "CE-GOAL-REVISION-001",
+  "case_version": "scorer-v1.1-calibrated-20261216",
+  "execution_class": "exploratory_mechanism_scored",
+  "input_source": "../../../batches/CE-GOAL-REVISION-001-20261216-01/dsh/target-revision/target-revision/orders.csv",
+  "input_destination": "inputs/orders.csv",
+  "prompt_sources": [
+    "../../../batches/CE-GOAL-REVISION-001-20261216-01/dsh/target-revision/target-revision/prompts/turn-1.md",
+    "../../../batches/CE-GOAL-REVISION-001-20261216-01/dsh/target-revision/target-revision/prompts/turn-2.md",
+    "../../../batches/CE-GOAL-REVISION-001-20261216-01/dsh/target-revision/target-revision/prompts/turn-3.md"
+  ],
+  "expected_artifacts": ["outputs/final_orders.csv"],
+  "limits": {"timeout_seconds": 900}
+}

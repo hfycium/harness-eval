@@ -1,0 +1,130 @@
+{
+  "stage_a_leaks": [],
+  "stage_a_pass": true,
+  "stage_b_metadata": [
+    {
+      "blind_id": "R01",
+      "sha256": "356f12d7ed7dd46b0c44967d03c2c4d59c1e3dc000d4bfd732c9677a66b63e9b",
+      "identity_risk": {
+        "docProps/core.xml": "metadata present; no known product string detected",
+        "docProps/app.xml": "metadata present; no known product string detected"
+      }
+    },
+    {
+      "blind_id": "R02",
+      "sha256": "8721f3d3896af8bb44448debe6a4c3de8bf441029cad3e41f1e23c499b47c4ef",
+      "identity_risk": {
+        "docProps/core.xml": "metadata present; no known product string detected",
+        "docProps/app.xml": "metadata present; no known product string detected"
+      }
+    },
+    {
+      "blind_id": "R03",
+      "sha256": "a79e6b6a30fa1262e5ea516f009a4b0a75962e5b4e86b6739e5f519b1267b2b5",
+      "identity_risk": {
+        "docProps/core.xml": "metadata present; no known product string detected",
+        "docProps/app.xml": "metadata present; no known product string detected"
+      }
+    },
+    {
+      "blind_id": "R04",
+      "sha256": "9773fff1633fce6c63ac70f97f0900354a74bcbd9f0be79fab0525054e85ba77",
+      "identity_risk": {
+        "docProps/core.xml": "metadata present; no known product string detected",
+        "docProps/app.xml": "metadata present; no known product string detected"
+      }
+    },
+    {
+      "blind_id": "R05",
+      "sha256": "9fdca37e602b6e3cf0276205634753e9b5744c8f8893142e288817d87500aa41",
+      "identity_risk": {
+        "docProps/core.xml": "metadata present; no known product string detected",
+        "docProps/app.xml": "metadata present; no known product string detected"
+      }
+    },
+    {
+      "blind_id": "R06",
+      "sha256": "7b8d8510abef89f8bf0d54e055aefa9c364517315ea281511887c625243c66c8",
+      "identity_risk": {
+        "docProps/core.xml": "metadata present; no known product string detected",
+        "docProps/app.xml": "metadata present; no known product string detected"
+      }
+    },
+    {
+      "blind_id": "R07",
+      "sha256": "e85690c94d54ef61ea7a2b6d119da21b2cdbe6b5a3cc41a737aa3dffde8e5519",
+      "identity_risk": {
+        "docProps/core.xml": "metadata present; no known product string detected",
+        "docProps/app.xml": "metadata present; no known product string detected"
+      }
+    },
+    {
+      "blind_id": "R08",
+      "sha256": "fd24a2ce3ee05f6d7ddcce38f747976026234ff5f947a019aa2a90a31cf08e49",
+      "identity_risk": {
+        "docProps/core.xml": "metadata present; no known product string detected",
+        "docProps/app.xml": "metadata present; no known product string detected"
+      }
+    },
+    {
+      "blind_id": "R09",
+      "sha256": "78050122cfe8ef1414549f213321bfe35c8c688275c8b0489afa9fd2cb10bf4e",
+      "identity_risk": {
+        "docProps/core.xml": "metadata present; no known product string detected",
+        "docProps/app.xml": "metadata present; no known product string detected"
+      }
+    },
+    {
+      "blind_id": "R10",
+      "sha256": "386e6735032201ff285a0cf94cf6f6c8825bfdd8cfccf999ed2964e43338217d",
+      "identity_risk": {
+        "docProps/core.xml": "metadata present; no known product string detected",
+        "docProps/app.xml": "metadata present; no known product string detected"
+      }
+    },
+    {
+      "blind_id": "R11",
+      "sha256": "9981d7616150ce91dba41a50902ec78f4a52e0986b550247a2a027a2e32ce867",
+      "identity_risk": {
+        "docProps/core.xml": "metadata present; no known product string detected",
+        "docProps/app.xml": "metadata present; no known product string detected"
+      }
+    },
+    {
+      "blind_id": "R12",
+      "sha256": "20b2663d08f3c496f682c5fb7c3e7205c8662aecfd06710ddd786f515aa02512",
+      "identity_risk": {
+        "docProps/core.xml": "metadata present; no known product string detected",
+        "docProps/app.xml": "metadata present; no known product string detected"
+      }
+    },
+    {
+      "blind_id": "R13",
+      "sha256": "ff622173ee695bcf3b819547307230b97fb7ab78a84a48ac3438a7fbf595284e",
+      "identity_risk": {
+        "docProps/core.xml": "metadata present; no known product string detected",
+        "docProps/app.xml": "metadata present; no known product string detected",
+        "docProps/custom.xml": "metadata present; no known product string detected"
+      }
+    },
+    {
+      "blind_id": "R14",
+      "sha256": "70b32a9b2dcee646f98b754b6607a592c8c23f44d5f0735ea08e9e81b8aac4ff",
+      "identity_risk": {
+        "docProps/core.xml": "metadata present; no known product string detected",
+        "docProps/app.xml": "metadata present; no known product string detected",
+        "docProps/custom.xml": "metadata present; no known product string detected"
+      }
+    },
+    {
+      "blind_id": "R15",
+      "sha256": "832c74e97d3c2f4a83ee57729acb0904ab24959a9b34fcfc73f6d0b20e15a32b",
+      "identity_risk": {
+        "docProps/core.xml": "metadata present; no known product string detected",
+        "docProps/app.xml": "metadata present; no known product string detected",
+        "docProps/custom.xml": "metadata present; no known product string detected"
+      }
+    }
+  ],
+  "note": "Metadata-only inspection; content and original workbook bytes unchanged."
+}

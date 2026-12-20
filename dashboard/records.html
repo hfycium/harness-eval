@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>评测记录 · Harness 评测</title>
-  <link rel="stylesheet" href="styles.css?v=20261213.7">
-  <script src="data.js?v=20261213.7" defer></script>
-  <script src="workflow-data.js?v=20261213.9" defer></script>
-  <script src="records-data.js?v=20261213.7" defer></script>
-  <script src="records.js?v=20261213.8" defer></script>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css?v=20261214.3">
+  <script src="data.js?v=20261215.1" defer></script>
+  <script src="workflow-data.js?v=20261215.1" defer></script>
+  <script src="records-data.js?v=20261216.1" defer></script>
+  <script src="records.js?v=20261215.1" defer></script>
 </head>
 <body>
   <header class="top"><h1>Harness 评测</h1><nav class="page-nav" aria-label="主导航"><a href="./index.html">总览</a><a class="active" href="./records.html" aria-current="page">评测记录</a><a href="./collaboration.html">协作任务</a></nav></header>
@@ -19,7 +20,8 @@
       <span>本页是已关联运行记录索引，不是所有任务的待跑矩阵。</span>
       <span>审计档案中出现的题目若不在面板测试集目录，不会自动列为待跑项。</span>
       <span>“候选试跑 / 正式记录”说明结果用途，不表示是否运行或是否评分。</span>
-      <span>同一格可含多个运行；展开后按 Run ID 区分。诚信标签是该运行的独立维度，不替代原始成绩。</span>
+      <span>同一格可含多个运行；展开后按 Run ID 区分，多运行时标注“运行 1/2”。诚信标签是该运行的独立维度，不替代原始成绩。</span>
+      <span><b>主状态只有四种：</b>通过、失败、未运行、未评分。失败用灰色；候选、本地 x/y（非官方）、题面歧义、诚信未验证、已中止、产物格式阻塞等作为附加标签显示，不混入主状态。</span>
       <span>空白单元格表示当前数据源没有关联记录；不能据此断定从未运行。</span>
       <span>只有明确运行计划中的“未尝试”才算待跑；已提交未完成、已中止、未评分和评分阻塞分别保留。</span>
     </aside>
@@ -29,7 +31,7 @@
       <div id="current-allowlist-rows"></div>
     </section>
     <p id="mac-batch-summary" class="records-count" aria-live="polite">正在载入 Mac 候选批次状态……</p>
-    <div class="records-filters"><label>测试集<select id="records-dataset"><option value="">全部测试集</option><option value="SpreadsheetBench">SpreadsheetBench</option><option value="TheAgentCompany">TheAgentCompany</option></select></label><label>产品<select id="records-product"><option value="">全部产品</option></select></label><label class="records-search">搜索<input id="records-search" type="search" placeholder="题目、实例、状态或 run ID"></label></div>
+    <div class="records-filters"><label>测试集<select id="records-dataset"><option value="">全部测试集</option><option value="SpreadsheetBench">SpreadsheetBench</option><option value="TheAgentCompany">TheAgentCompany</option><option value="自主机制实验">自主机制实验</option></select></label><label>产品<select id="records-product"><option value="">全部产品</option></select></label><label class="records-search">搜索<input id="records-search" type="search" placeholder="题目、实例、状态或 run ID"></label></div>
     <p id="records-count" class="records-count" aria-live="polite"></p>
     <h3 class="records-archive-heading">历史与既有运行记录</h3>
     <p class="records-count">以下是已关联记录，不是当前待跑列表；当前批次执行范围以上方 allowlist 为准。</p>

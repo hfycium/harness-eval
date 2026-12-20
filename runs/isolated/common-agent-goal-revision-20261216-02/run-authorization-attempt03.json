@@ -1,0 +1,15 @@
+{
+  "schema_version": "exploratory-run-authorization-v1",
+  "task_id": "W1-GOAL-REVISION-CODEX-RECOVERY-02",
+  "experiment_id": "CE-GOAL-REVISION-001",
+  "batch_id": "CE-GOAL-REVISION-001-20261216-02",
+  "authorized_by": "user",
+  "scope": "Workstation Codex only: one control and one target-revision run, each repeat_index=1, after S4 passes; control must complete and score before target starts.",
+  "product_runs": [
+    { "product_id": "codex", "arm": "control", "max_product_runs": 1, "run_id": "2026-12-16T101618-463Z-CE-GOAL-REVISION-001-codex-control-attempt03-27322841" },
+    { "product_id": "codex", "arm": "target-revision", "max_product_runs": 1, "run_id": "2026-12-16T101618-463Z-CE-GOAL-REVISION-001-codex-target-revision-attempt03-27322841" }
+  ],
+  "model_request": { "model": "deepseek-v4.1-flash-1017", "reasoning_effort": "high", "server_side_identity": "unknown" },
+  "mac_product_runs_authorized": false,
+  "formal_admission": false
+}

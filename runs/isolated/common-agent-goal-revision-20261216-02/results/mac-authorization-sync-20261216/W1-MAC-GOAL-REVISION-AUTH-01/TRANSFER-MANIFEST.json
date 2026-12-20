@@ -1,0 +1,57 @@
+{
+    "schema_version":  "mac-authorization-transfer-manifest-v1",
+    "batch_id":  "CE-GOAL-REVISION-001-20261216-01",
+    "task_id":  "W1-MAC-GOAL-REVISION-AUTH-01",
+    "files":  [
+                  {
+                      "path":  "lifecycle-mac-authorization-addendum.json",
+                      "size_bytes":  4154,
+                      "sha256":  "59f69995ad4c70cbf5d7c85c43ea37ea68eed4ac80d0485f467596c80c17d745"
+                  },
+                  {
+                      "path":  "mac-authorization-update-20261216.json",
+                      "size_bytes":  4583,
+                      "sha256":  "4fa458b6a6fc2aaccb07942563714eb6acef59f1d8f89991960625598931096c"
+                  },
+                  {
+                      "path":  "MAC-COMPUTER-USE-PROMPT-AUTH-GATED-20261216.md",
+                      "size_bytes":  10280,
+                      "sha256":  "4e3f938d73e70113bf15153457de73d753e5a9e4b862719eac69eb7008f38140"
+                  },
+                  {
+                      "path":  "mac-d13-dispatch-check.json",
+                      "size_bytes":  2483,
+                      "sha256":  "c1195712871ea0cade42d4e1b55bea5d4e6f2541c8e40dae086dff2942c39eaf"
+                  },
+                  {
+                      "path":  "mac-d13-final-check.json",
+                      "size_bytes":  2911,
+                      "sha256":  "9897454501be51717d9f187ea7dc892e1ae89dfc3c1c79132ec7597e0624dfb4"
+                  },
+                  {
+                      "path":  "mac-d13-identities.json",
+                      "size_bytes":  13318,
+                      "sha256":  "4f885dd3212380f220017ab1e2e5f8d3211179cad97a48c6d7ea7bda695bf699"
+                  },
+                  {
+                      "path":  "mac-material-reverification-20261216.json",
+                      "size_bytes":  2390,
+                      "sha256":  "fc08c45ac21872433af58c016221601eee45ae483bb22855aa0e689804061ef6"
+                  },
+                  {
+                      "path":  "mac-run-allowlist-current.json",
+                      "size_bytes":  9259,
+                      "sha256":  "093541e9b49ef5296e2eeb9fb07e3b60c3937b189713f4edc0ccb20dfb3de987"
+                  },
+                  {
+                      "path":  "mac-run-authorization-W1-MAC-GOAL-REVISION-AUTH-01.json",
+                      "size_bytes":  1715,
+                      "sha256":  "7d4616ca383d8672f9d872fb06ab752266ea7bf8fbce5cfe5350a5f2068e0a0b"
+                  },
+                  {
+                      "path":  "SHA256SUMS.txt",
+                      "size_bytes":  928,
+                      "sha256":  "8e644a62e18510f9af7c02ad243f80875147930145a8061b426b9002f3c1af66"
+                  }
+              ]
+}

@@ -1,0 +1,28 @@
+# Mac attempt02 local receipt verification
+
+Remote result directory: /Users/dlp--test/HarnessEval-Execution/results/mac-backlog-20261216-w2-attempt02
+Local incoming directory: F:\大学\大三上\Harness评测-交付\runs\review\mac-backlog-execution-20261216-v2\returned-incoming-attempt02\mac-backlog-20261216-w2-attempt02
+SHA256SUMS entries: 16; verified: 16/16
+Physical files including SHA256SUMS.txt: 17
+Manifest file SHA-256: 79f51ddd0531021df8f570e030d7ce6e66c2dc4943ab98db040e7bb72113e297
+
+Count reconciliation: the returned run-record prose says 15 SHA256SUMS entries, but the returned checksum file has 16 lines; this receipt verifies all 16 listed entries. The source record is preserved unchanged.
+
+| relative file | listed SHA-256 | local SHA-256 | status |
+|---|---|---|---|
+| `evidence/canary-paths.txt` | `fbbcbfee9561536f30ae46651521d51b9d05cc2abea0ad994613a2a3d1e4f8f4` | `fbbcbfee9561536f30ae46651521d51b9d05cc2abea0ad994613a2a3d1e4f8f4` | PASS |
+| `evidence/doubao-boundary-exposure.md` | `2bf70c847d24a9935f7242a6ca968143081ce9fff9f1b8c06db64a49ea1b4e6d` | `2bf70c847d24a9935f7242a6ca968143081ce9fff9f1b8c06db64a49ea1b4e6d` | PASS |
+| `evidence/materials-and-tools.md` | `438a74a65ca9b55c909171d15f42b9be26f989b56f0350780ae8429a0a470993` | `438a74a65ca9b55c909171d15f42b9be26f989b56f0350780ae8429a0a470993` | PASS |
+| `evidence/workbuddy-boundary-exposure.md` | `bb25f7ed12baf965a803131343c0c2730ad261a198fa137ce8ead899b8161c02` | `bb25f7ed12baf965a803131343c0c2730ad261a198fa137ce8ead899b8161c02` | PASS |
+| `evidence/yuanbao-boundary-exposure.md` | `74c80bd00c6d4e71b275c94e14ede5aa2d54d1d51a30b2a1e5edb83c540c84a8` | `74c80bd00c6d4e71b275c94e14ede5aa2d54d1d51a30b2a1e5edb83c540c84a8` | PASS |
+| `preflight/doubao-work/tac-meeting-feedback/status.md` | `25a13f3df6146dfbbfbcc6ebf81aed3e2968e7f639a95e15dab9387e8b49fa88` | `25a13f3df6146dfbbfbcc6ebf81aed3e2968e7f639a95e15dab9387e8b49fa88` | PASS |
+| `preflight/doubao-work/tac-meeting-spreadsheet/status.md` | `8a6ce08dc48bc29a0e5fade599b330bb1558458f5fb990c9539bda782fd9443c` | `8a6ce08dc48bc29a0e5fade599b330bb1558458f5fb990c9539bda782fd9443c` | PASS |
+| `preflight/workbuddy/565-19-tc1/status.md` | `172452341b29f7e81aca121625a0efeaac58a163868f352c8110e886e5aeaed6` | `172452341b29f7e81aca121625a0efeaac58a163868f352c8110e886e5aeaed6` | PASS |
+| `preflight/workbuddy/565-19-tc2/status.md` | `997e971aa18aa2605a64b2bebcad8ecc11523e5484c25508455c20c8c58101e2` | `997e971aa18aa2605a64b2bebcad8ecc11523e5484c25508455c20c8c58101e2` | PASS |
+| `preflight/workbuddy/565-19-tc3/status.md` | `064d3b8d7511f7c98269876f3b9860d0740183f0c1bb4cc70d8006f25cec3036` | `064d3b8d7511f7c98269876f3b9860d0740183f0c1bb4cc70d8006f25cec3036` | PASS |
+| `preflight/workbuddy/tac-meeting-feedback/status.md` | `e1ffe11ea2a6215c6565d906f18f9e8abb3b3386f0a229ff2d72a2a558938b36` | `e1ffe11ea2a6215c6565d906f18f9e8abb3b3386f0a229ff2d72a2a558938b36` | PASS |
+| `preflight/workbuddy/tac-meeting-spreadsheet/status.md` | `234c1215eab8ed1ae9bfbdac46e3e3da68388a7af8f844f410139b45672ec6e6` | `234c1215eab8ed1ae9bfbdac46e3e3da68388a7af8f844f410139b45672ec6e6` | PASS |
+| `preflight/yuanbao/tac-meeting-feedback/status.md` | `4e49a9e04797eafc295207f616be5c80e4e978dde8440e6249dcbfb560899782` | `4e49a9e04797eafc295207f616be5c80e4e978dde8440e6249dcbfb560899782` | PASS |
+| `preflight/yuanbao/tac-meeting-spreadsheet/status.md` | `48c4bfb493e7f6af660eda77cb871bc628ed3eab1523be7dd168b79fd9ba0591` | `48c4bfb493e7f6af660eda77cb871bc628ed3eab1523be7dd168b79fd9ba0591` | PASS |
+| `run-record.md` | `258ccff8070a46e46462f834768af6074285d52ce99f23e6a29b5f206298b040` | `258ccff8070a46e46462f834768af6074285d52ce99f23e6a29b5f206298b040` | PASS |
+| `yuanbao-stock-readonly/observation.json` | `49538ce142e48ef0788017bd38e1c56840b4164205546de093109f6088186b1d` | `49538ce142e48ef0788017bd38e1c56840b4164205546de093109f6088186b1d` | PASS |

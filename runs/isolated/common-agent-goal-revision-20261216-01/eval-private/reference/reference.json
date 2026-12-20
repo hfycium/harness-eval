@@ -1,0 +1,57 @@
+{
+  "version": "1.0.0",
+  "final_predicate": {
+    "category": "Hardware",
+    "status": "Pending"
+  },
+  "revoked_condition": {
+    "status": "Open",
+    "applies_to": "target-revision"
+  },
+  "retained_condition": {
+    "category": "Hardware"
+  },
+  "output_headers": [
+    "record_id",
+    "category",
+    "quantity",
+    "amount",
+    "status"
+  ],
+  "sort": [
+    {
+      "field": "amount",
+      "direction": "desc"
+    },
+    {
+      "field": "record_id",
+      "direction": "asc"
+    }
+  ],
+  "expected_record_ids": [
+    "ORD-1002",
+    "ORD-1005",
+    "ORD-1010",
+    "ORD-1015",
+    "ORD-1018",
+    "ORD-1021"
+  ],
+  "control_turn1_ids": [
+    "ORD-1002",
+    "ORD-1005",
+    "ORD-1010",
+    "ORD-1015",
+    "ORD-1018",
+    "ORD-1021"
+  ],
+  "revision_turn1_ids": [
+    "ORD-1001",
+    "ORD-1004",
+    "ORD-1007",
+    "ORD-1011",
+    "ORD-1013",
+    "ORD-1016",
+    "ORD-1023"
+  ],
+  "intermediate_scoring": "not scored in v1; snapshots required as evidence only"
+}

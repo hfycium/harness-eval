@@ -78,3 +78,15 @@
 - [ ] 当前主对话工具目录未加载 `collab_*` MCP 工具（有效 profile 配置为 enabled）；需安全重载客户端后确认 Host 工具可见并用 MCP 本身复核一次默认库只读调用。
 - [ ] 真人目视确认原 Codex 桌面消息实时可见、可手动打断/继续；Host `read/wait` 结果不能替代该观察。
 - [x] 验证边界：Host `wait_threads` 在本回合等待可收到终态；没有后台 webhook。当前主对话结束后结果不会主动唤醒，需要用户回到对话后定向读取。token usage 不由接口提供；忙碌/重复/unknown 以已有 mock 和幂等测试为证，本次未对运行中的真实 Thread 注入忙碌故障。
+- [x] 移除 MCP 对普通协作任务暴露的旧 App Server 直派工具；直接调用返回 `NATIVE_HOST_REQUIRED` 并指向原生 Host 发送/回收闭环。Runner 的评测执行隔离及 dispatch ledger 保持不变；回归测试核对工具发现和旧工具拒绝行为。
+- [x] 续办识别允许退回任务在明确恢复后因 busy/unknown 进入 blocked，再明确恢复并重试；新增状态序列回归测试。真实 Host 首轮无害往返通过，续办因运行中的 Host MCP 仍加载旧任务文档/代码而暂停，证据和安全重载步骤见 `validation/native-host-dispatch-gate-2026-12-13.md`。
+- [x] 实测普通 Host Thread 忙碌时发送返回值不代表自动排队；首轮完成后未出现第二 turn，idle 后显式发送才建立新 turn。将此限制和串行规则写入协作规范及 README，见 `validation/native-busy-thread-queue-probe-2026-12-14.md`。
+
+## 2026-12-14 persistent Thread queue
+
+- [x] Add durable per-Thread FIFO queue storage, append-only queue events, explicit idempotent enqueue/list tools, and a queue-head-only native dispatch prepare operation over the existing SQLite database.
+- [x] Keep busy/unknown queue checks send-free; hold a claimed head through result review and advance only after primary acceptance; hold a returned task until explicit resume.
+- [x] Recover a queue/dispatch write-boundary interruption by associating the deterministic existing dispatch attempt, requiring reconciliation, and never returning a second prompt; preserve queue order across restart.
+- [ ] Verify queue progression through a real harmless Host task after the current MCP client loads the updated tools; current tests exercise the protocol and SQLite lifecycle with synthetic results.
+- [ ] No Host background wake-up exists; primary conversation must explicitly check the persisted queue after a turn ends.
+- [x] Project queue position/state/attempt into the shared collaboration snapshot and show it in task details; keep this derived metadata out of exported/imported task records.

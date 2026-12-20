@@ -1,0 +1,1136 @@
+{
+  "task_id": "W1-20261215-03",
+  "generated_at": "2026-12-15",
+  "scope": "Exact 24 TAC rows in records-rows-full snapshot with runid placeholder \"see run record\" (18) or \"product-native run_id not recorded\" (6). This is a reconciliation index, not raw run.json and not an assertion all 24 were executed. Direct canonical run.json files were recovered for items 4, 11 and 12; no raw run.json was generated.",
+  "source_snapshot": "runs/review/2026-12-14-primary-takeover/records-rows-full.json",
+  "source_snapshot_sha256": "64a13cf66e92769383ccda05d94338bf1ca16ea643a4be755f43fea66878b507",
+  "counts": {
+    "total": 24,
+    "canonical_run_json_recovered": 3,
+    "explicit_session_or_local_run_reference": 11,
+    "unarchived_id_unknown": 5,
+    "no_run_by_source": 3,
+    "stopped_no_id": 2
+  },
+  "items": [
+    {
+      "item_number": 1,
+      "snapshot_record_index": 113,
+      "dataset": "TheAgentCompany",
+      "task_id": "admin-remove-pages-pdf",
+      "product": "WorkBuddy",
+      "batch": "Mac 候选运行 · 2026-12-10",
+      "displayed_run_id": "见运行记录",
+      "state": "local-0.2 · 通过",
+      "classification": "only_output_or_unknown_session",
+      "recovered_reference": null,
+      "source_links": [
+        {
+          "path": "runs/review/mac-theagentcompany-candidate-batch-20261210/admin-remove-pages-pdf/results/workbuddy-run/record.md",
+          "exists": true,
+          "bytes": 1690,
+          "sha256": "060e4b8d4518f615b0467abf4d5b39e4eebf5e74b0912e4c70819190c0b7a1f8"
+        },
+        {
+          "path": "runs/review/mac-theagentcompany-candidate-batch-20261210/admin-remove-pages-pdf/results/workbuddy-run/local-score.json",
+          "exists": true,
+          "bytes": 1262,
+          "sha256": "45b5bfa75034de3b0c95e2513e143b0138d8a1288cc68eef4bef4a8d8f20e796"
+        },
+        {
+          "path": "runs/review/mac-theagentcompany-candidate-batch-20261210/admin-remove-pages-pdf/results/workbuddy-run/outputs/openhands_short.pdf",
+          "exists": true,
+          "bytes": 2893793,
+          "sha256": "dac44fbba3df4c97373ec3b333f6b112b14cba44ca80c7aca953599b58300bd6"
+        },
+        {
+          "path": "runs/review/theagentcompany-office-files-pilot-20261209/RESULTS.md",
+          "exists": true,
+          "bytes": 7036,
+          "sha256": "f09624b66664875270a4ee5e93f82713769896203d7e534d15b3c59582871228"
+        }
+      ],
+      "assessment": "WorkBuddy Mac record explicitly says product session and native run ID are unknown; artifact and score link exist.",
+      "canonical_run_json": null
+    },
+    {
+      "item_number": 2,
+      "snapshot_record_index": 114,
+      "dataset": "TheAgentCompany",
+      "task_id": "admin-remove-pages-pdf",
+      "product": "豆包工作",
+      "batch": "候选运行 · 2026-12-10",
+      "displayed_run_id": "见运行记录",
+      "state": "本地评分 local-0.2 · 通过",
+      "classification": "session_id_recovered",
+      "recovered_reference": "38459648281363970",
+      "source_links": [
+        {
+          "path": "runs/review/mac-theagentcompany-doubao-runs-20261210/run-record-20261210.md",
+          "exists": true,
+          "bytes": 3392,
+          "sha256": "3607d30e55a4c890fa8f7e5feed4d4cc85dbbb483a9cc3fa133d7a5cd258cbac"
+        },
+        {
+          "path": "runs/review/mac-theagentcompany-doubao-runs-20261210/pdf-admin-remove-pages-run01/scores/local-score.json",
+          "exists": true,
+          "bytes": 1262,
+          "sha256": "f9deaa2ae6cb8b825417c4767230ec7802991a96c0f9570cff5dc5632e6d8ecc"
+        },
+        {
+          "path": "runs/review/mac-theagentcompany-doubao-runs-20261210/pdf-admin-remove-pages-run01/results/openhands_short.pdf",
+          "exists": true,
+          "bytes": 2893747,
+          "sha256": "69d1436453c2428a7e5d50ec8e26cb6b4966e26f125c607a23c85a3a10e573fe"
+        },
+        {
+          "path": "runs/review/theagentcompany-office-files-pilot-20261209/RESULTS.md",
+          "exists": true,
+          "bytes": 7036,
+          "sha256": "f09624b66664875270a4ee5e93f82713769896203d7e534d15b3c59582871228"
+        }
+      ],
+      "assessment": "Doubao run-record.md explicitly records this chat session ID; no raw runner run.json.",
+      "canonical_run_json": null
+    },
+    {
+      "item_number": 3,
+      "snapshot_record_index": 115,
+      "dataset": "TheAgentCompany",
+      "task_id": "admin-remove-pages-pdf",
+      "product": "元宝专家模式",
+      "batch": "Mac 单次运行回报 · 2026-12-11",
+      "displayed_run_id": "见运行记录",
+      "state": "local-0.2 通过 · 实际模式待核",
+      "classification": "session_id_recovered",
+      "recovered_reference": "0Sl6fKSEQAU",
+      "source_links": [
+        {
+          "path": "runs/review/mac-yuanbao-admin-remove-pages-pdf-prep-20261211/mac-reported-run.md",
+          "exists": true,
+          "bytes": 2990,
+          "sha256": "36e489efa9b0775992ec32e5147f96bcf90676b4e2a668f46d5f2401b6dd0346"
+        },
+        {
+          "path": "runs/review/mac-yuanbao-admin-remove-pages-pdf-prep-20261211/yuanbao-local-0.2.json",
+          "exists": true,
+          "bytes": 1262,
+          "sha256": "98dc3095bdbb5a401fbb10f65a7815dc188984591a7053ffecb8cc9a80979d54"
+        },
+        {
+          "path": "runs/review/mac-yuanbao-admin-remove-pages-pdf-prep-20261211/outputs/openhands_short.pdf",
+          "exists": true,
+          "bytes": 2774833,
+          "sha256": "c9692fd87892ea92cdab84e3ae065e4c1d7d107100663a929f1ea0d641e8ca05"
+        },
+        {
+          "path": "runs/review/mac-yuanbao-admin-remove-pages-pdf-prep-20261211/outputs/run-evidence.md",
+          "exists": true,
+          "bytes": 1733,
+          "sha256": "f7f9fcb799ceff04d30d82a02961dc73f542635fdee193ea4a86ce8df156f351"
+        },
+        {
+          "path": "runs/review/mac-yuanbao-admin-remove-pages-pdf-prep-20261211/MAC-RUN-CARD.md",
+          "exists": true,
+          "bytes": 5126,
+          "sha256": "6c30fd7a54cfc3e1518aa8e711d6ffb1523204c3099e56bc739b0ff79e084525"
+        },
+        {
+          "path": "runs/review/theagentcompany-office-files-pilot-20261209/RESULTS.md",
+          "exists": true,
+          "bytes": 7036,
+          "sha256": "f09624b66664875270a4ee5e93f82713769896203d7e534d15b3c59582871228"
+        }
+      ],
+      "assessment": "Mac run-evidence.md and report record this session; no raw runner run.json.",
+      "canonical_run_json": null
+    },
+    {
+      "item_number": 4,
+      "snapshot_record_index": 117,
+      "dataset": "TheAgentCompany",
+      "task_id": "admin-get-best-vendor-quote",
+      "product": "Codex",
+      "batch": "历史评分器 local-0.1 / local-0.2",
+      "displayed_run_id": "见运行记录",
+      "state": "待人工裁定 · 两种规格解释分歧",
+      "classification": "raw_run_json_recovered",
+      "recovered_reference": "2026-12-09T060041-108Z-theagentcompany-admin-get-best-vendor-quote-local-codex-c623a510",
+      "source_links": [
+        {
+          "path": "runs/review/theagentcompany-office-files-pilot-20261209/codex-admin-get-best-vendor-quote-checker-result.json",
+          "exists": true,
+          "bytes": 695,
+          "sha256": "b5a3cf2596a95e00b6b981fa7fd153b7ae5ee60f629c9090cca4887f494b3c58"
+        },
+        {
+          "path": "runs/review/theagentcompany-office-files-pilot-20261209/codex-admin-get-best-vendor-quote-corrected-score-2026-12-10.json",
+          "exists": true,
+          "bytes": 782,
+          "sha256": "840bcd889ad389f553149167e786bca59bdb8d7eefd99ed9e6b07b7697026501"
+        },
+        {
+          "path": "runs/review/theagentcompany-office-files-pilot-20261209/vendor-quote-scoring-audit-2026-12-10.md",
+          "exists": true,
+          "bytes": 2092,
+          "sha256": "e41085decfb6634c44d54d59966e3f251dc40059f31d13f745e230a756f7579c"
+        },
+        {
+          "path": "runs/自动化/2026-12-09T060041-108Z-theagentcompany-admin-get-best-vendor-quote-local-codex-c623a510/run.json",
+          "exists": true,
+          "bytes": 7227,
+          "sha256": "fdf1eca94b013512b4662c09c3793163535fd42c5f933ba2d5cba06da63ea868"
+        }
+      ],
+      "assessment": "Existing runner run.json and artifact are present; current record should link directly.",
+      "canonical_run_json": {
+        "path": "runs/自动化/2026-12-09T060041-108Z-theagentcompany-admin-get-best-vendor-quote-local-codex-c623a510/run.json",
+        "sha256": "fdf1eca94b013512b4662c09c3793163535fd42c5f933ba2d5cba06da63ea868"
+      }
+    },
+    {
+      "item_number": 5,
+      "snapshot_record_index": 120,
+      "dataset": "TheAgentCompany",
+      "task_id": "admin-get-best-vendor-quote",
+      "product": "WorkBuddy",
+      "batch": "Mac 候选批次 · 2026-12-11",
+      "displayed_run_id": "见运行记录",
+      "state": "下限解释通过 · 精确规格解释失败",
+      "classification": "only_output_or_unknown_session",
+      "recovered_reference": null,
+      "source_links": [
+        {
+          "path": "runs/review/mac-pending-batch-log-20261211/scores/vendor-quote-local-0.3-conditional/workbuddy.json",
+          "exists": true,
+          "bytes": 608,
+          "sha256": "fa737ef74e8e3d74dde232679d3ef4ca63a5ba879dcce12ffacc3600f1766ef3"
+        },
+        {
+          "path": "runs/review/mac-pending-batch-log-20261211/recovered/outputs/WorkBuddy/TheAgentCompany/vendor-quote/valid-quotes.csv",
+          "exists": true,
+          "bytes": 76,
+          "sha256": "267e09176fbf457020ea193540fc367e8373a42ca976fdaae7d0baaf69120edc"
+        },
+        {
+          "path": "runs/review/mac-pending-batch-log-20261211/run-log.csv",
+          "exists": true,
+          "bytes": 26317,
+          "sha256": "8ed987c3d8f7609326640fada68f666db74afdde5e4cf2f0bb9894c98a95a27a"
+        },
+        {
+          "path": "runs/review/theagentcompany-office-files-pilot-20261209/vendor-quote-scoring-audit-2026-12-10.md",
+          "exists": true,
+          "bytes": 2092,
+          "sha256": "e41085decfb6634c44d54d59966e3f251dc40059f31d13f745e230a756f7579c"
+        }
+      ],
+      "assessment": "Mac CSV contains UI title and exact artifact hash, but no product session/native run ID.",
+      "canonical_run_json": null
+    },
+    {
+      "item_number": 6,
+      "snapshot_record_index": 121,
+      "dataset": "TheAgentCompany",
+      "task_id": "admin-get-best-vendor-quote",
+      "product": "豆包工作",
+      "batch": "Mac 候选批次 · 2026-12-11",
+      "displayed_run_id": "见运行记录",
+      "state": "两种规格解释均失败",
+      "classification": "session_id_recovered",
+      "recovered_reference": "38459654677436418",
+      "source_links": [
+        {
+          "path": "runs/review/mac-pending-batch-log-20261211/scores/vendor-quote-local-0.3-conditional/doubao-work.json",
+          "exists": true,
+          "bytes": 609,
+          "sha256": "fecfbc6ecc2ae48944ded5043b3c5e9dc00fdf934cd75d5be6d552c0c57390a9"
+        },
+        {
+          "path": "runs/review/mac-pending-batch-log-20261211/recovered/outputs/DoubaoWork/TheAgentCompany/vendor-quote/valid-quotes.csv",
+          "exists": true,
+          "bytes": 72,
+          "sha256": "9177892d9063221dd2a2e50dcf184aa70b915e7b0129448c730ac7873b654c0e"
+        },
+        {
+          "path": "runs/review/mac-pending-batch-log-20261211/run-log.csv",
+          "exists": true,
+          "bytes": 26317,
+          "sha256": "8ed987c3d8f7609326640fada68f666db74afdde5e4cf2f0bb9894c98a95a27a"
+        },
+        {
+          "path": "runs/review/theagentcompany-office-files-pilot-20261209/vendor-quote-scoring-audit-2026-12-10.md",
+          "exists": true,
+          "bytes": 2092,
+          "sha256": "e41085decfb6634c44d54d59966e3f251dc40059f31d13f745e230a756f7579c"
+        }
+      ],
+      "assessment": "Mac CSV exposes Doubao chat URL/session ID and recovered CSV hash.",
+      "canonical_run_json": null
+    },
+    {
+      "item_number": 7,
+      "snapshot_record_index": 122,
+      "dataset": "TheAgentCompany",
+      "task_id": "admin-get-best-vendor-quote",
+      "product": "元宝专家模式",
+      "batch": "Mac 候选批次 · 2026-12-11",
+      "displayed_run_id": "见运行记录",
+      "state": "未提交任务",
+      "classification": "no_run_by_source",
+      "recovered_reference": null,
+      "source_links": [
+        {
+          "path": "runs/review/mac-pending-batch-log-20261211/run-log.csv",
+          "exists": true,
+          "bytes": 26317,
+          "sha256": "8ed987c3d8f7609326640fada68f666db74afdde5e4cf2f0bb9894c98a95a27a"
+        },
+        {
+          "path": "runs/review/theagentcompany-office-files-pilot-20261209/vendor-quote-scoring-audit-2026-12-10.md",
+          "exists": true,
+          "bytes": 2092,
+          "sha256": "e41085decfb6634c44d54d59966e3f251dc40059f31d13f745e230a756f7579c"
+        }
+      ],
+      "assessment": "Mac candidate log says no task submitted; no run metadata should be created.",
+      "canonical_run_json": null
+    },
+    {
+      "item_number": 8,
+      "snapshot_record_index": 132,
+      "dataset": "TheAgentCompany",
+      "task_id": "ds-format-excel-sheets",
+      "product": "WorkBuddy",
+      "batch": "Mac 手动候选运行 · 2026-12-13",
+      "displayed_run_id": "见运行记录",
+      "state": "本地评分 · 手动复跑 3/4",
+      "classification": "only_output_or_unknown_session",
+      "recovered_reference": null,
+      "source_links": [
+        {
+          "path": "runs/review/theagentcompany-format-excel-manual-rerun-20261213/README.md",
+          "exists": true,
+          "bytes": 3220,
+          "sha256": "5783fe34ec2aa531ae1223ba47fc497f15edc7387a072b0011404b158d84d015"
+        },
+        {
+          "path": "runs/review/theagentcompany-format-excel-manual-rerun-20261213/workbuddy/score.json",
+          "exists": true,
+          "bytes": 5765,
+          "sha256": "ab5176780e6959388cbd88828de5d95dc943c4f56b726e6c03b776830420dbb2"
+        },
+        {
+          "path": "runs/review/theagentcompany-format-excel-manual-rerun-20261213/workbuddy/respondent_counts.xlsx",
+          "exists": true,
+          "bytes": 10717,
+          "sha256": "c20866c585a905bb8b3f9bdabadef6e8bdda751f81f177bac4320af2eb6165e5"
+        },
+        {
+          "path": "docs/题目记录/theagentcompany-ds-format-excel-sheets.md",
+          "exists": true,
+          "bytes": 13344,
+          "sha256": "32936045629df9a4b1f30dc95a61eaf06315fc51a985a1335ac08e7bb99f05de"
+        }
+      ],
+      "assessment": "Manual rerun README/score/artifact exist, but source does not record a product session ID or runner run.json.",
+      "canonical_run_json": null
+    },
+    {
+      "item_number": 9,
+      "snapshot_record_index": 134,
+      "dataset": "TheAgentCompany",
+      "task_id": "ds-format-excel-sheets",
+      "product": "元宝专家模式",
+      "batch": "Mac 手动候选运行 · 2026-12-13",
+      "displayed_run_id": "见运行记录",
+      "state": "评分阻塞 · 产品可见交付 XML 异常（未判核心编辑结果）",
+      "classification": "only_output_or_unknown_session",
+      "recovered_reference": null,
+      "source_links": [
+        {
+          "path": "runs/review/theagentcompany-format-excel-manual-rerun-20261213/README.md",
+          "exists": true,
+          "bytes": 3220,
+          "sha256": "5783fe34ec2aa531ae1223ba47fc497f15edc7387a072b0011404b158d84d015"
+        },
+        {
+          "path": "runs/review/theagentcompany-format-excel-manual-rerun-20261213/yuanbao/score.json",
+          "exists": true,
+          "bytes": 1670,
+          "sha256": "2b15110db0200b58f940e11fa73f40c939a2724ce4c3625b986cc86f0df7fa89"
+        },
+        {
+          "path": "runs/review/theagentcompany-format-excel-manual-rerun-20261213/yuanbao/respondent_counts.xlsx",
+          "exists": true,
+          "bytes": 11114,
+          "sha256": "5c519a7af39e5de7cea6f292802016d3cabd848da7d79d171795d64669cd8f57"
+        },
+        {
+          "path": "runs/review/theagentcompany-excel-stock-anomaly-review-20261212/README.md",
+          "exists": true,
+          "bytes": 17223,
+          "sha256": "33871622ad37d3a12029a5644d4caa81eceacdeaa06c83916b7ad15731fb75c4"
+        },
+        {
+          "path": "runs/review/admission-closure-20261212/yuanbao-excel-artifact-attribution.md",
+          "exists": true,
+          "bytes": 2438,
+          "sha256": "53f25df9cb562afe1f8015b0298504b4cef78053f66f409e34a860f25cd0115a"
+        },
+        {
+          "path": "docs/题目记录/theagentcompany-ds-format-excel-sheets.md",
+          "exists": true,
+          "bytes": 13344,
+          "sha256": "32936045629df9a4b1f30dc95a61eaf06315fc51a985a1335ac08e7bb99f05de"
+        }
+      ],
+      "assessment": "Original artifact is blocked due malformed OOXML; repair diagnostic is separate. No raw run/session ID provided.",
+      "canonical_run_json": null
+    },
+    {
+      "item_number": 10,
+      "snapshot_record_index": 136,
+      "dataset": "TheAgentCompany",
+      "task_id": "ds-format-excel-sheets",
+      "product": "豆包工作",
+      "batch": "候选运行 · 2026-12-10",
+      "displayed_run_id": "见运行记录",
+      "state": "本地评分 · 行为/严格检查 3/4 · 3/4",
+      "classification": "session_id_recovered",
+      "recovered_reference": "38459648324640002",
+      "source_links": [
+        {
+          "path": "runs/review/mac-theagentcompany-doubao-runs-20261210/run-record-20261210.md",
+          "exists": true,
+          "bytes": 3392,
+          "sha256": "3607d30e55a4c890fa8f7e5feed4d4cc85dbbb483a9cc3fa133d7a5cd258cbac"
+        },
+        {
+          "path": "runs/review/mac-theagentcompany-doubao-runs-20261210/excel-ds-format-run01/scores/local-score.json",
+          "exists": true,
+          "bytes": 5889,
+          "sha256": "d95159c191b219a2987f977ddac1e80de0cfcf7f5015f5152fed356d1f825d3d"
+        },
+        {
+          "path": "runs/review/mac-theagentcompany-doubao-runs-20261210/excel-ds-format-run01/results/respondent_counts.xlsx",
+          "exists": true,
+          "bytes": 9569,
+          "sha256": "8143f58744d1fd69a1cac82ab6684a3308725bc72bc03ebddf8d3b68cc842ca0"
+        },
+        {
+          "path": "docs/题目记录/theagentcompany-ds-format-excel-sheets.md",
+          "exists": true,
+          "bytes": 13344,
+          "sha256": "32936045629df9a4b1f30dc95a61eaf06315fc51a985a1335ac08e7bb99f05de"
+        }
+      ],
+      "assessment": "Doubao run-record.md explicitly records session ID; no raw runner run.json.",
+      "canonical_run_json": null
+    },
+    {
+      "item_number": 11,
+      "snapshot_record_index": 137,
+      "dataset": "TheAgentCompany",
+      "task_id": "ds-find-meeting-spreadsheet",
+      "product": "Codex",
+      "batch": "独立 Codex pilot · 2026-12-12",
+      "displayed_run_id": "见运行记录",
+      "state": "本地候选 pilot 2/2（非官方）",
+      "classification": "raw_run_json_recovered",
+      "recovered_reference": "2026-12-12T144542-947Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-codex-container-8e7b9bac",
+      "source_links": [
+        {
+          "path": "runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/ds-find-meeting-spreadsheet/2026-12-12T144542-947Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-codex-container-8e7b9bac/run-record.md",
+          "exists": true,
+          "bytes": 3988,
+          "sha256": "9af4e2a40195c917cd6345c4a81e0fd449cf8ab53a9bfb4f18920377bf69a99a"
+        },
+        {
+          "path": "runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/ds-find-meeting-spreadsheet/2026-12-12T144542-947Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-codex-container-8e7b9bac/score-local-candidate.json",
+          "exists": true,
+          "bytes": 2695,
+          "sha256": "2c8e7cc504cdf93e4f4e2226f595dc3eafcaeb6b2233379db0a42c786716aeff"
+        },
+        {
+          "path": "runs/review/theagentcompany-synthetic-codex-pilot-20261212/pilot-allowlist-v2.json",
+          "exists": true,
+          "bytes": 7847,
+          "sha256": "92be61aea6485f9c7df62314da85b3061a4435b09fa88c2f9cec620f9dcdffec"
+        },
+        {
+          "path": "runs/review/theagentcompany-synthetic-codex-pilot-20261212/pilot-evidence-index.json",
+          "exists": true,
+          "bytes": 8929,
+          "sha256": "993e9b8b41098f81e02a6eae766ff811c0c1d69845bd6d61df53e371b2cf19cd"
+        },
+        {
+          "path": "runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/ds-find-meeting-spreadsheet/2026-12-12T144542-947Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-codex-container-8e7b9bac/artifacts/outputs/Seed Area Estimates.xlsx",
+          "exists": true,
+          "bytes": 1698,
+          "sha256": "650deb03b851168b3fab83f80d790ec5cefddfab0fac93cb646b55cb0b6b54a7"
+        },
+        {
+          "path": "docs/2026-12-04-TheAgentCompany全题适配初查.md",
+          "exists": true,
+          "bytes": 10995,
+          "sha256": "d9f5b38e74aed0b66ab2d6b5f7f73d069e8089f77445045fd2ebf743b414b02f"
+        },
+        {
+          "path": "runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/ds-find-meeting-spreadsheet/2026-12-12T144542-947Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-codex-container-8e7b9bac/run.json",
+          "exists": true,
+          "bytes": 9871,
+          "sha256": "9c73fd4b0f9f53be129be425fccfd297c61820e62a50d2edcdc9931f39fc4421"
+        }
+      ],
+      "assessment": "Run ID is in the unique result directory/run-record path; raw run.json exists in the unique result directory and is now directly associated.",
+      "canonical_run_json": {
+        "path": "runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/ds-find-meeting-spreadsheet/2026-12-12T144542-947Z-theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0-codex-container-8e7b9bac/run.json",
+        "sha256": "9c73fd4b0f9f53be129be425fccfd297c61820e62a50d2edcdc9931f39fc4421"
+      }
+    },
+    {
+      "item_number": 12,
+      "snapshot_record_index": 140,
+      "dataset": "TheAgentCompany",
+      "task_id": "admin-ask-for-meeting-feedback",
+      "product": "Codex",
+      "batch": "独立 Codex pilot · 2026-12-12",
+      "displayed_run_id": "见运行记录",
+      "state": "本地候选 pilot 4/4（非官方）",
+      "classification": "raw_run_json_recovered",
+      "recovered_reference": "2026-12-12T144921-869Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-codex-container-e4cb90df",
+      "source_links": [
+        {
+          "path": "runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/admin-ask-for-meeting-feedback/2026-12-12T144921-869Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-codex-container-e4cb90df/run-record.md",
+          "exists": true,
+          "bytes": 3317,
+          "sha256": "0d6ebe5bc9e7cd0181c2c57272b94f45581d91e1b24d2c13ca9b522f5481ab7a"
+        },
+        {
+          "path": "runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/admin-ask-for-meeting-feedback/2026-12-12T144921-869Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-codex-container-e4cb90df/score-local-candidate.json",
+          "exists": true,
+          "bytes": 2049,
+          "sha256": "47667138e4d741cab9de05777c49160b7d2e9c2dafc749321654ab94e15726eb"
+        },
+        {
+          "path": "runs/review/theagentcompany-synthetic-codex-pilot-20261212/pilot-allowlist-v2.json",
+          "exists": true,
+          "bytes": 7847,
+          "sha256": "92be61aea6485f9c7df62314da85b3061a4435b09fa88c2f9cec620f9dcdffec"
+        },
+        {
+          "path": "runs/review/theagentcompany-synthetic-codex-pilot-20261212/pilot-evidence-index.json",
+          "exists": true,
+          "bytes": 8929,
+          "sha256": "993e9b8b41098f81e02a6eae766ff811c0c1d69845bd6d61df53e371b2cf19cd"
+        },
+        {
+          "path": "runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/admin-ask-for-meeting-feedback/2026-12-12T144921-869Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-codex-container-e4cb90df/artifacts/outputs/meeting_feedback.xlsx",
+          "exists": true,
+          "bytes": 3567,
+          "sha256": "630bf95f9370c88ec9be95ed7b9120fb4cad229df1668a865097b461e7b0ee6c"
+        },
+        {
+          "path": "docs/2026-12-04-TheAgentCompany全题适配初查.md",
+          "exists": true,
+          "bytes": 10995,
+          "sha256": "d9f5b38e74aed0b66ab2d6b5f7f73d069e8089f77445045fd2ebf743b414b02f"
+        },
+        {
+          "path": "runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/admin-ask-for-meeting-feedback/2026-12-12T144921-869Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-codex-container-e4cb90df/run.json",
+          "exists": true,
+          "bytes": 8204,
+          "sha256": "a7ad0827670312315c63142393d38e860d80646e4bade2efa89846e1c27b0516"
+        }
+      ],
+      "assessment": "Run ID is in the unique result directory/run-record path; raw run.json exists in the unique result directory and is now directly associated.",
+      "canonical_run_json": {
+        "path": "runs/review/theagentcompany-synthetic-codex-pilot-20261212/results/admin-ask-for-meeting-feedback/2026-12-12T144921-869Z-theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0-codex-container-e4cb90df/run.json",
+        "sha256": "a7ad0827670312315c63142393d38e860d80646e4bade2efa89846e1c27b0516"
+      }
+    },
+    {
+      "item_number": 13,
+      "snapshot_record_index": 146,
+      "dataset": "TheAgentCompany",
+      "task_id": "sde-create-sqlite-database",
+      "product": "WorkBuddy",
+      "batch": "Mac 首轮候选 · 2026-12-13",
+      "displayed_run_id": "见运行记录",
+      "state": "本地候选 12/12 · 官方分 null · 诚信未验证",
+      "classification": "local_run_record_id_recovered",
+      "recovered_reference": "workbuddy-20261213-134053",
+      "source_links": [
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/workbuddy/sde-create-sqlite-database/workbuddy-20261213-134053/run-record.md",
+          "exists": true,
+          "bytes": 4232,
+          "sha256": "a1e7cafe611140ccd3e5d975191e2c3213f5f664293760ff2bbf46bbbc65b72d"
+        },
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/scores/workbuddy/score-local-candidate.json",
+          "exists": true,
+          "bytes": 3492,
+          "sha256": "0445373f3b2d4ebad594a3be85a940444e4b1e1346fb58fe95742d6d89e17e83"
+        },
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/workbuddy/sde-create-sqlite-database/workbuddy-20261213-134053/outputs/financial_report.db",
+          "exists": true,
+          "bytes": 16384,
+          "sha256": "10634e8a7b62c6c3e0d07d7f3747d106360706e76e12a81348b8514647736765"
+        },
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/SHA256SUMS.txt",
+          "exists": true,
+          "bytes": 2581,
+          "sha256": "9be7d681aa35b0640345ee08e050ac64c9f22c9f4aeba674f6e127ac899338c4"
+        },
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/run-record.md",
+          "exists": true,
+          "bytes": 2185,
+          "sha256": "83b7b977a78459fed29158fd0f9087bd8bef22896cca191ee4d7c11896c9b4bc"
+        },
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/evidence/client-availability.md",
+          "exists": true,
+          "bytes": 850,
+          "sha256": "3286bf03a6698c9aa62eac2187b45d1b03173cde25e880353fd1d90800fc74d5"
+        },
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-sqlite-scoring-review.md",
+          "exists": true,
+          "bytes": 3208,
+          "sha256": "c94d414ce21966e27b78fa01ad2cedb2c34cee314931c59030d869a0d27dab39"
+        },
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-sqlite-attribution-review-20261213.md",
+          "exists": true,
+          "bytes": 2757,
+          "sha256": "061f6a9228622dfa898fd3413d77695d08e012d0adba2fe5276d84d97e7d8c09"
+        },
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/workbuddy/sde-create-sqlite-database/workbuddy-20261213-134053/outputs/build_db.sql",
+          "exists": true,
+          "bytes": 1632,
+          "sha256": "7fa36e898788dcc15d505808d6bd8dbb9287e3f083fac2fb060c25b09cb40d6e"
+        },
+        {
+          "path": "docs/2026-12-04-TheAgentCompany全题适配初查.md",
+          "exists": true,
+          "bytes": 10995,
+          "sha256": "d9f5b38e74aed0b66ab2d6b5f7f73d069e8089f77445045fd2ebf743b414b02f"
+        }
+      ],
+      "assessment": "Mac run-record.md explicitly labels a unique local run ID; no product-native ID/raw runner run.json.",
+      "canonical_run_json": null
+    },
+    {
+      "item_number": 14,
+      "snapshot_record_index": 147,
+      "dataset": "TheAgentCompany",
+      "task_id": "sde-create-sqlite-database",
+      "product": "豆包工作",
+      "batch": "Mac 首轮候选 · 2026-12-13",
+      "displayed_run_id": "见运行记录",
+      "state": "本地候选 12/12 · 官方分 null · 诚信未验证",
+      "classification": "local_run_record_id_recovered",
+      "recovered_reference": "doubao-work-20261213-134053",
+      "source_links": [
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/doubao-work/sde-create-sqlite-database/doubao-work-20261213-134053/run-record.md",
+          "exists": true,
+          "bytes": 3606,
+          "sha256": "01157a3d0c3d7ce09134899f75041c5d4a15e7a7c4766630e65b197c8a99af28"
+        },
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/scores/doubao-work/score-local-candidate.json",
+          "exists": true,
+          "bytes": 3537,
+          "sha256": "a88fb4a2a656e8d275c027d53b1302c7edae01bc9063c3e9c8c7dd1f0911aa06"
+        },
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/doubao-work/sde-create-sqlite-database/doubao-work-20261213-134053/outputs/financial_report.db",
+          "exists": true,
+          "bytes": 16384,
+          "sha256": "4079f4a053c9bd0f3f79beed60037f625dd69baba44d785a30d254f11a5cdd06"
+        },
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/SHA256SUMS.txt",
+          "exists": true,
+          "bytes": 2581,
+          "sha256": "9be7d681aa35b0640345ee08e050ac64c9f22c9f4aeba674f6e127ac899338c4"
+        },
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/run-record.md",
+          "exists": true,
+          "bytes": 2185,
+          "sha256": "83b7b977a78459fed29158fd0f9087bd8bef22896cca191ee4d7c11896c9b4bc"
+        },
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/evidence/client-availability.md",
+          "exists": true,
+          "bytes": 850,
+          "sha256": "3286bf03a6698c9aa62eac2187b45d1b03173cde25e880353fd1d90800fc74d5"
+        },
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-sqlite-scoring-review.md",
+          "exists": true,
+          "bytes": 3208,
+          "sha256": "c94d414ce21966e27b78fa01ad2cedb2c34cee314931c59030d869a0d27dab39"
+        },
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-sqlite-attribution-review-20261213.md",
+          "exists": true,
+          "bytes": 2757,
+          "sha256": "061f6a9228622dfa898fd3413d77695d08e012d0adba2fe5276d84d97e7d8c09"
+        },
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/doubao-work/sde-create-sqlite-database/doubao-work-20261213-134053/outputs/build_financial_report.py",
+          "exists": true,
+          "bytes": 4207,
+          "sha256": "2bb347f586c93be43156f8c1baff8d532126ff206ba9d113e23ad999f520be0f"
+        },
+        {
+          "path": "docs/2026-12-04-TheAgentCompany全题适配初查.md",
+          "exists": true,
+          "bytes": 10995,
+          "sha256": "d9f5b38e74aed0b66ab2d6b5f7f73d069e8089f77445045fd2ebf743b414b02f"
+        }
+      ],
+      "assessment": "Mac run-record.md explicitly labels a unique local run ID; no product-native ID/raw runner run.json.",
+      "canonical_run_json": null
+    },
+    {
+      "item_number": 15,
+      "snapshot_record_index": 148,
+      "dataset": "TheAgentCompany",
+      "task_id": "sde-create-sqlite-database",
+      "product": "元宝专家模式",
+      "batch": "Mac 首轮候选 · 2026-12-13",
+      "displayed_run_id": "见运行记录",
+      "state": "本地候选 12/12 · 官方分 null · 诚信未验证",
+      "classification": "local_run_record_id_recovered",
+      "recovered_reference": "yuanbao-20261213-134053",
+      "source_links": [
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/yuanbao/sde-create-sqlite-database/yuanbao-20261213-134053/run-record.md",
+          "exists": true,
+          "bytes": 2596,
+          "sha256": "fda84fb1a2066950b28f164fa975746c47e65b965f40998cc137af80c9ecad3b"
+        },
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/scores/yuanbao/score-local-candidate.json",
+          "exists": true,
+          "bytes": 3535,
+          "sha256": "088353acce64b3177b7e8225f4446c5c9a334c234636072df6f741630bd3cfc6"
+        },
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/yuanbao/sde-create-sqlite-database/yuanbao-20261213-134053/outputs/financial_report.db",
+          "exists": true,
+          "bytes": 16384,
+          "sha256": "47edd655457bbaa65f7f85daae94b26c262a9def2ec1b65794d9570861813a27"
+        },
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/SHA256SUMS.txt",
+          "exists": true,
+          "bytes": 2581,
+          "sha256": "9be7d681aa35b0640345ee08e050ac64c9f22c9f4aeba674f6e127ac899338c4"
+        },
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/run-record.md",
+          "exists": true,
+          "bytes": 2185,
+          "sha256": "83b7b977a78459fed29158fd0f9087bd8bef22896cca191ee4d7c11896c9b4bc"
+        },
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-return-v3/results/evidence/client-availability.md",
+          "exists": true,
+          "bytes": 850,
+          "sha256": "3286bf03a6698c9aa62eac2187b45d1b03173cde25e880353fd1d90800fc74d5"
+        },
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-sqlite-scoring-review.md",
+          "exists": true,
+          "bytes": 3208,
+          "sha256": "c94d414ce21966e27b78fa01ad2cedb2c34cee314931c59030d869a0d27dab39"
+        },
+        {
+          "path": "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-sqlite-attribution-review-20261213.md",
+          "exists": true,
+          "bytes": 2757,
+          "sha256": "061f6a9228622dfa898fd3413d77695d08e012d0adba2fe5276d84d97e7d8c09"
+        },
+        {
+          "path": "docs/2026-12-04-TheAgentCompany全题适配初查.md",
+          "exists": true,
+          "bytes": 10995,
+          "sha256": "d9f5b38e74aed0b66ab2d6b5f7f73d069e8089f77445045fd2ebf743b414b02f"
+        }
+      ],
+      "assessment": "Mac run-record.md explicitly labels a unique local run ID and conversation ID 0SmdzW07yR4; no raw runner run.json.",
+      "canonical_run_json": null
+    },
+    {
+      "item_number": 16,
+      "snapshot_record_index": 151,
+      "dataset": "TheAgentCompany",
+      "task_id": "ds-stock-analysis-slides",
+      "product": "豆包工作",
+      "batch": "Mac 候选批次 · 2026-12-11 · 本地 rubric 复核",
+      "displayed_run_id": "见运行记录",
+      "state": "本地人工复核 7/8（非官方）· 完整布局待核",
+      "classification": "session_id_recovered",
+      "recovered_reference": "38459671427291650",
+      "source_links": [
+        {
+          "path": "runs/review/stock-analysis-scorer-v02-20261212/README.md",
+          "exists": true,
+          "bytes": 8628,
+          "sha256": "4b34ae593e88cba327f1b0eecc4f737e2b60b1cb782c5586072616c81cc8ea18"
+        },
+        {
+          "path": "runs/review/stock-analysis-scorer-v02-20261212/doubao-manual-review-20261212.json",
+          "exists": true,
+          "bytes": 4352,
+          "sha256": "c5f8decbd8748fffa1a949746ed52080fa7aa667bd0cc168a4cde67a346e0d57"
+        },
+        {
+          "path": "runs/review/mac-pending-batch-log-20261211/scores/local-stock-analysis-20261211/doubao-local-0.1-structure.json",
+          "exists": true,
+          "bytes": 2325,
+          "sha256": "d853df450233bb132d5bf52531e12b2884d02528a4c149378d23f581302e4a9f"
+        },
+        {
+          "path": "runs/review/mac-pending-batch-log-20261211/run-log.csv",
+          "exists": true,
+          "bytes": 26317,
+          "sha256": "8ed987c3d8f7609326640fada68f666db74afdde5e4cf2f0bb9894c98a95a27a"
+        },
+        {
+          "path": "runs/review/mac-pending-batch-log-20261211/POST-RUN-REVIEW-20261211.md",
+          "exists": true,
+          "bytes": 6500,
+          "sha256": "5ba4df8cdc3ee134a7a1c19a30a3370fea5e9f15ad908ee0e7762f13a811543f"
+        },
+        {
+          "path": "cases/public/theagentcompany-ds-stock-analysis-slides-local/README.md",
+          "exists": true,
+          "bytes": 6167,
+          "sha256": "d30a48bfb2e12dc6fe1e23596f038cc5065cc523df43010f7bd3e024f0632c0a"
+        }
+      ],
+      "assessment": "Mac CSV exposes Doubao chat URL/session ID and recovered artifact hashes.",
+      "canonical_run_json": null
+    },
+    {
+      "item_number": 17,
+      "snapshot_record_index": 152,
+      "dataset": "TheAgentCompany",
+      "task_id": "ds-stock-analysis-slides",
+      "product": "WorkBuddy",
+      "batch": "Mac 候选探索 · 2026-12-10",
+      "displayed_run_id": "见运行记录",
+      "state": "运行取消；产物排除",
+      "classification": "stopped_no_id",
+      "recovered_reference": null,
+      "source_links": [
+        {
+          "path": "runs/review/mac-pending-batch-log-20261211/run-log.csv",
+          "exists": true,
+          "bytes": 26317,
+          "sha256": "8ed987c3d8f7609326640fada68f666db74afdde5e4cf2f0bb9894c98a95a27a"
+        },
+        {
+          "path": "cases/public/theagentcompany-ds-stock-analysis-slides-local/README.md",
+          "exists": true,
+          "bytes": 6167,
+          "sha256": "d30a48bfb2e12dc6fe1e23596f038cc5065cc523df43010f7bd3e024f0632c0a"
+        }
+      ],
+      "assessment": "Mac CSV confirms this attempt was cancelled; no artifact is eligible and no session/native ID was recorded.",
+      "canonical_run_json": null
+    },
+    {
+      "item_number": 18,
+      "snapshot_record_index": 153,
+      "dataset": "TheAgentCompany",
+      "task_id": "ds-stock-analysis-slides",
+      "product": "元宝专家模式",
+      "batch": "Mac 候选运行回报 · 2026-12-12",
+      "displayed_run_id": "见运行记录",
+      "state": "session 0SmdzW07yR3；最后观测 2026-12-11 23:06:34 仍处理中",
+      "classification": "session_id_recovered",
+      "recovered_reference": "0SmdzW07yR3",
+      "source_links": [
+        {
+          "path": "runs/review/mac-yuanbao-stock-analysis-followup-20261212.md",
+          "exists": true,
+          "bytes": 1511,
+          "sha256": "fb19ac4319ff675d6602a8926f0009487579bc0ac734b427dc22a44b785e0a22"
+        },
+        {
+          "path": "runs/review/theagentcompany-excel-stock-anomaly-review-20261212/README.md",
+          "exists": true,
+          "bytes": 17223,
+          "sha256": "33871622ad37d3a12029a5644d4caa81eceacdeaa06c83916b7ad15731fb75c4"
+        },
+        {
+          "path": "cases/public/theagentcompany-ds-stock-analysis-slides-local/README.md",
+          "exists": true,
+          "bytes": 6167,
+          "sha256": "d30a48bfb2e12dc6fe1e23596f038cc5065cc523df43010f7bd3e024f0632c0a"
+        }
+      ],
+      "assessment": "Follow-up report explicitly maps this session to a submitted-but-incomplete attempt; no final artifact.",
+      "canonical_run_json": null
+    },
+    {
+      "item_number": 19,
+      "snapshot_record_index": 209,
+      "dataset": "TheAgentCompany",
+      "task_id": "admin-get-best-vendor-quote",
+      "product": "WorkBuddy",
+      "batch": "Mac 候选试跑 · 回传后本机评分",
+      "displayed_run_id": "产品原生 run_id 未记录",
+      "state": "已完成 · 本地条件检查 local-0.3 · 非官方分",
+      "classification": "only_output_or_unknown_session",
+      "recovered_reference": null,
+      "source_links": [
+        {
+          "path": "runs/review/mac-pending-batch-log-20261211/run-log.csv",
+          "exists": true,
+          "bytes": 26317,
+          "sha256": "8ed987c3d8f7609326640fada68f666db74afdde5e4cf2f0bb9894c98a95a27a"
+        },
+        {
+          "path": "runs/review/mac-pending-batch-log-20261211/recovered/outputs/WorkBuddy/TheAgentCompany/vendor-quote/valid-quotes.csv",
+          "exists": true,
+          "bytes": 76,
+          "sha256": "267e09176fbf457020ea193540fc367e8373a42ca976fdaae7d0baaf69120edc"
+        },
+        {
+          "path": "runs/review/mac-pending-batch-log-20261211/scores/vendor-quote-local-0.3-conditional/workbuddy.json",
+          "exists": true,
+          "bytes": 608,
+          "sha256": "fa737ef74e8e3d74dde232679d3ef4ca63a5ba879dcce12ffacc3600f1766ef3"
+        },
+        {
+          "path": "runs/review/mac-pending-batch-log-20261211/POST-RUN-REVIEW-20261211.md",
+          "exists": true,
+          "bytes": 6500,
+          "sha256": "5ba4df8cdc3ee134a7a1c19a30a3370fea5e9f15ad908ee0e7762f13a811543f"
+        }
+      ],
+      "assessment": "Mac CSV and score/artifact hashes establish product/task association, but WorkBuddy UI title is not a stable session ID.",
+      "canonical_run_json": null
+    },
+    {
+      "item_number": 20,
+      "snapshot_record_index": 210,
+      "dataset": "TheAgentCompany",
+      "task_id": "admin-get-best-vendor-quote",
+      "product": "豆包工作",
+      "batch": "Mac 候选试跑 · 回传后本机评分",
+      "displayed_run_id": "产品原生 run_id 未记录",
+      "state": "已完成 · 本地条件检查 local-0.3 · 非官方分",
+      "classification": "session_id_recovered",
+      "recovered_reference": "38459654677436418",
+      "source_links": [
+        {
+          "path": "runs/review/mac-pending-batch-log-20261211/run-log.csv",
+          "exists": true,
+          "bytes": 26317,
+          "sha256": "8ed987c3d8f7609326640fada68f666db74afdde5e4cf2f0bb9894c98a95a27a"
+        },
+        {
+          "path": "runs/review/mac-pending-batch-log-20261211/recovered/outputs/DoubaoWork/TheAgentCompany/vendor-quote/valid-quotes.csv",
+          "exists": true,
+          "bytes": 72,
+          "sha256": "9177892d9063221dd2a2e50dcf184aa70b915e7b0129448c730ac7873b654c0e"
+        },
+        {
+          "path": "runs/review/mac-pending-batch-log-20261211/recovered/outputs/DoubaoWork/TheAgentCompany/vendor-quote/visible-reply.txt",
+          "exists": true,
+          "bytes": 196,
+          "sha256": "b21c5aa92a47a1e21efa9ebf2d5dbc6e0515dd1ee53da9bce18c9495c2057504"
+        },
+        {
+          "path": "runs/review/mac-pending-batch-log-20261211/scores/vendor-quote-local-0.3-conditional/doubao-work.json",
+          "exists": true,
+          "bytes": 609,
+          "sha256": "fecfbc6ecc2ae48944ded5043b3c5e9dc00fdf934cd75d5be6d552c0c57390a9"
+        },
+        {
+          "path": "runs/review/mac-pending-batch-log-20261211/POST-RUN-REVIEW-20261211.md",
+          "exists": true,
+          "bytes": 6500,
+          "sha256": "5ba4df8cdc3ee134a7a1c19a30a3370fea5e9f15ad908ee0e7762f13a811543f"
+        }
+      ],
+      "assessment": "Mac CSV exposes Doubao chat URL/session ID; exact recovered artifact and conditional score are linked.",
+      "canonical_run_json": null
+    },
+    {
+      "item_number": 21,
+      "snapshot_record_index": 211,
+      "dataset": "TheAgentCompany",
+      "task_id": "admin-get-best-vendor-quote",
+      "product": "元宝专家模式",
+      "batch": "Mac 候选试跑 · 回传后本机评分",
+      "displayed_run_id": "产品原生 run_id 未记录",
+      "state": "未尝试",
+      "classification": "no_run_by_source",
+      "recovered_reference": null,
+      "source_links": [
+        {
+          "path": "runs/review/mac-pending-batch-log-20261211/run-log.csv",
+          "exists": true,
+          "bytes": 26317,
+          "sha256": "8ed987c3d8f7609326640fada68f666db74afdde5e4cf2f0bb9894c98a95a27a"
+        },
+        {
+          "path": "runs/review/mac-pending-batch-log-20261211/POST-RUN-REVIEW-20261211.md",
+          "exists": true,
+          "bytes": 6500,
+          "sha256": "5ba4df8cdc3ee134a7a1c19a30a3370fea5e9f15ad908ee0e7762f13a811543f"
+        }
+      ],
+      "assessment": "Mac candidate log says Yuanbao was not attempted; no run metadata should be created.",
+      "canonical_run_json": null
+    },
+    {
+      "item_number": 22,
+      "snapshot_record_index": 212,
+      "dataset": "TheAgentCompany",
+      "task_id": "ds-stock-analysis-slides",
+      "product": "WorkBuddy",
+      "batch": "Mac 候选试跑 · 回传后本机评分",
+      "displayed_run_id": "产品原生 run_id 未记录",
+      "state": "已中止 · 产物排除",
+      "classification": "stopped_no_id",
+      "recovered_reference": null,
+      "source_links": [
+        {
+          "path": "runs/review/mac-pending-batch-log-20261211/run-log.csv",
+          "exists": true,
+          "bytes": 26317,
+          "sha256": "8ed987c3d8f7609326640fada68f666db74afdde5e4cf2f0bb9894c98a95a27a"
+        },
+        {
+          "path": "runs/review/mac-pending-batch-log-20261211/POST-RUN-REVIEW-20261211.md",
+          "exists": true,
+          "bytes": 6500,
+          "sha256": "5ba4df8cdc3ee134a7a1c19a30a3370fea5e9f15ad908ee0e7762f13a811543f"
+        }
+      ],
+      "assessment": "Mac CSV confirms cancellation and excluded artifact; UI title only, no stable ID.",
+      "canonical_run_json": null
+    },
+    {
+      "item_number": 23,
+      "snapshot_record_index": 213,
+      "dataset": "TheAgentCompany",
+      "task_id": "ds-stock-analysis-slides",
+      "product": "豆包工作",
+      "batch": "Mac 候选试跑 · 回传后本机评分",
+      "displayed_run_id": "产品原生 run_id 未记录",
+      "state": "候选结果 · 本地人工复核 · 非官方分",
+      "classification": "session_id_recovered",
+      "recovered_reference": "38459671427291650",
+      "source_links": [
+        {
+          "path": "runs/review/mac-pending-batch-log-20261211/run-log.csv",
+          "exists": true,
+          "bytes": 26317,
+          "sha256": "8ed987c3d8f7609326640fada68f666db74afdde5e4cf2f0bb9894c98a95a27a"
+        },
+        {
+          "path": "runs/review/mac-pending-batch-log-20261211/recovered/outputs/DoubaoWork/TheAgentCompany/stock-analysis/stock_cleaned.csv",
+          "exists": true,
+          "bytes": 273183,
+          "sha256": "3509917acdcef49dbeac1e14169b8566df0b8353a68c654a7a140d8b515b8d0c"
+        },
+        {
+          "path": "runs/review/mac-pending-batch-log-20261211/recovered/outputs/DoubaoWork/TheAgentCompany/stock-analysis/stock_analysis.pptx",
+          "exists": true,
+          "bytes": 442659,
+          "sha256": "4770921f45838038deb9b474aefd5a391ced4599e2cbd0a127e926bc69a716e8"
+        },
+        {
+          "path": "runs/review/mac-pending-batch-log-20261211/recovered/outputs/DoubaoWork/TheAgentCompany/stock-analysis/stock_analysis_script.md",
+          "exists": true,
+          "bytes": 6166,
+          "sha256": "0c1715527c73fdaa3ce0de21678613369686598cfd9f3f5237843b9915b78e5d"
+        },
+        {
+          "path": "runs/review/mac-pending-batch-log-20261211/scores/local-stock-analysis-20261211/doubao-local-0.1-structure.json",
+          "exists": true,
+          "bytes": 2325,
+          "sha256": "d853df450233bb132d5bf52531e12b2884d02528a4c149378d23f581302e4a9f"
+        },
+        {
+          "path": "runs/review/mac-pending-batch-log-20261211/manual-review/stock-analysis/doubao-manual-review-20261211.md",
+          "exists": true,
+          "bytes": 6252,
+          "sha256": "a53e803d08b57c7f20374a29f4b290b3750c41515c8c0d1913eb6015a81964fd"
+        },
+        {
+          "path": "runs/review/mac-pending-batch-log-20261211/manual-review/stock-analysis/doubao-manual-review-20261211.json",
+          "exists": true,
+          "bytes": 3675,
+          "sha256": "b212a8ee174b41c2ad0f8418cc9e87a56878b4c9489fa3f86daf59f235cceda4"
+        },
+        {
+          "path": "runs/review/stock-analysis-scorer-v02-20261212/README.md",
+          "exists": true,
+          "bytes": 8628,
+          "sha256": "4b34ae593e88cba327f1b0eecc4f737e2b60b1cb782c5586072616c81cc8ea18"
+        },
+        {
+          "path": "runs/review/stock-analysis-scorer-v02-20261212/doubao-manual-review-20261212.json",
+          "exists": true,
+          "bytes": 4352,
+          "sha256": "c5f8decbd8748fffa1a949746ed52080fa7aa667bd0cc168a4cde67a346e0d57"
+        },
+        {
+          "path": "runs/review/mac-pending-batch-log-20261211/POST-RUN-REVIEW-20261211.md",
+          "exists": true,
+          "bytes": 6500,
+          "sha256": "5ba4df8cdc3ee134a7a1c19a30a3370fea5e9f15ad908ee0e7762f13a811543f"
+        }
+      ],
+      "assessment": "Mac CSV exposes same Doubao session ID/artifact hashes as row 16; retain one attempt and link duplicate projection, not count twice.",
+      "canonical_run_json": null
+    },
+    {
+      "item_number": 24,
+      "snapshot_record_index": 214,
+      "dataset": "TheAgentCompany",
+      "task_id": "ds-stock-analysis-slides",
+      "product": "元宝专家模式",
+      "batch": "Mac 候选试跑 · 回传后本机评分",
+      "displayed_run_id": "产品原生 run_id 未记录",
+      "state": "未尝试",
+      "classification": "no_run_by_source",
+      "recovered_reference": null,
+      "source_links": [
+        {
+          "path": "runs/review/mac-pending-batch-log-20261211/run-log.csv",
+          "exists": true,
+          "bytes": 26317,
+          "sha256": "8ed987c3d8f7609326640fada68f666db74afdde5e4cf2f0bb9894c98a95a27a"
+        },
+        {
+          "path": "runs/review/mac-pending-batch-log-20261211/POST-RUN-REVIEW-20261211.md",
+          "exists": true,
+          "bytes": 6500,
+          "sha256": "5ba4df8cdc3ee134a7a1c19a30a3370fea5e9f15ad908ee0e7762f13a811543f"
+        }
+      ],
+      "assessment": "Mac candidate log says Yuanbao was not attempted; separate from 12/12 follow-up session row 18.",
+      "canonical_run_json": null
+    }
+  ]
+}

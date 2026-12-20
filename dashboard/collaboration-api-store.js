@@ -27,6 +27,7 @@
     let stopped = false;
     const storage = { getItem: () => JSON.stringify(snapshot) };
     const local = Local.createCollaborationStore({ storage, locks: { request: (_name, _options, callback) => callback() } });
+    const exportSnapshot = () => ({ ...snapshot, tasks: snapshot.tasks.map(({ threadQueue, ...task }) => task) });
     async function command(name, args, expectedRevision = snapshot.revision) {
       const result = await request('/api/command', { command: name, args, expectedRevision });
       snapshot = result.snapshot;
@@ -58,7 +59,18 @@
         cancelTask: (id, reason, _who, revision) => command('cancelTask', { taskId: id, reason }, revision),
         listEvents: id => snapshot.events.filter(event => !id || event.taskId === id).map(event => JSON.parse(JSON.stringify(event))),
         async buildHandoffPrompt(id) { const result = await command('buildHandoffPrompt', { taskId: id }); return result.result; },
-        exportJSON: () => JSON.stringify(snapshot, null, 2),
+        async prepareManualHandoff(taskId, threadId, workerLabel) {
+          const result = await request('/api/manual/handoff', { taskId, threadId, workerLabel, confirmation: 'CONFIRM_MANUAL_HANDOFF', observedState: 'idle', observedAt: new Date().toISOString() });
+          snapshot = result.snapshot;
+          return { snapshot, result: result.result };
+        },
+        async submitManualResult(taskId, workerLabel, replyText) {
+          const result = await request('/api/manual/result', { taskId, workerLabel, replyText, confirmation: 'CONFIRM_MANUAL_REPLY' });
+          snapshot = result.snapshot;
+          return { snapshot, result: result.result };
+        },
+        readManualStatus: async () => request('/api/manual/status?includePreview=1'),
+        exportJSON: () => JSON.stringify(exportSnapshot(), null, 2),
         previewImport: raw => local.previewImport(raw),
         importJSON: (raw, _who, revision) => command('importJSON', { raw }, revision),
         async watch(onChange, intervalMs = 2500) {

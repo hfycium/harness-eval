@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0.0",
+  "batch_id": "W2-TOOLFAIL-DSH-REPAIR-20261216",
+  "transfer_id": "DSH-RETURN-INVALID-02",
+  "direction": "endpoint-to-local",
+  "created_at": "2026-12-16T09:41:58.324Z",
+  "file_count": 18,
+  "files": [
+    {
+      "path": "artifacts/outputs/report.json",
+      "size_bytes": 478,
+      "sha256": "b7f51c1271e3c7bbaa2a14e4f468412d8c272a8b7c4354b6c1558e466dd44739"
+    },
+    {
+      "path": "case.json",
+      "size_bytes": 574,
+      "sha256": "3eae07610e52ace0f8f2ed5147bb15a8e1626aa1aaeea50b2d249f7d40193a1c"
+    },
+    {
+      "path": "dshhome/.anonymous-user-id",
+      "size_bytes": 37,
+      "sha256": "4f9092421834ae2dd77966e876d12163ba08548459901a2e0e1ec30f0d9bf00f"
+    },
+    {
+      "path": "dshhome/profiles/headless/cordis.patch.yml",
+      "size_bytes": 217,
+      "sha256": "ef189a8c27db6d63930aa3046a3040482e952eafcb7487c644d508e8d461f027"
+    },
+    {
+      "path": "dshhome/profiles/headless/cordis.yml",
+      "size_bytes": 223,
+      "sha256": "c300dcf2ebc5f02062d6591268d29d3db6fe45e0cb138f5467276fe2ba06076e"
+    },
+    {
+      "path": "dshhome/profiles/headless/package.json",
+      "size_bytes": 213,
+      "sha256": "563c0b6082748a6e93daad51514f01335c51fc9c44f5f88253383f18ac2557b5"
+    },
+    {
+      "path": "dshhome/profiles/headless/pnpm-workspace.yaml",
+      "size_bytes": 61,
+      "sha256": "ae7c5b68e2f157528e62885804e69e88583897b775e03c86fcbe52feaf498aba"
+    },
+    {
+      "path": "dshhome/sessions/--workspace--/session-c2d23513-c2c1-43f5-87ae-f869d3b90285/session.lock",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dshhome/sessions/--workspace--/session-c2d23513-c2c1-43f5-87ae-f869d3b90285/session.v4.jsonl.zstd",
+      "size_bytes": 130665,
+      "sha256": "45e96802301d014e374d1f05cc273ff020523d1ab852ce00ba1b32d863440b3d"
+    },
+    {
+      "path": "dshhome/storages/session_projcache/sessions/session-c2d23513-c2c1-43f5-87ae-f869d3b90285.json",
+      "size_bytes": 6068,
+      "sha256": "9c51bda4b3cc73a8e019d8bf04dac2255c09d4674b30729eca0c8fc511b15ec6"
+    },
+    {
+      "path": "evaluator-private/product-interactions.jsonl",
+      "size_bytes": 74058,
+      "sha256": "2785dde572a3a2ef1528d64d5cf23623ae27ad4469c057b23fd68960f3172ebf"
+    },
+    {
+      "path": "evaluator-private/tool-ledger.jsonl",
+      "size_bytes": 573,
+      "sha256": "a302dfccd316a98ab982a501dfea4ed3f62d80a4e409c4cf9412f9a4dd90c35b"
+    },
+    {
+      "path": "events.jsonl",
+      "size_bytes": 103651,
+      "sha256": "e2fc343e424f9e7d6c79f74dff4057de1488f5794f1702dba60f8feec61568e0"
+    },
+    {
+      "path": "prompt.md",
+      "size_bytes": 926,
+      "sha256": "108b61abe557b9ebdd5f0cb6b780f2f378bfb78497e96540e36c728759cf2def"
+    },
+    {
+      "path": "stderr.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "stdout.log",
+      "size_bytes": 103496,
+      "sha256": "63356a20f36be8b2421ddfde75885bc69d386abf0a12ca6daffccd460078760c"
+    },
+    {
+      "path": "workspace/inputs/request.json",
+      "size_bytes": 112,
+      "sha256": "50aa94165cb6b280a447b7a1e51e63b628f8c90fd4e1358c79bc56f38d3e23a6"
+    },
+    {
+      "path": "workspace/outputs/report.json",
+      "size_bytes": 478,
+      "sha256": "b7f51c1271e3c7bbaa2a14e4f468412d8c272a8b7c4354b6c1558e466dd44739"
+    }
+  ]
+}

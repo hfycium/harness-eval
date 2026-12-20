@@ -1,0 +1,9 @@
+{
+  "provider": "chatanywhere",
+  "model": "deepseek-v4.1-flash-1017",
+  "reasoning_effort": "high",
+  "wire_api": "responses",
+  "upstream": "https://api.chatanywhere.tech/v1",
+  "evidence_level": "L1 client request configuration",
+  "server_model_identity": "unknown"
+}

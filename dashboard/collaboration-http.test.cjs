@@ -26,8 +26,8 @@ test('协作任务页面及独立资源可经本地 HTTP 加载，且不依赖�
     if (asset === 'collaboration.html') {
       assert.match(body, /collaboration\.css/);
       assert.match(body, /collaboration-store\.js/);
-      assert.match(body, /collaboration-api-store\.js\?v=collab-shared-20261213-2/);
-      assert.match(body, /collaboration\.js\?v=collab-shared-20261213-2/);
+      assert.match(body, /collaboration-api-store\.js\?v=[\w.-]+/);
+      assert.match(body, /collaboration\.js\?v=[\w.-]+/);
       assert.match(body, /collaboration\.js/);
       assert.match(body, /thread-binding-dialog/);
       assert.match(body, /此页面不枚举对话，也不读取对话历史/);

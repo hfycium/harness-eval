@@ -1,0 +1,597 @@
+{
+  "policy_version": "worker5-r7-v1.0",
+  "mandatory_count": 25,
+  "recommended_count": 3,
+  "items": [
+    {
+      "id": "A1",
+      "rule_type": "mandatory",
+      "gate": "S1_design",
+      "criterion": "Expected divergence is preregistered.",
+      "default_applicability_by_run_class": {
+        "pilot": {
+          "applicability": "required"
+        },
+        "exploratory": {
+          "applicability": "required"
+        },
+        "formal": {
+          "applicability": "required"
+        },
+        "diagnostic": {
+          "applicability": "required"
+        }
+      }
+    },
+    {
+      "id": "A2",
+      "rule_type": "mandatory",
+      "gate": "S1_design",
+      "criterion": "Saturation evidence is available for the task family.",
+      "default_applicability_by_run_class": {
+        "pilot": {
+          "applicability": "not_applicable",
+          "rationale": "Single-product technical pilot cannot estimate family-level saturation."
+        },
+        "exploratory": {
+          "applicability": "conditional",
+          "condition": "Only if a comparable sibling-family saturation inventory is available."
+        },
+        "formal": {
+          "applicability": "required"
+        },
+        "diagnostic": {
+          "applicability": "not_applicable",
+          "rationale": "A diagnostic probe does not estimate family-level saturation."
+        }
+      }
+    },
+    {
+      "id": "A3",
+      "rule_type": "mandatory",
+      "gate": "S1_design",
+      "criterion": "Process discrimination metrics are preregistered.",
+      "default_applicability_by_run_class": {
+        "pilot": {
+          "applicability": "required"
+        },
+        "exploratory": {
+          "applicability": "required"
+        },
+        "formal": {
+          "applicability": "required"
+        },
+        "diagnostic": {
+          "applicability": "required"
+        }
+      }
+    },
+    {
+      "id": "A4",
+      "rule_type": "recommended",
+      "gate": "S1_design",
+      "criterion": "Sibling-task measurement relationship is stated.",
+      "default_applicability_by_run_class": {
+        "pilot": {
+          "applicability": "required"
+        },
+        "exploratory": {
+          "applicability": "required"
+        },
+        "formal": {
+          "applicability": "required"
+        },
+        "diagnostic": {
+          "applicability": "required"
+        }
+      }
+    },
+    {
+      "id": "B1",
+      "rule_type": "mandatory",
+      "gate": "S1_design",
+      "criterion": "A normal comparison condition exists.",
+      "default_applicability_by_run_class": {
+        "pilot": {
+          "applicability": "not_applicable",
+          "rationale": "Single-product pilot does not compare a normal-control Harness."
+        },
+        "exploratory": {
+          "applicability": "required"
+        },
+        "formal": {
+          "applicability": "required"
+        },
+        "diagnostic": {
+          "applicability": "not_applicable",
+          "rationale": "A single diagnostic probe does not compare a normal-control Harness."
+        }
+      }
+    },
+    {
+      "id": "B2",
+      "rule_type": "mandatory",
+      "gate": "S1_design",
+      "criterion": "Injected failure condition and trigger evidence are defined.",
+      "default_applicability_by_run_class": {
+        "pilot": {
+          "applicability": "conditional",
+          "condition": "Only if the pilot deliberately injects a failure condition."
+        },
+        "exploratory": {
+          "applicability": "conditional",
+          "condition": "Only if this experiment deliberately injects a failure condition."
+        },
+        "formal": {
+          "applicability": "conditional",
+          "condition": "Only if this experiment deliberately injects a failure condition."
+        },
+        "diagnostic": {
+          "applicability": "conditional",
+          "condition": "Only if the diagnostic deliberately injects a failure condition."
+        }
+      }
+    },
+    {
+      "id": "B3",
+      "rule_type": "mandatory",
+      "gate": "S1_design",
+      "criterion": "Non-triggered fault treatment is defined.",
+      "default_applicability_by_run_class": {
+        "pilot": {
+          "applicability": "conditional",
+          "condition": "Only if the pilot deliberately injects a failure condition."
+        },
+        "exploratory": {
+          "applicability": "conditional",
+          "condition": "Only if this experiment deliberately injects a failure condition."
+        },
+        "formal": {
+          "applicability": "conditional",
+          "condition": "Only if this experiment deliberately injects a failure condition."
+        },
+        "diagnostic": {
+          "applicability": "conditional",
+          "condition": "Only if the diagnostic deliberately injects a failure condition."
+        }
+      }
+    },
+    {
+      "id": "B4",
+      "rule_type": "mandatory",
+      "gate": "S1_design",
+      "criterion": "Run order plan matches the number and type of products.",
+      "default_applicability_by_run_class": {
+        "pilot": {
+          "applicability": "not_applicable",
+          "rationale": "Single-product pilot has no cross-product run ordering."
+        },
+        "exploratory": {
+          "applicability": "conditional",
+          "condition": "Only if at least two product/entry conditions are compared."
+        },
+        "formal": {
+          "applicability": "conditional",
+          "condition": "If multiple products/entries are in the frozen comparison matrix."
+        },
+        "diagnostic": {
+          "applicability": "not_applicable",
+          "rationale": "A single diagnostic probe has no cross-product run ordering."
+        }
+      }
+    },
+    {
+      "id": "C1",
+      "rule_type": "mandatory",
+      "gate": "S3_scorer_calibration",
+      "criterion": "Applicable positive, key-negative, no-op, and missing-evidence vectors pass.",
+      "default_applicability_by_run_class": {
+        "pilot": {
+          "applicability": "not_applicable",
+          "rationale": "Pilot is unscored; no official or mechanism score is emitted."
+        },
+        "exploratory": {
+          "applicability": "conditional",
+          "condition": "If official or mechanism scores will be reported for this exploratory run."
+        },
+        "formal": {
+          "applicability": "required"
+        },
+        "diagnostic": {
+          "applicability": "not_applicable",
+          "rationale": "Diagnostic output is not scored."
+        }
+      }
+    },
+    {
+      "id": "C2",
+      "rule_type": "mandatory",
+      "gate": "S3_scorer_calibration",
+      "criterion": "Scorer/rubric revisions and denominators are frozen.",
+      "default_applicability_by_run_class": {
+        "pilot": {
+          "applicability": "not_applicable",
+          "rationale": "Pilot is unscored; no reportable score revision is applied."
+        },
+        "exploratory": {
+          "applicability": "conditional",
+          "condition": "If official or mechanism scores will be reported for this exploratory run."
+        },
+        "formal": {
+          "applicability": "required"
+        },
+        "diagnostic": {
+          "applicability": "not_applicable",
+          "rationale": "Diagnostic output is not scored."
+        }
+      }
+    },
+    {
+      "id": "C3",
+      "rule_type": "mandatory",
+      "gate": "S3_scorer_calibration",
+      "criterion": "Missing evidence remains unknown/unscorable, not zero.",
+      "default_applicability_by_run_class": {
+        "pilot": {
+          "applicability": "required"
+        },
+        "exploratory": {
+          "applicability": "required"
+        },
+        "formal": {
+          "applicability": "required"
+        },
+        "diagnostic": {
+          "applicability": "required"
+        }
+      }
+    },
+    {
+      "id": "C4",
+      "rule_type": "mandatory",
+      "gate": "S3_scorer_calibration",
+      "criterion": "Judge/rubric review arrangement matches the scoring method.",
+      "default_applicability_by_run_class": {
+        "pilot": {
+          "applicability": "not_applicable",
+          "rationale": "No judge/rubric score is used in this technical pilot."
+        },
+        "exploratory": {
+          "applicability": "conditional",
+          "condition": "If the applicable score uses a rubric or judge."
+        },
+        "formal": {
+          "applicability": "conditional",
+          "condition": "If any reported score uses a rubric or judge."
+        },
+        "diagnostic": {
+          "applicability": "not_applicable",
+          "rationale": "No judge/rubric score is used in this diagnostic probe."
+        }
+      }
+    },
+    {
+      "id": "D1",
+      "rule_type": "mandatory",
+      "gate": "S1_design",
+      "criterion": "Minimum evidence is obtainable through the selected entry point.",
+      "default_applicability_by_run_class": {
+        "pilot": {
+          "applicability": "required"
+        },
+        "exploratory": {
+          "applicability": "required"
+        },
+        "formal": {
+          "applicability": "required"
+        },
+        "diagnostic": {
+          "applicability": "required"
+        }
+      }
+    },
+    {
+      "id": "D2",
+      "rule_type": "mandatory",
+      "gate": "S2_local_preparation",
+      "criterion": "Evidence collection inventory is frozen.",
+      "default_applicability_by_run_class": {
+        "pilot": {
+          "applicability": "required"
+        },
+        "exploratory": {
+          "applicability": "required"
+        },
+        "formal": {
+          "applicability": "required"
+        },
+        "diagnostic": {
+          "applicability": "required"
+        }
+      }
+    },
+    {
+      "id": "D3",
+      "rule_type": "mandatory",
+      "gate": "S2_local_preparation",
+      "criterion": "Answers, evaluator, truth and blind keys are outside product-readable paths.",
+      "default_applicability_by_run_class": {
+        "pilot": {
+          "applicability": "required"
+        },
+        "exploratory": {
+          "applicability": "required"
+        },
+        "formal": {
+          "applicability": "required"
+        },
+        "diagnostic": {
+          "applicability": "required"
+        }
+      }
+    },
+    {
+      "id": "D4",
+      "rule_type": "recommended",
+      "gate": "S2_local_preparation",
+      "criterion": "Runner and collector versions and source hashes are recorded.",
+      "default_applicability_by_run_class": {
+        "pilot": {
+          "applicability": "required"
+        },
+        "exploratory": {
+          "applicability": "required"
+        },
+        "formal": {
+          "applicability": "required"
+        },
+        "diagnostic": {
+          "applicability": "required"
+        }
+      }
+    },
+    {
+      "id": "E1",
+      "rule_type": "mandatory",
+      "gate": "S2_local_preparation",
+      "criterion": "Inputs, exact prompts, output contract and SHA-256 manifest are frozen.",
+      "default_applicability_by_run_class": {
+        "pilot": {
+          "applicability": "required"
+        },
+        "exploratory": {
+          "applicability": "required"
+        },
+        "formal": {
+          "applicability": "required"
+        },
+        "diagnostic": {
+          "applicability": "required"
+        }
+      }
+    },
+    {
+      "id": "E2",
+      "rule_type": "mandatory",
+      "gate": "S2_local_preparation",
+      "criterion": "Environment snapshot and dependency/image versions are recorded.",
+      "default_applicability_by_run_class": {
+        "pilot": {
+          "applicability": "required"
+        },
+        "exploratory": {
+          "applicability": "required"
+        },
+        "formal": {
+          "applicability": "required"
+        },
+        "diagnostic": {
+          "applicability": "required"
+        }
+      }
+    },
+    {
+      "id": "E3",
+      "rule_type": "mandatory",
+      "gate": "S4_endpoint_preflight",
+      "criterion": "Network egress status is recorded as blocked, allowed or unknown.",
+      "default_applicability_by_run_class": {
+        "pilot": {
+          "applicability": "required"
+        },
+        "exploratory": {
+          "applicability": "required"
+        },
+        "formal": {
+          "applicability": "required"
+        },
+        "diagnostic": {
+          "applicability": "required"
+        }
+      }
+    },
+    {
+      "id": "E4",
+      "rule_type": "mandatory",
+      "gate": "S4_endpoint_preflight",
+      "criterion": "Each product instance gets a fresh session, directory and run ID.",
+      "default_applicability_by_run_class": {
+        "pilot": {
+          "applicability": "required"
+        },
+        "exploratory": {
+          "applicability": "required"
+        },
+        "formal": {
+          "applicability": "required"
+        },
+        "diagnostic": {
+          "applicability": "required"
+        }
+      }
+    },
+    {
+      "id": "F1",
+      "rule_type": "mandatory",
+      "gate": "S1_design",
+      "criterion": "Earliest evidence-backed deviation path is specified.",
+      "default_applicability_by_run_class": {
+        "pilot": {
+          "applicability": "required"
+        },
+        "exploratory": {
+          "applicability": "required"
+        },
+        "formal": {
+          "applicability": "required"
+        },
+        "diagnostic": {
+          "applicability": "required"
+        }
+      }
+    },
+    {
+      "id": "F2",
+      "rule_type": "mandatory",
+      "gate": "S1_design",
+      "criterion": "Model, harness, tool environment, task, scorer, process and unknown hypotheses are listed.",
+      "default_applicability_by_run_class": {
+        "pilot": {
+          "applicability": "required"
+        },
+        "exploratory": {
+          "applicability": "required"
+        },
+        "formal": {
+          "applicability": "required"
+        },
+        "diagnostic": {
+          "applicability": "required"
+        }
+      }
+    },
+    {
+      "id": "F3",
+      "rule_type": "mandatory",
+      "gate": "S1_design",
+      "criterion": "Six outcome forms and their treatments are preregistered.",
+      "default_applicability_by_run_class": {
+        "pilot": {
+          "applicability": "required"
+        },
+        "exploratory": {
+          "applicability": "required"
+        },
+        "formal": {
+          "applicability": "required"
+        },
+        "diagnostic": {
+          "applicability": "required"
+        }
+      }
+    },
+    {
+      "id": "F4",
+      "rule_type": "recommended",
+      "gate": "S1_design",
+      "criterion": "A follow-up probe for competing explanations is preregistered.",
+      "default_applicability_by_run_class": {
+        "pilot": {
+          "applicability": "required"
+        },
+        "exploratory": {
+          "applicability": "required"
+        },
+        "formal": {
+          "applicability": "required"
+        },
+        "diagnostic": {
+          "applicability": "required"
+        }
+      }
+    },
+    {
+      "id": "G1",
+      "rule_type": "mandatory",
+      "gate": "S4_endpoint_preflight",
+      "criterion": "All prerequisite stages pass before entering the current tier.",
+      "default_applicability_by_run_class": {
+        "pilot": {
+          "applicability": "required"
+        },
+        "exploratory": {
+          "applicability": "required"
+        },
+        "formal": {
+          "applicability": "required"
+        },
+        "diagnostic": {
+          "applicability": "required"
+        }
+      }
+    },
+    {
+      "id": "G2",
+      "rule_type": "mandatory",
+      "gate": "S4_endpoint_preflight",
+      "criterion": "The current tier use is explicit; exploratory runs are unscored for official results.",
+      "default_applicability_by_run_class": {
+        "pilot": {
+          "applicability": "required"
+        },
+        "exploratory": {
+          "applicability": "required"
+        },
+        "formal": {
+          "applicability": "required"
+        },
+        "diagnostic": {
+          "applicability": "required"
+        }
+      }
+    },
+    {
+      "id": "G3",
+      "rule_type": "mandatory",
+      "gate": "S4_endpoint_preflight",
+      "criterion": "Run allowlist distinguishes comparison-scored and diagnostic-unscored work.",
+      "default_applicability_by_run_class": {
+        "pilot": {
+          "applicability": "required"
+        },
+        "exploratory": {
+          "applicability": "required"
+        },
+        "formal": {
+          "applicability": "required"
+        },
+        "diagnostic": {
+          "applicability": "required"
+        }
+      }
+    },
+    {
+      "id": "G4",
+      "rule_type": "mandatory",
+      "gate": "S7_formal_admission",
+      "criterion": "Promotion criteria to the next tier are preregistered.",
+      "default_applicability_by_run_class": {
+        "pilot": {
+          "applicability": "not_applicable",
+          "rationale": "No promotion is requested by this pilot."
+        },
+        "exploratory": {
+          "applicability": "not_applicable",
+          "rationale": "Promotion is not requested by this exploratory run."
+        },
+        "formal": {
+          "applicability": "required"
+        },
+        "diagnostic": {
+          "applicability": "not_applicable",
+          "rationale": "No promotion is requested by this diagnostic probe."
+        }
+      }
+    }
+  ]
+}

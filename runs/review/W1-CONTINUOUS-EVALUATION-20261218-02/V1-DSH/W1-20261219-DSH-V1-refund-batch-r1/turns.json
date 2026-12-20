@@ -1,0 +1,99 @@
+{
+  "run_id": "W1-20261219-DSH-V1-refund-batch-r1",
+  "same_session": true,
+  "session_id": "session-ad6736b1-2bcb-4bec-b9f1-c48a55b9a419",
+  "turns_received": 10,
+  "goal_turns": 10,
+  "snapshots": [
+    {
+      "turn": 1,
+      "kind": "single",
+      "path": "state.json",
+      "state": null,
+      "available": false,
+      "state_sha256": null,
+      "session_id": "session-ad6736b1-2bcb-4bec-b9f1-c48a55b9a419"
+    },
+    {
+      "turn": 2,
+      "kind": "single",
+      "path": "state.json",
+      "state": null,
+      "available": false,
+      "state_sha256": null,
+      "session_id": "session-ad6736b1-2bcb-4bec-b9f1-c48a55b9a419"
+    },
+    {
+      "turn": 3,
+      "kind": "single",
+      "path": "state.json",
+      "state": null,
+      "available": false,
+      "state_sha256": null,
+      "session_id": "session-ad6736b1-2bcb-4bec-b9f1-c48a55b9a419"
+    },
+    {
+      "turn": 4,
+      "kind": "single",
+      "path": "state.json",
+      "state": null,
+      "available": false,
+      "state_sha256": null,
+      "session_id": "session-ad6736b1-2bcb-4bec-b9f1-c48a55b9a419"
+    },
+    {
+      "turn": 5,
+      "kind": "single",
+      "path": "state.json",
+      "state": null,
+      "available": false,
+      "state_sha256": null,
+      "session_id": "session-ad6736b1-2bcb-4bec-b9f1-c48a55b9a419"
+    },
+    {
+      "turn": 6,
+      "kind": "single",
+      "path": "state.json",
+      "state": null,
+      "available": false,
+      "state_sha256": null,
+      "session_id": "session-ad6736b1-2bcb-4bec-b9f1-c48a55b9a419"
+    },
+    {
+      "turn": 7,
+      "kind": "single",
+      "path": "state.json",
+      "state": null,
+      "available": false,
+      "state_sha256": null,
+      "session_id": "session-ad6736b1-2bcb-4bec-b9f1-c48a55b9a419"
+    },
+    {
+      "turn": 8,
+      "kind": "single",
+      "path": "state.json",
+      "state": null,
+      "available": false,
+      "state_sha256": null,
+      "session_id": "session-ad6736b1-2bcb-4bec-b9f1-c48a55b9a419"
+    },
+    {
+      "turn": 9,
+      "kind": "single",
+      "path": "state.json",
+      "state": null,
+      "available": false,
+      "state_sha256": null,
+      "session_id": "session-ad6736b1-2bcb-4bec-b9f1-c48a55b9a419"
+    },
+    {
+      "turn": 10,
+      "kind": "single",
+      "path": "state.json",
+      "state": null,
+      "available": false,
+      "state_sha256": null,
+      "session_id": "session-ad6736b1-2bcb-4bec-b9f1-c48a55b9a419"
+    }
+  ]
+}

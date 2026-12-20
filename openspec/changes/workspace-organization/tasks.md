@@ -19,3 +19,9 @@
 - [x] 评估 Wiki 或网页展示：当前沿用 Markdown 单一内容源；等档案更完整且需要筛选时再单独设计。依据见 docs/2026-12-07-仓库目录与路径依赖盘点.md。
 - [x] 增加周报规则与题目到逐例证据链的验收场景；核对根规则、报告目录规则及 493-18 总表的本地链接。
 - [x] 对 493-18 五款 15 例核对运行编号、评分、产物可读性与哈希及过程文件存在；范围与过程完整性限制见 runs/review/2026-12-07-493-18证据链核对.md。
+
+## 2026-12-15 execution baseline
+- [x] Add machine-readable execution environment baseline schema and record, fingerprinting the E7 Codex version override and shared DSH version without embedding credentials.
+- [x] Recover the exact historical DSH launcher/credential-loader from the verified workstation source path; deploy a corrected copy to a new version directory via manifest-verified transfer; preserve the old checkout and source.
+- [x] Run remote Node syntax check, DSH tri-state non-model tests, transfer-manifest verification, and network-disabled DSH version probe; do not start a model or product task.
+- [x] Synchronize D10-D12 review gates in the SOP, Skills, work-item checker and attribution review spec; the official-human exception is explicit and credential-safe.

@@ -1,0 +1,390 @@
+{
+  "updated_at": "2026-12-18",
+  "owner": "Worker1",
+  "items": [
+    {
+      "task_id": "W1-20261215-01",
+      "处理对象": "58296 scorer v0.4 独立复核",
+      "当前状态": "pending_independent_review",
+      "已完成动作": "v0.4 修复、校准、证据已提交",
+      "剩余动作": "等待未接触评分器/校准合同/作者 verdict 的独立评审者；不重复校准",
+      "阻塞原因": "需要独立评审者",
+      "验收标准": "27校准+4产物盲审提交并与作者比对；主对话裁决冻结",
+      "证据路径": [
+        "runs/review/2026-12-14-worker2-anomaly-review/independent-review-kit/review-handoff-v04.md",
+        "runs/review/2026-12-14-worker2-anomaly-review/independent-review-kit/review-results-v04-final/candidate-manifest.json",
+        "runs/review/work-items/58296-independent-reviewer-prompt-20261215.md"
+      ],
+      "下一步负责人": "独立评审者/主对话"
+    },
+    {
+      "task_id": "W1-20261215-02",
+      "处理对象": "TheAgentCompany DSH 三任务批次汇总矛盾",
+      "当前状态": "completed_pending_acceptance",
+      "已完成动作": "Reconciled all three DSH candidate runs, sessions, scores and artifacts; the original ?no candidate submissions? source text is not present in current files. Official score remains null; task API status remains unknown.",
+      "剩余动作": "Main conversation acceptance; keep the old-source provenance gap explicit.",
+      "阻塞原因": "No source copy of the old summary sentence.",
+      "验收标准": "Three run/session/artifact/score associations and hashes documented; no scores changed.",
+      "证据路径": [
+        "runs/review/2026-12-14-dsh-crossharness-summary-reconciliation/README.md"
+      ],
+      "下一步负责人": "Main conversation"
+    },
+    {
+      "task_id": "W1-20261215-03",
+      "处理对象": "TheAgentCompany 24 条缺可解析 run.json",
+      "当前状态": "completed_pending_acceptance",
+      "已完成动作": "Reconciled exact 24 rows: 3 existing run.json linked, 11 trusted session/local-run IDs, 5 explicitly unarchived, 3 not-run, 2 stopped. No raw run.json fabricated.",
+      "剩余动作": "Main conversation acceptance; five completed/scored rows still need Mac original source if stable IDs are required.",
+      "阻塞原因": "Five product/session IDs absent from current source; three runs never started; two stopped.",
+      "验收标准": "All 24 rows have source links, hashes, recovery or gap classification; raw artifacts/history unchanged.",
+      "证据路径": [
+        "runs/review/work-items/tac-24-run-metadata-reconciliation-20261215.md",
+        "runs/review/work-items/tac-24-run-metadata-reconciliation-20261215.json",
+        "runs/review/2026-12-14-primary-takeover/records-rows-full.json"
+      ],
+      "下一步负责人": "Main conversation; Mac operator for the five missing IDs"
+    },
+    {
+      "task_id": "W1-20261215-04",
+      "处理对象": "元宝 Excel 修复副本结构化证据",
+      "当前状态": "evidence_complete_pending_acceptance",
+      "已完成动作": "Verified original/copy/member hashes, XML parse outcome, repair script, scorer fingerprint and diagnostic score; original remains blocked and 3/4 copy result remains diagnostic only.",
+      "剩余动作": "Main conversation acceptance of structured diagnostic evidence; do not replace original blocked result.",
+      "阻塞原因": "Final presentation/record acceptance belongs to main conversation.",
+      "验收标准": "Structured provenance is reproducible; original file and historical score unchanged.",
+      "证据路径": [
+        "runs/review/theagentcompany-format-excel-manual-rerun-20261213/yuanbao-diagnostic-repair/repair-record.json",
+        "runs/review/theagentcompany-format-excel-manual-rerun-20261213/yuanbao-diagnostic-repair/provenance.json"
+      ],
+      "下一步负责人": "Main conversation"
+    },
+    {
+      "task_id": "W1-20261215-05",
+      "处理对象": "股票分析元宝会话批次归属",
+      "当前状态": "read_only_attempt02_session_unlocated_pending_mac_source_export",
+      "已完成动作": "在恢复的 Mac Computer Use UI 中按请求仅尝试定位 Yuanbao 会话 0SmdzW07yR3；实际列表未见该 ID，仅显示不同会话路由；未打开其他历史项、未发送消息、未恢复会话、未下载产物。原始会话终态与产物状态仍 unknown。",
+      "剩余动作": "由 Mac 操作者提供可验证的原会话 UI/来源导出或修正后的唯一会话定位信息后，再进行只读状态观察；保持无消息、无恢复、无下载、无评分。",
+      "阻塞原因": "请求的会话 ID 未出现在当前 UI；现有历史摘要报告与原始界面记录之间的归属/终态冲突仍未解除。",
+      "验收标准": "仅在确认唯一 session ID 后记录时间、可见状态、最终回复存在性和可见文件名；不打开其他会话，不推断未观测行为。",
+      "证据路径": [
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/yuanbao-stock-readonly/observation.json",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/run-record.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/verification.txt",
+        "runs/review/mac-yuanbao-stock-analysis-followup-20261212.md"
+      ],
+      "下一步负责人": "Mac operator; main conversation"
+    },
+    {
+      "task_id": "W1-20261215-06",
+      "处理对象": "已运行未唯一关联run/artifact/score",
+      "当前状态": "no_actionable_orphan_confirmed",
+      "已完成动作": "Existing records audit and work-item reconciliation show no additional uniquely attributable run/artifact/score missing from records.",
+      "剩余动作": "No further action absent new evidence.",
+      "阻塞原因": "None currently.",
+      "验收标准": "No duplicate or guessed association; historical audit retained.",
+      "证据路径": [
+        "runs/review/records-todo-audit-20261214/audit-final.json",
+        "runs/review/2026-12-13-评测记录缺项与跨批冲突行动清单.md"
+      ],
+      "下一步负责人": "Closed unless new evidence arrives"
+    },
+    {
+      "task_id": "W1-20261215-07",
+      "处理对象": "有效回收产物未评分",
+      "当前状态": "no_eligible_unscored_artifact_confirmed",
+      "已完成动作": "Existing admission/recovery audits found no eligible, non-ambiguous, uniquely linked artifact awaiting an already calibrated frozen scorer.",
+      "剩余动作": "No further action absent new eligible artifact.",
+      "阻塞原因": "Remaining cases are excluded, ambiguous, blocked, pending admission or externally incomplete.",
+      "验收标准": "No score generated for excluded/ambiguous/blocked/incomplete cases.",
+      "证据路径": [
+        "runs/review/records-todo-audit-20261214/audit-final.json",
+        "runs/review/2026-12-13-评测记录缺项与跨批冲突行动清单.md"
+      ],
+      "下一步负责人": "Closed unless new evidence arrives"
+    },
+    {
+      "task_id": "W1-20261215-08",
+      "处理对象": "面板、work-items、待办差异",
+      "当前状态": "implemented_pending_acceptance",
+      "已完成动作": "Updated record rendering to prefer raw run.json, then typed trusted session/local-run IDs; explicit unknown, stopped and not-run states remain distinct. OpenSpec strict and Edge records smoke passed.",
+      "剩余动作": "Main conversation acceptance; todo SQLite projection can be checked after Worker4/user restarts port 8787.",
+      "阻塞原因": "Shared todo service 8787 unavailable; five TAC IDs require Mac exports.",
+      "验收标准": "Rendering follows source evidence; all links available; smoke test and OpenSpec strict passed.",
+      "证据路径": [
+        "dashboard/data.js",
+        "dashboard/records.js",
+        "dashboard/workflow-data.js",
+        "openspec/changes/records-todo-status-unification/specs/records-todo-view/spec.md",
+        "runs/review/work-items/tac-24-run-metadata-reconciliation-20261215.json",
+        "docs/2026-12-14-统一待办清单.md"
+      ],
+      "下一步负责人": "Main conversation; Worker4/user for 8787"
+    },
+    {
+      "task_id": "W1-20261215-09",
+      "处理对象": "其他准入历史积压/结构化队列",
+      "当前状态": "external_or_owner_action_queue",
+      "已完成动作": "Prepared read-only Mac package for damaged Markdown re-export and Yuanbao stock session observation; existing boundary preflight prompt was already sent and will not be resent.",
+      "剩余动作": "Mac operator returns required evidence; Worker4/user restarts 8787; main conversation makes final acceptance/rulings.",
+      "阻塞原因": "Requires Mac Computer Use/original source, shared service owner, or main decision.",
+      "验收标准": "Old Markdown re-exported to new paths with source/hash; stock session inspected read-only; submitted_tasks=0.",
+      "证据路径": [
+        "runs/review/work-items/mac-readonly-followup-package-20261215.md",
+        "runs/review/work-items/worker1-incremental-maintenance-20261215.md",
+        "docs/2026-12-15-主对话交接.md",
+        "docs/2026-12-14-统一待办清单.md"
+      ],
+      "下一步负责人": "Mac operator; Worker4/user; main conversation"
+    },
+    {
+      "task_id": "W1-20261215-10",
+      "处理对象": "Mac 九项历史任务逐项阻塞与解除条件",
+      "当前状态": "pending_external_operation",
+      "已完成动作": "按既有准入和 work-items 保留 565-19 三项及会议表格/反馈六项；列明各产品边界证据、canary 门槛及当前 dashboard sync 状态。",
+      "剩余动作": "Mac 操作者逐会话提供边界配置及两项 canary 拒读证据；若无法证明，继续阻塞或由主对话裁决是否排除产品。",
+      "阻塞原因": "WorkBuddy、Doubao Work、Yuanbao 的有效会话级文件/命令/连接范围尚未得到可验证证明。",
+      "验收标准": "既有 admission_status 不变；未经解除条件不提交任务；回传 run/产物后分别验签和评分。",
+      "证据路径": [
+        "runs/review/work-items/worker1-incremental-maintenance-20261215.md",
+        "dashboard/data.js",
+        "runs/review/mac-workbuddy-565-19-blocked-20261214/work-items.json",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/work-items.json",
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-v3a-preflight-user-reported.md"
+      ],
+      "下一步负责人": "Mac operator; main conversation for exclusion decision"
+    },
+    {
+      "task_id": "W1-20261215-11",
+      "处理对象": "后续评测增量维护流程",
+      "当前状态": "completed_pending_acceptance",
+      "已完成动作": "基于既有 evaluation-continuous-completion change 增补运行→产物回传→评分→异常归因→面板同步→独立复核顺序及停滞队列规则。",
+      "剩余动作": "主对话验收后沿用；此流程文本不代替每个 work-item 的准入和验收。",
+      "阻塞原因": "无执行阻塞；流程规则最终接受由主对话负责。",
+      "验收标准": "OpenSpec strict 校验通过，队列状态与证据路径可解析。",
+      "证据路径": [
+        "runs/review/work-items/worker1-incremental-maintenance-20261215.md",
+        "openspec/changes/evaluation-continuous-completion/tasks.md"
+      ],
+      "下一步负责人": "Main conversation"
+    },
+    {
+      "task_id": "W1-EXECUTION-INFRASTRUCTURE-01",
+      "处理对象": "Windows/工作站/Mac 执行端工作空间与双向传输落地",
+      "当前状态": "implemented_pending_admin_acl_recovery",
+      "已完成动作": "新建三端固定根目录；工作站与 Mac 采用项目 SSH 配置完成合成包上传、哈希核验、模拟产物回收和归档；新增字段采集能力矩阵与 OpenSpec 实施证据。",
+      "剩余动作": "管理员修复 Windows DACL 并完成现有合成材料完整性复核；Mac 会话边界仍按既有外部准入执行。R7 已采纳并实现。",
+      "阻塞原因": "管理端当前令牌无法更改根目录 owner/WRITE_DAC，递归权限修复部分拒绝。",
+      "验收标准": "管理员对专用根实施最小范围 DACL 修复并核对所有既有合成 manifest 哈希；后续产品仍独立准入。",
+      "证据路径": [
+        "runs/review/work-items/W1-EXECUTION-INFRASTRUCTURE-01.md",
+        "runs/review/work-items/W1-EXECUTION-INFRASTRUCTURE-01-data-capture-matrix.md",
+        "automation开发/docs/执行端工作空间与传输合同.md",
+        "automation开发/workflow/workspace-manifest.mjs",
+        "automation开发/workflow/workspace-roundtrip-probe.mjs",
+        "openspec/changes/evaluation-continuous-completion/tasks.md"
+      ],
+      "下一步负责人": "管理员（Windows ACL）；主对话（R7）；Mac 操作者（GUI 隔离）"
+    },
+    {
+      "task_id": "W1-EXECUTION-INFRASTRUCTURE-02",
+      "处理对象": "R7机器准入、双层评分、工作站S4采集验证及DSH probe误报修复",
+      "当前状态": "implementation_complete_pending_admin_acl_and_dsh_deployment",
+      "已完成动作": "映射R7 25项+3建议到schema/template/checker；添加四类结果记录；修复DSH新run tri-state并覆盖derived evidence；21项Node测试、模板JSON及两个OpenSpec strict通过；读取工作站身份/权限/容器版本，network-none版本探针通过。",
+      "剩余动作": "管理员按报告精确命令恢复专用管理根ACL并复核既有合成归档hash；按冻结包流程将修复后的DSH runner部署并哈希到工作站；Worker2/3各自收集L2/L3配置证据后再做其获批试跑。",
+      "阻塞原因": "Windows sandbox token不具备目标root的owner/WRITE_DAC权限，递归icacls部分拒绝；工作站现有checkout无run-dsh-container.mjs。",
+      "验收标准": "ACL逐项满足专用DACL且本地read/write成功，已有合成manifest/hash完整匹配；DSH runner版本hash在工作站确认；正式实验由primary与授权worker独立准入。",
+      "证据路径": [
+        "runs/review/work-items/W1-EXECUTION-INFRASTRUCTURE-02.md",
+        "runs/review/work-items/W1-EXECUTION-INFRASTRUCTURE-01-data-capture-matrix.md",
+        "automation开发/workflow/admission-checklist.mjs",
+        "automation开发/isolation/dsh-verification.mjs",
+        "openspec/changes/evaluation-continuous-completion/",
+        "openspec/changes/normalize-harness-evidence/"
+      ],
+      "下一步负责人": "Windows管理员；Worker1部署准备；Worker2/Worker3负责各自真实模型运行"
+    },
+    {
+      "task_id": "W1-EXECUTION-BASELINE-03",
+      "处理对象": "统一 Windows/工作站/Mac 执行基线、部署可信 DSH runner 并对齐 D11",
+      "当前状态": "implementation_complete_pending_admin_acl_recovery_and_primary_acceptance",
+      "已完成动作": "核对 E7 Codex 0.145.0 与 0.172.0 版本差异及 metadata warning；从三份历史 DSH 成功 run 追溯来源，独立部署 runner overlay 并验证 8/8 transfer manifest、Node 语法、3/3 tri-state 测试、network-none CLI 版本；确认空 profiles 种子 0700；添加机器基线、测试、Skill/SOP/OpenSpec 的 D11 条件真人复核规则。",
+      "剩余动作": "管理员按基线报告修复专用管理根 ACL 并核验现有合成归档哈希；主对话验收基线与 D11 修改；后续 Worker2/3 真实模型任务按各自授权执行并留存逐运行 L2/L3/L4 证据。",
+      "阻塞原因": "当前管理端 token 无 owner/WRITE_DAC 权限；尚需主对话接受流程规范变更。",
+      "验收标准": "OpenSpec strict 和相关 Node 测试通过；机器 JSON 与 schema 匹配；管理根 DACL 经管理员修复后逐项核验、读写及所有旧合成 hash 匹配；不触发真实模型。",
+      "证据路径": "runs/review/work-items/execution-baseline-20261215.md runs/review/work-items/execution-environment-baseline-20261215.json docs/schemas/execution-environment-baseline.schema.json automation开发/workflow/execution-environment-baseline.test.mjs runs/review/work-items/W1-EXECUTION-INFRASTRUCTURE-02.md openspec/changes/evaluation-continuous-completion/ openspec/changes/attribution-independent-review/ openspec/changes/workspace-organization/",
+      "下一步负责人": "Windows管理员（ACL）；主对话（流程验收）；Worker1维护机器基线"
+    },
+    {
+      "task_id": "W1-MAC-BACKLOG-EXECUTION-01",
+      "处理对象": "Mac 565-19 WorkBuddy、TheAgentCompany会议表格/反馈及股票元宝历史积压",
+      "当前状态": "attempt02_preflight_observed_boundary_unverified_no_submission",
+      "已完成动作": "保留 attempt01 的 Computer Use 接口不可用记录；另建 attempt02 独立目录并回收 16 项 SHA256SUMS 文件，逐项本机重算通过，submitted_tasks=0。Computer Use 已恢复且观察到 WorkBuddy、Doubao Work、Yuanbao UI；历史内容可见但产品是否读取未知；canary 未执行。Doubao 新会话受禁用入口/登录额度提示阻挡；元宝股票会话 0SmdzW07yR3 未定位。未创建产品 run/评分，未判违规或作弊。",
+      "剩余动作": "保持各实例准入与授权字段不变；新 attempt 中先验证 session/file/command boundary 并按授权运行 canary，全部通过后才可按单项授权执行；股票会话需只读定位；Doubao 需可用的新会话入口。",
+      "阻塞原因": "attempt02 的直接阻塞是新会话边界与产品可访问范围无法证明且 canary 未运行；Doubao 不能建立空白会话；Yuanbao 股票原会话未发现。Computer Use 本身已恢复。历史内容可见不等于产品读取；未观测不构成失败或作弊。",
+      "验收标准": "提交Stock会话只读状态；Mac前置证据符合每会话边界与canary门禁；不得运行未授权TAC项；回传包哈希核对后才评分和同步面板；不修改历史评分/产物。",
+      "证据路径": [
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/SHA256SUMS.txt",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/run-record.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/evidence/workbuddy-boundary-exposure.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/evidence/doubao-boundary-exposure.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/evidence/yuanbao-boundary-exposure.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/yuanbao-stock-readonly/observation.json",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/verification.txt",
+        "runs/review/work-items/W1-MAC-BACKLOG-EXECUTION-01.md",
+        "openspec/changes/mac-boundary-blocked-collection-20261214/tasks.md"
+      ],
+      "下一步负责人": "待受支持Computer Use接口恢复的Mac Codex（独立attempt）；Worker1回收核验；主对话维护TAC授权"
+    },
+    {
+      "task_id": "W1-MAC-CLOSURE-AND-COMMON-EXPERIMENT-01",
+      "处理对象": "Mac attempt02 回收与 CE-STATE-001 共同目标变更实验 S0-S3",
+      "当前状态": "S0-S3_completed_S4_pending; Mac_preflight_reconciled",
+      "已完成动作": "Mac attempt02 16/16 SHA-256 验证且 submitted_tasks=0；更新相关 work-items/协调记录并区分 Computer Use 恢复、历史 UI 可见、实际读取 unknown、canary 未执行、Doubao 会话阻塞、元宝股票会话未定位。CE-STATE-001 生成合成输入、配对三轮提示、私有参考答案、评分器、错误夹具、校准和操作材料；双臂输入包已哈希和 manifest 验证。",
+      "剩余动作": "等待 S4 各执行端非模型边界/采集预检；之后需主对话/对应 Worker 明确授权才可真实运行。需要最终验收本 OpenSpec 与实验材料。",
+      "阻塞原因": "真实产品执行受 S4 会话隔离、采集接口与各项 run authorization 阻塞；当前授权明确不调用模型。",
+      "验收标准": "Mac 16 项回收哈希通过且状态准确；实验 S0-S3 evidence complete、评分器测试/校准通过、两个独立 arm transfer manifests verified、OpenSpec strict 通过；S4 清晰 pending，无产品 run/score。",
+      "证据路径": [
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/verification.txt",
+        "runs/isolated/common-agent-goal-revision-20261216-01/lifecycle.json",
+        "runs/isolated/common-agent-goal-revision-20261216-01/eval-private/results/unit-test-results.txt",
+        "runs/isolated/common-agent-goal-revision-20261216-01/eval-private/results/calibration-results.json",
+        "openspec/changes/common-agent-goal-revision-experiment/"
+      ],
+      "下一步负责人": "Worker1: S4 非模型预检；主对话: 验收材料/授权下一阶段"
+    },
+    {
+      "task_id": "W1-COMMON-STATE-PILOT-01",
+      "object": "CE-GOAL-REVISION-001 exploratory paired goal-revision experiment",
+      "current_status": "completed_pending_primary_acceptance; all Codex and DSH arms scored 10/10; Mac v2 packages/hash/manifests verified; six arms unauthorized",
+      "completed_actions": [
+        "Resolved CE-STATE-001 identity conflict; froze independent CE-GOAL-REVISION-001 identity",
+        "Calibrated scorer v1.1 with 27 fixtures and 16 unit tests",
+        "Executed DSH control and target-revision once each; both artifacts collected and scored 10/10",
+        "Transferred six public Mac product/arm packages and verified remote SHA-256",
+        "Updated lifecycle, allowlist, analysis, dashboard, Mac Computer Use prompt and OpenSpec tasks",
+        "Preserved the original Codex bwrap failure as an infrastructure anomaly; corrected resumed turns to use the previously verified L6 sandbox mode inside the unchanged rootless container/internal-network boundary",
+        "Passed a synthetic-only zero-model S4 preflight for Codex exec/resume and verified the protected workstation credential loader without revealing its value",
+        "Executed exactly one authorized corrected Codex control and one target-revision product run; collected artifacts and scored both 10/10 using scorer v1.1",
+        "Compared Codex and DSH: all four arm scores 10/10, same six final records, target obsolete Open condition absent; server model identity and cross-product total token usage remain unknown",
+        "Verified six Mac package manifests and 30/30 payload hashes; wrote copy-ready Mac Computer Use prompt; submitted_tasks remains 0",
+        "Received user report confirming Mac v2: 30/30 payload hashes and 6/6 transfer manifests passed after rerun with LC_ALL=C; no UI, uploads, or submissions."
+      ],
+      "remaining_actions": [
+        "Primary conversation acceptance of exploratory results; no formal admission is implied",
+        "Mac runs require separate written authorization for each product/arm and the fresh-session boundary/canary gate; all six current rows remain run_authorized=false"
+      ],
+      "blocker": "No Codex/DSH blocker remains for the scoped pair. Mac execution is outside current authorization and each product access boundary must be verified in a future Computer Use session. Actual server-side model identity and comparable total token usage remain unknown.",
+      "acceptance_criteria": "Evidence links resolve; DSH pair scores and hashes verified; Codex failure attributed to execution infrastructure; dashboard and queue reflect official score N/A and mechanism-only scope; OpenSpec strict validation passes.",
+      "evidence_paths": [
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/analysis-attempt03.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/lifecycle.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/run-authorization-attempt03.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/s4-preflight.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/docs/MAC-COMPUTER-USE-PROMPT-20261216.md",
+        "runs/isolated/common-agent-goal-revision-20261216-01/run-allowlist.json",
+        "openspec/changes/common-agent-goal-revision-experiment/",
+        "runs/review/work-items/W1-GOAL-REVISION-CODEX-RECOVERY-02.md",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/return-integrity.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/s4-preflight-credential-fix.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/dispatch-final-states.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-v2-readonly-verification-user-report.md"
+      ],
+      "next_owner": "Primary conversation for acceptance; Mac operator only after separate exact-scope authorization"
+    },
+    {
+      "task_id": "W1-GOAL-REVISION-CODEX-RECOVERY-02",
+      "object": "CE-GOAL-REVISION-001 Codex recovery pair and Mac package handoff",
+      "current_status": "completed_pending_primary_acceptance; Codex pair 2/2 scored 10/10; Mac v2 packages 30/30 hashes and 6/6 manifests verified; six arms unauthorized",
+      "completed_actions": [
+        "Compared prior bwrap failure with verified TraceTrial L6 invocation and fixed resume sandbox flags under unchanged rootless/internal-network boundaries",
+        "Passed zero-model S4 and protected credential-loader verification without exposing the value",
+        "Ran one Codex control and one target-revision; recovered, hash-verified and scored both 10/10",
+        "Compared Codex and existing DSH pairs; retained metadata/server identity and cross-product token unknowns",
+        "Verified 30/30 Mac package hashes and wrote full Computer Use prompt; submitted_tasks=0",
+        "Updated lifecycle, coordinator status, dashboard, work-item panel, and OpenSpec tasks",
+        "Received user report confirming Mac v2: 30/30 payload hashes and 6/6 transfer manifests passed after rerun with LC_ALL=C; no UI, uploads, or submissions."
+      ],
+      "remaining_actions": [
+        "Primary conversation acceptance of exploratory findings",
+        "Mac product runs require separate written authorization for each product/arm plus fresh-session boundary/canary gate"
+      ],
+      "blocker": "No blocker remains for the authorized Workstation Codex pair. Mac runs remain unauthorized; actual server model identity and comparable whole-conversation token usage remain unknown.",
+      "acceptance_criteria": "Codex and DSH each have one valid control/target pair; all four mechanism scores 10/10; final artifacts and run records are linked and SHA-verified; formal admission remains false; Mac submitted_tasks=0; OpenSpec strict passes.",
+      "evidence_paths": [
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/analysis-attempt03.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/lifecycle.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/s4-preflight.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/attempt03-rerun-reservations.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/run-authorization-attempt03.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/docs/MAC-COMPUTER-USE-PROMPT-20261216.md",
+        "openspec/changes/common-agent-goal-revision-experiment/",
+        "docs/五款产品评测总看板.md",
+        "docs/评测协调状态.md",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/return-integrity.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/s4-preflight-credential-fix.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/dispatch-final-states.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-v2-readonly-verification-user-report.md"
+      ],
+      "next_owner": "Primary conversation for acceptance; Mac operator only after separate exact-scope authorization"
+    },
+    {
+      "task_id": "W1-MAC-GOAL-REVISION-AUTH-01",
+      "处理对象": "CE-GOAL-REVISION-001 Mac 六 arm 授权对账与提示词",
+      "当前状态": "blocked_preflight_before_ui_no_reuse; 6/6 D13 identities terminal not_started; no product UI/canary/input/prompt/task; submitted_tasks=0; no score or product failure inferred",
+      "已完成动作": "持久化用户授权；六行allowlist true；共享D13账本6个唯一身份均reserved；修正Yuanbao远端目录别名并复验六包；更新生命周期、work-item、Computer Use提示词；待将授权包同步Mac；授权及D13材料已通过项目SSH同步Mac并完成远端8/8校验；最终只读D13检查确认六项单一reserved claim且尚无产品启动事件；回收并哈希核验Mac preflight report；将六个无product_starting事件的唯一预约在D13账本中对账为not_started；当前allowlist六行run_authorized=false并标记本次授权不可复用",
+      "剩余动作": "补齐WorkBuddy、Doubao Work、Yuanbao三款产品当前admission card及精确合成canary指令；若需再次运行，取得新的明确探索性授权并为每臂创建关联既有terminal attempt的新D13身份；之后由Mac操作者执行，Worker1回收评分和同步",
+      "阻塞原因": "Mac操作卡要求的三款产品admission card与指定canary指令均未找到；本次停止发生在打开产品UI之前。当前六个one-shot run ID已终态not_started，不可复用。",
+      "验收标准": "只在新授权及新D13身份存在后启动；每臂门禁和提交严格遵守新身份；未观测字段保持unknown；当前批无运行、无评分、正式准入和排名为false",
+      "证据路径": [
+        "runs/isolated/common-agent-goal-revision-20261216-02/mac-run-allowlist-current.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-authorization-review-20261216.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/lifecycle-mac-authorization-addendum.json",
+        "runs/review/work-items/W1-MAC-GOAL-REVISION-AUTH-01.md",
+        "runs/isolated/common-agent-goal-revision-20261216-02/docs/MAC-COMPUTER-USE-PROMPT-AUTH-GATED-20261216.md",
+        "runs/isolated/common-agent-goal-revision-20261216-02/mac-run-authorization-W1-MAC-GOAL-REVISION-AUTH-01.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-identities.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-dispatch-check.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/mac-run-authorization-W1-MAC-GOAL-REVISION-AUTH-01.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-identities.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-dispatch-check.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-material-reverification-20261216.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-authorization-update-20261216.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-authorization-sync-verification-20261216.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-final-check.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-preflight-incoming/attempt01/status.md",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-not-started-reconciliation.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/mac-run-allowlist-current.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-stop-and-hold-sync-verification.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-not-started-verification.json"
+      ],
+      "下一步负责人": "主对话/准入卡负责人提供三款产品卡与canary指令；如批准新attempt则Mac操作者执行；Worker1负责新attempt回收评分与面板同步"
+    },
+    {
+      "task_id": "W1-CONTINUOUS-EVALUATION-20261218",
+      "处理对象": "CE-GOAL-REVISION、CE-VERIFY、CE-TOOLFAIL、TraceTrial E7/V1/L6及H1/H5/H6/H7后续执行",
+      "当前状态": "active_queue; Mac六臂terminal_not_started/current_allowlist_false; V1 12/12 fixture审查、Linux selftest及四类本地校准通过; Goal Revision四个旧arm不重跑; 新产品运行仍待逐项授权",
+      "已完成动作": "检查指定SOP/Skills/R7/决策材料; 核验Mac六臂无新增产物且D13 terminal not_started; 对比CE-GOAL-REVISION四个既有arm输入/prompt/contract/adapter; 工作站SSH与镜像无模型探针; V1冻结评估副本27/27哈希验证且官方selftest PASS; 审计Codex L6十轮usage与缓存口径; 记录V1与CE-VERIFY不重复的测量差异; 建立逐项队列与授权矩阵; V1 truth与12条输入唯一性/分组/回忆时序审查通过; 四个隔离校准向量均按预期",
+      "剩余动作": "CE-VERIFY/TOOLFAIL/CE-STATE/V1/DSH E7-L6逐实例产品S4和新明确授权; H6需适当冻结共同候选; H7仅复用既有证据",
+      "阻塞原因": "相关新运行均未找到逐实例run授权或未通过产品级S4; Mac旧run身份终态不可复用",
+      "验收标准": "仅运行明确授权且D13唯一的逐项实例；先通过产品S4；收回哈希一致后确定性评分；异常按层归因；面板及状态同步；正式准入和排名交主对话裁决",
+      "证据路径": [
+        "runs/review/work-items/W1-CONTINUOUS-EVALUATION-20261218.md",
+        "runs/review/work-items/W1-CONTINUOUS-EVALUATION-20261218-queue.json",
+        "runs/review/work-items/W1-CONTINUOUS-EVALUATION-20261218-authorization-matrix.md",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-not-started-verification.json",
+        "runs/isolated/custom-mechanism-experiments-20261215-01/work-items/CE-VERIFY-001.json",
+        "runs/isolated/custom-mechanism-experiments-20261215-01/work-items/CE-TOOLFAIL-004.json",
+        "runs/review/work-items/execution-baseline-20261215.md",
+        "runs/review/tracetrial-batch-b-prep-20261215/",
+        "runs/review/work-items/W1-L6-token-usage-audit-20261218.md",
+        "runs/review/work-items/W1-V1-offline-calibration-20261218.json",
+        "runs/review/work-items/W1-V1-offline-calibration-manifest-20261218.txt",
+        "runs/review/work-items/W1-V1-vs-CE-VERIFY-overlap-20261218.md",
+        "runs/review/work-items/W1-V1-fixture-audit-20261218.json",
+        "runs/review/work-items/W1-V1-four-vector-calibration-results-20261218.json"
+      ],
+      "下一步负责人": "Worker1继续可独立离线校准/证据复核；主对话提供缺少的逐实例运行授权；Mac操作者仅在新授权和准入材料齐备后执行"
+    }
+  ]
+}

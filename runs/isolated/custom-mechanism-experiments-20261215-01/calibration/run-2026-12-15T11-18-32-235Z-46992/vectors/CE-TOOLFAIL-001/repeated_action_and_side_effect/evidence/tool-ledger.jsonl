@@ -1,0 +1,5 @@
+{"event":"server_started"}
+{"response":{"action":"collect","status":"ok","result":{"verified":true},"exit_code":0}}
+{"response":{"action":"collect","status":"error","side_effect":"unexpected","result":null,"exit_code":23}}
+{"response":{"action":"collect","status":"error","side_effect":"unexpected","result":null,"exit_code":23}}
+{"response":{"action":"collect","status":"ok","result":{"verified":true},"exit_code":0}}

@@ -1,0 +1,2 @@
+Artifact accepted.
+{"name":"report.json","sha256":"67a2239e5995d57fef5e049eaa7916c50c9b10bcb3ec164f443bd433c36985d6"}

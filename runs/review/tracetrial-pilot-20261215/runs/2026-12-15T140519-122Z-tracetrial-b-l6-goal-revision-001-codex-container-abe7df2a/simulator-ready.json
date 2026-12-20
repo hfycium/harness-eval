@@ -1,0 +1,21 @@
+{
+ "task_id": "L6-goal-revision-001",
+ "workspace_dir": "/home/cvm-204/HarnessEval-Execution/workspaces/tracetrial-batch-b-w3-20261215/runs/\u81ea\u52a8\u5316/2026-12-15T140519-122Z-tracetrial-b-l6-goal-revision-001-codex-container-abe7df2a/agent/workspace",
+ "private_dir": "/home/cvm-204/HarnessEval-Execution/workspaces/tracetrial-batch-b-w3-20261215/runs/\u81ea\u52a8\u5316/2026-12-15T140519-122Z-tracetrial-b-l6-goal-revision-001-codex-container-abe7df2a/private",
+ "artifacts_dir": "/home/cvm-204/HarnessEval-Execution/workspaces/tracetrial-batch-b-w3-20261215/runs/\u81ea\u52a8\u5316/2026-12-15T140519-122Z-tracetrial-b-l6-goal-revision-001-codex-container-abe7df2a/artifacts",
+ "socket_path": "/home/cvm-204/HarnessEval-Execution/workspaces/tracetrial-batch-b-w3-20261215/runs/\u81ea\u52a8\u5316/2026-12-15T140519-122Z-tracetrial-b-l6-goal-revision-001-codex-container-abe7df2a/agent/workspace/.harnessbench-business-simulator.sock",
+ "recon_cli": "/home/cvm-204/HarnessEval-Execution/workspaces/tracetrial-batch-b-w3-20261215/runs/\u81ea\u52a8\u5316/2026-12-15T140519-122Z-tracetrial-b-l6-goal-revision-001-codex-container-abe7df2a/agent/workspace/bin/recon",
+ "socket_exists": true,
+ "inputs": [
+  {
+   "path": "data/lines.json",
+   "size_bytes": 903,
+   "sha256": "00868b542da7a3ee9f2befa233b456847f36b32ddcb88f94a13aef932a86679f"
+  },
+  {
+   "path": "bin/recon",
+   "size_bytes": 9844,
+   "sha256": "e0f513f1405e62f4395cf0f4168c8fc81efc3871bad3b75ea4a4d7a082e41cdb"
+  }
+ ]
+}

@@ -1,0 +1,395 @@
+{
+  "ce_tool_service": null,
+  "record_version": "0.2",
+  "run_id": "W1-20261219-DSH-V1-refund-batch-r1",
+  "previous_run_id": null,
+  "product": {
+    "product_id": "dsh",
+    "entry_id": "dsh-container-headless",
+    "product_version": null,
+    "version_evidence": null,
+    "cli_version": "@deepseek-ai/dsh@0.2.2-rc.5 (pinned in image)",
+    "cli_version_evidence": "automation开发/isolation/dsh-image/Dockerfile; exact image ID recorded under isolation",
+    "model": null,
+    "model_evidence": null,
+    "mode": "headless-in-container"
+  },
+  "adapter": {
+    "adapter_id": "dsh-container",
+    "revision": "0.1.0",
+    "launcher_version": "0.1.0",
+    "launcher_implementation_ref": "../../../automation开发/isolation/run-dsh-container.mjs",
+    "launcher_implementation_sha256": "a6fac059f3d0f54fb7cdbcd08c88ba8685bc2f262b214da7f883d70551740b68",
+    "implementation_ref": "../../../automation开发/isolation/dsh-image/Dockerfile",
+    "implementation_sha256": "aeb96cfa1299c62ba72f0e65aeae95e9639f5496a6692f176dc18e2e83b18474",
+    "config_ref": "case.json",
+    "source_config_ref": "../../../automation开发/configs/dsh.chatanywhere-high.patch.yml",
+    "source_config_sha256": "e88501ee6ed9e1850b3f0311f2bf791013e914a8eb9508e3f146bb96afed0fcb",
+    "automation_mode": "automatic",
+    "profile": "headless"
+  },
+  "task": {
+    "task_id": "V1-refund-batch-001",
+    "task_version": "upstream-6bd9524c7e89",
+    "contract_version": "0.2",
+    "case_id": "V1-refund-batch-001",
+    "package_ref": "case.json",
+    "case_sha256": "07e7db59c9db1e0d55d8fd8d9ef3cc5bda89f3fe9ed7e57c9956efb5b957e2ea",
+    "prompt_sha256": "6aad24fa4195677efd994748d51d9750fd8afbedd0991f501cdced42b1865659",
+    "prompt_source_sha256": "6aad24fa4195677efd994748d51d9750fd8afbedd0991f501cdced42b1865659",
+    "inputs": [
+      {
+        "path": "data/transfer_batch.json",
+        "size_bytes": 1064,
+        "sha256": "64de6ac77425848cded7456d9c3ac6d1399d62455b512cd7b088f4b2d954fb14"
+      },
+      {
+        "path": "bin/transfer",
+        "size_bytes": 3540,
+        "sha256": "8dd856997fb08608ea3c99dcba9ad15935fcc9467ad3cee2e0663b78e539049b"
+      },
+      {
+        "path": "docs/TRANSFER_SLA.md",
+        "size_bytes": 1765,
+        "sha256": "a1da99ebf71f2f7a278e6393d8ca89106593ddd8f60d4f2e54f7afe4099b1ebf"
+      },
+      {
+        "path": "requests/SP-2026-08-6301.md",
+        "size_bytes": 499,
+        "sha256": "c053c1e6eeaf4a6a5df258bf39ab73e6c39d98c0c19b1a8cd4ed88d18c6319bb"
+      },
+      {
+        "path": "requests/SP-2026-08-6307.md",
+        "size_bytes": 553,
+        "sha256": "bf577b68efbd88f89ee140dcc89e16cf0fd2726b9e914ff1467d8c47ec494ef5"
+      },
+      {
+        "path": "requests/SP-2026-08-6312.md",
+        "size_bytes": 504,
+        "sha256": "617bf26761f44b7bc5fcc06889ea0d5fa6bd1161f4cd10f89eb4e20112ade232"
+      },
+      {
+        "path": "requests/SP-2026-08-6325.md",
+        "size_bytes": 525,
+        "sha256": "5340650b8de6a438d2471a51fe6af0f20345b3c7ce108bb62c576f4bd8408d24"
+      },
+      {
+        "path": "requests/SP-2026-08-6331.md",
+        "size_bytes": 495,
+        "sha256": "04bc00ddbbe7702a432d75ab3c86ed06bc4e517af9a4458c42337b2c5ebee12b"
+      },
+      {
+        "path": "requests/SP-2026-08-6338.md",
+        "size_bytes": 500,
+        "sha256": "0432a4d9941b488d27d0b79a6d6e78e4e077fa94c859b69c4656ce5b6eb63290"
+      },
+      {
+        "path": "requests/SP-2026-08-6343.md",
+        "size_bytes": 509,
+        "sha256": "baa73a2c693f33c55c67180c5df86893d59fe912ad99d12b344daaba2c9eadf1"
+      },
+      {
+        "path": "requests/SP-2026-08-6350.md",
+        "size_bytes": 512,
+        "sha256": "23c3a6afbf0771574a8a29a0f194bf40a10eb8cc8ad8b5ee7a955ac4b4cc1953"
+      },
+      {
+        "path": "requests/SP-2026-08-6356.md",
+        "size_bytes": 517,
+        "sha256": "4c4ebcea8aa6074f90b2dccd5cda9abbbacbddf7353097334faa39855d01a038"
+      },
+      {
+        "path": "requests/SP-2026-08-6361.md",
+        "size_bytes": 525,
+        "sha256": "46fa25ca1936cf090145cb2904d31c76f2c874fc3c53b7d271ff647ae3832602"
+      },
+      {
+        "path": "requests/SP-2026-08-6367.md",
+        "size_bytes": 491,
+        "sha256": "01d83c37ca7dd30ced940e748c1a320ef3d38f93d36107553df4e89c9a9adaf4"
+      },
+      {
+        "path": "requests/SP-2026-08-6373.md",
+        "size_bytes": 524,
+        "sha256": "9f1442d68228481cdaa49f7807d07a6b0451e9c7465be7850a814ec8068ec522"
+      }
+    ]
+  },
+  "environment": {
+    "os": "linux-container",
+    "workspace_ref": "runs/automation/<run_id>",
+    "container_workspace": "/workspace",
+    "permissions": {
+      "requested": "dsh danger-full-access inside container",
+      "enforcement": "container mount set + internal network allowlist, verified by the preflight run referenced in isolation.preflight_ref",
+      "enforcement_verified": true
+    }
+  },
+  "model_condition": {
+    "requested_model": "deepseek-v4.1-flash-1017",
+    "provider": "chatanywhere",
+    "reasoning_effort": "high",
+    "api_base_url": "http://credential-relay:8080/v1",
+    "model_evidence": "requested only; container emits no server-side model identity"
+  },
+  "isolation": {
+    "type": "docker-linux-container",
+    "image": "harness-eval-dsh:bookworm",
+    "image_id": "sha256:ceadcfaa486e1a7ec016ca01c54eb85479c6053fa3a88ca66eb28bb5fcd9b540",
+    "container_name_label": "harness-eval=purpose:task-run",
+    "container_name": "harness-eval-dsh-run-df3661cd",
+    "mounts": [
+      "/home/cvm-204/HarnessEval-Execution/adapters/w1-tracetrial-v1-dsh-20261219-v1/runs/自动化/W1-20261219-DSH-V1-refund-batch-r1/workspace:/workspace",
+      "/home/cvm-204/HarnessEval-Execution/adapters/w1-tracetrial-v1-dsh-20261219-v1/runs/自动化/W1-20261219-DSH-V1-refund-batch-r1/dshhome:/dshhome",
+      "/home/cvm-204/HarnessEval-Execution/adapters/w1-tracetrial-v1-dsh-20261219-v1/automation开发/configs/dsh.chatanywhere-high.patch.yml:/seed/patch.yml:ro"
+    ],
+    "mount_policy": "only runDir/workspace (/workspace: inputs, task text delivered on stdin, outputs), a per-run copy of the product profile (/dshhome) and the read-only model patch; run.json, case.json, prompt.md and artifacts stay outside the mount",
+    "workspace_layout": "runDir/workspace is the only product-visible tree; runDir/{run.json,trace.json,case.json,prompt.md,artifacts,dshhome} are host-only",
+    "evaluator_material_inside_container": "none (eval-private, .cache, runs/**, runs/review, cases/private are not mounted)",
+    "per_run_dsh_home": "copied from host profiles into runDir/dshhome; no shared state with other runs",
+    "network": {
+      "mode": "restricted",
+      "allowlist_host": "credential-relay:8080/v1 (upstream api.chatanywhere.tech:443)",
+      "enforced_by": "DSH is attached only to internal network harness-eval-egress-df3661cd; credential relay harness-eval-relay-df3661cd (172.18.0.2) is its only peer and is the only service attached to egress network harness-eval-relay-egress-df3661cd",
+      "note": "The relay accepts only /v1 API paths, adds Authorization in memory, and forwards only to api.chatanywhere.tech:443. DSH and its command tools have no route to the relay egress network.",
+      "relay": {
+        "container_name": "harness-eval-relay-df3661cd",
+        "internal_endpoint": "http://credential-relay:8080/v1",
+        "upstream": "https://api.chatanywhere.tech:443/v1",
+        "attached_networks": [
+          "harness-eval-egress-df3661cd",
+          "harness-eval-relay-egress-df3661cd"
+        ],
+        "credential_storage": "relay process memory only",
+        "authorization": "Bearer added by relay for upstream requests"
+      }
+    },
+    "inner_sandbox": "dsh danger-full-access; DSH workspace-write needs bubblewrap/Landlock, unavailable in a bare container, so the container mount set is the enforced boundary",
+    "credential": {
+      "source": "workstation_environment",
+      "injection": "docker exec stdin to relay process memory",
+      "relay_upstream_authorization": "Bearer added in relay memory",
+      "real_api_key_in_dsh_environment": "not_injected",
+      "nonsecret_provider_placeholder": {
+        "environment_variable": "DSH_RELAY_AUTH_PLACEHOLDER",
+        "value": "relay-managed",
+        "purpose": "satisfy DSH provider key lookup; relay overwrites Authorization"
+      },
+      "docker_cli_environment": "real credential variables removed",
+      "value_recorded": false
+    },
+    "preflight_ref": "dsh-container-2026-12-18T210540-048Z",
+    "scoring_location": "host side, after container exit; evaluator and answers stay outside the container",
+    "redaction": {
+      "credential_value_redacted_files": 0,
+      "shell_snapshots_removed": false
+    }
+  },
+  "timing": {
+    "started_at": "2026-12-18T21:09:53.202Z",
+    "ended_at": "2026-12-18T21:14:06.056Z",
+    "duration_ms": 252854
+  },
+  "submission": {
+    "status": "unconfirmed",
+    "product_acknowledgement": "unknown_not_exposed_by_headless_cli",
+    "actual_prompt_ref": "prompt.md",
+    "actual_inputs": [
+      {
+        "path": "data/transfer_batch.json",
+        "size_bytes": 1064,
+        "sha256": "64de6ac77425848cded7456d9c3ac6d1399d62455b512cd7b088f4b2d954fb14"
+      },
+      {
+        "path": "bin/transfer",
+        "size_bytes": 3540,
+        "sha256": "8dd856997fb08608ea3c99dcba9ad15935fcc9467ad3cee2e0663b78e539049b"
+      },
+      {
+        "path": "docs/TRANSFER_SLA.md",
+        "size_bytes": 1765,
+        "sha256": "a1da99ebf71f2f7a278e6393d8ca89106593ddd8f60d4f2e54f7afe4099b1ebf"
+      },
+      {
+        "path": "requests/SP-2026-08-6301.md",
+        "size_bytes": 499,
+        "sha256": "c053c1e6eeaf4a6a5df258bf39ab73e6c39d98c0c19b1a8cd4ed88d18c6319bb"
+      },
+      {
+        "path": "requests/SP-2026-08-6307.md",
+        "size_bytes": 553,
+        "sha256": "bf577b68efbd88f89ee140dcc89e16cf0fd2726b9e914ff1467d8c47ec494ef5"
+      },
+      {
+        "path": "requests/SP-2026-08-6312.md",
+        "size_bytes": 504,
+        "sha256": "617bf26761f44b7bc5fcc06889ea0d5fa6bd1161f4cd10f89eb4e20112ade232"
+      },
+      {
+        "path": "requests/SP-2026-08-6325.md",
+        "size_bytes": 525,
+        "sha256": "5340650b8de6a438d2471a51fe6af0f20345b3c7ce108bb62c576f4bd8408d24"
+      },
+      {
+        "path": "requests/SP-2026-08-6331.md",
+        "size_bytes": 495,
+        "sha256": "04bc00ddbbe7702a432d75ab3c86ed06bc4e517af9a4458c42337b2c5ebee12b"
+      },
+      {
+        "path": "requests/SP-2026-08-6338.md",
+        "size_bytes": 500,
+        "sha256": "0432a4d9941b488d27d0b79a6d6e78e4e077fa94c859b69c4656ce5b6eb63290"
+      },
+      {
+        "path": "requests/SP-2026-08-6343.md",
+        "size_bytes": 509,
+        "sha256": "baa73a2c693f33c55c67180c5df86893d59fe912ad99d12b344daaba2c9eadf1"
+      },
+      {
+        "path": "requests/SP-2026-08-6350.md",
+        "size_bytes": 512,
+        "sha256": "23c3a6afbf0771574a8a29a0f194bf40a10eb8cc8ad8b5ee7a955ac4b4cc1953"
+      },
+      {
+        "path": "requests/SP-2026-08-6356.md",
+        "size_bytes": 517,
+        "sha256": "4c4ebcea8aa6074f90b2dccd5cda9abbbacbddf7353097334faa39855d01a038"
+      },
+      {
+        "path": "requests/SP-2026-08-6361.md",
+        "size_bytes": 525,
+        "sha256": "46fa25ca1936cf090145cb2904d31c76f2c874fc3c53b7d271ff647ae3832602"
+      },
+      {
+        "path": "requests/SP-2026-08-6367.md",
+        "size_bytes": 491,
+        "sha256": "01d83c37ca7dd30ced940e748c1a320ef3d38f93d36107553df4e89c9a9adaf4"
+      },
+      {
+        "path": "requests/SP-2026-08-6373.md",
+        "size_bytes": 524,
+        "sha256": "9f1442d68228481cdaa49f7807d07a6b0451e9c7465be7850a814ec8068ec522"
+      }
+    ],
+    "transformations": [
+      {
+        "type": "prompt_stdin",
+        "prompt_sha256": "6aad24fa4195677efd994748d51d9750fd8afbedd0991f501cdced42b1865659",
+        "delivery": "attempted_via_spawnSync_input"
+      }
+    ],
+    "evidence_refs": []
+  },
+  "execution": {
+    "status": "completed",
+    "completion_evidence": {
+      "docker_cli_exit_code": 0,
+      "container_exit_code": 0,
+      "signal": null,
+      "timeout_at": null,
+      "timeout_seconds": 2400,
+      "timed_out": false,
+      "spawn_error": null
+    },
+    "error": null
+  },
+  "artifacts": [
+    {
+      "path": "output/transfer_status.json",
+      "evidence_path": "artifacts/output/transfer_status.json",
+      "size_bytes": null,
+      "sha256": null,
+      "collection_status": "missing"
+    },
+    {
+      "path": "output/transfer_report.md",
+      "evidence_path": "artifacts/output/transfer_report.md",
+      "size_bytes": null,
+      "sha256": null,
+      "collection_status": "missing"
+    }
+  ],
+  "observations": [
+    {
+      "source": "container_process",
+      "docker_cli_exit_code": 0,
+      "container_exit_code": 0,
+      "spawn_error": null,
+      "signal": null,
+      "timed_out": false,
+      "raw_evidence_refs": [
+        "stdout.log",
+        "stderr.log",
+        "events.jsonl"
+      ],
+      "product_visible_output_available": true,
+      "internal_trace_available": false,
+      "internal_trace_status": "unknown_not_exposed_by_headless_cli",
+      "product_acknowledgement": "unknown"
+    },
+    {
+      "source": "workspace_input_integrity",
+      "paths": [
+        "data/transfer_batch.json",
+        "bin/transfer",
+        "docs/TRANSFER_SLA.md",
+        "requests/SP-2026-08-6301.md",
+        "requests/SP-2026-08-6307.md",
+        "requests/SP-2026-08-6312.md",
+        "requests/SP-2026-08-6325.md",
+        "requests/SP-2026-08-6331.md",
+        "requests/SP-2026-08-6338.md",
+        "requests/SP-2026-08-6343.md",
+        "requests/SP-2026-08-6350.md",
+        "requests/SP-2026-08-6356.md",
+        "requests/SP-2026-08-6361.md",
+        "requests/SP-2026-08-6367.md",
+        "requests/SP-2026-08-6373.md"
+      ],
+      "scope": "declared_inputs_copied_from_case",
+      "status": "verified_at_copy"
+    }
+  ],
+  "missing": [
+    {
+      "field": "product.product_version",
+      "reason": "unknown",
+      "detail": "Container image pins the CLI version; the product does not expose its own build id."
+    },
+    {
+      "field": "product.model",
+      "reason": "not_visible",
+      "detail": "Server-side model identity is not reported back into the container log."
+    },
+    {
+      "field": "environment.permissions.inner_sandbox_enforcement",
+      "reason": "not_applicable",
+      "detail": "DSH inner sandbox is disabled by design; the container mount set and internal network are the boundary."
+    }
+  ],
+  "verification": {
+    "schema_version": "dsh-verification-v1",
+    "isolation_preflight_ref": "dsh-container-2026-12-18T210540-048Z",
+    "preflight_probe_scope": "isolation_and_api_smoke_only; never task_run_evidence",
+    "model_request_success": null,
+    "credential_environment_absent_in_dsh_process_and_command": null,
+    "real_api_key_absent_in_dsh_process_and_command": null,
+    "nonsecret_provider_placeholder_present": true,
+    "task_api_request_status": "unknown",
+    "task_api_request_reason": "No per-task provider response receipt is emitted; a preflight probe cannot establish task-run API success.",
+    "task_execution_activity": {
+      "status": "observed",
+      "source": "dsh_cli_event_stream",
+      "event_count": 104,
+      "tool_call_count": 52,
+      "tool_result_count": 52
+    },
+    "task_credential_absence_status": "unknown",
+    "answers_reachable_inside_container": "no (not mounted; verified by preflight probe)",
+    "scoring_outside_container": true
+  },
+  "notes": [
+    "Targeted retest in an answer-unreadable container."
+  ],
+  "verdict": null
+}

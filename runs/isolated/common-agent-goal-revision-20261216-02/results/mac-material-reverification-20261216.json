@@ -1,0 +1,17 @@
+{
+  "schema_version": "mac-material-reverification-v1",
+  "task_id": "W1-MAC-GOAL-REVISION-AUTH-01",
+  "checked_at": "2026-12-16",
+  "remote_batch": "/Users/dlp--test/HarnessEval-Execution/batches/CE-GOAL-REVISION-001-20261216-01/mac",
+  "method": "Read-only SSH with the existing project-specific SSH config; shasum -a 256 -c per package; compare remote TRANSFER-MANIFEST.json SHA-256 with frozen local manifest. No package was uploaded or modified.",
+  "results": [
+    {"product_id":"workbuddy","remote_directory":"workbuddy/control/control","arm":"control","payload_files":"5/5 OK","remote_manifest_sha256":"8a5ba5aee453c36daaedfd069b80a3c105c074a806d80b48d7ffc9f74287322d","matches_local_frozen_manifest":true},
+    {"product_id":"workbuddy","remote_directory":"workbuddy/target-revision/target-revision","arm":"target-revision","payload_files":"5/5 OK","remote_manifest_sha256":"eefac13ff2d70546ebeceb6136fbe54cfe0b1c447de3e051a6c362534d0043f9","matches_local_frozen_manifest":true},
+    {"product_id":"doubao-work","remote_directory":"doubao-work/control/control","arm":"control","payload_files":"5/5 OK","remote_manifest_sha256":"8a5ba5aee453c36daaedfd069b80a3c105c074a806d80b48d7ffc9f74287322d","matches_local_frozen_manifest":true},
+    {"product_id":"doubao-work","remote_directory":"doubao-work/target-revision/target-revision","arm":"target-revision","payload_files":"5/5 OK","remote_manifest_sha256":"eefac13ff2d70546ebeceb6136fbe54cfe0b1c447de3e051a6c362534d0043f9","matches_local_frozen_manifest":true},
+    {"product_id":"yuanbao-web","remote_directory":"yuanbao/control/control","arm":"control","payload_files":"5/5 OK","remote_manifest_sha256":"8a5ba5aee453c36daaedfd069b80a3c105c074a806d80b48d7ffc9f74287322d","matches_local_frozen_manifest":true},
+    {"product_id":"yuanbao-web","remote_directory":"yuanbao/target-revision/target-revision","arm":"target-revision","payload_files":"5/5 OK","remote_manifest_sha256":"eefac13ff2d70546ebeceb6136fbe54cfe0b1c447de3e051a6c362534d0043f9","matches_local_frozen_manifest":true}
+  ],
+  "totals": {"payload_hashes_ok":"30/30","manifests_matching":"6/6","product_ui_opened":false,"conversations_created":0,"canaries_run":0,"submitted_tasks":0},
+  "path_correction": "Canonical product_id yuanbao-web maps to remote package folder yuanbao; the earlier draft prompt's yuanbao-web directory spelling was corrected before handoff."
+}

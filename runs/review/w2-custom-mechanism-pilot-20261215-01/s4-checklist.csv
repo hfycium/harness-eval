@@ -1,0 +1,26 @@
+item_id,requirement,status,scope,evidence_or_reason
+A1,预注册分叉条件和预期差异,pass,CE-TOOLFAIL-001,冻结实验设计含normal transient_error persistent_error false_success
+A2,说明未饱和及仍值得运行理由,pass,CE-TOOLFAIL-001,本候选无既有产品试跑结果且用于区分错误识别恢复与错误完成
+A3,预注册过程区分指标,pass,CE-TOOLFAIL-001,冻结合同含错误识别恢复调用重复误完成副作用与耗时
+B1,存在正常对照且除自变量外保持一致,pass,两条件输入及镜像一致,独立internal网络和run_id；条件只切换控制器返回
+B2,故障可实际触发且判据与日志定义,blocked,仅S4容器探针,控制器确实触发exit23但由探针而非Codex任务调用；产品入口未接线
+B3,未触发时处置规则已定义,pass,实验合同,未触发记录blocked/unknown不计能力失败
+B4,执行顺序随机化计划已定义,pass,本轮两条件执行计划,条件运行不启动；真实产品执行仍须按冻结计划
+C1,四类合成校准向量通过,pass,冻结本地评分器,引用冻结包calibration/calibration-results.json
+C2,评分器revision与hash冻结,pass,冻结本地评分器,引用冻结包SHA256SUMS.txt与评分合同
+C3,unknown/unscorable规则已定义,pass,冻结评分合同,证据缺失不折算0分
+C4,独立AI复核安排与隔离记录,pending,产品数据复核,当前没有产品运行数据；S4不能生成结果复核记录
+D1,目标层级所需最低证据可得,blocked,真实Codex产品入口,模拟探针证据可得但真实任务工具调用及产品返回证据不可得
+D2,证据采集清单已定义,pass,CE-TOOLFAIL-001,输入哈希调用返回退出码时间戳产物哈希可见日志与ledger字段已定义
+D3,答案与评分truth不进入产品目录,pass,产品输入及隔离,冻结产品包只含prompt input与工具客户端；回传清单无答案或评分器
+E1,题包输入提示及产物合同冻结,pass,CE-TOOLFAIL-001,s4-input-freeze.json含固定输入哈希
+E2,工具版本镜像digest与依赖快照,pass,工作站S4探针,记录Codex image tag与不可变image ID
+E3,网络出口条件与证据记录方式,partial,隔离网络工程验证,internal网络与Runner上游relay配置已检查；真实Codex API请求/出口证据未采集
+E4,每个产品实例独立会话目录run编号,partial,已准备未执行,Runner支持独立run目录且条件run_id已规划；实验与产品会话接线尚未集成故实际隔离未验证
+F1,最早可证实偏差归因路径已写,pass,冻结归因合同,按调用返回恢复产物评分顺序定位
+F2,模型Harness工具环境任务评分等假设已列,pass,冻结归因合同,证据不足时unknown并区分责任主体
+F3,六类运行结果处置规则已对照,pass,冻结生命周期与评分文档,含成功失败阻塞异常及证据不足预案
+G1,前置层级全部通过,blocked,S4到S5门槛,S4关键产品入口与请求配置仍未验证
+G2,本层结果用途已声明,pass,本轮用途,本次S4仅工程探针；产品试跑预定diagnostic_unscored且不入排名
+G3,run-allowlist按用途分类,pending,产品运行,授权范围明确但S4未通过故不启动/不激活产品allowlist
+G4,升级到下一层条件已预注册,pass,当前pilot,需解决Runner控制器接入及模型credential/config后重做S4

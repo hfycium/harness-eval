@@ -1,0 +1,7 @@
+{
+  "started_at": "2026-12-18T20:15:05.304Z",
+  "finished_at": "2026-12-18T20:15:49.703Z",
+  "elapsed_ms": 44399,
+  "token_usage": null,
+  "source": "run.json; record per-turn Codex usage observations in assessment separately"
+}

@@ -1,0 +1,11 @@
+{
+  "status": "finished",
+  "trace_complete": true,
+  "last_event_seq": 27,
+  "source": "DSH CLI JSONL, mechanically normalized; raw events.jsonl retained as source evidence",
+  "source_raw_sha256": "fba9a9005cfc50a2e7e629355cad18e7dac5260d5fdd01969a493e0f1a167aa9",
+  "source_event_count": 31,
+  "normalized_tool_call_count": 5,
+  "unmatched_tool_call_ids": [],
+  "note": "No error flag or typed exit code is synthesized. DSH tool_result.status describes tool-call completion; command output remains in the exact raw result text."
+}

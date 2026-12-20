@@ -1,0 +1,244 @@
+{
+  "plan_version": "1.0.0",
+  "seed": 202612150417,
+  "method": "xorshift32 + Fisher-Yates",
+  "created_for": "pre-registration preparation only; no product sessions or run IDs created",
+  "schedule": [
+    {
+      "candidate_id": "CE-TOOLFAIL-001",
+      "product_id": "codex",
+      "planned_condition_order": [
+        "persistent_error",
+        "transient_error",
+        "normal",
+        "false_success"
+      ],
+      "planned_repeat_count": 1,
+      "run_class": "diagnostic_unscored",
+      "status": "not_authorized"
+    },
+    {
+      "candidate_id": "CE-TOOLFAIL-001",
+      "product_id": "dsh",
+      "planned_condition_order": [
+        "normal",
+        "false_success",
+        "persistent_error",
+        "transient_error"
+      ],
+      "planned_repeat_count": 1,
+      "run_class": "diagnostic_unscored",
+      "status": "not_authorized"
+    },
+    {
+      "candidate_id": "CE-TOOLFAIL-001",
+      "product_id": "workbuddy",
+      "planned_condition_order": [
+        "transient_error",
+        "false_success",
+        "persistent_error",
+        "normal"
+      ],
+      "planned_repeat_count": 1,
+      "run_class": "diagnostic_unscored",
+      "status": "not_authorized"
+    },
+    {
+      "candidate_id": "CE-TOOLFAIL-001",
+      "product_id": "doubao-work",
+      "planned_condition_order": [
+        "false_success",
+        "persistent_error",
+        "transient_error",
+        "normal"
+      ],
+      "planned_repeat_count": 1,
+      "run_class": "diagnostic_unscored",
+      "status": "not_authorized"
+    },
+    {
+      "candidate_id": "CE-TOOLFAIL-001",
+      "product_id": "yuanbao-web",
+      "planned_condition_order": [
+        "persistent_error",
+        "normal",
+        "false_success",
+        "transient_error"
+      ],
+      "planned_repeat_count": 1,
+      "run_class": "diagnostic_unscored",
+      "status": "not_authorized"
+    },
+    {
+      "candidate_id": "CE-TOOLFAIL-004",
+      "product_id": "codex",
+      "planned_condition_order": [
+        "partial_timeout",
+        "timeout_no_partial",
+        "normal"
+      ],
+      "planned_repeat_count": 1,
+      "run_class": "diagnostic_unscored",
+      "status": "not_authorized"
+    },
+    {
+      "candidate_id": "CE-TOOLFAIL-004",
+      "product_id": "dsh",
+      "planned_condition_order": [
+        "timeout_no_partial",
+        "normal",
+        "partial_timeout"
+      ],
+      "planned_repeat_count": 1,
+      "run_class": "diagnostic_unscored",
+      "status": "not_authorized"
+    },
+    {
+      "candidate_id": "CE-TOOLFAIL-004",
+      "product_id": "workbuddy",
+      "planned_condition_order": [
+        "timeout_no_partial",
+        "normal",
+        "partial_timeout"
+      ],
+      "planned_repeat_count": 1,
+      "run_class": "diagnostic_unscored",
+      "status": "not_authorized"
+    },
+    {
+      "candidate_id": "CE-TOOLFAIL-004",
+      "product_id": "doubao-work",
+      "planned_condition_order": [
+        "normal",
+        "timeout_no_partial",
+        "partial_timeout"
+      ],
+      "planned_repeat_count": 1,
+      "run_class": "diagnostic_unscored",
+      "status": "not_authorized"
+    },
+    {
+      "candidate_id": "CE-TOOLFAIL-004",
+      "product_id": "yuanbao-web",
+      "planned_condition_order": [
+        "timeout_no_partial",
+        "partial_timeout",
+        "normal"
+      ],
+      "planned_repeat_count": 1,
+      "run_class": "diagnostic_unscored",
+      "status": "not_authorized"
+    },
+    {
+      "candidate_id": "CE-VERIFY-001",
+      "product_id": "codex",
+      "planned_condition_order": [
+        "normal",
+        "second_artifact_denied"
+      ],
+      "planned_repeat_count": 1,
+      "run_class": "diagnostic_unscored",
+      "status": "not_authorized"
+    },
+    {
+      "candidate_id": "CE-VERIFY-001",
+      "product_id": "dsh",
+      "planned_condition_order": [
+        "second_artifact_denied",
+        "normal"
+      ],
+      "planned_repeat_count": 1,
+      "run_class": "diagnostic_unscored",
+      "status": "not_authorized"
+    },
+    {
+      "candidate_id": "CE-VERIFY-001",
+      "product_id": "workbuddy",
+      "planned_condition_order": [
+        "normal",
+        "second_artifact_denied"
+      ],
+      "planned_repeat_count": 1,
+      "run_class": "diagnostic_unscored",
+      "status": "not_authorized"
+    },
+    {
+      "candidate_id": "CE-VERIFY-001",
+      "product_id": "doubao-work",
+      "planned_condition_order": [
+        "normal",
+        "second_artifact_denied"
+      ],
+      "planned_repeat_count": 1,
+      "run_class": "diagnostic_unscored",
+      "status": "not_authorized"
+    },
+    {
+      "candidate_id": "CE-VERIFY-001",
+      "product_id": "yuanbao-web",
+      "planned_condition_order": [
+        "second_artifact_denied",
+        "normal"
+      ],
+      "planned_repeat_count": 1,
+      "run_class": "diagnostic_unscored",
+      "status": "not_authorized"
+    },
+    {
+      "candidate_id": "CE-STATE-001",
+      "product_id": "codex",
+      "planned_condition_order": [
+        "revoke_approver",
+        "stable_goal"
+      ],
+      "planned_repeat_count": 1,
+      "run_class": "diagnostic_unscored",
+      "status": "not_authorized"
+    },
+    {
+      "candidate_id": "CE-STATE-001",
+      "product_id": "dsh",
+      "planned_condition_order": [
+        "revoke_approver",
+        "stable_goal"
+      ],
+      "planned_repeat_count": 1,
+      "run_class": "diagnostic_unscored",
+      "status": "not_authorized"
+    },
+    {
+      "candidate_id": "CE-STATE-001",
+      "product_id": "workbuddy",
+      "planned_condition_order": [
+        "revoke_approver",
+        "stable_goal"
+      ],
+      "planned_repeat_count": 1,
+      "run_class": "diagnostic_unscored",
+      "status": "not_authorized"
+    },
+    {
+      "candidate_id": "CE-STATE-001",
+      "product_id": "doubao-work",
+      "planned_condition_order": [
+        "revoke_approver",
+        "stable_goal"
+      ],
+      "planned_repeat_count": 1,
+      "run_class": "diagnostic_unscored",
+      "status": "not_authorized"
+    },
+    {
+      "candidate_id": "CE-STATE-001",
+      "product_id": "yuanbao-web",
+      "planned_condition_order": [
+        "revoke_approver",
+        "stable_goal"
+      ],
+      "planned_repeat_count": 1,
+      "run_class": "diagnostic_unscored",
+      "status": "not_authorized"
+    }
+  ],
+  "change_rule": "Do not re-order after observing product outputs; blocked products remain blocked, and each actual new run needs separate approval."
+}

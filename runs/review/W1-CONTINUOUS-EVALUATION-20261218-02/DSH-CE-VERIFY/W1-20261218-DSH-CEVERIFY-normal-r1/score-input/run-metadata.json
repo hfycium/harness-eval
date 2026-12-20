@@ -1,0 +1,7 @@
+{
+  "started_at": "2026-12-18T14:58:56.314Z",
+  "finished_at": "2026-12-18T15:00:51.335Z",
+  "token_usage": null,
+  "token_usage_source": "scorer token usage remains unknown; raw DSH event usage is separately recorded with unknown aggregation semantics",
+  "elapsed_ms": 115021
+}

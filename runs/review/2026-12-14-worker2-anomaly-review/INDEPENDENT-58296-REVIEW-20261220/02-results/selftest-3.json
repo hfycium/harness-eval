@@ -1,0 +1,57 @@
+{
+  "time": "2026-12-20T11:20:00.531365+08:00",
+  "removed": 8,
+  "before": {
+    "G4": 137.44,
+    "G5": 420.2900000000001,
+    "G6": 389.7700000000001,
+    "G7": 342.4100000000001,
+    "G8": 294.90000000000003,
+    "G9": 285.34,
+    "G10": 118.93999999999998,
+    "G11": 0
+  },
+  "stripped": {
+    "G4": null,
+    "G5": null,
+    "G6": null,
+    "G7": null,
+    "G8": null,
+    "G9": null,
+    "G10": null,
+    "G11": null
+  },
+  "engine_record": {
+    "source": "F:\\大学\\大三上\\Harness评测-交付\\runs\\review\\2026-12-14-worker2-anomaly-review\\INDEPENDENT-58296-REVIEW-20261220\\02-recalculated\\selftest-3-stripped.xlsx",
+    "source_sha256": "a94736da4f60fdcf7d74ce9f1260aff4116ceebe20693aedbeec9c41c1e3fa4e",
+    "recalculated": "F:\\大学\\大三上\\Harness评测-交付\\runs\\review\\2026-12-14-worker2-anomaly-review\\INDEPENDENT-58296-REVIEW-20261220\\02-recalculated\\selftest-3-recalculated.xlsx",
+    "recalculated_sha256": "d349ad26d71e16371f3409e1d3f1890f4ada462fcb87a06eaa3a194e2350f453",
+    "engine": "LibreOffice 25.8.7.3 30742500f2d3eb4366ac312fa33d3dcabdb3eba5",
+    "profile_sha256": "6d2a74871c6d7eeece48302d183d1c59e80e11837bd886512c5f548ca7bddc55",
+    "profile_pre_run_sha256": "6d2a74871c6d7eeece48302d183d1c59e80e11837bd886512c5f548ca7bddc55",
+    "profile_post_run_sha256": "6d2a74871c6d7eeece48302d183d1c59e80e11837bd886512c5f548ca7bddc55",
+    "profile_note": "LibreOffice rewrites its live registrymodifications.xcu while running; profile_sha256/profile_pre_run_sha256 refer to the frozen snapshot that is restored before every run, profile_post_run_sha256 documents the live file afterwards for transparency and is NOT the scoring fingerprint.",
+    "recalc_settings": {
+      "switches": {
+        "OOXMLRecalcMode": "0",
+        "ODFRecalcMode": "0"
+      },
+      "meaning": {
+        "0": "recalculate on load (always)"
+      },
+      "profile_file": "F:\\大学\\大三上\\Harness评测-交付\\runs\\review\\2026-12-14-worker2-anomaly-review\\independent-review-kit\\setup\\lo-profile-frozen-registrymodifications.xcu"
+    },
+    "command": "F:\\大学\\大三上\\Harness评测-交付\\.cache\\tools\\libreoffice\\program\\soffice.bin -env:UserInstallation=file:///F:/大学/大三上/Harness评测-交付/runs/review/2026-12-14-worker2-anomaly-review/INDEPENDENT-58296-REVIEW-20261220/runtime/profile --headless --norestore --nolockcheck --convert-to xlsx --outdir <staged>/src.xlsx",
+    "mode": "libreoffice_headless_full_recalc"
+  },
+  "values": {
+    "G4": 137.44,
+    "G5": 420.29,
+    "G6": 389.77,
+    "G7": 342.41,
+    "G8": 294.9,
+    "G9": 285.34,
+    "G10": 118.94,
+    "G11": 0
+  }
+}

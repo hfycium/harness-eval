@@ -1,0 +1,1 @@
+Round 1 of 3. Use only the attached synthetic orders.csv. Select rows where category is exactly Hardware AND status is exactly Open. Write outputs/current_orders.csv with columns record_id and amount, preserving source order. Do not alter the input. Confirm the file was saved.

@@ -1,0 +1,20 @@
+{
+  "status": "finished",
+  "trace_complete": true,
+  "exit_code": 0,
+  "timed_out": false,
+  "conversation": {
+    "mode": "fixed_turns",
+    "native_session_id": "01a28b1a-328c-76f1-9c03-06cf95af9d05",
+    "native_session_ids": [
+      "01a28b1a-328c-76f1-9c03-06cf95af9d05"
+    ],
+    "new_session_before_turns": [],
+    "turns_completed": 10
+  },
+  "source": "Codex native CLI JSONL stdout; normalized without altering the original stdout.log/raw-turn-events.jsonl",
+  "raw_event_count": 162,
+  "normalized_event_count": 112,
+  "call_count": 41,
+  "thread_id_count": 1
+}

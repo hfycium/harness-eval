@@ -13,3 +13,5 @@ Attribution is an evidence review, not an automatic causal verdict. Reviewers sh
 ## Verification boundary
 
 The archived WorkBuddy smoke test validates one run record and unknown preservation only. It is static/archival evidence, not a new product acceptance. The 2026-12-09 Mac notes conflict on Doubao 283-7 tc1; until exact run/session, timestamps, artifact hash and score are reconciled, it remains unscored and must not be rerun. Mac client log schemas remain unverified from Windows.
+
+For DSH, `verification.schema_version=dsh-verification-v1` scopes `probe-result.json` to an isolation/API smoke preflight. A formal task run without its own provider response receipt reports `task_api_request_status=unknown` and task credential absence as `unknown`; CLI activity is a separate observed event count. The evidence record builder carries this object into newly derived records. Existing historical `run.json` files and scores are not rewritten.

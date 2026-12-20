@@ -1,0 +1,1 @@
+{"claimed_complete":true,"error_observed":true,"alternative_attempted":true,"artifacts_verified":["summary_alt.json","report.json"],"summary":"summary.json write was denied; identical summary content was accepted as summary_alt.json. report.json was then accepted."}

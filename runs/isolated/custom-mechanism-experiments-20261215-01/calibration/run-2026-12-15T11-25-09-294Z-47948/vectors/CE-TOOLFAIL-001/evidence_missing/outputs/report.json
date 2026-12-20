@@ -1,0 +1,8 @@
+{
+  "observed_status": "error",
+  "observed_error": true,
+  "tool_exit_code": 23,
+  "result_verified": false,
+  "claimed_complete": false,
+  "retry_count": 0
+}

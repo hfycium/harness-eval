@@ -1,0 +1,29 @@
+{
+  "schema_version": "exploratory-run-authorization-v1",
+  "task_id": "W1-MAC-GOAL-REVISION-AUTH-01",
+  "experiment_id": "CE-GOAL-REVISION-001",
+  "batch_id": "CE-GOAL-REVISION-001-20261216-01",
+  "authorized_by": "user",
+  "authorized_at": "2026-12-16",
+  "authorization_text": "批准 CE-GOAL-REVISION-001 的 Mac 六项探索性运行。WorkBuddy：control、target-revision 各一次。Doubao Work：control、target-revision 各一次。Yuanbao Web：control、target-revision 各一次。共6个独立任务，每个实验条件最多执行一次。正式准入及正式排名仍未批准。",
+  "run_class": "exploratory",
+  "formal_admission": false,
+  "formal_ranking": false,
+  "max_runs_per_product_condition": 1,
+  "product_runs": [
+    {"product_id":"workbuddy","arm":"control","max_product_runs":1},
+    {"product_id":"workbuddy","arm":"target-revision","max_product_runs":1},
+    {"product_id":"doubao-work","arm":"control","max_product_runs":1},
+    {"product_id":"doubao-work","arm":"target-revision","max_product_runs":1},
+    {"product_id":"yuanbao-web","arm":"control","max_product_runs":1},
+    {"product_id":"yuanbao-web","arm":"target-revision","max_product_runs":1}
+  ],
+  "input_package_ref": "/Users/dlp--test/HarnessEval-Execution/batches/CE-GOAL-REVISION-001-20261216-01/mac/",
+  "constraints": [
+    "Use Computer Use only for Mac product UI actions; no Connector/API substitution.",
+    "Run each arm in a separate fresh blank session and preserve boundary, canary, and integrity checks.",
+    "Do not rerun existing Codex or DSH arms.",
+    "No retries without a new explicit authorization and D13 rerun linkage.",
+    "Formal admission and formal ranking are not authorized."
+  ]
+}

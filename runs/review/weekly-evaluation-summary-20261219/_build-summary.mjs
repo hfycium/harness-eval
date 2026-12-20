@@ -1,0 +1,21 @@
+import fs from 'node:fs';
+import path from 'node:path';
+const root=process.cwd(), out='runs/review/weekly-evaluation-summary-20261219';
+fs.mkdirSync(out,{recursive:true});
+const q=JSON.parse(fs.readFileSync('runs/review/work-items/W1-CONTINUOUS-EVALUATION-20261218-02-work-items.json','utf8'));
+const rows=q.arm_status.map(a=>{
+ const ref=a.evidence_ref?.startsWith('runs/')?a.evidence_ref:null;
+ const score=a.mechanism_score_evidence?.startsWith('runs/')?a.mechanism_score_evidence:null;
+ const load=p=>{try{return JSON.parse(fs.readFileSync(p,'utf8'))}catch{return null}};
+ const run=ref?load(ref):null, sc=score?load(score):null;
+ const arm=a.arm_id||'', product=/codex/i.test(arm)?'Codex':/dsh/i.test(arm)?'DSH':/workbuddy/i.test(arm)?'WorkBuddy':/doubao/i.test(arm)?'豆包工作':/yuanbao/i.test(arm)?'元宝':'unknown';
+ const task=arm.split('-').slice(0,3).join('-').replace(/^DSH-E7$/,'TraceTrial-E7').replace(/^Codex-V1$/,'TraceTrial-V1').replace(/^DSH-L6$/,'TraceTrial-L6');
+ const submitted=Number(a.actual_submissions||0);
+ return {arm_id:arm,task,product,condition:arm.replace(/^[^-]+-[^-]+-[^-]+-/,'').replace(/-r\d+$/,''),run_id:a.d13_run_id||a.run_id||null,submission_count:submitted,status:a.status,run_status:run?.execution?.status||run?.status||a.run_status||null,official_score:a.official_benchmark_score??null,official_status:a.official_benchmark_status??null,mechanism_score:sc,elapsed_ms:run?.timing?.duration_ms??run?.elapsed_ms??null,tool_calls:run?.usage?.tool_calls??run?.metrics?.tool_calls??null,input_tokens:run?.usage?.input_tokens??null,output_tokens:run?.usage?.output_tokens??null,run_evidence:ref||a.evidence_ref||null,score_evidence:score||null};
+});
+fs.writeFileSync(path.join(out,'run-details.json'),JSON.stringify({source:q.task_id,cutoff:'2026-12-19',rows},null,2)+'\n');
+const cols=Object.keys(rows[0]); const csv=v=>{if(v==null)return '';const s=typeof v==='object'?JSON.stringify(v):String(v);return '"'+s.replaceAll('"','""')+'"'};
+fs.writeFileSync(path.join(out,'run-details.csv'),[cols.join(','),...rows.map(r=>cols.map(k=>csv(r[k])).join(','))].join('\n')+'\n');
+const real=rows.filter(r=>r.submission_count>0); const count={queue_arms:rows.length,submitted_arms:real.length,reported_submissions:real.reduce((s,r)=>s+r.submission_count,0),completed_exploratory:real.filter(r=>r.status==='completed_exploratory_once').length,submitted_incomplete:real.filter(r=>r.status!=='completed_exploratory_once').length,not_submitted:rows.filter(r=>r.submission_count===0).length,by_product:Object.fromEntries([...new Set(rows.map(r=>r.product))].map(p=>[p,{submitted:real.filter(r=>r.product===p).reduce((s,r)=>s+r.submission_count,0),completed:real.filter(r=>r.product===p&&r.status==='completed_exploratory_once').length,incomplete:real.filter(r=>r.product===p&&r.status!=='completed_exploratory_once').length,unrun:rows.filter(r=>r.product===p&&r.submission_count===0).length}]))};
+fs.writeFileSync(path.join(out,'counts.json'),JSON.stringify(count,null,2)+'\n');
+console.log(JSON.stringify(count,null,2));

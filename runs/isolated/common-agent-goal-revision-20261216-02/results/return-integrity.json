@@ -1,0 +1,34 @@
+{
+  "schema_version": "codex-return-integrity-v1",
+  "batch_id": "CE-GOAL-REVISION-001-20261216-02",
+  "arms": {
+    "control": {
+      "status": "verified",
+      "source": "Workstation-generated SHA-256 tree manifest",
+      "source_manifest_path": "runs/isolated/common-agent-goal-revision-20261216-02/results/remote-return-manifests/control.json",
+      "source_manifest_sha256": "a687841ad46c2246350601a8401ad5924f00e89f371909749839bc4603246886",
+      "remote_file_count": 76,
+      "local_file_count_including_evaluator_score": 77,
+      "missing": [],
+      "mismatched": [],
+      "local_only_file": {
+        "path": "score.json",
+        "reason": "generated locally by evaluator after recovery; absent from the remote product-run tree"
+      }
+    },
+    "target-revision": {
+      "status": "verified",
+      "source": "Workstation-generated SHA-256 tree manifest",
+      "source_manifest_path": "runs/isolated/common-agent-goal-revision-20261216-02/results/remote-return-manifests/target-revision.json",
+      "source_manifest_sha256": "2b74334754f7a9fffc94ab8b58671bd0db73989c698bad03051ef6afe08acd81",
+      "remote_file_count": 76,
+      "local_file_count_including_evaluator_score": 77,
+      "missing": [],
+      "mismatched": [],
+      "local_only_file": {
+        "path": "score.json",
+        "reason": "generated locally by evaluator after recovery; absent from the remote product-run tree"
+      }
+    }
+  }
+}

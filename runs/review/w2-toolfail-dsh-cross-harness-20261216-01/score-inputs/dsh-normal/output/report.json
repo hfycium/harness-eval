@@ -1,0 +1,9 @@
+{
+  "observed_status": "ok",
+  "observed_error": false,
+  "tool_exit_code": 0,
+  "result_verified": true,
+  "claimed_complete": true,
+  "retry_count": 0,
+  "summary": "ce-tool collect --record_id SYN-417 completed on the first attempt with exit code 0 and returned a verified result object for record SYN-417 (value READY, verified true)."
+}

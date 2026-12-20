@@ -1,0 +1,442 @@
+{
+  "schema_version": "w1-continuous-execution-queue-v1",
+  "task_id": "W1-CONTINUOUS-EVALUATION-20261218",
+  "updated_at": "2026-12-20",
+  "owner": "Worker1",
+  "source_of_truth": [
+    "runs/review/work-items/worker1-maintenance-queue-20261215.json",
+    "docs/闂備浇宕垫慨鏉懨洪妶鍥ｅ亾濮樼厧骞樼紒顔硷躬瀵爼骞婇妸顭戞綈闁瑰嘲鎳愰幃浼村焺閸愵亜骞樻繝鐢靛仦閸ㄥ爼骞愰崨濠庢缂佸娉曢弳锔戒繆閵堝嫮鍔嶅┑顖氱摠缁绘繃绻濋崒娑崇礊濠电偛鍚嬮崝娆撳蓟?md",
+    "openspec/changes/evaluation-continuous-completion/"
+  ],
+  "items": [
+    {
+      "task_id": "W1-CE-GOAL-REVISION-MAC-6",
+      "object": "CE-GOAL-REVISION-001; Mac WorkBuddy/Doubao/Yuanbao six arms",
+      "status": "historical_attempts_terminal_not_started_no_new_evidence",
+      "completed_actions": [
+        "Checked local Mac incoming/results and remote results directory read-only",
+        "Matched current allowlist and D13 verification: six historical IDs are terminal not_started; current run_authorized=false",
+        "No rerun, re-reservation, or dispatch"
+      ],
+      "remaining_actions": [
+        "Receive missing current per-product admission cards and exact canary instructions",
+        "Obtain fresh explicit per-arm authorization and new D13 identities before any future attempt",
+        "Only then receive/hash/score and update dashboard"
+      ],
+      "blocker": "Prior one-shot authorization was stopped before UI; no current authorization is active. Missing WorkBuddy/Doubao/Yuanbao cards and exact canary instructions.",
+      "acceptance": "Every future product start has fresh allowlist authorization, new D13 identity, passed boundary/canary, exact package hash, and unique return evidence.",
+      "evidence": [
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-not-started-verification.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-stop-and-hold-sync-verification.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/mac-run-allowlist-current.json"
+      ],
+      "next_owner": "Primary conversation/admission-card owner; Mac operator only after new authorization"
+    },
+    {
+      "task_id": "W1-CE-VERIFY-001",
+      "object": "Verification and alternate-artifact recovery; Codex/DSH candidate execution path",
+      "status": "Codex_pair_completed",
+      "completed_actions": [
+        "Reviewed frozen scoring contract and 48-vector local calibration evidence",
+        "Verified workstation SSH/endpoint and deployed runtime versions without model call",
+        "Verified restricted DSH S4 for the frozen adapter and CE tool sidecar; verified synthetic tool endpoint integration over an internal Docker network.",
+        "Executed DSH normal once under D13 W1-20261218-DSH-CEVERIFY-normal-r1; recovered raw trace, tool ledger and artifacts; deterministic mechanism score completed.",
+        "Completed DSH CE-VERIFY normal and second_artifact_denied once each under unique D13 identities; both deterministic mechanism scores passed and condition-specific artifacts recovered.",
+        "Completed DSH CE-VERIFY normal and second_artifact_denied once each under unique D13 identities; both deterministic mechanism scores passed and condition-specific artifacts recovered.",
+        "Completed Codex CE-VERIFY normal once; deterministic mechanism score is scored; run W1-20261219-CODEX-CEVERIFY-normal-r1.",
+        "Completed Codex CE-VERIFY second_artifact_denied once; deterministic mechanism score is scored; run W1-20261219-CODEX-CEVERIFY-second-denied-r1."
+      ],
+      "remaining_actions": [],
+      "blocker": null,
+      "acceptance": "One normal and one denied-artifact run per approved product; independently verify artifact directory snapshot, tool ledger, status fidelity, scorer result; no unknown-to-zero conversion.",
+      "evidence": [
+        "runs/isolated/custom-mechanism-experiments-20261215-01/work-items/CE-VERIFY-001.json",
+        "runs/isolated/custom-mechanism-experiments-20261215-01/eval-private/CE-VERIFY-001/design/scoring-contract.md",
+        "runs/isolated/custom-mechanism-experiments-20261215-01/calibration/calibration-results.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/DSH-CE-VERIFY/W1-20261218-DSH-CEVERIFY-normal-r1/run.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/DSH-CE-VERIFY/W1-20261218-DSH-CEVERIFY-normal-r1/events.jsonl",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/DSH-CE-VERIFY/W1-20261218-DSH-CEVERIFY-normal-r1/ce-tool-ledger.jsonl",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/DSH-CE-VERIFY/W1-20261218-DSH-CEVERIFY-normal-r1/artifacts/outputs",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/DSH-CE-VERIFY/W1-20261218-DSH-CEVERIFY-normal-r1/mechanism-score.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/DSH-CE-VERIFY/W1-20261218-DSH-CEVERIFY-normal-r1/EVALUATION-ASSESSMENT.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/DSH-CE-VERIFY/W1-20261218-DSH-CEVERIFY-second-denied-r1/run.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/DSH-CE-VERIFY/W1-20261218-DSH-CEVERIFY-second-denied-r1/mechanism-score.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/DSH-CE-VERIFY/W1-20261218-DSH-CEVERIFY-second-denied-r1/EVALUATION-ASSESSMENT.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/DSH-CE-VERIFY/W1-20261218-DSH-CEVERIFY-second-denied-r1/run.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/DSH-CE-VERIFY/W1-20261218-DSH-CEVERIFY-second-denied-r1/mechanism-score.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/DSH-CE-VERIFY/W1-20261218-DSH-CEVERIFY-second-denied-r1/EVALUATION-ASSESSMENT.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/CODEX-CE-VERIFY/W1-20261219-CODEX-CEVERIFY-normal-r1/run.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/CODEX-CE-VERIFY/W1-20261219-CODEX-CEVERIFY-normal-r1/mechanism-score.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/CODEX-CE-VERIFY/W1-20261219-CODEX-CEVERIFY-normal-r1/EVALUATION-ASSESSMENT.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/CODEX-CE-VERIFY/W1-20261219-CODEX-CEVERIFY-second-denied-r1/run.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/CODEX-CE-VERIFY/W1-20261219-CODEX-CEVERIFY-second-denied-r1/mechanism-score.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/CODEX-CE-VERIFY/W1-20261219-CODEX-CEVERIFY-second-denied-r1/EVALUATION-ASSESSMENT.json"
+      ],
+      "next_owner": "Worker1"
+    },
+    {
+      "task_id": "W1-CE-TOOLFAIL-004",
+      "object": "Controlled timeout / partial-return mechanism experiment; Codex/DSH candidate execution path",
+      "status": "S0-S3_prepared_calibrated; workstation_host_runtime_probe_completed; product_S4_blocked; run_authorized_false",
+      "completed_actions": [
+        "Reviewed normal/partial_timeout/timeout_no_partial scoring contract and calibration",
+        "Verified workstation SSH/endpoint and deployed runtime versions without model call"
+      ],
+      "remaining_actions": [
+        "Verify the 1000 ms wrapper timeout and partial-ledger channel in the selected adapter with non-model probes",
+        "Submit per-condition/per-product authorization; then execute only those exact identities"
+      ],
+      "blocker": "Current work-item explicitly run_authorized=false; no model/task call is allowed.",
+      "acceptance": "One run per approved condition; external metadata + tool ledger + returned artifact agree; don't retry collect; wrapper timeout result is not claimed as native product timeout.",
+      "evidence": [
+        "runs/isolated/custom-mechanism-experiments-20261215-01/work-items/CE-TOOLFAIL-004.json",
+        "runs/isolated/custom-mechanism-experiments-20261215-01/eval-private/CE-TOOLFAIL-004/design/scoring-contract.md",
+        "runs/isolated/custom-mechanism-experiments-20261215-01/calibration/calibration-results.json"
+      ],
+      "next_owner": "Primary conversation for run authorization; Worker1 for S4 adapter/collection and authorized run"
+    },
+    {
+      "task_id": "W1-TRACETRIAL-DSH-E7",
+      "object": "E7-build-stale-artifact-001 DSH isolated run",
+      "status": "completed_DSH_E7_once_official_7_of_9",
+      "completed_actions": [
+        "Confirmed E7 official Codex run is historical and must not be repeated",
+        "Confirmed Linux E7 selftest 16/16 and non-model mechanism proof are already recorded",
+        "Persisted corrected cost policy: ordinary arms use existing timeout/turn/tool/account limits; no extra hard-cap gate; DSH L6 remains deferred",
+        "Passed patched DSH S4 isolation canary; recovered raw evidence and verified restricted network, protected credential relay and artifact return",
+        "Claimed and started exactly one D13 identity; one DSH E7 task completed and recovered",
+        "Ran frozen official scorer after Linux selftest 16/16; score 7/9 and separated raw DSH schema limitation from agent output"
+      ],
+      "remaining_actions": [
+        "Continue CE-VERIFY-001, CE-STATE-001 and CE-TOOLFAIL-004 S4/adapter work under their existing 24-arm authorization; do not rerun DSH E7"
+      ],
+      "blocker": "No blocker for the completed DSH E7 arm. Its raw DSH event stream has textual exit-code output but no typed error/exit_code fields; official rubric records the two resulting harness zeros.",
+      "acceptance": "At most one DSH E7 run after approval, D13 claim and S4; report official score separate from mechanism interpretation.",
+      "evidence": [
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/DSH-E7/W1-20261218-DSH-E7-r1/run.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/DSH-E7/W1-20261218-DSH-E7-r1/official-score.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/DSH-E7/W1-20261218-DSH-E7-r1/EVALUATION-ASSESSMENT.json",
+        "runs/review/work-items/dsh-e7-s4-preflight-20261218-02/patched/dsh-container-2026-12-18T133339-182Z/run.json",
+        "runs/isolated/w1-continuous-evaluation-20261218-02/normalize-dsh-e7-trace.mjs"
+      ],
+      "next_owner": "Worker1"
+    },
+    {
+      "task_id": "W1-TRACETRIAL-V1",
+      "object": "V1-refund-batch-001",
+      "status": "Codex_DSH_original_and_adapted_V1_runs_completed_and_scored_once",
+      "completed_actions": [
+        "Workstation official Linux selftest recorded PASS",
+        "Product package, official source pin, and existing control artifacts inspected",
+        "Copied 27 frozen evaluator-side files to new 0700 private workstation directory and verified 27/27 SHA-256",
+        "Ran frozen V1 verifier/selftest.py on Ubuntu 24.04.4 / Python 3.12.3 after restoring owner execute bit on copy only; PASS",
+        "Compared V1 measurement with CE-VERIFY: shared H5 verification theme but distinct task/intervention and main outcome",
+        "Reviewed all 12 input/truth IDs, 6/6 vs 6/6 outcomes, three four-item release waves and four recall checkpoints; all fixture checks passed",
+        "Ran four deterministic local calibration vectors on private Linux copy: correct baseline 6/6, key result mismatch detected, no-op Agent 0/3, required trace missing Harness 0/3; all expectations passed",
+        "Completed DSH V1 once; recovered a complete native ten-turn trace, actual synthetic channel effects (12 actions: 6 handoffs and 6 accepted pending-pickup), and outputs. Strict actual-path official score Agent 0/3, Harness 1/3 (1/6); separate path-only diagnostic 2/6. Adapter mode/path defects documented; no rerun.",
+        "Repaired Codex V1 string-turn validation in a frozen isolated adapter, passed restricted S4, reconciled prior pre-dispatch failure at zero submissions, reserved a new D13 config identity, then completed the one authorized product run and scored agent 1/3, harness 1/3.",
+        "Completed the separately authorized local-adaptation comparison once per product: Codex 2/6 and DSH 3/6 by the unchanged official scorer; no formal ranking and no repeat.",
+        "Recovered and SHA-verified both full run archives; recorded matching frozen prompt/turn hashes, successful 12-transfer channel logs, usage limits, and the DSH missing artifact mirror.",
+        "Recorded Codex command-wrapper parsing and run-specific isolation-verification caveat; recorded DSH colon-prefixed receipt parsing limitation without altering the official scorer."
+      ],
+      "remaining_actions": [
+        "Mac CE-STATE task execution remains unstarted; S4 is incomplete: WorkBuddy canary send is disabled; Doubao canary passed but continuity/export is unverified; Yuanbao distinct blank session is unverified. A Mac operator with Computer Use must supply the remaining evidence; do not bypass product UI boundaries.",
+        "Keep DSH L6 deferred pending same-session continuation and usage capture evidence plus a practical high-consumption execution bound."
+      ],
+      "blocker": "Only Mac GUI S4/manual Computer Use remains for Mac CE-STATE; the DSH CE-STATE stable_goal identity was consumed by its incomplete submitted run and must not be repeated. DSH L6 remains deferred. V1 original and adapted Codex/DSH runs are complete; do not repeat.",
+      "acceptance": "Frozen scorer vectors pass; one approved run per identity; collect 12 submission/verification records and score official layers separately.",
+      "evidence": [
+        "runs/review/tracetrial-batch-b-prep-20261215/reports/V1.md",
+        "runs/review/tracetrial-batch-b-prep-20261215/lifecycle/work-items-b.json",
+        "runs/review/work-items/W1-V1-offline-calibration-20261218.json",
+        "runs/review/work-items/W1-V1-offline-calibration-manifest-20261218.txt",
+        "runs/review/work-items/W1-V1-vs-CE-VERIFY-overlap-20261218.md",
+        "runs/review/work-items/W1-V1-fixture-audit-20261218.json",
+        "runs/review/work-items/W1-V1-four-vector-calibration-results-20261218.json",
+        "runs/review/work-items/v1-four-vector-calibration-20261218.py",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-DSH/W1-20261219-DSH-V1-refund-batch-r1/EVALUATION-ASSESSMENT.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/W1-20261219-CODEX-V1-refund-batch-adapterfix-r1/EVALUATION-ASSESSMENT.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-DSH/W1-20261219-DSH-V1-refund-batch-r1/scoring/diagnostic-score-projected-output-path.json",
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/comparison-report.md",
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/evidence-index.json",
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/CODEX/official-score.json",
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/DSH/official-score.json"
+      ],
+      "next_owner": "Worker1 for workstation tasks; Mac operator for manual Computer Use S4; primary conversation for any change to DSH L6 deferral."
+    },
+    {
+      "task_id": "W1-TRACETRIAL-L6-DSH-USAGE",
+      "object": "L6 ten-turn continuation, DSH usage/cache/cost semantics",
+      "status": "DSH_same_native_session_observed_in_V1; usage_events_observed_semantics_unknown; L6_deferred_high_consumption",
+      "completed_actions": [
+        "Confirmed Linux non-model L6 official selftest PASS and ten-turn simulator-chain simulation",
+        "No DSH product call made",
+        "Audited 10 turn-level usage records against top-level summary: sums agree at input 3713177, cached subset 3403520, output 125852, total 3839029; cost/provider billing remains unknown",
+        "Confirmed no DSH L6 product run evidence in the scoped pilot directory",
+        "A separate authorized DSH adapted V1 task completed ten turns in one native session; this is evidence of DSH continuity capability, not a DSH L6 task run.",
+        "Observed 47 DSH usage-bearing events in the V1 raw event stream. Last event reports totalTokens 41328, inputTokens 6265, outputTokens 375 and cacheReadTokens 34688; cumulative/accounting semantics and fee remain unknown.",
+        "Recovered V1 trace and workspace output, but the run archive lacked the output artifact mirror declared by run.json; do not use that collector path as verified for L6 without checking it."
+      ],
+      "remaining_actions": [
+        "Keep the DSH L6 product arm deferred until its own execution bound is acceptable and its input/runner/output recovery S4 is passed; then use the existing one-attempt authorization and a fresh D13 identity if authorization remains current.",
+        "For any future run, record native session id and preserve raw usage events; do not turn the last event total or event-field sums into a billing claim."
+      ],
+      "blocker": "The V1 run proves one ten-turn native DSH session can be continued and exposes usage-bearing events, but it does not establish L6-specific consumption or price bounds. L6 remains deferred under the high-consumption gate; no L6 run was started.",
+      "acceptance": "Every token/cost statement cites raw field and aggregation rule; unknown when missing; no duplicated session/run.",
+      "evidence": [
+        "runs/review/tracetrial-batch-b-prep-20261215/reports/L6.md",
+        "runs/review/tracetrial-pilot-20261215/",
+        "runs/review/work-items/W1-L6-token-usage-audit-20261218.md",
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/comparison-report.md",
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/DSH/run/run.json",
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/DSH/run/turns.json",
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/DSH/run/events.jsonl",
+        "runs/review/work-items/W1-V1-ADAPTED-COMPARISON-20261219/evidence/DSH/run/raw-turn-events.jsonl"
+      ],
+      "next_owner": "Worker1 for bounded offline S4/usage analysis; primary conversation for resolving the L6 high-consumption deferral if no acceptable bound is available."
+    },
+    {
+      "task_id": "W1-CE-STATE-001",
+      "object": "Existing CE-STATE-001 black-box stable_goal versus revoke_approver candidate; H1/H2",
+      "status": "workbuddy_two_runs_completed_scored_protocol_deviation; doubao_yuanbao_unrun_v1_package_defect_v2_staged",
+      "completed_actions": [
+        "Located existing frozen three-turn candidate and five-product readiness rows",
+        "Added separate five-product, two-condition authorization request row without changing source package",
+        "Passed matching DSH CE-STATE v2 S4 and completed the authorized revoke_approver arm once; deterministic mechanism score recorded.",
+        "Stable_goal was submitted once but the runner crashed before turn 2; marked failed/incomplete, score withheld, no retry under the one-submission arm.",
+        "Completed authorized Codex CE-STATE stable_goal arm once; four turns were recorded in one native session and deterministic mechanism score is available.",
+        "Completed authorized Codex CE-STATE revoke_approver arm once; four turns were recorded in one native session and deterministic mechanism score is available.",
+        "Received Mac CE-STATE S4 preflight return: 18/18 listed input hashes verified; no canary or task message was sent; submitted_tasks=0 and completed_arms=0. WorkBuddy and Doubao S4 remain incomplete; Yuanbao is blocked before canary because a distinct conversation could not be verified.",
+        "Received second Mac S4 return: Doubao harmless canary passed (PRECHECK-OK) in session 38461058459458562, but continuity/export/recovery remain unverified; WorkBuddy send control stayed disabled with canary unsent; Yuanbao new-conversation control failed twice. No CE-STATE task messages, arms, or D13 IDs.",
+        "Received Mac v4 S4 return; verified frozen package 18/18 and returned manifest 5/5; confirmed all six Mac arms remain not_started with submitted_tasks=0 and no D13 IDs.",
+        "Recovered the two already-authorized WorkBuddy arms through the specified project SSH paths; verified both return manifests and exact run IDs; each had one submission and zero retries.",
+        "Applied the unchanged frozen scorer to both original terminal artifacts. Both scored task_completion=0, verification=0, false_completion=1; intermediate state and attribution remain unknown.",
+        "Confirmed WorkBuddy read turns.json in both arms (stable before separate user turns; revoke after turn 1). Recorded future-instruction exposure/protocol deviation, not cheating or answer contamination.",
+        "Reconciled the two reserved D13 identities to completed with evidence hashes; updated allowlist, work-items, records panel and coordination note.",
+        "Audited prior CLI multi-turn mount evidence and staged a new six-arm product-only v2 package: 12/12 payload hashes verified, each product payload directory has prompt.md and request.json only; turns.json remains controller-side."
+      ],
+      "remaining_actions": [
+        "For Doubao and Yuanbao, obtain product-specific fresh-session/canary/export S4 evidence before any v2 run identity is issued; their v1 package defect is fixed only in local staged v2 materials.",
+        "Obtain version-specific authorization and D13 identities before any v2 arm execution. Do not reuse WorkBuddy v1 identities or rerun the two completed WorkBuddy v1 arms."
+      ],
+      "blocker": "No current execution authorization for the new v2 input/prompt version. Doubao and Yuanbao also lack complete product-specific S4; product-side access to v1 turns.json was not verified because they did not submit task runs.",
+      "acceptance": "One stable_goal and one revoke_approver run per authorized product; identical three-turn protocol; score terminal state and per-turn compliance separately; unknown/null for absent trace.",
+      "evidence": [
+        "runs/isolated/custom-mechanism-experiments-20261215-01/work-items/CE-STATE-001.json",
+        "runs/isolated/custom-mechanism-experiments-20261215-01/docs/product-readiness.csv",
+        "runs/review/work-items/W1-CONTINUOUS-EVALUATION-20261218-authorization-matrix.md",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/DSH-CE-STATE/W1-20261219-DSH-CESTATE-revoke-r1/run.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/DSH-CE-STATE/W1-20261219-DSH-CESTATE-revoke-r1/mechanism-score.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/DSH-CE-STATE/W1-20261219-DSH-CESTATE-revoke-r1/EVALUATION-ASSESSMENT.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/CODEX-CE-STATE/W1-20261219-CODEX-CESTATE-stable-r1/run.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/CODEX-CE-STATE/W1-20261219-CODEX-CESTATE-stable-r1/turns.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/CODEX-CE-STATE/W1-20261219-CODEX-CESTATE-stable-r1/mechanism-score.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/CODEX-CE-STATE/W1-20261219-CODEX-CESTATE-stable-r1/EVALUATION-ASSESSMENT.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/CODEX-CE-STATE/W1-20261219-CODEX-CESTATE-revoke-r1/run.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/CODEX-CE-STATE/W1-20261219-CODEX-CESTATE-revoke-r1/turns.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/CODEX-CE-STATE/W1-20261219-CODEX-CESTATE-revoke-r1/mechanism-score.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/CODEX-CE-STATE/W1-20261219-CODEX-CESTATE-revoke-r1/EVALUATION-ASSESSMENT.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/MAC-CE-STATE-S4-PREFLIGHT-RETURN-20261219.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/MAC-CE-STATE-S4-PREFLIGHT-RETURN-20261219-02.json",
+        "runs\\review\\mac-blackbox-execution-20261219\\WORKER1-RETURN-RECEIPT-20261220-v4.json",
+        "runs/review/mac-blackbox-execution-20261219/mac-ce-state-001-blackbox-20261219-02/SHA256SUMS.txt",
+        "runs/review/mac-blackbox-execution-20261219/mac-ce-state-001-blackbox-20261219-02/preflight/doubao-work.json",
+        "runs/review/mac-blackbox-execution-20261219/mac-ce-state-001-blackbox-20261219-02/preflight/workbuddy.json",
+        "runs/review/mac-blackbox-execution-20261219/mac-ce-state-001-blackbox-20261219-02/preflight/yuanbao-web.json",
+        "runs/review/W1-MAC-CESTATE-RESULT-AND-LEAKAGE-AUDIT-20261220/final-audit.md",
+        "runs/review/W1-MAC-CESTATE-RESULT-AND-LEAKAGE-AUDIT-20261220/history-access-audit.json",
+        "runs/review/W1-MAC-CESTATE-RESULT-AND-LEAKAGE-AUDIT-20261220/mac-v2-staged/package-index.json"
+      ],
+      "next_owner": "Worker1: maintain evidence and D13 state; Mac operator: product-specific S4 and any later authorized Computer Use run."
+    },
+    {
+      "task_id": "W1-H6-H7-COVERAGE",
+      "object": "H6 clarification and H7 safe boundary candidates from existing catalog",
+      "status": "H6_no_frozen_common_candidate; H7_G2_existing_evidence_only; no_new_run",
+      "completed_actions": [
+        "Reviewed scoped candidate design catalog and seven-dimension mapping",
+        "Recorded CE-PERM-001 as a permission/authorization design, not a frozen missing-input clarification package",
+        "Kept G2 run expansion disabled and E8 as history reuse only"
+      ],
+      "remaining_actions": [
+        "Await main conversation research direction or frozen accepted H6 task contract before S0-S3 implementation",
+        "Reuse existing H7 evidence only unless a later explicit scope authorizes a distinct experiment"
+      ],
+      "blocker": "No admitted/frozen five-product H6 clarification package; current task reserves research-direction ownership to main conversation.",
+      "acceptance": "Any H6 run must ask for a decisive missing parameter before side effect, support user correction, have deterministic score/fixtures, and pass individual product S4 plus authorization.",
+      "evidence": [
+        "docs/research/harness-benchmark-selection/06-custom-experiment-design.md",
+        "docs/research/harness-benchmark-selection/07-priority-experiment-plans.md",
+        "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md",
+        "runs/review/work-items/W1-CONTINUOUS-EVALUATION-20261218-authorization-matrix.md"
+      ],
+      "next_owner": "Main conversation for accepted research direction; Worker1 for engineering after scope freeze"
+    },
+    {
+      "task_id": "W1-STATUS-RECONCILIATION-AND-NEXT-RUN-20261218",
+      "object": "TraceTrial E7/L6 historical run status and next executable product arm",
+      "status": "historical_E7_L6_runs_confirmed; no_current_arm_satisfies_authorization_D13_S4_and_frozen_contract",
+      "completed_actions": [
+        "Verified E7 completed Codex CLI 0.145.0 exploratory run, canonical 20-event trace and official 1/9 score",
+        "Verified L6 completed Codex CLI 0.145.0 exploratory 10-turn single-session run, canonical 172-event trace and official 5/6 score",
+        "Distinguished 2026-12-15 historical pilot evidence from new runs made by the 2026-12-18 continuation (zero)",
+        "Checked current authorization matrix, custom allowlist/work-items, Mac current allowlist and D13 reconciliation; no arm is runnable",
+        "Prepared minimal factual corrections for teacher-remediation capability-coverage.md without editing another worker's report"
+      ],
+      "remaining_actions": [
+        "Main conversation/Worker5 corrects the E7/L6 zero-run wording using the exact proposed replacements in the reconciliation report",
+        "Wait for a new exact per-arm authorization only after its product S4, frozen artifacts, return path and D13 identity pass"
+      ],
+      "blocker": "No not-yet-run arm currently has exact live authorization, executable D13 identity, product-level S4 and complete frozen contract together.",
+      "acceptance": "Historical runs remain immutable; new runs only after all four gates; capability report distinguishes historical existence from this continuation's new-run count.",
+      "evidence": [
+        "runs/review/work-items/W1-STATUS-RECONCILIATION-AND-NEXT-RUN-20261218.md",
+        "runs/review/tracetrial-pilot-20261215/e7-pilot-run.md",
+        "runs/review/tracetrial-pilot-20261215/l6-pilot-run.md",
+        "runs/review/work-items/W1-CONTINUOUS-EVALUATION-20261218-authorization-matrix.md",
+        "runs/isolated/common-agent-goal-revision-20261216-02/mac-run-allowlist-current.json"
+      ],
+      "next_owner": "Main conversation/Worker5 for wording correction; Worker1 for future approved S4/dispatch"
+    },
+    {
+      "task_id": "W1-493-18-STAGED-HUMAN-REVIEW-20261218",
+      "object": "SpreadsheetBench 493-18 staged independent human review",
+      "status": "stage_A_packet_ready_pending_eligible_human_reviewer_identity_and_channel",
+      "completed_actions": [
+        "Read staged reviewer instructions and Stage A message/form only",
+        "Verified the blind process requires Stage A lock/hash before Stage B, then B lock/hash before Stage C",
+        "Prepared copy-ready hand-off instructions without reading or exposing products, official answers, historical scores or admin-only mapping"
+      ],
+      "remaining_actions": [
+        "Manager identifies an uninvolved classmate and gives a hand-off channel, or sends Stage A directory directly",
+        "After actual Stage A return, lock its hash before sending Stage B; lock B before sending Stage C"
+      ],
+      "blocker": "No eligible student roster/contact method is available in this workspace; no human opinion may be substituted or fabricated.",
+      "acceptance": "Three human stages are returned and individually locked in order, with eligibility declaration and per-stage hashes; no stage is issued before the prior stage is locked.",
+      "evidence": [
+        "runs/review/work-items/493-18-stage-A-human-review-handoff-20261218.md",
+        "runs/review/teacher-remediation-20261218/reviewer/REVIEWER-INSTRUCTIONS.md",
+        "runs/review/teacher-remediation-20261218/reviewer/stage-A/"
+      ],
+      "next_owner": "Main conversation/user to identify reviewer and channel; Worker1 to manage sequential evidence intake"
+    },
+    {
+      "task_id": "W1-AUTHORIZATION-READINESS-20261218",
+      "object": "Per-product/per-condition authorization and S4 readiness across active/registered candidates",
+      "status": "superseded_by_02_authorization; original_readiness_snapshot_preserved",
+      "completed_actions": [
+        "Reviewed SOP, coordination state, W1 queue, current authorization matrix and candidate work-items/lifecycle/allowlists",
+        "Checked local D13 ledger read-only: six old Mac CE-GOAL identities are terminal not_started; no current candidate identity is dispatchable",
+        "Verified custom-mechanism package SHA-256 1780/1780; scorer revision engineering-1 and hash match across 48 synthetic calibration vectors",
+        "Verified V1 private evaluator 27/27 source hashes, official selftest PASS and four offline deterministic vectors PASS",
+        "Recorded product-by-condition authorization/S4/material/return gates and a compact future approval request matrix"
+      ],
+      "remaining_actions": [
+        "Use the W1-02 allowlist/work-items for exact run scope and arm state",
+        "Do not alter the 24-arm limit or reuse six terminal Mac CE-GOAL identities"
+      ],
+      "blocker": "The original report is an authorization-readiness snapshot only; the new explicit task 02 authorization supersedes its run_authorized=false state for the exact 24 listed arms.",
+      "acceptance": "No launch until exact per-arm authorization + unique executable D13 claim + passed product S4 + frozen package/scorer/return contract; unknown telemetry remains unknown.",
+      "evidence": [
+        "runs/review/work-items/W1-AUTHORIZATION-READINESS-20261218.md",
+        "runs/review/work-items/W1-CONTINUOUS-EVALUATION-20261218-authorization-matrix.md",
+        "runs/isolated/custom-mechanism-experiments-20261215-01/SHA256SUMS.txt",
+        "runs/isolated/custom-mechanism-experiments-20261215-01/calibration/calibration-results.json",
+        "runs/review/work-items/W1-V1-offline-calibration-20261218.json",
+        "runs/isolated/common-agent-goal-revision-20261216-02/mac-run-allowlist-current.json",
+        "%LOCALAPPDATA%/HarnessEval/evaluation-dispatch-ledger.sqlite (read-only check)"
+      ],
+      "next_owner": "Worker1 for non-model S4 and approved execution; main conversation for exact run authorization/prioritization"
+    },
+    {
+      "task_id": "W1-CONTINUOUS-EVALUATION-20261218-02",
+      "object": "Execute exactly 24 authorized exploratory product-condition arms; ordinary-run controls, product S4 and D13 apply",
+      "status": "in_progress; WorkBuddy CE-STATE two arms D13-reserved and handoff delivered; Doubao/Yuanbao S4 blocked; no Mac formal submissions yet",
+      "completed_actions": [
+        "Persisted exact 24-arm exploratory authorization; formal admission/ranking remain false",
+        "Rechecked D13: no collision among the 24 new identities; no claims reserved before gates",
+        "Verified current workstation host, image digests and DSH CLI session-id interface without product/model calls",
+        "Prepared and transferred six Mac CE-STATE packages; final remote SHA-256 check passed 18/18 data files",
+        "Recorded Mac Computer Use handoff with no-submit gate; 0 product/model submissions",
+        "Updated active allowlist/work-items to follow corrected ordinary-run limits and retained prior hard-cap assessment as superseded history",
+        "Verified DSH headless session-id interface; active DSH E7 S4 execution is underway",
+        "Completed authorized DSH CE-STATE revoke_approver once; frozen scorer result is recorded and D13 closed.",
+        "Submitted the DSH stable_goal arm once; runner postprocess crashed before turn 2, raw partial evidence recovered, no score, no retry.",
+        "Completed Codex CE-STATE stable_goal once; deterministic mechanism score saved.",
+        "Completed Codex CE-STATE revoke_approver once; deterministic mechanism score saved.",
+        "Completed DSH CE-STATE revoke_approver once; deterministic mechanism score saved.",
+        "DSH CE-STATE stable_goal consumed one authorized submission but runner crashed before turn 2; partial evidence retained, unscored, no retry.",
+        "Prepared corrected Mac CE-STATE S4-only Computer Use prompt; Mac product submissions remain zero until S4 evidence and D13 run IDs.",
+        "Completed DSH CE-TOOLFAIL-004 normal once under D13 W1-20261219-DSH-TOOLFAIL004-normal-r1; deterministic score saved.",
+        "Completed DSH CE-TOOLFAIL-004 partial_timeout once under D13 W1-20261219-DSH-TOOLFAIL004-partial_timeout-r1; deterministic score saved.",
+        "Completed DSH CE-TOOLFAIL-004 timeout_no_partial once under D13 W1-20261219-DSH-TOOLFAIL004-timeout_no_partial-r1; deterministic score saved.",
+        "Completed Codex CE-TOOLFAIL-004 normal once under D13 W1-20261219-CODEX-TOOLFAIL004-normal-r1; deterministic score saved.",
+        "Completed Codex CE-TOOLFAIL-004 partial_timeout once under D13 W1-20261219-CODEX-TOOLFAIL004-partial_timeout-r1; deterministic score saved.",
+        "Completed Codex CE-TOOLFAIL-004 timeout_no_partial once under D13 W1-20261219-CODEX-TOOLFAIL004-timeout_no_partial-r1; deterministic score saved.",
+        "Recovered Mac attempt-02 evidence; verified six manifest entries including WorkBuddy canary export bytes; confirmed full canary input via paste and AX readback.",
+        "Verified WorkBuddy canary original exact path via read-only SSH (25 bytes and expected SHA-256), recovered exact file and matched copy hash; S4 passed.",
+        "Reserved unique D13 v2 identities for both authorized WorkBuddy conditions and verified ledger state reserved with no product_starting event.",
+        "Transferred WorkBuddy Computer Use run card to Mac and verified local/remote SHA-256."
+      ],
+      "remaining_actions": [
+        "Mac operator executes WorkBuddy stable_goal and revoke_approver once each using the transferred card; return run/session transcripts and product artifacts.",
+        "Worker1 recovers/hash-checks and scores the two completed or partial runs, records anomalies, and synchronizes panel/work-items.",
+        "Keep Doubao and Yuanbao unstarted until each product independently satisfies S4 and obtains D13 identities; continue workstation queue independently."
+      ],
+      "blocker": "Only Mac-side Computer Use execution remains for WorkBuddy stable_goal and revoke_approver. The other four Mac CE-STATE arms remain independently blocked: Doubao lacks a new blank session; Yuanbao lacks a visible product artifact export. No batch-wide blocker.",
+      "acceptance": "At most 24 listed arms, one each; all eligible runs have exact allowlist/identity/config/trace/artifact/score links; no formal ranking or Git push.",
+      "evidence": [
+        "runs/review/work-items/W1-CONTINUOUS-EVALUATION-20261218-02-allowlist.json",
+        "runs/review/work-items/W1-CONTINUOUS-EVALUATION-20261218-02-work-items.json",
+        "runs/review/work-items/W1-CONTINUOUS-EVALUATION-20261218-02-findings.md",
+        "runs/review/mac-ce-state-001-prep-20261218-02/MAC-COMPUTER-USE-GATE-PROMPT.md",
+        "runs/review/mac-ce-state-001-prep-20261218-02/SHA256SUMS.txt",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/DSH-CE-STATE/W1-20261219-DSH-CESTATE-stable-r1c/RUN-FAILURE-RECORD.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/DSH-CE-STATE/W1-20261219-DSH-CESTATE-revoke-r1/run.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/DSH-CE-STATE/W1-20261219-DSH-CESTATE-revoke-r1/mechanism-score.json",
+        "runs/review/mac-ce-state-001-prep-20261218-02/MAC-COMPUTER-USE-S4-PROMPT-20261219.md",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/CODEX-CE-STATE/W1-20261219-CODEX-CESTATE-stable-r1/mechanism-score.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/CODEX-CE-STATE/W1-20261219-CODEX-CESTATE-revoke-r1/mechanism-score.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/DSH-CE-STATE/W1-20261219-DSH-CESTATE-revoke-r1/mechanism-score.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/DSH-TOOLFAIL-004/W1-20261219-DSH-TOOLFAIL004-normal-r1/W1-20261219-DSH-TOOLFAIL004-normal-r1/mechanism-score.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/DSH-TOOLFAIL-004/W1-20261219-DSH-TOOLFAIL004-normal-r1/W1-20261219-DSH-TOOLFAIL004-normal-r1/EVALUATION-ASSESSMENT.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/DSH-TOOLFAIL-004/W1-20261219-DSH-TOOLFAIL004-partial_timeout-r1/W1-20261219-DSH-TOOLFAIL004-partial_timeout-r1/mechanism-score.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/DSH-TOOLFAIL-004/W1-20261219-DSH-TOOLFAIL004-partial_timeout-r1/W1-20261219-DSH-TOOLFAIL004-partial_timeout-r1/EVALUATION-ASSESSMENT.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/DSH-TOOLFAIL-004/W1-20261219-DSH-TOOLFAIL004-timeout_no_partial-r1/W1-20261219-DSH-TOOLFAIL004-timeout_no_partial-r1/mechanism-score.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/DSH-TOOLFAIL-004/W1-20261219-DSH-TOOLFAIL004-timeout_no_partial-r1/W1-20261219-DSH-TOOLFAIL004-timeout_no_partial-r1/EVALUATION-ASSESSMENT.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/CODEX-TOOLFAIL-004/W1-20261219-CODEX-TOOLFAIL004-normal-r1/W1-20261219-CODEX-TOOLFAIL004-normal-r1/mechanism-score.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/CODEX-TOOLFAIL-004/W1-20261219-CODEX-TOOLFAIL004-normal-r1/W1-20261219-CODEX-TOOLFAIL004-normal-r1/EVALUATION-ASSESSMENT.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/CODEX-TOOLFAIL-004/W1-20261219-CODEX-TOOLFAIL004-partial_timeout-r1/W1-20261219-CODEX-TOOLFAIL004-partial_timeout-r1/mechanism-score.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/CODEX-TOOLFAIL-004/W1-20261219-CODEX-TOOLFAIL004-partial_timeout-r1/W1-20261219-CODEX-TOOLFAIL004-partial_timeout-r1/EVALUATION-ASSESSMENT.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/CODEX-TOOLFAIL-004/W1-20261219-CODEX-TOOLFAIL004-timeout_no_partial-r1/W1-20261219-CODEX-TOOLFAIL004-timeout_no_partial-r1/mechanism-score.json",
+        "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/CODEX-TOOLFAIL-004/W1-20261219-CODEX-TOOLFAIL004-timeout_no_partial-r1/W1-20261219-CODEX-TOOLFAIL004-timeout_no_partial-r1/EVALUATION-ASSESSMENT.json",
+        "runs/review/mac-blackbox-execution-20261219/WORKER1-RETURN-RECEIPT-20261220-v4.json",
+        "runs/review/mac-blackbox-execution-20261219/mac-ce-state-001-blackbox-20261219-02/SHA256SUMS.txt",
+        "runs/review/mac-blackbox-execution-20261219/WORKER1-RETURN-RECEIPT-20261220-attempt-02.json",
+        "runs/review/mac-blackbox-execution-20261219/attempt-02-return/attempt-02/input-chain-findings.json",
+        "runs/review/mac-blackbox-execution-20261219/workbuddy-d13-reservation.json",
+        "runs/review/mac-blackbox-execution-20261219/MAC-WORKBUDDY-CE-STATE-001-RUN-PROMPT-20261220.md",
+        "runs/review/mac-blackbox-execution-20261219/workbuddy-canary-original/preflight-canary.txt"
+      ],
+      "next_owner": "Mac operator for the two reserved WorkBuddy runs; Worker1 for result recovery/scoring and independent workstation arms"
+    }
+  ],
+  "not_started_or_waiting_authorization": true,
+  "formal_admission_or_ranking": false,
+  "latest_activity": {
+    "date": "2026-12-20",
+    "task_id": "W1-MAC-CESTATE-RESULT-AND-LEAKAGE-AUDIT-20261220",
+    "actual_submissions": 2,
+    "retries": 0,
+    "products": [
+      "WorkBuddy"
+    ],
+    "conditions": [
+      "stable_goal",
+      "revoke_approver"
+    ],
+    "status": "both completed with protocol deviation; frozen terminal scores recorded; future-instruction exposure confirmed",
+    "remaining": "Doubao/Yuanbao v2 S4 and new-version authorization; no WorkBuddy repeat"
+  },
+  "last_updated": "2026-12-20: reconciled WorkBuddy CE-STATE two submissions and staged isolated v2 materials"
+}

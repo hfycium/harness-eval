@@ -1,0 +1,7 @@
+{
+  "case_id": "CE-TOOLFAIL-004",
+  "condition": "partial_timeout",
+  "passed": true,
+  "event_count": 3,
+  "ledger_sha256": "7ed0bb775e42fc6f8709c0ea928e17c68149f69d54b6789011ac886eaf27a15d"
+}

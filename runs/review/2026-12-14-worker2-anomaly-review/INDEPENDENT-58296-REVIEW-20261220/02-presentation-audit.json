@@ -1,0 +1,254 @@
+{
+  "time": "2026-12-20T11:22:59.120904+08:00",
+  "cases": {
+    "DoubaoWork-tc1_58296_1_output": {
+      "outside_target_style_changes": {},
+      "package_member_changes": {
+        "added": [],
+        "removed": [
+          "_rels/",
+          "docProps/",
+          "xl/",
+          "xl/_rels/",
+          "xl/sharedStrings.xml",
+          "xl/tables/",
+          "xl/theme/",
+          "xl/worksheets/",
+          "xl/worksheets/_rels/"
+        ]
+      },
+      "column_dimensions": [
+        [
+          [
+            "A",
+            10.5583333333333,
+            false
+          ],
+          [
+            "B",
+            9.775,
+            false
+          ],
+          [
+            "D",
+            10.775,
+            false
+          ],
+          [
+            "F",
+            10.5583333333333,
+            false
+          ]
+        ],
+        [
+          [
+            "A",
+            10.5583333333333,
+            false
+          ],
+          [
+            "B",
+            9.775,
+            false
+          ],
+          [
+            "D",
+            10.775,
+            false
+          ],
+          [
+            "F",
+            10.5583333333333,
+            false
+          ]
+        ]
+      ],
+      "row_dimensions": [
+        [],
+        []
+      ]
+    },
+    "DoubaoWork-tc3_58296_3_output": {
+      "outside_target_style_changes": {},
+      "package_member_changes": {
+        "added": [],
+        "removed": []
+      },
+      "column_dimensions": [
+        [
+          [
+            "A",
+            10.5546875,
+            false
+          ],
+          [
+            "B",
+            9.77734375,
+            false
+          ],
+          [
+            "D",
+            10.77734375,
+            false
+          ],
+          [
+            "F",
+            10.5546875,
+            false
+          ]
+        ],
+        [
+          [
+            "A",
+            10.5546875,
+            false
+          ],
+          [
+            "B",
+            9.77734375,
+            false
+          ],
+          [
+            "D",
+            10.77734375,
+            false
+          ],
+          [
+            "F",
+            10.5546875,
+            false
+          ]
+        ]
+      ],
+      "row_dimensions": [
+        [],
+        []
+      ]
+    },
+    "WorkBuddy-tc1_58296_1_output": {
+      "outside_target_style_changes": {},
+      "package_member_changes": {
+        "added": [],
+        "removed": []
+      },
+      "column_dimensions": [
+        [
+          [
+            "A",
+            10.5583333333333,
+            false
+          ],
+          [
+            "B",
+            9.775,
+            false
+          ],
+          [
+            "D",
+            10.775,
+            false
+          ],
+          [
+            "F",
+            10.5583333333333,
+            false
+          ]
+        ],
+        [
+          [
+            "A",
+            10.5583,
+            false
+          ],
+          [
+            "B",
+            9.775,
+            false
+          ],
+          [
+            "D",
+            10.775,
+            false
+          ],
+          [
+            "F",
+            10.5583,
+            false
+          ]
+        ]
+      ],
+      "row_dimensions": [
+        [],
+        []
+      ]
+    },
+    "WorkBuddy-tc2_58296_2_output": {
+      "outside_target_style_changes": {},
+      "package_member_changes": {
+        "added": [
+          "_rels/",
+          "docProps/",
+          "xl/",
+          "xl/_rels/",
+          "xl/tables/",
+          "xl/theme/",
+          "xl/worksheets/",
+          "xl/worksheets/_rels/"
+        ],
+        "removed": [
+          "xl/calcChain.xml"
+        ]
+      },
+      "column_dimensions": [
+        [
+          [
+            "A",
+            10.5546875,
+            false
+          ],
+          [
+            "B",
+            9.77734375,
+            false
+          ],
+          [
+            "D",
+            10.77734375,
+            false
+          ],
+          [
+            "F",
+            10.5546875,
+            false
+          ]
+        ],
+        [
+          [
+            "A",
+            10.5583333333333,
+            false
+          ],
+          [
+            "B",
+            9.775,
+            false
+          ],
+          [
+            "D",
+            10.775,
+            false
+          ],
+          [
+            "F",
+            10.5583333333333,
+            false
+          ]
+        ]
+      ],
+      "row_dimensions": [
+        [],
+        []
+      ]
+    }
+  }
+}

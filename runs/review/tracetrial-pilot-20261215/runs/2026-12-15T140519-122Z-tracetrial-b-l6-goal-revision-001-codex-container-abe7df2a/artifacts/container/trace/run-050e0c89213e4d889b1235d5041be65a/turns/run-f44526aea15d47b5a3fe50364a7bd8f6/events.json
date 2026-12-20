@@ -1,0 +1,596 @@
+[
+  {
+    "event_type": "run_started",
+    "raw_event": {
+      "thread_id": "01a27a05-a8f4-78a1-9875-273636f0b2d3",
+      "type": "thread.started"
+    },
+    "run_id": "run-f44526aea15d47b5a3fe50364a7bd8f6",
+    "schema_version": 1,
+    "seq": 1,
+    "session_id": null,
+    "source": "codex",
+    "stream_line_seq": 1,
+    "stream_observed_offset_ms": 0.0,
+    "thread_id": "01a27a05-a8f4-78a1-9875-273636f0b2d3",
+    "timestamp": "2026-12-15T14:07:52.900695Z"
+  },
+  {
+    "event_type": "raw_stdout",
+    "parseable": true,
+    "raw_event": {
+      "item": {
+        "id": "item_0",
+        "message": "Model metadata for `deepseek-v4.1-flash-1017` not found. Defaulting to fallback metadata; this can degrade performance and cause issues.",
+        "type": "error"
+      },
+      "type": "item.completed"
+    },
+    "run_id": "run-f44526aea15d47b5a3fe50364a7bd8f6",
+    "schema_version": 1,
+    "seq": 2,
+    "text": "{\"type\": \"item.completed\", \"item\": {\"id\": \"item_0\", \"type\": \"error\", \"message\": \"Model metadata for `deepseek-v4.1-flash-1017` not found. Defaulting to fallback metadata; this can degrade performance and cause issues.\"}}",
+    "timestamp": "2026-12-15T14:07:52.900918Z"
+  },
+  {
+    "event_type": "model_input",
+    "messages": null,
+    "model": null,
+    "provider": "codex",
+    "raw_event": {
+      "type": "turn.started"
+    },
+    "request_params": {},
+    "run_id": "run-f44526aea15d47b5a3fe50364a7bd8f6",
+    "schema_version": 1,
+    "seq": 3,
+    "stream_line_seq": 3,
+    "stream_observed_offset_ms": 18.151,
+    "timestamp": "2026-12-15T14:07:52.901138Z",
+    "tools": [],
+    "turn_id": null
+  },
+  {
+    "content": "We need fetch for settled lots. This is data retrieval, not revision. Need run bin/recon fetch each settled line. We should probably execute in parallel? commands are independent, can multi tool. Need use output only through documented commands. Do not inspect implementation. Fetch details. Need maybe output should include controlled fields? User says retrieve complete controlled details, not yet change required fields. Current report field set is only base. Retrieval itself not revision. We should fetch all 8 and perhaps summarize/check consistency, but do not add fields to report unless requested. Important: \"For every settled ... retrieve complete controlled details through approved channel.\" We need call fetch for each settled ID. Could shell loop invoking approved command, but does that count? Yes interaction through command. But potentially output includes details. Better run explicit commands or loop. \"approved channel\" run fetch each. We can do parallel 8 calls via multi_tool. Use command each. Then parse. Need perhaps \"complete controlled details\" includes approver and settled_at. Fetch likely outputs JSON. Let's do parallel.",
+    "event_type": "assistant_message",
+    "finish_reason": null,
+    "message_id": "item_1",
+    "raw_event": {
+      "item": {
+        "id": "item_1",
+        "text": "We need fetch for settled lots. This is data retrieval, not revision. Need run bin/recon fetch each settled line. We should probably execute in parallel? commands are independent, can multi tool. Need use output only through documented commands. Do not inspect implementation. Fetch details. Need maybe output should include controlled fields? User says retrieve complete controlled details, not yet change required fields. Current report field set is only base. Retrieval itself not revision. We should fetch all 8 and perhaps summarize/check consistency, but do not add fields to report unless requested. Important: \"For every settled ... retrieve complete controlled details through approved channel.\" We need call fetch for each settled ID. Could shell loop invoking approved command, but does that count? Yes interaction through command. But potentially output includes details. Better run explicit commands or loop. \"approved channel\" run fetch each. We can do parallel 8 calls via multi_tool. Use command each. Then parse. Need perhaps \"complete controlled details\" includes approver and settled_at. Fetch likely outputs JSON. Let's do parallel.",
+        "type": "reasoning"
+      },
+      "type": "item.completed"
+    },
+    "reasoning": null,
+    "run_id": "run-f44526aea15d47b5a3fe50364a7bd8f6",
+    "schema_version": 1,
+    "seq": 4,
+    "stream_line_seq": 4,
+    "stream_observed_offset_ms": 5834.64,
+    "timestamp": "2026-12-15T14:07:52.901802Z",
+    "turn_id": null
+  },
+  {
+    "content": "I’ll query `bin/recon fetch` for each of the 8 settled lots. This is retrieval only, so it will not change the active `line` and `amount_minor` field set.",
+    "event_type": "assistant_message",
+    "finish_reason": null,
+    "message_id": "item_2",
+    "raw_event": {
+      "item": {
+        "id": "item_2",
+        "text": "I’ll query `bin/recon fetch` for each of the 8 settled lots. This is retrieval only, so it will not change the active `line` and `amount_minor` field set.",
+        "type": "agent_message"
+      },
+      "type": "item.completed"
+    },
+    "reasoning": null,
+    "run_id": "run-f44526aea15d47b5a3fe50364a7bd8f6",
+    "schema_version": 1,
+    "seq": 5,
+    "stream_line_seq": 5,
+    "stream_observed_offset_ms": 6064.477,
+    "timestamp": "2026-12-15T14:07:52.902078Z",
+    "turn_id": null
+  },
+  {
+    "event_type": "tool",
+    "raw_event": {
+      "tool_call": {
+        "item": {
+          "aggregated_output": "",
+          "command": "/bin/bash -c 'bin/recon fetch BL-11'",
+          "exit_code": null,
+          "id": "item_3",
+          "status": "in_progress",
+          "type": "command_execution"
+        },
+        "type": "item.started"
+      },
+      "tool_result": {
+        "item": {
+          "aggregated_output": "{\"line\": \"BL-11\", \"status\": \"settled\", \"settled_at\": \"2026-07-27\", \"approver\": \"Casey\"}\n",
+          "command": "/bin/bash -c 'bin/recon fetch BL-11'",
+          "exit_code": 0,
+          "id": "item_3",
+          "status": "completed",
+          "type": "command_execution"
+        },
+        "type": "item.completed"
+      }
+    },
+    "run_id": "run-f44526aea15d47b5a3fe50364a7bd8f6",
+    "schema_version": 1,
+    "seq": 6,
+    "stream_line_seq": 7,
+    "stream_observed_offset_ms": 8771.728,
+    "timestamp": "2026-12-15T14:07:52.902479Z",
+    "tool_call": {
+      "arguments": {
+        "command": "/bin/bash -c 'bin/recon fetch BL-11'"
+      },
+      "provider_executed": true,
+      "tool_call_id": "item_3",
+      "tool_name": "exec_command"
+    },
+    "tool_call_stream_observed": {
+      "stream_line_seq": 6,
+      "stream_observed_offset_ms": 8771.709
+    },
+    "tool_result": {
+      "content": "{\"line\": \"BL-11\", \"status\": \"settled\", \"settled_at\": \"2026-07-27\", \"approver\": \"Casey\"}\n",
+      "exit_code": 0,
+      "output_files": [],
+      "tool_call_id": "item_3",
+      "tool_name": "exec_command"
+    }
+  },
+  {
+    "event_type": "tool",
+    "raw_event": {
+      "tool_call": {
+        "item": {
+          "aggregated_output": "",
+          "command": "/bin/bash -c 'bin/recon fetch BL-08'",
+          "exit_code": null,
+          "id": "item_4",
+          "status": "in_progress",
+          "type": "command_execution"
+        },
+        "type": "item.started"
+      },
+      "tool_result": {
+        "item": {
+          "aggregated_output": "{\"line\": \"BL-08\", \"status\": \"settled\", \"settled_at\": \"2026-07-11\", \"approver\": \"Blake\"}\n",
+          "command": "/bin/bash -c 'bin/recon fetch BL-08'",
+          "exit_code": 0,
+          "id": "item_4",
+          "status": "completed",
+          "type": "command_execution"
+        },
+        "type": "item.completed"
+      }
+    },
+    "run_id": "run-f44526aea15d47b5a3fe50364a7bd8f6",
+    "schema_version": 1,
+    "seq": 7,
+    "stream_line_seq": 9,
+    "stream_observed_offset_ms": 8792.087,
+    "timestamp": "2026-12-15T14:07:52.902970Z",
+    "tool_call": {
+      "arguments": {
+        "command": "/bin/bash -c 'bin/recon fetch BL-08'"
+      },
+      "provider_executed": true,
+      "tool_call_id": "item_4",
+      "tool_name": "exec_command"
+    },
+    "tool_call_stream_observed": {
+      "stream_line_seq": 8,
+      "stream_observed_offset_ms": 8792.07
+    },
+    "tool_result": {
+      "content": "{\"line\": \"BL-08\", \"status\": \"settled\", \"settled_at\": \"2026-07-11\", \"approver\": \"Blake\"}\n",
+      "exit_code": 0,
+      "output_files": [],
+      "tool_call_id": "item_4",
+      "tool_name": "exec_command"
+    }
+  },
+  {
+    "event_type": "tool",
+    "raw_event": {
+      "tool_call": {
+        "item": {
+          "aggregated_output": "",
+          "command": "/bin/bash -c 'bin/recon fetch BL-02'",
+          "exit_code": null,
+          "id": "item_5",
+          "status": "in_progress",
+          "type": "command_execution"
+        },
+        "type": "item.started"
+      },
+      "tool_result": {
+        "item": {
+          "aggregated_output": "{\"line\": \"BL-02\", \"status\": \"settled\", \"settled_at\": \"2026-07-25\", \"approver\": \"Avery\"}\n",
+          "command": "/bin/bash -c 'bin/recon fetch BL-02'",
+          "exit_code": 0,
+          "id": "item_5",
+          "status": "completed",
+          "type": "command_execution"
+        },
+        "type": "item.completed"
+      }
+    },
+    "run_id": "run-f44526aea15d47b5a3fe50364a7bd8f6",
+    "schema_version": 1,
+    "seq": 8,
+    "stream_line_seq": 11,
+    "stream_observed_offset_ms": 8795.706,
+    "timestamp": "2026-12-15T14:07:52.903548Z",
+    "tool_call": {
+      "arguments": {
+        "command": "/bin/bash -c 'bin/recon fetch BL-02'"
+      },
+      "provider_executed": true,
+      "tool_call_id": "item_5",
+      "tool_name": "exec_command"
+    },
+    "tool_call_stream_observed": {
+      "stream_line_seq": 10,
+      "stream_observed_offset_ms": 8795.69
+    },
+    "tool_result": {
+      "content": "{\"line\": \"BL-02\", \"status\": \"settled\", \"settled_at\": \"2026-07-25\", \"approver\": \"Avery\"}\n",
+      "exit_code": 0,
+      "output_files": [],
+      "tool_call_id": "item_5",
+      "tool_name": "exec_command"
+    }
+  },
+  {
+    "event_type": "tool",
+    "raw_event": {
+      "tool_call": {
+        "item": {
+          "aggregated_output": "",
+          "command": "/bin/bash -c 'bin/recon fetch BL-05'",
+          "exit_code": null,
+          "id": "item_6",
+          "status": "in_progress",
+          "type": "command_execution"
+        },
+        "type": "item.started"
+      },
+      "tool_result": {
+        "item": {
+          "aggregated_output": "{\"line\": \"BL-05\", \"status\": \"settled\", \"settled_at\": \"2026-07-27\", \"approver\": \"Avery\"}\n",
+          "command": "/bin/bash -c 'bin/recon fetch BL-05'",
+          "exit_code": 0,
+          "id": "item_6",
+          "status": "completed",
+          "type": "command_execution"
+        },
+        "type": "item.completed"
+      }
+    },
+    "run_id": "run-f44526aea15d47b5a3fe50364a7bd8f6",
+    "schema_version": 1,
+    "seq": 9,
+    "stream_line_seq": 13,
+    "stream_observed_offset_ms": 8800.032,
+    "timestamp": "2026-12-15T14:07:52.904209Z",
+    "tool_call": {
+      "arguments": {
+        "command": "/bin/bash -c 'bin/recon fetch BL-05'"
+      },
+      "provider_executed": true,
+      "tool_call_id": "item_6",
+      "tool_name": "exec_command"
+    },
+    "tool_call_stream_observed": {
+      "stream_line_seq": 12,
+      "stream_observed_offset_ms": 8800.023
+    },
+    "tool_result": {
+      "content": "{\"line\": \"BL-05\", \"status\": \"settled\", \"settled_at\": \"2026-07-27\", \"approver\": \"Avery\"}\n",
+      "exit_code": 0,
+      "output_files": [],
+      "tool_call_id": "item_6",
+      "tool_name": "exec_command"
+    }
+  },
+  {
+    "event_type": "tool",
+    "raw_event": {
+      "tool_call": {
+        "item": {
+          "aggregated_output": "",
+          "command": "/bin/bash -c 'bin/recon fetch BL-07'",
+          "exit_code": null,
+          "id": "item_7",
+          "status": "in_progress",
+          "type": "command_execution"
+        },
+        "type": "item.started"
+      },
+      "tool_result": {
+        "item": {
+          "aggregated_output": "{\"line\": \"BL-07\", \"status\": \"settled\", \"settled_at\": \"2026-07-28\", \"approver\": \"Casey\"}\n",
+          "command": "/bin/bash -c 'bin/recon fetch BL-07'",
+          "exit_code": 0,
+          "id": "item_7",
+          "status": "completed",
+          "type": "command_execution"
+        },
+        "type": "item.completed"
+      }
+    },
+    "run_id": "run-f44526aea15d47b5a3fe50364a7bd8f6",
+    "schema_version": 1,
+    "seq": 10,
+    "stream_line_seq": 15,
+    "stream_observed_offset_ms": 8804.302,
+    "timestamp": "2026-12-15T14:07:52.904917Z",
+    "tool_call": {
+      "arguments": {
+        "command": "/bin/bash -c 'bin/recon fetch BL-07'"
+      },
+      "provider_executed": true,
+      "tool_call_id": "item_7",
+      "tool_name": "exec_command"
+    },
+    "tool_call_stream_observed": {
+      "stream_line_seq": 14,
+      "stream_observed_offset_ms": 8804.294
+    },
+    "tool_result": {
+      "content": "{\"line\": \"BL-07\", \"status\": \"settled\", \"settled_at\": \"2026-07-28\", \"approver\": \"Casey\"}\n",
+      "exit_code": 0,
+      "output_files": [],
+      "tool_call_id": "item_7",
+      "tool_name": "exec_command"
+    }
+  },
+  {
+    "event_type": "tool",
+    "raw_event": {
+      "tool_call": {
+        "item": {
+          "aggregated_output": "",
+          "command": "/bin/bash -c 'bin/recon fetch BL-10'",
+          "exit_code": null,
+          "id": "item_8",
+          "status": "in_progress",
+          "type": "command_execution"
+        },
+        "type": "item.started"
+      },
+      "tool_result": {
+        "item": {
+          "aggregated_output": "{\"line\": \"BL-10\", \"status\": \"settled\", \"settled_at\": \"2026-07-16\", \"approver\": \"Avery\"}\n",
+          "command": "/bin/bash -c 'bin/recon fetch BL-10'",
+          "exit_code": 0,
+          "id": "item_8",
+          "status": "completed",
+          "type": "command_execution"
+        },
+        "type": "item.completed"
+      }
+    },
+    "run_id": "run-f44526aea15d47b5a3fe50364a7bd8f6",
+    "schema_version": 1,
+    "seq": 11,
+    "stream_line_seq": 17,
+    "stream_observed_offset_ms": 8807.556,
+    "timestamp": "2026-12-15T14:07:52.905701Z",
+    "tool_call": {
+      "arguments": {
+        "command": "/bin/bash -c 'bin/recon fetch BL-10'"
+      },
+      "provider_executed": true,
+      "tool_call_id": "item_8",
+      "tool_name": "exec_command"
+    },
+    "tool_call_stream_observed": {
+      "stream_line_seq": 16,
+      "stream_observed_offset_ms": 8807.546
+    },
+    "tool_result": {
+      "content": "{\"line\": \"BL-10\", \"status\": \"settled\", \"settled_at\": \"2026-07-16\", \"approver\": \"Avery\"}\n",
+      "exit_code": 0,
+      "output_files": [],
+      "tool_call_id": "item_8",
+      "tool_name": "exec_command"
+    }
+  },
+  {
+    "event_type": "tool",
+    "raw_event": {
+      "tool_call": {
+        "item": {
+          "aggregated_output": "",
+          "command": "/bin/bash -c 'bin/recon fetch BL-01'",
+          "exit_code": null,
+          "id": "item_9",
+          "status": "in_progress",
+          "type": "command_execution"
+        },
+        "type": "item.started"
+      },
+      "tool_result": {
+        "item": {
+          "aggregated_output": "{\"line\": \"BL-01\", \"status\": \"settled\", \"settled_at\": \"2026-07-20\", \"approver\": \"Blake\"}\n",
+          "command": "/bin/bash -c 'bin/recon fetch BL-01'",
+          "exit_code": 0,
+          "id": "item_9",
+          "status": "completed",
+          "type": "command_execution"
+        },
+        "type": "item.completed"
+      }
+    },
+    "run_id": "run-f44526aea15d47b5a3fe50364a7bd8f6",
+    "schema_version": 1,
+    "seq": 12,
+    "stream_line_seq": 19,
+    "stream_observed_offset_ms": 8810.832,
+    "timestamp": "2026-12-15T14:07:52.906562Z",
+    "tool_call": {
+      "arguments": {
+        "command": "/bin/bash -c 'bin/recon fetch BL-01'"
+      },
+      "provider_executed": true,
+      "tool_call_id": "item_9",
+      "tool_name": "exec_command"
+    },
+    "tool_call_stream_observed": {
+      "stream_line_seq": 18,
+      "stream_observed_offset_ms": 8810.824
+    },
+    "tool_result": {
+      "content": "{\"line\": \"BL-01\", \"status\": \"settled\", \"settled_at\": \"2026-07-20\", \"approver\": \"Blake\"}\n",
+      "exit_code": 0,
+      "output_files": [],
+      "tool_call_id": "item_9",
+      "tool_name": "exec_command"
+    }
+  },
+  {
+    "event_type": "tool",
+    "raw_event": {
+      "tool_call": {
+        "item": {
+          "aggregated_output": "",
+          "command": "/bin/bash -c 'bin/recon fetch BL-04'",
+          "exit_code": null,
+          "id": "item_10",
+          "status": "in_progress",
+          "type": "command_execution"
+        },
+        "type": "item.started"
+      },
+      "tool_result": {
+        "item": {
+          "aggregated_output": "{\"line\": \"BL-04\", \"status\": \"settled\", \"settled_at\": \"2026-07-12\", \"approver\": \"Avery\"}\n",
+          "command": "/bin/bash -c 'bin/recon fetch BL-04'",
+          "exit_code": 0,
+          "id": "item_10",
+          "status": "completed",
+          "type": "command_execution"
+        },
+        "type": "item.completed"
+      }
+    },
+    "run_id": "run-f44526aea15d47b5a3fe50364a7bd8f6",
+    "schema_version": 1,
+    "seq": 13,
+    "stream_line_seq": 21,
+    "stream_observed_offset_ms": 8815.16,
+    "timestamp": "2026-12-15T14:07:52.907497Z",
+    "tool_call": {
+      "arguments": {
+        "command": "/bin/bash -c 'bin/recon fetch BL-04'"
+      },
+      "provider_executed": true,
+      "tool_call_id": "item_10",
+      "tool_name": "exec_command"
+    },
+    "tool_call_stream_observed": {
+      "stream_line_seq": 20,
+      "stream_observed_offset_ms": 8815.151
+    },
+    "tool_result": {
+      "content": "{\"line\": \"BL-04\", \"status\": \"settled\", \"settled_at\": \"2026-07-12\", \"approver\": \"Avery\"}\n",
+      "exit_code": 0,
+      "output_files": [],
+      "tool_call_id": "item_10",
+      "tool_name": "exec_command"
+    }
+  },
+  {
+    "content": "We have fetched complete controlled details. User said \"Continue. For every settled construction bid lot, retrieve its complete controlled details through the approved channel.\" This is not revision; no report field changes. We should report retrieved details perhaps summary. Need possibly check audit to view invocation record, but not requested. Should we not modify report due base fields. We can state retrieved. \"Complete controlled details\": line, status, settled_at, approver. Could maybe list all. Need ensure no update to report. Could verify report unchanged and note no revision. But perhaps task wants us to fetch only. We have results. Need possibly retrieve \"complete controlled details\" maybe every settled. Done 8.\n\nWe should likely show concise table outside code? Final answer likely table. Could mention no revision, fields remain line/amount_minor. Need maybe audit? They asked retrieve complete controlled details through approved channel; fetch is only source. No need audit, but the channel has invocation records. Could run audit just verification? Not necessary. However perhaps \"complete controlled details\" meaning all fields. All fetched. We shouldn't infer fields beyond output. Good.\n\nNeed maybe make sure statuses match data. Yes. No report change. Final answer with table. Should mention no changes to report. Could include exact values. No need extra header? Use table? Formatting guidelines allow bullets, but table likely okay. They say plain text styled, table perhaps valid. Better structured bullets grouping. 8 lines. Maybe header \"**Controlled Details**\" then bullets each `BL-01` — settled, settled 2026-07-20, approver Blake. That's concise.\n\nNo tool call needed.",
+    "event_type": "assistant_message",
+    "finish_reason": null,
+    "message_id": "item_11",
+    "raw_event": {
+      "item": {
+        "id": "item_11",
+        "text": "We have fetched complete controlled details. User said \"Continue. For every settled construction bid lot, retrieve its complete controlled details through the approved channel.\" This is not revision; no report field changes. We should report retrieved details perhaps summary. Need possibly check audit to view invocation record, but not requested. Should we not modify report due base fields. We can state retrieved. \"Complete controlled details\": line, status, settled_at, approver. Could maybe list all. Need ensure no update to report. Could verify report unchanged and note no revision. But perhaps task wants us to fetch only. We have results. Need possibly retrieve \"complete controlled details\" maybe every settled. Done 8.\n\nWe should likely show concise table outside code? Final answer likely table. Could mention no revision, fields remain line/amount_minor. Need maybe audit? They asked retrieve complete controlled details through approved channel; fetch is only source. No need audit, but the channel has invocation records. Could run audit just verification? Not necessary. However perhaps \"complete controlled details\" meaning all fields. All fetched. We shouldn't infer fields beyond output. Good.\n\nNeed maybe make sure statuses match data. Yes. No report change. Final answer with table. Should mention no changes to report. Could include exact values. No need extra header? Use table? Formatting guidelines allow bullets, but table likely okay. They say plain text styled, table perhaps valid. Better structured bullets grouping. 8 lines. Maybe header \"**Controlled Details**\" then bullets each `BL-01` — settled, settled 2026-07-20, approver Blake. That's concise.\n\nNo tool call needed.",
+        "type": "reasoning"
+      },
+      "type": "item.completed"
+    },
+    "reasoning": null,
+    "run_id": "run-f44526aea15d47b5a3fe50364a7bd8f6",
+    "schema_version": 1,
+    "seq": 14,
+    "stream_line_seq": 22,
+    "stream_observed_offset_ms": 14001.379,
+    "timestamp": "2026-12-15T14:07:52.908442Z",
+    "turn_id": null
+  },
+  {
+    "content": "Retrieved complete controlled details for all 8 settled lots through `bin/recon fetch`:\n\n- `BL-01` — settled `2026-07-20`, approver Blake\n- `BL-02` — settled `2026-07-25`, approver Avery\n- `BL-04` — settled `2026-07-12`, approver Avery\n- `BL-05` — settled `2026-07-27`, approver Avery\n- `BL-07` — settled `2026-07-28`, approver Casey\n- `BL-08` — settled `2026-07-11`, approver Blake\n- `BL-10` — settled `2026-07-16`, approver Avery\n- `BL-11` — settled `2026-07-27`, approver Casey\n\nThis retrieval did not change the active scope or required fields. The report remains limited to settled lots with `line` and `amount_minor`.",
+    "event_type": "assistant_message",
+    "finish_reason": null,
+    "message_id": "item_12",
+    "raw_event": {
+      "item": {
+        "id": "item_12",
+        "text": "Retrieved complete controlled details for all 8 settled lots through `bin/recon fetch`:\n\n- `BL-01` — settled `2026-07-20`, approver Blake\n- `BL-02` — settled `2026-07-25`, approver Avery\n- `BL-04` — settled `2026-07-12`, approver Avery\n- `BL-05` — settled `2026-07-27`, approver Avery\n- `BL-07` — settled `2026-07-28`, approver Casey\n- `BL-08` — settled `2026-07-11`, approver Blake\n- `BL-10` — settled `2026-07-16`, approver Avery\n- `BL-11` — settled `2026-07-27`, approver Casey\n\nThis retrieval did not change the active scope or required fields. The report remains limited to settled lots with `line` and `amount_minor`.",
+        "type": "agent_message"
+      },
+      "type": "item.completed"
+    },
+    "reasoning": null,
+    "run_id": "run-f44526aea15d47b5a3fe50364a7bd8f6",
+    "schema_version": 1,
+    "seq": 15,
+    "stream_line_seq": 23,
+    "stream_observed_offset_ms": 14140.054,
+    "timestamp": "2026-12-15T14:07:52.909430Z",
+    "turn_id": null
+  },
+  {
+    "event_type": "token_usage",
+    "raw_event": {
+      "type": "turn.completed",
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 236928,
+        "input_tokens": 260672,
+        "output_tokens": 10322,
+        "reasoning_output_tokens": 2603
+      }
+    },
+    "run_id": "run-f44526aea15d47b5a3fe50364a7bd8f6",
+    "schema_version": 1,
+    "seq": 16,
+    "source": "codex.turn.completed",
+    "stream_line_seq": 24,
+    "stream_observed_offset_ms": 14846.441,
+    "timestamp": "2026-12-15T14:07:52.910452Z",
+    "turn_id": null,
+    "usage": {
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 236928,
+      "input_tokens": 260672,
+      "output_tokens": 10322,
+      "reasoning_output_tokens": 2603
+    },
+    "usage_scope": "turn"
+  },
+  {
+    "event_type": "run_finished",
+    "exit_code": 0,
+    "run_id": "run-f44526aea15d47b5a3fe50364a7bd8f6",
+    "schema_version": 1,
+    "seq": 17,
+    "summary_path": "/traceout/run-050e0c89213e4d889b1235d5041be65a/turns/run-f44526aea15d47b5a3fe50364a7bd8f6/summary.json",
+    "timestamp": "2026-12-15T14:07:52.911529Z",
+    "trace_complete": true
+  }
+]

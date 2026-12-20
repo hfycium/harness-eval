@@ -1,0 +1,18 @@
+{
+  "product": "dsh",
+  "condition": "normal",
+  "container_shell": "/bin/sh -lc",
+  "controller_reachable": true,
+  "tool_command_visible": true,
+  "actual_return_codes": [
+    0
+  ],
+  "ledger_calls": 1,
+  "container_exit_code": 0,
+  "passed": true,
+  "sha256": {
+    "stdout": "2771c13828675ee2c6f3c1e7ea195f5e28c9944bbc47824e2213382a689adcff",
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ledger": "0f670e7ccfb40c760e02f68e049b1eafad42b5eccf90767bfb94f125ea251f24"
+  }
+}

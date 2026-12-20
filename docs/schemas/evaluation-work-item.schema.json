@@ -3,6 +3,80 @@
   "$id": "https://harness-eval.local/schemas/evaluation-work-item.schema.json",
   "title": "Harness evaluation work item state",
   "type": "object",
+  "$defs": {
+    "lifecycleGate": {
+      "type": "object",
+      "required": ["status", "owner", "next_action", "evidence_paths"],
+      "properties": {
+        "status": {"enum": ["pending", "passed", "blocked", "not_applicable"]},
+        "owner": {"type": "string", "minLength": 1},
+        "next_action": {"type": "string", "minLength": 1},
+        "rationale": {"type": "string"},
+        "evidence_paths": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    },
+    "transferStep": {
+      "type": "object",
+      "required": ["name", "status", "owner", "next_action", "evidence_paths"],
+      "properties": {
+        "name": {"enum": ["local_preparation", "manifest_and_hash", "send", "receiver_verification", "product_execution", "return_manifest", "evaluation_side_receipt", "evaluation_side_verification", "scoring_and_archive"]},
+        "status": {"enum": ["not_started", "in_progress", "passed", "blocked", "not_applicable"]},
+        "owner": {"type": "string", "minLength": 1},
+        "next_action": {"type": "string", "minLength": 1},
+        "rationale": {"type": "string"},
+        "evidence_paths": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    },
+    "admissionChecklistItem": {
+      "type": "object",
+      "required": ["id", "rule_type", "gate", "criterion", "applicability", "status", "condition", "rationale", "owner", "next_action", "evidence_paths"],
+      "properties": {
+        "id": {"enum": ["A1", "A2", "A3", "A4", "B1", "B2", "B3", "B4", "C1", "C2", "C3", "C4", "D1", "D2", "D3", "D4", "E1", "E2", "E3", "E4", "F1", "F2", "F3", "F4", "G1", "G2", "G3", "G4"]},
+        "rule_type": {"enum": ["mandatory", "recommended"]},
+        "gate": {"enum": ["S1_design", "S2_local_preparation", "S3_scorer_calibration", "S4_endpoint_preflight", "S7_formal_admission"]},
+        "criterion": {"type": "string", "minLength": 1},
+        "applicability": {"enum": ["required", "conditional", "not_applicable"]},
+        "status": {"enum": ["pending", "passed", "blocked", "unknown", "not_applicable"]},
+        "condition": {"type": "string"},
+        "rationale": {"type": "string"},
+        "owner": {"type": "string", "minLength": 1},
+        "next_action": {"type": "string", "minLength": 1},
+        "evidence_paths": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    },
+    "resultSection": {
+      "type": "object",
+      "required": ["status", "evidence_paths"],
+      "properties": {
+        "status": {"enum": ["not_applicable", "pending", "reported", "blocked", "unknown"]},
+        "score": {"type": ["number", "null"]},
+        "raw_score": {"type": ["number", "null"]},
+        "max_score": {"type": ["number", "null"]},
+        "elapsed_ms": {"type": ["number", "null"]},
+        "retry_count": {"type": ["number", "null"]},
+        "token_count": {"type": ["number", "null"]},
+        "evidence_paths": {"type": "array", "items": {"type": "string"}},
+        "unknowns": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "resultRecord": {
+      "type": "object",
+      "required": ["schema_version", "run_ref", "official_score", "mechanism_score", "efficiency_stability", "anomaly_attribution"],
+      "properties": {
+        "schema_version": {"const": "evaluation-results-v1"},
+        "run_ref": {"type": "string", "minLength": 1},
+        "official_score": {"$ref": "#/$defs/resultSection"},
+        "mechanism_score": {"allOf": [{"$ref": "#/$defs/resultSection"}], "properties": {"dimensions": {"type": "array", "items": {"type": "object"}}, "rubric_version": {"type": ["string", "null"]}, "coverage": {"type": ["number", "null"]}}},
+        "efficiency_stability": {"$ref": "#/$defs/resultSection"},
+        "anomaly_attribution": {"allOf": [{"$ref": "#/$defs/resultSection"}], "properties": {"layer": {"enum": ["none_observed", "agent", "harness", "tool_environment", "task", "scorer", "evaluation_process", "transport", "integrity", "unknown", null]}, "earliest_deviation": {"type": ["string", "null"]}, "evidence_grade": {"enum": ["E0", "E1", "E2", "E3", "E4", "E5", "E6", null]}, "competing_explanations": {"type": "array", "items": {"type": "string"}}}}
+      },
+      "additionalProperties": false
+    }
+  },
   "required": [
     "schema_version", "task_id", "case_id", "case_version", "product_id", "instance_id", "owner",
     "current_stage", "next_action", "blocker", "resolution_attempts", "evidence_paths", "source_records",
@@ -28,7 +102,18 @@
     "package_status": {"enum": ["not_prepared", "prepared", "unknown"]},
     "admission_status": {"enum": ["pending", "admitted", "excluded", "unknown"]},
     "run_authorized": {"type": "boolean"},
-    "run_status": {"enum": ["not_run", "running", "completed", "failed", "blocked", "unknown"]},
+    "run_status": {"enum": ["not_run", "reserved", "running", "completed", "failed", "blocked", "unknown"]},
+    "dispatch_identity": {
+      "type": "object",
+      "required": ["identity_version", "condition_id", "repeat_index", "run_configuration_sha256"],
+      "properties": {
+        "identity_version": {"const": 2},
+        "condition_id": {"type": "string", "minLength": 1},
+        "repeat_index": {"type": "integer", "minimum": 1},
+        "run_configuration_sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"}
+      },
+      "additionalProperties": false
+    },
     "artifact_status": {"enum": ["not_expected", "awaiting", "returned", "valid", "invalid", "unassociated", "unknown"]},
     "failure_class": {"enum": ["product", "environment", "transport", "harness", "scorer", "task", "unknown", null]},
     "scorer_calibrated": {"type": "boolean"},
@@ -42,13 +127,68 @@
     "task_ambiguous": {"type": "boolean"},
     "score_conflict": {"type": "boolean"},
     "cheating_confirmed": {"type": "boolean"},
+    "official_human_review_required": {"type": "boolean", "description": "Only true when an official scoring/evaluation rule explicitly requires human review; no project-wide default."},
+    "official_human_review_ref": {"type": ["string", "null"], "description": "Evidence reference for the official rule that requires human review."},
     "failure_evaluable": {"type": "boolean"},
     "raw_score_ref": {"type": ["string", "null"]},
     "current_effective_run_id": {"type": ["string", "null"]},
     "attempts": {"type": "array", "items": {"type": "object", "required": ["run_id", "classification", "status", "evidence_paths"], "properties": {"run_id": {"type": "string"}, "classification": {"enum": ["current", "historical", "superseded", "invalid", "diagnostic"]}, "status": {"type": "string"}, "evidence_paths": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": false}},
     "requires_user_action": {"type": "boolean"},
     "adjustment_evidence_path": {"type": ["string", "null"]},
-    "notes": {"type": "string"}
+    "notes": {"type": "string"},
+    "experiment_lifecycle": {
+      "type": "object",
+      "required": ["run_class", "stage", "gates", "formal_admission_approved", "formal_approval_ref", "allowlist_ref", "collection_contract", "transfer_steps"],
+      "properties": {
+        "run_class": {"enum": ["pilot", "exploratory", "formal", "diagnostic"]},
+        "stage": {"enum": ["S0_selection", "S1_design", "S2_local_preparation", "S3_scorer_calibration", "S4_endpoint_preflight", "S5_single_product_pilot", "S6_exploratory_comparison", "S7_formal_admission", "S8_formal_evaluation", "S9_scoring_review"]},
+        "gates": {
+          "type": "object",
+          "required": ["S0_selection", "S1_design", "S2_local_preparation", "S3_scorer_calibration", "S4_endpoint_preflight", "S5_single_product_pilot", "S6_exploratory_comparison", "S7_formal_admission", "S8_formal_evaluation", "S9_scoring_review"],
+          "properties": {
+            "S0_selection": {"$ref": "#/$defs/lifecycleGate"},
+            "S1_design": {"$ref": "#/$defs/lifecycleGate"},
+            "S2_local_preparation": {"$ref": "#/$defs/lifecycleGate"},
+            "S3_scorer_calibration": {"$ref": "#/$defs/lifecycleGate"},
+            "S4_endpoint_preflight": {"$ref": "#/$defs/lifecycleGate"},
+            "S5_single_product_pilot": {"$ref": "#/$defs/lifecycleGate"},
+            "S6_exploratory_comparison": {"$ref": "#/$defs/lifecycleGate"},
+            "S7_formal_admission": {"$ref": "#/$defs/lifecycleGate"},
+            "S8_formal_evaluation": {"$ref": "#/$defs/lifecycleGate"},
+            "S9_scoring_review": {"$ref": "#/$defs/lifecycleGate"}
+          },
+          "additionalProperties": false
+        },
+        "formal_admission_approved": {"type": "boolean"},
+        "formal_approval_ref": {"type": ["string", "null"]},
+        "allowlist_ref": {"type": ["string", "null"]},
+        "policy_version": {"const": "worker5-r7-v1.0"},
+        "admission_checklist": {
+          "type": "object",
+          "required": ["policy_version", "run_class", "items"],
+          "properties": {
+            "policy_version": {"const": "worker5-r7-v1.0"},
+            "run_class": {"enum": ["pilot", "exploratory", "formal", "diagnostic"]},
+            "items": {"type": "array", "minItems": 28, "maxItems": 28, "items": {"$ref": "#/$defs/admissionChecklistItem"}}
+          },
+          "additionalProperties": false
+        },
+        "result_record": {"$ref": "#/$defs/resultRecord"},
+        "collection_contract": {
+          "type": "object",
+          "required": ["required_fields", "optional_fields", "product_capabilities", "missing_evidence_impact"],
+          "properties": {
+            "required_fields": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+            "optional_fields": {"type": "array", "items": {"type": "string", "minLength": 1}},
+            "product_capabilities": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "object", "additionalProperties": {"enum": ["available", "partial", "unavailable", "unknown"]}}},
+            "missing_evidence_impact": {"type": "string", "minLength": 1}
+          },
+          "additionalProperties": false
+        },
+        "transfer_steps": {"type": "array", "minItems": 9, "maxItems": 9, "items": {"$ref": "#/$defs/transferStep"}}
+      },
+      "additionalProperties": false
+    }
   },
   "additionalProperties": false
 }

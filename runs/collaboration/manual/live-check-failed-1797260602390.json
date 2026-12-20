@@ -1,0 +1,21 @@
+{
+  "startedAt": "2026-12-14T15:03:22.301Z",
+  "workDir": "D:\\temp\\harness-collab-live-manual-pWMQHn",
+  "databasePath": "D:\\temp\\harness-collab-live-manual-pWMQHn\\live-manual.sqlite",
+  "steps": [
+    {
+      "at": "2026-12-14T15:03:22.358Z",
+      "name": "service-started",
+      "base": "http://127.0.0.1:9252",
+      "databasePath": "D:\\temp\\harness-collab-live-manual-pWMQHn\\live-manual.sqlite"
+    }
+  ],
+  "assertions": [],
+  "finishedAt": "2026-12-14T15:03:22.390Z",
+  "ok": false,
+  "failure": {
+    "code": "UNAUTHENTICATED",
+    "message": "Local browser session is missing or expired",
+    "details": null
+  }
+}

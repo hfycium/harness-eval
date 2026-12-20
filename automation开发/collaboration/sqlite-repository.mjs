@@ -21,7 +21,7 @@ function fail(code, message, status = 400, details = null) {
 }
 
 export function openCollaborationRepository(databasePath) {
-  const dbSchemaVersion = 2;
+  const dbSchemaVersion = 4;
   const db = new DatabaseSync(databasePath);
   db.exec('PRAGMA foreign_keys=ON; PRAGMA busy_timeout=3000; PRAGMA journal_mode=WAL;');
   const userVersion = Number(db.prepare('PRAGMA user_version').get().user_version || 0);
@@ -70,7 +70,8 @@ export function openCollaborationRepository(databasePath) {
       owner_instance_id TEXT,
       created_at TEXT NOT NULL,
       updated_at TEXT NOT NULL,
-      last_error TEXT
+      last_error TEXT,
+      transport TEXT NOT NULL DEFAULT 'native'
     );
     CREATE INDEX IF NOT EXISTS dispatches_task_idx ON dispatches(task_id, created_at);
     CREATE INDEX IF NOT EXISTS dispatches_thread_state_idx ON dispatches(thread_id, state);
@@ -84,10 +85,36 @@ export function openCollaborationRepository(databasePath) {
       event_json TEXT NOT NULL,
       UNIQUE(dispatch_id, seq)
     );
+    CREATE TABLE IF NOT EXISTS thread_dispatch_queue (
+      queue_id TEXT PRIMARY KEY,
+      task_id TEXT NOT NULL UNIQUE REFERENCES tasks(task_id),
+      thread_id TEXT NOT NULL,
+      sequence INTEGER NOT NULL,
+      state TEXT NOT NULL CHECK (state IN ('queued','claimed','completed','canceled')),
+      attempt INTEGER NOT NULL DEFAULT 0,
+      active_dispatch_id TEXT,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL,
+      UNIQUE(thread_id, sequence)
+    );
+    CREATE TABLE IF NOT EXISTS thread_dispatch_queue_events (
+      event_id TEXT PRIMARY KEY,
+      queue_id TEXT NOT NULL REFERENCES thread_dispatch_queue(queue_id),
+      task_id TEXT NOT NULL,
+      seq INTEGER NOT NULL,
+      type TEXT NOT NULL,
+      at TEXT NOT NULL,
+      event_json TEXT NOT NULL,
+      UNIQUE(queue_id, seq)
+    );
   `);
   if (userVersion === 1) {
     db.exec('ALTER TABLE dispatches ADD COLUMN owner_pid INTEGER');
     db.exec('ALTER TABLE dispatches ADD COLUMN owner_instance_id TEXT');
+  }
+  if (userVersion > 0 && userVersion < 4) {
+    const columns = db.prepare('PRAGMA table_info(dispatches)').all().map(row => row.name);
+    if (!columns.includes('transport')) db.exec("ALTER TABLE dispatches ADD COLUMN transport TEXT NOT NULL DEFAULT 'native'");
   }
   if (userVersion < dbSchemaVersion) db.exec(`PRAGMA user_version=${dbSchemaVersion}`);
 
@@ -171,6 +198,17 @@ export function openCollaborationRepository(databasePath) {
     return task;
   }
 
+  function snapshotWithThreadQueues() {
+    const snapshot = store.getSnapshot();
+    return {
+      ...snapshot,
+      tasks: snapshot.tasks.map(task => {
+        const row = db.prepare('SELECT sequence,state,attempt FROM thread_dispatch_queue WHERE task_id=?').get(task.id);
+        return row ? { ...task, threadQueue: { sequence: row.sequence, state: row.state, attempt: row.attempt } } : task;
+      })
+    };
+  }
+
   function dispatchFromRow(row) {
     if (!row) return null;
     const events = db.prepare('SELECT event_json FROM dispatch_events WHERE dispatch_id=? ORDER BY seq').all(row.dispatch_id).map(item => JSON.parse(item.event_json));
@@ -179,6 +217,7 @@ export function openCollaborationRepository(databasePath) {
       dispatchId: row.dispatch_id, taskId: row.task_id, threadId: row.thread_id,
       turnId: row.turn_id, idempotencyKey: row.idempotency_key, state: row.state,
       promptHash: row.prompt_hash, result: row.result_json ? JSON.parse(row.result_json) : null,
+      transport: row.transport || 'native',
       createdAt: row.created_at, updatedAt: row.updated_at, lastError: row.last_error,
       continuationOfDispatchId: createdEvent?.details?.continuationOfDispatchId || null,
       events
@@ -193,6 +232,39 @@ export function openCollaborationRepository(databasePath) {
     return event;
   }
 
+  function appendQueueEvent(queueId, taskId, type, details = {}, at = new Date().toISOString()) {
+    const seq = db.prepare('SELECT COALESCE(MAX(seq),0)+1 AS seq FROM thread_dispatch_queue_events WHERE queue_id=?').get(queueId).seq;
+    const event = { id: randomUUID(), queueId, taskId, seq, type, at, details: JSON.parse(JSON.stringify(details)) };
+    db.prepare('INSERT INTO thread_dispatch_queue_events(event_id,queue_id,task_id,seq,type,at,event_json) VALUES(?,?,?,?,?,?,?)')
+      .run(event.id, queueId, taskId, seq, type, at, JSON.stringify(event));
+    return event;
+  }
+
+  function queueItemFromRow(row) {
+    if (!row) return null;
+    return { queueId: row.queue_id, taskId: row.task_id, threadId: row.thread_id, sequence: row.sequence,
+      state: row.state, attempt: row.attempt, activeDispatchId: row.active_dispatch_id,
+      createdAt: row.created_at, updatedAt: row.updated_at,
+      events: db.prepare('SELECT event_json FROM thread_dispatch_queue_events WHERE queue_id=? ORDER BY seq').all(row.queue_id).map(item => JSON.parse(item.event_json)) };
+  }
+
+  function updateThreadQueueItem(dispatchId, disposition, now = new Date().toISOString()) {
+      const row = db.prepare('SELECT * FROM thread_dispatch_queue WHERE active_dispatch_id=?').get(dispatchId);
+      if (!row) return null;
+      if (disposition === 'returned') {
+        db.prepare("UPDATE thread_dispatch_queue SET state='queued',active_dispatch_id=NULL,updated_at=? WHERE queue_id=?").run(now, row.queue_id);
+        appendQueueEvent(row.queue_id, row.task_id, 'returned_to_queue', { dispatchId }, now);
+      } else {
+        db.prepare("UPDATE thread_dispatch_queue SET state='completed',updated_at=? WHERE queue_id=?").run(now, row.queue_id);
+        appendQueueEvent(row.queue_id, row.task_id, 'accepted', { dispatchId }, now);
+      }
+      return queueItemFromRow(db.prepare('SELECT * FROM thread_dispatch_queue WHERE queue_id=?').get(row.queue_id));
+  }
+
+  function finishThreadQueueItem(dispatchId, disposition, now = new Date().toISOString()) {
+    return transaction(() => updateThreadQueueItem(dispatchId, disposition, now));
+  }
+
   function submissionDispatchId(task) {
     try { return JSON.parse(task.submission?.notes || '{}').dispatch_id || null; } catch { return null; }
   }
@@ -203,8 +275,11 @@ export function openCollaborationRepository(databasePath) {
     const previous = dispatchFromRow(db.prepare('SELECT * FROM dispatches WHERE dispatch_id=? AND task_id=?').get(previousDispatchId, task.id));
     if (!previous || previous.threadId !== threadId || !['completed', 'failed', 'result_pending_review'].includes(previous.state)) return null;
     const events = store.listEvents(task.id);
+    const lastReturnIndex = events.map(event => event.type).lastIndexOf('returned');
+    const resumedAfterReturn = lastReturnIndex >= 0 && events.slice(lastReturnIndex + 1).some(event => event.type === 'status_changed'
+      && event.changes?.to === 'in_progress' && ['changes_requested', 'blocked'].includes(event.changes?.from));
     const lastStatusEvent = events.slice().reverse().find(event => ['status_changed', 'blocked'].includes(event.type));
-    const returnedResume = task.status === 'in_progress' && lastStatusEvent?.changes?.from === 'changes_requested' && lastStatusEvent?.changes?.to === 'in_progress';
+    const returnedResume = task.status === 'in_progress' && resumedAfterReturn;
     const cancelledUnknownResume = task.status === 'in_progress' && previous.state === 'failed' && previous.events.some(event => event.type === 'authorized_cancellation') && lastStatusEvent?.changes?.from === 'blocked' && lastStatusEvent?.changes?.to === 'in_progress';
     if (!returnedResume && !cancelledUnknownResume) return null;
     return { previous, previousDispatchId, reason: returnedResume ? 'returned_revision' : 'authorized_unknown_cancellation' };
@@ -251,7 +326,7 @@ export function openCollaborationRepository(databasePath) {
   return Object.freeze({
     databasePath,
     instanceId,
-    getSnapshot: () => store.getSnapshot(),
+    getSnapshot: snapshotWithThreadQueues,
     listTasks: filters => {
       const snapshot = store.getSnapshot();
       return snapshot.tasks.filter(task => (!filters?.status || task.status === filters.status) && (!filters?.owner || task.owner === filters.owner));
@@ -278,6 +353,96 @@ export function openCollaborationRepository(databasePath) {
       };
     },
     listEvents: taskId => store.listEvents(taskId),
+    enqueueThreadTask(taskId, threadId, now = new Date().toISOString()) {
+      return serialized(() => transaction(() => {
+        const task = taskExists(taskId);
+        const binding = this.getThreadBinding(taskId);
+        if (!binding || binding.threadId !== threadId) fail('THREAD_BINDING_MISMATCH', '排队 Thread 必须与任务绑定一致', 409);
+        if (task.status !== 'assigned') fail('TASK_NOT_ASSIGNED', '只有已分配任务可以加入 Thread 队列', 409, { taskId, status: task.status });
+        const existing = db.prepare('SELECT * FROM thread_dispatch_queue WHERE task_id=?').get(taskId);
+        if (existing) {
+          if (existing.thread_id !== threadId) fail('QUEUE_THREAD_CONFLICT', '任务已在另一个 Thread 队列', 409);
+          return queueItemFromRow(existing);
+        }
+        const sequence = db.prepare('SELECT COALESCE(MAX(sequence),0)+1 AS n FROM thread_dispatch_queue WHERE thread_id=?').get(threadId).n;
+        const queueId = randomUUID();
+        db.prepare(`INSERT INTO thread_dispatch_queue(queue_id,task_id,thread_id,sequence,state,attempt,created_at,updated_at)
+          VALUES(?,?,?,?, 'queued',0,?,?)`).run(queueId, taskId, threadId, sequence, now, now);
+        appendQueueEvent(queueId, taskId, 'enqueued', { threadId, sequence }, now);
+        return queueItemFromRow(db.prepare('SELECT * FROM thread_dispatch_queue WHERE queue_id=?').get(queueId));
+      }));
+    },
+    listThreadQueue(threadId) {
+      return db.prepare('SELECT * FROM thread_dispatch_queue WHERE thread_id=? ORDER BY sequence').all(threadId).map(queueItemFromRow);
+    },
+    getThreadQueueItem(taskId) { return queueItemFromRow(db.prepare('SELECT * FROM thread_dispatch_queue WHERE task_id=?').get(taskId)); },
+    nextQueuedThreadTask(threadId) {
+      const rows = db.prepare("SELECT * FROM thread_dispatch_queue WHERE thread_id=? AND state='queued' ORDER BY sequence").all(threadId);
+      const head = rows[0];
+      if (!head) return null;
+      const item = queueItemFromRow(head);
+      item.idempotencyKey = `queue-${item.queueId}-${item.attempt + 1}`;
+      return item;
+    },
+    assertThreadQueueHead(taskId, threadId, queueId = null) {
+      const item = db.prepare('SELECT queue_id,state FROM thread_dispatch_queue WHERE task_id=? AND thread_id=?').get(taskId, threadId);
+      if (item && (item.state !== 'queued' || item.queue_id !== queueId)) fail('QUEUE_DISPATCH_REQUIRED', 'queued tasks must be prepared through the FIFO queue head operation', 409, { taskId, threadId, queueState: item.state });
+      const queued = db.prepare("SELECT task_id,queue_id FROM thread_dispatch_queue WHERE thread_id=? AND state='queued' ORDER BY sequence LIMIT 1").get(threadId);
+      if (queued && (queued.task_id !== taskId || queued.queue_id !== queueId)) fail('THREAD_QUEUE_ORDER', `Thread queue head is task ${queued.task_id}; do not dispatch ${taskId} ahead of it`, 409, { threadId, taskId, headTaskId: queued.task_id });
+      return true;
+    },
+    markThreadQueueClaimed(taskId, dispatchId, now = new Date().toISOString()) {
+      return serialized(() => transaction(() => {
+        const row = db.prepare('SELECT * FROM thread_dispatch_queue WHERE task_id=?').get(taskId);
+        if (!row) return null;
+        if (row.state === 'claimed' && row.active_dispatch_id === dispatchId) return queueItemFromRow(row);
+        if (row.state !== 'queued') fail('QUEUE_ITEM_NOT_READY', `queue item state is ${row.state}`, 409, { taskId, state: row.state });
+        const head = db.prepare("SELECT task_id FROM thread_dispatch_queue WHERE thread_id=? AND state='queued' ORDER BY sequence LIMIT 1").get(row.thread_id);
+        if (head?.task_id !== taskId) fail('THREAD_QUEUE_ORDER', 'only the queue head can be claimed', 409, { taskId, headTaskId: head?.task_id || null });
+        db.prepare("UPDATE thread_dispatch_queue SET state='claimed',active_dispatch_id=?,attempt=attempt+1,updated_at=? WHERE task_id=? AND state='queued'").run(dispatchId, now, taskId);
+        appendQueueEvent(row.queue_id, taskId, 'claimed', { dispatchId, attempt: row.attempt + 1 }, now);
+        return queueItemFromRow(db.prepare('SELECT * FROM thread_dispatch_queue WHERE task_id=?').get(taskId));
+      }));
+    },
+    recoverThreadQueueClaim(taskId, dispatchId, now = new Date().toISOString()) {
+      return serialized(() => transaction(() => {
+        const row = db.prepare('SELECT * FROM thread_dispatch_queue WHERE task_id=?').get(taskId);
+        if (!row) return null;
+        if (row.state === 'claimed' && row.active_dispatch_id === dispatchId) return queueItemFromRow(row);
+        if (row.state !== 'queued') fail('QUEUE_ITEM_NOT_READY', `queue item state is ${row.state}`, 409, { taskId, state: row.state });
+        const dispatch = db.prepare('SELECT task_id,thread_id,idempotency_key FROM dispatches WHERE dispatch_id=?').get(dispatchId);
+        const expectedKey = `queue-${row.queue_id}-${row.attempt + 1}`;
+        if (!dispatch || dispatch.task_id !== taskId || dispatch.thread_id !== row.thread_id || dispatch.idempotency_key !== expectedKey) fail('QUEUE_DISPATCH_MISMATCH', 'existing dispatch does not match this FIFO queue attempt', 409, { taskId, dispatchId });
+        const head = db.prepare("SELECT task_id,queue_id FROM thread_dispatch_queue WHERE thread_id=? AND state='queued' ORDER BY sequence LIMIT 1").get(row.thread_id);
+        if (head?.task_id !== taskId || head?.queue_id !== row.queue_id) fail('THREAD_QUEUE_ORDER', 'only the queue head can recover an existing dispatch', 409, { taskId, headTaskId: head?.task_id || null });
+        db.prepare("UPDATE thread_dispatch_queue SET state='claimed',active_dispatch_id=?,attempt=attempt+1,updated_at=? WHERE task_id=? AND state='queued'").run(dispatchId, now, taskId);
+        appendQueueEvent(row.queue_id, taskId, 'claim_recovered_without_resend', { dispatchId, attempt: row.attempt + 1 }, now);
+        return queueItemFromRow(db.prepare('SELECT * FROM thread_dispatch_queue WHERE task_id=?').get(taskId));
+      }));
+    },
+    completeThreadQueueItemForDispatch(dispatchId, disposition, now = new Date().toISOString()) {
+      return serialized(() => finishThreadQueueItem(dispatchId, disposition, now));
+    },
+    reconcileThreadQueueAfterPrimaryAction(taskId, dispatchId, now = new Date().toISOString()) {
+      return serialized(() => transaction(() => {
+        const row = db.prepare('SELECT * FROM thread_dispatch_queue WHERE task_id=?').get(taskId);
+        if (!row || row.state !== 'claimed' || row.active_dispatch_id !== dispatchId) return null;
+        const task = taskExists(taskId);
+        const submittedDispatchId = submissionDispatchId(task);
+        if (submittedDispatchId !== dispatchId) return null;
+        if (task.status === 'accepted') {
+          db.prepare("UPDATE thread_dispatch_queue SET state='completed',updated_at=? WHERE queue_id=?").run(now, row.queue_id);
+          appendQueueEvent(row.queue_id, taskId, 'primary_acceptance_recovered', { dispatchId }, now);
+          return queueItemFromRow(db.prepare('SELECT * FROM thread_dispatch_queue WHERE queue_id=?').get(row.queue_id));
+        }
+        if (task.status === 'changes_requested' && store.listEvents(taskId).some(event => event.type === 'returned')) {
+          db.prepare("UPDATE thread_dispatch_queue SET state='queued',active_dispatch_id=NULL,updated_at=? WHERE queue_id=?").run(now, row.queue_id);
+          appendQueueEvent(row.queue_id, taskId, 'primary_return_recovered', { dispatchId }, now);
+          return queueItemFromRow(db.prepare('SELECT * FROM thread_dispatch_queue WHERE queue_id=?').get(row.queue_id));
+        }
+        return null;
+      }));
+    },
     createTask: (input, actor, revision) => serialized(() => store.createTask(input, actor, revision)),
     updateTask: (taskId, patch, actor, revision) => serialized(() => store.updateTask(taskId, patch, actor, revision)),
     assignTask: (taskId, owner, actor, revision) => serialized(() => store.assignTask(taskId, owner, '', actor, revision)),
@@ -290,12 +455,13 @@ export function openCollaborationRepository(databasePath) {
       const accepted = await store.acceptResult(taskId, note, actor, revision);
       if (dispatchId) {
         transaction(() => {
+          const at = new Date().toISOString();
           const dispatch = db.prepare('SELECT state FROM dispatches WHERE dispatch_id=? AND task_id=?').get(dispatchId, taskId);
           if (dispatch?.state === 'result_pending_review') {
-            const at = new Date().toISOString();
             db.prepare("UPDATE dispatches SET state='completed',updated_at=?,last_error=NULL WHERE dispatch_id=?").run(at, dispatchId);
             appendDispatchEvent(dispatchId, taskId, 'primary_accepted', { from: 'result_pending_review', to: 'completed' }, at);
           }
+          updateThreadQueueItem(dispatchId, 'accepted', at);
         });
       }
       return accepted;
@@ -306,12 +472,13 @@ export function openCollaborationRepository(databasePath) {
       try { dispatchId = JSON.parse(task.submission?.notes || '{}').dispatch_id || null; } catch { /* ordinary M1 result */ }
       const returned = await store.requestChanges(taskId, reason, actor, revision);
       if (dispatchId) transaction(() => {
+        const at = new Date().toISOString();
         const dispatch = db.prepare('SELECT state FROM dispatches WHERE dispatch_id=? AND task_id=?').get(dispatchId, taskId);
         if (dispatch?.state === 'result_pending_review') {
-          const at = new Date().toISOString();
           db.prepare("UPDATE dispatches SET state='completed',updated_at=?,last_error=NULL WHERE dispatch_id=?").run(at, dispatchId);
           appendDispatchEvent(dispatchId, taskId, 'primary_requested_changes', { from: 'result_pending_review', to: 'completed', reason }, at);
         }
+        updateThreadQueueItem(dispatchId, 'returned', at);
       });
       return returned;
     }),
@@ -391,10 +558,11 @@ export function openCollaborationRepository(databasePath) {
         return this.getThreadBinding(taskId);
       });
     },
-    createDispatch(taskId, { idempotencyKey, promptHash, taskFilePath = null, taskDocumentSha256 = null, now = new Date().toISOString() }) {
+    createDispatch(taskId, { idempotencyKey, promptHash, taskFilePath = null, taskDocumentSha256 = null, transport = 'native', now = new Date().toISOString() }) {
       return serialized(() => transaction(() => {
         const key = String(idempotencyKey || '').trim();
         if (!key || key.length > 180) fail('INVALID_IDEMPOTENCY_KEY', '派发幂等键无效');
+        if (!['native', 'manual'].includes(transport)) fail('INVALID_TRANSPORT', '派发通道必须是 native 或 manual');
         const hash = String(promptHash || '');
         if (!/^[a-f0-9]{64}$/i.test(hash)) fail('INVALID_PROMPT_HASH', '提示词 SHA-256 无效');
         const task = taskExists(taskId);
@@ -403,14 +571,15 @@ export function openCollaborationRepository(databasePath) {
         const existing = db.prepare('SELECT * FROM dispatches WHERE idempotency_key=?').get(key);
         if (existing) {
           if (existing.task_id !== taskId || existing.thread_id !== binding.threadId || existing.prompt_hash !== hash) fail('IDEMPOTENCY_CONFLICT', '幂等键已绑定不同任务、Thread 或提示词', 409);
+          if ((existing.transport || 'native') !== transport) fail('IDEMPOTENCY_TRANSPORT_CONFLICT', '幂等键已用于其他传输通道', 409, { idempotencyKey: key, transport: existing.transport || 'native' });
           return dispatchFromRow(existing);
         }
         const continuation = assertThreadMayReceiveTask(task, binding.threadId);
         if (task.status !== 'assigned' && !(task.status === 'in_progress' && continuation)) fail('TASK_NOT_ASSIGNED', '首次派发要求 assigned；退回续办必须先恢复原任务且匹配上一 dispatch');
         const id = randomUUID();
-        db.prepare(`INSERT INTO dispatches(dispatch_id,task_id,thread_id,idempotency_key,state,prompt_hash,owner_pid,owner_instance_id,created_at,updated_at)
-          VALUES(?,?,?,?,?,?,?,?,?,?)`).run(id, taskId, binding.threadId, key, 'created', hash, process.pid, instanceId, now, now);
-        appendDispatchEvent(id, taskId, 'created', { state: 'created', promptHash: hash, taskFilePath, taskDocumentSha256, ...(continuation ? { continuationOfDispatchId: continuation.previousDispatchId, continuationReason: continuation.reason } : {}) }, now);
+        db.prepare(`INSERT INTO dispatches(dispatch_id,task_id,thread_id,idempotency_key,state,prompt_hash,owner_pid,owner_instance_id,created_at,updated_at,transport)
+          VALUES(?,?,?,?,?,?,?,?,?,?,?)`).run(id, taskId, binding.threadId, key, 'created', hash, process.pid, instanceId, now, now, transport);
+        appendDispatchEvent(id, taskId, 'created', { state: 'created', promptHash: hash, taskFilePath, taskDocumentSha256, transport, ...(continuation ? { continuationOfDispatchId: continuation.previousDispatchId, continuationReason: continuation.reason } : {}) }, now);
         return dispatchFromRow(db.prepare('SELECT * FROM dispatches WHERE dispatch_id=?').get(id));
       }));
     },
@@ -424,7 +593,7 @@ export function openCollaborationRepository(databasePath) {
         };
         if (row.state !== 'unknown') reject('INVALID_DISPATCH_STATE', `仅 unknown 派发可人工取消，当前为 ${row.state}`, { state: row.state });
         if (threadId !== row.thread_id) reject('THREAD_BINDING_MISMATCH', '取消核验的 Thread ID 与 unknown 派发不匹配', { suppliedThreadId: threadId || null });
-        if (observedState !== 'idle' || confirmation !== 'CONFIRM_THREAD_IDLE_AND_CANCEL') reject('CANCELLATION_CONFIRMATION_REQUIRED', '须核实原 Thread 已 idle 并提供明确取消确认');
+        if (!['idle', 'notLoaded'].includes(observedState) || confirmation !== 'CONFIRM_THREAD_IDLE_AND_CANCEL') reject('CANCELLATION_CONFIRMATION_REQUIRED', '须核实原 Thread 已空闲（idle 或 notLoaded）并提供明确取消确认');
         const observed = Date.parse(observedAt || '');
         if (!Number.isFinite(observed) || observed > Date.now() + 5000 || Date.now() - observed > 120000) reject('THREAD_OBSERVATION_STALE', '取消前的 idle 核验无效或已过期');
         const why = String(reason || '').trim();
@@ -478,6 +647,22 @@ export function openCollaborationRepository(databasePath) {
         if (!row) return null;
         return appendDispatchEvent(dispatchId, row.task_id, type, details);
       }));
+    },
+    recordDispatchEvent(dispatchId, type, details = {}) {
+      return serialized(() => transaction(() => {
+        const row = db.prepare('SELECT task_id FROM dispatches WHERE dispatch_id=?').get(dispatchId);
+        if (!row) return null;
+        return appendDispatchEvent(dispatchId, row.task_id, type, details);
+      }));
+    },
+    listManualDispatches({ threadId = null, states = ['created', 'dispatching', 'running'] } = {}) {
+      const allowed = states.filter(state => ['created', 'dispatching', 'running', 'result_pending_review', 'completed', 'failed', 'blocked', 'interrupted', 'unknown'].includes(state));
+      if (!allowed.length) return [];
+      const placeholders = allowed.map(() => '?').join(',');
+      const rows = threadId
+        ? db.prepare(`SELECT * FROM dispatches WHERE COALESCE(transport,'native')='manual' AND thread_id=? AND state IN (${placeholders}) ORDER BY created_at`).all(threadId, ...allowed)
+        : db.prepare(`SELECT * FROM dispatches WHERE COALESCE(transport,'native')='manual' AND state IN (${placeholders}) ORDER BY created_at`).all(...allowed);
+      return rows.map(row => ({ ...dispatchFromRow(row), task: taskExists(row.task_id), queueItem: queueItemFromRow(db.prepare('SELECT * FROM thread_dispatch_queue WHERE task_id=?').get(row.task_id)) }));
     },
     getDispatchByIdempotencyKey(idempotencyKey) { return dispatchFromRow(db.prepare('SELECT * FROM dispatches WHERE idempotency_key=?').get(String(idempotencyKey || '').trim())); },
     listDispatches(taskId) { return db.prepare('SELECT * FROM dispatches WHERE task_id=? ORDER BY created_at DESC').all(taskId).map(dispatchFromRow); },

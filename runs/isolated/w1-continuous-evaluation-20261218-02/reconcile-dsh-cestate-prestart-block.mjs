@@ -1,0 +1,12 @@
+import {createHash} from 'node:crypto';
+import {readFile,writeFile} from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {openEvaluationDispatchLedger} from '../../../automation开发/workflow/evaluation-dispatch-ledger.mjs';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../../'),runId='W1-20261219-DSH-CESTATE-stable-r1',armId='CE-STATE-001-dsh-stable_goal-r1';
+const rel='runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/DSH-CE-STATE/S4/stable-attempt01-blocked.json',bytes=await readFile(path.join(root,rel)),hash=createHash('sha256').update(bytes).digest('hex');
+const ledger=openEvaluationDispatchLedger();try{const prior=ledger.getClaim(runId);if(!prior||prior.executionState!=='running')throw new Error(`d13_not_running:${prior?.executionState??'missing'}`);ledger.reconcileExecutionState({runId,state:'failed',evidenceRef:rel,evidenceSha256:hash,verifiedBy:'Worker1',reason:'Runner rejected a mismatched S4 ref before credential loading or any product/model process; actual product submissions 0.'});}finally{ledger.close();}
+const parse=async p=>JSON.parse(await readFile(path.join(root,p),'utf8')),save=async(p,d)=>writeFile(path.join(root,p),JSON.stringify(d,null,2)+'\n');
+const ap='runs/review/work-items/W1-CONTINUOUS-EVALUATION-20261218-02-allowlist.json',a=await parse(ap),arm=a.arms.find(x=>x.arm_id===armId);if(!arm||arm.d13_run_id!==runId)throw new Error('allowlist_attempt_mismatch');Object.assign(arm,{status:'pending_S4_and_D13',actual_submissions:0,last_prestart_dispatch_run_id:runId,last_prestart_dispatch_status:'failed_before_product_process',last_prestart_evidence:rel});await save(ap,a);
+const wp='runs/review/work-items/W1-CONTINUOUS-EVALUATION-20261218-02-work-items.json',w=await parse(wp),item=w.arm_status.find(x=>x.arm_id===armId);if(!item)throw new Error('work_arm_missing');Object.assign(item,{status:'authorized_pending_S4_and_D13',current_stage:'S4_exact_adapter_preflight',run_status:'not_started',d13_status:'failed_prestart_attempt_recorded',actual_submissions:0,prestart_evidence:rel,s4_status:'not_passed_runner_version_mismatch',next_owner:'Worker1'});item.attempts=[...(item.attempts||[]),{run_id:runId,status:'failed_before_product_process',actual_submissions:0,evidence_ref:rel}];await save(wp,w);
+console.log(JSON.stringify({run_id:runId,d13_state:'failed',actual_submissions:0,allowlist_status:arm.status,work_item_status:item.status,evidence_sha256:hash},null,2));

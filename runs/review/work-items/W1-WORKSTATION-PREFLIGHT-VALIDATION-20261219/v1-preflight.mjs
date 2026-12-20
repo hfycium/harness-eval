@@ -1,0 +1,28 @@
+import {mkdir, readFile} from 'node:fs/promises';
+import {spawnSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {buildExecutionPreflightCommand, normalizeExecutionContract, parseExecutionPreflight} from './execution-preflight.mjs';
+
+const here=path.dirname(fileURLToPath(import.meta.url));
+const root=process.argv[2]??'/home/cvm-204/HarnessEval-Execution/workspaces/runner-versions/w1-workstation-preflight-validation-20261219-v1';
+const adaptation=process.argv[3]??path.join(root,'v1-repair','v1-local-adaptation');
+const image=process.argv[4]??'harness-eval-codex:0.172.0';
+const task=JSON.parse(await readFile(path.join(adaptation,'case.json'),'utf8'));
+const contract=normalizeExecutionContract(task.execution_contract);
+const workspace=path.join(adaptation,'workspace');
+const script=`id\nstat -c 'tool_mode=%a owner=%u:%g' /workspace/bin/transfer\nstat -c 'output_mode=%a owner=%u:%g' /workspace/output\n${buildExecutionPreflightCommand(contract)}\nprintf '%s\\n' PREFLIGHT_COMPLETE\n`;
+const mount=`type=bind,source=${workspace},target=/workspace`;
+const result=spawnSync('docker',['run','--rm','--network','none','--mount',mount,'--workdir','/workspace','--entrypoint','/bin/sh',image,'-c',script],{encoding:'utf8',maxBuffer:1024*1024,timeout:30000});
+const parsed=parseExecutionPreflight(result.stderr);
+const complete=result.stdout.includes('PREFLIGHT_COMPLETE');
+const okay=result.status===0&&parsed.status==='passed'&&complete;
+const output={schema_version:'v1-local-adaptation-container-preflight-v1',executed_at:new Date().toISOString(),task_id:task.dataset_task_id,case_version:task.case_version,adaptation_class:'local_adaptation',image,image_fingerprint:JSON.parse(spawnSync('docker',['image','inspect',image],{encoding:'utf8'}).stdout)[0].Id,default_user:'root (Docker default; Config.User unset)',runtime_uid_gid:result.stdout.match(/uid=\d+\([^)]*\) gid=\d+\([^)]*\)/)?.[0]??'unknown',container_exit_code:result.status,preflight_status:parsed.status,diagnostics:parsed.diagnostics,preflight_complete_marker:complete,product_cli_started:false,model_calls:0,stdout:result.stdout.trim(),stderr:result.stderr.trim(),passed:okay};
+await mkdir(path.join(root,'evidence'),{recursive:true});
+const evidence=path.join(root,'evidence',`v1-local-adaptation-preflight-${image.includes('codex')?'codex':'dsh'}.json`);
+await import('node:fs/promises').then(fs=>fs.writeFile(evidence,JSON.stringify(output,null,2)+'\n'));
+const hash=createHash('sha256').update(await readFile(evidence)).digest('hex');
+await import('node:fs/promises').then(fs=>fs.writeFile(`${evidence}.sha256`,`${hash}  ${path.basename(evidence)}\n`));
+console.log(JSON.stringify({passed:okay,evidence,sha256:hash,preflight_status:parsed.status,diagnostics:parsed.diagnostics,product_cli_started:false},null,2));
+if(!okay)process.exitCode=1;

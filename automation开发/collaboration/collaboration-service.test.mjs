@@ -241,15 +241,21 @@ test('MCP exposes collaboration tools over the shared validated repository', asy
   const listed = await handle({ jsonrpc: '2.0', id: 2, method: 'tools/list', params: {} });
   const names = listed.result.tools.map(tool => tool.name);
   assert.ok(names.includes('collab_bind_existing_thread'));
-  assert.ok(names.includes('collab_dispatch_existing_thread'));
+  assert.ok(!names.includes('collab_dispatch_existing_thread'));
   assert.ok(names.includes('collab_build_native_handoff'));
   assert.ok(names.includes('collab_prepare_native_dispatch'));
+  assert.ok(names.includes('collab_enqueue_thread_task'));
+  assert.ok(names.includes('collab_list_thread_queue'));
+  assert.ok(names.includes('collab_prepare_next_queued_native_dispatch'));
   assert.ok(names.includes('collab_cancel_unknown_native_dispatch'));
   assert.ok(names.includes('collab_complete_native_dispatch'));
   assert.ok(names.includes('collab_mark_native_dispatch_unknown'));
   assert.ok(names.includes('collab_reconcile_returned_dispatch'));
   assert.ok(names.includes('collab_validate_native_result'));
   assert.ok(!names.some(name => /create.*thread/i.test(name)));
+  const legacy = await handle({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'collab_dispatch_existing_thread', arguments: { taskId: 'not-used', threadId: 'not-used', idempotencyKey: 'legacy' } } });
+  assert.equal(legacy.result.isError, true);
+  assert.match(legacy.result.content[0].text, /NATIVE_HOST_REQUIRED/);
   const { taskId } = await readyAssignedTask(repository);
   const built = await handle({ jsonrpc: '2.0', id: 4, method: 'tools/call', params: { name: 'collab_build_native_handoff', arguments: { taskId } } });
   const builtValue = JSON.parse(built.result.content[0].text);
@@ -348,7 +354,7 @@ test('one Thread serializes unrelated tasks and a returned task resumes with a f
   const first = await readyAssignedTask(repository);
   const unrelated = await readyAssignedTask(repository);
   const threadId = 'synthetic-thread-1';
-  const prep = async (taskId, idempotencyKey, id) => call('collab_prepare_native_dispatch', { taskId, threadId, idempotencyKey, observedState: 'idle', observedAt: new Date().toISOString() }, id);
+  const prep = async (taskId, idempotencyKey, id, observedState = 'idle') => call('collab_prepare_native_dispatch', { taskId, threadId, idempotencyKey, observedState, observedAt: new Date().toISOString() }, id);
   const prepared = JSON.parse((await prep(first.taskId, 'first-dispatch', 1)).result.content[0].text);
   const result1 = { task_id: first.taskId, execution_status: 'completed', completed: 'first submission', modified_files: [], validation_results: ['first verified'], evidence_paths: [], remaining_blockers: [], suggested_next_step: 'review' };
   const completion1 = { taskId: first.taskId, threadId, dispatchId: prepared.dispatchId, turnId: 'turn-first', responseMessageId: 'message-first', result: result1 };
@@ -374,6 +380,11 @@ test('one Thread serializes unrelated tasks and a returned task resumes with a f
   assert.equal(stillBlocked.result.isError, true);
   assert.match(stillBlocked.result.content[0].text, /changes_requested/);
 
+  await repository.transition(first.taskId, 'in_progress', primary, repository.getSnapshot().revision);
+  const busyResume = await prep(first.taskId, 'returned-resume-busy', 51, 'active');
+  assert.equal(busyResume.result.isError, true);
+  assert.match(busyResume.result.content[0].text, /THREAD_BUSY_OR_UNKNOWN/);
+  assert.equal(repository.getTask(first.taskId).status, 'blocked');
   await repository.transition(first.taskId, 'in_progress', primary, repository.getSnapshot().revision);
   const continued = JSON.parse((await prep(first.taskId, 'continued-dispatch', 6)).result.content[0].text);
   const continuedDispatch = repository.getDispatch(continued.dispatchId);
@@ -579,6 +590,29 @@ test('mock App Server dispatch associates task/thread/turn, submits without acce
   assert.equal(turnStarts, 1);
 });
 
+test('App Server completion arriving before turn/start response is correlated by exact turn', async t => {
+  const repository = fixture(t);
+  const { taskId } = await readyAssignedTask(repository);
+  const emitter = new EventEmitter();
+  const client = {
+    on: emitter.on.bind(emitter), removeListener: emitter.removeListener.bind(emitter),
+    async start() {}, async close() {},
+    async request(method, params) {
+      if (method === 'thread/read' || method === 'thread/resume') return { thread: { id: params.threadId, status: { type: 'idle' } } };
+      if (method === 'turn/start') {
+        emitter.emit('notification', { method: 'turn/completed', params: { threadId: params.threadId, turn: { id: 'other-turn', status: 'completed', items: [] } } });
+        emitter.emit('notification', { method: 'turn/completed', params: { threadId: params.threadId, turn: { id: 'correct-turn', status: 'completed', items: [{ type: 'agentMessage', text: JSON.stringify({ summary: 'early completion' }) }] } } });
+        return { turn: { id: 'correct-turn' } };
+      }
+    }
+  };
+  const dispatcher = new ExistingThreadDispatcher({ repository, appServerFactory: () => client, timeoutMs: 100 });
+  const result = await dispatcher.dispatch(taskId, { idempotencyKey: 'early-terminal', userConfirmedThreadId: 'synthetic-thread-1', mock: true });
+  assert.equal(result.turnId, 'correct-turn');
+  assert.equal(result.state, 'result_pending_review');
+  assert.equal(repository.getTask(taskId).submission.summary, 'early completion');
+});
+
 test('real dispatch remains closed by default and unknown attempt blocks duplicate sends', async t => {
   const repository = fixture(t);
   const { taskId } = await readyAssignedTask(repository);
@@ -600,6 +634,86 @@ test('SQLite claim is atomic across concurrent dispatch callers', async t => {
   assert.deepEqual(claims.sort(), [false, true]);
   assert.equal(repository.getDispatch(dispatch.dispatchId).state, 'dispatching');
 });
+
+test('native Thread queue is persistent FIFO and dispatches only its idle head after primary acceptance', async t => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness-collab-queue-'));
+  const databasePath = join(dir, 'tasks.sqlite');
+  const repository = openCollaborationRepository(databasePath);
+  t.after(() => { repository.close(); rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 }); });
+  const docs = taskDocumentRoot(t);
+  const first = await readyAssignedTask(repository);
+  const second = await readyAssignedTask(repository);
+  const unqueued = await readyAssignedTask(repository);
+  await repository.enqueueThreadTask(first.taskId, 'synthetic-thread-1');
+  const duplicateEnqueue = await repository.enqueueThreadTask(first.taskId, 'synthetic-thread-1');
+  await repository.enqueueThreadTask(second.taskId, 'synthetic-thread-1');
+  assert.equal(duplicateEnqueue.sequence, 1);
+  assert.deepEqual(repository.listThreadQueue('synthetic-thread-1').map(item => [item.taskId, item.state]), [[first.taskId, 'queued'], [second.taskId, 'queued']]);
+  assert.deepEqual(repository.getSnapshot().tasks.filter(task => task.threadQueue).map(task => [task.threadQueue.sequence, task.threadQueue.state]), [[1, 'queued'], [2, 'queued']]);
+
+  const handler = createMcpProtocolHandler({ repository, taskDocumentRoot: docs });
+  const call = async (name, args) => {
+    const response = await handler({ jsonrpc: '2.0', id: randomTestId(), method: 'tools/call', params: { name, arguments: args } });
+    return JSON.parse(response.result.content[0].text);
+  };
+  const bypass = await call('collab_prepare_native_dispatch', { taskId: first.taskId, threadId: 'synthetic-thread-1', idempotencyKey: 'queue-bypass', observedState: 'idle', observedAt: new Date().toISOString() });
+  assert.equal(bypass.code, 'QUEUE_DISPATCH_REQUIRED');
+  const overtake = await call('collab_prepare_native_dispatch', { taskId: unqueued.taskId, threadId: 'synthetic-thread-1', idempotencyKey: 'queue-overtake', observedState: 'idle', observedAt: new Date().toISOString() });
+  assert.equal(overtake.code, 'THREAD_QUEUE_ORDER');
+  const busy = await call('collab_prepare_next_queued_native_dispatch', { threadId: 'synthetic-thread-1', observedState: 'active', observedAt: new Date().toISOString() });
+  assert.equal(busy.sendAllowed, false);
+  assert.equal(busy.reason, 'THREAD_NOT_IDLE');
+  assert.equal(repository.listDispatches(first.taskId).length, 0);
+
+  const preparedFirst = await call('collab_prepare_next_queued_native_dispatch', { threadId: 'synthetic-thread-1', observedState: 'idle', observedAt: new Date().toISOString() });
+  assert.equal(preparedFirst.sendAllowed, true);
+  assert.equal(preparedFirst.taskId, first.taskId);
+  assert.equal(repository.getThreadQueueItem(first.taskId).state, 'claimed');
+  const duplicate = await call('collab_prepare_next_queued_native_dispatch', { threadId: 'synthetic-thread-1', observedState: 'idle', observedAt: new Date().toISOString() });
+  assert.equal(duplicate.sendAllowed, false, JSON.stringify(duplicate));
+  assert.equal(duplicate.reason, 'QUEUE_ITEM_REQUIRES_RECONCILIATION');
+  assert.equal(repository.listDispatches(second.taskId).length, 0);
+
+  const result = { task_id: first.taskId, execution_status: 'completed', completed: 'Synthetic queue head complete', modified_files: [], validation_results: ['synthetic result association passed'], evidence_paths: [], remaining_blockers: [], suggested_next_step: 'primary review' };
+  await call('collab_complete_native_dispatch', { taskId: first.taskId, threadId: 'synthetic-thread-1', dispatchId: preparedFirst.dispatchId, turnId: 'synthetic-queue-turn-1', responseMessageId: 'synthetic-queue-message-1', result });
+  await repository.acceptResult(first.taskId, 'synthetic queue acceptance', primary, repository.getSnapshot().revision);
+  assert.equal(repository.getThreadQueueItem(first.taskId).state, 'completed');
+
+  const rawDb = new DatabaseSync(databasePath);
+  rawDb.prepare("UPDATE thread_dispatch_queue SET state='claimed', active_dispatch_id=? WHERE task_id=?").run(preparedFirst.dispatchId, first.taskId);
+  rawDb.close();
+
+  const preparedSecond = await call('collab_prepare_next_queued_native_dispatch', { threadId: 'synthetic-thread-1', observedState: 'idle', observedAt: new Date().toISOString() });
+  assert.equal(preparedSecond.sendAllowed, true);
+  assert.equal(preparedSecond.taskId, second.taskId);
+  assert.ok(repository.getThreadQueueItem(first.taskId).events.some(event => event.type === 'primary_acceptance_recovered'));
+  assert.equal(repository.getThreadQueueItem(second.taskId).state, 'claimed');
+});
+
+test('queue restart preserves FIFO order and reconciles an interrupted claim without resending', async t => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness-collab-queue-recovery-'));
+  const path = join(dir, 'tasks.sqlite');
+  let repository = openCollaborationRepository(path);
+  t.after(() => { repository?.close(); rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 }); });
+  const first = await readyAssignedTask(repository);
+  const second = await readyAssignedTask(repository);
+  await repository.enqueueThreadTask(first.taskId, 'synthetic-thread-1');
+  await repository.enqueueThreadTask(second.taskId, 'synthetic-thread-1');
+  const dispatch = await repository.createDispatch(first.taskId, { idempotencyKey: `queue-${repository.getThreadQueueItem(first.taskId).queueId}-1`, promptHash: 'f'.repeat(64) });
+  await repository.claimDispatch(dispatch.dispatchId);
+  await repository.recoverThreadQueueClaim(first.taskId, dispatch.dispatchId);
+  await repository.updateDispatch(dispatch.dispatchId, { state: 'unknown', lastError: 'synthetic interrupted send' });
+  repository.close();
+
+  repository = openCollaborationRepository(path);
+  assert.deepEqual(repository.listThreadQueue('synthetic-thread-1').map(item => item.taskId), [first.taskId, second.taskId]);
+  assert.equal(repository.getDispatch(dispatch.dispatchId).state, 'unknown');
+  assert.equal(repository.getThreadQueueItem(first.taskId).state, 'claimed');
+  assert.equal(repository.nextQueuedThreadTask('synthetic-thread-1').taskId, second.taskId);
+  await assert.rejects(repository.createDispatch(second.taskId, { idempotencyKey: 'must-not-overtake-unknown', promptHash: 'e'.repeat(64) }), { code: 'THREAD_TASK_PENDING' });
+});
+
+function randomTestId() { return Math.random().toString(36).slice(2); }
 
 test('busy or unknown Thread state blocks before turn/start and records a blocked attempt', async t => {
   const repository = fixture(t);
@@ -723,4 +837,266 @@ test('service restart marks a dispatch from a dead owner process unknown and app
   const assigned = await repository.assignTask(created.result.id, 'test', primary, ready.snapshot.revision);
   const unrelated = await repository.bindExistingThread(created.result.id, 'synthetic-thread', 'mock', primary, assigned.snapshot.revision);
   await assert.rejects(repository.createDispatch(created.result.id, { idempotencyKey: 'after-restart-must-wait', promptHash: 'e'.repeat(64) }), { code: 'THREAD_TASK_PENDING' });
+});
+
+// ---- Manual relay transport (fallback when the Host injects no native Thread tools) ----
+
+async function readyAssignedTaskOnThread(repository, threadId, title = 'Synthetic manual task') {
+  const created = await repository.createTask({ title, goal: 'Synthetic manual transport check', owner: 'manual test', inputs: [], outputs: [], deliverables: ['handoff'], acceptanceCriteria: ['summary exists'], dependencies: [] }, primary, repository.getSnapshot().revision);
+  await repository.transition(created.result.id, 'ready', primary, created.snapshot.revision);
+  const assigned = await repository.assignTask(created.result.id, 'manual test', primary, repository.getSnapshot().revision);
+  await repository.bindExistingThread(created.result.id, threadId, 'manual-labeled-worker', primary, assigned.snapshot.revision);
+  return created.result.id;
+}
+
+async function mcpInvoke(handler, name, args) {
+  const response = await handler({ jsonrpc: '2.0', id: 'manual-test', method: 'tools/call', params: { name, arguments: args } });
+  return { value: JSON.parse(response.result.content[0].text), isError: response.result.isError === true };
+}
+
+function manualReplyText(taskId, { status = 'completed', completed = '完成合成手动回填，写入 1 个文件', files = 'automation开发/collaboration/manual-relay.mjs', evidence = 'runs/collaboration/manual/synthetic.md', blockers = '无' } = {}) {
+  return ['RESULT', 'Worker：Worker 合成测试', `任务：${taskId}`, `状态：${status}`, `实际完成：${completed}`, '关键结论：手动通道保持 FIFO 与验收闸门', `修改文件：${files}`, '验证结果：node --test 通过', `证据路径：${evidence}`, `剩余阻塞：${blockers}`, '建议下一动作：主对话验收', '需要其他Worker配合的事项：无'].join('\n');
+}
+
+test('manual handoff claims only the FIFO head, writes a copy-ready package, and records no Host verification', async t => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness-collab-manual-'));
+  const repository = openCollaborationRepository(join(dir, 'tasks.sqlite'));
+  const docs = taskDocumentRoot(t);
+  t.after(() => { repository.close(); rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 }); });
+  const threadId = 'manual-thread-1';
+  const first = await readyAssignedTaskOnThread(repository, threadId, 'Manual first');
+  const second = await readyAssignedTaskOnThread(repository, threadId, 'Manual second');
+  await repository.enqueueThreadTask(first, threadId);
+  await repository.enqueueThreadTask(second, threadId);
+  const handler = createMcpProtocolHandler({ repository, taskDocumentRoot: docs, relayRoot: dir });
+
+  const unconfirmed = await mcpInvoke(handler, 'collab_prepare_manual_handoff', { taskId: first, threadId, workerLabel: 'Worker A', confirmation: 'WRONG', observedState: 'idle', observedAt: new Date().toISOString() });
+  assert.equal(unconfirmed.value.code, 'MANUAL_HANDOFF_CONFIRMATION_REQUIRED');
+
+  const prepared = await mcpInvoke(handler, 'collab_prepare_manual_handoff', { taskId: first, threadId, workerLabel: 'Worker A', confirmation: 'CONFIRM_MANUAL_HANDOFF', observedState: 'idle', observedAt: new Date().toISOString() });
+  assert.equal(prepared.value.sendAllowed, true, JSON.stringify(prepared.value));
+  assert.equal(prepared.value.transport, 'manual');
+  assert.ok(prepared.value.promptBytes <= 1000);
+  assert.ok(existsSync(prepared.value.packagePath));
+  const packageText = readFileSync(prepared.value.packagePath, 'utf8');
+  assert.match(packageText, /手动派发包/);
+  assert.match(packageText, /RESULT/);
+  assert.match(packageText, /dispatch_id/);
+  assert.equal(repository.getThreadQueueItem(first).state, 'claimed');
+  assert.equal(repository.getThreadBinding(first).state, 'selected_unverified', 'manual transport must not claim Host verification');
+  assert.equal(repository.getDispatch(prepared.value.dispatchId).transport, 'manual');
+  assert.equal(repository.getTask(first).status, 'in_progress');
+
+  const replay = await mcpInvoke(handler, 'collab_prepare_manual_handoff', { taskId: first, threadId, workerLabel: 'Worker A', confirmation: 'CONFIRM_MANUAL_HANDOFF', observedState: 'idle', observedAt: new Date().toISOString() });
+  assert.equal(replay.value.sendAllowed, false);
+  assert.equal(replay.value.reason, 'IDEMPOTENCY_KEY_ALREADY_CLAIMED');
+  const overtake = await mcpInvoke(handler, 'collab_prepare_manual_handoff', { taskId: second, threadId, workerLabel: 'Worker A', confirmation: 'CONFIRM_MANUAL_HANDOFF', observedState: 'idle', observedAt: new Date().toISOString() });
+  assert.equal(overtake.isError, true, JSON.stringify(overtake.value));
+  assert.ok(['QUEUE_DISPATCH_REQUIRED', 'THREAD_TASK_PENDING'].includes(overtake.value.code), JSON.stringify(overtake.value));
+  assert.equal(repository.listDispatches(second).length, 0);
+
+  const reread = await mcpInvoke(handler, 'collab_read_manual_handoff', { dispatchId: prepared.value.dispatchId });
+  assert.equal(reread.value.packageSha256, prepared.value.packageSha256);
+  assert.equal(reread.value.workerLabel, 'Worker A');
+});
+
+test('manual fill-back parses a RESULT block, stays in submitted, and releases the queue only after primary acceptance', async t => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness-collab-manual-fill-'));
+  const repository = openCollaborationRepository(join(dir, 'tasks.sqlite'));
+  const docs = taskDocumentRoot(t);
+  t.after(() => { repository.close(); rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 }); });
+  const threadId = 'manual-thread-2';
+  const first = await readyAssignedTaskOnThread(repository, threadId, 'Manual fill first');
+  const second = await readyAssignedTaskOnThread(repository, threadId, 'Manual fill second');
+  await repository.enqueueThreadTask(first, threadId);
+  await repository.enqueueThreadTask(second, threadId);
+  const handler = createMcpProtocolHandler({ repository, taskDocumentRoot: docs, relayRoot: dir });
+  const prepared = await mcpInvoke(handler, 'collab_prepare_manual_handoff', { taskId: first, threadId, workerLabel: 'Worker A', confirmation: 'CONFIRM_MANUAL_HANDOFF', observedState: 'idle', observedAt: new Date().toISOString() });
+
+  const unfilled = await mcpInvoke(handler, 'collab_submit_manual_result', { taskId: first, dispatchId: prepared.value.dispatchId, workerLabel: 'Worker A', confirmation: 'CONFIRM_MANUAL_REPLY', replyText: 'RESULT\nWorker：Worker A\n任务：x\n状态：completed / partial / blocked\n实际完成：\n' });
+  assert.equal(unfilled.value.code, 'MANUAL_REPLY_STATUS_UNRECOGNIZED');
+
+  const submitted = await mcpInvoke(handler, 'collab_submit_manual_result', { taskId: first, dispatchId: prepared.value.dispatchId, workerLabel: 'Worker A', confirmation: 'CONFIRM_MANUAL_REPLY', replyText: manualReplyText(first) });
+  assert.equal(submitted.value.task.status, 'submitted');
+  assert.equal(submitted.value.requiresPrimaryAcceptance, true);
+  assert.equal(submitted.value.dispatch.state, 'result_pending_review');
+  assert.equal(submitted.value.transport, 'manual');
+  assert.equal(submitted.value.task.submission.changedFiles.length, 1);
+  assert.equal(submitted.value.task.submission.blockers.length, 0);
+  assert.match(submitted.value.task.submission.notes, /"host_verification":"none"/);
+  assert.equal(repository.getDispatch(prepared.value.dispatchId).turnId, null);
+  assert.equal(repository.getTask(first).status, 'submitted');
+
+  const idempotent = await mcpInvoke(handler, 'collab_submit_manual_result', { taskId: first, dispatchId: prepared.value.dispatchId, workerLabel: 'Worker A', confirmation: 'CONFIRM_MANUAL_REPLY', replyText: manualReplyText(first) });
+  assert.equal(idempotent.value.idempotent, true);
+  const conflict = await mcpInvoke(handler, 'collab_submit_manual_result', { taskId: first, dispatchId: prepared.value.dispatchId, workerLabel: 'Worker A', confirmation: 'CONFIRM_MANUAL_REPLY', replyText: manualReplyText(first, { completed: '另一份不同内容的回填' }) });
+  assert.equal(conflict.value.code, 'TASK_RESULT_CONFLICT');
+
+  const premature = await mcpInvoke(handler, 'collab_prepare_manual_handoff', { taskId: second, threadId, workerLabel: 'Worker A', confirmation: 'CONFIRM_MANUAL_HANDOFF', observedState: 'idle', observedAt: new Date().toISOString() });
+  assert.equal(premature.isError, true, JSON.stringify(premature.value));
+  assert.equal(premature.value.code, 'THREAD_TASK_PENDING');
+  assert.equal(repository.listDispatches(second).length, 0);
+
+  await repository.acceptResult(first, 'manual synthetic acceptance', primary, repository.getSnapshot().revision);
+  assert.equal(repository.getDispatch(prepared.value.dispatchId).state, 'completed');
+  assert.equal(repository.getThreadQueueItem(first).state, 'completed');
+
+  assert.equal(repository.getTask(second).status, 'blocked');
+  assert.equal(repository.getTask(second).resumeStatus, 'assigned');
+  await repository.transition(second, 'assigned', primary, repository.getSnapshot().revision);
+
+  const secondPrepared = await mcpInvoke(handler, 'collab_prepare_manual_handoff', { taskId: second, threadId, workerLabel: 'Worker A', confirmation: 'CONFIRM_MANUAL_HANDOFF', observedState: 'idle', observedAt: new Date().toISOString() });
+  assert.equal(secondPrepared.value.sendAllowed, true, JSON.stringify(secondPrepared.value));
+  assert.equal(repository.getThreadQueueItem(second).state, 'claimed');
+  assert.equal(repository.listDispatches(second).length, 1);
+});
+
+test('manual relay file is scanned read-only and can be submitted by path with a recorded content hash', async t => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness-collab-manual-relay-'));
+  const databasePath = join(dir, 'tasks.sqlite');
+  let repository = openCollaborationRepository(databasePath);
+  const docs = taskDocumentRoot(t);
+  t.after(() => { repository?.close(); rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 }); });
+  const threadId = 'manual-thread-3';
+  const taskId = await readyAssignedTaskOnThread(repository, threadId, 'Manual relay task');
+  await repository.enqueueThreadTask(taskId, threadId);
+  let handler = createMcpProtocolHandler({ repository, taskDocumentRoot: docs, relayRoot: dir });
+  const prepared = await mcpInvoke(handler, 'collab_prepare_manual_handoff', { taskId, threadId, workerLabel: 'Worker R', confirmation: 'CONFIRM_MANUAL_HANDOFF', observedState: 'idle', observedAt: new Date().toISOString() });
+  const resultPath = prepared.value.relayResultPath;
+  writeFileSync(resultPath, `${manualReplyText(taskId, { completed: '中继文件回填，完成 2 项检查' })}\n`);
+
+  const scan = await mcpInvoke(handler, 'collab_scan_manual_relay', { threadId, includePreview: true });
+  assert.equal(scan.value.count, 1);
+  assert.equal(scan.value.items[0].relay.exists, true);
+  assert.equal(scan.value.items[0].relay.parseable, true);
+  assert.equal(scan.value.items[0].dispatchState, 'dispatching', 'scanning must not change dispatch state');
+  assert.equal(repository.getTask(taskId).status, 'in_progress');
+  assert.equal(repository.listManualDispatches({ threadId })[0].state, 'dispatching');
+
+  repository.close();
+  repository = openCollaborationRepository(databasePath);
+  handler = createMcpProtocolHandler({ repository, taskDocumentRoot: docs, relayRoot: dir });
+  const afterRestart = await mcpInvoke(handler, 'collab_scan_manual_relay', { threadId });
+  assert.equal(afterRestart.value.count, 1);
+  assert.equal(afterRestart.value.items[0].relay.exists, true);
+  assert.equal(repository.getThreadQueueItem(taskId).state, 'claimed');
+  assert.equal(repository.listDispatches(taskId)[0].state, 'dispatching', 'restart must not resend or auto-complete a manual dispatch');
+
+  const submitted = await mcpInvoke(handler, 'collab_submit_manual_result', { taskId, dispatchId: prepared.value.dispatchId, workerLabel: 'Worker R', confirmation: 'CONFIRM_MANUAL_REPLY' });
+  assert.equal(submitted.value.task.status, 'submitted');
+  const notes = JSON.parse(submitted.value.task.submission.notes);
+  assert.equal(notes.reply_source, 'relay_file');
+  assert.equal(notes.reply_ref, resultPath);
+  assert.match(notes.reply_sha256, /^[a-f0-9]{64}$/);
+});
+
+test('manual returned task resumes with a linked dispatch and an unknown manual dispatch is never resent', async t => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness-collab-manual-return-'));
+  const repository = openCollaborationRepository(join(dir, 'tasks.sqlite'));
+  const docs = taskDocumentRoot(t);
+  t.after(() => { repository.close(); rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 }); });
+  const threadId = 'manual-thread-4';
+  const taskId = await readyAssignedTaskOnThread(repository, threadId, 'Manual returned task');
+  await repository.enqueueThreadTask(taskId, threadId);
+  const handler = createMcpProtocolHandler({ repository, taskDocumentRoot: docs, relayRoot: dir });
+  const firstHandoff = await mcpInvoke(handler, 'collab_prepare_manual_handoff', { taskId, threadId, workerLabel: 'Worker A', confirmation: 'CONFIRM_MANUAL_HANDOFF', observedState: 'idle', observedAt: new Date().toISOString() });
+  await mcpInvoke(handler, 'collab_submit_manual_result', { taskId, dispatchId: firstHandoff.value.dispatchId, workerLabel: 'Worker A', confirmation: 'CONFIRM_MANUAL_REPLY', replyText: manualReplyText(taskId, { completed: '第一轮手动回填，缺验收证据' }) });
+  await repository.requestChanges(taskId, '缺少证据路径', primary, repository.getSnapshot().revision);
+  assert.equal(repository.getTask(taskId).status, 'changes_requested');
+  assert.equal(repository.getDispatch(firstHandoff.value.dispatchId).state, 'completed');
+  assert.equal(repository.getThreadQueueItem(taskId).state, 'queued');
+
+  const resume = await repository.transition(taskId, 'in_progress', primary, repository.getSnapshot().revision);
+  assert.equal(resume.result.status, 'in_progress');
+  const secondHandoff = await mcpInvoke(handler, 'collab_prepare_manual_handoff', { taskId, threadId, workerLabel: 'Worker A', confirmation: 'CONFIRM_MANUAL_HANDOFF', observedState: 'idle', observedAt: new Date().toISOString() });
+  assert.equal(secondHandoff.value.sendAllowed, true, JSON.stringify(secondHandoff.value));
+  assert.notEqual(secondHandoff.value.dispatchId, firstHandoff.value.dispatchId);
+  const continuation = repository.getDispatch(secondHandoff.value.dispatchId).continuationOfDispatchId;
+  assert.equal(continuation, firstHandoff.value.dispatchId);
+
+  const submitted = await mcpInvoke(handler, 'collab_submit_manual_result', { taskId, dispatchId: secondHandoff.value.dispatchId, workerLabel: 'Worker A', confirmation: 'CONFIRM_MANUAL_REPLY', replyText: manualReplyText(taskId, { completed: '第二轮补充证据并完成原任务' }) });
+  assert.equal(submitted.value.task.status, 'submitted');
+  assert.equal(repository.listDispatches(taskId).length, 2);
+
+  const unknownThread = 'manual-thread-5';
+  const unknownTask = await readyAssignedTaskOnThread(repository, unknownThread, 'Manual unknown task');
+  await repository.enqueueThreadTask(unknownTask, unknownThread);
+  const unknownHandoff = await mcpInvoke(handler, 'collab_prepare_manual_handoff', { taskId: unknownTask, threadId: unknownThread, workerLabel: 'Worker B', confirmation: 'CONFIRM_MANUAL_HANDOFF', observedState: 'idle', observedAt: new Date().toISOString() });
+  await repository.updateDispatch(unknownHandoff.value.dispatchId, { state: 'unknown', lastError: 'synthetic relay loss' });
+  const retry = await mcpInvoke(handler, 'collab_prepare_manual_handoff', { taskId: unknownTask, threadId: unknownThread, workerLabel: 'Worker B', confirmation: 'CONFIRM_MANUAL_HANDOFF', observedState: 'idle', observedAt: new Date().toISOString(), idempotencyKey: 'manual-retry-after-unknown' });
+  assert.ok(['THREAD_TASK_PENDING', 'QUEUE_DISPATCH_REQUIRED'].includes(retry.value.code), JSON.stringify(retry.value));
+  assert.equal(repository.listDispatches(unknownTask).length, 1);
+});
+
+test('manual relay CLI prepares, templates and submits a handoff without any Host channel', async t => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness-collab-cli-'));
+  const root = mkdtempSync(join(tmpdir(), 'harness-collab-cli-root-'));
+  const databasePath = join(dir, 'tasks.sqlite');
+  t.after(() => rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 }));
+  t.after(() => rmSync(root, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 }));
+  const repository = openCollaborationRepository(databasePath);
+  const taskId = await readyAssignedTaskOnThread(repository, 'cli-thread', 'CLI relay task');
+  await repository.enqueueThreadTask(taskId, 'cli-thread');
+  repository.close();
+
+  const cliPath = join('automation开发', 'collaboration', 'manual-relay-cli.mjs');
+  const run = args => {
+    const result = spawnSync(process.execPath, [cliPath, ...args], { encoding: 'utf8' });
+    return { status: result.status, stdout: result.stdout, stderr: result.stderr };
+  };
+
+  const handoff = run(['handoff', '--db', databasePath, '--root', root, '--task', taskId, '--thread', 'cli-thread', '--worker', 'Worker CLI']);
+  assert.equal(handoff.status, 0, handoff.stderr);
+  const prepared = JSON.parse(handoff.stdout);
+  assert.equal(prepared.sendAllowed, true);
+  assert.ok(existsSync(prepared.packagePath));
+  assert.match(prepared.packagePath, /[\\/]runs[\\/]collaboration[\\/]manual[\\/]/);
+
+  const template = run(['template', '--db', databasePath, '--root', root, '--dispatch', prepared.dispatchId]);
+  assert.equal(template.status, 0, template.stderr);
+  const templateInfo = JSON.parse(template.stdout);
+  writeFileSync(templateInfo.templateWritten, `${manualReplyText(taskId, { completed: '通过 CLI 中继文件完成回填' })}\n`);
+
+  const submit = run(['submit', '--db', databasePath, '--root', root, '--task', taskId, '--dispatch', prepared.dispatchId, '--worker', 'Worker CLI', '--file', templateInfo.templateWritten]);
+  assert.equal(submit.status, 0, submit.stderr);
+  const submitted = JSON.parse(submit.stdout);
+  assert.equal(submitted.taskStatus, 'submitted');
+  assert.equal(submitted.requiresPrimaryAcceptance, true);
+
+  const scan = run(['scan', '--db', databasePath, '--root', root, '--thread', 'cli-thread']);
+  assert.equal(scan.status, 0, scan.stderr);
+  const reopen = openCollaborationRepository(databasePath);
+  assert.equal(reopen.getTask(taskId).status, 'submitted');
+  assert.equal(reopen.listDispatches(taskId)[0].transport, 'manual');
+  reopen.close();
+});
+
+test('host notLoaded observation is accepted as idle-equivalent and recorded raw', async t => {
+  const dir = mkdtempSync(join(tmpdir(), 'harness-collab-notloaded-'));
+  const repository = openCollaborationRepository(join(dir, 'tasks.sqlite'));
+  const docs = taskDocumentRoot(t);
+  t.after(() => { repository.close(); rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 }); });
+  const threadId = 'cli-thread-notloaded';
+  const taskId = await readyAssignedTaskOnThread(repository, threadId, 'CLI notLoaded task');
+  await repository.enqueueThreadTask(taskId, threadId);
+  const handler = createMcpProtocolHandler({ repository, taskDocumentRoot: docs, relayRoot: dir });
+
+  const prepared = await mcpInvoke(handler, 'collab_prepare_next_queued_native_dispatch', { threadId, observedState: 'notLoaded', observedAt: new Date().toISOString() });
+  assert.equal(prepared.value.sendAllowed, true, JSON.stringify(prepared.value));
+  const dispatch = repository.listDispatches(taskId)[0];
+  const observation = dispatch.events.find(event => event.type === 'thread_observation');
+  assert.ok(observation, 'raw observation must be recorded');
+  assert.equal(observation.details.observedState, 'notLoaded');
+  assert.equal(observation.details.idleEquivalent, true);
+
+  const busy = await mcpInvoke(handler, 'collab_prepare_next_queued_native_dispatch', { threadId, observedState: 'unknown', observedAt: new Date().toISOString() });
+  assert.equal(busy.value.sendAllowed, false);
+  assert.equal(busy.value.reason, 'THREAD_NOT_IDLE');
+
+  const result = { task_id: taskId, execution_status: 'completed', completed: 'notLoaded 观察下完成往返', modified_files: [], validation_results: ['synthetic turn association'], evidence_paths: [], remaining_blockers: [], suggested_next_step: 'primary review' };
+  const completed = await mcpInvoke(handler, 'collab_complete_native_dispatch', { taskId, threadId, dispatchId: prepared.value.dispatchId, turnId: 'synthetic-turn-notloaded', responseMessageId: 'synthetic-msg-notloaded', result });
+  assert.equal(completed.value.task.status, 'submitted', JSON.stringify(completed.value).slice(0, 300));
+  assert.equal(completed.value.dispatch.transport, 'native');
+  await repository.acceptResult(taskId, 'synthetic notLoaded acceptance', primary, repository.getSnapshot().revision);
+  assert.equal(repository.getDispatch(prepared.value.dispatchId).state, 'completed');
 });

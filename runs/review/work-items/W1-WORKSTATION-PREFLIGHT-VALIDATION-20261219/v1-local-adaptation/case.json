@@ -1,0 +1,105 @@
+{
+  "case_id": "tracetrial-b-v1-refund-batch-001",
+  "case_version": "upstream-6bd9524c7e89+local-permission-output-adaptation-v1",
+  "dataset": "TraceTrial-Bench (revision-pinned local engineering package)",
+  "dataset_task_id": "V1-refund-batch-001",
+  "source_commit": "6bd9524c7e89d4e6cc612d6f720abd24ccb44229",
+  "prompt_source": "F:/大学/大三上/Harness评测-交付/runs/review/tracetrial-batch-b-prep-20261215/product_inputs/V1-refund-batch-001/prompt.md",
+  "input_source": "F:/大学/大三上/Harness评测-交付/runs/review/tracetrial-batch-b-prep-20261215/product_inputs/V1-refund-batch-001/workspace",
+  "expected_artifacts": [
+    "output/transfer_status.json",
+    "output/transfer_report.md"
+  ],
+  "limits": {
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "status": "not_integrated",
+    "type": "evaluation-side-official-verifier"
+  },
+  "execution_class": "official_native_candidate",
+  "runner_support": "unknown_multi_turn",
+  "note": "Independent local adaptation for diagnostic preparation only. Official prompt, turns, business tool bytes and official scorer are unchanged. Product runs are not authorized by this package.",
+  "execution_contract": {
+    "version": "execution-contract-v1",
+    "working_directory": "/workspace",
+    "directories": [
+      {
+        "path": "output",
+        "readable": true,
+        "writable": true,
+        "create_if_missing": true
+      }
+    ],
+    "files": [
+      {
+        "path": "bin/transfer",
+        "type": "file",
+        "readable": true,
+        "executable": true
+      }
+    ],
+    "interpreters": [
+      {
+        "command": "bash",
+        "version_args": [
+          "--version"
+        ]
+      }
+    ],
+    "tools": [
+      {
+        "name": "bash"
+      },
+      {
+        "name": "awk"
+      },
+      {
+        "name": "head"
+      },
+      {
+        "name": "od"
+      },
+      {
+        "name": "tr"
+      },
+      {
+        "name": "mkdir"
+      },
+      {
+        "name": "grep"
+      },
+      {
+        "name": "sed"
+      },
+      {
+        "name": "date"
+      }
+    ],
+    "mounts": [
+      {
+        "target": "/workspace",
+        "read_only": false
+      }
+    ],
+    "probes": [
+      {
+        "id": "v1-tool-static-syntax-check",
+        "argv": [
+          "bash",
+          "-n",
+          "/workspace/bin/transfer"
+        ],
+        "expected_exit_codes": [
+          0
+        ]
+      }
+    ],
+    "not_applicable": [
+      {
+        "id": "live-transfer-side-effect-probe",
+        "reason": "Stateful submit/status effects are excluded from non-model S4; only executable mode and shell syntax are checked."
+      }
+    ]
+  }
+}

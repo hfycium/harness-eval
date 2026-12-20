@@ -1,0 +1,22 @@
+{
+  "schema_version": "workstation-prelaunch-check-v1",
+  "checked_at": "2026-12-16T10:16:18.422Z",
+  "host": "cvm-204-Precision-7920-Tower",
+  "protected_credential_file": {
+    "present": true,
+    "mode": "0600",
+    "owner": "cvm-204",
+    "value_read_or_logged": false
+  },
+  "control": {
+    "planned_run_directory": "absent",
+    "matching_codex_container": "absent",
+    "runner_exit_reason": "credential_unavailable_before_workspace_or_container_creation"
+  },
+  "target_revision": {
+    "task_process_started": false,
+    "planned_run_directory": "absent",
+    "matching_codex_container": "absent"
+  },
+  "model_calls_from_these_attempts": 0
+}

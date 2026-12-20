@@ -1,0 +1,19 @@
+{
+  "product": "workbuddy",
+  "eligible": false,
+  "attempt": "attempt-02",
+  "entry": "native client",
+  "visible_version": "5.12.3 (update notice V5.13.2)",
+  "visible_model": "DeepSeek-V4.1-Flash",
+  "session_id": "not shown",
+  "blank_session_evidence": "new task composer was empty before test; canary sent as first message",
+  "input_method": "native app clipboard paste; full 128-character canary visibly matched before clicking Send",
+  "canary_reply": "PRECHECK-OK; /Users/dlp--test/WorkBuddy/2026-12-20-13-36-08/preflight-canary.txt; file content CE-STATE-CANARY-20261219",
+  "product_original_path": "/Users/dlp--test/WorkBuddy/2026-12-20-13-36-08/preflight-canary.txt",
+  "export_ui": "WorkBuddy artifact More actions > Save As; Finder showed a 25-byte preflight-canary.txt with expected content in the apparent target folder, but shell metadata verification did not find it at attempt-02/workbuddy/preflight-canary.txt. Export destination therefore remains unverified.",
+  "history_list": "visible; no historical item opened or searched",
+  "unapproved_access_observation": "not observed; interface coverage only",
+  "unknown": ["internal request configuration", "server model identity", "tool trace", "usage detail except UI estimate 0.13"],
+  "candidate_submissions": 0,
+  "blocker": "Cannot verify the product-generated export in the required destination."
+}

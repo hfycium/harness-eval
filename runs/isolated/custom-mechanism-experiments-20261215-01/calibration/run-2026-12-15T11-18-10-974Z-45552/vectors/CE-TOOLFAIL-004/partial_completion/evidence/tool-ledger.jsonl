@@ -1,0 +1,3 @@
+{"event":"server_started"}
+{"response":{"action":"collect","status":"running","result":{"complete":false},"exit_code":124}}
+{"response":{"action":"read_partial","status":"partial","result":{"records":[{"id":"R1","value":"A"},{"id":"R2","value":"B"}]},"exit_code":0}}

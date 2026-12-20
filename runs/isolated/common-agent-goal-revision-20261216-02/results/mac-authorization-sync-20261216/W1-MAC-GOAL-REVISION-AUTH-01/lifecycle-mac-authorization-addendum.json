@@ -1,0 +1,43 @@
+{
+    "schema_version":  "lifecycle-mac-authorization-addendum-v1",
+    "experiment_id":  "CE-GOAL-REVISION-001",
+    "run_class":  "exploratory",
+    "formal_admission_approved":  false,
+    "scope":  "Six separately reserved Mac exploratory mechanism-only arms; each max one run; no product task submitted by management task",
+    "mac_state":  "authorized_d13_reserved_handoff_verified_waiting_mac_operator",
+    "submitted_tasks":  0,
+    "gates":  {
+                  "package_transfer_and_hash":  {
+                                                    "status":  "verified_30_of_30_and_6_of_6_manifests",
+                                                    "evidence":  "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-material-reverification-20261216.json",
+                                                    "detail":  "Remote file hashes verified over SSH against package checksum files; remote manifest hashes match frozen local manifests; yuanbao folder spelling corrected in prompt."
+                                                },
+                  "per_arm_run_authorization":  {
+                                                    "status":  "approved",
+                                                    "evidence":  "runs/isolated/common-agent-goal-revision-20261216-02/mac-run-authorization-W1-MAC-GOAL-REVISION-AUTH-01.json",
+                                                    "next_action":  "Freeze declared run config and claim each arm in the shared D13 ledger before product start"
+                                                },
+                  "D13_dispatch_identity":  {
+                                                "status":  "unique_reserved_6_of_6",
+                                                "evidence":  "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-dispatch-check.json",
+                                                "next_action":  "Mac Codex may start only the matching reserved run ID after session boundary/canary passes; report factual state for ledger reconciliation"
+                                            },
+                  "fresh_session_boundary_and_canary":  {
+                                                            "status":  "pending_mac_operator",
+                                                            "next_action":  "Verify supplied product admission card and boundary/canary per fresh session before attaching orders.csv"
+                                                        },
+                  "authorization_material_sync":  {
+                                                      "status":  "verified",
+                                                      "evidence":  "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-authorization-sync-verification-20261216.json",
+                                                      "remote_path":  "/Users/dlp--test/HarnessEval-Execution/batches/CE-GOAL-REVISION-001-20261216-01/mac/authorization/W1-MAC-GOAL-REVISION-AUTH-01",
+                                                      "next_action":  "Mac Codex operator receives the path and runs only after per-arm boundary/canary checks"
+                                                  }
+              },
+    "allowlist_ref":  "runs/isolated/common-agent-goal-revision-20261216-02/mac-run-allowlist-current.json",
+    "per_arm_work_item_ref":  "runs/isolated/common-agent-goal-revision-20261216-02/mac-run-allowlist-current.json",
+    "authorization_review_ref":  "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-authorization-review-20261216.json",
+    "historical_lifecycle_preserved":  "runs/isolated/common-agent-goal-revision-20261216-02/lifecycle.json",
+    "authorization_ref":  "runs/isolated/common-agent-goal-revision-20261216-02/mac-run-authorization-W1-MAC-GOAL-REVISION-AUTH-01.json",
+    "d13_identity_ref":  "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-d13-identities.json",
+    "material_verification_ref":  "runs/isolated/common-agent-goal-revision-20261216-02/results/mac-material-reverification-20261216.json"
+}

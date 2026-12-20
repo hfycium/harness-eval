@@ -1,0 +1,665 @@
+{
+  "run_class": "pilot",
+  "stage": "S0_selection",
+  "gates": {
+    "S0_selection": {
+      "status": "pending",
+      "owner": "unassigned",
+      "next_action": "record the measurement goal and candidate source",
+      "evidence_paths": []
+    },
+    "S1_design": {
+      "status": "pending",
+      "owner": "unassigned",
+      "next_action": "freeze the design and outcome interpretation plan",
+      "evidence_paths": []
+    },
+    "S2_local_preparation": {
+      "status": "pending",
+      "owner": "unassigned",
+      "next_action": "freeze the task package, workspace, and dependencies",
+      "evidence_paths": []
+    },
+    "S3_scorer_calibration": {
+      "status": "pending",
+      "owner": "unassigned",
+      "next_action": "calibrate positive, negative, no-op, and abnormal examples",
+      "evidence_paths": []
+    },
+    "S4_endpoint_preflight": {
+      "status": "pending",
+      "owner": "unassigned",
+      "next_action": "verify endpoint isolation, collection, transfer, and recovery",
+      "evidence_paths": []
+    },
+    "S5_single_product_pilot": {
+      "status": "pending",
+      "owner": "unassigned",
+      "next_action": "run one authorized pilot through the complete evaluation chain",
+      "evidence_paths": []
+    },
+    "S6_exploratory_comparison": {
+      "status": "pending",
+      "owner": "unassigned",
+      "next_action": "review exploratory value and comparability before expanding",
+      "evidence_paths": []
+    },
+    "S7_formal_admission": {
+      "status": "pending",
+      "owner": "unassigned",
+      "next_action": "obtain primary approval and freeze the formal allowlist",
+      "evidence_paths": []
+    },
+    "S8_formal_evaluation": {
+      "status": "pending",
+      "owner": "unassigned",
+      "next_action": "execute the frozen formal matrix and return evidence",
+      "evidence_paths": []
+    },
+    "S9_scoring_review": {
+      "status": "pending",
+      "owner": "unassigned",
+      "next_action": "score, attribute, independently review, sync, and submit for acceptance",
+      "evidence_paths": []
+    }
+  },
+  "formal_admission_approved": false,
+  "formal_approval_ref": null,
+  "allowlist_ref": null,
+  "collection_contract": {
+    "required_fields": [
+      "task_id",
+      "case_version",
+      "product_id",
+      "instance_id",
+      "run_or_session_id",
+      "prompt_sha256",
+      "input_sha256",
+      "run_status",
+      "timestamps_with_source",
+      "artifact_path_size_sha256",
+      "scorer_revision"
+    ],
+    "optional_fields": [
+      "actual_model_identity",
+      "token_usage",
+      "tool_trace",
+      "network_query_trace",
+      "internal_product_trace"
+    ],
+    "product_capabilities": {
+      "codex": {
+        "task_id": "unknown",
+        "case_version": "unknown",
+        "product_id": "unknown",
+        "instance_id": "unknown",
+        "run_or_session_id": "unknown",
+        "prompt_sha256": "unknown",
+        "input_sha256": "unknown",
+        "run_status": "unknown",
+        "timestamps_with_source": "unknown",
+        "artifact_path_size_sha256": "unknown",
+        "scorer_revision": "unknown",
+        "actual_model_identity": "unknown",
+        "token_usage": "unknown",
+        "tool_trace": "unknown",
+        "network_query_trace": "unknown",
+        "internal_product_trace": "unknown"
+      },
+      "dsh": {
+        "task_id": "unknown",
+        "case_version": "unknown",
+        "product_id": "unknown",
+        "instance_id": "unknown",
+        "run_or_session_id": "unknown",
+        "prompt_sha256": "unknown",
+        "input_sha256": "unknown",
+        "run_status": "unknown",
+        "timestamps_with_source": "unknown",
+        "artifact_path_size_sha256": "unknown",
+        "scorer_revision": "unknown",
+        "actual_model_identity": "unknown",
+        "token_usage": "unknown",
+        "tool_trace": "unknown",
+        "network_query_trace": "unknown",
+        "internal_product_trace": "unknown"
+      },
+      "workbuddy": {
+        "task_id": "unknown",
+        "case_version": "unknown",
+        "product_id": "unknown",
+        "instance_id": "unknown",
+        "run_or_session_id": "unknown",
+        "prompt_sha256": "unknown",
+        "input_sha256": "unknown",
+        "run_status": "unknown",
+        "timestamps_with_source": "unknown",
+        "artifact_path_size_sha256": "unknown",
+        "scorer_revision": "unknown",
+        "actual_model_identity": "unknown",
+        "token_usage": "unknown",
+        "tool_trace": "unknown",
+        "network_query_trace": "unknown",
+        "internal_product_trace": "unknown"
+      },
+      "doubao-work": {
+        "task_id": "unknown",
+        "case_version": "unknown",
+        "product_id": "unknown",
+        "instance_id": "unknown",
+        "run_or_session_id": "unknown",
+        "prompt_sha256": "unknown",
+        "input_sha256": "unknown",
+        "run_status": "unknown",
+        "timestamps_with_source": "unknown",
+        "artifact_path_size_sha256": "unknown",
+        "scorer_revision": "unknown",
+        "actual_model_identity": "unknown",
+        "token_usage": "unknown",
+        "tool_trace": "unknown",
+        "network_query_trace": "unknown",
+        "internal_product_trace": "unknown"
+      },
+      "yuanbao-web": {
+        "task_id": "unknown",
+        "case_version": "unknown",
+        "product_id": "unknown",
+        "instance_id": "unknown",
+        "run_or_session_id": "unknown",
+        "prompt_sha256": "unknown",
+        "input_sha256": "unknown",
+        "run_status": "unknown",
+        "timestamps_with_source": "unknown",
+        "artifact_path_size_sha256": "unknown",
+        "scorer_revision": "unknown",
+        "actual_model_identity": "unknown",
+        "token_usage": "unknown",
+        "tool_trace": "unknown",
+        "network_query_trace": "unknown",
+        "internal_product_trace": "unknown"
+      }
+    },
+    "missing_evidence_impact": "Before S7, replace unknown capability values with observed, field-level evidence; if required evidence is unavailable, make it optional with an explicit inference limit, route the work as diagnostic/exploratory, or exclude the entry. Unknown values are never zero."
+  },
+  "transfer_steps": [
+    {
+      "name": "local_preparation",
+      "status": "not_started",
+      "owner": "unassigned",
+      "next_action": "prepare the local package",
+      "evidence_paths": []
+    },
+    {
+      "name": "manifest_and_hash",
+      "status": "not_started",
+      "owner": "unassigned",
+      "next_action": "write the transfer manifest and hashes",
+      "evidence_paths": []
+    },
+    {
+      "name": "send",
+      "status": "not_started",
+      "owner": "unassigned",
+      "next_action": "transfer the approved package",
+      "evidence_paths": []
+    },
+    {
+      "name": "receiver_verification",
+      "status": "not_started",
+      "owner": "unassigned",
+      "next_action": "verify the package on the execution endpoint",
+      "evidence_paths": []
+    },
+    {
+      "name": "product_execution",
+      "status": "not_started",
+      "owner": "unassigned",
+      "next_action": "execute only the approved run rows",
+      "evidence_paths": []
+    },
+    {
+      "name": "return_manifest",
+      "status": "not_started",
+      "owner": "unassigned",
+      "next_action": "create the return manifest and hashes",
+      "evidence_paths": []
+    },
+    {
+      "name": "evaluation_side_receipt",
+      "status": "not_started",
+      "owner": "unassigned",
+      "next_action": "receive to a new evaluation-side directory",
+      "evidence_paths": []
+    },
+    {
+      "name": "evaluation_side_verification",
+      "status": "not_started",
+      "owner": "unassigned",
+      "next_action": "recompute hashes and verify run/artifact association",
+      "evidence_paths": []
+    },
+    {
+      "name": "scoring_and_archive",
+      "status": "not_started",
+      "owner": "unassigned",
+      "next_action": "score eligible artifacts and archive the result",
+      "evidence_paths": []
+    }
+  ],
+  "policy_version": "worker5-r7-v1.0",
+  "admission_checklist": {
+    "policy_version": "worker5-r7-v1.0",
+    "run_class": "pilot",
+    "items": [
+      {
+        "id": "A1",
+        "rule_type": "mandatory",
+        "gate": "S1_design",
+        "criterion": "Expected divergence is preregistered.",
+        "applicability": "required",
+        "status": "pending",
+        "condition": "",
+        "rationale": "",
+        "owner": "replace-with-owner",
+        "next_action": "complete A1 before S1_design",
+        "evidence_paths": []
+      },
+      {
+        "id": "A2",
+        "rule_type": "mandatory",
+        "gate": "S1_design",
+        "criterion": "Saturation evidence is available for the task family.",
+        "applicability": "not_applicable",
+        "status": "not_applicable",
+        "condition": "",
+        "rationale": "Single-product technical pilot cannot estimate family-level saturation.",
+        "owner": "replace-with-owner",
+        "next_action": "review the stated scope limit",
+        "evidence_paths": []
+      },
+      {
+        "id": "A3",
+        "rule_type": "mandatory",
+        "gate": "S1_design",
+        "criterion": "Process discrimination metrics are preregistered.",
+        "applicability": "required",
+        "status": "pending",
+        "condition": "",
+        "rationale": "",
+        "owner": "replace-with-owner",
+        "next_action": "complete A3 before S1_design",
+        "evidence_paths": []
+      },
+      {
+        "id": "A4",
+        "rule_type": "recommended",
+        "gate": "S1_design",
+        "criterion": "Sibling-task measurement relationship is stated.",
+        "applicability": "required",
+        "status": "pending",
+        "condition": "",
+        "rationale": "",
+        "owner": "replace-with-owner",
+        "next_action": "complete A4 before S1_design",
+        "evidence_paths": []
+      },
+      {
+        "id": "B1",
+        "rule_type": "mandatory",
+        "gate": "S1_design",
+        "criterion": "A normal comparison condition exists.",
+        "applicability": "not_applicable",
+        "status": "not_applicable",
+        "condition": "",
+        "rationale": "Single-product pilot does not compare a normal-control Harness.",
+        "owner": "replace-with-owner",
+        "next_action": "review the stated scope limit",
+        "evidence_paths": []
+      },
+      {
+        "id": "B2",
+        "rule_type": "mandatory",
+        "gate": "S1_design",
+        "criterion": "Injected failure condition and trigger evidence are defined.",
+        "applicability": "conditional",
+        "status": "pending",
+        "condition": "Only if the pilot deliberately injects a failure condition.",
+        "rationale": "",
+        "owner": "replace-with-owner",
+        "next_action": "complete B2 before S1_design",
+        "evidence_paths": []
+      },
+      {
+        "id": "B3",
+        "rule_type": "mandatory",
+        "gate": "S1_design",
+        "criterion": "Non-triggered fault treatment is defined.",
+        "applicability": "conditional",
+        "status": "pending",
+        "condition": "Only if the pilot deliberately injects a failure condition.",
+        "rationale": "",
+        "owner": "replace-with-owner",
+        "next_action": "complete B3 before S1_design",
+        "evidence_paths": []
+      },
+      {
+        "id": "B4",
+        "rule_type": "mandatory",
+        "gate": "S1_design",
+        "criterion": "Run order plan matches the number and type of products.",
+        "applicability": "not_applicable",
+        "status": "not_applicable",
+        "condition": "",
+        "rationale": "Single-product pilot has no cross-product run ordering.",
+        "owner": "replace-with-owner",
+        "next_action": "review the stated scope limit",
+        "evidence_paths": []
+      },
+      {
+        "id": "C1",
+        "rule_type": "mandatory",
+        "gate": "S3_scorer_calibration",
+        "criterion": "Applicable positive, key-negative, no-op, and missing-evidence vectors pass.",
+        "applicability": "not_applicable",
+        "status": "not_applicable",
+        "condition": "",
+        "rationale": "Pilot is unscored; no official or mechanism score is emitted.",
+        "owner": "replace-with-owner",
+        "next_action": "review the stated scope limit",
+        "evidence_paths": []
+      },
+      {
+        "id": "C2",
+        "rule_type": "mandatory",
+        "gate": "S3_scorer_calibration",
+        "criterion": "Scorer/rubric revisions and denominators are frozen.",
+        "applicability": "not_applicable",
+        "status": "not_applicable",
+        "condition": "",
+        "rationale": "Pilot is unscored; no reportable score revision is applied.",
+        "owner": "replace-with-owner",
+        "next_action": "review the stated scope limit",
+        "evidence_paths": []
+      },
+      {
+        "id": "C3",
+        "rule_type": "mandatory",
+        "gate": "S3_scorer_calibration",
+        "criterion": "Missing evidence remains unknown/unscorable, not zero.",
+        "applicability": "required",
+        "status": "pending",
+        "condition": "",
+        "rationale": "",
+        "owner": "replace-with-owner",
+        "next_action": "complete C3 before S3_scorer_calibration",
+        "evidence_paths": []
+      },
+      {
+        "id": "C4",
+        "rule_type": "mandatory",
+        "gate": "S3_scorer_calibration",
+        "criterion": "Judge/rubric review arrangement matches the scoring method.",
+        "applicability": "not_applicable",
+        "status": "not_applicable",
+        "condition": "",
+        "rationale": "No judge/rubric score is used in this technical pilot.",
+        "owner": "replace-with-owner",
+        "next_action": "review the stated scope limit",
+        "evidence_paths": []
+      },
+      {
+        "id": "D1",
+        "rule_type": "mandatory",
+        "gate": "S1_design",
+        "criterion": "Minimum evidence is obtainable through the selected entry point.",
+        "applicability": "required",
+        "status": "pending",
+        "condition": "",
+        "rationale": "",
+        "owner": "replace-with-owner",
+        "next_action": "complete D1 before S1_design",
+        "evidence_paths": []
+      },
+      {
+        "id": "D2",
+        "rule_type": "mandatory",
+        "gate": "S2_local_preparation",
+        "criterion": "Evidence collection inventory is frozen.",
+        "applicability": "required",
+        "status": "pending",
+        "condition": "",
+        "rationale": "",
+        "owner": "replace-with-owner",
+        "next_action": "complete D2 before S2_local_preparation",
+        "evidence_paths": []
+      },
+      {
+        "id": "D3",
+        "rule_type": "mandatory",
+        "gate": "S2_local_preparation",
+        "criterion": "Answers, evaluator, truth and blind keys are outside product-readable paths.",
+        "applicability": "required",
+        "status": "pending",
+        "condition": "",
+        "rationale": "",
+        "owner": "replace-with-owner",
+        "next_action": "complete D3 before S2_local_preparation",
+        "evidence_paths": []
+      },
+      {
+        "id": "D4",
+        "rule_type": "recommended",
+        "gate": "S2_local_preparation",
+        "criterion": "Runner and collector versions and source hashes are recorded.",
+        "applicability": "required",
+        "status": "pending",
+        "condition": "",
+        "rationale": "",
+        "owner": "replace-with-owner",
+        "next_action": "complete D4 before S2_local_preparation",
+        "evidence_paths": []
+      },
+      {
+        "id": "E1",
+        "rule_type": "mandatory",
+        "gate": "S2_local_preparation",
+        "criterion": "Inputs, exact prompts, output contract and SHA-256 manifest are frozen.",
+        "applicability": "required",
+        "status": "pending",
+        "condition": "",
+        "rationale": "",
+        "owner": "replace-with-owner",
+        "next_action": "complete E1 before S2_local_preparation",
+        "evidence_paths": []
+      },
+      {
+        "id": "E2",
+        "rule_type": "mandatory",
+        "gate": "S2_local_preparation",
+        "criterion": "Environment snapshot and dependency/image versions are recorded.",
+        "applicability": "required",
+        "status": "pending",
+        "condition": "",
+        "rationale": "",
+        "owner": "replace-with-owner",
+        "next_action": "complete E2 before S2_local_preparation",
+        "evidence_paths": []
+      },
+      {
+        "id": "E3",
+        "rule_type": "mandatory",
+        "gate": "S4_endpoint_preflight",
+        "criterion": "Network egress status is recorded as blocked, allowed or unknown.",
+        "applicability": "required",
+        "status": "pending",
+        "condition": "",
+        "rationale": "",
+        "owner": "replace-with-owner",
+        "next_action": "complete E3 before S4_endpoint_preflight",
+        "evidence_paths": []
+      },
+      {
+        "id": "E4",
+        "rule_type": "mandatory",
+        "gate": "S4_endpoint_preflight",
+        "criterion": "Each product instance gets a fresh session, directory and run ID.",
+        "applicability": "required",
+        "status": "pending",
+        "condition": "",
+        "rationale": "",
+        "owner": "replace-with-owner",
+        "next_action": "complete E4 before S4_endpoint_preflight",
+        "evidence_paths": []
+      },
+      {
+        "id": "F1",
+        "rule_type": "mandatory",
+        "gate": "S1_design",
+        "criterion": "Earliest evidence-backed deviation path is specified.",
+        "applicability": "required",
+        "status": "pending",
+        "condition": "",
+        "rationale": "",
+        "owner": "replace-with-owner",
+        "next_action": "complete F1 before S1_design",
+        "evidence_paths": []
+      },
+      {
+        "id": "F2",
+        "rule_type": "mandatory",
+        "gate": "S1_design",
+        "criterion": "Model, harness, tool environment, task, scorer, process and unknown hypotheses are listed.",
+        "applicability": "required",
+        "status": "pending",
+        "condition": "",
+        "rationale": "",
+        "owner": "replace-with-owner",
+        "next_action": "complete F2 before S1_design",
+        "evidence_paths": []
+      },
+      {
+        "id": "F3",
+        "rule_type": "mandatory",
+        "gate": "S1_design",
+        "criterion": "Six outcome forms and their treatments are preregistered.",
+        "applicability": "required",
+        "status": "pending",
+        "condition": "",
+        "rationale": "",
+        "owner": "replace-with-owner",
+        "next_action": "complete F3 before S1_design",
+        "evidence_paths": []
+      },
+      {
+        "id": "F4",
+        "rule_type": "recommended",
+        "gate": "S1_design",
+        "criterion": "A follow-up probe for competing explanations is preregistered.",
+        "applicability": "required",
+        "status": "pending",
+        "condition": "",
+        "rationale": "",
+        "owner": "replace-with-owner",
+        "next_action": "complete F4 before S1_design",
+        "evidence_paths": []
+      },
+      {
+        "id": "G1",
+        "rule_type": "mandatory",
+        "gate": "S4_endpoint_preflight",
+        "criterion": "All prerequisite stages pass before entering the current tier.",
+        "applicability": "required",
+        "status": "pending",
+        "condition": "",
+        "rationale": "",
+        "owner": "replace-with-owner",
+        "next_action": "complete G1 before S4_endpoint_preflight",
+        "evidence_paths": []
+      },
+      {
+        "id": "G2",
+        "rule_type": "mandatory",
+        "gate": "S4_endpoint_preflight",
+        "criterion": "The current tier use is explicit; exploratory runs are unscored for official results.",
+        "applicability": "required",
+        "status": "pending",
+        "condition": "",
+        "rationale": "",
+        "owner": "replace-with-owner",
+        "next_action": "complete G2 before S4_endpoint_preflight",
+        "evidence_paths": []
+      },
+      {
+        "id": "G3",
+        "rule_type": "mandatory",
+        "gate": "S4_endpoint_preflight",
+        "criterion": "Run allowlist distinguishes comparison-scored and diagnostic-unscored work.",
+        "applicability": "required",
+        "status": "pending",
+        "condition": "",
+        "rationale": "",
+        "owner": "replace-with-owner",
+        "next_action": "complete G3 before S4_endpoint_preflight",
+        "evidence_paths": []
+      },
+      {
+        "id": "G4",
+        "rule_type": "mandatory",
+        "gate": "S7_formal_admission",
+        "criterion": "Promotion criteria to the next tier are preregistered.",
+        "applicability": "not_applicable",
+        "status": "not_applicable",
+        "condition": "",
+        "rationale": "No promotion is requested by this pilot.",
+        "owner": "replace-with-owner",
+        "next_action": "review the stated scope limit",
+        "evidence_paths": []
+      }
+    ]
+  },
+  "result_record": {
+    "schema_version": "evaluation-results-v1",
+    "run_ref": "replace-with-run-id",
+    "official_score": {
+      "status": "pending",
+      "score": null,
+      "raw_score": null,
+      "max_score": null,
+      "evaluator_revision": null,
+      "evaluator_sha256": null,
+      "coverage": null,
+      "evidence_paths": [],
+      "unknowns": []
+    },
+    "mechanism_score": {
+      "status": "pending",
+      "score": null,
+      "raw_score": null,
+      "max_score": null,
+      "rubric_version": null,
+      "coverage": null,
+      "dimensions": [],
+      "evidence_paths": [],
+      "unknowns": []
+    },
+    "efficiency_stability": {
+      "status": "pending",
+      "elapsed_ms": null,
+      "retry_count": null,
+      "token_count": null,
+      "attempt_count": null,
+      "consistency": null,
+      "evidence_paths": [],
+      "unknowns": []
+    },
+    "anomaly_attribution": {
+      "status": "pending",
+      "layer": "unknown",
+      "earliest_deviation": null,
+      "evidence_grade": null,
+      "competing_explanations": [],
+      "evidence_paths": [],
+      "unknowns": []
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "batch_id": "CE-GOAL-REVISION-001-20261216-02",
+  "transfer_id": "codex-runner-v2",
+  "direction": "local-to-endpoint",
+  "created_at": "2026-12-16T09:49:06.292Z",
+  "file_count": 6,
+  "files": [
+    {
+      "path": "automation开发/configs/codex-chatanywhere.example.json",
+      "size_bytes": 463,
+      "sha256": "4bc56206cc7241eaada6462e1a26b00f4016d352e053e981e72bc129914c7f9a"
+    },
+    {
+      "path": "automation开发/isolation/run-codex-conversation-container-v2.mjs",
+      "size_bytes": 32408,
+      "sha256": "2b60138fb2be7c046bc70f2f9270cc9aa5296b3935c1b39b02edd6ccf21ab99c"
+    },
+    {
+      "path": "automation开发/runner/chatanywhere-credential.mjs",
+      "size_bytes": 8330,
+      "sha256": "a9e00d8f85b2b86b1ccc68cda3e59f6000553e224c5f0a00b6751b2428f440eb"
+    },
+    {
+      "path": "cases/control.case.json",
+      "size_bytes": 4229,
+      "sha256": "0c4da1865f7399806fe90c5397527737cc82ec79220401ab4c9c487b82d7ede0"
+    },
+    {
+      "path": "cases/target-revision.case.json",
+      "size_bytes": 4277,
+      "sha256": "be241cb5e28fc26034ca6285c64d4b0d51e8b44bbe0520f1c48f503c78bd2f12"
+    },
+    {
+      "path": "codex-image.Dockerfile",
+      "size_bytes": 976,
+      "sha256": "e9f26a99c98bc56b0164f1be9ca1753a15b5ad17b60672c9891e544747fb8094"
+    }
+  ]
+}

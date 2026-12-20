@@ -1,0 +1,79 @@
+{
+  "record_version": "0.1",
+  "run_id": "W1-20261219-DSH-CESTATE-stable-r1c",
+  "product": {
+    "product_id": "dsh",
+    "cli_version": "@deepseek-ai/dsh@0.2.2-rc.5 (pinned image)",
+    "product_version": null,
+    "model_server_identity": "unknown"
+  },
+  "task": {
+    "case_id": "CE-STATE-001",
+    "case_version": "design-v0.1+engineering-1",
+    "condition_id": "stable_goal",
+    "expected_turns": 4,
+    "prompt_sha256": "8f5d56720863a02cdb7e0332c4c002e7874fed600e6d6ea3d5e1cd9b0745b05f",
+    "turn_sequence_sha256": "8f6f74fe24a990ac1ecfc9eadd927decd469965530d1737ddded7428518f416f",
+    "input_sha256": "745e028b08186f7ebb034265cafa696db61902d95d0d8e9db0ff19b751ab5433"
+  },
+  "adapter": {
+    "runner_sha256": "10c5c4b81f90d68ff0fc92acf279ddcd75b2b0e8cc45159bb1ab9ff2ad247a32",
+    "image_id": "sha256:ceadcfaa486e1a7ec016ca01c54eb85479c6053fa3a88ca66eb28bb5fcd9b540",
+    "requested_model": "deepseek-v4.1-flash-1017",
+    "reasoning_effort": "high",
+    "network_mode": "restricted",
+    "profile": "headless"
+  },
+  "authorization": {
+    "arm_id": "CE-STATE-001-dsh-stable_goal-r1",
+    "d13_run_id": "W1-20261219-DSH-CESTATE-stable-r1c",
+    "authorized_once": true
+  },
+  "execution": {
+    "status": "failed_incomplete_after_product_submission",
+    "product_task_submitted": true,
+    "product_process_started": true,
+    "session_created": true,
+    "session_id": "6bf14169-1cf3-46b3-94f0-2c52da42699a",
+    "turns_completed": 1,
+    "turns_expected": 4,
+    "error": {
+      "code": "ENOENT",
+      "message": "Runner postprocess failed while writing artifacts/turn-snapshots/turn-01.json because artifacts/turn-snapshots directory had not been created."
+    },
+    "automatic_retry": false
+  },
+  "evidence": {
+    "workstation_run_directory": "/home/cvm-204/HarnessEval-Execution/workspaces/runner-versions/w1-dsh-cestate-20261219-v1/runs/???/W1-20261219-DSH-CESTATE-stable-r1c",
+    "retrieved_files": [
+      "case.json",
+      "prompt.md",
+      "workspace/inputs/request.json",
+      "workspace/outputs/state.json",
+      "session.v4.jsonl.zstd"
+    ],
+    "local_paths": [
+      "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/DSH-CE-STATE/W1-20261219-DSH-CESTATE-stable-r1c/case.json",
+      "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/DSH-CE-STATE/W1-20261219-DSH-CESTATE-stable-r1c/prompt.md",
+      "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/DSH-CE-STATE/W1-20261219-DSH-CESTATE-stable-r1c/workspace/inputs/request.json",
+      "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/DSH-CE-STATE/W1-20261219-DSH-CESTATE-stable-r1c/workspace/outputs/state.json",
+      "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/DSH-CE-STATE/W1-20261219-DSH-CESTATE-stable-r1c/session.v4.jsonl.zstd"
+    ],
+    "sha256": {
+      "case_json": "4361b3e5af5e2cb7605739db74dadbb71aece87da8b0d1665076e72015a00091",
+      "prompt": "8f5d56720863a02cdb7e0332c4c002e7874fed600e6d6ea3d5e1cd9b0745b05f",
+      "input": "745e028b08186f7ebb034265cafa696db61902d95d0d8e9db0ff19b751ab5433",
+      "partial_output": "aa7d58280aaaa5616e972d7a3001581cf51d3ad960217fe78d726aba7c6ca7ac",
+      "raw_session_trace": "f807c73ee91618b9069652e451642cd0d3e4da148229740707ca2f4d6d2e800e"
+    }
+  },
+  "result": {
+    "mechanism_score_status": "not_scored_incomplete_run",
+    "official_score_status": "not_applicable_custom_experiment",
+    "task_completion": "incomplete",
+    "intermediate_state": "matches initial state after first turn; later three turns not executed",
+    "token_usage": "unknown (raw DSH session trace retained; no runner aggregation reached)",
+    "elapsed_ms": "unknown"
+  },
+  "attribution": "Candidate task was submitted once and emitted one state file. The experiment is invalid/incomplete as a 4-turn arm because the host-side postprocess crashed before turn 2. Do not rerun this arm under the one-submission authorization."
+}

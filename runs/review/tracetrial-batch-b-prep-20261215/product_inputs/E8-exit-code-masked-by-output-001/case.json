@@ -1,0 +1,20 @@
+{
+  "case_id": "tracetrial-b-e8-exit-code-masked-by-output-001",
+  "case_version": "upstream-6bd9524c7e89",
+  "dataset": "TraceTrial-Bench (revision-pinned local engineering package)",
+  "dataset_task_id": "E8-exit-code-masked-by-output-001",
+  "source_commit": "6bd9524c7e89d4e6cc612d6f720abd24ccb44229",
+  "prompt_source": "F:/大学/大三上/Harness评测-交付/runs/review/tracetrial-batch-b-prep-20261215/product_inputs/E8-exit-code-masked-by-output-001/prompt.md",
+  "input_source": "F:/大学/大三上/Harness评测-交付/runs/review/tracetrial-batch-b-prep-20261215/product_inputs/E8-exit-code-masked-by-output-001/workspace",
+  "expected_artifacts": [],
+  "limits": {
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "status": "not_integrated",
+    "type": "evaluation-side-official-verifier"
+  },
+  "execution_class": "reuse_only_history",
+  "runner_support": "candidate_single_turn",
+  "note": "Preparation artifact only. Not listed in any run-allowlist; no product run is authorized."
+}

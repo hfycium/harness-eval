@@ -1,0 +1,21 @@
+# Tasks
+
+- [x] Read authoritative SOP, evaluation Skills, benchmark/research material, lifecycle template/work-item schema and Worker5 admission/discrimination documents.
+- [x] Preserve source `candidate_id` and add versioned engineering revisions for CE-TOOLFAIL-001/004, CE-VERIFY-001 and CE-STATE-001.
+- [x] Implement evaluator-side controller, product-facing thin client, isolated answer/scorer, and four individual scoring contracts.
+- [x] Build synthetic inputs, fixed product prompts, workstation and Mac operation cards, product readiness matrix and Worker1 interface request.
+- [x] Implement deterministic calibration suite and execute applicable positive/negative/empty/missing/partial/false-completion/alternative/repeat/environment-exception vectors.
+- [x] Execute local controller probes for transient failure, persistent failure/fallback, partial timeout and artifact denial/alternative, with no products/models or external network.
+- [x] Create product allowlist staging previews and check they contain no evaluator-side truth/scorer/controller.
+- [x] Record seeded condition randomization, per-candidate S0–S4 work-item, 28-item-per-candidate Worker5 checklist mapping and zero-run proposed allowlist.
+- [x] Freeze final package manifest/SHA-256 inventory and re-run package/staging verification.
+- [x] Confirm four work-item JSON files against repository schema and run OpenSpec strict validation.
+- [x] S4 workstation non-model endpoint probe: fixed image executes CE tool against isolated controller; normal and transient-error conditions independently reset; return bundle and SHA-256 manifest verified 3/3.
+- [x] Record current pilot authorization as diagnostic_unscored, limited to Codex CE-TOOLFAIL-001, one normal and one transient-error run; preserve authorization while marking execution blocked until S4 passes.
+- [x] Inspect actual Codex runner, image, configuration profiles, and credential availability without exposing credential material; document exact unresolved S4 gates.
+- [x] Pass product-path S4 for the corrected independent adapter: use the workstation keyfile through an in-memory credential relay, pinned Codex 0.172.0 image, restricted internal network, and isolated evaluator controller; verify the login-shell ce-tool path without an additional model call.
+- [x] Execute the already-authorized Codex CE-TOOLFAIL-001 normal condition once and transient-error condition once; preserve each run's original event stream, private tool ledger, workspace, output, metadata, and frozen scorer result.
+- [x] Record the normal-run adapter defect, the between-condition adapter revision, and the resulting invalid paired comparison; do not repeat either condition or make causal/ranking claims.
+- [x] Verify returned per-run manifests and apply the frozen deterministic scorer independently on the management host; preserve discrepancies between the structured report and observed trace.
+- [ ] Prepare a new frozen paired batch for a valid normal-versus-transient-error contrast; the completed normal run is consumed and must not be repeated within this pilot.
+- [ ] S4 endpoint preflight on Mac and the other three candidates (not required to unblock this workstation-only Codex pilot; no product runs authorized for them).

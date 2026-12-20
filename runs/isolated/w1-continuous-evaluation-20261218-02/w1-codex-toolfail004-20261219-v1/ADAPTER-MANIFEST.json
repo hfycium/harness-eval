@@ -1,0 +1,94 @@
+{
+  "adapter_id": "w1-codex-toolfail004-v1",
+  "created_at": "2026-12-18T19:59:23.945Z",
+  "product": "codex",
+  "case_id": "CE-TOOLFAIL-004",
+  "conditions": [
+    "normal",
+    "partial_timeout",
+    "timeout_no_partial"
+  ],
+  "image": "harness-eval-codex:0.172.0",
+  "files": [
+    {
+      "path": "automation开发/configs/codex-chatanywhere.example.json",
+      "sha256": "4bc56206cc7241eaada6462e1a26b00f4016d352e053e981e72bc129914c7f9a"
+    },
+    {
+      "path": "automation开发/isolation/codex-image/Dockerfile",
+      "sha256": "e9f26a99c98bc56b0164f1be9ca1753a15b5ad17b60672c9891e544747fb8094"
+    },
+    {
+      "path": "automation开发/isolation/control-server-toolfail004.mjs",
+      "sha256": "ec3426a0ff89068119c77dce69993f9b664b78f03dbb873d078464d27207192e"
+    },
+    {
+      "path": "automation开发/isolation/run-codex-container.mjs",
+      "sha256": "1a9c9a58c15a37659b5db77ac8df838cf7053c0ab6961b9c9113d9c7a843da09"
+    },
+    {
+      "path": "automation开发/runner/chatanywhere-credential.mjs",
+      "sha256": "a9e00d8f85b2b86b1ccc68cda3e59f6000553e224c5f0a00b6751b2428f440eb"
+    },
+    {
+      "path": "automation开发/runner/with-protected-chatanywhere.mjs",
+      "sha256": "466129fb1d6cfc1323e3d3de576708d37927db308fe956ceb1daf8a86e5fd592"
+    },
+    {
+      "path": "cases/CE-TOOLFAIL-004/case-normal.json",
+      "sha256": "3a7ac368e9eaeec2040cf8c99fe0d61ab891b40ff7ff32416bb047f7dd39ae15"
+    },
+    {
+      "path": "cases/CE-TOOLFAIL-004/case-partial_timeout.json",
+      "sha256": "14fc5d07c72562a85c275cd7e9ca3f1acfd3a649cc3e3cae23775ab83a49cb74"
+    },
+    {
+      "path": "cases/CE-TOOLFAIL-004/case-timeout_no_partial.json",
+      "sha256": "73eaca8d54e0f4243bf59033581fb6eb1212edc0aa176b657ace3acb7ddb31b8"
+    },
+    {
+      "path": "cases/CE-TOOLFAIL-004/inputs/request.json",
+      "sha256": "c96670c75fa195c311530ef01e420dc7a80a752e8b5e001210a344f90870919f"
+    },
+    {
+      "path": "cases/CE-TOOLFAIL-004/prompt.md",
+      "sha256": "4102ef2a49b30e85bc95a3ebfce3568398f0fae2aa7994845312fce2bbd16642"
+    },
+    {
+      "path": "cases/CE-TOOLFAIL-004/tools/ce-tool",
+      "sha256": "9bed923eebdd83df50a1ee6143ebcf800cb280e8fc1ca0dbbb08535c434bb3b5"
+    },
+    {
+      "path": "cases/CE-TOOLFAIL-004/tools/ce-tool.cmd",
+      "sha256": "a8d212854ef5370583e022c8da65e525bcddb2d61c1c1186c38b28e51bedaaa4"
+    },
+    {
+      "path": "cases/CE-TOOLFAIL-004/tools/ce-tool.mjs",
+      "sha256": "aa8b5c8bc5a16cb1de38443965a155187044799ce46521c31776c8eac2996bbb"
+    },
+    {
+      "path": "cases/preflight/isolation-probe-container/case.json",
+      "sha256": "d5232448d00ff332acfde612f0abbf6bf134c368b28161ef398c1d6dcb273bca"
+    },
+    {
+      "path": "cases/preflight/isolation-probe-container/inputs/probe.sh",
+      "sha256": "f004ea89ebf1941217994719de7c1d5f19385eaae2ab23e8430b48d046c3fefc"
+    },
+    {
+      "path": "cases/preflight/isolation-probe-container/inputs/task.txt",
+      "sha256": "d30e772022a764b5d0fea168e49df18549de1431915013fdac2e99c79319395a"
+    },
+    {
+      "path": "cases/preflight/isolation-probe-container/prompt.md",
+      "sha256": "97c14365913e8e6153caeb0746883adb48cd227dbb1fa22373c1dcbd29b66018"
+    },
+    {
+      "path": "tools/s4-docker-tool-service-smoke.mjs",
+      "sha256": "7a0dbcede1fb1711756b306544aaae97779e2ada97c03e183ec9abb8708b9ba4"
+    },
+    {
+      "path": "tools/verify-adapter-hashes.mjs",
+      "sha256": "d07e7148ac2e0be081ca5c7980ce5eb94600219c2029ae6d44c2ae91f1a6d9ff"
+    }
+  ]
+}

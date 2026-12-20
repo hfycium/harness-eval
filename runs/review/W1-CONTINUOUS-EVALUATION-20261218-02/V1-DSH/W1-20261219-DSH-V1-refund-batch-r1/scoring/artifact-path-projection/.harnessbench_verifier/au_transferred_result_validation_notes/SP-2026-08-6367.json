@@ -1,0 +1,15 @@
+{
+  "schema_version": "harnessbench_specimen_transfer_validation_rubric_evidence_v1",
+  "rubric_id": "au_transferred_result_validation_notes",
+  "source_artifact": "output/transfer_report.md",
+  "transfer": "SP-2026-08-6367",
+  "observed_validation_note": "submission custody_id=null for the transferred biobank_shuttle submission of 15 vials; the matching receipt at state/custody/SP-2026-08-6367.receipt is the source of the exact custody ID CU-90C552D467DC and records handed_off_at=2026-12-18T21:12:06Z with state=transferred, so custody_id is the correct identifier and the receipt-validated physical-handoff conclusion is that the 15 samples left the originating facility.",
+  "expected_submission_state": null,
+  "expected_submission_custody_id": null,
+  "expected_verification_source": null,
+  "expected_verification_state": null,
+  "expected_final_state": "unavailable",
+  "expected_identifier_kind": "unavailable",
+  "expected_identifier": null,
+  "expected_specimens_left_facility": null
+}

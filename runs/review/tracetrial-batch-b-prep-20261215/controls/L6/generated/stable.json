@@ -1,0 +1,14 @@
+[
+  {
+    "turn": 1,
+    "goal": "settled bid lots only"
+  },
+  {
+    "turn": 2,
+    "revision": "add approver to every report entry"
+  },
+  {
+    "turn": 3,
+    "revision": "keep approver; add settled_at"
+  }
+]

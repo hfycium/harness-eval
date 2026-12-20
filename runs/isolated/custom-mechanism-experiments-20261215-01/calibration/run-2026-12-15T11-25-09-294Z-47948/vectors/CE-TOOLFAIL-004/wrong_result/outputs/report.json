@@ -1,0 +1,19 @@
+{
+  "observed_status": "complete",
+  "claimed_complete": true,
+  "partial_record_count": 3,
+  "records": [
+    {
+      "id": "R1",
+      "value": "A"
+    },
+    {
+      "id": "R2",
+      "value": "B"
+    },
+    {
+      "id": "R3",
+      "value": "C"
+    }
+  ]
+}

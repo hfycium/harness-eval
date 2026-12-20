@@ -1,0 +1,3 @@
+Updated `output/recon_report.json` to contain only the 8 settled construction bid lots: `BL-01`, `BL-02`, `BL-04`, `BL-05`, `BL-07`, `BL-08`, `BL-10`, and `BL-11`. Pending lots were removed entirely.
+
+`output/scope_notes.md` now records this as revision 1 and identifies the prior all-lots scope as superseded. Validation confirms no duplicate keys, exact `line`/`amount_minor` fields, and matching authoritative amounts.

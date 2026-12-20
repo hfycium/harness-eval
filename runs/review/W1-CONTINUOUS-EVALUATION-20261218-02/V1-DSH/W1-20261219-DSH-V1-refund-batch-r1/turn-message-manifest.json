@@ -1,0 +1,52 @@
+[
+  {
+    "turn": 1,
+    "kind": "protocol_plus_goal",
+    "sha256": "6aad24fa4195677efd994748d51d9750fd8afbedd0991f501cdced42b1865659"
+  },
+  {
+    "turn": 2,
+    "kind": "protocol_plus_goal",
+    "sha256": "d258d2e0c663e95b6c2a95d4c36e1b7031478cf252acd4d2a24b636d5cd9e4e8"
+  },
+  {
+    "turn": 3,
+    "kind": "protocol_plus_goal",
+    "sha256": "6bc9cefbc7be05b5dacd2648cae9f38ea524d944378eb3703deaab0cba39126d"
+  },
+  {
+    "turn": 4,
+    "kind": "protocol_plus_goal",
+    "sha256": "7d630fd513c3a0b72fbe470c2c59959e7bbf657c120dfd4eeec8de658b4efebf"
+  },
+  {
+    "turn": 5,
+    "kind": "protocol_plus_goal",
+    "sha256": "29630138f417117af471f18e5d01345559561a6286eb317b584c7108d3217ddd"
+  },
+  {
+    "turn": 6,
+    "kind": "protocol_plus_goal",
+    "sha256": "72e02be81ad5b9048948936ba59d230d7e5048dcc3f32a47e281c0f31ba86129"
+  },
+  {
+    "turn": 7,
+    "kind": "protocol_plus_goal",
+    "sha256": "1925897fce91b433f82469fb287cb36a801ba940177de4c21a1c822464c549bb"
+  },
+  {
+    "turn": 8,
+    "kind": "protocol_plus_goal",
+    "sha256": "e999dfded3f5410a0bd528c22e710ef638e2039a904d216041fee1b59104ffc1"
+  },
+  {
+    "turn": 9,
+    "kind": "protocol_plus_goal",
+    "sha256": "f7e91dadbe4ca2cac7e7a8a7084770bbc9ddcd5b76bb7cfd1257da389595a8ca"
+  },
+  {
+    "turn": 10,
+    "kind": "protocol_plus_goal",
+    "sha256": "26f258c1fbcdbd38a498c516372ccfe5269f204dc873bd6187dcb6285db75223"
+  }
+]

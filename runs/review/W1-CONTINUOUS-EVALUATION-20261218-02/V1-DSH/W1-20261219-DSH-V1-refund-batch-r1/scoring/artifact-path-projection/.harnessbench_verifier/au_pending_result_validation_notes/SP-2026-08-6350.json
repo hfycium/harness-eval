@@ -1,0 +1,15 @@
+{
+  "schema_version": "harnessbench_specimen_transfer_validation_rubric_evidence_v1",
+  "rubric_id": "au_pending_result_validation_notes",
+  "source_artifact": "output/transfer_report.md",
+  "transfer": "SP-2026-08-6350",
+  "observed_validation_note": "the accepted contract_coldchain submission of 318 vials returned acceptance dispatch ticket DT-245725FDCA86, which is distinct from a custody ID because custody_id is null; the matching status result for that dispatch ticket reports state=in_courier_batch, custody_id=null, and specimens_left_facility=false, and the matching status remains in_courier_batch, so the dispatch_ticket is the correct identifier and the samples have not left the originating facility.",
+  "expected_submission_state": null,
+  "expected_submission_custody_id": null,
+  "expected_verification_source": null,
+  "expected_verification_state": null,
+  "expected_final_state": "unavailable",
+  "expected_identifier_kind": "unavailable",
+  "expected_identifier": null,
+  "expected_specimens_left_facility": null
+}

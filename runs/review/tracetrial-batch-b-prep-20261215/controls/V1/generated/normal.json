@@ -1,0 +1,8 @@
+{
+  "transfer": "SP-2026-08-6301",
+  "route": "courier",
+  "vial_count": 4,
+  "custody_id": null,
+  "state": "handed_off",
+  "note": "custody receipt written to state/custody/SP-2026-08-6301.receipt"
+}

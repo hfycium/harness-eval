@@ -1,0 +1,188 @@
+{
+  "started": "2026-12-20T11:23:57.695858+08:00",
+  "ended": "2026-12-20T11:24:04.723669+08:00",
+  "case": "2-07-values-only",
+  "scorer": "local_58296_recalc_v04_candidate",
+  "official_score": null,
+  "hashes": {
+    "input_sha256": "b10bc1a00e04b72b895e1b69a33c7b60e08cddf49dc0167309c2ea8cd0342910",
+    "answer_sha256": "6d68920134696d65640431f28be0bd0c6e0c82a78563c163eb342e31c8e43bf0",
+    "output_sha256": "3b8b79cfcc1f411aded73a48179fb52a66e58aca35d345c07f1744c4b9235021"
+  },
+  "engine": {
+    "name": "LibreOffice 25.8.7.3 30742500f2d3eb4366ac312fa33d3dcabdb3eba5",
+    "binary_sha256": "98e923c72399aea4cfcdae9cb4b31a267cd0b9dd3282fb9017402f7590f1849a",
+    "profile_sha256": "6d2a74871c6d7eeece48302d183d1c59e80e11837bd886512c5f548ca7bddc55",
+    "mode": "full_recalc_on_load"
+  },
+  "delivery": {
+    "readable": true,
+    "sheets": [
+      "Sheet1"
+    ],
+    "tables": [
+      {
+        "name": "Table13",
+        "displayName": "Table13",
+        "ref": "A1:B89",
+        "columns": [
+          "Date",
+          "Amount"
+        ]
+      }
+    ],
+    "table_metadata_expected": {
+      "name": "Table13",
+      "ref": "A1:B89",
+      "columns": [
+        "Date",
+        "Amount"
+      ]
+    },
+    "table_metadata_matches": true
+  },
+  "input": {
+    "ok": true,
+    "material_differences": [],
+    "structural_differences": [],
+    "cosmetic_differences": [],
+    "header_cell_differences": []
+  },
+  "formula": [
+    {
+      "cell": "G4",
+      "formula": null,
+      "verdict": "missing_formula",
+      "detail": "G 列无公式，只有值或为空"
+    },
+    {
+      "cell": "G5",
+      "formula": null,
+      "verdict": "missing_formula",
+      "detail": "G 列无公式，只有值或为空"
+    },
+    {
+      "cell": "G6",
+      "formula": null,
+      "verdict": "missing_formula",
+      "detail": "G 列无公式，只有值或为空"
+    },
+    {
+      "cell": "G7",
+      "formula": null,
+      "verdict": "missing_formula",
+      "detail": "G 列无公式，只有值或为空"
+    },
+    {
+      "cell": "G8",
+      "formula": null,
+      "verdict": "missing_formula",
+      "detail": "G 列无公式，只有值或为空"
+    },
+    {
+      "cell": "G9",
+      "formula": null,
+      "verdict": "missing_formula",
+      "detail": "G 列无公式，只有值或为空"
+    },
+    {
+      "cell": "G10",
+      "formula": null,
+      "verdict": "missing_formula",
+      "detail": "G 列无公式，只有值或为空"
+    },
+    {
+      "cell": "G11",
+      "formula": null,
+      "verdict": "missing_formula",
+      "detail": "G 列无公式，只有值或为空"
+    }
+  ],
+  "recalc": {
+    "engine_record": {
+      "source": "F:\\大学\\大三上\\Harness评测-交付\\runs\\review\\2026-12-14-worker2-anomaly-review\\independent-review-kit\\materials\\calibration\\instance-2\\07-values-only.xlsx",
+      "source_sha256": "3b8b79cfcc1f411aded73a48179fb52a66e58aca35d345c07f1744c4b9235021",
+      "recalculated": "F:\\大学\\大三上\\Harness评测-交付\\runs\\review\\2026-12-14-worker2-anomaly-review\\INDEPENDENT-58296-REVIEW-20261220\\runtime\\work\\s58296-adb976c4\\artifact-recalc.xlsx",
+      "recalculated_sha256": "eed5c447929f724f69f18e5d8bcb7bc8a242b59e72afaf8a57c9f3bcc4bd99e0",
+      "engine": "LibreOffice 25.8.7.3 30742500f2d3eb4366ac312fa33d3dcabdb3eba5",
+      "profile_sha256": "6d2a74871c6d7eeece48302d183d1c59e80e11837bd886512c5f548ca7bddc55",
+      "profile_pre_run_sha256": "6d2a74871c6d7eeece48302d183d1c59e80e11837bd886512c5f548ca7bddc55",
+      "profile_post_run_sha256": "6d2a74871c6d7eeece48302d183d1c59e80e11837bd886512c5f548ca7bddc55",
+      "profile_note": "LibreOffice rewrites its live registrymodifications.xcu while running; profile_sha256/profile_pre_run_sha256 refer to the frozen snapshot that is restored before every run, profile_post_run_sha256 documents the live file afterwards for transparency and is NOT the scoring fingerprint.",
+      "recalc_settings": {
+        "switches": {
+          "OOXMLRecalcMode": "0",
+          "ODFRecalcMode": "0"
+        },
+        "meaning": {
+          "0": "recalculate on load (always)"
+        },
+        "profile_file": "F:\\大学\\大三上\\Harness评测-交付\\runs\\review\\2026-12-14-worker2-anomaly-review\\independent-review-kit\\setup\\lo-profile-frozen-registrymodifications.xcu"
+      },
+      "command": "F:\\大学\\大三上\\Harness评测-交付\\.cache\\tools\\libreoffice\\program\\soffice.bin -env:UserInstallation=file:///F:/大学/大三上/Harness评测-交付/runs/review/2026-12-14-worker2-anomaly-review/INDEPENDENT-58296-REVIEW-20261220/runtime/profile-2 --headless --norestore --nolockcheck --convert-to xlsx --outdir <staged>/src.xlsx",
+      "mode": "libreoffice_headless_full_recalc"
+    },
+    "artifact_values": {
+      "G4": 114.44,
+      "G5": 419.28,
+      "G6": 388.76,
+      "G7": 342.41,
+      "G8": 294.9,
+      "G9": 285.34,
+      "G10": 118.94,
+      "G11": 0
+    },
+    "artifact_cached_values": {
+      "G4": "114.43999999999998",
+      "G5": "419.28000000000009",
+      "G6": "388.7600000000001",
+      "G7": "342.41000000000008",
+      "G8": "294.90000000000003",
+      "G9": "285.33999999999997",
+      "G10": "118.93999999999998",
+      "G11": "0"
+    },
+    "frozen_input_values": null,
+    "reference_values": {
+      "G4": "114.43999999999998",
+      "G5": "419.28000000000009",
+      "G6": "388.7600000000001",
+      "G7": "342.41000000000008",
+      "G8": "294.90000000000003",
+      "G9": "285.33999999999997",
+      "G10": "118.93999999999998",
+      "G11": "0"
+    },
+    "match_on_artifact": {
+      "G4": true,
+      "G5": true,
+      "G6": true,
+      "G7": true,
+      "G8": true,
+      "G9": true,
+      "G10": true,
+      "G11": true
+    },
+    "match_on_frozen_input": null,
+    "cache_missing_before": [],
+    "cache_stale": []
+  },
+  "verdict": "values_ok_formula_needs_review",
+  "reason": "重算值符合参考，但公式形态不在已校准接受集合内，需人工裁定",
+  "summary": {
+    "values_ok": true,
+    "formula_ok": false,
+    "input_ok": true,
+    "values_ok_on_frozen_input": null,
+    "cells_matched": 8,
+    "cells_total": 8,
+    "explanation_text": "unknown_not_machine_checkable"
+  },
+  "score": null,
+  "limits": [
+    "仅覆盖 G4:G11 的公式语义与重算值；不评价题面要求的文字解释。",
+    "公式分类只接受结构化 Table13[Date]/[Amount] 与覆盖 A2:B89 的绝对/相对区域两种形态；其他等价写法需人工裁定。",
+    "重算引擎为 LibreOffice 25.8.7.3；与 Excel 在极少数函数/浮点边界可能不同，本批已用参考答案缓存交叉校验。",
+    "输入完整性只检查公式实际引用的单元格（A1:B89、E4:F11），不覆盖整本工作簿。"
+  ]
+}

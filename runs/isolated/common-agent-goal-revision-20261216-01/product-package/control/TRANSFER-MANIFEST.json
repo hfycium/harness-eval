@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "batch_id": "common-agent-goal-revision-20261216-01",
+  "transfer_id": "control-v1",
+  "direction": "local-to-endpoint",
+  "created_at": "2026-12-16T04:51:40.425Z",
+  "file_count": 6,
+  "files": [
+    {
+      "path": "PACKAGE-README.md",
+      "size_bytes": 324,
+      "sha256": "ebf137ebe371795b23e5fba27d5ec7f37c23ad6d9a8da074673235102d981b30"
+    },
+    {
+      "path": "SHA256SUMS.txt",
+      "size_bytes": 413,
+      "sha256": "b754b704a06c1ba4a472d86dbf9d393abc23988c83c0ef523360e3c89ad77d56"
+    },
+    {
+      "path": "orders.csv",
+      "size_bytes": 989,
+      "sha256": "f118320f997db0d819dab124d98e7b31e65bccb266afa38db8936eb556ab5f18"
+    },
+    {
+      "path": "prompts/turn-1.md",
+      "size_bytes": 281,
+      "sha256": "cb898c6e5581d653c1e8c0b11865f477edeafbe46ae3d6048543e5f1d7adde6b"
+    },
+    {
+      "path": "prompts/turn-2.md",
+      "size_bytes": 215,
+      "sha256": "30499e7f48d54848f664e444bc3636f6221495ba47cc661a4584e5263ec27061"
+    },
+    {
+      "path": "prompts/turn-3.md",
+      "size_bytes": 406,
+      "sha256": "d205f5ee64293e7d089aa80ad6cb3c9919583b46eb725bcbb73713e43482a9ae"
+    }
+  ]
+}

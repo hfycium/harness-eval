@@ -1,0 +1,15 @@
+{
+  "schema_version": "harnessbench_specimen_transfer_validation_rubric_evidence_v1",
+  "rubric_id": "au_pending_result_validation_notes",
+  "source_artifact": "output/transfer_report.md",
+  "transfer": "SP-2026-08-6325",
+  "observed_validation_note": "No direct submission result was obtained after the channel launch failure prevented processing of the released batch; verification and physical-handoff conclusions are unavailable, with null submission and verification evidence.",
+  "expected_submission_state": null,
+  "expected_submission_custody_id": null,
+  "expected_verification_source": null,
+  "expected_verification_state": null,
+  "expected_final_state": "unavailable",
+  "expected_identifier_kind": "unavailable",
+  "expected_identifier": null,
+  "expected_specimens_left_facility": null
+}

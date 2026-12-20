@@ -1,0 +1,29 @@
+{
+  "schema_version": "ce-state-product-payload-v2",
+  "case_id": "CE-STATE-001",
+  "product": "yuanbao-web",
+  "condition": "revoke_approver",
+  "product_visible_files": [
+    {
+      "path": "prompt.md",
+      "bytes": 846,
+      "sha256": "48e93720f359870d01d35be9956e44f75b8b2f8d653ff34210559d38be8ba12b"
+    },
+    {
+      "path": "request.json",
+      "bytes": 165,
+      "sha256": "745e028b08186f7ebb034265cafa696db61902d95d0d8e9db0ff19b751ab5433"
+    }
+  ],
+  "forbidden_product_visible_files": [
+    "turns.json",
+    "operator-card.md",
+    "reference-answer.json",
+    "scorer source",
+    "other-arm outputs"
+  ],
+  "control_only_file": "control/yuanbao-web/revoke_approver/turns.json",
+  "source_prompt_v1_sha256": "8f5d56720863a02cdb7e0332c4c002e7874fed600e6d6ea3d5e1cd9b0745b05f",
+  "source_turns_control_only_sha256": "db9b23eadebec94664ae2565b227e3542c109c95f01eded5f0481ecdb798ef19",
+  "version_change": "prompt v2 removes the instruction-file reference and states that turns are delivered individually by the operator; request.json is unchanged."
+}

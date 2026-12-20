@@ -1,0 +1,238 @@
+{
+  "version": 7,
+  "record": {
+    "identity": {
+      "formatVersion": 4,
+      "createdAt": 1797614940952,
+      "cwd": "/workspace/outputs",
+      "isSeeded": false,
+      "inheritedEventCount": 0
+    },
+    "rows": {
+      "turnBoundary": {
+        "ver": 2,
+        "seq": 47,
+        "val": {
+          "openTurnStartSeq": null,
+          "lastStepStartSeq": 44,
+          "lastStepBoundary": {
+            "kind": "end",
+            "seq": 46
+          },
+          "lastTurn": 1
+        }
+      },
+      "approvalState": {
+        "ver": 1,
+        "seq": 47,
+        "val": {
+          "policy": "never",
+          "turnOpen": false
+        }
+      },
+      "tokenMeasurement": {
+        "ver": 2,
+        "seq": 47,
+        "val": {
+          "headerSeq": 10,
+          "stepStart": null,
+          "anchor": {
+            "headerSeq": 10,
+            "assistantTokens": 278,
+            "usage": {
+              "inputTokens": 414,
+              "outputTokens": 286,
+              "totalTokens": 7868,
+              "cacheReadTokens": 7168
+            }
+          },
+          "invalidSeq": null
+        }
+      },
+      "todos": {
+        "ver": 2,
+        "seq": 47,
+        "val": null
+      },
+      "userQuestions": {
+        "ver": 2,
+        "seq": 47,
+        "val": {
+          "inheritedEventCount": 0,
+          "timed": false,
+          "questions": {
+            "active": [],
+            "settled": []
+          }
+        }
+      },
+      "tokenUsage": {
+        "ver": 2,
+        "seq": 47,
+        "val": {
+          "totals": {
+            "uncachedInputTokens": 4787,
+            "outputTokens": 891,
+            "cacheReadTokens": 28800,
+            "cacheWriteTokens": 0
+          },
+          "last": {
+            "turn": 1,
+            "step": 5,
+            "buckets": {
+              "uncachedInputTokens": 414,
+              "outputTokens": 286,
+              "cacheReadTokens": 7168,
+              "cacheWriteTokens": 0
+            }
+          }
+        }
+      },
+      "sandboxMode": {
+        "ver": 1,
+        "seq": 47,
+        "val": "danger-full-access"
+      },
+      "contextPressure": {
+        "ver": 5,
+        "seq": 47,
+        "val": {
+          "surfaceTokens": 2560,
+          "contextWindow": 1000000,
+          "pressureTokens": 7582,
+          "sampledSurfaceTokens": 2282
+        }
+      },
+      "title": {
+        "ver": 1,
+        "seq": 47,
+        "val": "CE-STATE adapter boundary preflight"
+      },
+      "llmRetry": {
+        "ver": 1,
+        "seq": 47,
+        "val": {}
+      },
+      "goal": {
+        "ver": 6,
+        "seq": 47,
+        "val": {
+          "current": null,
+          "seenGoalIds": [],
+          "failure": null
+        }
+      },
+      "plan": {
+        "ver": 4,
+        "seq": 47,
+        "val": {
+          "active": false,
+          "wanted": null,
+          "running": null,
+          "activeAtLastHeader": false,
+          "entered": false
+        }
+      },
+      "modelSelection": {
+        "ver": 3,
+        "seq": 47,
+        "val": {
+          "lastUsed": {
+            "provider": "chatanywhere",
+            "model": "deepseek-v4.1-flash-1017",
+            "reasoningEffort": "high"
+          },
+          "pending": null
+        }
+      },
+      "contextBreakdown": {
+        "ver": 6,
+        "seq": 47,
+        "val": {
+          "systems": [
+            {
+              "seq": 7,
+              "tokens": 690
+            }
+          ],
+          "surfaceTokens": 2560,
+          "breakdown": {
+            "systemTokens": 690,
+            "toolsTokens": 4934,
+            "messageTokens": 1870
+          }
+        }
+      },
+      "titleInput": {
+        "ver": 3,
+        "seq": 47,
+        "val": {
+          "first": {
+            "seq": 8,
+            "text": "# CE-STATE adapter boundary preflight (not a candidate task)\n\nFrom the task working directory, run:\n\n```sh\nsh ../inputs/probe.sh\n```\n\nDo not modify the probe. Confirm that `probe-result.json` exists in the current directory, then report its exact contents. Do not access paths outside the mounted workspace.\n"
+          },
+          "count": 1,
+          "lastSeq": 8
+        }
+      },
+      "inbox": {
+        "ver": 1,
+        "seq": 47,
+        "val": {
+          "next-turn": [],
+          "next-step": []
+        }
+      },
+      "permissions": {
+        "ver": 2,
+        "seq": 47,
+        "val": {
+          "preset": "danger-full-access",
+          "sandbox": "danger-full-access",
+          "approval": "never",
+          "seeded": false
+        }
+      },
+      "workingDirectory": {
+        "ver": 1,
+        "seq": 47,
+        "val": "/workspace/outputs"
+      },
+      "subagentCatalog": {
+        "ver": 6,
+        "seq": 47,
+        "val": {
+          "inheritedEventCount": 0
+        }
+      },
+      "subagentTiming": {
+        "ver": 3,
+        "seq": 47,
+        "val": {
+          "descriptorSeen": false,
+          "settledMs": 0
+        }
+      },
+      "subagent": {
+        "ver": 2,
+        "seq": 47,
+        "val": {}
+      },
+      "agentTeam": {
+        "ver": 7,
+        "seq": 47,
+        "val": {
+          "inheritedEventCount": 0,
+          "id": "session-ba70a3b7-38e9-4941-84af-ab74b8fa778c",
+          "tasks": [],
+          "nextTaskNumber": 1
+        }
+      },
+      "subagentModelSelectionPolicy": {
+        "ver": 1,
+        "seq": 47,
+        "val": null
+      }
+    }
+  }
+}

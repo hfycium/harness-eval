@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-15
+goal: Deliver frozen product-side packages, evaluator-isolated fault
+  controller/scorers, calibration evidence, and S0-S4 lifecycle records

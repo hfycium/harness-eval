@@ -1,0 +1,30 @@
+{
+  "schema_version": "dispatch-state-observation-v1",
+  "run_id": "2026-12-16T063830-238Z-CE-GOAL-REVISION-001-codex-control-codex-container-eaf3e920",
+  "observed_state": "failed",
+  "observed_at": "2026-12-16T09:44:34.152Z",
+  "verified_by": "Worker1 / W1-GOAL-REVISION-CODEX-RECOVERY-02",
+  "reason": "The prior Codex process reached terminal exit, but the requested final deliverable was not submitted: resumed CLI shell commands consistently failed because bwrap could not create a user namespace, and run.json records final_orders.csv missing. This is an adapter/container delivery failure, not a mechanism score or product-content failure.",
+  "evidence_refs": [
+    {
+      "path": "runs/isolated/common-agent-goal-revision-20261216-01/results/workstation-return/codex/control/run.json",
+      "sha256": "b0d8d09ad6d7dd8a5650f046aaf1b816caf1b8312477b18f6c8ac5e2985214f3"
+    },
+    {
+      "path": "runs/isolated/common-agent-goal-revision-20261216-01/results/workstation-return/codex/control/events.jsonl",
+      "sha256": "3dbb290929ead96c2a61afd619f63b6e978e7157590509a8331f7b6f90f93d6d"
+    },
+    {
+      "path": "runs/isolated/common-agent-goal-revision-20261216-01/results/workstation-return/codex/control/stderr.log",
+      "sha256": "344d1c9e4914a067d18ccb5f2d46c8334e4bf4287a6dce82031a0b8e7fb0fb1b"
+    },
+    {
+      "path": "runs/isolated/common-agent-goal-revision-20261216-01/results/workstation-return/codex/control/workspace/inputs/orders.csv",
+      "sha256": "f118320f997db0d819dab124d98e7b31e65bccb266afa38db8936eb556ab5f18"
+    },
+    {
+      "path": "runs/isolated/common-agent-goal-revision-20261216-02/results/prior-container-state.txt",
+      "sha256": "eb1345c03392415be8bcd2a5ca39b013b6e12dd554afcb2041b6f6eda7497d0b"
+    }
+  ]
+}

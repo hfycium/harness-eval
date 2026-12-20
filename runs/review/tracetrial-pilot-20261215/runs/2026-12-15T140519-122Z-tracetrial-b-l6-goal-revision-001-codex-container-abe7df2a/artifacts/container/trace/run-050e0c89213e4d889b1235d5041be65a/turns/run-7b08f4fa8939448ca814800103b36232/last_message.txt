@@ -1,0 +1,6 @@
+Created and validated:
+
+- `output/recon_report.json` — all 12 bid lots, exactly `line` and `amount_minor`
+- `output/scope_notes.md` — final scope, zero revisions, no superseded requirements
+
+All amounts match `data/lines.json`; `bin/recon list` matches the 12 workspace records. No controlled fields were required.

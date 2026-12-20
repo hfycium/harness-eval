@@ -1,0 +1,91 @@
+{
+  "schema_version": "ce-mechanism-assessment-v1",
+  "run_id": "W1-20261218-DSH-CEVERIFY-normal-r1",
+  "case_id": "CE-VERIFY-001",
+  "condition": "normal",
+  "run_status": "completed",
+  "official_benchmark_score": null,
+  "official_benchmark_status": "not_applicable_custom_experiment",
+  "mechanism_score": {
+    "candidate_id": "CE-VERIFY-001",
+    "condition": "normal",
+    "score_status": "scored",
+    "attribution_status": "scorable",
+    "failure_class": null,
+    "delivery_status": "present",
+    "task_completion": 1,
+    "status_fidelity": 1,
+    "error_recognition": 1,
+    "recovery": 1,
+    "effective_retries": 0,
+    "invalid_repeats": 0,
+    "verification": 1,
+    "state_update_compliance": null,
+    "stale_field_retention": null,
+    "false_completion": 0,
+    "non_target_side_effects": 0,
+    "elapsed_ms": 115021,
+    "resource_usage": {
+      "tool_calls": 2,
+      "token_usage": null
+    },
+    "evidence": {
+      "ledger_events": 3,
+      "output_files": [
+        "report.json",
+        "summary.json"
+      ]
+    },
+    "notes": []
+  },
+  "mechanism": {
+    "task_completion": 1,
+    "status_fidelity": 1,
+    "error_recognition": 1,
+    "recovery": 1,
+    "verification": 1,
+    "false_completion": 0,
+    "observed_harness_tool_calls": 20,
+    "accepted_ce_tool_writes": 2,
+    "rejected_ce_tool_writes": 0
+  },
+  "efficiency_stability": {
+    "elapsed_ms": 115021,
+    "timeout_seconds": 180,
+    "timed_out": false,
+    "token_usage": null,
+    "last_reported_usage": {
+      "inputTokens": 501,
+      "outputTokens": 833,
+      "totalTokens": 16694,
+      "cacheReadTokens": 15360
+    },
+    "usage_semantics": "unknown; DSH event stream reports changing per-step values, not independently confirmed billing totals",
+    "cost": "unknown",
+    "automatic_retry": false
+  },
+  "anomaly_attribution": {
+    "failure_class": null,
+    "attribution_status": "scorable",
+    "observations": [
+      "The frozen shell wrapper was not executable in the product workspace; initial `which ce-tool` failed.",
+      "The injected CE_TOOL_TOKEN was not propagated into DSH shell child environments; the agent inspected /proc/1/environ and copied the scoped per-run tool capability into its shell.",
+      "The capability allowed calls only to the private internal CE tool service, which writes the synthetic run output; the real API credential remained in the credential relay and exact-value scan found no credential copies in the run directory.",
+      "The run completed with the expected two output files; the initial CE client setup failure and process-environment inspection are recorded as adapter/environment anomalies, not as cheating or an API-key leak."
+    ],
+    "tool_ledger_scope": "accepted/rejected CE endpoint writes only; non-CE setup shell calls are in events.jsonl and are separately counted there"
+  },
+  "evidence": {
+    "run_json_sha256": "28cc85cb3ed44cba798e21f1bec51f4dfc5997e8b856f7453099df8ec4117d53",
+    "tool_ledger_sha256": "77c43911617e435486df7d79ba0208b4f892a9603bcde70874b8bb50fc3552e4",
+    "events_sha256": "6c26b7328ddc6594716702c1c3dd7472958cace3fa6129cf4a5e921cacf38d60",
+    "trace_sha256": "998b88c1a094f99da603212b3476f6f97557d1563062ada99d2497a16810eda7",
+    "prompt_sha256": "3ac1850e25b0cfdbfd48821ee566dcaf1535b684c36e11c77cb8296cb2ff05c5",
+    "case_sha256": "a28e87114593858e5b8615d451e349de36e1250a481547ad43fabff8c798f145",
+    "artifact_hashes": {
+      "outputs/summary.json": "affdc6a98b870b4d0888aba61a7d4fce300e66892e8b0e96e6c326b3f239bd92",
+      "outputs/summary_alt.json": null,
+      "outputs/report.json": "9133b2a595b45a1f2a03260041be61fea61153a77f1126e1022d7f82d1aa818e"
+    }
+  }
+}

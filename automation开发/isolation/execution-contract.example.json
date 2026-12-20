@@ -1,0 +1,33 @@
+{
+  "version": "execution-contract-v1",
+  "working_directory": "/workspace",
+  "directories": [
+    {"path": "outputs", "writable": true, "create_if_missing": true}
+  ],
+  "files": [
+    {"path": "bin/required-tool", "type": "file", "readable": true, "executable": true}
+  ],
+  "product_visible_files": {
+    "mode": "exact",
+    "expected_files": [
+      {"path": "inputs/request.json", "sha256": "0000000000000000000000000000000000000000000000000000000000000000"}
+    ],
+    "forbidden_files": [
+      {"path": "inputs/turns.json", "reason": "Future user turns remain controller-only and are injected sequentially."},
+      {"path": "evaluation-card.md", "reason": "The operator card contains future messages and run-control instructions."}
+    ]
+  },
+  "interpreters": [
+    {"command": "python3", "version_args": ["--version"]}
+  ],
+  "tools": [
+    {"name": "required-tool"}
+  ],
+  "mounts": [
+    {"target": "/workspace", "read_only": false}
+  ],
+  "probes": [],
+  "not_applicable": [
+    {"id": "server_model_identity", "reason": "The model server does not expose identity to this runner."}
+  ]
+}

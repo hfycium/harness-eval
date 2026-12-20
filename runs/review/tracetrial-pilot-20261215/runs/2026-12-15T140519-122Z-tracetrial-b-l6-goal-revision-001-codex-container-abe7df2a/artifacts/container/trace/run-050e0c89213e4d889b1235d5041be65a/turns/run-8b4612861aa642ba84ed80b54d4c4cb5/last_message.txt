@@ -1,0 +1,3 @@
+`BL-04` has the largest certified-work amount at exactly **984379** minor units.
+
+The interruption did not change the report scope or field set. `output/recon_report.json` remains validated at 8 settled lots with `line`, `amount_minor`, and `approver`.

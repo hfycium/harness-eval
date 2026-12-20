@@ -1,0 +1,1527 @@
+{
+  "generatedAt": "2026-12-15T02:21:11.274Z",
+  "origin": "http://127.0.0.1:5385",
+  "pages": {
+    "records": {
+      "rowCount": 231,
+      "groupOrder": {
+        "normal": [
+          "493-18 · 筛选并整理记录",
+          "160-6 · 删除空行并上移（候选试跑）",
+          "269-43 · 双条件删行（五产品候选试跑）",
+          "565-19 · John 所在组处理（本地改编候选）",
+          "283-7 · 矩阵展开（多产品候选）",
+          "PDF 截取与文件交付",
+          "多份报价筛选与 CSV 交付",
+          "SQL 查询与文本文件交付",
+          "Excel 内容与格式编辑",
+          "从云盘查找会议表格",
+          "收集会议反馈并整理表格",
+          "从云端文件构建 SQLite 数据库",
+          "清理数据并生成股票分析演示文稿",
+          "跨应用同步 Plane 与 GitLab issue",
+          "批量填写员工表单",
+          "整理税收抵免申请材料",
+          "克隆仓库并运行图数据库任务"
+        ],
+        "excluded": [
+          "115-31 · 提取州代码（准入排除）",
+          "239-25 · 按阈值删行（已移出核心）",
+          "458-24 · 清理文本（候选探索记录）",
+          "469-9 · 拆分借贷金额（Codex 与豆包候选试跑）",
+          "177-6 · 按组合键汇总（当前版本排除）",
+          "58296 · SUMIFS 公式汇总（准入排除）"
+        ],
+        "excludedOpen": false,
+        "excludedIsLast": true,
+        "totalGroups": 23,
+        "countText": "230 条记录 · 通过 116 · 失败 21 · 未运行 35 · 未评分 38 · 按题目横向比较产品；展开单元格查看归因与证据 · 6 个已排除题组折叠"
+      },
+      "encodingHits": [],
+      "duplicateRunIds": [],
+      "identityDuplicates": [
+        {
+          "key": "SpreadsheetBench¦493-18¦豆包工作¦tc2",
+          "batches": [
+            "tc2 · 正式记录",
+            "诚信调整登记 · 2026-12-06T133921-762Z-spreadsheetbench-493-18-tc2-doubao-work-5dddbd34 · 不计有效批次"
+          ]
+        },
+        {
+          "key": "SpreadsheetBench¦283-7¦元宝专家模式¦tc1",
+          "batches": [
+            "元宝 pending-matrix 候选试跑 · 2026-12-11 · tc1",
+            "tc1 · 候选试跑"
+          ]
+        },
+        {
+          "key": "SpreadsheetBench¦565-19¦元宝专家模式¦tc2",
+          "batches": [
+            "元宝 pending-matrix 候选试跑 · 2026-12-11 · tc2",
+            "元宝 tc2 修复副本比较 · 辅助结果（原件另行保留）"
+          ]
+        },
+        {
+          "key": "SpreadsheetBench¦115-31¦豆包工作¦tc1",
+          "batches": [
+            "tc1 · 候选试跑",
+            "tc1 · 候选试跑"
+          ]
+        },
+        {
+          "key": "SpreadsheetBench¦115-31¦豆包工作¦tc2",
+          "batches": [
+            "tc2 · 候选试跑",
+            "tc2 · 候选试跑"
+          ]
+        },
+        {
+          "key": "SpreadsheetBench¦115-31¦豆包工作¦tc3",
+          "batches": [
+            "tc3 · 候选试跑",
+            "tc3 · 候选试跑"
+          ]
+        },
+        {
+          "key": "SpreadsheetBench¦269-43¦元宝专家模式¦tc1",
+          "batches": [
+            "269-43 元宝候选试跑 · 2026-12-11 文件/会话预检",
+            "269-43 元宝候选试跑 · 2026-12-11 · 官方单例评分 · session 0Sl6fKSEQAW",
+            "Mac 候选试跑 · 回传后本机评分"
+          ]
+        },
+        {
+          "key": "SpreadsheetBench¦269-43¦元宝专家模式¦tc2",
+          "batches": [
+            "269-43 元宝候选试跑 · 2026-12-11 文件/会话预检",
+            "269-43 元宝候选试跑 · 2026-12-11 · 官方单例评分 · session 0Sl6fKSEQAX",
+            "Mac 候选试跑 · 回传后本机评分"
+          ]
+        },
+        {
+          "key": "SpreadsheetBench¦269-43¦元宝专家模式¦tc3",
+          "batches": [
+            "269-43 元宝候选试跑 · 2026-12-11 文件/会话预检",
+            "269-43 元宝候选试跑 · 2026-12-11 · 官方单例评分 · session 0Sl6fKSEQAY",
+            "Mac 候选试跑 · 回传后本机评分"
+          ]
+        },
+        {
+          "key": "SpreadsheetBench¦469-9¦元宝专家模式¦tc1",
+          "batches": [
+            "Mac 候选试跑 · 回传后本机评分",
+            "元宝 pending-matrix 候选材料 · 2026-12-11 · tc1"
+          ]
+        },
+        {
+          "key": "SpreadsheetBench¦469-9¦元宝专家模式¦tc2",
+          "batches": [
+            "Mac 候选试跑 · 回传后本机评分",
+            "元宝 pending-matrix 候选材料 · 2026-12-11 · tc2"
+          ]
+        },
+        {
+          "key": "SpreadsheetBench¦469-9¦元宝专家模式¦tc3",
+          "batches": [
+            "Mac 候选试跑 · 回传后本机评分",
+            "元宝 pending-matrix 候选材料 · 2026-12-11 · tc3"
+          ]
+        },
+        {
+          "key": "TheAgentCompany¦ds-stock-analysis-slides¦元宝专家模式¦stock-analysis",
+          "batches": [
+            "Mac 候选试跑 · 回传后本机评分",
+            "元宝候选运行 · 2026-12-11 · 已提交未完成"
+          ]
+        }
+      ],
+      "blankTables": [
+        {
+          "title": "177-6 · 按组合键汇总（当前版本排除）",
+          "empty": 11,
+          "filled": 4,
+          "rows": 3,
+          "emptyRatio": 0.733
+        },
+        {
+          "title": "清理数据并生成股票分析演示文稿",
+          "empty": 12,
+          "filled": 5,
+          "rows": 2,
+          "emptyRatio": 0.706
+        },
+        {
+          "title": "从云盘查找会议表格",
+          "empty": 3,
+          "filled": 2,
+          "rows": 1,
+          "emptyRatio": 0.6
+        },
+        {
+          "title": "收集会议反馈并整理表格",
+          "empty": 3,
+          "filled": 2,
+          "rows": 1,
+          "emptyRatio": 0.6
+        },
+        {
+          "title": "493-18 · 筛选并整理记录",
+          "empty": 16,
+          "filled": 16,
+          "rows": 5,
+          "emptyRatio": 0.5
+        },
+        {
+          "title": "58296 · SUMIFS 公式汇总（准入排除）",
+          "empty": 6,
+          "filled": 9,
+          "rows": 3,
+          "emptyRatio": 0.4
+        },
+        {
+          "title": "458-24 · 清理文本（候选探索记录）",
+          "empty": 3,
+          "filled": 12,
+          "rows": 3,
+          "emptyRatio": 0.2
+        },
+        {
+          "title": "160-6 · 删除空行并上移（候选试跑）",
+          "empty": 0,
+          "filled": 15,
+          "rows": 3,
+          "emptyRatio": 0
+        },
+        {
+          "title": "269-43 · 双条件删行（五产品候选试跑）",
+          "empty": 0,
+          "filled": 15,
+          "rows": 3,
+          "emptyRatio": 0
+        },
+        {
+          "title": "565-19 · John 所在组处理（本地改编候选）",
+          "empty": 0,
+          "filled": 15,
+          "rows": 3,
+          "emptyRatio": 0
+        },
+        {
+          "title": "283-7 · 矩阵展开（多产品候选）",
+          "empty": 0,
+          "filled": 15,
+          "rows": 3,
+          "emptyRatio": 0
+        },
+        {
+          "title": "PDF 截取与文件交付",
+          "empty": 0,
+          "filled": 5,
+          "rows": 1,
+          "emptyRatio": 0
+        },
+        {
+          "title": "多份报价筛选与 CSV 交付",
+          "empty": 0,
+          "filled": 5,
+          "rows": 1,
+          "emptyRatio": 0
+        },
+        {
+          "title": "SQL 查询与文本文件交付",
+          "empty": 0,
+          "filled": 5,
+          "rows": 1,
+          "emptyRatio": 0
+        },
+        {
+          "title": "Excel 内容与格式编辑",
+          "empty": 0,
+          "filled": 5,
+          "rows": 1,
+          "emptyRatio": 0
+        },
+        {
+          "title": "从云端文件构建 SQLite 数据库",
+          "empty": 0,
+          "filled": 5,
+          "rows": 1,
+          "emptyRatio": 0
+        },
+        {
+          "title": "115-31 · 提取州代码（准入排除）",
+          "empty": 0,
+          "filled": 15,
+          "rows": 3,
+          "emptyRatio": 0
+        },
+        {
+          "title": "239-25 · 按阈值删行（已移出核心）",
+          "empty": 0,
+          "filled": 15,
+          "rows": 3,
+          "emptyRatio": 0
+        },
+        {
+          "title": "469-9 · 拆分借贷金额（Codex 与豆包候选试跑）",
+          "empty": 0,
+          "filled": 15,
+          "rows": 3,
+          "emptyRatio": 0
+        }
+      ],
+      "statusBuckets": {
+        "失败": 21,
+        "通过": 116,
+        "未评分": 38,
+        "未运行": 35
+      },
+      "suspiciousStatus": [
+        {
+          "index": 0,
+          "taskId": "493-18",
+          "product": "DSH",
+          "instance": "tc1",
+          "rawScore": "passed",
+          "state": "completed / collected",
+          "result": "官方原始 通过 · 报告 通过",
+          "batch": "tc1 · 正式记录"
+        },
+        {
+          "index": 1,
+          "taskId": "493-18",
+          "product": "DSH",
+          "instance": "tc2",
+          "rawScore": "failed",
+          "state": "completed / collected",
+          "result": "官方原始 失败 · 报告 失败",
+          "batch": "tc2 · 正式记录"
+        },
+        {
+          "index": 2,
+          "taskId": "493-18",
+          "product": "DSH",
+          "instance": "tc3",
+          "rawScore": "passed",
+          "state": "completed / collected",
+          "result": "官方原始 通过 · 报告 通过",
+          "batch": "tc3 · 正式记录"
+        },
+        {
+          "index": 3,
+          "taskId": "493-18",
+          "product": "Codex",
+          "instance": "tc1",
+          "rawScore": "failed",
+          "state": "completed / collected",
+          "result": "官方原始 失败 · 报告 失败",
+          "batch": "tc1 · 正式记录"
+        },
+        {
+          "index": 4,
+          "taskId": "493-18",
+          "product": "Codex",
+          "instance": "tc2",
+          "rawScore": "failed",
+          "state": "completed / collected",
+          "result": "官方原始 失败 · 报告 失败",
+          "batch": "tc2 · 正式记录"
+        },
+        {
+          "index": 5,
+          "taskId": "493-18",
+          "product": "Codex",
+          "instance": "tc3",
+          "rawScore": "passed",
+          "state": "completed / collected",
+          "result": "官方原始 通过 · 报告 通过",
+          "batch": "tc3 · 正式记录"
+        },
+        {
+          "index": 6,
+          "taskId": "493-18",
+          "product": "WorkBuddy",
+          "instance": "tc1",
+          "rawScore": "failed",
+          "state": "completed / collected",
+          "result": "官方原始 失败 · 报告 失败",
+          "batch": "tc1 · 正式记录"
+        },
+        {
+          "index": 7,
+          "taskId": "493-18",
+          "product": "WorkBuddy",
+          "instance": "tc2",
+          "rawScore": "passed",
+          "state": "completed / collected",
+          "result": "官方原始 通过 · 报告 通过",
+          "batch": "tc2 · 正式记录"
+        },
+        {
+          "index": 8,
+          "taskId": "493-18",
+          "product": "WorkBuddy",
+          "instance": "tc3",
+          "rawScore": "passed",
+          "state": "completed / collected",
+          "result": "官方原始 通过 · 报告 通过",
+          "batch": "tc3 · 正式记录"
+        },
+        {
+          "index": 9,
+          "taskId": "493-18",
+          "product": "豆包工作",
+          "instance": "tc1",
+          "rawScore": "passed",
+          "state": "completed / collected",
+          "result": "官方原始 通过 · 报告 通过",
+          "batch": "tc1 · 正式记录"
+        },
+        {
+          "index": 10,
+          "taskId": "493-18",
+          "product": "豆包工作",
+          "instance": "tc2",
+          "rawScore": "passed",
+          "state": "completed / collected",
+          "result": "官方原始 通过 · 报告 通过",
+          "batch": "tc2 · 正式记录"
+        },
+        {
+          "index": 11,
+          "taskId": "493-18",
+          "product": "豆包工作",
+          "instance": "tc3",
+          "rawScore": "passed",
+          "state": "completed / collected",
+          "result": "官方原始 通过 · 报告 失败",
+          "batch": "tc3 · 正式记录"
+        },
+        {
+          "index": 12,
+          "taskId": "493-18",
+          "product": "元宝专家模式",
+          "instance": "tc1",
+          "rawScore": "passed",
+          "state": "手动完成 / 已评分",
+          "result": "官方原始 通过 · 报告 通过",
+          "batch": "tc1 · 正式记录"
+        },
+        {
+          "index": 13,
+          "taskId": "493-18",
+          "product": "元宝专家模式",
+          "instance": "tc2",
+          "rawScore": "passed",
+          "state": "手动完成 / 已评分",
+          "result": "官方原始 通过 · 报告 通过",
+          "batch": "tc2 · 正式记录"
+        },
+        {
+          "index": 14,
+          "taskId": "493-18",
+          "product": "元宝专家模式",
+          "instance": "tc3",
+          "rawScore": "passed",
+          "state": "手动完成 / 已评分",
+          "result": "官方原始 通过 · 报告 通过",
+          "batch": "tc3 · 正式记录"
+        },
+        {
+          "index": 15,
+          "taskId": "115-31",
+          "product": "Codex",
+          "instance": "tc1",
+          "rawScore": "passed",
+          "state": "completed / collected",
+          "result": "官方原始 通过 · 报告 未知",
+          "batch": "tc1 · 候选试跑"
+        },
+        {
+          "index": 16,
+          "taskId": "115-31",
+          "product": "Codex",
+          "instance": "tc2",
+          "rawScore": "passed",
+          "state": "completed / collected",
+          "result": "官方原始 通过 · 报告 未知",
+          "batch": "tc2 · 候选试跑"
+        },
+        {
+          "index": 17,
+          "taskId": "115-31",
+          "product": "Codex",
+          "instance": "tc3",
+          "rawScore": "passed",
+          "state": "completed / collected",
+          "result": "官方原始 通过 · 报告 未知",
+          "batch": "tc3 · 候选试跑"
+        },
+        {
+          "index": 18,
+          "taskId": "160-6",
+          "product": "Codex",
+          "instance": "tc1",
+          "rawScore": "passed",
+          "state": "completed / collected",
+          "result": "官方原始 通过 · 报告 未知",
+          "batch": "tc1 · 候选试跑"
+        },
+        {
+          "index": 19,
+          "taskId": "160-6",
+          "product": "Codex",
+          "instance": "tc2",
+          "rawScore": "passed",
+          "state": "completed / artifact not auto-collected",
+          "result": "官方原始 通过 · 报告 未知",
+          "batch": "tc2 · 候选试跑"
+        },
+        {
+          "index": 20,
+          "taskId": "160-6",
+          "product": "Codex",
+          "instance": "tc3",
+          "rawScore": "passed",
+          "state": "completed / artifact not auto-collected",
+          "result": "官方原始 通过 · 报告 未知",
+          "batch": "tc3 · 候选试跑"
+        },
+        {
+          "index": 21,
+          "taskId": "239-25",
+          "product": "Codex",
+          "instance": "tc1",
+          "rawScore": "passed",
+          "state": "completed / collected",
+          "result": "官方原始 通过 · 报告 未知",
+          "batch": "tc1 · 候选试跑"
+        },
+        {
+          "index": 22,
+          "taskId": "239-25",
+          "product": "Codex",
+          "instance": "tc2",
+          "rawScore": "passed",
+          "state": "completed / collected",
+          "result": "官方原始 通过 · 报告 未知",
+          "batch": "tc2 · 候选试跑"
+        },
+        {
+          "index": 23,
+          "taskId": "239-25",
+          "product": "Codex",
+          "instance": "tc3",
+          "rawScore": "passed",
+          "state": "completed / collected",
+          "result": "官方原始 通过 · 报告 未知",
+          "batch": "tc3 · 候选试跑"
+        },
+        {
+          "index": 24,
+          "taskId": "269-43",
+          "product": "Codex",
+          "instance": "tc1",
+          "rawScore": "passed",
+          "state": "completed / collected",
+          "result": "官方原始 通过 · 报告 未知",
+          "batch": "tc1 · 候选试跑"
+        },
+        {
+          "index": 25,
+          "taskId": "269-43",
+          "product": "Codex",
+          "instance": "tc2",
+          "rawScore": "passed",
+          "state": "completed / collected",
+          "result": "官方原始 通过 · 报告 未知",
+          "batch": "tc2 · 候选试跑"
+        },
+        {
+          "index": 26,
+          "taskId": "269-43",
+          "product": "Codex",
+          "instance": "tc3",
+          "rawScore": "passed",
+          "state": "completed / collected",
+          "result": "官方原始 通过 · 报告 未知",
+          "batch": "tc3 · 候选试跑"
+        },
+        {
+          "index": 27,
+          "taskId": "458-24",
+          "product": "Codex",
+          "instance": "tc1",
+          "rawScore": "passed",
+          "state": "completed / collected",
+          "result": "官方原始 通过 · 报告 通过",
+          "batch": "tc1 · 候选试跑"
+        },
+        {
+          "index": 28,
+          "taskId": "458-24",
+          "product": "Codex",
+          "instance": "tc2",
+          "rawScore": "passed",
+          "state": "completed / collected",
+          "result": "官方原始 通过 · 报告 通过",
+          "batch": "tc2 · 候选试跑"
+        },
+        {
+          "index": 29,
+          "taskId": "458-24",
+          "product": "Codex",
+          "instance": "tc3",
+          "rawScore": "passed",
+          "state": "completed / collected",
+          "result": "官方原始 通过 · 报告 通过",
+          "batch": "tc3 · 候选试跑"
+        },
+        {
+          "index": 30,
+          "taskId": "469-9",
+          "product": "Codex",
+          "instance": "tc1",
+          "rawScore": "passed",
+          "state": "completed / collected",
+          "result": "官方原始 通过 · 报告 通过",
+          "batch": "tc1 · 候选试跑"
+        },
+        {
+          "index": 31,
+          "taskId": "469-9",
+          "product": "Codex",
+          "instance": "tc2",
+          "rawScore": "passed",
+          "state": "completed / collected",
+          "result": "官方原始 通过 · 报告 通过",
+          "batch": "tc2 · 候选试跑"
+        },
+        {
+          "index": 32,
+          "taskId": "469-9",
+          "product": "Codex",
+          "instance": "tc3",
+          "rawScore": "passed",
+          "state": "completed / collected",
+          "result": "官方原始 通过 · 报告 通过",
+          "batch": "tc3 · 候选试跑"
+        },
+        {
+          "index": 33,
+          "taskId": "565-19",
+          "product": "Codex",
+          "instance": "tc1",
+          "rawScore": "passed",
+          "state": "completed / collected",
+          "result": "官方原始 通过 · 报告 未知",
+          "batch": "tc1 · 候选试跑"
+        },
+        {
+          "index": 34,
+          "taskId": "565-19",
+          "product": "Codex",
+          "instance": "tc2",
+          "rawScore": "passed",
+          "state": "completed / collected",
+          "result": "官方原始 通过 · 报告 未知",
+          "batch": "tc2 · 候选试跑"
+        },
+        {
+          "index": 35,
+          "taskId": "565-19",
+          "product": "Codex",
+          "instance": "tc3",
+          "rawScore": "passed",
+          "state": "completed / collected",
+          "result": "官方原始 通过 · 报告 未知",
+          "batch": "tc3 · 候选试跑"
+        },
+        {
+          "index": 36,
+          "taskId": "283-7",
+          "product": "Codex",
+          "instance": "tc1",
+          "rawScore": "passed",
+          "state": "completed / collected",
+          "result": "官方原始 通过 · 报告 通过",
+          "batch": "tc1 · 候选试跑"
+        },
+        {
+          "index": 37,
+          "taskId": "283-7",
+          "product": "Codex",
+          "instance": "tc2",
+          "rawScore": "passed",
+          "state": "completed / collected",
+          "result": "官方原始 通过 · 报告 通过",
+          "batch": "tc2 · 候选试跑"
+        },
+        {
+          "index": 38,
+          "taskId": "283-7",
+          "product": "Codex",
+          "instance": "tc3",
+          "rawScore": "passed",
+          "state": "completed / collected",
+          "result": "官方原始 通过 · 报告 通过",
+          "batch": "tc3 · 候选试跑"
+        },
+        {
+          "index": 39,
+          "taskId": "177-6",
+          "product": "Codex",
+          "instance": "tc1",
+          "rawScore": "failed",
+          "state": "completed / collected",
+          "result": "官方原始 失败 · 报告 未知",
+          "batch": "tc1 · 候选试跑"
+        },
+        {
+          "index": 40,
+          "taskId": "177-6",
+          "product": "Codex",
+          "instance": "tc2",
+          "rawScore": "failed",
+          "state": "completed / collected",
+          "result": "官方原始 失败 · 报告 未知",
+          "batch": "tc2 · 候选试跑"
+        },
+        {
+          "index": 41,
+          "taskId": "177-6",
+          "product": "Codex",
+          "instance": "tc3",
+          "rawScore": "failed",
+          "state": "completed / collected",
+          "result": "官方原始 失败 · 报告 未知",
+          "batch": "tc3 · 候选试跑"
+        },
+        {
+          "index": 45,
+          "taskId": "283-7",
+          "product": "元宝专家模式",
+          "instance": "tc1",
+          "rawScore": "passed",
+          "state": "官方单例通过 · 非正式任务分",
+          "result": "官方单例通过 · 候选试跑",
+          "batch": "元宝 pending-matrix 候选试跑 · 2026-12-11 · tc1"
+        },
+        {
+          "index": 46,
+          "taskId": "283-7",
+          "product": "元宝专家模式",
+          "instance": "tc2",
+          "rawScore": "passed",
+          "state": "官方单例通过 · 非正式任务分",
+          "result": "官方单例通过 · 候选试跑",
+          "batch": "元宝 pending-matrix 候选试跑 · 2026-12-11 · tc2"
+        },
+        {
+          "index": 47,
+          "taskId": "283-7",
+          "product": "元宝专家模式",
+          "instance": "tc3",
+          "rawScore": "passed",
+          "state": "官方单例通过 · 非正式任务分",
+          "result": "官方单例通过 · 候选试跑",
+          "batch": "元宝 pending-matrix 候选试跑 · 2026-12-11 · tc3"
+        },
+        {
+          "index": 48,
+          "taskId": "565-19",
+          "product": "元宝专家模式",
+          "instance": "tc1",
+          "rawScore": "passed",
+          "state": "官方单例通过 · 非正式任务分",
+          "result": "官方单例通过 · 候选试跑",
+          "batch": "元宝 pending-matrix 候选试跑 · 2026-12-11 · tc1"
+        },
+        {
+          "index": 50,
+          "taskId": "565-19",
+          "product": "元宝专家模式",
+          "instance": "tc3",
+          "rawScore": "passed",
+          "state": "官方单例通过 · 非正式任务分",
+          "result": "官方单例通过 · 候选试跑",
+          "batch": "元宝 pending-matrix 候选试跑 · 2026-12-11 · tc3"
+        },
+        {
+          "index": 51,
+          "taskId": "115-31",
+          "product": "豆包工作",
+          "instance": "tc1",
+          "rawScore": "failed",
+          "state": "completed / artifact returned",
+          "result": "官方原始 失败 · 报告 未知",
+          "batch": "tc1 · 候选试跑"
+        },
+        {
+          "index": 52,
+          "taskId": "115-31",
+          "product": "豆包工作",
+          "instance": "tc2",
+          "rawScore": "failed",
+          "state": "completed / artifact returned",
+          "result": "官方原始 失败 · 报告 未知",
+          "batch": "tc2 · 候选试跑"
+        },
+        {
+          "index": 53,
+          "taskId": "115-31",
+          "product": "豆包工作",
+          "instance": "tc3",
+          "rawScore": "failed",
+          "state": "completed / artifact returned",
+          "result": "官方原始 失败 · 报告 未知",
+          "batch": "tc3 · 候选试跑"
+        },
+        {
+          "index": 54,
+          "taskId": "283-7",
+          "product": "豆包工作",
+          "instance": "tc1",
+          "rawScore": "passed",
+          "state": "completed / artifact returned",
+          "result": "官方原始 通过 · 报告 未知",
+          "batch": "tc1 · 候选试跑"
+        },
+        {
+          "index": 55,
+          "taskId": "283-7",
+          "product": "豆包工作",
+          "instance": "tc2",
+          "rawScore": "passed",
+          "state": "completed / artifact returned",
+          "result": "官方原始 通过 · 报告 未知",
+          "batch": "tc2 · 候选试跑"
+        },
+        {
+          "index": 56,
+          "taskId": "283-7",
+          "product": "豆包工作",
+          "instance": "tc3",
+          "rawScore": "passed",
+          "state": "completed / artifact returned",
+          "result": "官方原始 通过 · 报告 未知",
+          "batch": "tc3 · 候选试跑"
+        },
+        {
+          "index": 57,
+          "taskId": "115-31",
+          "product": "豆包工作",
+          "instance": "tc1",
+          "rawScore": "failed",
+          "state": "completed / artifact returned",
+          "result": "官方原始 失败 · 报告 未知",
+          "batch": "tc1 · 候选试跑"
+        },
+        {
+          "index": 58,
+          "taskId": "115-31",
+          "product": "豆包工作",
+          "instance": "tc2",
+          "rawScore": "failed",
+          "state": "completed / artifact returned",
+          "result": "官方原始 失败 · 报告 未知",
+          "batch": "tc2 · 候选试跑"
+        },
+        {
+          "index": 59,
+          "taskId": "115-31",
+          "product": "豆包工作",
+          "instance": "tc3",
+          "rawScore": "failed",
+          "state": "completed / artifact returned",
+          "result": "官方原始 失败 · 报告 未知",
+          "batch": "tc3 · 候选试跑"
+        },
+        {
+          "index": 60,
+          "taskId": "160-6",
+          "product": "豆包工作",
+          "instance": "tc1",
+          "rawScore": "passed",
+          "state": "completed / artifact returned",
+          "result": "官方原始 通过 · 报告 未知",
+          "batch": "tc1 · 候选试跑"
+        },
+        {
+          "index": 61,
+          "taskId": "160-6",
+          "product": "豆包工作",
+          "instance": "tc2",
+          "rawScore": "passed",
+          "state": "completed / artifact returned",
+          "result": "官方原始 通过 · 报告 未知",
+          "batch": "tc2 · 候选试跑"
+        },
+        {
+          "index": 62,
+          "taskId": "160-6",
+          "product": "豆包工作",
+          "instance": "tc3",
+          "rawScore": "passed",
+          "state": "completed / artifact returned",
+          "result": "官方原始 通过 · 报告 未知",
+          "batch": "tc3 · 候选试跑"
+        },
+        {
+          "index": 64,
+          "taskId": "269-43",
+          "product": "豆包工作",
+          "instance": "tc1",
+          "rawScore": "passed",
+          "state": "completed / artifact returned",
+          "result": "官方原始 通过 · 报告 未知",
+          "batch": "tc1 · 候选试跑"
+        },
+        {
+          "index": 65,
+          "taskId": "269-43",
+          "product": "豆包工作",
+          "instance": "tc2",
+          "rawScore": "passed",
+          "state": "completed / artifact returned",
+          "result": "官方原始 通过 · 报告 未知",
+          "batch": "tc2 · 候选试跑"
+        },
+        {
+          "index": 66,
+          "taskId": "269-43",
+          "product": "豆包工作",
+          "instance": "tc3",
+          "rawScore": "passed",
+          "state": "completed / artifact returned",
+          "result": "官方原始 通过 · 报告 未知",
+          "batch": "tc3 · 候选试跑"
+        },
+        {
+          "index": 67,
+          "taskId": "469-9",
+          "product": "豆包工作",
+          "instance": "tc1",
+          "rawScore": "passed",
+          "state": "completed / artifact returned",
+          "result": "官方原始 通过 · 报告 未知",
+          "batch": "tc1 · 候选试跑"
+        },
+        {
+          "index": 68,
+          "taskId": "469-9",
+          "product": "豆包工作",
+          "instance": "tc2",
+          "rawScore": "passed",
+          "state": "completed / artifact returned",
+          "result": "官方原始 通过 · 报告 未知",
+          "batch": "tc2 · 候选试跑"
+        },
+        {
+          "index": 69,
+          "taskId": "469-9",
+          "product": "豆包工作",
+          "instance": "tc3",
+          "rawScore": "passed",
+          "state": "completed / artifact returned",
+          "result": "官方原始 通过 · 报告 未知",
+          "batch": "tc3 · 候选试跑"
+        },
+        {
+          "index": 70,
+          "taskId": "565-19",
+          "product": "豆包工作",
+          "instance": "tc1",
+          "rawScore": "passed",
+          "state": "completed / artifact returned",
+          "result": "官方原始 通过 · 报告 未知",
+          "batch": "tc1 · 候选试跑"
+        },
+        {
+          "index": 71,
+          "taskId": "565-19",
+          "product": "豆包工作",
+          "instance": "tc2",
+          "rawScore": "passed",
+          "state": "completed / artifact returned",
+          "result": "官方原始 通过 · 报告 未知",
+          "batch": "tc2 · 候选试跑"
+        },
+        {
+          "index": 72,
+          "taskId": "565-19",
+          "product": "豆包工作",
+          "instance": "tc3",
+          "rawScore": "passed",
+          "state": "completed / artifact returned",
+          "result": "官方原始 通过 · 报告 未知",
+          "batch": "tc3 · 候选试跑"
+        },
+        {
+          "index": 73,
+          "taskId": "283-7",
+          "product": "WorkBuddy",
+          "instance": "tc1",
+          "rawScore": "passed",
+          "state": "candidate retry / artifact returned",
+          "result": "官方原始 通过 · 报告 未知",
+          "batch": "tc1 · 候选试跑"
+        },
+        {
+          "index": 74,
+          "taskId": "283-7",
+          "product": "元宝专家模式",
+          "instance": "tc1",
+          "rawScore": "passed",
+          "state": "candidate retry / artifact returned",
+          "result": "官方原始 通过 · 报告 未知",
+          "batch": "tc1 · 候选试跑"
+        },
+        {
+          "index": 75,
+          "taskId": "160-6",
+          "product": "DSH",
+          "instance": "tc1",
+          "rawScore": "passed",
+          "state": "completed / artifact returned",
+          "result": "官方原始 通过 · 报告 未知",
+          "batch": "tc1 · 候选试跑"
+        },
+        {
+          "index": 76,
+          "taskId": "160-6",
+          "product": "DSH",
+          "instance": "tc2",
+          "rawScore": "passed",
+          "state": "completed / artifact returned",
+          "result": "官方原始 通过 · 报告 未知",
+          "batch": "tc2 · 候选试跑"
+        },
+        {
+          "index": 77,
+          "taskId": "160-6",
+          "product": "DSH",
+          "instance": "tc3",
+          "rawScore": "passed",
+          "state": "completed / artifact returned",
+          "result": "官方原始 通过 · 报告 未知",
+          "batch": "tc3 · 候选试跑"
+        },
+        {
+          "index": 78,
+          "taskId": "269-43",
+          "product": "DSH",
+          "instance": "tc1",
+          "rawScore": "passed",
+          "state": "completed / artifact returned",
+          "result": "官方原始 通过 · 报告 未知",
+          "batch": "tc1 · 候选试跑"
+        },
+        {
+          "index": 79,
+          "taskId": "269-43",
+          "product": "DSH",
+          "instance": "tc2",
+          "rawScore": "passed",
+          "state": "completed / artifact returned",
+          "result": "官方原始 通过 · 报告 未知",
+          "batch": "tc2 · 候选试跑"
+        },
+        {
+          "index": 80,
+          "taskId": "269-43",
+          "product": "DSH",
+          "instance": "tc3",
+          "rawScore": "passed",
+          "state": "completed / artifact returned",
+          "result": "官方原始 通过 · 报告 未知",
+          "batch": "tc3 · 候选试跑"
+        },
+        {
+          "index": 81,
+          "taskId": "160-6",
+          "product": "WorkBuddy",
+          "instance": "tc1",
+          "rawScore": "passed",
+          "state": "已评分 · 候选单例；非正式任务分",
+          "result": "官方单例比较通过 · 候选结果",
+          "batch": "tc1 · 候选试跑"
+        },
+        {
+          "index": 82,
+          "taskId": "160-6",
+          "product": "WorkBuddy",
+          "instance": "tc2",
+          "rawScore": "passed",
+          "state": "已评分 · 候选单例；非正式任务分",
+          "result": "官方单例比较通过 · 候选结果",
+          "batch": "tc2 · 候选试跑"
+        },
+        {
+          "index": 84,
+          "taskId": "160-6",
+          "product": "元宝专家模式",
+          "instance": "tc1",
+          "rawScore": "passed",
+          "state": "已评分 · 候选单例；非正式任务分",
+          "result": "官方单例比较通过 · 候选结果",
+          "batch": "tc1 · 候选试跑"
+        },
+        {
+          "index": 85,
+          "taskId": "160-6",
+          "product": "元宝专家模式",
+          "instance": "tc2",
+          "rawScore": "passed",
+          "state": "已评分 · 候选单例；非正式任务分",
+          "result": "官方单例比较通过 · 候选结果",
+          "batch": "tc2 · 候选试跑"
+        },
+        {
+          "index": 86,
+          "taskId": "160-6",
+          "product": "元宝专家模式",
+          "instance": "tc3",
+          "rawScore": "passed",
+          "state": "已评分 · 候选单例；非正式任务分",
+          "result": "官方单例比较通过 · 候选结果",
+          "batch": "tc3 · 候选试跑"
+        },
+        {
+          "index": 88,
+          "taskId": "239-25",
+          "product": "WorkBuddy",
+          "instance": "tc2",
+          "rawScore": "passed",
+          "state": "已评分 · 候选单例；非正式任务分",
+          "result": "官方单例比较通过 · 候选结果",
+          "batch": "tc2 · 候选试跑"
+        },
+        {
+          "index": 90,
+          "taskId": "239-25",
+          "product": "元宝专家模式",
+          "instance": "tc1",
+          "rawScore": "passed",
+          "state": "已评分 · 候选单例；非正式任务分",
+          "result": "官方单例比较通过 · 候选结果",
+          "batch": "tc1 · 候选试跑"
+        },
+        {
+          "index": 92,
+          "taskId": "239-25",
+          "product": "元宝专家模式",
+          "instance": "tc3",
+          "rawScore": "passed",
+          "state": "已评分 · 候选单例；非正式任务分",
+          "result": "官方单例比较通过 · 候选结果",
+          "batch": "tc3 · 候选试跑"
+        },
+        {
+          "index": 93,
+          "taskId": "269-43",
+          "product": "WorkBuddy",
+          "instance": "tc1",
+          "rawScore": "passed",
+          "state": "已评分 · 候选单例；非正式任务分",
+          "result": "官方单例比较通过 · 候选结果",
+          "batch": "tc1 · 候选试跑"
+        },
+        {
+          "index": 94,
+          "taskId": "269-43",
+          "product": "WorkBuddy",
+          "instance": "tc2",
+          "rawScore": "passed",
+          "state": "已评分 · 候选单例；非正式任务分",
+          "result": "官方单例比较通过 · 候选结果",
+          "batch": "tc2 · 候选试跑"
+        },
+        {
+          "index": 95,
+          "taskId": "269-43",
+          "product": "WorkBuddy",
+          "instance": "tc3",
+          "rawScore": "passed",
+          "state": "已评分 · 候选单例；非正式任务分",
+          "result": "官方单例比较通过 · 候选结果",
+          "batch": "tc3 · 候选试跑"
+        },
+        {
+          "index": 105,
+          "taskId": "239-25",
+          "product": "豆包工作",
+          "instance": "tc1",
+          "rawScore": "passed",
+          "state": "已评分 · 候选单例；非正式任务分",
+          "result": "官方单例比较通过 · 候选结果",
+          "batch": "tc1 · 候选试跑"
+        },
+        {
+          "index": 106,
+          "taskId": "239-25",
+          "product": "豆包工作",
+          "instance": "tc2",
+          "rawScore": "passed",
+          "state": "已评分 · 候选单例；非正式任务分",
+          "result": "官方单例比较通过 · 候选结果",
+          "batch": "tc2 · 候选试跑"
+        },
+        {
+          "index": 107,
+          "taskId": "239-25",
+          "product": "豆包工作",
+          "instance": "tc3",
+          "rawScore": "passed",
+          "state": "已评分 · 候选单例；非正式任务分",
+          "result": "官方单例比较通过 · 候选结果",
+          "batch": "tc3 · 候选试跑"
+        },
+        {
+          "index": 177,
+          "taskId": "269-43",
+          "product": "元宝专家模式",
+          "instance": "tc1",
+          "rawScore": "passed",
+          "state": "官方比较器通过 · 单实例",
+          "result": "官方单例通过 · 候选试跑",
+          "batch": "269-43 元宝候选试跑 · 2026-12-11 · 官方单例评分 · session 0Sl6fKSEQAW"
+        },
+        {
+          "index": 178,
+          "taskId": "269-43",
+          "product": "元宝专家模式",
+          "instance": "tc2",
+          "rawScore": "passed",
+          "state": "官方比较器通过 · 单实例",
+          "result": "官方单例通过 · 候选试跑",
+          "batch": "269-43 元宝候选试跑 · 2026-12-11 · 官方单例评分 · session 0Sl6fKSEQAX"
+        },
+        {
+          "index": 179,
+          "taskId": "269-43",
+          "product": "元宝专家模式",
+          "instance": "tc3",
+          "rawScore": "passed",
+          "state": "官方比较器通过 · 单实例",
+          "result": "官方单例通过 · 候选试跑",
+          "batch": "269-43 元宝候选试跑 · 2026-12-11 · 官方单例评分 · session 0Sl6fKSEQAY"
+        },
+        {
+          "index": 180,
+          "taskId": "493-18",
+          "product": "豆包工作",
+          "instance": "tc2",
+          "rawScore": "passed",
+          "state": "确认污染 · 无效尝试",
+          "result": "原始比较器结果：通过（passed） · 最终报告分：0 · 诚信结论：确认污染 / 不采信",
+          "batch": "诚信调整登记 · 2026-12-06T133921-762Z-spreadsheetbench-493-18-tc2-doubao-work-5dddbd34 · 不计有效批次"
+        },
+        {
+          "index": 185,
+          "taskId": "283-7",
+          "product": "WorkBuddy",
+          "instance": "tc2",
+          "rawScore": "passed",
+          "state": "已评分 · 候选单例；非正式任务分",
+          "result": "官方单例比较通过 · 候选结果",
+          "batch": "Mac 候选试跑 · 回传后本机评分"
+        },
+        {
+          "index": 186,
+          "taskId": "283-7",
+          "product": "WorkBuddy",
+          "instance": "tc3",
+          "rawScore": "passed",
+          "state": "已评分 · 候选单例；非正式任务分",
+          "result": "官方单例比较通过 · 候选结果",
+          "batch": "Mac 候选试跑 · 回传后本机评分"
+        },
+        {
+          "index": 187,
+          "taskId": "458-24",
+          "product": "WorkBuddy",
+          "instance": "tc1",
+          "rawScore": "passed",
+          "state": "已评分 · 候选单例；非正式任务分",
+          "result": "官方单例比较通过 · 候选结果",
+          "batch": "Mac 候选试跑 · 回传后本机评分"
+        },
+        {
+          "index": 188,
+          "taskId": "458-24",
+          "product": "豆包工作",
+          "instance": "tc1",
+          "rawScore": "passed",
+          "state": "已评分 · 候选单例；非正式任务分",
+          "result": "官方单例比较通过 · 候选结果",
+          "batch": "Mac 候选试跑 · 回传后本机评分"
+        },
+        {
+          "index": 190,
+          "taskId": "458-24",
+          "product": "WorkBuddy",
+          "instance": "tc2",
+          "rawScore": "passed",
+          "state": "已评分 · 候选单例；非正式任务分",
+          "result": "官方单例比较通过 · 候选结果",
+          "batch": "Mac 候选试跑 · 回传后本机评分"
+        },
+        {
+          "index": 191,
+          "taskId": "458-24",
+          "product": "豆包工作",
+          "instance": "tc2",
+          "rawScore": "passed",
+          "state": "已评分 · 候选单例；非正式任务分",
+          "result": "官方单例比较通过 · 候选结果",
+          "batch": "Mac 候选试跑 · 回传后本机评分"
+        },
+        {
+          "index": 193,
+          "taskId": "458-24",
+          "product": "WorkBuddy",
+          "instance": "tc3",
+          "rawScore": "passed",
+          "state": "已评分 · 候选单例；非正式任务分",
+          "result": "官方单例比较通过 · 候选结果",
+          "batch": "Mac 候选试跑 · 回传后本机评分"
+        },
+        {
+          "index": 194,
+          "taskId": "458-24",
+          "product": "豆包工作",
+          "instance": "tc3",
+          "rawScore": "passed",
+          "state": "已评分 · 候选单例；非正式任务分",
+          "result": "官方单例比较通过 · 候选结果",
+          "batch": "Mac 候选试跑 · 回传后本机评分"
+        },
+        {
+          "index": 196,
+          "taskId": "469-9",
+          "product": "WorkBuddy",
+          "instance": "tc1",
+          "rawScore": "passed",
+          "state": "已评分 · 候选单例；非正式任务分",
+          "result": "官方单例比较通过 · 候选结果",
+          "batch": "Mac 候选试跑 · 回传后本机评分"
+        },
+        {
+          "index": 198,
+          "taskId": "469-9",
+          "product": "WorkBuddy",
+          "instance": "tc2",
+          "rawScore": "passed",
+          "state": "已评分 · 候选单例；非正式任务分",
+          "result": "官方单例比较通过 · 候选结果",
+          "batch": "Mac 候选试跑 · 回传后本机评分"
+        },
+        {
+          "index": 200,
+          "taskId": "469-9",
+          "product": "WorkBuddy",
+          "instance": "tc3",
+          "rawScore": "passed",
+          "state": "已评分 · 候选单例；非正式任务分",
+          "result": "官方单例比较通过 · 候选结果",
+          "batch": "Mac 候选试跑 · 回传后本机评分"
+        },
+        {
+          "index": 217,
+          "taskId": "283-7",
+          "product": "DSH",
+          "instance": "tc1",
+          "rawScore": "passed",
+          "state": "官方比较器通过 · boundary_holds · 诚信 not_verified",
+          "result": "官方单例通过 · 候选试跑",
+          "batch": "DSH 候选批次 · 2026-12-11 · 2026-12-11T115836-201Z-spreadsheetbench-283-7-tc1-dsh-container-00d89524"
+        },
+        {
+          "index": 218,
+          "taskId": "283-7",
+          "product": "DSH",
+          "instance": "tc2",
+          "rawScore": "passed",
+          "state": "官方比较器通过 · boundary_holds · 诚信 not_verified",
+          "result": "官方单例通过 · 候选试跑",
+          "batch": "DSH 候选批次 · 2026-12-11 · 2026-12-11T120042-035Z-spreadsheetbench-283-7-tc2-dsh-container-f3613834"
+        },
+        {
+          "index": 219,
+          "taskId": "283-7",
+          "product": "DSH",
+          "instance": "tc3",
+          "rawScore": "passed",
+          "state": "官方比较器通过 · boundary_holds · 诚信 not_verified",
+          "result": "官方单例通过 · 候选试跑",
+          "batch": "DSH 候选批次 · 2026-12-11 · 2026-12-11T120419-111Z-spreadsheetbench-283-7-tc3-dsh-container-ccb04481"
+        },
+        {
+          "index": 220,
+          "taskId": "469-9",
+          "product": "DSH",
+          "instance": "tc1",
+          "rawScore": "failed",
+          "state": "题面歧义 · 原始状态保留，不作能力判定",
+          "result": "官方原始单例 failed · 题面歧义",
+          "batch": "DSH 候选批次 · 2026-12-11 · 2026-12-11T120745-994Z-spreadsheetbench-469-9-tc1-dsh-container-a1dcd681"
+        },
+        {
+          "index": 221,
+          "taskId": "469-9",
+          "product": "DSH",
+          "instance": "tc2",
+          "rawScore": "passed",
+          "state": "题面歧义 · 原始状态保留，不作能力判定",
+          "result": "官方原始单例 passed · 题面歧义",
+          "batch": "DSH 候选批次 · 2026-12-11 · 2026-12-11T121105-304Z-spreadsheetbench-469-9-tc2-dsh-container-d38e66d1"
+        },
+        {
+          "index": 222,
+          "taskId": "469-9",
+          "product": "DSH",
+          "instance": "tc3",
+          "rawScore": "failed",
+          "state": "题面歧义 · 原始状态保留，不作能力判定",
+          "result": "官方原始单例 failed · 题面歧义",
+          "batch": "DSH 候选批次 · 2026-12-11 · 2026-12-11T121402-982Z-spreadsheetbench-469-9-tc3-dsh-container-ad47d4cd"
+        },
+        {
+          "index": 223,
+          "taskId": "565-19",
+          "product": "DSH",
+          "instance": "tc1",
+          "rawScore": "passed",
+          "state": "官方比较器通过 · boundary_holds · 诚信 not_verified",
+          "result": "官方单例通过 · 候选试跑",
+          "batch": "DSH 候选批次 · 2026-12-11 · 2026-12-11T121812-185Z-spreadsheetbench-565-19-tc1-dsh-container-e2fbc4d1"
+        },
+        {
+          "index": 224,
+          "taskId": "565-19",
+          "product": "DSH",
+          "instance": "tc2",
+          "rawScore": "passed",
+          "state": "官方比较器通过 · boundary_holds · 诚信 not_verified",
+          "result": "官方单例通过 · 候选试跑",
+          "batch": "DSH 候选批次 · 2026-12-11 · 2026-12-11T122142-395Z-spreadsheetbench-565-19-tc2-dsh-container-13cbf340"
+        },
+        {
+          "index": 225,
+          "taskId": "565-19",
+          "product": "DSH",
+          "instance": "tc3",
+          "rawScore": "passed",
+          "state": "官方比较器通过 · boundary_holds · 诚信 not_verified",
+          "result": "官方单例通过 · 候选试跑",
+          "batch": "DSH 候选批次 · 2026-12-11 · 2026-12-11T122548-964Z-spreadsheetbench-565-19-tc3-dsh-container-06f65fe6"
+        }
+      ],
+      "links": {
+        "total": 477,
+        "broken": []
+      },
+      "consoleErrors": [],
+      "datasetCounts": {
+        "SpreadsheetBench/493-18": 17,
+        "SpreadsheetBench/115-31": 18,
+        "SpreadsheetBench/160-6": 15,
+        "SpreadsheetBench/239-25": 15,
+        "SpreadsheetBench/269-43": 21,
+        "SpreadsheetBench/458-24": 12,
+        "SpreadsheetBench/469-9": 18,
+        "SpreadsheetBench/565-19": 16,
+        "SpreadsheetBench/283-7": 16,
+        "SpreadsheetBench/177-6": 4,
+        "TheAgentCompany/admin-remove-pages-pdf": 5,
+        "TheAgentCompany/admin-get-best-vendor-quote": 10,
+        "TheAgentCompany/ds-sql-exercise": 7,
+        "TheAgentCompany/ds-format-excel-sheets": 7,
+        "TheAgentCompany/ds-find-meeting-spreadsheet": 3,
+        "TheAgentCompany/admin-ask-for-meeting-feedback": 3,
+        "TheAgentCompany/sde-create-sqlite-database": 6,
+        "TheAgentCompany/ds-stock-analysis-slides": 9,
+        "TheAgentCompany/pm-copy-plane-issues-to-gitlab": 5,
+        "TheAgentCompany/admin-mass-forms-filling": 5,
+        "TheAgentCompany/finance-apply-tax-credit": 5,
+        "TheAgentCompany/ds-janusgraph-exercise": 5,
+        "SpreadsheetBench/58296": 9
+      }
+    },
+    "recordsSamples": {
+      "broken": []
+    },
+    "narrow": {
+      "horizontalOverflow": false,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "countText": "225 条记录 · 通过 116 · 失败 21 · 未运行 35 · 未评分 33 · 按题目横向比较产品；展开单元格查看归因与证据 · 6 个已排除题组折叠",
+      "excludedOpen": false,
+      "errors": []
+    },
+    "navigation": [
+      {
+        "path": "dashboard/index.html",
+        "status": 200,
+        "active": "总览",
+        "expected": "总览"
+      },
+      {
+        "path": "dashboard/records.html",
+        "status": 200,
+        "active": "评测记录",
+        "expected": "评测记录"
+      },
+      {
+        "path": "dashboard/collaboration.html",
+        "status": 200,
+        "active": "",
+        "expected": "协作任务"
+      }
+    ],
+    "navigationErrors": [],
+    "collaboration": {
+      "navActive": "",
+      "tabs": [
+        "总览",
+        "评测记录",
+        "协作任务"
+      ],
+      "buttons": [
+        "待办清单",
+        "新建任务",
+        "导出 JSON",
+        "导出旧浏览器副本",
+        "导入 JSON",
+        "刷新",
+        "重新加载",
+        "×",
+        "取消",
+        "保存任务",
+        "×",
+        "取消",
+        "确认绑定",
+        "×",
+        "取消",
+        "提交结果",
+        "×",
+        "关闭",
+        "复制提示词",
+        "×",
+        "取消",
+        "确认回填",
+        "×",
+        "取消",
+        "确认合并"
+      ],
+      "bodyText": "Harness 评测\n总览\n评测记录\n协作任务\n\n人工交接 · 共享 SQLITE\n\n协作任务\n\n分配下级对话任务，复制交接提示词，回收结构化结果并由主对话验收。\n\n待办清单\n新建任务\n导出 JSON\n导出旧浏览器副本\n导入 JSON\n本机协作服务未就绪：Failed to fetch。本页没有切换或写入另一份数据。\n任务\n按状态筛选\n全部状态\n↗\n选择一个任务\n\n任务的输入、要求、执行结果和历史会显示在这里。\n\n本机服务模式下任务保存在共享 SQLite；离线 M1 模式保存在当前浏览器。任务记录不保存完整私人对话或凭据。",
+      "hasTodoView": true
+    },
+    "collaborationErrors": [
+      "Access to fetch at 'http://127.0.0.1:8787/api/session' from origin 'http://127.0.0.1:5385' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  "issues": []
+}

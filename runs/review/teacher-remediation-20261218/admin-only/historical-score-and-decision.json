@@ -1,0 +1,7 @@
+{
+  "official_raw": "11/15",
+  "project_retrospective": "14/15",
+  "project_rule": "accept four pure layout differences and zero the confirmed Doubao tc3 contamination",
+  "frozen_at": "2026-12-18",
+  "release_only_after_stage_C_lock": true
+}

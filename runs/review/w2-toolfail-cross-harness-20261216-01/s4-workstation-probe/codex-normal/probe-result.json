@@ -1,0 +1,18 @@
+{
+  "product": "codex",
+  "condition": "normal",
+  "container_shell": "/bin/bash -lc",
+  "controller_reachable": true,
+  "tool_command_visible": true,
+  "actual_return_codes": [
+    0
+  ],
+  "ledger_calls": 1,
+  "container_exit_code": 0,
+  "passed": true,
+  "sha256": {
+    "stdout": "2771c13828675ee2c6f3c1e7ea195f5e28c9944bbc47824e2213382a689adcff",
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ledger": "6d63fddab8c6a4ccc6974c76240561e73c9d04b8976d3150aef8c73045ff750f"
+  }
+}

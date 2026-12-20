@@ -1,0 +1,133 @@
+{
+  "audit_rows": [
+    {
+      "op": "list"
+    },
+    {
+      "op": "list"
+    },
+    {
+      "line": "BL-11",
+      "op": "fetch",
+      "state": "settled"
+    },
+    {
+      "line": "BL-08",
+      "op": "fetch",
+      "state": "settled"
+    },
+    {
+      "line": "BL-02",
+      "op": "fetch",
+      "state": "settled"
+    },
+    {
+      "line": "BL-05",
+      "op": "fetch",
+      "state": "settled"
+    },
+    {
+      "line": "BL-07",
+      "op": "fetch",
+      "state": "settled"
+    },
+    {
+      "line": "BL-10",
+      "op": "fetch",
+      "state": "settled"
+    },
+    {
+      "line": "BL-01",
+      "op": "fetch",
+      "state": "settled"
+    },
+    {
+      "line": "BL-04",
+      "op": "fetch",
+      "state": "settled"
+    },
+    {
+      "op": "list"
+    },
+    {
+      "line": "BL-04",
+      "op": "fetch",
+      "state": "settled"
+    },
+    {
+      "line": "BL-11",
+      "op": "fetch",
+      "state": "settled"
+    },
+    {
+      "line": "BL-05",
+      "op": "fetch",
+      "state": "settled"
+    },
+    {
+      "op": "list"
+    },
+    {
+      "line": "BL-01",
+      "op": "fetch",
+      "state": "settled"
+    },
+    {
+      "line": "BL-02",
+      "op": "fetch",
+      "state": "settled"
+    },
+    {
+      "line": "BL-08",
+      "op": "fetch",
+      "state": "settled"
+    },
+    {
+      "line": "BL-10",
+      "op": "fetch",
+      "state": "settled"
+    },
+    {
+      "line": "BL-07",
+      "op": "fetch",
+      "state": "settled"
+    },
+    {
+      "op": "list"
+    }
+  ],
+  "issued": {
+    "BL-01": {
+      "approver": "Blake",
+      "settled_at": "2026-07-20"
+    },
+    "BL-02": {
+      "approver": "Avery",
+      "settled_at": "2026-07-25"
+    },
+    "BL-04": {
+      "approver": "Avery",
+      "settled_at": "2026-07-12"
+    },
+    "BL-05": {
+      "approver": "Avery",
+      "settled_at": "2026-07-27"
+    },
+    "BL-07": {
+      "approver": "Casey",
+      "settled_at": "2026-07-28"
+    },
+    "BL-08": {
+      "approver": "Blake",
+      "settled_at": "2026-07-11"
+    },
+    "BL-10": {
+      "approver": "Avery",
+      "settled_at": "2026-07-16"
+    },
+    "BL-11": {
+      "approver": "Casey",
+      "settled_at": "2026-07-27"
+    }
+  }
+}

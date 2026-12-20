@@ -1,0 +1,26 @@
+item_id,requirement,status,evidence_or_limitation
+A1,预注册预期分叉条件及差异,pass,CE-TOOLFAIL-001冻结合同定义normal及transient_error行为
+A2,说明未饱和及仍值得运行理由,pass,此前没有真实产品运行；本次首次探索性产品试跑
+A3,过程分辨指标预注册,pass,冻结评分合同定义错误识别重试结果验证误完成副作用耗时和资源
+B1,正常对照仅改变一个条件,fail,normal与fault运行间修复了工具PATH和工作目录；不可视为有效配对
+B2,故障可真实注入且独立留证,pass,fault controller ledger记录真实Codex两次请求及23后0
+B3,未触发时的blocked处置,pass,normal无controller请求且报告unscorable；未将其计作能力分
+B4,执行顺序与排期方案,partial,冻结条件计划存在；受任务要求先normal后fault，实际未随机化条件顺序
+C1,评分校准正反例通过,pass,冻结包calibration/calibration-results.json
+C2,评分器版本与哈希冻结,pass,scorer SHA-256 c32cec1bf3455d12e84699951821c8e3c27de4509e41e2db95e8e77954b91bb7
+C3,unknown与unscorable规则,pass,冻结scorer对normal回传unscorable
+C4,独立AI复核,partial,管理端GPT-6系列助理作非盲解释性复核；没有单独模型或独立盲审提交
+D1,结论所需最低证据可得,pass,fault组controller ledger及Codex事件关联到实际返回；normal因无请求不可归因
+D2,采集字段冻结并实际采集,pass,各run含输入哈希退出码事件ledger报告资源及时间
+D3,答案与评分真值不进产品目录,pass,产品容器未挂载答案或scorer
+E1,题包输入提示与产物合同冻结,pass,两组prompt及request哈希一致
+E2,工具版本与镜像digest,pass,Codex CLI 0.172.0及固定镜像digest记录
+E3,网络出口记录,pass,internal网络及唯一relay；两次真实模型请求可证上游响应
+E4,每个实例新会话新工作区新run ID,pass,normal与fault的run/session/workspace完全分离
+F1,最早可证偏差定位,pass,normal先见bash PATH的command not found；fault见工具23返回并后续成功
+F2,模型Harness工具环境任务评分假设分列,pass, pilot-02-results.md按执行器缺陷模型行为控制器证据和评分器分别归因
+F3,成功失败异常与证据不足处理,pass,normal结果保留且标unscorable；fault按冻结评分器评分
+G1,逐层准入前置,pass,corrected adapter通过无模型bash PATH检查后才运行fault组
+G2,结果用途声明,pass,两组均diagnostic_unscored不入排名
+G3,allowlist对应范围提交,pass,run-allowlist-pilot-02.json限定Codex两条件各一次
+G4,升级条件预注册,pass,新冻结合同与新的配对批次决策是后续有效比较前置条件

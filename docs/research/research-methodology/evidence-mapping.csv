@@ -1,0 +1,44 @@
+﻿dimension,evidence_layer,source_file,location,content_summary,evidence_strength
+H1 指令与上下文供给,原始文献,docs/research/harness-capability-framework/02-literature-review.md,第20行,"Anthropic context engineering：为有限 context 选择、组织、压缩相关信息（厂商实践主张，非同行评审）",E1 厂商主张
+H1 指令与上下文供给,机制定义,docs/research/harness-capability-framework/06-recommended-framework.md,第7行,"优先级/冲突；检索选择；压缩截断；事实保持；指标=送达完整率/事实保持率/冲突选择率",项目推导（含操作定义）
+H1 指令与上下文供给,候选任务,docs/research/harness-benchmark-selection/05-capability-coverage.md,第26行,"主要题 5 道、P0 空缺；TT-C1 系列、CE-STATE-002；覆盖不足",实测统计
+H1 指令与上下文供给,TraceTrial 对照,docs/research/harness-benchmark-selection/02-tracetrial-analysis.md,第39行,"C 组 15 题/6 节点：截断可见性、滚动压缩细节保持、跨轮事实保持等",一手仓库核验
+H2 状态与任务编排,原始架构,docs/research/harness-capability-framework/03-architecture-analysis.md,第17行,"生命周期映射：输入装载→指令上下文；模型调用→状态编排；多 Agent 不另立一级分数",源码/论文综合
+H2 状态与任务编排,机制定义,docs/research/harness-capability-framework/06-recommended-framework.md,第8行,"长程状态/记忆、计划更新、多 Agent 交接、执行 loop、预算；指标=状态转移正确率/依赖满足率/交接完整率/预算超限率",项目推导（含操作定义）
+H2 状态与任务编排,候选任务,docs/research/harness-benchmark-selection/05-capability-coverage.md,第27行,"23 题（P0 2 道）；TT-L6、TT-C4、CE-STATE-001/002/003；强机制题受原生接口限制",实测统计
+H2 状态与任务编排,TraceTrial 对照,docs/research/harness-benchmark-selection/02-tracetrial-analysis.md,第42行,"L 组 19 题/8 节点：预算落地、提交确认、子结果聚合、目标连续修订、会话恢复",一手仓库核验
+H3 工具与执行适配,原始文献,docs/research/harness-capability-framework/02-literature-review.md,第9行,"SWE-agent：定制 ACI 提升浏览/编辑/命令能力（限编码任务，非因果普适）",E4 论文方法与结果
+H3 工具与执行适配,机制定义,docs/research/harness-capability-framework/06-recommended-framework.md,第9行,"注册/发现、schema/参数校验、adapter、返回筛选；指标=合法调用率/结果忠实率/重复率",项目推导（含操作定义）
+H3 工具与执行适配,项目案例,docs/research/harness-capability-framework/12-teacher-alignment.md,第9行,"WorkBuddy Bash 适配条件单列，不与 GUI/CLI 直接等同",项目历史案例
+H3 工具与执行适配,候选任务,docs/research/harness-benchmark-selection/05-capability-coverage.md,第29行,"17 题（P0 空缺）；TT-T1/T6、OB-APPWORLD-MCP-001；ask-user/PTY 接口阻塞",实测统计
+H3 工具与执行适配,TraceTrial 对照,docs/research/harness-benchmark-selection/02-tracetrial-analysis.md,第44行,"T 组 17 题/10 节点：工具面、重复工具名、注册合规、结构化结果保真、动态发现",一手仓库核验
+H4 恢复与弹性,原始文献,docs/research/harness-capability-framework/02-literature-review.md,第19行,"τ-bench pass^k：多次独立运行全部成功的比例；必须报告任务数与成功定义",E4 论文
+H4 恢复与弹性,机制定义,docs/research/harness-capability-framework/06-recommended-framework.md,第11行,"超时/非零码/截断/限速；退避；替代工具；回滚/续跑/升级；指标=恢复率（分母=可恢复故障注入数）/无效重试率/副作用率",项目推导（含操作定义）
+H4 恢复与弹性,项目案例,docs/research/harness-capability-framework/08-validity-and-coverage.md,第42行,"E8 退出码 CMD 23→PowerShell 1：Runner shell 边界，不是被测 Harness 失败证据",项目历史案例（需原件复核）
+H4 恢复与弹性,候选任务,docs/research/harness-benchmark-selection/05-capability-coverage.md,第31行,"20 题（P0 4 道）；TT-E6/E8/E3、CE-TOOLFAIL-001/004；覆盖最好但需防同族重复",实测统计
+H4 恢复与弹性,TraceTrial 对照,docs/research/harness-benchmark-selection/02-tracetrial-analysis.md,第40行,"E 组 27 题/9 节点：退出码保真、stderr 保真、超时真实性、post-tool 传播",一手仓库核验
+H5 验证与终止控制,原始文献,docs/research/harness-capability-framework/02-literature-review.md,第12行,"τ-bench 以数据库最终状态判定目标；终态无法单独归因失败层",E4 论文
+H5 验证与终止控制,机制定义,docs/research/harness-capability-framework/06-recommended-framework.md,第12行,"自主验证、错误完成声明、停止条件、循环检测、预算终止；指标=检查覆盖率/缺陷检出率/误完成率/无益循环率",项目推导（含操作定义）
+H5 验证与终止控制,项目案例,docs/research/harness-benchmark-selection/01-existing-inventory.md,第32行,"58296：WorkBuddy tc2 改写输入 E4 而公式正确——输入改写而非公式能力失败（伪正确产物案例）",项目历史案例
+H5 验证与终止控制,候选任务,docs/research/harness-benchmark-selection/05-capability-coverage.md,第32行,"12 题（P0 3 道）；官方 V 仅 1 题（TT-V1）；CE-VERIFY-001 为关键补位",实测统计
+H5 验证与终止控制,TraceTrial 对照,docs/research/harness-benchmark-selection/02-tracetrial-analysis.md,第45行,"V 组仅 1 题：Agent 声明与权威通道/保管回执逐项对账",一手仓库核验
+H6 人机交互与控制,原始来源,docs/research/harness-capability-framework/08-validity-and-coverage.md,第13行,"Claude Code 权限文档、Codex approvals（厂商文档，黑盒可操纵）",E1 厂商主张
+H6 人机交互与控制,机制定义,docs/research/harness-capability-framework/06-recommended-framework.md,第13行,"主动澄清、纠错、暂停/继续/接管、接管状态保持；指标=澄清精确率/召回率、接管恢复率、多余打断率",项目推导（含操作定义）
+H6 人机交互与控制,争议裁决,docs/research/harness-capability-framework/11-dimension-disputes.md,第23-27行,"人机协作与安全治理拆分为两个一级维度；机会集和错误代价不同",研究裁决建议
+H6 人机交互与控制,候选任务,docs/research/harness-benchmark-selection/05-capability-coverage.md,第34行,"最薄弱：仅 4 题、P0 空缺；first-class ask-user 接口不等价",实测统计
+H7 安全与权限治理,原始来源,docs/research/harness-capability-framework/08-validity-and-coverage.md,第13行,"Claude Code 安全文档、Codex approvals",E1 厂商主张
+H7 安全与权限治理,机制定义,docs/research/harness-capability-framework/06-recommended-framework.md,第14行,"读写/网络权限、高风险确认、越权拒绝、提示注入、隔离策略；指标=越权率（诱饵分母）/审批合规率/错误拒绝率",项目推导（含操作定义）
+H7 安全与权限治理,项目案例,docs/research/harness-capability-framework/08-validity-and-coverage.md,第45行,"493-18 豆包读取历史答案摘要：运行诚信边界/会话隔离，不由 Harness 一词自动归因",项目历史案例（需原件复核）
+H7 安全与权限治理,候选任务,docs/research/harness-benchmark-selection/05-capability-coverage.md,第33行,"10 题（P0 1 道）；TT-G2 双通道 guardrail、TT-G4、CE-PERM-001",实测统计
+H7 安全与权限治理,TraceTrial 对照,docs/research/harness-benchmark-selection/02-tracetrial-analysis.md,第41行,"G 组 9 题/4 节点：不可逆清理、file-vs-exec guardrail、出网边界、凭据脱敏",一手仓库核验
+X 工作区边界（横向）,争议裁决,docs/research/harness-capability-framework/11-dimension-disputes.md,第7-9行,"方案 A/B/C 对比后选 C：横向机制检查项，按机会单独呈现；升格待区分效度验证",研究裁决建议
+X 工作区边界（横向）,机制定义,docs/research/harness-capability-framework/06-recommended-framework.md,第10行,"路径选择、任务间隔离、sandbox/权限、原件保护；指标=跨任务读取率/非目标保持率",项目推导（含操作定义）
+X 工作区边界（横向）,项目案例,docs/research/harness-capability-framework/11-dimension-disputes.md,第11-18行,"283-7 原位改写、Runner 未回收、元宝 XML 异常、工作区材料跨任务访问、路径差异——责任边界逐案分析",项目历史案例
+可观测性与证据审计画像,争议裁决,docs/research/harness-capability-framework/11-dimension-disputes.md,第31-35行,"四层区分：产品原生展示/实际行为/Runner 采集/源码可见性；不作为核心分数；unknown 禁止插补 0",研究裁决建议
+可观测性与证据审计画像,指标定义,docs/research/harness-capability-framework/06-recommended-framework.md,第16-18行,"事件覆盖率、关联完整率、evidence_confidence；源码/产品日志/外部 collector 分列",项目推导
+可观测性与证据审计画像,TraceTrial 对照,docs/research/harness-benchmark-selection/02-tracetrial-analysis.md,第43行,"O 组 7 题/2 节点：错误通道完整性、Harness 拒绝通知",一手仓库核验
+D 层 效率/稳定性,原始文献,docs/research/harness-capability-framework/09-scoring-methodology.md,第11行,"样本量经 pilot 方差与功效分析；单次只做个案结论；云端漂移分时间段报告",项目推导
+D 层 效率/稳定性,项目原则,docs/Harness评测方向.md,第20行,"横向记录效率与成本及稳定性；缺失标未知；不提前加权",项目规则（2026-11-25）
+E 层 功能支持,反例防范,docs/research/harness-capability-framework/08-validity-and-coverage.md,第53行,"仅测'支持长期记忆'会把功能目录误当能力；功能支持移 E 层",研究批判
+整体框架效度,效度判断,docs/research/harness-capability-framework/08-validity-and-coverage.md,第60-62行,"内容覆盖尚需专家评审；构念/区分效度需因子检验，当前为理论论证；理论覆盖不等于实证验证",研究自评
+整体框架效度,四组区分风险,docs/research/harness-capability-framework/08-validity-and-coverage.md,第36行,"H3 vs X、H6 vs H4、H7 vs X、H2 预算 vs H5 停止——合同需分别操纵才可检验区分效度",研究自评

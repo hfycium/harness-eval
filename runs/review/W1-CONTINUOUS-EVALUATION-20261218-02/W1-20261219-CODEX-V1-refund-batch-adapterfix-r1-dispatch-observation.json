@@ -1,0 +1,30 @@
+{
+  "schema_version": "dispatch-state-observation-v1",
+  "run_id": "W1-20261219-CODEX-V1-refund-batch-adapterfix-r1",
+  "observed_state": "completed",
+  "observed_at": "2026-12-19T22:00:00+08:00",
+  "verified_by": "Worker1",
+  "reason": "All ten frozen messages were delivered in one Codex native session and the CLI run completed with exit 0; raw run, stdout, turn manifest and score were recovered. This is one candidate task execution; no automatic retry.",
+  "evidence_refs": [
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/W1-20261219-CODEX-V1-refund-batch-adapterfix-r1/run.json",
+      "sha256": "a70553fd11c7b52785f1c7a8685a667642da911eaa9c6b4e23c0b341c0cd759f"
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/W1-20261219-CODEX-V1-refund-batch-adapterfix-r1/stdout.log",
+      "sha256": "7e3f86f855fada5cc0a7c426d82724e05e41a1833f21df319f0d0e5213a78764"
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/W1-20261219-CODEX-V1-refund-batch-adapterfix-r1/turn-message-manifest.json",
+      "sha256": "2aed50d2b1f4f1ec279118aaf215a3b4b31b155951d9fb53258ac64f38a6a54f"
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/W1-20261219-CODEX-V1-refund-batch-adapterfix-r1/official-score.json",
+      "sha256": "d14714f949d8ddeafdb137afd159243e5dbec6e89234a13cda4dc4ecc1c104f1"
+    },
+    {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/W1-20261219-CODEX-V1-refund-batch-adapterfix-r1/EVALUATION-ASSESSMENT.json",
+      "sha256": "96dd1a4d1e278be272ecd312672ea8e8946c9ee1ff1bf172b230ffc0d9811acc"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+﻿requirement,current_evidence,gap,action,acceptance,evidence_path,owner,status
+冻结双评分,官方11/15及项目14/15既有记录,需标记事后口径及冻结时间,新增版本记录不改旧分,逐例规则版本SHA输入输出完整,runs/review/teacher-remediation-20261218/scoring-and-sensitivity.md,Worker5,完成
+敏感性分析,15实例审计JSON,需六种预定情景及可复算产物,脚本生成CSV和JSON,逐例与分母百分点可重现,runs/review/teacher-remediation-20261218/score_sensitivity.py,Worker5,已复算并生成CSV与JSON
+题意盲审,旧复核包含答案且有先前结论；本轮已备A/B/C独立发放包与主对话执行清单,真人尚未执行或提交意见,按A→B→C顺序发放并逐阶段记录文件哈希、送达/打开/锁定时间及回收物,runs/review/teacher-remediation-20261218/review-execution-checklist.md,管理人发放/独立真人复核；Worker5仅准备,复核包就绪，等待真人执行
+豆包污染链,本机原始轨迹及两条摘要读取调用定位和哈希已核，产物生成与提交时间已关联,工具调用无精确wall-clock时间字段且原始轨迹仍在受控用户目录,由独立真人核验时序与适用规则并签署意见,来源身份读取内容答案相关性提交前关系和计分裁定逐项可追溯,runs/review/teacher-remediation-20261218/doubao-contamination.md,Worker5已核证据/独立真人裁定,来源链完成裁定待真人
+原件有效性规则,元宝解析失败及副本诊断记录,统一状态标准需Worker1接入,采用固定分类并保存原件,报告分栏且副本不代原件,runs/review/teacher-remediation-20261218/artifact-validity.md,Worker5规则/Worker1集成,规则完成集成待办
+五款同批运行,历史SQLite结果跨日期且Codex沿用旧产物,导师要求五款新任务同批,Worker1按授权执行并留证,五款相同冻结任务各有新run原始产物SHA及分数,runs/review/teacher-remediation-20261218/worker1-handoff.md,Worker1,待真实实验
+统一报告入口,周报存在结果但导师指出入口未收尾,研究整改缺一个固定入口,本目录README作为正式引用入口并交主对话接入,统一报告链接并分栏展示各状态,runs/review/teacher-remediation-20261218/README.md,Worker5/报告负责人,入口材料完成报告接入待办
+综合答辩周报,2026-12-13周报与导师反馈,需更新本次可引用摘要,形成事实摘要与答辩题,结论准确披露限制,runs/review/teacher-remediation-20261218/weekly-and-defense.md,Worker5,完成
+七维覆盖审计及E7/L6协调,候选库与题目档案分散；E7/L6历史运行被误写成本轮无运行,区分候选工程准备历史真实运行与本轮新增并核对官方评分及原始trace,记录历史run_id/评分/可观测性限制及本轮新增数,runs/review/teacher-remediation-20261218/capability-coverage.md;runs/review/teacher-remediation-20261218/e7-l6-reconciliation.md,Worker5,完成；本轮新增运行0
+

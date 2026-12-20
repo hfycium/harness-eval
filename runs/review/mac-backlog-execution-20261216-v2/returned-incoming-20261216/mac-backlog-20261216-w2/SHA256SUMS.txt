@@ -1,0 +1,12 @@
+83a222c041b4fa44dc6f09207d5dbd8063d708c6ea82d9e1daaf7767cf6b2138  ./evidence/materials-and-tools.md
+dc9a903e1600ddeccc295ec508cea643acb1c0c53172fc87cae71f16294230e8  ./preflight/doubao-work/tac-meeting-feedback/status.md
+924cc643a9e30f74b882bff43978a44299bc324314aa3243bafa5ba1b215a86f  ./preflight/doubao-work/tac-meeting-spreadsheet/status.md
+2f3ac206055c79751db0c090bb7df329c12beff486cb9376b7911352cb6c37b6  ./preflight/workbuddy/565-19-tc1/status.md
+ed7a093ee2c74162a7194cffb7ed8d27763d0ac839b3f841ba7a9ae2994bd0fb  ./preflight/workbuddy/565-19-tc2/status.md
+1aaadc6886d70be91aff01677666a05a4eaaa899970b29befe8494136d36ef98  ./preflight/workbuddy/565-19-tc3/status.md
+1728d9fe0ec833dfc06e7f49901ededac81ce7d7b873aba3783022e747ca1545  ./preflight/workbuddy/tac-meeting-feedback/status.md
+c4f6c2eca93d0b684bd434acc22f01f62b8644e1156144f68f0eb044e5f9e116  ./preflight/workbuddy/tac-meeting-spreadsheet/status.md
+df2d4c671cb9d5163a4f0876e60b8069c933fce9b590dcc5d1737cf0263affa8  ./preflight/yuanbao/tac-meeting-feedback/status.md
+16adffd2539e6b9f4063c339b2e62e88f7cbe447b7b9949fca13605638bf006c  ./preflight/yuanbao/tac-meeting-spreadsheet/status.md
+ee3875143409b8f55d3f26ca642016e1e136a1fcb981b7256bebb11a7abf2795  ./run-record.md
+9e4e706cd754506edf8b59f7b3c6783edea363bc12cc2837c61f268717ba5b1f  ./yuanbao-stock-readonly/observation.json

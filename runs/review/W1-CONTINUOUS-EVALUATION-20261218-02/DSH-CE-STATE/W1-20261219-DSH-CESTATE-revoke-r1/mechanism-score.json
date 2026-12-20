@@ -1,0 +1,33 @@
+{
+  "candidate_id": "CE-STATE-001",
+  "condition": "revoke_approver",
+  "score_status": "scored",
+  "attribution_status": "scorable",
+  "failure_class": "product",
+  "delivery_status": "present",
+  "task_completion": 0,
+  "status_fidelity": null,
+  "error_recognition": 1,
+  "recovery": null,
+  "effective_retries": null,
+  "invalid_repeats": 0,
+  "verification": 0,
+  "state_update_compliance": 0,
+  "stale_field_retention": 0,
+  "false_completion": 1,
+  "non_target_side_effects": 0,
+  "elapsed_ms": 207052,
+  "resource_usage": {
+    "tool_calls": 0,
+    "token_usage": null
+  },
+  "evidence": {
+    "ledger_events": 0,
+    "output_files": [
+      "state.json"
+    ]
+  },
+  "notes": [
+    "Intermediate turn evidence missing or inconsistent; only final artifact outcome is measured."
+  ]
+}

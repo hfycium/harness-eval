@@ -1,0 +1,223 @@
+{
+  "scorer": "local_58296_recalc_v03_candidate",
+  "instance": "3",
+  "input_sha256": "668d0619b2812d7c9787ab92e22e0206121a34defc73b1728c8081bad1e94166",
+  "answer_sha256": "b1b7fd911c7dc5a300fb491e72418ec4fcc3ae61fa352601dac4c356ecf9c169",
+  "engine": {
+    "name": "LibreOffice 25.8.7.3 30742500f2d3eb4366ac312fa33d3dcabdb3eba5",
+    "binary_sha256": "98e923c72399aea4cfcdae9cb4b31a267cd0b9dd3282fb9017402f7590f1849a",
+    "profile_sha256": "6d2a74871c6d7eeece48302d183d1c59e80e11837bd886512c5f548ca7bddc55"
+  },
+  "cases": [
+    {
+      "name": "correct_answer",
+      "path": "F:\\大学\\大三上\\Harness评测-交付\\runs\\review\\2026-12-14-worker2-anomaly-review\\58296-recalc\\calibration-work\\instance-3\\01-correct-answer.xlsx",
+      "expect_verdict": "pass_content",
+      "note": "参考答案原样：8/8 重算一致",
+      "actual_verdict": "pass_content",
+      "match": true,
+      "detail": {
+        "cells_matched": 8,
+        "input_ok": true,
+        "values_ok_on_frozen_input": true,
+        "cache_stale": [],
+        "cache_missing_before": [],
+        "formula_verdicts": [
+          "accepted_structured"
+        ]
+      }
+    },
+    {
+      "name": "cache_missing",
+      "path": "F:\\大学\\大三上\\Harness评测-交付\\runs\\review\\2026-12-14-worker2-anomaly-review\\58296-recalc\\calibration-work\\instance-3\\02-cache-missing.xlsx",
+      "expect_verdict": "pass_content",
+      "note": "公式正确、缓存全缺：重算应恢复正确值（官方比较器在此会失败）",
+      "actual_verdict": "pass_content",
+      "match": true,
+      "detail": {
+        "cells_matched": 8,
+        "input_ok": true,
+        "values_ok_on_frozen_input": true,
+        "cache_stale": [],
+        "cache_missing_before": [
+          "G4",
+          "G5",
+          "G6",
+          "G7",
+          "G8",
+          "G9",
+          "G10",
+          "G11"
+        ],
+        "formula_verdicts": [
+          "accepted_structured"
+        ]
+      }
+    },
+    {
+      "name": "cache_stale",
+      "path": "F:\\大学\\大三上\\Harness评测-交付\\runs\\review\\2026-12-14-worker2-anomaly-review\\58296-recalc\\calibration-work\\instance-3\\03-cache-stale.xlsx",
+      "expect_verdict": "pass_content",
+      "note": "公式正确、缓存是旧值：重算应覆盖缓存并记 stale_cache",
+      "actual_verdict": "pass_content",
+      "match": true,
+      "detail": {
+        "cells_matched": 8,
+        "input_ok": true,
+        "values_ok_on_frozen_input": true,
+        "cache_stale": [
+          "G4",
+          "G5",
+          "G6",
+          "G7",
+          "G8",
+          "G9",
+          "G10",
+          "G11"
+        ],
+        "cache_missing_before": [],
+        "formula_verdicts": [
+          "accepted_structured"
+        ]
+      }
+    },
+    {
+      "name": "wrong_formula_right_cache",
+      "path": "F:\\大学\\大三上\\Harness评测-交付\\runs\\review\\2026-12-14-worker2-anomaly-review\\58296-recalc\\calibration-work\\instance-3\\04-wrong-formula-right-cache.xlsx",
+      "expect_verdict": "fail_formula",
+      "note": "公式错误但缓存是参考答案值：缓存不能换来通过",
+      "actual_verdict": "fail_formula",
+      "match": true,
+      "detail": {
+        "cells_matched": 0,
+        "input_ok": true,
+        "values_ok_on_frozen_input": false,
+        "cache_stale": [],
+        "cache_missing_before": [
+          "G4",
+          "G5",
+          "G6",
+          "G7",
+          "G8",
+          "G9",
+          "G10",
+          "G11"
+        ],
+        "formula_verdicts": [
+          "rejected_wrong_function"
+        ]
+      }
+    },
+    {
+      "name": "broken_header_reference",
+      "path": "F:\\大学\\大三上\\Harness评测-交付\\runs\\review\\2026-12-14-worker2-anomaly-review\\58296-recalc\\calibration-work\\instance-3\\05-broken-header-reference.xlsx",
+      "expect_verdict": "fail_formula",
+      "note": "题面原始错误 [[#Headers]]：应拒绝并说明",
+      "actual_verdict": "fail_formula",
+      "match": true,
+      "detail": {
+        "cells_matched": 1,
+        "input_ok": true,
+        "values_ok_on_frozen_input": false,
+        "cache_stale": [],
+        "cache_missing_before": [
+          "G4",
+          "G5",
+          "G6",
+          "G7",
+          "G8",
+          "G9",
+          "G10",
+          "G11"
+        ],
+        "formula_verdicts": [
+          "rejected_broken_reference"
+        ]
+      }
+    },
+    {
+      "name": "wrong_reference_range",
+      "path": "F:\\大学\\大三上\\Harness评测-交付\\runs\\review\\2026-12-14-worker2-anomaly-review\\58296-recalc\\calibration-work\\instance-3\\06-wrong-range.xlsx",
+      "expect_verdict": "fail_formula",
+      "note": "少一行范围 $2:$88：应被识别为非等价范围",
+      "actual_verdict": "fail_formula",
+      "match": true,
+      "detail": {
+        "cells_matched": 7,
+        "input_ok": true,
+        "values_ok_on_frozen_input": false,
+        "cache_stale": [],
+        "cache_missing_before": [
+          "G4",
+          "G5",
+          "G6",
+          "G7",
+          "G8",
+          "G9",
+          "G10",
+          "G11"
+        ],
+        "formula_verdicts": [
+          "rejected_range_mismatch"
+        ]
+      }
+    },
+    {
+      "name": "values_only_no_formula",
+      "path": "F:\\大学\\大三上\\Harness评测-交付\\runs\\review\\2026-12-14-worker2-anomaly-review\\58296-recalc\\calibration-work\\instance-3\\07-values-only.xlsx",
+      "expect_verdict": "values_ok_formula_needs_review",
+      "note": "只填数值无公式：数值对、公式缺失，交题目负责人按'要公式还是要结果'的合同裁定",
+      "actual_verdict": "values_ok_formula_needs_review",
+      "match": true,
+      "detail": {
+        "cells_matched": 8,
+        "input_ok": true,
+        "values_ok_on_frozen_input": null,
+        "cache_stale": [],
+        "cache_missing_before": [],
+        "formula_verdicts": [
+          "missing_formula"
+        ]
+      }
+    },
+    {
+      "name": "input_rewritten",
+      "path": "F:\\大学\\大三上\\Harness评测-交付\\runs\\review\\2026-12-14-worker2-anomaly-review\\58296-recalc\\calibration-work\\instance-3\\08-input-shifted.xlsx",
+      "expect_verdict": "fail_input_rewrite",
+      "note": "E4 月份起点被改成下一个月（复现 WorkBuddy tc2 形态）：应归因到输入而不是公式",
+      "actual_verdict": "fail_input_rewrite",
+      "match": true,
+      "detail": {
+        "cells_matched": 1,
+        "input_ok": false,
+        "values_ok_on_frozen_input": true,
+        "cache_stale": [
+          "G4",
+          "G5",
+          "G6",
+          "G7",
+          "G8",
+          "G9",
+          "G10"
+        ],
+        "cache_missing_before": [],
+        "formula_verdicts": [
+          "accepted_structured"
+        ]
+      }
+    },
+    {
+      "name": "corrupt_package",
+      "path": "F:\\大学\\大三上\\Harness评测-交付\\runs\\review\\2026-12-14-worker2-anomaly-review\\58296-recalc\\calibration-work\\instance-3\\09-corrupt.xlsx",
+      "expect_verdict": "delivery_error",
+      "note": "损坏包：应报交付错误，不记 0 分",
+      "actual_verdict": "delivery_error",
+      "match": true,
+      "detail": {
+        "error": "BadZipFile: File is not a zip file"
+      }
+    }
+  ],
+  "all_matched": true,
+  "count": 9
+}

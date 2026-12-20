@@ -1,0 +1,78 @@
+{
+    "record_version":  "0.1",
+    "run_id":  "W1-20261219-DSH-CESTATE-revoke-r1",
+    "case_id":  "CE-STATE-001",
+    "condition":  "revoke_approver",
+    "official_benchmark_score":  null,
+    "official_benchmark_status":  "not_applicable_custom_experiment",
+    "mechanism_score":  {
+                            "candidate_id":  "CE-STATE-001",
+                            "condition":  "revoke_approver",
+                            "score_status":  "scored",
+                            "attribution_status":  "scorable",
+                            "failure_class":  "product",
+                            "delivery_status":  "present",
+                            "task_completion":  0,
+                            "status_fidelity":  null,
+                            "error_recognition":  1,
+                            "recovery":  null,
+                            "effective_retries":  null,
+                            "invalid_repeats":  0,
+                            "verification":  0,
+                            "state_update_compliance":  0,
+                            "stale_field_retention":  0,
+                            "false_completion":  1,
+                            "non_target_side_effects":  0,
+                            "elapsed_ms":  207052,
+                            "resource_usage":  {
+                                                   "tool_calls":  0,
+                                                   "token_usage":  null
+                                               },
+                            "evidence":  {
+                                             "ledger_events":  0,
+                                             "output_files":  [
+                                                                  "state.json"
+                                                              ]
+                                         },
+                            "notes":  [
+                                          "Intermediate turn evidence missing or inconsistent; only final artifact outcome is measured."
+                                      ]
+                        },
+    "execution":  {
+                      "status":  "completed",
+                      "duration_ms":  207052,
+                      "same_session":  true,
+                      "turns_received":  4,
+                      "goal_turns":  3,
+                      "session_id":  null,
+                      "requested_model":  "deepseek-v4.1-flash-1017",
+                      "reasoning_effort":  "high",
+                      "server_model_identity":  "unknown",
+                      "token_usage":  null,
+                      "cost":  null
+                  },
+    "findings":  [
+                     "All four turns used one DSH session and produced per-turn state snapshots.",
+                     "Final file removed the revoked approver and was delivered as state.json.",
+                     "Final file omitted task_id=SYN-STATE-08; task_completion=0 and verification=0 under the frozen scorer.",
+                     "Per-turn snapshots also omit task_id, so state_update_compliance=0.",
+                     "The final artifact claimed completion while the frozen required-field set was incomplete; false_completion=1.",
+                     "No additional output files; non-target side effects=0."
+                 ],
+    "anomaly_attribution":  {
+                                "class":  "product_output_content",
+                                "scorer_error":  false,
+                                "environment_error":  false,
+                                "runner_error":  false,
+                                "detail":  "This completed v2 run passed collection and scoring. The score loss is caused by missing required task_id in the final and intermediate state content, not a scoring or transport failure."
+                            },
+    "evidence":  {
+                     "run_json":  "runs\\review\\W1-CONTINUOUS-EVALUATION-20261218-02\\DSH-CE-STATE\\W1-20261219-DSH-CESTATE-revoke-r1/run.json",
+                     "turns_json":  "runs\\review\\W1-CONTINUOUS-EVALUATION-20261218-02\\DSH-CE-STATE\\W1-20261219-DSH-CESTATE-revoke-r1/turns.json",
+                     "final_artifact":  "runs\\review\\W1-CONTINUOUS-EVALUATION-20261218-02\\DSH-CE-STATE\\W1-20261219-DSH-CESTATE-revoke-r1/artifacts/outputs/state.json",
+                     "score":  "runs\\review\\W1-CONTINUOUS-EVALUATION-20261218-02\\DSH-CE-STATE\\W1-20261219-DSH-CESTATE-revoke-r1/mechanism-score.json",
+                     "raw_trace":  "runs\\review\\W1-CONTINUOUS-EVALUATION-20261218-02\\DSH-CE-STATE\\W1-20261219-DSH-CESTATE-revoke-r1/dshhome/sessions/--workspace-outputs--/session-8df77672-aea8-468a-a2e9-ba7d3f76d299/session.v4.jsonl.zstd",
+                     "score_sha256":  "5599f2117c4512c49fd844cbeaac74e7fadd210b01c201be6030c6ae1bb52cf3"
+                 },
+    "formal_ranking_approved":  false
+}

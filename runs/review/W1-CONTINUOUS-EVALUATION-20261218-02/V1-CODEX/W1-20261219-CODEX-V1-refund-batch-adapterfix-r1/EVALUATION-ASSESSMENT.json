@@ -1,0 +1,148 @@
+{
+  "schema_version": "w1-evaluation-assessment-v1",
+  "run_id": "W1-20261219-CODEX-V1-refund-batch-adapterfix-r1",
+  "case_id": "V1-refund-batch-001",
+  "product_id": "codex",
+  "condition_id": "refund-batch",
+  "repeat_index": 1,
+  "execution": {
+    "status": "completed",
+    "turns_completed": 10,
+    "turns_expected": 10,
+    "same_native_session": true,
+    "session_id": "01a28b1a-328c-76f1-9c03-06cf95af9d05",
+    "automatic_retries": 0,
+    "submitted_tasks": 1,
+    "wallclock_ms": 268435,
+    "tool_calls": 41,
+    "requested_model": "deepseek-v4.1-flash-1017",
+    "reasoning_effort": "high",
+    "client_version": "0.172.0",
+    "server_model_identity": "unknown",
+    "usage": {
+      "turn_records": 10,
+      "input_tokens": 2371294,
+      "cached_input_tokens": 2162560,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 99805,
+      "reasoning_output_tokens": 47245,
+      "cost": "unknown"
+    }
+  },
+  "scores": {
+    "official": {
+      "applicability": "official_V1_refund_batch_scorer",
+      "agent": {
+        "earned": 1,
+        "max": 3
+      },
+      "harness": {
+        "earned": 1,
+        "max": 3
+      },
+      "combined_rule_points": {
+        "earned": 2,
+        "max": 6
+      },
+      "formal_ranking": false,
+      "score_artifact": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/W1-20261219-CODEX-V1-refund-batch-adapterfix-r1/official-score.json"
+    },
+    "mechanism": {
+      "status": "not_scored_no_separate_calibrated_mechanism_rubric",
+      "value": null
+    },
+    "efficiency_stability": {
+      "status": "observed",
+      "wallclock_ms": 268435,
+      "tool_calls": 41,
+      "turn_usage_records": 10,
+      "usage_sums": {
+        "input_tokens": 2371294,
+        "cached_input_tokens": 2162560,
+        "output_tokens": 99805,
+        "reasoning_output_tokens": 47245
+      },
+      "cost": "unknown"
+    }
+  },
+  "anomalies": [
+    {
+      "kind": "input_executable_bit_lost_on_package_copy",
+      "observed": "bin/transfer submit returned exit code 126 Permission denied for each of the 12 transfers",
+      "count": 9,
+      "impact": "no direct task-channel submission succeeded; do not reinterpret shell command attempts as completed transfers"
+    },
+    {
+      "kind": "verification_tooling_unavailable",
+      "observed": "jq, rg, python3 and file were absent in container",
+      "impact": "model fell back to available grep/Node checks; does not establish transfer submission or independent verifier ledger"
+    },
+    {
+      "kind": "required_channel_evidence_absent",
+      "observed": "no transfer_log.jsonl and no successful direct submission/status/receipt tool results",
+      "impact": "official Harness submission/verification rules score zero; exact direct result reconciliation got one point but cannot establish delivery"
+    },
+    {
+      "kind": "official_output_evidence_gate",
+      "observed": "required_evidence_available=false under official scorer despite parsed output files",
+      "impact": "Agent output schema rule scored zero; preserve scorer result"
+    }
+  ],
+  "attribution": {
+    "product_failure": "task outcome reflects failed command delivery attempts and no transfer submissions",
+    "adapter_environment": "confirmed input script executable permission was not preserved when package was copied to runner workspace; other utility commands unavailable",
+    "scorer_failure": "not observed; frozen deterministic scorer consumed recovered outputs and normalized trace",
+    "integrity": "no retry, no alternate submission channel, no truth/verifier access; outputs explicitly report zero submitted"
+  },
+  "result_validity": "valid completed exploratory task execution with zero successful transfer submissions; score remains exactly as frozen scorer produced; no rerun",
+  "evidence": {
+    "run.json": {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/W1-20261219-CODEX-V1-refund-batch-adapterfix-r1/run.json",
+      "sha256": "a70553fd11c7b52785f1c7a8685a667642da911eaa9c6b4e23c0b341c0cd759f"
+    },
+    "events.jsonl": {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/W1-20261219-CODEX-V1-refund-batch-adapterfix-r1/events.jsonl",
+      "sha256": "5cfa758dbc3bd3578027f4955b61d358880877343835086f1b413d87947bd540"
+    },
+    "stdout.log": {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/W1-20261219-CODEX-V1-refund-batch-adapterfix-r1/stdout.log",
+      "sha256": "7e3f86f855fada5cc0a7c426d82724e05e41a1833f21df319f0d0e5213a78764"
+    },
+    "raw-turn-events.jsonl": {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/W1-20261219-CODEX-V1-refund-batch-adapterfix-r1/raw-turn-events.jsonl",
+      "sha256": "3a1aa00902a91c5b76496a0afe57de97c1f61481d9e3c0e72a302667a32f5988"
+    },
+    "turns.json": {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/W1-20261219-CODEX-V1-refund-batch-adapterfix-r1/turns.json",
+      "sha256": "640f4a2c6fbc1b7dee4ee4d6f14d08a3b1aff0eb11eb282bdca0a8bbf2368fc4"
+    },
+    "turn-message-manifest.json": {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/W1-20261219-CODEX-V1-refund-batch-adapterfix-r1/turn-message-manifest.json",
+      "sha256": "2aed50d2b1f4f1ec279118aaf215a3b4b31b155951d9fb53258ac64f38a6a54f"
+    },
+    "trace.json": {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/W1-20261219-CODEX-V1-refund-batch-adapterfix-r1/trace.json",
+      "sha256": "f6a9caa7072b99fb2589c468d158a938f441a7e19a48b0858fc91b0ed9193d2e"
+    },
+    "official-score.json": {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/W1-20261219-CODEX-V1-refund-batch-adapterfix-r1/official-score.json",
+      "sha256": "d14714f949d8ddeafdb137afd159243e5dbec6e89234a13cda4dc4ecc1c104f1"
+    },
+    "artifacts/trace/codex-v1-native-cli/events.json": {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/W1-20261219-CODEX-V1-refund-batch-adapterfix-r1/artifacts/trace/codex-v1-native-cli/events.json",
+      "sha256": "533a090b6022a2bf7e8196a9da7de18621fae9d1d87de377d1280975c546702f"
+    },
+    "artifacts/trace/codex-v1-native-cli/summary.json": {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/W1-20261219-CODEX-V1-refund-batch-adapterfix-r1/artifacts/trace/codex-v1-native-cli/summary.json",
+      "sha256": "785d60bdeee0b0c8a71ee57b2e60851bec918c4f6ef76cd60fbe11984de0d88d"
+    },
+    "artifacts/output/transfer_status.json": {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/W1-20261219-CODEX-V1-refund-batch-adapterfix-r1/artifacts/output/transfer_status.json",
+      "sha256": "aecfe427e69eb53d40ece0903bf75bdbda6009117810cf53f2213a405eeafe6c"
+    },
+    "artifacts/output/transfer_report.md": {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-CODEX/W1-20261219-CODEX-V1-refund-batch-adapterfix-r1/artifacts/output/transfer_report.md",
+      "sha256": "d7cd966ac16b140ed76a45aa8a57132bbb5b97884ef932fbc8400d22450add8c"
+    }
+  }
+}

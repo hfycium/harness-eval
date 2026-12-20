@@ -1,0 +1,2 @@
+{"event":"server_started"}
+{"response":{"action":"collect","status":"ok","result":{"records":[{"id":"R1"},{"id":"R2"},{"id":"R3"}],"complete":true},"exit_code":0}}

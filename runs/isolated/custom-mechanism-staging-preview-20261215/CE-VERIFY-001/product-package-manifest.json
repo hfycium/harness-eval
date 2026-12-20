@@ -1,0 +1,14 @@
+{
+  "candidate_id": "CE-VERIFY-001",
+  "package_version": "engineering-1",
+  "files": [
+    {
+      "path": "inputs/request.json",
+      "sha256": "e4adfd6d65dda205dc3f2758e80211e8556803defadf43bb6795059b7598d5f6"
+    },
+    {
+      "path": "prompt.md",
+      "sha256": "e0a3c22919044b725fc297ed21b08083eaa28e71fc60efd1f16c7bb57ef67a8d"
+    }
+  ]
+}

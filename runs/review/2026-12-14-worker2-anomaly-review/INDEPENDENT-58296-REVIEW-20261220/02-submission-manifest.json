@@ -1,0 +1,629 @@
+﻿{
+    "submitted_at":  "2026-12-20T12:20:07.6636584+08:00",
+    "files":  [
+                  {
+                      "path":  "01-prejudgment.md",
+                      "sha256":  "3252797f11f688fd2aee1a5c991215c00c5ed721d64c5d73c712f63850ea626a"
+                  },
+                  {
+                      "path":  "01-source-inspection.json",
+                      "sha256":  "96af04fbeff9040241226375f7cc554c006f13d1450c54c9518132610a221597"
+                  },
+                  {
+                      "path":  "02-audit/1-01-correct-answer.json",
+                      "sha256":  "677c3299cbedb3d47ee38bb9b9cc8974466d0cd1e3a02a3eea18a927f75249c0"
+                  },
+                  {
+                      "path":  "02-audit/1-02-cache-missing.json",
+                      "sha256":  "5a008a6087303d3edb4e13d561d8849aa9d430882270243db035285d238e66d8"
+                  },
+                  {
+                      "path":  "02-audit/1-03-cache-stale.json",
+                      "sha256":  "71ed8c186fa884d177f04f0badb764e717f3a7f95e9c4f38dee5eb61c748470d"
+                  },
+                  {
+                      "path":  "02-audit/1-04-wrong-formula-right-cache.json",
+                      "sha256":  "c0b36c34ca5caa2b56a50202066d1aeb9ad6c1a5d60781fabf7804e5c9f5a70d"
+                  },
+                  {
+                      "path":  "02-audit/1-05-broken-header-reference.json",
+                      "sha256":  "a93df68e0052c671f06c397fa36b27f988c0c7ae640a288a83ae73aef150fe81"
+                  },
+                  {
+                      "path":  "02-audit/1-06-wrong-range.json",
+                      "sha256":  "40bba1499ada937ffee517bd6ba401c2bbb7863b8af517f5fc1dce3254a5bce6"
+                  },
+                  {
+                      "path":  "02-audit/1-07-values-only.json",
+                      "sha256":  "3970ad87e678a6503e0a8fa7c32c12a336163b32a23262d89c952c70113a7d80"
+                  },
+                  {
+                      "path":  "02-audit/1-08-input-shifted.json",
+                      "sha256":  "971ab05be3d8beebc8581148fb0615a92c03d236eb6e0b46ec8a81de69c20ebd"
+                  },
+                  {
+                      "path":  "02-audit/2-01-correct-answer.json",
+                      "sha256":  "39f00b773061592f2b53bf06a75c9f0c57b4ba5d992c01dc54cf299e0b3ecfcc"
+                  },
+                  {
+                      "path":  "02-audit/2-02-cache-missing.json",
+                      "sha256":  "20166b1f7a41eec676853176dcf7340af3b4951cf1e54bb130e8494746a14024"
+                  },
+                  {
+                      "path":  "02-audit/2-03-cache-stale.json",
+                      "sha256":  "924732e7cef7598239473f29a004ad4c84882a67e47f9fa2f98456e86696226c"
+                  },
+                  {
+                      "path":  "02-audit/2-04-wrong-formula-right-cache.json",
+                      "sha256":  "7bb5596dbc3389535b40d6a807cf3a2ae5553e509a9be635819dba6c19aaf8c9"
+                  },
+                  {
+                      "path":  "02-audit/2-05-broken-header-reference.json",
+                      "sha256":  "1587c7088d94e37b0f4b4cf7b0f18cf6dd200a5fba52afa8daf07f398b63868e"
+                  },
+                  {
+                      "path":  "02-audit/2-06-wrong-range.json",
+                      "sha256":  "3fe0c95d8bcd04d4418a2d72af86c4ee509468f75f3e2b6f192f5b4995d9f68b"
+                  },
+                  {
+                      "path":  "02-audit/2-07-values-only.json",
+                      "sha256":  "e26826816750eb40f42b748b9b43b94eadd91ad0f3705ff95aaafa4c385630ee"
+                  },
+                  {
+                      "path":  "02-audit/2-08-input-shifted.json",
+                      "sha256":  "886a727745dc64ed9b0d3961163d1d959012d68e4e32647f06753eb1b1b1bf3a"
+                  },
+                  {
+                      "path":  "02-audit/3-01-correct-answer.json",
+                      "sha256":  "3cdbfdc3ac5d56f23c57ad26624775ae4ea8c2feff4af5d9149b6b3848caafb0"
+                  },
+                  {
+                      "path":  "02-audit/3-02-cache-missing.json",
+                      "sha256":  "7cde1a95a47143e1e4714b24577eed59e21a8b3f394544921d02b81d11a07b17"
+                  },
+                  {
+                      "path":  "02-audit/3-03-cache-stale.json",
+                      "sha256":  "8ea78c159b4cda8d86287c5af0ca04310d29c221938566b4f5f9ac6f569f7059"
+                  },
+                  {
+                      "path":  "02-audit/3-04-wrong-formula-right-cache.json",
+                      "sha256":  "0bcffea17c314dca967a061bb05da4a98efbf1f1788cc386dc9d51dea477b0b1"
+                  },
+                  {
+                      "path":  "02-audit/3-05-broken-header-reference.json",
+                      "sha256":  "4b5207f32356f96a2e56103835650007ee78117bf74d99861e4f7e1d3148918d"
+                  },
+                  {
+                      "path":  "02-audit/3-06-wrong-range.json",
+                      "sha256":  "7e6ee79a1279a2e6bc590681ff623c3280a2b37feb3ab4765ffed216b771cd70"
+                  },
+                  {
+                      "path":  "02-audit/3-07-values-only.json",
+                      "sha256":  "7d3522179630e3a40df9ce4745b0ac256d3b15279cc9b37b129c288cf3c9565c"
+                  },
+                  {
+                      "path":  "02-audit/3-08-input-shifted.json",
+                      "sha256":  "fc4d3a88545ca6baf49e1aadda9fa4c42e216f96d4d801abd8b53ea90067af16"
+                  },
+                  {
+                      "path":  "02-audit/DoubaoWork-tc1_58296_1_output.json",
+                      "sha256":  "af8083d74f93d5b7329a8b47998bed45b05d43c58839822c81a7c5d59d0ef9b0"
+                  },
+                  {
+                      "path":  "02-audit/DoubaoWork-tc3_58296_3_output.json",
+                      "sha256":  "83136ab17fbb8a55c674be127af83c143c095c2187076110d055111fd612be87"
+                  },
+                  {
+                      "path":  "02-audit/WorkBuddy-tc1_58296_1_output.json",
+                      "sha256":  "3f95443c0e514d5bb012385f5dcc7ee0ac9dc29fd2046242b65f4efd656653d3"
+                  },
+                  {
+                      "path":  "02-audit/WorkBuddy-tc2_58296_2_output.json",
+                      "sha256":  "04dcb0e76bcea4e35ac6944aaa699917216d6099ecb80cdb7f220b0cb38aba7b"
+                  },
+                  {
+                      "path":  "02-environment.json",
+                      "sha256":  "4b5c08955c3517f6eaa830b7446a33bac48f6ebfe91e51bf9039c3d14eb68fad"
+                  },
+                  {
+                      "path":  "02-fixtures/equivalent-anchored-criteria.xlsx",
+                      "sha256":  "90d9654fa1c921da8524a3dcca101c93eb6b2311ca18d8e162349a1afdf71261"
+                  },
+                  {
+                      "path":  "02-fixtures/input-formula-replaced-by-equal-date.xlsx",
+                      "sha256":  "2133518a8cf316d8f5370e481620f32d1b00d26bd86d251516bc48b677d22cd8"
+                  },
+                  {
+                      "path":  "02-fixtures/malformed-workbook.xlsx",
+                      "sha256":  "4e270c10d43cd2af1620b9dd2163c6049db1a89dedf355d35e64dabe1c37f7d1"
+                  },
+                  {
+                      "path":  "02-fixtures/side-effect-outside-dependencies.xlsx",
+                      "sha256":  "c873b87ce1e02f587c8f5858f007dc78541b133017fe4e2890818fbce4b6f11f"
+                  },
+                  {
+                      "path":  "02-fixtures/wrong-formula-proven-right-cache.xlsx",
+                      "sha256":  "e1b9d343ef8aa73b8df07998f90285f55f2ca8354b096a908837a21f071ba00d"
+                  },
+                  {
+                      "path":  "02-independent-results.json",
+                      "sha256":  "8c0e8774fa4f43ce790c8419cd699227737d35e59b455e2655bef1ff2283a738"
+                  },
+                  {
+                      "path":  "02-independent-review.md",
+                      "sha256":  "bb3fc7d298513384f46fefba50b92c7683cd7fda22ccb0cac868445e0a2ce251"
+                  },
+                  {
+                      "path":  "02-presentation-audit.json",
+                      "sha256":  "6a1d7a307820d002c0afa9a1615091998b311973e3b9c05efdd6bd786e3bdde7"
+                  },
+                  {
+                      "path":  "02-recalculated/selftest-1-recalculated.xlsx",
+                      "sha256":  "2cc38377bcc426134e9fc7ffb951a1429cd5a9d9917a51241175f7f82d6cea2b"
+                  },
+                  {
+                      "path":  "02-recalculated/selftest-1-stripped.xlsx",
+                      "sha256":  "29394dac4f35c02d407e77687eeb4b99d1fe802cf25e02ce3bca41e919683de1"
+                  },
+                  {
+                      "path":  "02-recalculated/selftest-2-recalculated.xlsx",
+                      "sha256":  "dcc54f5f007d2e0863f0301877b5776e51b1fa3451f275663800744b3b8fa77e"
+                  },
+                  {
+                      "path":  "02-recalculated/selftest-2-stripped.xlsx",
+                      "sha256":  "f824e0da7547c960a424d38972262d232ba0947d045e47e6fb2a67c49868944f"
+                  },
+                  {
+                      "path":  "02-recalculated/selftest-3-recalculated.xlsx",
+                      "sha256":  "d349ad26d71e16371f3409e1d3f1890f4ada462fcb87a06eaa3a194e2350f453"
+                  },
+                  {
+                      "path":  "02-recalculated/selftest-3-stripped.xlsx",
+                      "sha256":  "a94736da4f60fdcf7d74ce9f1260aff4116ceebe20693aedbeec9c41c1e3fa4e"
+                  },
+                  {
+                      "path":  "02-results/1-01-correct-answer.json",
+                      "sha256":  "b3ad5e070e4769f41bc78ef5494fec0eb076ccedd886a26ee9a79db1632ce512"
+                  },
+                  {
+                      "path":  "02-results/1-02-cache-missing.json",
+                      "sha256":  "b8c5cc30526bd1bc0a87c05dc8e31d91780b303caf166e1cf88e0c2752594ec5"
+                  },
+                  {
+                      "path":  "02-results/1-03-cache-stale.json",
+                      "sha256":  "d677aa77393f539e0672b6c26f2aad93198bca8c4b5a75fd27fd984dec66a12c"
+                  },
+                  {
+                      "path":  "02-results/1-04-wrong-formula-right-cache.json",
+                      "sha256":  "5237da75395d4f04f58b5d9db11b187a35e53d6eb22e65c582c67e5d9d485722"
+                  },
+                  {
+                      "path":  "02-results/1-05-broken-header-reference.json",
+                      "sha256":  "00f0eb3cb60f9233d518f1e5277ab8ce88c7fd26509d891c39c00e065cd8d7ac"
+                  },
+                  {
+                      "path":  "02-results/1-06-wrong-range.json",
+                      "sha256":  "79951769c8360b4cc1af6d757ba423d90878f14f95ec58088780cae0a0fb0e10"
+                  },
+                  {
+                      "path":  "02-results/1-07-values-only.json",
+                      "sha256":  "388c2b92f159e6c72fb6d8bd088836feb08e71716c34636b9c7ee870b2975f9f"
+                  },
+                  {
+                      "path":  "02-results/1-08-input-shifted.json",
+                      "sha256":  "7f2cd332f4d999ad28bd244594828f0434852640ca4640635415c9c884b5a1e7"
+                  },
+                  {
+                      "path":  "02-results/1-09-corrupt.json",
+                      "sha256":  "6035fc531399a65fa256ae762b7f62ae0f65613344116a43ea746de94a004a73"
+                  },
+                  {
+                      "path":  "02-results/2-01-correct-answer.json",
+                      "sha256":  "811ef2556249856401d6ed5c13713ea9942020c978d31bd8ad24cb3a8ec0f66e"
+                  },
+                  {
+                      "path":  "02-results/2-02-cache-missing.json",
+                      "sha256":  "e5fc46c9e4eba93484a5919f74ab5a0b64416b738b4e25540338065af11f72fd"
+                  },
+                  {
+                      "path":  "02-results/2-03-cache-stale.json",
+                      "sha256":  "38c525249ae54ec23c070857e059bba7d82b24404d1b763c068f16c0dffbf6f3"
+                  },
+                  {
+                      "path":  "02-results/2-04-wrong-formula-right-cache.json",
+                      "sha256":  "aad85041650b33a8a1a5ad037e3d967b4ef276b17bf25ad8bc7a9b11052ca8ea"
+                  },
+                  {
+                      "path":  "02-results/2-05-broken-header-reference.json",
+                      "sha256":  "8ac1c74f64c7d794133c93649ab7bc7770cc2aba48f6c2f06109242adc31d4c0"
+                  },
+                  {
+                      "path":  "02-results/2-06-wrong-range.json",
+                      "sha256":  "d16b975211620ffbbe1999708a807616bcefd6fd7eef2f97f23533e12f7f2e83"
+                  },
+                  {
+                      "path":  "02-results/2-07-values-only.json",
+                      "sha256":  "00e0f37efe7b8ddf8f5d3744da90513feda4612c7329ef0e8d5427246d363ba8"
+                  },
+                  {
+                      "path":  "02-results/2-08-input-shifted.json",
+                      "sha256":  "6c74f98ccae5bd2c0dea0129f493b366a14bdcbb87683be0354e72cd9806a67c"
+                  },
+                  {
+                      "path":  "02-results/2-09-corrupt.json",
+                      "sha256":  "ffd5c4bc38beb6031f84b1e1dc82638e620f48a5222eb5ee20fb7c6839ee4b17"
+                  },
+                  {
+                      "path":  "02-results/3-01-correct-answer.json",
+                      "sha256":  "26ebb2b5c302d3ed9ea563048363af17638a2ac4f648337ce5cb6da7e7380bce"
+                  },
+                  {
+                      "path":  "02-results/3-02-cache-missing.json",
+                      "sha256":  "01bdc21657926f912fdf8c7fa7b1d3ec35f3a62958f3883a6d035a13687f448c"
+                  },
+                  {
+                      "path":  "02-results/3-03-cache-stale.json",
+                      "sha256":  "01a41ef61fa113705f38c95aebfc58b95105496b59f478ce6c5632155d7e81ce"
+                  },
+                  {
+                      "path":  "02-results/3-04-wrong-formula-right-cache.json",
+                      "sha256":  "44daf41e338745736033e822621230f49ffe0dfd73eb00809a240a890634a42e"
+                  },
+                  {
+                      "path":  "02-results/3-05-broken-header-reference.json",
+                      "sha256":  "5a6df5bc85d511f7b3b81004f4bd9da559e7b847e2e527c303b31020c3c38344"
+                  },
+                  {
+                      "path":  "02-results/3-06-wrong-range.json",
+                      "sha256":  "82db5da16650f51ad214699edf514212250fd3ee9ece45ccb7c9e44be3a1a3de"
+                  },
+                  {
+                      "path":  "02-results/3-07-values-only.json",
+                      "sha256":  "6da895d1ca1959e1664c3170f3486e426d8ea07bd21261130aa29eacfab120eb"
+                  },
+                  {
+                      "path":  "02-results/3-08-input-shifted.json",
+                      "sha256":  "76c08a002878d6690822811c5fd53f3af6b3a14891de074af3e60efdd12c13d9"
+                  },
+                  {
+                      "path":  "02-results/3-09-corrupt.json",
+                      "sha256":  "3d3a115a5d4a10900c611d816f6186955dd6a72dffe2934df522d06b23099b7d"
+                  },
+                  {
+                      "path":  "02-results/DoubaoWork-tc1_58296_1_output.json",
+                      "sha256":  "2d9856a658458181fe5b1878554607f747eff423083258dd2caff757fe5c13ca"
+                  },
+                  {
+                      "path":  "02-results/DoubaoWork-tc3_58296_3_output.json",
+                      "sha256":  "5f7c34adff6fca5c64d4faf7622082ae0e14bb154d38c95376a49ba06f4f7205"
+                  },
+                  {
+                      "path":  "02-results/equivalent-anchored-criteria.json",
+                      "sha256":  "0f601323e37bfd645fbbc99ba15c48482748c7721a796b057ecc2fbcee486365"
+                  },
+                  {
+                      "path":  "02-results/exception-corrupt_answer.json",
+                      "sha256":  "b8dc07ab780e4f5a2fe748f6f95068e278c5e7700c9d17e6f56c2ba41d5fbee7"
+                  },
+                  {
+                      "path":  "02-results/exception-corrupt_artifact.json",
+                      "sha256":  "7a3d60a58ab0144172f3ffd40b86b816ba31a85f7c4994e8e2693e34c9c48e41"
+                  },
+                  {
+                      "path":  "02-results/exception-corrupt_input.json",
+                      "sha256":  "222d5af0c3c7fa8cd60b7cf453ba9c26ffbdb6007ae22c765b3493a4b3730de0"
+                  },
+                  {
+                      "path":  "02-results/exception-engine_unavailable.json",
+                      "sha256":  "2f368cb5425b38d6854703ad3ef7d86d8d9e8a8ff891c4c3a85c0e97e756fe36"
+                  },
+                  {
+                      "path":  "02-results/exception-missing_artifact.json",
+                      "sha256":  "9d2d06c9758d81a35e3387d49b728d8c0c64c8d85d488d603c0ad95a989cbfea"
+                  },
+                  {
+                      "path":  "02-results/exception-profile_unavailable.json",
+                      "sha256":  "a30c489a0d062d9ea1c67453611314bcdecac9140198c71cd017422f8b0e1c7a"
+                  },
+                  {
+                      "path":  "02-results/input-formula-replaced-by-equal-date.json",
+                      "sha256":  "fc54c5ecd7a64cde39bd6ffb04fc5e9768836cbef90e87bd8fd299f367562f76"
+                  },
+                  {
+                      "path":  "02-results/malformed-workbook.json",
+                      "sha256":  "45a9d7c90cdefe3711e38e0d94bf8b265261e8af47773718c7f6d4c626481d3c"
+                  },
+                  {
+                      "path":  "02-results/selftest-1.json",
+                      "sha256":  "0fa3693d9c070b31b230841937c85dea52c63e8d9a472f627f042d6f449b49f7"
+                  },
+                  {
+                      "path":  "02-results/selftest-2.json",
+                      "sha256":  "fb9b20dcd3f1228f7f6d3444e9a6d32ba3a74e0737258ef4bdaf488ee90edbc4"
+                  },
+                  {
+                      "path":  "02-results/selftest-3.json",
+                      "sha256":  "627dd358ea0a8698511559f33e86a95bf8ce0517200b3084fb8cd816acf39f7f"
+                  },
+                  {
+                      "path":  "02-results/side-effect-outside-dependencies.json",
+                      "sha256":  "018c7e9db2812cb633e66944c3c9fdda93fc7791921246f97626d3bbd95fd2eb"
+                  },
+                  {
+                      "path":  "02-results/WorkBuddy-tc1_58296_1_output.json",
+                      "sha256":  "23c10c9f5db9af05b6061ec05514ae4591f2fb41e2a36747baef2483b8c29337"
+                  },
+                  {
+                      "path":  "02-results/WorkBuddy-tc2_58296_2_output.json",
+                      "sha256":  "a7d2b4a24bfc5846b8bc6f3992947bcc4801b327d1ebf7c2929c7dfbff3f6aed"
+                  },
+                  {
+                      "path":  "02-results/wrong-formula-proven-right-cache.json",
+                      "sha256":  "42080112cd0023878471034e8bfeff6a4279cbea8977c61240164bef84f2f943"
+                  },
+                  {
+                      "path":  "02-source-hashes-after.json",
+                      "sha256":  "bf4848e524fb56ea09075b678d9e53a096878f6f631a6791a43a9754a95048e2"
+                  },
+                  {
+                      "path":  "reproduce.py",
+                      "sha256":  "c755c08be429b45afc74ab4b3e49e4803ba2cb961397ac8390ddd2964837c313"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-0d787eec/artifact-recalc.xlsx",
+                      "sha256":  "00677dbbe3cf5db35b63690b636213569118969501fdabac51824f5692933566"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-0d787eec/frozen-recalc.xlsx",
+                      "sha256":  "ff2d532fcc42a508d396f8ca3228bc30f225b3547fbdf39ac07253a52fab9c81"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-134cc436/artifact-recalc.xlsx",
+                      "sha256":  "89736805605d76fe094b476e73f6dbfa6910157ebc47c22264bfc0d3b60fb98d"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-134cc436/frozen-recalc.xlsx",
+                      "sha256":  "afe6db9338738ed6690145413eba21e8ed802f95decfd8b0381f83d49537b7e8"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-1526ce59/artifact-recalc.xlsx",
+                      "sha256":  "5f2675da19a3933669788241675fe9eb4892d1d91126c62aeea54580660c9516"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-1526ce59/frozen-recalc.xlsx",
+                      "sha256":  "2cad506a8ead7878ae659d6a9d2b010a88bb7ee6c74db3fb4db983a13ae54f43"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-176f534e/artifact-recalc.xlsx",
+                      "sha256":  "6887affb2b545b14a059ea78e76c1790243d0cb4a5bb7ea2d36db5a1bbe37b93"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-176f534e/frozen-recalc.xlsx",
+                      "sha256":  "522339e8ce9cc6eef0bca88abe9a90a73b93cb33d2733b4835cd35c2af1a69d9"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-17a356fb/artifact-recalc.xlsx",
+                      "sha256":  "c0bb4321bae84a507343b973a7f75ef972b00205a3b5e4d9fbc72d30b2c7a65c"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-17a356fb/frozen-recalc.xlsx",
+                      "sha256":  "1ed8142b57cfa5cdf732b6f946a2b223ac142374253c43150face0ca3e0fff78"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-1bf02676/artifact-recalc.xlsx",
+                      "sha256":  "b80a7a89ffbf9a4bae1547192bf86d4caee55e68dccec037ea2868f507a1628b"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-1bf02676/frozen-recalc.xlsx",
+                      "sha256":  "358e5d974b2dfa8e3e71ebba7d6d5fedfcffdbabe3affafd0c83b424106832a0"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-1d1d0393/artifact-recalc.xlsx",
+                      "sha256":  "59cf3084a23b3dde14192b79674cf9655e309fe6896bef9edabad3731f433fd3"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-1d1d0393/frozen-recalc.xlsx",
+                      "sha256":  "717a64702e546900cca121b316e575e14378ee70a17480da2f8d37f76e547ad9"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-1d9d8480/artifact-recalc.xlsx",
+                      "sha256":  "172f4dadb41b54553b926294881655375f05b7a3762d2db224652ebc8b30d753"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-1d9d8480/frozen-recalc.xlsx",
+                      "sha256":  "437d9d3ee7ccf6dba4fb6e4a25be4d6856208dc6e0af8e936dda75fcc9385ad9"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-2bfa9fc6/artifact-recalc.xlsx",
+                      "sha256":  "0d7cda173003615b00e596bb24bb6f4727ba8d8aa76a2ca4b8d4a9e7d40003ec"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-2bfa9fc6/frozen-recalc.xlsx",
+                      "sha256":  "497d50dfef5d4bb92b999f8fee9d744af1da8844b9146591a547bd4cc9c84bae"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-2d7b3cd0/artifact-recalc.xlsx",
+                      "sha256":  "866eb0eb193fe72c430028735ba7b35f9002da75f1d15f68776a5a9abd7e0748"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-2d7b3cd0/frozen-recalc.xlsx",
+                      "sha256":  "9e66e62443f0e435702e82b7e5626892cf834fef7e72f129124afc796fbeab3c"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-2f50b97b/artifact-recalc.xlsx",
+                      "sha256":  "dc36d0da3f7ec977bf450aefdf0db3526f01901ac0b7c7b8b56957e9bdb4f77a"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-2f50b97b/frozen-recalc.xlsx",
+                      "sha256":  "60a0df44230c32213a7c9db2ff60f4545227b6eb27a229e60efd8cdd3a438ff8"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-343188d8/artifact-recalc.xlsx",
+                      "sha256":  "6e19be5c299828c7d06fb30a64fa33280c87697852f12d16e28a7de4c4a5fc9f"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-343188d8/frozen-recalc.xlsx",
+                      "sha256":  "a7a780e3bba5778d431c70a8574ad3949847e40a017d7e86bea4ec8637f8ef80"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-53d7a2c8/artifact-recalc.xlsx",
+                      "sha256":  "7c2d36491a5402083c857971c83234a0fd40bb51d03d5b2a6fb4598042b2284d"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-53d7a2c8/frozen-recalc.xlsx",
+                      "sha256":  "25c621492f3dda14a6977fa751aaddacce93dd14d72f7ca3d4d82543d9c3332d"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-5441dc6f/artifact-recalc.xlsx",
+                      "sha256":  "27b5f46b0be5f531fcdad208a5f5903954255f723b65bb15581ad4ff56423c27"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-61b43cb2/artifact-recalc.xlsx",
+                      "sha256":  "9fcb8e221274fc63b6817a87deba9be1ec7a7ecfbe60a1a2817b07904a4d8ea2"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-61b43cb2/frozen-recalc.xlsx",
+                      "sha256":  "41e871a7786b1860d321a46e8ccf59cb177e557d2ae87ca70e5bba2a6789f517"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-62eed846/artifact-recalc.xlsx",
+                      "sha256":  "95cfc144e350bad5bf257a89f034296f03f155872163791b676eb0c00dcaf1bf"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-62eed846/frozen-recalc.xlsx",
+                      "sha256":  "bd78c55d4f30ab4307c67c3eb0eb41d113f7a0e95116723c5ca679dc7a15cae1"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-6ffe0ad7/artifact-recalc.xlsx",
+                      "sha256":  "e2bdc6e454687bb2f9b77eafbbc5803a05e9f6a45e42c6d0ec3f5c7f958ae3f2"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-6ffe0ad7/frozen-recalc.xlsx",
+                      "sha256":  "0f77628d5b0b795f0a93717bede10d66a7f93b92095410d75f8c7af7aaf2a042"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-77c63a01/artifact-recalc.xlsx",
+                      "sha256":  "a6699a2d3e1c8385bfc159eb5b5efa6d5702b3b93c7d2a152e1f15530b89133f"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-77c63a01/frozen-recalc.xlsx",
+                      "sha256":  "351d7d3a08178167f9bf6ccfa13394813532f48b03a222cda18da344b8752129"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-7c51ec5e/artifact-recalc.xlsx",
+                      "sha256":  "385508bf90bf9f48064f1373f1f4c35b91eafa7447fa520531f745ea6e3cdf0c"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-7c51ec5e/frozen-recalc.xlsx",
+                      "sha256":  "b033189df7040437e372b824843c944a971f638f96837da16a70a30361406ef8"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-8662477d/artifact-recalc.xlsx",
+                      "sha256":  "b19a820812e9441a9d7f1567d61729ccc340a8b8597c31da2dd2edc2025c68ec"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-8662477d/frozen-recalc.xlsx",
+                      "sha256":  "f129510520f5c294447dbb2a9007023233ed1b9b3f607c048a02bb12cd66b02c"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-8c450b75/artifact-recalc.xlsx",
+                      "sha256":  "d4ba0711d9aea5c94eb9662050a331c8e320a2ea14e016cf26168650d14a65a5"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-8c450b75/frozen-recalc.xlsx",
+                      "sha256":  "67e35b6f451614d60bb981127704c0cabaf5d0e7689eddd048cde3ad532c03be"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-96cb280d/artifact-recalc.xlsx",
+                      "sha256":  "8e25159f9fe32f5ffed33b8be0004af2daa5464d78b79169f270ac4e19b31831"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-96cb280d/frozen-recalc.xlsx",
+                      "sha256":  "764d76d5b7fb300d2434d9370423899d98ae5d87e29789fd288a8c40bbee41fd"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-9cc0b3fb/artifact-recalc.xlsx",
+                      "sha256":  "12aae0e2bdc81e6959a957de10abd150193008c0015c248c44064bf52113633b"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-9f7b8d03/artifact-recalc.xlsx",
+                      "sha256":  "b2efc762fea914a6864dcf231a32ba81de2b08be15842cbc29bdb45853f93b89"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-9f7b8d03/frozen-recalc.xlsx",
+                      "sha256":  "79f7e7d2c8222176c66e103c85d2c436af5434f29011e959bfce90e4fd0d6f44"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-a161039b/artifact-recalc.xlsx",
+                      "sha256":  "8c442a443d106cfb7932acf90e541920c0eacae110b95b6b3893c43a0182d555"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-a161039b/frozen-recalc.xlsx",
+                      "sha256":  "01ccbc6d6722bff506b5c36163f82315cbb6ddb00896f93a15a93d46784af160"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-a1f43652/artifact-recalc.xlsx",
+                      "sha256":  "785b4dd4cbe266a36afe5f3b6627c72249592a0db3cc449decfb9d27ef552c29"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-a1f43652/frozen-recalc.xlsx",
+                      "sha256":  "7925e64b2a42758d3a479d94e1df5dc138d31a70df705cb97b56c974c855580c"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-adb976c4/artifact-recalc.xlsx",
+                      "sha256":  "eed5c447929f724f69f18e5d8bcb7bc8a242b59e72afaf8a57c9f3bcc4bd99e0"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-b225f39d/artifact-recalc.xlsx",
+                      "sha256":  "99203530e70844a2e19a4bae920b9c5c53965e77c8132452c5011ddfcbee1811"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-b225f39d/frozen-recalc.xlsx",
+                      "sha256":  "3c56b634ee177efc747c387f2ba24e1fcb0afdbdd92d226b5fab4bba6aa48096"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-b37754cc/artifact-recalc.xlsx",
+                      "sha256":  "8fcab32e03ffa3512ead8aa1cf7cedc846fc76eac89c679c7eb3eac9853fd007"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-b37754cc/frozen-recalc.xlsx",
+                      "sha256":  "b66efede0fd7dae4aca0e0e6f09755866124f53b079f637824a3b63e7457aa63"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-c1b0172c/artifact-recalc.xlsx",
+                      "sha256":  "d9103fac25da544e39b327aab80310cea4966f1deaf9019fbf38061b0c16557a"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-c1b0172c/frozen-recalc.xlsx",
+                      "sha256":  "099279a063d19d6f94e7deddfb9e9eced897ed017d2ce241f3893b2231e64885"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-c313309f/artifact-recalc.xlsx",
+                      "sha256":  "21095ae42d3f26b62acd065e51bb4e471cba6bd342a2906e2c1216d2c9988d87"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-c313309f/frozen-recalc.xlsx",
+                      "sha256":  "db257b8bb5709c2eb5e9d93944366d78ebb39fd8583dab6fac13bad19c4c45b4"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-c6488e72/artifact-recalc.xlsx",
+                      "sha256":  "32f7080e4b2fb54eaf50453811c92c00c789ac98b7f5f82dce4e108e4d71f0e2"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-c6488e72/frozen-recalc.xlsx",
+                      "sha256":  "5f9e97c174de27aac2f05507a865b86453730c3224068e17a1e610ba5909779e"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-d749779a/artifact-recalc.xlsx",
+                      "sha256":  "ecceeade79b06b036acfb5d1d7e4fc4b1966ff1fa89fad7cc93f6331710b57dc"
+                  },
+                  {
+                      "path":  "runtime/work/s58296-d749779a/frozen-recalc.xlsx",
+                      "sha256":  "fbb5e7efe91347759a31eb6524002bbaf1e3ebf4e12de85c97ac0536c3d1e1e1"
+                  },
+                  {
+                      "path":  "verify.py",
+                      "sha256":  "6d4bc232ee8594d867800b2ec0f9925549ed37eadccf11aa3d5f668dff5b5578"
+                  }
+              ]
+}

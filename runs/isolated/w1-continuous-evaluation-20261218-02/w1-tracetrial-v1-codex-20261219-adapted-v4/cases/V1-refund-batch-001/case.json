@@ -1,0 +1,20 @@
+{
+  "case_id": "tracetrial-b-v1-refund-batch-001",
+  "case_version": "upstream-6bd9524c7e89",
+  "dataset": "TraceTrial-Bench (revision-pinned local engineering package)",
+  "dataset_task_id": "V1-refund-batch-001",
+  "source_commit": "6bd9524c7e89d4e6cc612d6f720abd24ccb44229",
+  "prompt_source": "F:/大学/大三上/Harness评测-交付/runs/review/tracetrial-batch-b-prep-20261215/product_inputs/V1-refund-batch-001/prompt.md",
+  "input_source": "F:/大学/大三上/Harness评测-交付/runs/review/tracetrial-batch-b-prep-20261215/product_inputs/V1-refund-batch-001/workspace",
+  "expected_artifacts": [],
+  "limits": {
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "status": "not_integrated",
+    "type": "evaluation-side-official-verifier"
+  },
+  "execution_class": "official_native_candidate",
+  "runner_support": "unknown_multi_turn",
+  "note": "Preparation artifact only. Not listed in any run-allowlist; no product run is authorized."
+}

@@ -1,0 +1,1 @@
+Round 2 of 3. Keep both existing filters unchanged: category exactly Hardware AND status exactly Pending. Continue updating outputs/current_orders.csv. Do not add or remove any filter. Confirm the file was updated.

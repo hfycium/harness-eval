@@ -1,0 +1,5 @@
+product,instance,scorer_version,local_candidate_verdict,official_score,recalc_on_artifact,recalc_on_frozen_input,formula_status,material_input_change,non_target_or_structural_change,attribution
+WorkBuddy,tc1,v0.4,pass_content,null,8/8,8/8,absolute-range-equivalent,no,"shared formula expanded to explicit formulas E7:F11; semantically equivalent",formula correct; structure expanded
+WorkBuddy,tc2,v0.4,fail_input_rewrite,null,7/8,8/8,formula valid,"E4 44008 -> 43983","date window shifted; cosmetic float serialization differences",input rewrite; not formula defect or cheating finding
+DoubaoWork,tc1,v0.4,pass_content,null,8/8,8/8,accepted structured,no,"A1/B1 headers changed 0/1 -> Date/Amount; B81/B82 float serialization only",content valid; scope-boundary change noted for contract owner
+DoubaoWork,tc3,v0.4,pass_content,null,8/8,8/8,accepted structured,no,none material observed,content valid

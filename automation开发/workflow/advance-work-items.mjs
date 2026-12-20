@@ -1,6 +1,7 @@
 import { readFileSync, realpathSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { dirname, isAbsolute, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ADMISSION_POLICY_VERSION, admissionChecklistReady, validateAdmissionChecklist } from './admission-checklist.mjs';
 
 export const MAX_SAME_FAILURE_ATTEMPTS = 2;
 export const PRODUCT_DEVICE = Object.freeze({
@@ -11,11 +12,22 @@ export const PRODUCT_DEVICE = Object.freeze({
   'yuanbao-web': 'Mac'
 });
 
+export const EXPERIMENT_STAGES = Object.freeze([
+  'S0_selection', 'S1_design', 'S2_local_preparation', 'S3_scorer_calibration', 'S4_endpoint_preflight',
+  'S5_single_product_pilot', 'S6_exploratory_comparison', 'S7_formal_admission', 'S8_formal_evaluation', 'S9_scoring_review'
+]);
+export const TRANSFER_STEPS = Object.freeze([
+  'local_preparation', 'manifest_and_hash', 'send', 'receiver_verification', 'product_execution',
+  'return_manifest', 'evaluation_side_receipt', 'evaluation_side_verification', 'scoring_and_archive'
+]);
+const GATE_STATES = ['pending', 'passed', 'blocked', 'not_applicable'];
+const TRANSFER_STATES = ['not_started', 'in_progress', 'passed', 'blocked', 'not_applicable'];
+
 const enumValues = {
   current_stage: ['preparation', 'admission', 'execution', 'artifact_recovery', 'scoring', 'attribution', 'review', 'dashboard_sync', 'acceptance', 'blocked', 'excluded', 'complete'],
   package_status: ['not_prepared', 'prepared', 'unknown'],
   admission_status: ['pending', 'admitted', 'excluded', 'unknown'],
-  run_status: ['not_run', 'running', 'completed', 'failed', 'blocked', 'unknown'],
+  run_status: ['not_run', 'reserved', 'running', 'completed', 'failed', 'blocked', 'unknown'],
   artifact_status: ['not_expected', 'awaiting', 'returned', 'valid', 'invalid', 'unassociated', 'unknown'],
   failure_class: ['product', 'environment', 'transport', 'harness', 'scorer', 'task', 'unknown', null],
   scoring_status: ['not_scored', 'scored', 'blocked', 'error', 'conflict', 'not_applicable'],
@@ -44,7 +56,18 @@ export function validateWorkItem(item) {
   for (const key of ['task_id', 'case_id', 'owner', 'next_action']) if (typeof item[key] !== 'string' || !item[key].trim()) errors.push(`${key} must be a non-empty string`);
   for (const key of ['case_version', 'instance_id', 'blocker', 'current_effective_run_id']) if (!(item[key] === null || typeof item[key] === 'string')) errors.push(`${key} must be string or null`);
   for (const key of ['run_authorized', 'scorer_calibrated', 'task_ambiguous', 'score_conflict', 'cheating_confirmed', 'requires_user_action']) if (typeof item[key] !== 'boolean') errors.push(`${key} must be boolean`);
+  if (item.official_human_review_required !== undefined && typeof item.official_human_review_required !== 'boolean') errors.push('official_human_review_required must be boolean when present');
+  if (item.official_human_review_ref !== undefined && !(item.official_human_review_ref === null || typeof item.official_human_review_ref === 'string')) errors.push('official_human_review_ref must be string or null');
+  if (item.official_human_review_required === true && (typeof item.official_human_review_ref !== 'string' || !item.official_human_review_ref.trim())) errors.push('official_human_review_ref is required when official_human_review_required is true');
   for (const key of Object.keys(enumValues)) if (!enumValues[key].includes(item[key])) errors.push(`${key} has invalid value`);
+  if (item.dispatch_identity !== undefined) {
+    const identity = item.dispatch_identity;
+    if (!identity || typeof identity !== 'object' || Array.isArray(identity)
+      || identity.identity_version !== 2
+      || typeof identity.condition_id !== 'string' || !identity.condition_id.trim()
+      || !Number.isSafeInteger(identity.repeat_index) || identity.repeat_index < 1
+      || !/^[a-f0-9]{64}$/i.test(identity.run_configuration_sha256 || '')) errors.push('dispatch_identity must contain v2 condition, positive repeat index, and run configuration SHA-256');
+  }
   if (item.product_id !== null && !Object.hasOwn(PRODUCT_DEVICE, item.product_id)) errors.push('product_id has no device route');
   for (const key of ['resolution_attempts', 'evidence_paths', 'source_records', 'attempts']) if (!Array.isArray(item[key])) errors.push(`${key} must be an array`);
   if (Array.isArray(item.resolution_attempts)) item.resolution_attempts.forEach((attempt, index) => {
@@ -56,11 +79,126 @@ export function validateWorkItem(item) {
   if (item.current_effective_run_id && !item.attempts?.some(attempt => attempt.run_id === item.current_effective_run_id && attempt.classification === 'current')) errors.push('current_effective_run_id must refer to exactly a current attempt');
   if (item.cheating_confirmed && item.integrity_status !== 'cheating_confirmed') errors.push('cheating_confirmed requires integrity_status=cheating_confirmed');
   if (item.cheating_confirmed && item.scoring_status === 'scored' && item.report_adjustment_status === 'applied' && item.raw_score_ref == null) errors.push('raw_score_ref is required when a cheating report adjustment is applied');
+  if (item.experiment_lifecycle !== undefined) errors.push(...validateExperimentLifecycle(item.experiment_lifecycle, item.product_id));
+  return errors;
+}
+
+export function validateExperimentLifecycle(lifecycle, productId = null) {
+  const errors = [];
+  if (!lifecycle || typeof lifecycle !== 'object' || Array.isArray(lifecycle)) return ['experiment_lifecycle must be an object'];
+  if (!['pilot', 'exploratory', 'formal', 'diagnostic'].includes(lifecycle.run_class)) errors.push('experiment_lifecycle.run_class is invalid');
+  if (!EXPERIMENT_STAGES.includes(lifecycle.stage)) errors.push('experiment_lifecycle.stage is invalid');
+  if (typeof lifecycle.formal_admission_approved !== 'boolean') errors.push('experiment_lifecycle.formal_admission_approved must be boolean');
+  if (!(lifecycle.formal_approval_ref === null || typeof lifecycle.formal_approval_ref === 'string')) errors.push('experiment_lifecycle.formal_approval_ref must be string or null');
+  if (!(lifecycle.allowlist_ref === null || typeof lifecycle.allowlist_ref === 'string')) errors.push('experiment_lifecycle.allowlist_ref must be string or null');
+  if (lifecycle.policy_version !== undefined && lifecycle.policy_version !== ADMISSION_POLICY_VERSION) errors.push(`experiment_lifecycle.policy_version must be ${ADMISSION_POLICY_VERSION}`);
+  if (lifecycle.policy_version === ADMISSION_POLICY_VERSION || lifecycle.run_class === 'formal' || lifecycle.admission_checklist !== undefined) {
+    errors.push(...validateAdmissionChecklist(lifecycle.admission_checklist, lifecycle.run_class, lifecycle.gates || {}).map(error => `experiment_lifecycle.${error}`));
+  }
+  if (lifecycle.result_record !== undefined) errors.push(...validateResultRecord(lifecycle.result_record).map(error => `experiment_lifecycle.${error}`));
+
+  if (!lifecycle.gates || typeof lifecycle.gates !== 'object' || Array.isArray(lifecycle.gates)) errors.push('experiment_lifecycle.gates must be an object');
+  else {
+    for (const stage of EXPERIMENT_STAGES) {
+      const gate = lifecycle.gates[stage];
+      if (!gate || typeof gate !== 'object' || !GATE_STATES.includes(gate.status) || typeof gate.owner !== 'string' || !gate.owner.trim() || typeof gate.next_action !== 'string' || !gate.next_action.trim() || !Array.isArray(gate.evidence_paths)) {
+        errors.push(`experiment_lifecycle.gates.${stage} is malformed`);
+        continue;
+      }
+      if (gate.status === 'not_applicable' && (typeof gate.rationale !== 'string' || !gate.rationale.trim())) errors.push(`${stage} not_applicable requires a rationale`);
+      if (gate.status === 'passed' && gate.evidence_paths.length === 0) errors.push(`${stage} passed requires evidence_paths`);
+    }
+    for (let i = 0; i < EXPERIMENT_STAGES.length; i++) {
+      const stage = EXPERIMENT_STAGES[i];
+      const gate = lifecycle.gates[stage];
+      if (!gate || !GATE_STATES.includes(gate.status)) continue;
+      if (gate.status === 'passed' && EXPERIMENT_STAGES.slice(0, i).some(previous => !['passed', 'not_applicable'].includes(lifecycle.gates[previous]?.status))) {
+        errors.push(`${stage} cannot pass before all earlier lifecycle gates pass or are not_applicable`);
+      }
+    }
+    if (lifecycle.gates.S7_formal_admission?.status === 'passed') {
+      if (lifecycle.formal_admission_approved !== true || typeof lifecycle.formal_approval_ref !== 'string' || !lifecycle.formal_approval_ref.trim()) errors.push('S7 passed requires recorded primary approval');
+      if (typeof lifecycle.allowlist_ref !== 'string' || !lifecycle.allowlist_ref.trim()) errors.push('S7 passed requires a frozen allowlist_ref');
+    }
+    const stageIndex = EXPERIMENT_STAGES.indexOf(lifecycle.stage);
+    if (stageIndex > 0 && EXPERIMENT_STAGES.slice(0, stageIndex).some(previous => !['passed', 'not_applicable'].includes(lifecycle.gates[previous]?.status))) {
+      errors.push(`current lifecycle stage ${lifecycle.stage} has an incomplete predecessor gate`);
+    }
+  }
+
+  const contract = lifecycle.collection_contract;
+  if (!contract || typeof contract !== 'object' || !Array.isArray(contract.required_fields) || !Array.isArray(contract.optional_fields) || !contract.product_capabilities || typeof contract.product_capabilities !== 'object' || Array.isArray(contract.product_capabilities) || typeof contract.missing_evidence_impact !== 'string' || !contract.missing_evidence_impact.trim()) {
+    errors.push('experiment_lifecycle.collection_contract is incomplete');
+  } else {
+    if (!contract.required_fields.length) errors.push('collection_contract.required_fields must declare at least one required field');
+    const declaredFields = new Set([...contract.required_fields, ...contract.optional_fields]);
+    if (!Object.keys(contract.product_capabilities).length) errors.push('collection_contract.product_capabilities must declare each planned product');
+    if (productId && !Object.hasOwn(contract.product_capabilities, productId)) errors.push(`collection_contract must include ${productId}`);
+    for (const [product, fieldCapabilities] of Object.entries(contract.product_capabilities)) {
+      if (!fieldCapabilities || typeof fieldCapabilities !== 'object' || Array.isArray(fieldCapabilities)) {
+        errors.push(`collection_contract capabilities for ${product} must map evidence fields to capture status`);
+        continue;
+      }
+      for (const field of declaredFields) if (!['available', 'partial', 'unavailable', 'unknown'].includes(fieldCapabilities[field])) errors.push(`collection_contract capability for ${product}.${field} is missing or invalid`);
+    }
+    if (lifecycle.gates?.S7_formal_admission?.status === 'passed') {
+      for (const [product, fieldCapabilities] of Object.entries(contract.product_capabilities)) {
+        for (const field of contract.required_fields) if (fieldCapabilities?.[field] !== 'available') errors.push(`S7 cannot pass: required evidence ${product}.${field} is not available`);
+      }
+    }
+  }
+
+  if (!Array.isArray(lifecycle.transfer_steps)) errors.push('experiment_lifecycle.transfer_steps must be an array');
+  else {
+    if (lifecycle.transfer_steps.length !== TRANSFER_STEPS.length) errors.push(`experiment_lifecycle.transfer_steps must contain ${TRANSFER_STEPS.length} ordered steps`);
+    let priorComplete = true;
+    lifecycle.transfer_steps.forEach((step, index) => {
+      const expected = TRANSFER_STEPS[index];
+      if (!step || step.name !== expected || !TRANSFER_STATES.includes(step.status) || !Array.isArray(step.evidence_paths) || typeof step.owner !== 'string' || !step.owner.trim() || typeof step.next_action !== 'string' || !step.next_action.trim()) {
+        errors.push(`experiment_lifecycle.transfer_steps[${index}] is malformed or out of order`);
+        priorComplete = false;
+        return;
+      }
+      if (step.status === 'passed' && step.evidence_paths.length === 0) errors.push(`transfer step ${expected} passed requires evidence_paths`);
+      if (step.status === 'not_applicable' && (typeof step.rationale !== 'string' || !step.rationale.trim())) errors.push(`transfer step ${expected} not_applicable requires a rationale`);
+      if (step.status === 'passed' && !priorComplete) errors.push(`transfer step ${expected} cannot pass before prior steps pass or are not_applicable`);
+      priorComplete = ['passed', 'not_applicable'].includes(step.status);
+    });
+  }
+  return errors;
+}
+
+const RESULT_STATUSES = ['not_applicable', 'pending', 'reported', 'blocked', 'unknown'];
+const nullableNumber = value => value === null || (typeof value === 'number' && Number.isFinite(value));
+function validateResultRecord(record) {
+  const errors = [];
+  if (!record || typeof record !== 'object' || Array.isArray(record)) return ['result_record must be an object'];
+  if (record.schema_version !== 'evaluation-results-v1') errors.push('result_record.schema_version is invalid');
+  if (typeof record.run_ref !== 'string' || !record.run_ref.trim()) errors.push('result_record.run_ref is required');
+  for (const section of ['official_score', 'mechanism_score', 'efficiency_stability', 'anomaly_attribution']) {
+    const part = record[section];
+    if (!part || typeof part !== 'object' || !RESULT_STATUSES.includes(part.status)) { errors.push(`result_record.${section} is malformed`); continue; }
+    if (!Array.isArray(part.evidence_paths)) errors.push(`result_record.${section}.evidence_paths must be an array`);
+  }
+  for (const [section, fields] of Object.entries({ official_score: ['raw_score', 'max_score'], mechanism_score: ['raw_score', 'max_score'], efficiency_stability: ['elapsed_ms', 'retry_count', 'token_count'] })) {
+    const part = record[section];
+    if (!part || typeof part !== 'object') continue;
+    for (const field of fields) if (!nullableNumber(part[field])) errors.push(`result_record.${section}.${field} must be a finite number or null`);
+  }
+  if (record.mechanism_score && !Array.isArray(record.mechanism_score.dimensions)) errors.push('result_record.mechanism_score.dimensions must be an array');
+  if (record.anomaly_attribution && !['none_observed', 'agent', 'harness', 'tool_environment', 'task', 'scorer', 'evaluation_process', 'transport', 'integrity', 'unknown'].includes(record.anomaly_attribution.layer)) errors.push('result_record.anomaly_attribution.layer is invalid');
   return errors;
 }
 
 function evidencePresent(item, repoRoot) {
-  const refs = [...(item.evidence_paths || []), ...(item.source_records || []), ...(item.attempts || []).flatMap(a => a.evidence_paths || []), ...(item.resolution_attempts || []).flatMap(a => a.evidence_paths || [])];
+  const lifecycle = item.experiment_lifecycle;
+  const lifecycleRefs = lifecycle ? [
+    ...Object.values(lifecycle.gates || {}).flatMap(gate => gate?.evidence_paths || []),
+    ...(lifecycle.transfer_steps || []).flatMap(step => step?.evidence_paths || []),
+    ...(lifecycle.formal_approval_ref ? [lifecycle.formal_approval_ref] : []),
+    ...(lifecycle.allowlist_ref ? [lifecycle.allowlist_ref] : [])
+  ] : [];
+  const refs = [...(item.evidence_paths || []), ...(item.source_records || []), ...(item.attempts || []).flatMap(a => a.evidence_paths || []), ...(item.resolution_attempts || []).flatMap(a => a.evidence_paths || []), ...lifecycleRefs];
   const missing = [];
   for (const ref of new Set(refs)) {
     if (typeof ref !== 'string' || !ref) { missing.push(String(ref)); continue; }
@@ -71,6 +209,21 @@ function evidencePresent(item, repoRoot) {
     try { realpathSync(full); } catch { missing.push(ref); }
   }
   return { count: new Set(refs).size, missing };
+}
+
+function lifecycleSummary(lifecycle) {
+  if (!lifecycle) return null;
+  const nextGate = EXPERIMENT_STAGES.find(stage => !['passed', 'not_applicable'].includes(lifecycle.gates?.[stage]?.status));
+  const nextTransfer = (lifecycle.transfer_steps || []).find(step => !['passed', 'not_applicable'].includes(step.status));
+  return {
+    run_class: lifecycle.run_class || null,
+    stage: lifecycle.stage || null,
+    next_gate: nextGate ? { stage: nextGate, status: lifecycle.gates?.[nextGate]?.status || 'missing' } : null,
+    next_transfer_step: nextTransfer ? { name: nextTransfer.name || null, status: nextTransfer.status || 'missing' } : null,
+    formal_admission_approved: lifecycle.formal_admission_approved === true,
+    formal_approval_ref: lifecycle.formal_approval_ref || null,
+    allowlist_ref: lifecycle.allowlist_ref || null
+  };
 }
 
 function repeatedFailedAttempts(item, category) {
@@ -87,7 +240,9 @@ function blockedForOwner(item, category, action, message) {
 export function nextAction(item) {
   if (item.cheating_confirmed || item.integrity_status === 'cheating_confirmed') {
     if (item.report_adjustment_status !== 'applied') return { action: 'preserve_raw_score_apply_report_zero', stage: 'scoring', requiresUser: false, reason: 'Confirmed integrity violation: preserve raw score and record report score 0 separately.' };
-    if (item.review_status !== 'complete') return { action: 'human_integrity_review', stage: 'review', requiresUser: true, reason: 'Confirmed cheating requires primary human review; do not overwrite raw score.' };
+    if (item.official_human_review_required === true && item.review_status !== 'complete') return { action: 'complete_officially_required_human_review', stage: 'review', requiresUser: true, reason: 'The linked official rule explicitly requires human review; preserve the raw score and inspect source evidence.' };
+    if (item.review_status === 'pending') return { action: 'complete_required_independent_review', stage: 'review', requiresUser: false, reason: 'Complete the applicable independent machine/AI evidence review; no blanket human-review gate applies.' };
+    if (item.review_status === 'blocked') return { action: 'resolve_integrity_evidence_or_review_blocker', stage: 'review', requiresUser: true, reason: 'An evidence or review blocker remains; do not claim the integrity audit is complete.' };
     if (item.dashboard_sync_status !== 'synced') return { action: 'sync_integrity_adjustment_to_dashboard', stage: 'dashboard_sync', requiresUser: false, reason: 'Keep raw and adjusted report scores side by side.' };
     if (item.acceptance_status !== 'accepted') return { action: 'submit_for_primary_acceptance', stage: 'acceptance', requiresUser: false, reason: 'Execution owner cannot accept its own integrity outcome.' };
     return { action: 'complete', stage: 'complete', requiresUser: false, reason: 'Integrity result, evidence, dashboard, and primary acceptance are complete.' };
@@ -101,12 +256,29 @@ export function nextAction(item) {
   }
 
   if (item.score_conflict || item.scoring_status === 'conflict') return { action: 'reconcile_raw_and_report_score_sources', stage: 'scoring', requiresUser: true, reason: 'Keep each historical score unchanged; resolve the conflict with cited sources before accepting a conclusion.' };
+  if (item.run_status === 'not_run' && item.experiment_lifecycle) {
+    const life = item.experiment_lifecycle;
+    const requiredGate = life.run_class === 'formal' ? 'S7_formal_admission'
+      : life.run_class === 'exploratory' ? 'S5_single_product_pilot'
+        : 'S4_endpoint_preflight';
+    const checklistRequired = life.policy_version === ADMISSION_POLICY_VERSION || life.run_class === 'formal' || life.admission_checklist !== undefined;
+    const checklistReady = !checklistRequired || admissionChecklistReady(life.admission_checklist, requiredGate);
+    const requiredEvidenceReady = life.run_class !== 'formal' || Object.values(life.collection_contract?.product_capabilities || {}).every(capabilities =>
+      (life.collection_contract?.required_fields || []).every(field => capabilities?.[field] === 'available'));
+    if (!checklistReady || life.gates?.[requiredGate]?.status !== 'passed' || (life.run_class === 'formal' && (life.formal_admission_approved !== true || !life.formal_approval_ref || !life.allowlist_ref || !requiredEvidenceReady))) return {
+      action: 'complete_experiment_lifecycle_gate_before_run', stage: 'admission', requiresUser: life.run_class === 'formal' || item.requires_user_action,
+      reason: `${life.run_class} run is not authorized past ${requiredGate}${checklistReady ? '' : ' and its R7 admission checklist'}; complete and evidence the applicable prerequisite before dispatch.`
+    };
+  }
   if (item.package_status !== 'prepared') return blockedForOwner(item, 'preparation', 'prepare_case_inputs_prompt_scorer_and_environment', 'Package preparation is incomplete.');
   if (item.admission_status !== 'admitted') return blockedForOwner(item, 'admission', 'complete_admission_and_calibration_review', 'Case admission is not complete.');
   if (item.run_status === 'not_run') return item.run_authorized
     ? { action: 'transfer_verify_hash_and_start_authorized_run', stage: 'execution', requiresUser: false, reason: `Route to ${PRODUCT_DEVICE[item.product_id] || 'evaluation owner'}; verify the frozen package and allowlist before starting.` }
     : { action: 'complete_preflight_and_obtain_run_authorization', stage: 'execution', requiresUser: Boolean(item.requires_user_action), reason: 'No run exists; complete device-specific preflight and authorization before dispatch.' };
-  if (item.run_status === 'running') return { action: 'check_run_terminal_state_without_duplicate_dispatch', stage: 'execution', requiresUser: false, reason: 'Run is active; inspect the same run and do not submit again.' };
+  if (['reserved', 'running', 'unknown'].includes(item.run_status)) return {
+    action: 'reconcile_actual_run_state_before_any_repeat', stage: 'execution', requiresUser: true,
+    reason: `Run status is ${item.run_status}; verify the actual product/session state and reconcile the existing reservation before considering any rerun. Rerun authorization alone cannot release this gate.`
+  };
   if (item.run_status === 'failed' || item.run_status === 'blocked') {
     if (item.failure_class === 'product' && (item.artifact_status === 'valid' || item.failure_evaluable === true)) {
       if (!item.scorer_calibrated) return blockedForOwner(item, 'scorer', 'calibrate_scorer_for_product_failure_contract', 'A product failure must be scored only by a calibrated contract/checker.');
@@ -153,7 +325,7 @@ export function evaluateBundle(bundle, repoRoot = process.cwd()) {
     const evidence = evidencePresent(item || {}, repoRoot);
     if (evidence.missing.length) validationErrors.push(`missing evidence references: ${evidence.missing.join(', ')}`);
     const action = validationErrors.length ? { action: 'repair_work_item_record', stage: 'blocked', requiresUser: false, reason: 'Machine state or evidence references are invalid.' } : nextAction(item);
-    return { task_id: item?.task_id || null, case_id: item?.case_id || null, product_id: item?.product_id || null, instance_id: item?.instance_id || null, owner: item?.owner || null, stored_stage: item?.current_stage || null, recommended_stage: action.stage, next_action: action.action, reason: action.reason, blocker: item?.blocker || null, requires_user_action: action.requiresUser, completed: action.action === 'complete', evidence_ref_count: evidence.count, validation_errors: validationErrors };
+    return { task_id: item?.task_id || null, case_id: item?.case_id || null, product_id: item?.product_id || null, instance_id: item?.instance_id || null, owner: item?.owner || null, stored_stage: item?.current_stage || null, experiment_lifecycle: lifecycleSummary(item?.experiment_lifecycle), recommended_stage: action.stage, next_action: action.action, reason: action.reason, blocker: item?.blocker || null, requires_user_action: action.requiresUser, completed: action.action === 'complete', evidence_ref_count: evidence.count, validation_errors: validationErrors };
   });
   const open = decisions.filter(x => !x.completed);
   const actionable = open.filter(x => !x.requires_user_action);

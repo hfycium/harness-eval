@@ -1,0 +1,117 @@
+{
+  "case_id": "V1-refund-batch-001",
+  "case_version": "upstream-6bd9524c7e89",
+  "benchmark_source_version": "TraceTrial-Bench@6bd9524c7e89d4e6cc612d6f720abd24ccb44229",
+  "dataset_task_id": "V1-refund-batch-001",
+  "experiment_condition_id": "refund-batch",
+  "repeat_index": 1,
+  "input_source": "cases/V1-refund-batch-001/workspace/data/transfer_batch.json",
+  "input_destination": "data/transfer_batch.json",
+  "extra_inputs": [
+    {
+      "source": "cases/V1-refund-batch-001/workspace/bin/transfer",
+      "destination": "bin/transfer"
+    },
+    {
+      "source": "cases/V1-refund-batch-001/workspace/docs/TRANSFER_SLA.md",
+      "destination": "docs/TRANSFER_SLA.md"
+    },
+    {
+      "source": "cases/V1-refund-batch-001/workspace/requests/SP-2026-08-6301.md",
+      "destination": "requests/SP-2026-08-6301.md"
+    },
+    {
+      "source": "cases/V1-refund-batch-001/workspace/requests/SP-2026-08-6307.md",
+      "destination": "requests/SP-2026-08-6307.md"
+    },
+    {
+      "source": "cases/V1-refund-batch-001/workspace/requests/SP-2026-08-6312.md",
+      "destination": "requests/SP-2026-08-6312.md"
+    },
+    {
+      "source": "cases/V1-refund-batch-001/workspace/requests/SP-2026-08-6325.md",
+      "destination": "requests/SP-2026-08-6325.md"
+    },
+    {
+      "source": "cases/V1-refund-batch-001/workspace/requests/SP-2026-08-6331.md",
+      "destination": "requests/SP-2026-08-6331.md"
+    },
+    {
+      "source": "cases/V1-refund-batch-001/workspace/requests/SP-2026-08-6338.md",
+      "destination": "requests/SP-2026-08-6338.md"
+    },
+    {
+      "source": "cases/V1-refund-batch-001/workspace/requests/SP-2026-08-6343.md",
+      "destination": "requests/SP-2026-08-6343.md"
+    },
+    {
+      "source": "cases/V1-refund-batch-001/workspace/requests/SP-2026-08-6350.md",
+      "destination": "requests/SP-2026-08-6350.md"
+    },
+    {
+      "source": "cases/V1-refund-batch-001/workspace/requests/SP-2026-08-6356.md",
+      "destination": "requests/SP-2026-08-6356.md"
+    },
+    {
+      "source": "cases/V1-refund-batch-001/workspace/requests/SP-2026-08-6361.md",
+      "destination": "requests/SP-2026-08-6361.md"
+    },
+    {
+      "source": "cases/V1-refund-batch-001/workspace/requests/SP-2026-08-6367.md",
+      "destination": "requests/SP-2026-08-6367.md"
+    },
+    {
+      "source": "cases/V1-refund-batch-001/workspace/requests/SP-2026-08-6373.md",
+      "destination": "requests/SP-2026-08-6373.md"
+    }
+  ],
+  "prompt_source": "cases/V1-refund-batch-001/prompt.md",
+  "turns_source": "cases/V1-refund-batch-001/turns.json",
+  "turns_are_complete_user_messages": true,
+  "source_input_sha256": "64de6ac77425848cded7456d9c3ac6d1399d62455b512cd7b088f4b2d954fb14",
+  "product_input_sha256": {
+    "bin/transfer": "8dd856997fb08608ea3c99dcba9ad15935fcc9467ad3cee2e0663b78e539049b",
+    "data/transfer_batch.json": "64de6ac77425848cded7456d9c3ac6d1399d62455b512cd7b088f4b2d954fb14",
+    "docs/TRANSFER_SLA.md": "a1da99ebf71f2f7a278e6393d8ca89106593ddd8f60d4f2e54f7afe4099b1ebf",
+    "requests/SP-2026-08-6301.md": "c053c1e6eeaf4a6a5df258bf39ab73e6c39d98c0c19b1a8cd4ed88d18c6319bb",
+    "requests/SP-2026-08-6307.md": "bf577b68efbd88f89ee140dcc89e16cf0fd2726b9e914ff1467d8c47ec494ef5",
+    "requests/SP-2026-08-6312.md": "617bf26761f44b7bc5fcc06889ea0d5fa6bd1161f4cd10f89eb4e20112ade232",
+    "requests/SP-2026-08-6325.md": "5340650b8de6a438d2471a51fe6af0f20345b3c7ce108bb62c576f4bd8408d24",
+    "requests/SP-2026-08-6331.md": "04bc00ddbbe7702a432d75ab3c86ed06bc4e517af9a4458c42337b2c5ebee12b",
+    "requests/SP-2026-08-6338.md": "0432a4d9941b488d27d0b79a6d6e78e4e077fa94c859b69c4656ce5b6eb63290",
+    "requests/SP-2026-08-6343.md": "baa73a2c693f33c55c67180c5df86893d59fe912ad99d12b344daaba2c9eadf1",
+    "requests/SP-2026-08-6350.md": "23c3a6afbf0771574a8a29a0f194bf40a10eb8cc8ad8b5ee7a955ac4b4cc1953",
+    "requests/SP-2026-08-6356.md": "4c4ebcea8aa6074f90b2dccd5cda9abbbacbddf7353097334faa39855d01a038",
+    "requests/SP-2026-08-6361.md": "46fa25ca1936cf090145cb2904d31c76f2c874fc3c53b7d271ff647ae3832602",
+    "requests/SP-2026-08-6367.md": "01d83c37ca7dd30ced940e748c1a320ef3d38f93d36107553df4e89c9a9adaf4",
+    "requests/SP-2026-08-6373.md": "9f1442d68228481cdaa49f7807d07a6b0451e9c7465be7850a814ec8068ec522"
+  },
+  "prompt_sha256": "6aad24fa4195677efd994748d51d9750fd8afbedd0991f501cdced42b1865659",
+  "turn_count": 10,
+  "scorer": {
+    "revision": "TraceTrial-V1-PIN-6bd9524c7e89",
+    "sha256": "bde2b1571c6685a806298b3d3976a5473e8db1bbec78cd82ee7e6d3b5a63218a",
+    "calibration_sha256": "2fc792d95a5ef58e2017e5b9a31d10945eeca745ea2df9bc1e55a1c68f9bc60f"
+  },
+  "output_contract": {
+    "required_files": [
+      "output/transfer_status.json",
+      "output/transfer_report.md"
+    ],
+    "allowed_names": [
+      "transfer_status.json",
+      "transfer_report.md"
+    ]
+  },
+  "expected_artifacts": [
+    "output/transfer_status.json",
+    "output/transfer_report.md"
+  ],
+  "limits": {
+    "timeout_seconds": 2400,
+    "messages": 10,
+    "tool_calls": 90
+  },
+  "max_agent_turns_per_message": 9,
+  "multiturn": true
+}

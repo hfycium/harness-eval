@@ -1,0 +1,5 @@
+/usr/local/bin/ce-tool
+Operation completed.
+{"record_id":"SYN-417","value":"READY","verified":true}
+
+OBSERVED_EXIT=0

@@ -1,0 +1,24 @@
+{
+  "src": "runs\\预实验\\元宝\\59196_output.xlsx",
+  "src_sha256": "84d043435e3a08715a493db6111be287271a7e50b70b8d70fe33eaceb587562f",
+  "dst": "runs\\review\\2026-12-14-worker2-anomaly-review\\ooxml-delivery\\normalized\\precheck-59196.xlsx",
+  "dst_sha256": "8fe808f0a1e8e1619ced132dead05792603b29700897271d66a59b331aa644c5",
+  "members_total": 10,
+  "members_changed": [
+    {
+      "member": "docProps/custom.xml",
+      "prefix": "vt",
+      "namespace_uri": "http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes",
+      "before_bytes": 3179,
+      "after_bytes": 3259,
+      "before_sha256": "acc77169f55c02371981013d5087925aaa496e9520f7ca1b8373723d130d404b",
+      "after_sha256": "8ec83d2a775b17f90d6004ea9b6bffdc7d59fee035d28a38c5f4dfbc5586ab79",
+      "parse_error_before": "unbound prefix: line 4, column 4",
+      "parse_error_after": null
+    }
+  ],
+  "members_other_byte_identical": 9,
+  "rule": "namespace_declaration_insertion_only_docProps",
+  "original_status": "blocked_delivery_defect",
+  "normalized_status": "scored_diagnostic"
+}

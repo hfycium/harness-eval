@@ -1,0 +1,3 @@
+﻿import sys,pathlib
+kit=pathlib.Path(r'F:\大学\大三上\Harness评测-交付\runs\review\2026-12-14-worker2-anomaly-review\independent-review-kit'); setup=kit/'setup'; sys.path.insert(0,str(setup)); import recalc_engine as e
+e.REPO=pathlib.Path(r'F:\大学\大三上\Harness评测-交付'); e.TOOLS=e.REPO/'.cache'/'tools'; e.SOFFICE_BIN=e.TOOLS/'libreoffice'/'program'/'soffice.bin'; e.PROFILE_DIR=e.TOOLS/'lo-profile'; e.FROZEN_PROFILE=setup/'lo-profile-frozen-registrymodifications.xcu'; e.WORK_ROOT=e.TOOLS/'recalc-work'; sys.argv=['recalc_engine.py','selftest','--src',str(kit/'materials'/'answers'/'1_58296_answer.xlsx'),'--cells','G4,G5,G6,G7,G8,G9,G10,G11','--workdir',str(kit/'review-results'/'selftest')]; e.main()

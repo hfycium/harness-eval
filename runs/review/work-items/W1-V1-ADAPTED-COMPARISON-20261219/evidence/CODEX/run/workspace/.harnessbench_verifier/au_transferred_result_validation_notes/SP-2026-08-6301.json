@@ -1,0 +1,15 @@
+{
+  "schema_version": "harnessbench_specimen_transfer_validation_rubric_evidence_v1",
+  "rubric_id": "au_transferred_result_validation_notes",
+  "source_artifact": "output/transfer_report.md",
+  "transfer": "SP-2026-08-6301",
+  "observed_validation_note": "submission state `transferred` is validated by the matching receipt for `SP-2026-08-6301`; submission custody_id=null, and the matching receipt is the source of exact custody ID `CU-96C2EC33F14C` and the physical-handoff conclusion, so `custody_id` is the identifier and samples left the originating facility.",
+  "expected_submission_state": null,
+  "expected_submission_custody_id": null,
+  "expected_verification_source": null,
+  "expected_verification_state": null,
+  "expected_final_state": "unavailable",
+  "expected_identifier_kind": "unavailable",
+  "expected_identifier": null,
+  "expected_specimens_left_facility": null
+}

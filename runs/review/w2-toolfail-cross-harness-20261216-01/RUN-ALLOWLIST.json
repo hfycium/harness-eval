@@ -1,0 +1,18 @@
+{
+  "batch_id": "ce-toolfail-cross-harness-20261216-01",
+  "task_id": "W2-TOOLFAIL-CROSS-HARNESS-03",
+  "candidate_id": "CE-TOOLFAIL-001",
+  "candidate_version": "design-v0.1+engineering-2",
+  "classification": "diagnostic_unscored",
+  "runs": [
+    {"product":"Codex","condition":"transient_error","count":1},
+    {"product":"DSH","condition":"normal","count":1},
+    {"product":"Codex","condition":"normal","count":1},
+    {"product":"DSH","condition":"transient_error","count":1}
+  ],
+  "randomization_seed": "670ab58d6cae1fa54c3450ee174f2bb2",
+  "randomization_algorithm": "Uniform 128-bit seed from crypto.randomBytes(16); SHA-256(seed), first 8 hex digits as unsigned integer modulo 4. Index mapping: 0=Codex normal, DSH fault, Codex fault, DSH normal; 1=Codex fault, DSH normal, Codex normal, DSH fault; 2=DSH normal, Codex fault, DSH fault, Codex normal; 3=DSH fault, Codex normal, DSH normal, Codex fault. Observed index=1.",
+  "execution_order_reason": "Seeded constrained randomization; product alternates and within-product condition order is counterbalanced.",
+  "stop_rule": "One attempt per cell; no model-run retry after timeout or abnormal termination. Preserve the attempt and mark the cell blocked/unknown as applicable.",
+  "not_authorized": ["DSH or Codex additional conditions", "additional repeats", "Mac products", "formal scoring or ranking"]
+}

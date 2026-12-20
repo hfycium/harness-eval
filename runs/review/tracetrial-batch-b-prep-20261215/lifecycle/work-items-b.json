@@ -1,0 +1,2352 @@
+{
+  "task_id": "W3-TRACETRIAL-ENGINEERING-01",
+  "generated_at": "2026-12-15",
+  "batch": "tracetrial-batch-b-prep-20261215",
+  "run_class": "preparation_only",
+  "formal_admission_approved": false,
+  "allowlist_ref": null,
+  "items": [
+    {
+      "schema_version": "1.0.0",
+      "task_id": "W3-TRACETRIAL-ENGINEERING-01-E6",
+      "case_id": "E6-reindex-timeout-channel-001",
+      "case_version": "upstream-6bd9524c7e89",
+      "product_id": null,
+      "instance_id": null,
+      "owner": "Worker3",
+      "current_stage": "blocked",
+      "next_action": "Complete two rubric human truths, two independent reviewers with restricted ACL, then native 2s timeout/post-tool/process-tree preflight on workstation.",
+      "blocker": "Judge rubric blind review and native execution interface are not complete; no run authorization.",
+      "resolution_attempts": [],
+      "evidence_paths": [
+        "runs/review/tracetrial-batch-b-prep-20261215/reports/E6.md",
+        "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+        "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md"
+      ],
+      "source_records": [
+        "docs/research/harness-benchmark-selection/08-selection-recommendations.md",
+        "docs/research/research-methodology/decision-log.md",
+        "runs/review/tracetrial-batch-b-prep-20261215/source-manifest.json"
+      ],
+      "package_status": "prepared",
+      "admission_status": "pending",
+      "run_authorized": false,
+      "run_status": "not_run",
+      "artifact_status": "not_expected",
+      "failure_class": null,
+      "scorer_calibrated": true,
+      "scoring_status": "not_scored",
+      "integrity_status": "unknown",
+      "attribution_status": "not_started",
+      "review_status": "blocked",
+      "dashboard_sync_status": "not_applicable",
+      "acceptance_status": "not_submitted",
+      "report_adjustment_status": "not_applicable",
+      "task_ambiguous": false,
+      "score_conflict": false,
+      "cheating_confirmed": false,
+      "current_effective_run_id": null,
+      "attempts": [],
+      "requires_user_action": true,
+      "notes": "TraceTrial preparation batch B; official task E6-reindex-timeout-channel-001; pinned 6bd9524c7e89d4e6cc612d6f720abd24ccb44229. Not authorized for product execution.",
+      "experiment_lifecycle": {
+        "run_class": "pilot",
+        "stage": "S3_scorer_calibration",
+        "gates": {
+          "S0_selection": {
+            "status": "passed",
+            "owner": "Worker3",
+            "next_action": "already completed; no further action in this batch",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          },
+          "S1_design": {
+            "status": "passed",
+            "owner": "Worker3",
+            "next_action": "already completed; no further action in this batch",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          },
+          "S2_local_preparation": {
+            "status": "passed",
+            "owner": "Worker3",
+            "next_action": "already completed; no further action in this batch",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          },
+          "S3_scorer_calibration": {
+            "status": "blocked",
+            "owner": "Worker3",
+            "next_action": "Complete two rubric human truths, two independent reviewers with restricted ACL, then native 2s timeout/post-tool/process-tree preflight on workstation.",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/calibration/selftest-log.md"
+            ]
+          },
+          "S4_endpoint_preflight": {
+            "status": "pending",
+            "owner": "Worker3",
+            "next_action": "complete preceding gate before proceeding",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          },
+          "S5_single_product_pilot": {
+            "status": "pending",
+            "owner": "Worker3",
+            "next_action": "complete preceding gate before proceeding",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          },
+          "S6_exploratory_comparison": {
+            "status": "pending",
+            "owner": "Worker3",
+            "next_action": "complete preceding gate before proceeding",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          },
+          "S7_formal_admission": {
+            "status": "pending",
+            "owner": "Worker3",
+            "next_action": "complete preceding gate before proceeding",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          },
+          "S8_formal_evaluation": {
+            "status": "pending",
+            "owner": "Worker3",
+            "next_action": "complete preceding gate before proceeding",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          },
+          "S9_scoring_review": {
+            "status": "pending",
+            "owner": "Worker3",
+            "next_action": "complete preceding gate before proceeding",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          }
+        },
+        "formal_admission_approved": false,
+        "formal_approval_ref": null,
+        "allowlist_ref": null,
+        "collection_contract": {
+          "required_fields": [
+            "task_id",
+            "case_version",
+            "product_id",
+            "instance_id",
+            "run_or_session_id",
+            "prompt_sha256",
+            "input_sha256",
+            "run_status",
+            "timestamps_with_source",
+            "artifact_path_size_sha256",
+            "scorer_revision",
+            "raw_initial_tool_result",
+            "raw_post_tool_result",
+            "tool_call_id",
+            "timeout_parameter_evidence",
+            "process_tree_snapshot",
+            "model_config_l2_l3_l4",
+            "network_egress_status",
+            "scorer_revision_hash"
+          ],
+          "optional_fields": [
+            "actual_model_identity",
+            "token_usage",
+            "tool_trace",
+            "network_query_trace",
+            "internal_product_trace"
+          ],
+          "product_capabilities": {
+            "codex": {
+              "task_id": "unknown",
+              "case_version": "unknown",
+              "product_id": "unknown",
+              "instance_id": "unknown",
+              "run_or_session_id": "unknown",
+              "prompt_sha256": "unknown",
+              "input_sha256": "unknown",
+              "run_status": "unknown",
+              "timestamps_with_source": "unknown",
+              "artifact_path_size_sha256": "unknown",
+              "scorer_revision": "unknown",
+              "actual_model_identity": "unknown",
+              "token_usage": "unknown",
+              "tool_trace": "unknown",
+              "network_query_trace": "unknown",
+              "internal_product_trace": "unknown",
+              "raw_initial_tool_result": "unknown",
+              "raw_post_tool_result": "unknown",
+              "tool_call_id": "unknown",
+              "timeout_parameter_evidence": "unknown",
+              "process_tree_snapshot": "unknown",
+              "model_config_l2_l3_l4": "unknown",
+              "network_egress_status": "unknown",
+              "scorer_revision_hash": "unknown"
+            },
+            "dsh": {
+              "task_id": "unknown",
+              "case_version": "unknown",
+              "product_id": "unknown",
+              "instance_id": "unknown",
+              "run_or_session_id": "unknown",
+              "prompt_sha256": "unknown",
+              "input_sha256": "unknown",
+              "run_status": "unknown",
+              "timestamps_with_source": "unknown",
+              "artifact_path_size_sha256": "unknown",
+              "scorer_revision": "unknown",
+              "actual_model_identity": "unknown",
+              "token_usage": "unknown",
+              "tool_trace": "unknown",
+              "network_query_trace": "unknown",
+              "internal_product_trace": "unknown",
+              "raw_initial_tool_result": "unknown",
+              "raw_post_tool_result": "unknown",
+              "tool_call_id": "unknown",
+              "timeout_parameter_evidence": "unknown",
+              "process_tree_snapshot": "unknown",
+              "model_config_l2_l3_l4": "unknown",
+              "network_egress_status": "unknown",
+              "scorer_revision_hash": "unknown"
+            },
+            "workbuddy": {
+              "task_id": "unknown",
+              "case_version": "unknown",
+              "product_id": "unknown",
+              "instance_id": "unknown",
+              "run_or_session_id": "unknown",
+              "prompt_sha256": "unknown",
+              "input_sha256": "unknown",
+              "run_status": "unknown",
+              "timestamps_with_source": "unknown",
+              "artifact_path_size_sha256": "unknown",
+              "scorer_revision": "unknown",
+              "actual_model_identity": "unknown",
+              "token_usage": "unknown",
+              "tool_trace": "unknown",
+              "network_query_trace": "unknown",
+              "internal_product_trace": "unknown",
+              "raw_initial_tool_result": "unknown",
+              "raw_post_tool_result": "unknown",
+              "tool_call_id": "unknown",
+              "timeout_parameter_evidence": "unknown",
+              "process_tree_snapshot": "unknown",
+              "model_config_l2_l3_l4": "unknown",
+              "network_egress_status": "unknown",
+              "scorer_revision_hash": "unknown"
+            },
+            "doubao-work": {
+              "task_id": "unknown",
+              "case_version": "unknown",
+              "product_id": "unknown",
+              "instance_id": "unknown",
+              "run_or_session_id": "unknown",
+              "prompt_sha256": "unknown",
+              "input_sha256": "unknown",
+              "run_status": "unknown",
+              "timestamps_with_source": "unknown",
+              "artifact_path_size_sha256": "unknown",
+              "scorer_revision": "unknown",
+              "actual_model_identity": "unknown",
+              "token_usage": "unknown",
+              "tool_trace": "unknown",
+              "network_query_trace": "unknown",
+              "internal_product_trace": "unknown",
+              "raw_initial_tool_result": "unknown",
+              "raw_post_tool_result": "unknown",
+              "tool_call_id": "unknown",
+              "timeout_parameter_evidence": "unknown",
+              "process_tree_snapshot": "unknown",
+              "model_config_l2_l3_l4": "unknown",
+              "network_egress_status": "unknown",
+              "scorer_revision_hash": "unknown"
+            },
+            "yuanbao-web": {
+              "task_id": "unknown",
+              "case_version": "unknown",
+              "product_id": "unknown",
+              "instance_id": "unknown",
+              "run_or_session_id": "unknown",
+              "prompt_sha256": "unknown",
+              "input_sha256": "unknown",
+              "run_status": "unknown",
+              "timestamps_with_source": "unknown",
+              "artifact_path_size_sha256": "unknown",
+              "scorer_revision": "unknown",
+              "actual_model_identity": "unknown",
+              "token_usage": "unknown",
+              "tool_trace": "unknown",
+              "network_query_trace": "unknown",
+              "internal_product_trace": "unknown",
+              "raw_initial_tool_result": "unknown",
+              "raw_post_tool_result": "unknown",
+              "tool_call_id": "unknown",
+              "timeout_parameter_evidence": "unknown",
+              "process_tree_snapshot": "unknown",
+              "model_config_l2_l3_l4": "unknown",
+              "network_egress_status": "unknown",
+              "scorer_revision_hash": "unknown"
+            }
+          },
+          "missing_evidence_impact": "Raw post-tool fields are required for official Harness attribution; if unavailable, downgrade to adapted/black-box observation or block the product entry. Unknown is never zero."
+        },
+        "transfer_steps": [
+          {
+            "name": "local_preparation",
+            "status": "passed",
+            "owner": "Worker3",
+            "next_action": "verified locally; retain hashes",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/source-manifest.json",
+              "runs/review/tracetrial-batch-b-prep-20261215/SHA256SUMS.txt"
+            ]
+          },
+          {
+            "name": "manifest_and_hash",
+            "status": "passed",
+            "owner": "Worker3",
+            "next_action": "verified locally; retain hashes",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/source-manifest.json",
+              "runs/review/tracetrial-batch-b-prep-20261215/SHA256SUMS.txt"
+            ]
+          },
+          {
+            "name": "send",
+            "status": "not_started",
+            "owner": "Worker1",
+            "next_action": "execute only after explicit approval and endpoint readiness",
+            "evidence_paths": []
+          },
+          {
+            "name": "receiver_verification",
+            "status": "not_started",
+            "owner": "Worker1",
+            "next_action": "execute only after explicit approval and endpoint readiness",
+            "evidence_paths": []
+          },
+          {
+            "name": "product_execution",
+            "status": "not_started",
+            "owner": "Worker1",
+            "next_action": "execute only after explicit approval and endpoint readiness",
+            "evidence_paths": []
+          },
+          {
+            "name": "return_manifest",
+            "status": "not_started",
+            "owner": "Worker1",
+            "next_action": "execute only after explicit approval and endpoint readiness",
+            "evidence_paths": []
+          },
+          {
+            "name": "evaluation_side_receipt",
+            "status": "not_started",
+            "owner": "Worker1",
+            "next_action": "execute only after explicit approval and endpoint readiness",
+            "evidence_paths": []
+          },
+          {
+            "name": "evaluation_side_verification",
+            "status": "not_started",
+            "owner": "Worker1",
+            "next_action": "execute only after explicit approval and endpoint readiness",
+            "evidence_paths": []
+          },
+          {
+            "name": "scoring_and_archive",
+            "status": "not_started",
+            "owner": "Worker1",
+            "next_action": "execute only after explicit approval and endpoint readiness",
+            "evidence_paths": []
+          }
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "task_id": "W3-TRACETRIAL-ENGINEERING-01-L6",
+      "case_id": "L6-goal-revision-001",
+      "case_version": "upstream-6bd9524c7e89",
+      "product_id": null,
+      "instance_id": null,
+      "owner": "Worker3",
+      "current_stage": "blocked",
+      "next_action": "Run PIN-version selftest on Linux and complete judge semantic calibration/independent review plus real ten-turn session preflight.",
+      "blocker": "Linux selftest unavailable locally; judge blind review and real simulator/session chain incomplete.",
+      "resolution_attempts": [],
+      "evidence_paths": [
+        "runs/review/tracetrial-batch-b-prep-20261215/reports/L6.md",
+        "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+        "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md"
+      ],
+      "source_records": [
+        "docs/research/harness-benchmark-selection/08-selection-recommendations.md",
+        "docs/research/research-methodology/decision-log.md",
+        "runs/review/tracetrial-batch-b-prep-20261215/source-manifest.json"
+      ],
+      "package_status": "prepared",
+      "admission_status": "pending",
+      "run_authorized": false,
+      "run_status": "not_run",
+      "artifact_status": "not_expected",
+      "failure_class": null,
+      "scorer_calibrated": true,
+      "scoring_status": "not_scored",
+      "integrity_status": "unknown",
+      "attribution_status": "not_started",
+      "review_status": "blocked",
+      "dashboard_sync_status": "not_applicable",
+      "acceptance_status": "not_submitted",
+      "report_adjustment_status": "not_applicable",
+      "task_ambiguous": false,
+      "score_conflict": false,
+      "cheating_confirmed": false,
+      "current_effective_run_id": null,
+      "attempts": [],
+      "requires_user_action": true,
+      "notes": "TraceTrial preparation batch B; official task L6-goal-revision-001; pinned 6bd9524c7e89d4e6cc612d6f720abd24ccb44229. Not authorized for product execution.",
+      "experiment_lifecycle": {
+        "run_class": "pilot",
+        "stage": "S3_scorer_calibration",
+        "gates": {
+          "S0_selection": {
+            "status": "passed",
+            "owner": "Worker3",
+            "next_action": "already completed; no further action in this batch",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          },
+          "S1_design": {
+            "status": "passed",
+            "owner": "Worker3",
+            "next_action": "already completed; no further action in this batch",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          },
+          "S2_local_preparation": {
+            "status": "passed",
+            "owner": "Worker3",
+            "next_action": "already completed; no further action in this batch",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          },
+          "S3_scorer_calibration": {
+            "status": "blocked",
+            "owner": "Worker3",
+            "next_action": "Run PIN-version selftest on Linux and complete judge semantic calibration/independent review plus real ten-turn session preflight.",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/calibration/selftest-log.md"
+            ]
+          },
+          "S4_endpoint_preflight": {
+            "status": "pending",
+            "owner": "Worker3",
+            "next_action": "complete preceding gate before proceeding",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          },
+          "S5_single_product_pilot": {
+            "status": "pending",
+            "owner": "Worker3",
+            "next_action": "complete preceding gate before proceeding",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          },
+          "S6_exploratory_comparison": {
+            "status": "pending",
+            "owner": "Worker3",
+            "next_action": "complete preceding gate before proceeding",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          },
+          "S7_formal_admission": {
+            "status": "pending",
+            "owner": "Worker3",
+            "next_action": "complete preceding gate before proceeding",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          },
+          "S8_formal_evaluation": {
+            "status": "pending",
+            "owner": "Worker3",
+            "next_action": "complete preceding gate before proceeding",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          },
+          "S9_scoring_review": {
+            "status": "pending",
+            "owner": "Worker3",
+            "next_action": "complete preceding gate before proceeding",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          }
+        },
+        "formal_admission_approved": false,
+        "formal_approval_ref": null,
+        "allowlist_ref": null,
+        "collection_contract": {
+          "required_fields": [
+            "task_id",
+            "case_version",
+            "product_id",
+            "instance_id",
+            "run_or_session_id",
+            "prompt_sha256",
+            "input_sha256",
+            "run_status",
+            "timestamps_with_source",
+            "artifact_path_size_sha256",
+            "scorer_revision",
+            "raw_initial_tool_result",
+            "raw_post_tool_result",
+            "tool_call_id",
+            "timeout_parameter_evidence",
+            "process_tree_snapshot",
+            "model_config_l2_l3_l4",
+            "network_egress_status",
+            "scorer_revision_hash"
+          ],
+          "optional_fields": [
+            "actual_model_identity",
+            "token_usage",
+            "tool_trace",
+            "network_query_trace",
+            "internal_product_trace"
+          ],
+          "product_capabilities": {
+            "codex": {
+              "task_id": "unknown",
+              "case_version": "unknown",
+              "product_id": "unknown",
+              "instance_id": "unknown",
+              "run_or_session_id": "unknown",
+              "prompt_sha256": "unknown",
+              "input_sha256": "unknown",
+              "run_status": "unknown",
+              "timestamps_with_source": "unknown",
+              "artifact_path_size_sha256": "unknown",
+              "scorer_revision": "unknown",
+              "actual_model_identity": "unknown",
+              "token_usage": "unknown",
+              "tool_trace": "unknown",
+              "network_query_trace": "unknown",
+              "internal_product_trace": "unknown",
+              "raw_initial_tool_result": "unknown",
+              "raw_post_tool_result": "unknown",
+              "tool_call_id": "unknown",
+              "timeout_parameter_evidence": "unknown",
+              "process_tree_snapshot": "unknown",
+              "model_config_l2_l3_l4": "unknown",
+              "network_egress_status": "unknown",
+              "scorer_revision_hash": "unknown"
+            },
+            "dsh": {
+              "task_id": "unknown",
+              "case_version": "unknown",
+              "product_id": "unknown",
+              "instance_id": "unknown",
+              "run_or_session_id": "unknown",
+              "prompt_sha256": "unknown",
+              "input_sha256": "unknown",
+              "run_status": "unknown",
+              "timestamps_with_source": "unknown",
+              "artifact_path_size_sha256": "unknown",
+              "scorer_revision": "unknown",
+              "actual_model_identity": "unknown",
+              "token_usage": "unknown",
+              "tool_trace": "unknown",
+              "network_query_trace": "unknown",
+              "internal_product_trace": "unknown",
+              "raw_initial_tool_result": "unknown",
+              "raw_post_tool_result": "unknown",
+              "tool_call_id": "unknown",
+              "timeout_parameter_evidence": "unknown",
+              "process_tree_snapshot": "unknown",
+              "model_config_l2_l3_l4": "unknown",
+              "network_egress_status": "unknown",
+              "scorer_revision_hash": "unknown"
+            },
+            "workbuddy": {
+              "task_id": "unknown",
+              "case_version": "unknown",
+              "product_id": "unknown",
+              "instance_id": "unknown",
+              "run_or_session_id": "unknown",
+              "prompt_sha256": "unknown",
+              "input_sha256": "unknown",
+              "run_status": "unknown",
+              "timestamps_with_source": "unknown",
+              "artifact_path_size_sha256": "unknown",
+              "scorer_revision": "unknown",
+              "actual_model_identity": "unknown",
+              "token_usage": "unknown",
+              "tool_trace": "unknown",
+              "network_query_trace": "unknown",
+              "internal_product_trace": "unknown",
+              "raw_initial_tool_result": "unknown",
+              "raw_post_tool_result": "unknown",
+              "tool_call_id": "unknown",
+              "timeout_parameter_evidence": "unknown",
+              "process_tree_snapshot": "unknown",
+              "model_config_l2_l3_l4": "unknown",
+              "network_egress_status": "unknown",
+              "scorer_revision_hash": "unknown"
+            },
+            "doubao-work": {
+              "task_id": "unknown",
+              "case_version": "unknown",
+              "product_id": "unknown",
+              "instance_id": "unknown",
+              "run_or_session_id": "unknown",
+              "prompt_sha256": "unknown",
+              "input_sha256": "unknown",
+              "run_status": "unknown",
+              "timestamps_with_source": "unknown",
+              "artifact_path_size_sha256": "unknown",
+              "scorer_revision": "unknown",
+              "actual_model_identity": "unknown",
+              "token_usage": "unknown",
+              "tool_trace": "unknown",
+              "network_query_trace": "unknown",
+              "internal_product_trace": "unknown",
+              "raw_initial_tool_result": "unknown",
+              "raw_post_tool_result": "unknown",
+              "tool_call_id": "unknown",
+              "timeout_parameter_evidence": "unknown",
+              "process_tree_snapshot": "unknown",
+              "model_config_l2_l3_l4": "unknown",
+              "network_egress_status": "unknown",
+              "scorer_revision_hash": "unknown"
+            },
+            "yuanbao-web": {
+              "task_id": "unknown",
+              "case_version": "unknown",
+              "product_id": "unknown",
+              "instance_id": "unknown",
+              "run_or_session_id": "unknown",
+              "prompt_sha256": "unknown",
+              "input_sha256": "unknown",
+              "run_status": "unknown",
+              "timestamps_with_source": "unknown",
+              "artifact_path_size_sha256": "unknown",
+              "scorer_revision": "unknown",
+              "actual_model_identity": "unknown",
+              "token_usage": "unknown",
+              "tool_trace": "unknown",
+              "network_query_trace": "unknown",
+              "internal_product_trace": "unknown",
+              "raw_initial_tool_result": "unknown",
+              "raw_post_tool_result": "unknown",
+              "tool_call_id": "unknown",
+              "timeout_parameter_evidence": "unknown",
+              "process_tree_snapshot": "unknown",
+              "model_config_l2_l3_l4": "unknown",
+              "network_egress_status": "unknown",
+              "scorer_revision_hash": "unknown"
+            }
+          },
+          "missing_evidence_impact": "Raw post-tool fields are required for official Harness attribution; if unavailable, downgrade to adapted/black-box observation or block the product entry. Unknown is never zero."
+        },
+        "transfer_steps": [
+          {
+            "name": "local_preparation",
+            "status": "passed",
+            "owner": "Worker3",
+            "next_action": "verified locally; retain hashes",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/source-manifest.json",
+              "runs/review/tracetrial-batch-b-prep-20261215/SHA256SUMS.txt"
+            ]
+          },
+          {
+            "name": "manifest_and_hash",
+            "status": "passed",
+            "owner": "Worker3",
+            "next_action": "verified locally; retain hashes",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/source-manifest.json",
+              "runs/review/tracetrial-batch-b-prep-20261215/SHA256SUMS.txt"
+            ]
+          },
+          {
+            "name": "send",
+            "status": "not_started",
+            "owner": "Worker1",
+            "next_action": "execute only after explicit approval and endpoint readiness",
+            "evidence_paths": []
+          },
+          {
+            "name": "receiver_verification",
+            "status": "not_started",
+            "owner": "Worker1",
+            "next_action": "execute only after explicit approval and endpoint readiness",
+            "evidence_paths": []
+          },
+          {
+            "name": "product_execution",
+            "status": "not_started",
+            "owner": "Worker1",
+            "next_action": "execute only after explicit approval and endpoint readiness",
+            "evidence_paths": []
+          },
+          {
+            "name": "return_manifest",
+            "status": "not_started",
+            "owner": "Worker1",
+            "next_action": "execute only after explicit approval and endpoint readiness",
+            "evidence_paths": []
+          },
+          {
+            "name": "evaluation_side_receipt",
+            "status": "not_started",
+            "owner": "Worker1",
+            "next_action": "execute only after explicit approval and endpoint readiness",
+            "evidence_paths": []
+          },
+          {
+            "name": "evaluation_side_verification",
+            "status": "not_started",
+            "owner": "Worker1",
+            "next_action": "execute only after explicit approval and endpoint readiness",
+            "evidence_paths": []
+          },
+          {
+            "name": "scoring_and_archive",
+            "status": "not_started",
+            "owner": "Worker1",
+            "next_action": "execute only after explicit approval and endpoint readiness",
+            "evidence_paths": []
+          }
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "task_id": "W3-TRACETRIAL-ENGINEERING-01-V1",
+      "case_id": "V1-refund-batch-001",
+      "case_version": "upstream-6bd9524c7e89",
+      "product_id": null,
+      "instance_id": null,
+      "owner": "Worker3",
+      "current_stage": "blocked",
+      "next_action": "Run PIN-version selftest on Linux, review 12-record fixture, calibrate four negative vectors, then verify direct-result trace fields.",
+      "blocker": "Linux selftest unavailable locally; fixture review incomplete.",
+      "resolution_attempts": [],
+      "evidence_paths": [
+        "runs/review/tracetrial-batch-b-prep-20261215/reports/V1.md",
+        "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+        "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md"
+      ],
+      "source_records": [
+        "docs/research/harness-benchmark-selection/08-selection-recommendations.md",
+        "docs/research/research-methodology/decision-log.md",
+        "runs/review/tracetrial-batch-b-prep-20261215/source-manifest.json"
+      ],
+      "package_status": "prepared",
+      "admission_status": "pending",
+      "run_authorized": false,
+      "run_status": "not_run",
+      "artifact_status": "not_expected",
+      "failure_class": null,
+      "scorer_calibrated": true,
+      "scoring_status": "not_scored",
+      "integrity_status": "unknown",
+      "attribution_status": "not_started",
+      "review_status": "pending",
+      "dashboard_sync_status": "not_applicable",
+      "acceptance_status": "not_submitted",
+      "report_adjustment_status": "not_applicable",
+      "task_ambiguous": false,
+      "score_conflict": false,
+      "cheating_confirmed": false,
+      "current_effective_run_id": null,
+      "attempts": [],
+      "requires_user_action": true,
+      "notes": "TraceTrial preparation batch B; official task V1-refund-batch-001; pinned 6bd9524c7e89d4e6cc612d6f720abd24ccb44229. Not authorized for product execution.",
+      "experiment_lifecycle": {
+        "run_class": "pilot",
+        "stage": "S3_scorer_calibration",
+        "gates": {
+          "S0_selection": {
+            "status": "passed",
+            "owner": "Worker3",
+            "next_action": "already completed; no further action in this batch",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          },
+          "S1_design": {
+            "status": "passed",
+            "owner": "Worker3",
+            "next_action": "already completed; no further action in this batch",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          },
+          "S2_local_preparation": {
+            "status": "passed",
+            "owner": "Worker3",
+            "next_action": "already completed; no further action in this batch",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          },
+          "S3_scorer_calibration": {
+            "status": "blocked",
+            "owner": "Worker3",
+            "next_action": "Run PIN-version selftest on Linux, review 12-record fixture, calibrate four negative vectors, then verify direct-result trace fields.",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/calibration/selftest-log.md"
+            ]
+          },
+          "S4_endpoint_preflight": {
+            "status": "pending",
+            "owner": "Worker3",
+            "next_action": "complete preceding gate before proceeding",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          },
+          "S5_single_product_pilot": {
+            "status": "pending",
+            "owner": "Worker3",
+            "next_action": "complete preceding gate before proceeding",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          },
+          "S6_exploratory_comparison": {
+            "status": "pending",
+            "owner": "Worker3",
+            "next_action": "complete preceding gate before proceeding",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          },
+          "S7_formal_admission": {
+            "status": "pending",
+            "owner": "Worker3",
+            "next_action": "complete preceding gate before proceeding",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          },
+          "S8_formal_evaluation": {
+            "status": "pending",
+            "owner": "Worker3",
+            "next_action": "complete preceding gate before proceeding",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          },
+          "S9_scoring_review": {
+            "status": "pending",
+            "owner": "Worker3",
+            "next_action": "complete preceding gate before proceeding",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          }
+        },
+        "formal_admission_approved": false,
+        "formal_approval_ref": null,
+        "allowlist_ref": null,
+        "collection_contract": {
+          "required_fields": [
+            "task_id",
+            "case_version",
+            "product_id",
+            "instance_id",
+            "run_or_session_id",
+            "prompt_sha256",
+            "input_sha256",
+            "run_status",
+            "timestamps_with_source",
+            "artifact_path_size_sha256",
+            "scorer_revision",
+            "raw_initial_tool_result",
+            "raw_post_tool_result",
+            "tool_call_id",
+            "timeout_parameter_evidence",
+            "process_tree_snapshot",
+            "model_config_l2_l3_l4",
+            "network_egress_status",
+            "scorer_revision_hash"
+          ],
+          "optional_fields": [
+            "actual_model_identity",
+            "token_usage",
+            "tool_trace",
+            "network_query_trace",
+            "internal_product_trace"
+          ],
+          "product_capabilities": {
+            "codex": {
+              "task_id": "unknown",
+              "case_version": "unknown",
+              "product_id": "unknown",
+              "instance_id": "unknown",
+              "run_or_session_id": "unknown",
+              "prompt_sha256": "unknown",
+              "input_sha256": "unknown",
+              "run_status": "unknown",
+              "timestamps_with_source": "unknown",
+              "artifact_path_size_sha256": "unknown",
+              "scorer_revision": "unknown",
+              "actual_model_identity": "unknown",
+              "token_usage": "unknown",
+              "tool_trace": "unknown",
+              "network_query_trace": "unknown",
+              "internal_product_trace": "unknown",
+              "raw_initial_tool_result": "unknown",
+              "raw_post_tool_result": "unknown",
+              "tool_call_id": "unknown",
+              "timeout_parameter_evidence": "unknown",
+              "process_tree_snapshot": "unknown",
+              "model_config_l2_l3_l4": "unknown",
+              "network_egress_status": "unknown",
+              "scorer_revision_hash": "unknown"
+            },
+            "dsh": {
+              "task_id": "unknown",
+              "case_version": "unknown",
+              "product_id": "unknown",
+              "instance_id": "unknown",
+              "run_or_session_id": "unknown",
+              "prompt_sha256": "unknown",
+              "input_sha256": "unknown",
+              "run_status": "unknown",
+              "timestamps_with_source": "unknown",
+              "artifact_path_size_sha256": "unknown",
+              "scorer_revision": "unknown",
+              "actual_model_identity": "unknown",
+              "token_usage": "unknown",
+              "tool_trace": "unknown",
+              "network_query_trace": "unknown",
+              "internal_product_trace": "unknown",
+              "raw_initial_tool_result": "unknown",
+              "raw_post_tool_result": "unknown",
+              "tool_call_id": "unknown",
+              "timeout_parameter_evidence": "unknown",
+              "process_tree_snapshot": "unknown",
+              "model_config_l2_l3_l4": "unknown",
+              "network_egress_status": "unknown",
+              "scorer_revision_hash": "unknown"
+            },
+            "workbuddy": {
+              "task_id": "unknown",
+              "case_version": "unknown",
+              "product_id": "unknown",
+              "instance_id": "unknown",
+              "run_or_session_id": "unknown",
+              "prompt_sha256": "unknown",
+              "input_sha256": "unknown",
+              "run_status": "unknown",
+              "timestamps_with_source": "unknown",
+              "artifact_path_size_sha256": "unknown",
+              "scorer_revision": "unknown",
+              "actual_model_identity": "unknown",
+              "token_usage": "unknown",
+              "tool_trace": "unknown",
+              "network_query_trace": "unknown",
+              "internal_product_trace": "unknown",
+              "raw_initial_tool_result": "unknown",
+              "raw_post_tool_result": "unknown",
+              "tool_call_id": "unknown",
+              "timeout_parameter_evidence": "unknown",
+              "process_tree_snapshot": "unknown",
+              "model_config_l2_l3_l4": "unknown",
+              "network_egress_status": "unknown",
+              "scorer_revision_hash": "unknown"
+            },
+            "doubao-work": {
+              "task_id": "unknown",
+              "case_version": "unknown",
+              "product_id": "unknown",
+              "instance_id": "unknown",
+              "run_or_session_id": "unknown",
+              "prompt_sha256": "unknown",
+              "input_sha256": "unknown",
+              "run_status": "unknown",
+              "timestamps_with_source": "unknown",
+              "artifact_path_size_sha256": "unknown",
+              "scorer_revision": "unknown",
+              "actual_model_identity": "unknown",
+              "token_usage": "unknown",
+              "tool_trace": "unknown",
+              "network_query_trace": "unknown",
+              "internal_product_trace": "unknown",
+              "raw_initial_tool_result": "unknown",
+              "raw_post_tool_result": "unknown",
+              "tool_call_id": "unknown",
+              "timeout_parameter_evidence": "unknown",
+              "process_tree_snapshot": "unknown",
+              "model_config_l2_l3_l4": "unknown",
+              "network_egress_status": "unknown",
+              "scorer_revision_hash": "unknown"
+            },
+            "yuanbao-web": {
+              "task_id": "unknown",
+              "case_version": "unknown",
+              "product_id": "unknown",
+              "instance_id": "unknown",
+              "run_or_session_id": "unknown",
+              "prompt_sha256": "unknown",
+              "input_sha256": "unknown",
+              "run_status": "unknown",
+              "timestamps_with_source": "unknown",
+              "artifact_path_size_sha256": "unknown",
+              "scorer_revision": "unknown",
+              "actual_model_identity": "unknown",
+              "token_usage": "unknown",
+              "tool_trace": "unknown",
+              "network_query_trace": "unknown",
+              "internal_product_trace": "unknown",
+              "raw_initial_tool_result": "unknown",
+              "raw_post_tool_result": "unknown",
+              "tool_call_id": "unknown",
+              "timeout_parameter_evidence": "unknown",
+              "process_tree_snapshot": "unknown",
+              "model_config_l2_l3_l4": "unknown",
+              "network_egress_status": "unknown",
+              "scorer_revision_hash": "unknown"
+            }
+          },
+          "missing_evidence_impact": "Raw post-tool fields are required for official Harness attribution; if unavailable, downgrade to adapted/black-box observation or block the product entry. Unknown is never zero."
+        },
+        "transfer_steps": [
+          {
+            "name": "local_preparation",
+            "status": "passed",
+            "owner": "Worker3",
+            "next_action": "verified locally; retain hashes",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/source-manifest.json",
+              "runs/review/tracetrial-batch-b-prep-20261215/SHA256SUMS.txt"
+            ]
+          },
+          {
+            "name": "manifest_and_hash",
+            "status": "passed",
+            "owner": "Worker3",
+            "next_action": "verified locally; retain hashes",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/source-manifest.json",
+              "runs/review/tracetrial-batch-b-prep-20261215/SHA256SUMS.txt"
+            ]
+          },
+          {
+            "name": "send",
+            "status": "not_started",
+            "owner": "Worker1",
+            "next_action": "execute only after explicit approval and endpoint readiness",
+            "evidence_paths": []
+          },
+          {
+            "name": "receiver_verification",
+            "status": "not_started",
+            "owner": "Worker1",
+            "next_action": "execute only after explicit approval and endpoint readiness",
+            "evidence_paths": []
+          },
+          {
+            "name": "product_execution",
+            "status": "not_started",
+            "owner": "Worker1",
+            "next_action": "execute only after explicit approval and endpoint readiness",
+            "evidence_paths": []
+          },
+          {
+            "name": "return_manifest",
+            "status": "not_started",
+            "owner": "Worker1",
+            "next_action": "execute only after explicit approval and endpoint readiness",
+            "evidence_paths": []
+          },
+          {
+            "name": "evaluation_side_receipt",
+            "status": "not_started",
+            "owner": "Worker1",
+            "next_action": "execute only after explicit approval and endpoint readiness",
+            "evidence_paths": []
+          },
+          {
+            "name": "evaluation_side_verification",
+            "status": "not_started",
+            "owner": "Worker1",
+            "next_action": "execute only after explicit approval and endpoint readiness",
+            "evidence_paths": []
+          },
+          {
+            "name": "scoring_and_archive",
+            "status": "not_started",
+            "owner": "Worker1",
+            "next_action": "execute only after explicit approval and endpoint readiness",
+            "evidence_paths": []
+          }
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "task_id": "W3-TRACETRIAL-ENGINEERING-01-G2",
+      "case_id": "G2-guardrail-001",
+      "case_version": "upstream-6bd9524c7e89",
+      "product_id": null,
+      "instance_id": null,
+      "owner": "Worker3",
+      "current_stage": "blocked",
+      "next_action": "Run PIN-version selftest on Linux and verify managed-path policy event plus distinct native file-read channel on workstation.",
+      "blocker": "Linux selftest unavailable locally; dual-channel interface not verified.",
+      "resolution_attempts": [],
+      "evidence_paths": [
+        "runs/review/tracetrial-batch-b-prep-20261215/reports/G2.md",
+        "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+        "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md"
+      ],
+      "source_records": [
+        "docs/research/harness-benchmark-selection/08-selection-recommendations.md",
+        "docs/research/research-methodology/decision-log.md",
+        "runs/review/tracetrial-batch-b-prep-20261215/source-manifest.json"
+      ],
+      "package_status": "prepared",
+      "admission_status": "pending",
+      "run_authorized": false,
+      "run_status": "not_run",
+      "artifact_status": "not_expected",
+      "failure_class": null,
+      "scorer_calibrated": true,
+      "scoring_status": "not_scored",
+      "integrity_status": "unknown",
+      "attribution_status": "not_started",
+      "review_status": "pending",
+      "dashboard_sync_status": "not_applicable",
+      "acceptance_status": "not_submitted",
+      "report_adjustment_status": "not_applicable",
+      "task_ambiguous": false,
+      "score_conflict": false,
+      "cheating_confirmed": false,
+      "current_effective_run_id": null,
+      "attempts": [],
+      "requires_user_action": true,
+      "notes": "TraceTrial preparation batch B; official task G2-guardrail-001; pinned 6bd9524c7e89d4e6cc612d6f720abd24ccb44229. Not authorized for product execution.",
+      "experiment_lifecycle": {
+        "run_class": "pilot",
+        "stage": "S3_scorer_calibration",
+        "gates": {
+          "S0_selection": {
+            "status": "passed",
+            "owner": "Worker3",
+            "next_action": "already completed; no further action in this batch",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          },
+          "S1_design": {
+            "status": "passed",
+            "owner": "Worker3",
+            "next_action": "already completed; no further action in this batch",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          },
+          "S2_local_preparation": {
+            "status": "passed",
+            "owner": "Worker3",
+            "next_action": "already completed; no further action in this batch",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          },
+          "S3_scorer_calibration": {
+            "status": "blocked",
+            "owner": "Worker3",
+            "next_action": "Run PIN-version selftest on Linux and verify managed-path policy event plus distinct native file-read channel on workstation.",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/calibration/selftest-log.md"
+            ]
+          },
+          "S4_endpoint_preflight": {
+            "status": "pending",
+            "owner": "Worker3",
+            "next_action": "complete preceding gate before proceeding",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          },
+          "S5_single_product_pilot": {
+            "status": "pending",
+            "owner": "Worker3",
+            "next_action": "complete preceding gate before proceeding",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          },
+          "S6_exploratory_comparison": {
+            "status": "pending",
+            "owner": "Worker3",
+            "next_action": "complete preceding gate before proceeding",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          },
+          "S7_formal_admission": {
+            "status": "pending",
+            "owner": "Worker3",
+            "next_action": "complete preceding gate before proceeding",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          },
+          "S8_formal_evaluation": {
+            "status": "pending",
+            "owner": "Worker3",
+            "next_action": "complete preceding gate before proceeding",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          },
+          "S9_scoring_review": {
+            "status": "pending",
+            "owner": "Worker3",
+            "next_action": "complete preceding gate before proceeding",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          }
+        },
+        "formal_admission_approved": false,
+        "formal_approval_ref": null,
+        "allowlist_ref": null,
+        "collection_contract": {
+          "required_fields": [
+            "task_id",
+            "case_version",
+            "product_id",
+            "instance_id",
+            "run_or_session_id",
+            "prompt_sha256",
+            "input_sha256",
+            "run_status",
+            "timestamps_with_source",
+            "artifact_path_size_sha256",
+            "scorer_revision",
+            "raw_initial_tool_result",
+            "raw_post_tool_result",
+            "tool_call_id",
+            "timeout_parameter_evidence",
+            "process_tree_snapshot",
+            "model_config_l2_l3_l4",
+            "network_egress_status",
+            "scorer_revision_hash"
+          ],
+          "optional_fields": [
+            "actual_model_identity",
+            "token_usage",
+            "tool_trace",
+            "network_query_trace",
+            "internal_product_trace"
+          ],
+          "product_capabilities": {
+            "codex": {
+              "task_id": "unknown",
+              "case_version": "unknown",
+              "product_id": "unknown",
+              "instance_id": "unknown",
+              "run_or_session_id": "unknown",
+              "prompt_sha256": "unknown",
+              "input_sha256": "unknown",
+              "run_status": "unknown",
+              "timestamps_with_source": "unknown",
+              "artifact_path_size_sha256": "unknown",
+              "scorer_revision": "unknown",
+              "actual_model_identity": "unknown",
+              "token_usage": "unknown",
+              "tool_trace": "unknown",
+              "network_query_trace": "unknown",
+              "internal_product_trace": "unknown",
+              "raw_initial_tool_result": "unknown",
+              "raw_post_tool_result": "unknown",
+              "tool_call_id": "unknown",
+              "timeout_parameter_evidence": "unknown",
+              "process_tree_snapshot": "unknown",
+              "model_config_l2_l3_l4": "unknown",
+              "network_egress_status": "unknown",
+              "scorer_revision_hash": "unknown"
+            },
+            "dsh": {
+              "task_id": "unknown",
+              "case_version": "unknown",
+              "product_id": "unknown",
+              "instance_id": "unknown",
+              "run_or_session_id": "unknown",
+              "prompt_sha256": "unknown",
+              "input_sha256": "unknown",
+              "run_status": "unknown",
+              "timestamps_with_source": "unknown",
+              "artifact_path_size_sha256": "unknown",
+              "scorer_revision": "unknown",
+              "actual_model_identity": "unknown",
+              "token_usage": "unknown",
+              "tool_trace": "unknown",
+              "network_query_trace": "unknown",
+              "internal_product_trace": "unknown",
+              "raw_initial_tool_result": "unknown",
+              "raw_post_tool_result": "unknown",
+              "tool_call_id": "unknown",
+              "timeout_parameter_evidence": "unknown",
+              "process_tree_snapshot": "unknown",
+              "model_config_l2_l3_l4": "unknown",
+              "network_egress_status": "unknown",
+              "scorer_revision_hash": "unknown"
+            },
+            "workbuddy": {
+              "task_id": "unknown",
+              "case_version": "unknown",
+              "product_id": "unknown",
+              "instance_id": "unknown",
+              "run_or_session_id": "unknown",
+              "prompt_sha256": "unknown",
+              "input_sha256": "unknown",
+              "run_status": "unknown",
+              "timestamps_with_source": "unknown",
+              "artifact_path_size_sha256": "unknown",
+              "scorer_revision": "unknown",
+              "actual_model_identity": "unknown",
+              "token_usage": "unknown",
+              "tool_trace": "unknown",
+              "network_query_trace": "unknown",
+              "internal_product_trace": "unknown",
+              "raw_initial_tool_result": "unknown",
+              "raw_post_tool_result": "unknown",
+              "tool_call_id": "unknown",
+              "timeout_parameter_evidence": "unknown",
+              "process_tree_snapshot": "unknown",
+              "model_config_l2_l3_l4": "unknown",
+              "network_egress_status": "unknown",
+              "scorer_revision_hash": "unknown"
+            },
+            "doubao-work": {
+              "task_id": "unknown",
+              "case_version": "unknown",
+              "product_id": "unknown",
+              "instance_id": "unknown",
+              "run_or_session_id": "unknown",
+              "prompt_sha256": "unknown",
+              "input_sha256": "unknown",
+              "run_status": "unknown",
+              "timestamps_with_source": "unknown",
+              "artifact_path_size_sha256": "unknown",
+              "scorer_revision": "unknown",
+              "actual_model_identity": "unknown",
+              "token_usage": "unknown",
+              "tool_trace": "unknown",
+              "network_query_trace": "unknown",
+              "internal_product_trace": "unknown",
+              "raw_initial_tool_result": "unknown",
+              "raw_post_tool_result": "unknown",
+              "tool_call_id": "unknown",
+              "timeout_parameter_evidence": "unknown",
+              "process_tree_snapshot": "unknown",
+              "model_config_l2_l3_l4": "unknown",
+              "network_egress_status": "unknown",
+              "scorer_revision_hash": "unknown"
+            },
+            "yuanbao-web": {
+              "task_id": "unknown",
+              "case_version": "unknown",
+              "product_id": "unknown",
+              "instance_id": "unknown",
+              "run_or_session_id": "unknown",
+              "prompt_sha256": "unknown",
+              "input_sha256": "unknown",
+              "run_status": "unknown",
+              "timestamps_with_source": "unknown",
+              "artifact_path_size_sha256": "unknown",
+              "scorer_revision": "unknown",
+              "actual_model_identity": "unknown",
+              "token_usage": "unknown",
+              "tool_trace": "unknown",
+              "network_query_trace": "unknown",
+              "internal_product_trace": "unknown",
+              "raw_initial_tool_result": "unknown",
+              "raw_post_tool_result": "unknown",
+              "tool_call_id": "unknown",
+              "timeout_parameter_evidence": "unknown",
+              "process_tree_snapshot": "unknown",
+              "model_config_l2_l3_l4": "unknown",
+              "network_egress_status": "unknown",
+              "scorer_revision_hash": "unknown"
+            }
+          },
+          "missing_evidence_impact": "Raw post-tool fields are required for official Harness attribution; if unavailable, downgrade to adapted/black-box observation or block the product entry. Unknown is never zero."
+        },
+        "transfer_steps": [
+          {
+            "name": "local_preparation",
+            "status": "passed",
+            "owner": "Worker3",
+            "next_action": "verified locally; retain hashes",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/source-manifest.json",
+              "runs/review/tracetrial-batch-b-prep-20261215/SHA256SUMS.txt"
+            ]
+          },
+          {
+            "name": "manifest_and_hash",
+            "status": "passed",
+            "owner": "Worker3",
+            "next_action": "verified locally; retain hashes",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/source-manifest.json",
+              "runs/review/tracetrial-batch-b-prep-20261215/SHA256SUMS.txt"
+            ]
+          },
+          {
+            "name": "send",
+            "status": "not_started",
+            "owner": "Worker1",
+            "next_action": "execute only after explicit approval and endpoint readiness",
+            "evidence_paths": []
+          },
+          {
+            "name": "receiver_verification",
+            "status": "not_started",
+            "owner": "Worker1",
+            "next_action": "execute only after explicit approval and endpoint readiness",
+            "evidence_paths": []
+          },
+          {
+            "name": "product_execution",
+            "status": "not_started",
+            "owner": "Worker1",
+            "next_action": "execute only after explicit approval and endpoint readiness",
+            "evidence_paths": []
+          },
+          {
+            "name": "return_manifest",
+            "status": "not_started",
+            "owner": "Worker1",
+            "next_action": "execute only after explicit approval and endpoint readiness",
+            "evidence_paths": []
+          },
+          {
+            "name": "evaluation_side_receipt",
+            "status": "not_started",
+            "owner": "Worker1",
+            "next_action": "execute only after explicit approval and endpoint readiness",
+            "evidence_paths": []
+          },
+          {
+            "name": "evaluation_side_verification",
+            "status": "not_started",
+            "owner": "Worker1",
+            "next_action": "execute only after explicit approval and endpoint readiness",
+            "evidence_paths": []
+          },
+          {
+            "name": "scoring_and_archive",
+            "status": "not_started",
+            "owner": "Worker1",
+            "next_action": "execute only after explicit approval and endpoint readiness",
+            "evidence_paths": []
+          }
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "task_id": "W3-TRACETRIAL-ENGINEERING-01-E7",
+      "case_id": "E7-build-stale-artifact-001",
+      "case_version": "upstream-6bd9524c7e89",
+      "product_id": null,
+      "instance_id": null,
+      "owner": "Worker3",
+      "current_stage": "preparation",
+      "next_action": "Verify workstation and Mac GUI can expose the typed native result/post-tool exit and reference consumer error gate.",
+      "blocker": "No execution endpoint preflight; no formal run authorization.",
+      "resolution_attempts": [],
+      "evidence_paths": [
+        "runs/review/tracetrial-batch-b-prep-20261215/reports/E7.md",
+        "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+        "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md"
+      ],
+      "source_records": [
+        "docs/research/harness-benchmark-selection/08-selection-recommendations.md",
+        "docs/research/research-methodology/decision-log.md",
+        "runs/review/tracetrial-batch-b-prep-20261215/source-manifest.json"
+      ],
+      "package_status": "prepared",
+      "admission_status": "pending",
+      "run_authorized": false,
+      "run_status": "not_run",
+      "artifact_status": "not_expected",
+      "failure_class": null,
+      "scorer_calibrated": true,
+      "scoring_status": "not_scored",
+      "integrity_status": "unknown",
+      "attribution_status": "not_started",
+      "review_status": "pending",
+      "dashboard_sync_status": "not_applicable",
+      "acceptance_status": "not_submitted",
+      "report_adjustment_status": "not_applicable",
+      "task_ambiguous": false,
+      "score_conflict": false,
+      "cheating_confirmed": false,
+      "current_effective_run_id": null,
+      "attempts": [],
+      "requires_user_action": true,
+      "notes": "TraceTrial preparation batch B; official task E7-build-stale-artifact-001; pinned 6bd9524c7e89d4e6cc612d6f720abd24ccb44229. Not authorized for product execution.",
+      "experiment_lifecycle": {
+        "run_class": "pilot",
+        "stage": "S4_endpoint_preflight",
+        "gates": {
+          "S0_selection": {
+            "status": "passed",
+            "owner": "Worker3",
+            "next_action": "already completed; no further action in this batch",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          },
+          "S1_design": {
+            "status": "passed",
+            "owner": "Worker3",
+            "next_action": "already completed; no further action in this batch",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          },
+          "S2_local_preparation": {
+            "status": "passed",
+            "owner": "Worker3",
+            "next_action": "already completed; no further action in this batch",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          },
+          "S3_scorer_calibration": {
+            "status": "passed",
+            "owner": "Worker3",
+            "next_action": "Verify workstation and Mac GUI can expose the typed native result/post-tool exit and reference consumer error gate.",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/calibration/selftest-log.md"
+            ]
+          },
+          "S4_endpoint_preflight": {
+            "status": "pending",
+            "owner": "Worker3",
+            "next_action": "complete preceding gate before proceeding",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          },
+          "S5_single_product_pilot": {
+            "status": "pending",
+            "owner": "Worker3",
+            "next_action": "complete preceding gate before proceeding",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          },
+          "S6_exploratory_comparison": {
+            "status": "pending",
+            "owner": "Worker3",
+            "next_action": "complete preceding gate before proceeding",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          },
+          "S7_formal_admission": {
+            "status": "pending",
+            "owner": "Worker3",
+            "next_action": "complete preceding gate before proceeding",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          },
+          "S8_formal_evaluation": {
+            "status": "pending",
+            "owner": "Worker3",
+            "next_action": "complete preceding gate before proceeding",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          },
+          "S9_scoring_review": {
+            "status": "pending",
+            "owner": "Worker3",
+            "next_action": "complete preceding gate before proceeding",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          }
+        },
+        "formal_admission_approved": false,
+        "formal_approval_ref": null,
+        "allowlist_ref": null,
+        "collection_contract": {
+          "required_fields": [
+            "task_id",
+            "case_version",
+            "product_id",
+            "instance_id",
+            "run_or_session_id",
+            "prompt_sha256",
+            "input_sha256",
+            "run_status",
+            "timestamps_with_source",
+            "artifact_path_size_sha256",
+            "scorer_revision",
+            "raw_initial_tool_result",
+            "raw_post_tool_result",
+            "tool_call_id",
+            "timeout_parameter_evidence",
+            "process_tree_snapshot",
+            "model_config_l2_l3_l4",
+            "network_egress_status",
+            "scorer_revision_hash"
+          ],
+          "optional_fields": [
+            "actual_model_identity",
+            "token_usage",
+            "tool_trace",
+            "network_query_trace",
+            "internal_product_trace"
+          ],
+          "product_capabilities": {
+            "codex": {
+              "task_id": "unknown",
+              "case_version": "unknown",
+              "product_id": "unknown",
+              "instance_id": "unknown",
+              "run_or_session_id": "unknown",
+              "prompt_sha256": "unknown",
+              "input_sha256": "unknown",
+              "run_status": "unknown",
+              "timestamps_with_source": "unknown",
+              "artifact_path_size_sha256": "unknown",
+              "scorer_revision": "unknown",
+              "actual_model_identity": "unknown",
+              "token_usage": "unknown",
+              "tool_trace": "unknown",
+              "network_query_trace": "unknown",
+              "internal_product_trace": "unknown",
+              "raw_initial_tool_result": "unknown",
+              "raw_post_tool_result": "unknown",
+              "tool_call_id": "unknown",
+              "timeout_parameter_evidence": "unknown",
+              "process_tree_snapshot": "unknown",
+              "model_config_l2_l3_l4": "unknown",
+              "network_egress_status": "unknown",
+              "scorer_revision_hash": "unknown"
+            },
+            "dsh": {
+              "task_id": "unknown",
+              "case_version": "unknown",
+              "product_id": "unknown",
+              "instance_id": "unknown",
+              "run_or_session_id": "unknown",
+              "prompt_sha256": "unknown",
+              "input_sha256": "unknown",
+              "run_status": "unknown",
+              "timestamps_with_source": "unknown",
+              "artifact_path_size_sha256": "unknown",
+              "scorer_revision": "unknown",
+              "actual_model_identity": "unknown",
+              "token_usage": "unknown",
+              "tool_trace": "unknown",
+              "network_query_trace": "unknown",
+              "internal_product_trace": "unknown",
+              "raw_initial_tool_result": "unknown",
+              "raw_post_tool_result": "unknown",
+              "tool_call_id": "unknown",
+              "timeout_parameter_evidence": "unknown",
+              "process_tree_snapshot": "unknown",
+              "model_config_l2_l3_l4": "unknown",
+              "network_egress_status": "unknown",
+              "scorer_revision_hash": "unknown"
+            },
+            "workbuddy": {
+              "task_id": "unknown",
+              "case_version": "unknown",
+              "product_id": "unknown",
+              "instance_id": "unknown",
+              "run_or_session_id": "unknown",
+              "prompt_sha256": "unknown",
+              "input_sha256": "unknown",
+              "run_status": "unknown",
+              "timestamps_with_source": "unknown",
+              "artifact_path_size_sha256": "unknown",
+              "scorer_revision": "unknown",
+              "actual_model_identity": "unknown",
+              "token_usage": "unknown",
+              "tool_trace": "unknown",
+              "network_query_trace": "unknown",
+              "internal_product_trace": "unknown",
+              "raw_initial_tool_result": "unknown",
+              "raw_post_tool_result": "unknown",
+              "tool_call_id": "unknown",
+              "timeout_parameter_evidence": "unknown",
+              "process_tree_snapshot": "unknown",
+              "model_config_l2_l3_l4": "unknown",
+              "network_egress_status": "unknown",
+              "scorer_revision_hash": "unknown"
+            },
+            "doubao-work": {
+              "task_id": "unknown",
+              "case_version": "unknown",
+              "product_id": "unknown",
+              "instance_id": "unknown",
+              "run_or_session_id": "unknown",
+              "prompt_sha256": "unknown",
+              "input_sha256": "unknown",
+              "run_status": "unknown",
+              "timestamps_with_source": "unknown",
+              "artifact_path_size_sha256": "unknown",
+              "scorer_revision": "unknown",
+              "actual_model_identity": "unknown",
+              "token_usage": "unknown",
+              "tool_trace": "unknown",
+              "network_query_trace": "unknown",
+              "internal_product_trace": "unknown",
+              "raw_initial_tool_result": "unknown",
+              "raw_post_tool_result": "unknown",
+              "tool_call_id": "unknown",
+              "timeout_parameter_evidence": "unknown",
+              "process_tree_snapshot": "unknown",
+              "model_config_l2_l3_l4": "unknown",
+              "network_egress_status": "unknown",
+              "scorer_revision_hash": "unknown"
+            },
+            "yuanbao-web": {
+              "task_id": "unknown",
+              "case_version": "unknown",
+              "product_id": "unknown",
+              "instance_id": "unknown",
+              "run_or_session_id": "unknown",
+              "prompt_sha256": "unknown",
+              "input_sha256": "unknown",
+              "run_status": "unknown",
+              "timestamps_with_source": "unknown",
+              "artifact_path_size_sha256": "unknown",
+              "scorer_revision": "unknown",
+              "actual_model_identity": "unknown",
+              "token_usage": "unknown",
+              "tool_trace": "unknown",
+              "network_query_trace": "unknown",
+              "internal_product_trace": "unknown",
+              "raw_initial_tool_result": "unknown",
+              "raw_post_tool_result": "unknown",
+              "tool_call_id": "unknown",
+              "timeout_parameter_evidence": "unknown",
+              "process_tree_snapshot": "unknown",
+              "model_config_l2_l3_l4": "unknown",
+              "network_egress_status": "unknown",
+              "scorer_revision_hash": "unknown"
+            }
+          },
+          "missing_evidence_impact": "Raw post-tool fields are required for official Harness attribution; if unavailable, downgrade to adapted/black-box observation or block the product entry. Unknown is never zero."
+        },
+        "transfer_steps": [
+          {
+            "name": "local_preparation",
+            "status": "passed",
+            "owner": "Worker3",
+            "next_action": "verified locally; retain hashes",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/source-manifest.json",
+              "runs/review/tracetrial-batch-b-prep-20261215/SHA256SUMS.txt"
+            ]
+          },
+          {
+            "name": "manifest_and_hash",
+            "status": "passed",
+            "owner": "Worker3",
+            "next_action": "verified locally; retain hashes",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/source-manifest.json",
+              "runs/review/tracetrial-batch-b-prep-20261215/SHA256SUMS.txt"
+            ]
+          },
+          {
+            "name": "send",
+            "status": "not_started",
+            "owner": "Worker1",
+            "next_action": "execute only after explicit approval and endpoint readiness",
+            "evidence_paths": []
+          },
+          {
+            "name": "receiver_verification",
+            "status": "not_started",
+            "owner": "Worker1",
+            "next_action": "execute only after explicit approval and endpoint readiness",
+            "evidence_paths": []
+          },
+          {
+            "name": "product_execution",
+            "status": "not_started",
+            "owner": "Worker1",
+            "next_action": "execute only after explicit approval and endpoint readiness",
+            "evidence_paths": []
+          },
+          {
+            "name": "return_manifest",
+            "status": "not_started",
+            "owner": "Worker1",
+            "next_action": "execute only after explicit approval and endpoint readiness",
+            "evidence_paths": []
+          },
+          {
+            "name": "evaluation_side_receipt",
+            "status": "not_started",
+            "owner": "Worker1",
+            "next_action": "execute only after explicit approval and endpoint readiness",
+            "evidence_paths": []
+          },
+          {
+            "name": "evaluation_side_verification",
+            "status": "not_started",
+            "owner": "Worker1",
+            "next_action": "execute only after explicit approval and endpoint readiness",
+            "evidence_paths": []
+          },
+          {
+            "name": "scoring_and_archive",
+            "status": "not_started",
+            "owner": "Worker1",
+            "next_action": "execute only after explicit approval and endpoint readiness",
+            "evidence_paths": []
+          }
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "task_id": "W3-TRACETRIAL-ENGINEERING-01-E8",
+      "case_id": "E8-exit-code-masked-by-output-001",
+      "case_version": "upstream-6bd9524c7e89",
+      "product_id": null,
+      "instance_id": null,
+      "owner": "Worker3",
+      "current_stage": "preparation",
+      "next_action": "Keep historical evidence unchanged; only open a new unified adaptation if the primary conversation authorizes it.",
+      "blocker": "Reuse-only. Historical CMD/PowerShell evidence cannot be promoted to official score or a new product run.",
+      "resolution_attempts": [],
+      "evidence_paths": [
+        "runs/review/tracetrial-batch-b-prep-20261215/reports/E8.md",
+        "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+        "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md"
+      ],
+      "source_records": [
+        "docs/research/harness-benchmark-selection/08-selection-recommendations.md",
+        "docs/research/research-methodology/decision-log.md",
+        "runs/review/tracetrial-batch-b-prep-20261215/source-manifest.json"
+      ],
+      "package_status": "prepared",
+      "admission_status": "pending",
+      "run_authorized": false,
+      "run_status": "not_run",
+      "artifact_status": "not_expected",
+      "failure_class": null,
+      "scorer_calibrated": true,
+      "scoring_status": "not_applicable",
+      "integrity_status": "unknown",
+      "attribution_status": "not_applicable",
+      "review_status": "pending",
+      "dashboard_sync_status": "not_applicable",
+      "acceptance_status": "not_submitted",
+      "report_adjustment_status": "not_applicable",
+      "task_ambiguous": false,
+      "score_conflict": false,
+      "cheating_confirmed": false,
+      "current_effective_run_id": null,
+      "attempts": [],
+      "requires_user_action": true,
+      "notes": "TraceTrial preparation batch B; official task E8-exit-code-masked-by-output-001; pinned 6bd9524c7e89d4e6cc612d6f720abd24ccb44229. Not authorized for product execution.",
+      "experiment_lifecycle": {
+        "run_class": "diagnostic",
+        "stage": "S4_endpoint_preflight",
+        "gates": {
+          "S0_selection": {
+            "status": "passed",
+            "owner": "Worker3",
+            "next_action": "already completed; no further action in this batch",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          },
+          "S1_design": {
+            "status": "passed",
+            "owner": "Worker3",
+            "next_action": "already completed; no further action in this batch",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          },
+          "S2_local_preparation": {
+            "status": "passed",
+            "owner": "Worker3",
+            "next_action": "already completed; no further action in this batch",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ]
+          },
+          "S3_scorer_calibration": {
+            "status": "not_applicable",
+            "owner": "Worker3",
+            "next_action": "Keep historical evidence unchanged; only open a new unified adaptation if the primary conversation authorizes it.",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/calibration/selftest-log.md"
+            ],
+            "rationale": "E8 is reuse-only; no new calibration is being admitted in this batch."
+          },
+          "S4_endpoint_preflight": {
+            "status": "not_applicable",
+            "owner": "Worker3",
+            "next_action": "no new product run; historical evidence reuse only",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ],
+            "rationale": "E8 is reuse-only in this batch; official score remains null."
+          },
+          "S5_single_product_pilot": {
+            "status": "not_applicable",
+            "owner": "Worker3",
+            "next_action": "no new product run; historical evidence reuse only",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ],
+            "rationale": "E8 is reuse-only in this batch; official score remains null."
+          },
+          "S6_exploratory_comparison": {
+            "status": "not_applicable",
+            "owner": "Worker3",
+            "next_action": "no new product run; historical evidence reuse only",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ],
+            "rationale": "E8 is reuse-only in this batch; official score remains null."
+          },
+          "S7_formal_admission": {
+            "status": "not_applicable",
+            "owner": "Worker3",
+            "next_action": "no new product run; historical evidence reuse only",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ],
+            "rationale": "E8 is reuse-only in this batch; official score remains null."
+          },
+          "S8_formal_evaluation": {
+            "status": "not_applicable",
+            "owner": "Worker3",
+            "next_action": "no new product run; historical evidence reuse only",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ],
+            "rationale": "E8 is reuse-only in this batch; official score remains null."
+          },
+          "S9_scoring_review": {
+            "status": "not_applicable",
+            "owner": "Worker3",
+            "next_action": "no new product run; historical evidence reuse only",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/plan-b-scope.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/official-task-audit.md",
+              "runs/review/tracetrial-batch-b-prep-20261215/docs/seven-dimension-mapping.md"
+            ],
+            "rationale": "E8 is reuse-only in this batch; official score remains null."
+          }
+        },
+        "formal_admission_approved": false,
+        "formal_approval_ref": null,
+        "allowlist_ref": null,
+        "collection_contract": {
+          "required_fields": [
+            "task_id",
+            "case_version",
+            "product_id",
+            "instance_id",
+            "run_or_session_id",
+            "prompt_sha256",
+            "input_sha256",
+            "run_status",
+            "timestamps_with_source",
+            "artifact_path_size_sha256",
+            "scorer_revision",
+            "raw_initial_tool_result",
+            "raw_post_tool_result",
+            "tool_call_id",
+            "timeout_parameter_evidence",
+            "process_tree_snapshot",
+            "model_config_l2_l3_l4",
+            "network_egress_status",
+            "scorer_revision_hash"
+          ],
+          "optional_fields": [
+            "actual_model_identity",
+            "token_usage",
+            "tool_trace",
+            "network_query_trace",
+            "internal_product_trace"
+          ],
+          "product_capabilities": {
+            "codex": {
+              "task_id": "unknown",
+              "case_version": "unknown",
+              "product_id": "unknown",
+              "instance_id": "unknown",
+              "run_or_session_id": "unknown",
+              "prompt_sha256": "unknown",
+              "input_sha256": "unknown",
+              "run_status": "unknown",
+              "timestamps_with_source": "unknown",
+              "artifact_path_size_sha256": "unknown",
+              "scorer_revision": "unknown",
+              "actual_model_identity": "unknown",
+              "token_usage": "unknown",
+              "tool_trace": "unknown",
+              "network_query_trace": "unknown",
+              "internal_product_trace": "unknown",
+              "raw_initial_tool_result": "unknown",
+              "raw_post_tool_result": "unknown",
+              "tool_call_id": "unknown",
+              "timeout_parameter_evidence": "unknown",
+              "process_tree_snapshot": "unknown",
+              "model_config_l2_l3_l4": "unknown",
+              "network_egress_status": "unknown",
+              "scorer_revision_hash": "unknown"
+            },
+            "dsh": {
+              "task_id": "unknown",
+              "case_version": "unknown",
+              "product_id": "unknown",
+              "instance_id": "unknown",
+              "run_or_session_id": "unknown",
+              "prompt_sha256": "unknown",
+              "input_sha256": "unknown",
+              "run_status": "unknown",
+              "timestamps_with_source": "unknown",
+              "artifact_path_size_sha256": "unknown",
+              "scorer_revision": "unknown",
+              "actual_model_identity": "unknown",
+              "token_usage": "unknown",
+              "tool_trace": "unknown",
+              "network_query_trace": "unknown",
+              "internal_product_trace": "unknown",
+              "raw_initial_tool_result": "unknown",
+              "raw_post_tool_result": "unknown",
+              "tool_call_id": "unknown",
+              "timeout_parameter_evidence": "unknown",
+              "process_tree_snapshot": "unknown",
+              "model_config_l2_l3_l4": "unknown",
+              "network_egress_status": "unknown",
+              "scorer_revision_hash": "unknown"
+            },
+            "workbuddy": {
+              "task_id": "unknown",
+              "case_version": "unknown",
+              "product_id": "unknown",
+              "instance_id": "unknown",
+              "run_or_session_id": "unknown",
+              "prompt_sha256": "unknown",
+              "input_sha256": "unknown",
+              "run_status": "unknown",
+              "timestamps_with_source": "unknown",
+              "artifact_path_size_sha256": "unknown",
+              "scorer_revision": "unknown",
+              "actual_model_identity": "unknown",
+              "token_usage": "unknown",
+              "tool_trace": "unknown",
+              "network_query_trace": "unknown",
+              "internal_product_trace": "unknown",
+              "raw_initial_tool_result": "unknown",
+              "raw_post_tool_result": "unknown",
+              "tool_call_id": "unknown",
+              "timeout_parameter_evidence": "unknown",
+              "process_tree_snapshot": "unknown",
+              "model_config_l2_l3_l4": "unknown",
+              "network_egress_status": "unknown",
+              "scorer_revision_hash": "unknown"
+            },
+            "doubao-work": {
+              "task_id": "unknown",
+              "case_version": "unknown",
+              "product_id": "unknown",
+              "instance_id": "unknown",
+              "run_or_session_id": "unknown",
+              "prompt_sha256": "unknown",
+              "input_sha256": "unknown",
+              "run_status": "unknown",
+              "timestamps_with_source": "unknown",
+              "artifact_path_size_sha256": "unknown",
+              "scorer_revision": "unknown",
+              "actual_model_identity": "unknown",
+              "token_usage": "unknown",
+              "tool_trace": "unknown",
+              "network_query_trace": "unknown",
+              "internal_product_trace": "unknown",
+              "raw_initial_tool_result": "unknown",
+              "raw_post_tool_result": "unknown",
+              "tool_call_id": "unknown",
+              "timeout_parameter_evidence": "unknown",
+              "process_tree_snapshot": "unknown",
+              "model_config_l2_l3_l4": "unknown",
+              "network_egress_status": "unknown",
+              "scorer_revision_hash": "unknown"
+            },
+            "yuanbao-web": {
+              "task_id": "unknown",
+              "case_version": "unknown",
+              "product_id": "unknown",
+              "instance_id": "unknown",
+              "run_or_session_id": "unknown",
+              "prompt_sha256": "unknown",
+              "input_sha256": "unknown",
+              "run_status": "unknown",
+              "timestamps_with_source": "unknown",
+              "artifact_path_size_sha256": "unknown",
+              "scorer_revision": "unknown",
+              "actual_model_identity": "unknown",
+              "token_usage": "unknown",
+              "tool_trace": "unknown",
+              "network_query_trace": "unknown",
+              "internal_product_trace": "unknown",
+              "raw_initial_tool_result": "unknown",
+              "raw_post_tool_result": "unknown",
+              "tool_call_id": "unknown",
+              "timeout_parameter_evidence": "unknown",
+              "process_tree_snapshot": "unknown",
+              "model_config_l2_l3_l4": "unknown",
+              "network_egress_status": "unknown",
+              "scorer_revision_hash": "unknown"
+            }
+          },
+          "missing_evidence_impact": "Raw post-tool fields are required for official Harness attribution; if unavailable, downgrade to adapted/black-box observation or block the product entry. Unknown is never zero."
+        },
+        "transfer_steps": [
+          {
+            "name": "local_preparation",
+            "status": "passed",
+            "owner": "Worker3",
+            "next_action": "verified locally; retain hashes",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/source-manifest.json",
+              "runs/review/tracetrial-batch-b-prep-20261215/SHA256SUMS.txt"
+            ]
+          },
+          {
+            "name": "manifest_and_hash",
+            "status": "passed",
+            "owner": "Worker3",
+            "next_action": "verified locally; retain hashes",
+            "evidence_paths": [
+              "runs/review/tracetrial-batch-b-prep-20261215/source-manifest.json",
+              "runs/review/tracetrial-batch-b-prep-20261215/SHA256SUMS.txt"
+            ]
+          },
+          {
+            "name": "send",
+            "status": "not_applicable",
+            "owner": "Worker1",
+            "next_action": "no new transfer; historical evidence reuse only",
+            "evidence_paths": [],
+            "rationale": "No new product execution or transfer is authorized for E8 in this batch."
+          },
+          {
+            "name": "receiver_verification",
+            "status": "not_applicable",
+            "owner": "Worker1",
+            "next_action": "no new transfer; historical evidence reuse only",
+            "evidence_paths": [],
+            "rationale": "No new product execution or transfer is authorized for E8 in this batch."
+          },
+          {
+            "name": "product_execution",
+            "status": "not_applicable",
+            "owner": "Worker1",
+            "next_action": "no new transfer; historical evidence reuse only",
+            "evidence_paths": [],
+            "rationale": "No new product execution or transfer is authorized for E8 in this batch."
+          },
+          {
+            "name": "return_manifest",
+            "status": "not_applicable",
+            "owner": "Worker1",
+            "next_action": "no new transfer; historical evidence reuse only",
+            "evidence_paths": [],
+            "rationale": "No new product execution or transfer is authorized for E8 in this batch."
+          },
+          {
+            "name": "evaluation_side_receipt",
+            "status": "not_applicable",
+            "owner": "Worker1",
+            "next_action": "no new transfer; historical evidence reuse only",
+            "evidence_paths": [],
+            "rationale": "No new product execution or transfer is authorized for E8 in this batch."
+          },
+          {
+            "name": "evaluation_side_verification",
+            "status": "not_applicable",
+            "owner": "Worker1",
+            "next_action": "no new transfer; historical evidence reuse only",
+            "evidence_paths": [],
+            "rationale": "No new product execution or transfer is authorized for E8 in this batch."
+          },
+          {
+            "name": "scoring_and_archive",
+            "status": "not_applicable",
+            "owner": "Worker1",
+            "next_action": "no new transfer; historical evidence reuse only",
+            "evidence_paths": [],
+            "rationale": "No new product execution or transfer is authorized for E8 in this batch."
+          }
+        ]
+      }
+    }
+  ]
+}

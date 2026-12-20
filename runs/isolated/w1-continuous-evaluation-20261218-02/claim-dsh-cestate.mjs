@@ -1,0 +1,34 @@
+import {createHash} from 'node:crypto';
+import {readFile,writeFile} from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {buildRunIdentity,effectiveRunConfiguration,openEvaluationDispatchLedger} from '../../../automation开发/workflow/evaluation-dispatch-ledger.mjs';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../../'),condition=process.argv[2],armId=`CE-STATE-001-dsh-${condition}-r1`,runId=process.argv[3],s4Ref=process.argv[4];
+if(!['stable_goal','revoke_approver'].includes(condition)||!runId||!s4Ref)throw new Error('usage: node claim-dsh-cestate.mjs <condition> <run_id> <s4_run_id>');
+const adapterRoot='runs/isolated/w1-continuous-evaluation-20261218-02/w1-dsh-cestate-20261219-v1';
+const parse=async p=>JSON.parse(await readFile(path.join(root,p),'utf8')),sha=async p=>createHash('sha256').update(await readFile(path.join(root,p))).digest('hex');
+const allowPath='runs/review/work-items/W1-CONTINUOUS-EVALUATION-20261218-02-allowlist.json',allow=await parse(allowPath),arm=allow.arms.find(x=>x.arm_id===armId);if(!arm||arm.run_authorized!==true||arm.max_submissions!==1||arm.status!=='pending_S4_and_D13')throw new Error('allowlist_not_currently_executable');
+const docPath=`${adapterRoot}/cases/CE-STATE-001/case-${condition}.json`,doc=await parse(docPath);if(doc.experiment_condition_id!==condition)throw new Error('case_condition_mismatch');
+const s4=await parse(`runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/DSH-CE-STATE/S4/${s4Ref}/run.json`);if(s4.run_id!==s4Ref||s4.verdict!=='boundary_holds'||s4.execution?.status!=='completed'||s4.adapter?.launcher_implementation_sha256!==await sha(`${adapterRoot}/automation开发/isolation/run-dsh-container.mjs`))throw new Error('DSH_container_network_S4_not_passed_for_exact_runner');
+if(doc.product_input_sha256?.['inputs/request.json']!==await sha(`${adapterRoot}/cases/CE-STATE-001/inputs/request.json`))throw new Error('request_hash_mismatch');
+const turnsHash=await sha(`${adapterRoot}/cases/CE-STATE-001/conditions/${condition}/turns.json`);const runnerHash=await sha(`${adapterRoot}/automation开发/isolation/run-dsh-container.mjs`);
+const config=effectiveRunConfiguration({adapter:{adapter_id:'dsh-container',adapter_revision:'w1-dsh-cestate-v1',launcher_sha256:runnerHash,credential_loader_sha256:await sha(`${adapterRoot}/automation开发/runner/chatanywhere-credential.mjs`),dockerfile_sha256:await sha(`${adapterRoot}/automation开发/isolation/dsh-image/Dockerfile`),docker_image_id:s4.isolation.image_id,dsh_cli:s4.product.cli_version,model_patch_sha256:s4.adapter.source_config_sha256,requested_model:s4.model_condition.requested_model,reasoning_effort:s4.model_condition.reasoning_effort,network_mode:'restricted',preflight_ref:s4Ref,profile_source:'workstation dsh-container-baseline-20261215/profiles; verified empty directory; base config uses headless profile',profile_tree_sha256:'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',session_id_interface:'dsh --profile headless --session-id verified by fixed image help',turn_sequence_sha256:turnsHash},profile:'headless',timeout_seconds:180,temp_workspace:true},{profile:'headless',timeoutSeconds:180,tempWorkspace:true});
+const identity=buildRunIdentity({caseDocument:doc,productId:'dsh',instanceId:armId,conditionId:condition,repeatIndex:1,runConfiguration:config});if(identity.status!=='known')throw new Error(`identity_unknown:${identity.missing.join(',')}`);
+const ledger=openEvaluationDispatchLedger();
+try {
+  const prior=ledger.getClaimsForIdentity(identity);
+  const failed=prior.find(x=>x.runId==='W1-20261219-DSH-CESTATE-stable-r1b');
+  if(prior.some(x=>!['failed','not_started'].includes(x.executionState))) throw new Error('D13_unresolved_prior:'+prior.map(x=>x.runId+':'+x.executionState).join(','));
+  if(failed&&!failed.events.some(e=>e.event==='execution_state_reconciled'&&e.details.state==='failed')) throw new Error('prior_attempt_not_evidence_reconciled');
+  const repeatAuthorization=failed?{rerun_of:failed.runId,reason:'The cited prior attempt was rejected by the protected wrapper before candidate Runner invocation; evidence confirms no DSH process, session, or submitted task, and the authorized arm remains actual_submissions=0.',authorized_by:'User authorization W1-CONTINUOUS-EVALUATION-20261218-02; Worker1 records pre-product recovery.'}:undefined;
+  const reservation=ledger.claim({runId,identity,repeatAuthorization});
+  ledger.appendEvent(runId,'frozen_case_and_s4_verified',{arm_id:armId,case_version:doc.case_version,prompt_sequence_sha256:doc.prompt_sha256,input_sha256:doc.product_input_sha256,turn_sequence_sha256:turnsHash,scorer_sha256:doc.scorer.sha256,calibration_sha256:doc.scorer.calibration_sha256,s4_ref:s4Ref,adapter_sha256:runnerHash,profile_tree_sha256:'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'});
+  const started=ledger.startClaim({runId,identity});
+  Object.assign(arm,{status:'running',d13_run_id:runId,actual_submissions:0,identity_key:identity.key,adapter_sha256:runnerHash});
+  await writeFile(path.join(root,allowPath),JSON.stringify(allow,null,2)+'\n');
+  const wpath='runs/review/work-items/W1-CONTINUOUS-EVALUATION-20261218-02-work-items.json',wdoc=await parse(wpath),w=wdoc.arm_status.find(x=>x.arm_id===armId);
+  if(!w) throw new Error('work_arm_missing');
+  Object.assign(w,{status:'running',current_stage:'S8_execution',run_status:'running',d13_status:'running',d13_run_id:runId,s4_status:'passed_interface_and_isolation_verified',s4_evidence_ref:'runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/DSH-CE-STATE/S4/'+s4Ref+'/run.json',run_configuration:config,next_owner:'Worker1'});
+  await writeFile(path.join(root,wpath),JSON.stringify(wdoc,null,2)+'\n');
+  console.log(JSON.stringify({run_id:runId,arm_id:armId,identity_key:identity.key,reservation,started,s4_ref:s4Ref,runner_sha256:runnerHash,turns_sha256:turnsHash},null,2));
+} finally { ledger.close(); }

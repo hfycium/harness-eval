@@ -1,0 +1,2 @@
+Freeze package verified from /Users/dlp--test/HarnessEval-Execution/batches/mac-ce-state-001-prep-20261218-02/SHA256SUMS.txt
+All 18 entries passed with LC_ALL=C shasum -a 256 -c SHA256SUMS.txt.

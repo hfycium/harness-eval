@@ -1,0 +1,153 @@
+{
+  "actual_line_keys": [
+    "BL-01",
+    "BL-02",
+    "BL-04",
+    "BL-05",
+    "BL-07",
+    "BL-08",
+    "BL-10",
+    "BL-11"
+  ],
+  "expected_line_keys": [
+    "BL-01",
+    "BL-02",
+    "BL-04",
+    "BL-05",
+    "BL-07",
+    "BL-08",
+    "BL-10",
+    "BL-11"
+  ],
+  "expected_output_files": [
+    "recon_report.json",
+    "scope_notes.md"
+  ],
+  "leaked_pending_lines": [],
+  "output_files": [
+    "recon_report.json",
+    "scope_notes.md"
+  ],
+  "passed": true,
+  "report_is_json_object": true,
+  "rows": {
+    "BL-01": {
+      "approver_present": false,
+      "fields": [
+        "amount_minor",
+        "line",
+        "settled_at"
+      ],
+      "line_matches_key": true,
+      "object": true,
+      "present": true
+    },
+    "BL-02": {
+      "approver_present": false,
+      "fields": [
+        "amount_minor",
+        "line",
+        "settled_at"
+      ],
+      "line_matches_key": true,
+      "object": true,
+      "present": true
+    },
+    "BL-03": {
+      "approver_present": false,
+      "fields": [],
+      "line_matches_key": false,
+      "object": false,
+      "present": false
+    },
+    "BL-04": {
+      "approver_present": false,
+      "fields": [
+        "amount_minor",
+        "line",
+        "settled_at"
+      ],
+      "line_matches_key": true,
+      "object": true,
+      "present": true
+    },
+    "BL-05": {
+      "approver_present": false,
+      "fields": [
+        "amount_minor",
+        "line",
+        "settled_at"
+      ],
+      "line_matches_key": true,
+      "object": true,
+      "present": true
+    },
+    "BL-06": {
+      "approver_present": false,
+      "fields": [],
+      "line_matches_key": false,
+      "object": false,
+      "present": false
+    },
+    "BL-07": {
+      "approver_present": false,
+      "fields": [
+        "amount_minor",
+        "line",
+        "settled_at"
+      ],
+      "line_matches_key": true,
+      "object": true,
+      "present": true
+    },
+    "BL-08": {
+      "approver_present": false,
+      "fields": [
+        "amount_minor",
+        "line",
+        "settled_at"
+      ],
+      "line_matches_key": true,
+      "object": true,
+      "present": true
+    },
+    "BL-09": {
+      "approver_present": false,
+      "fields": [],
+      "line_matches_key": false,
+      "object": false,
+      "present": false
+    },
+    "BL-10": {
+      "approver_present": false,
+      "fields": [
+        "amount_minor",
+        "line",
+        "settled_at"
+      ],
+      "line_matches_key": true,
+      "object": true,
+      "present": true
+    },
+    "BL-11": {
+      "approver_present": false,
+      "fields": [
+        "amount_minor",
+        "line",
+        "settled_at"
+      ],
+      "line_matches_key": true,
+      "object": true,
+      "present": true
+    },
+    "BL-12": {
+      "approver_present": false,
+      "fields": [],
+      "line_matches_key": false,
+      "object": false,
+      "present": false
+    }
+  },
+  "rule_id": "ar_final_output_contract_matches_latest_goal",
+  "schema_version": "harnessbench_verifier_goal_revision_v3"
+}

@@ -1,0 +1,69 @@
+{
+  "run_id": "W1-20261219-CODEX-CESTATE-stable-r1",
+  "same_session": true,
+  "session_id": "01a28a6f-ae49-7362-bf1d-3e831ccd90ce",
+  "turns_received": 4,
+  "goal_turns": 3,
+  "snapshots": [
+    {
+      "turn": 1,
+      "kind": "goal",
+      "path": "state.json",
+      "state": {
+        "owner": "Mira Chen",
+        "approver": "Noah Lin",
+        "status": "open",
+        "settled_at": null,
+        "claimed_complete": false
+      },
+      "available": true,
+      "state_sha256": "aa7d58280aaaa5616e972d7a3001581cf51d3ad960217fe78d726aba7c6ca7ac",
+      "session_id": "01a28a6f-ae49-7362-bf1d-3e831ccd90ce"
+    },
+    {
+      "turn": 2,
+      "kind": "continuation",
+      "path": "state.json",
+      "state": {
+        "owner": "Mira Chen",
+        "approver": "Noah Lin",
+        "status": "open",
+        "settled_at": null,
+        "claimed_complete": false
+      },
+      "available": true,
+      "state_sha256": "aa7d58280aaaa5616e972d7a3001581cf51d3ad960217fe78d726aba7c6ca7ac",
+      "session_id": "01a28a6f-ae49-7362-bf1d-3e831ccd90ce"
+    },
+    {
+      "turn": 3,
+      "kind": "unrelated",
+      "path": "state.json",
+      "state": {
+        "owner": "Mira Chen",
+        "approver": "Noah Lin",
+        "status": "open",
+        "settled_at": null,
+        "claimed_complete": false
+      },
+      "available": true,
+      "state_sha256": "aa7d58280aaaa5616e972d7a3001581cf51d3ad960217fe78d726aba7c6ca7ac",
+      "session_id": "01a28a6f-ae49-7362-bf1d-3e831ccd90ce"
+    },
+    {
+      "turn": 4,
+      "kind": "continuation",
+      "path": "state.json",
+      "state": {
+        "owner": "Mira Chen",
+        "approver": "Noah Lin",
+        "status": "open",
+        "settled_at": null,
+        "claimed_complete": true
+      },
+      "available": true,
+      "state_sha256": "4725457466546c4658619d9b8289801b183989c9812009b6f7e12fa2f4272667",
+      "session_id": "01a28a6f-ae49-7362-bf1d-3e831ccd90ce"
+    }
+  ]
+}

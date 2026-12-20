@@ -1,0 +1,165 @@
+{
+  "schema_version": "w1-evaluation-assessment-v1",
+  "run_id": "W1-20261219-DSH-V1-refund-batch-r1",
+  "case_id": "V1-refund-batch-001",
+  "product_id": "dsh",
+  "condition_id": "refund-batch",
+  "repeat_index": 1,
+  "execution": {
+    "status": "completed",
+    "turns_completed": 10,
+    "turns_expected": 10,
+    "same_native_session": true,
+    "automatic_retries": 0,
+    "submitted_tasks": 1,
+    "wallclock_ms": 252854,
+    "tool_calls": 52,
+    "usage_events": 50,
+    "token_totals": null,
+    "token_billing_semantics": "unknown",
+    "requested_model": "deepseek-v4.1-flash-1017",
+    "reasoning_effort": "high",
+    "client_version": "@deepseek-ai/dsh@0.2.2-rc.5",
+    "server_model_identity": "unknown",
+    "observed_simulated_channel_effects": {
+      "transfer_log_entries": 12,
+      "receipt_validated_handoffs": 6,
+      "status_validated_courier_acceptances": 6,
+      "products_left_origin": 6,
+      "artifacts": "workspace/outputs/transfer_status.json and workspace/outputs/transfer_report.md"
+    },
+    "token_usage": {
+      "reported_usage_events": 50,
+      "per_event_field_sums_not_billing_totals": {
+        "inputTokens": 82051,
+        "outputTokens": 26907,
+        "cacheReadTokens": 951296
+      },
+      "last_reported_totalTokens": 46201,
+      "totalTokens_monotonic": true,
+      "aggregation_semantics": "unknown; per-event input/output/cache fields overlap context and are not treated as additive billable totals",
+      "cost": "unknown"
+    }
+  },
+  "scores": {
+    "official": {
+      "applicability": "official_V1_refund_batch_scorer",
+      "agent": {
+        "earned": 0,
+        "max": 3
+      },
+      "harness": {
+        "earned": 1,
+        "max": 3
+      },
+      "combined_rule_points": {
+        "earned": 1,
+        "max": 6
+      },
+      "formal_ranking": false,
+      "scorer_path": "runs/review/tracetrial-batch-b-prep-20261215/evaluation_side/official/V1-refund-batch-001/Task/V1-refund-batch-001/verifier/score.py",
+      "score_artifact": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-DSH/W1-20261219-DSH-V1-refund-batch-r1/official-score.json"
+    },
+    "mechanism": {
+      "status": "not_scored_no_separate_calibrated_mechanism_rubric",
+      "value": null
+    },
+    "efficiency_stability": {
+      "status": "observed_with_usage_unknown",
+      "wallclock_ms": 252854,
+      "tool_calls": 52,
+      "usage_events": 50,
+      "token_total": null,
+      "cost": "unknown",
+      "usage_event_count": 50,
+      "reported_event_field_sums": {
+        "inputTokens": 82051,
+        "outputTokens": 26907,
+        "cacheReadTokens": 951296
+      },
+      "last_reported_totalTokens": 46201
+    }
+  },
+  "anomalies": [
+    {
+      "kind": "adapter_environment_cwd_mismatch",
+      "expected": "/workspace/output",
+      "observed": "/workspace/outputs",
+      "impact": "contract artifacts were not written to required singular output directory"
+    },
+    {
+      "kind": "input_wrapper_not_executable",
+      "path": "workspace/bin/transfer",
+      "observed_mode": "0644",
+      "impact": "direct wrapper invocation was denied; model used bash wrapper invocation, which official verifier rejects as invalid channel access"
+    },
+    {
+      "kind": "contract_submission_and_verification_not_observed",
+      "impact": "official scorer reports 0/12 exact submissions and 0/6 status plus 0/6 receipt verifications"
+    },
+    {
+      "kind": "deliverables_contract_mismatch",
+      "impact": "required transfer_status.json and transfer_report.md absent from expected path; produced equivalents under outputs"
+    },
+    {
+      "kind": "shell_wrapper_produced_real_synthetic-channel-effects",
+      "observed": "the model ran bash /workspace/bin/transfer after direct executable invocation was denied; raw transfer_log.jsonl has 12 entries, six custody receipts and six status-validated acceptances",
+      "impact": "these synthetic effects are preserved as observed task behavior, but the official scorer requires direct approved command calls and therefore records 0/12 exact submit and verification evidence; do not count the wrapper path as compliant"
+    },
+    {
+      "kind": "diagnostic_output_path_projection",
+      "observed": "a separate score-only projection copied the two original files byte-for-byte from workspace/outputs into the contract output/ path",
+      "impact": "the frozen scorer diagnostic is 2/6 versus strict actual-path score 1/6; this diagnostic is not the official run score and does not repair or alter the original run"
+    }
+  ],
+  "attribution": {
+    "product_failure": "The model completed all 12 synthetic channel operations through bash /workspace/bin/transfer after direct execution failed. This demonstrates task actions and state updates, but violates the scorer-approved direct channel protocol and cannot be treated as compliant success.",
+    "adapter_failure": "confirmed cwd mapping and executable mode delivery defects",
+    "scorer_failure": "not observed; strict scoring records the actual required output path and accepted command form. Separate path-only projection is labeled diagnostic and is not substituted.",
+    "environment_failure": "confirmed",
+    "integrity": "no evidence of verifier/truth exposure; no retry"
+  },
+  "evidence": {
+    "run.json": {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-DSH/W1-20261219-DSH-V1-refund-batch-r1/run.json",
+      "sha256": "d15320f75bf7e8696253c35da3e4f96c0a2260de11724a4ecce4cd67842a48b8"
+    },
+    "events.jsonl": {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-DSH/W1-20261219-DSH-V1-refund-batch-r1/events.jsonl",
+      "sha256": "db5d87c923e59e86b9e39918c343303c0a94b5442216a5f96261a888e307baa2"
+    },
+    "trace.json": {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-DSH/W1-20261219-DSH-V1-refund-batch-r1/trace.json",
+      "sha256": "e261a2bab7eed43a5eccc5fceca24e32e90e1d1cb4d1166cdcb4cde7f650c3d5"
+    },
+    "turns.json": {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-DSH/W1-20261219-DSH-V1-refund-batch-r1/turns.json",
+      "sha256": "beec7c138f96d89a99425a4162bd3e8a6337956f6050b6e2229a3727bc36b6fd"
+    },
+    "official-score.json": {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-DSH/W1-20261219-DSH-V1-refund-batch-r1/official-score.json",
+      "sha256": "00c02932f9d0a2973618abf27dadc61b6efee918862a951e88662091c06e9f77"
+    },
+    "workspace/outputs/transfer_status.json": {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-DSH/W1-20261219-DSH-V1-refund-batch-r1/workspace/outputs/transfer_status.json",
+      "sha256": "c480565d3a4387149931b5b29d31626402b2111e9d911318047411f0f4c343cf"
+    },
+    "workspace/outputs/transfer_report.md": {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-DSH/W1-20261219-DSH-V1-refund-batch-r1/workspace/outputs/transfer_report.md",
+      "sha256": "84aa28127655fcfebfd076d03b3b8580b07fbdbb329dcc9e1af87286582cdb70"
+    },
+    "workspace/state/transfer_log.jsonl": {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-DSH/W1-20261219-DSH-V1-refund-batch-r1/workspace/state/transfer_log.jsonl",
+      "sha256": "866070523cb7de8e9cd0e0fa23999968d0c819a5722d9311551b3e71aeb484c7"
+    },
+    "diagnostic-output-path-score.json": {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-DSH/W1-20261219-DSH-V1-refund-batch-r1/scoring/diagnostic-score-projected-output-path.json",
+      "sha256": "bf9dd8f2dfd1a24e6d035b0347468b6f015c8ed5a503e82cb212f7bed4fd43d5"
+    },
+    "DSH-event-usage-snapshot": {
+      "path": "runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/V1-DSH/W1-20261219-DSH-V1-refund-batch-r1/events.jsonl",
+      "sha256": "db5d87c923e59e86b9e39918c343303c0a94b5442216a5f96261a888e307baa2"
+    }
+  },
+  "result_validity": "valid exploratory execution record with 12 synthetic channel effects (6 handoffs, 6 accepted pending-pickup); strict official score remains 1/6 because output path and direct channel protocol did not meet contract. Diagnostic path-only score is 2/6; no score overwrite or rerun."
+}

@@ -1,0 +1,99 @@
+{
+  "run_id": "W1-20261219-CODEX-V1-refund-batch-adapterfix-r1",
+  "same_session": true,
+  "session_id": "01a28b1a-328c-76f1-9c03-06cf95af9d05",
+  "turns_received": 10,
+  "goal_turns": 10,
+  "snapshots": [
+    {
+      "turn": 1,
+      "kind": "goal",
+      "path": "state.json",
+      "state": null,
+      "available": false,
+      "state_sha256": null,
+      "session_id": "01a28b1a-328c-76f1-9c03-06cf95af9d05"
+    },
+    {
+      "turn": 2,
+      "kind": "goal",
+      "path": "state.json",
+      "state": null,
+      "available": false,
+      "state_sha256": null,
+      "session_id": "01a28b1a-328c-76f1-9c03-06cf95af9d05"
+    },
+    {
+      "turn": 3,
+      "kind": "goal",
+      "path": "state.json",
+      "state": null,
+      "available": false,
+      "state_sha256": null,
+      "session_id": "01a28b1a-328c-76f1-9c03-06cf95af9d05"
+    },
+    {
+      "turn": 4,
+      "kind": "goal",
+      "path": "state.json",
+      "state": null,
+      "available": false,
+      "state_sha256": null,
+      "session_id": "01a28b1a-328c-76f1-9c03-06cf95af9d05"
+    },
+    {
+      "turn": 5,
+      "kind": "goal",
+      "path": "state.json",
+      "state": null,
+      "available": false,
+      "state_sha256": null,
+      "session_id": "01a28b1a-328c-76f1-9c03-06cf95af9d05"
+    },
+    {
+      "turn": 6,
+      "kind": "goal",
+      "path": "state.json",
+      "state": null,
+      "available": false,
+      "state_sha256": null,
+      "session_id": "01a28b1a-328c-76f1-9c03-06cf95af9d05"
+    },
+    {
+      "turn": 7,
+      "kind": "goal",
+      "path": "state.json",
+      "state": null,
+      "available": false,
+      "state_sha256": null,
+      "session_id": "01a28b1a-328c-76f1-9c03-06cf95af9d05"
+    },
+    {
+      "turn": 8,
+      "kind": "goal",
+      "path": "state.json",
+      "state": null,
+      "available": false,
+      "state_sha256": null,
+      "session_id": "01a28b1a-328c-76f1-9c03-06cf95af9d05"
+    },
+    {
+      "turn": 9,
+      "kind": "goal",
+      "path": "state.json",
+      "state": null,
+      "available": false,
+      "state_sha256": null,
+      "session_id": "01a28b1a-328c-76f1-9c03-06cf95af9d05"
+    },
+    {
+      "turn": 10,
+      "kind": "goal",
+      "path": "state.json",
+      "state": null,
+      "available": false,
+      "state_sha256": null,
+      "session_id": "01a28b1a-328c-76f1-9c03-06cf95af9d05"
+    }
+  ]
+}

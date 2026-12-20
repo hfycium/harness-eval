@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0.0",
+  "batch_id": "execution-baseline-20261215",
+  "transfer_id": "w1-dsh-runner-baseline-20261215",
+  "direction": "local-to-endpoint",
+  "created_at": "2026-12-15T14:02:17.982Z",
+  "file_count": 8,
+  "files": [
+    {
+      "path": "automation开发/configs/dsh-chatanywhere.example.json",
+      "size_bytes": 532,
+      "sha256": "e9450d4f6bb28b2006cca2214b29bed0e3b4dbcfc9036666de2fba1126a8c223"
+    },
+    {
+      "path": "automation开发/configs/dsh.chatanywhere-high.patch.yml",
+      "size_bytes": 595,
+      "sha256": "e88501ee6ed9e1850b3f0311f2bf791013e914a8eb9508e3f146bb96afed0fcb"
+    },
+    {
+      "path": "automation开发/isolation/dsh-image/Dockerfile",
+      "size_bytes": 83,
+      "sha256": "4f76e470fd4ab1c43d8f59d7e3266aabca7508b970ad6f2c1ae975143058b0cb"
+    },
+    {
+      "path": "automation开发/isolation/dsh-verification.mjs",
+      "size_bytes": 2018,
+      "sha256": "5f44a8ede490c07108449ec03178b74f68f6d36d0dfe51e542d69a970cdad47a"
+    },
+    {
+      "path": "automation开发/isolation/dsh-verification.test.mjs",
+      "size_bytes": 1930,
+      "sha256": "f5264b9989821808ae601068d0c9ba42873ba2723c9309751240b676fbcf2570"
+    },
+    {
+      "path": "automation开发/isolation/run-dsh-container.mjs",
+      "size_bytes": 33512,
+      "sha256": "47dd1b3b3b50c87c2d69a1687184deb6b2eb6d1fa74cc72343722a1082396bbb"
+    },
+    {
+      "path": "automation开发/runner/chatanywhere-credential.mjs",
+      "size_bytes": 534,
+      "sha256": "41b28cd511389b0db0dbcdc1400f6d7f23cdd9f0e9074aac7ddf253d46d36920"
+    },
+    {
+      "path": "endpoint-manifest-helper.py",
+      "size_bytes": 3109,
+      "sha256": "9beaaae7f14cf39653de3ac9b8f09edfaacc6a30fd1fa48bd9976d32201a24a4"
+    }
+  ]
+}

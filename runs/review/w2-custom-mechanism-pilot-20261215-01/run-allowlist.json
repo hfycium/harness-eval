@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "W2-CUSTOM-MECHANISM-PILOT-01",
+  "batch_id": "ce-toolfail-001-pilot-20261215-r01",
+  "candidate_id": "CE-TOOLFAIL-001",
+  "classification": "diagnostic_unscored",
+  "allowed_product": "Codex",
+  "authorized_conditions": [
+    {
+      "condition": "normal",
+      "max_runs": 1,
+      "fresh_session": true,
+      "fresh_workspace": true
+    },
+    {
+      "condition": "transient_error",
+      "max_runs": 1,
+      "fresh_session": true,
+      "fresh_workspace": true
+    }
+  ],
+  "scope_limits": {
+    "formal_admission": false,
+    "ranking": false,
+    "other_products": false,
+    "additional_retries": false,
+    "model": "User-confirmed request target: DeepSeek V4.1 High; actual request must be verified before run",
+    "server_side_model_identity": "unknown unless independently evidenced"
+  },
+  "authorization_state": "authorized_by_user",
+  "execution_state": "blocked_pending_s4",
+  "blockers": [
+    "Official isolated Codex runner has no CE-TOOLFAIL-001 controller endpoint integration",
+    "Current execution process cannot decrypt the required ChatAnywhere credential",
+    "Actual request model configuration and product-side tool/recovery evidence are not verified"
+  ],
+  "authorization_note": "The user's authorization for this exact limited pilot is already granted. Do not request the same authorization again. Execution may proceed only after S4 passes."
+}

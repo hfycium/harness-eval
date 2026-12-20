@@ -1,0 +1,5 @@
+c1fb3208e2a2cd568c2c25f66dd37e80c773b1cb41d9a73e52b321a53ea1d1a3  STOP-AND-HOLD-MAC-20261216.md
+8478bc6d445c3b2aef243ebfc045e510b45198905f690dcb58f03f6fe789201f  mac-run-allowlist-current.json
+f05a9e3faf4625fca39e695df5c81c6366181169d24a007bacfac00f15203046  lifecycle-mac-authorization-addendum.json
+d811c7de6c789b505f3956c5185d92221b941089324f10b9a66fc824d837e4a5  mac-d13-not-started-reconciliation.json
+209eee6524492b8fc200918ce3c1cb49e6cf814513ad9eda6d7e3da98de8ef5a  mac-preflight-status.md

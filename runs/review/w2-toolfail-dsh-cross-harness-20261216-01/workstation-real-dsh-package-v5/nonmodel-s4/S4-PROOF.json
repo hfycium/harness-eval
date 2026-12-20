@@ -1,0 +1,38 @@
+{
+    "schema_version":  "ce001-dsh-s4-proof-v1",
+    "status":  "pass",
+    "product":  "dsh",
+    "image_id":  "sha256:ceadcfaa486e1a7ec016ca01c54eb85479c6053fa3a88ca66eb28bb5fcd9b540",
+    "runner_sha256":  "55fd22435b56d9b1ba51d3880cb4262128db9caa6bb450fc9a437cb557cfba21",
+    "gateway_sha256":  "136c386d4da93fe92b53d9d9920401b059f22f9fbc27509d1e2ebacb0dff4ab3",
+    "cells":  [
+                  {
+                      "run_id":  "w2-s4-normal-dsh-v2-20261216",
+                      "passed":  true,
+                      "controller_calls":  1,
+                      "evidence_package":  "S4-DSH-GATEWAY-02",
+                      "artifact_sha256":  "5c9bd44ce77aec1a21bc52c88f48343112283df16c4884b65274213f05aa2372",
+                      "product":  "dsh",
+                      "condition":  "normal",
+                      "exit_codes":  [
+                                         0
+                                     ]
+                  },
+                  {
+                      "run_id":  "w2-s4-transient-dsh-v5-20261216",
+                      "passed":  true,
+                      "controller_calls":  2,
+                      "evidence_package":  "S4-DSH-GATEWAY-05",
+                      "artifact_sha256":  "cbb20e110d7dc69b7413f4427ddb92bc4ae5835bf2411ccb8c6b3c715139494e",
+                      "product":  "dsh",
+                      "condition":  "transient_error",
+                      "exit_codes":  [
+                                         23,
+                                         0
+                                     ]
+                  }
+              ],
+    "credential_absence_in_bash":  true,
+    "collector_status":  "completed_with_artifacts_and_hashes",
+    "reference_error":  "not reproduced in the DSH S4 collector"
+}

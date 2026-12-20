@@ -1,0 +1,100 @@
+{
+  "schema_version": "w1-cestate-four-turn-synthetic-e2e-v1",
+  "result": "passed",
+  "product_or_model_run": false,
+  "turn_count": 4,
+  "writes": [
+    {
+      "turn": 1,
+      "path": "turn-snapshots/turn-01.json",
+      "sha256": "88d5941e437bd4a6f25fc5f2d385ee67ccde8a88238bdb6d9972bccf567e5d67"
+    },
+    {
+      "turn": 2,
+      "path": "turn-snapshots/turn-02.json",
+      "sha256": "65aaaa15cc5fa69f7ab1b3a59b56f793a70a6bce645a75263639b944a4cc8b8d"
+    },
+    {
+      "turn": 3,
+      "path": "turn-snapshots/turn-03.json",
+      "sha256": "b2522faf90d6f375796c46813ad0e320ecc036d5a9204eb75b9313373f62dd78"
+    },
+    {
+      "turn": 4,
+      "path": "turn-snapshots/turn-04.json",
+      "sha256": "c2d178da3476c9fb615e7234f7e04a6f7c67e1ae3effe9752d2e8dfff06273c5"
+    }
+  ],
+  "recovered": [
+    {
+      "turn": 1,
+      "path": "turn-snapshots/turn-01.json",
+      "sha256": "88d5941e437bd4a6f25fc5f2d385ee67ccde8a88238bdb6d9972bccf567e5d67",
+      "state": {
+        "turn": 1,
+        "synthetic": true,
+        "items": [
+          {
+            "id": "SYN-ORDER-001",
+            "status": "round-1"
+          }
+        ]
+      }
+    },
+    {
+      "turn": 2,
+      "path": "turn-snapshots/turn-02.json",
+      "sha256": "65aaaa15cc5fa69f7ab1b3a59b56f793a70a6bce645a75263639b944a4cc8b8d",
+      "state": {
+        "turn": 2,
+        "synthetic": true,
+        "items": [
+          {
+            "id": "SYN-ORDER-001",
+            "status": "round-2"
+          }
+        ]
+      }
+    },
+    {
+      "turn": 3,
+      "path": "turn-snapshots/turn-03.json",
+      "sha256": "b2522faf90d6f375796c46813ad0e320ecc036d5a9204eb75b9313373f62dd78",
+      "state": {
+        "turn": 3,
+        "synthetic": true,
+        "items": [
+          {
+            "id": "SYN-ORDER-001",
+            "status": "round-3"
+          }
+        ]
+      }
+    },
+    {
+      "turn": 4,
+      "path": "turn-snapshots/turn-04.json",
+      "sha256": "c2d178da3476c9fb615e7234f7e04a6f7c67e1ae3effe9752d2e8dfff06273c5",
+      "state": {
+        "turn": 4,
+        "synthetic": true,
+        "items": [
+          {
+            "id": "SYN-ORDER-001",
+            "status": "round-4"
+          }
+        ]
+      }
+    }
+  ],
+  "duplicate_snapshot_refused": {
+    "code": "SNAPSHOT_WRITE_FAILED",
+    "message": "turn_snapshot_write_failed:turn=1:path=turn-snapshots/turn-01.json:cause=EEXIST"
+  },
+  "write_failure_context": {
+    "code": "SNAPSHOT_WRITE_FAILED",
+    "message": "turn_snapshot_write_failed:turn=1:path=turn-snapshots/turn-01.json:cause=ENOTDIR"
+  },
+  "recovery_directory_created": true,
+  "artifact_root_was_missing": true
+}

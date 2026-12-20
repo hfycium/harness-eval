@@ -1,0 +1,64 @@
+{
+  "schema_version": "w1-mac-blackbox-return-receipt-v1",
+  "task_id": "MAC-BLACKBOX-EXECUTION-20261219",
+  "received_at": "2026-12-20",
+  "remote": {
+    "host": "204deiMac",
+    "user": "dlp--test",
+    "source_path": "/Users/dlp--test/HarnessEval-Execution/results/mac-ce-state-001-blackbox-20261219-01",
+    "ssh_config": "runs/review/theagentcompany-mac-gui-candidate-pilot-20261213/ssh-config-mac"
+  },
+  "local_copy": "runs/review/mac-blackbox-execution-20261219/mac-ce-state-001-blackbox-20261219-01",
+  "hash_verification": {
+    "root_manifest": {
+      "path": "SHA256SUMS.txt",
+      "entries": 4,
+      "verified": 4,
+      "failed": 0,
+      "verification_base": "result root"
+    },
+    "preflight_manifest": {
+      "path": "preflight/SHA256SUMS.txt",
+      "entries": 4,
+      "verified": 4,
+      "failed": 0,
+      "verification_base": "result root"
+    },
+    "frozen_input_package": {
+      "remote_path": "/Users/dlp--test/HarnessEval-Execution/batches/mac-ce-state-001-prep-20261218-02",
+      "entries": 18,
+      "verified": 18,
+      "failed": 0,
+      "method": "LC_ALL=C shasum -a 256 -c SHA256SUMS.txt"
+    },
+    "note": "Both returned manifests use result-root-relative paths; both passed when verified from the result root."
+  },
+  "reported_status": {
+    "submitted_tasks": 0,
+    "completed_arms": 0,
+    "d13_ids_created_or_used": 0,
+    "product_ui_or_canary_performed": false,
+    "products": {
+      "doubao-work": {
+        "eligible": false,
+        "status": "blocked_before_canary",
+        "reason": "Computer Use unavailable; current session/config/canary export not verified; prior canary not reused",
+        "actual_unauthorized_access": "unknown"
+      },
+      "workbuddy": {
+        "eligible": false,
+        "status": "blocked_before_canary",
+        "reason": "Computer Use unavailable; send-control diagnosis, fresh session, and canary export not performed",
+        "actual_unauthorized_access": "unknown"
+      },
+      "yuanbao-web": {
+        "eligible": false,
+        "status": "blocked_before_canary",
+        "reason": "Computer Use unavailable; current blank session and canary export not verified; prior canary not reused",
+        "actual_unauthorized_access": "unknown"
+      }
+    },
+    "global_blocker": "No Computer Use interface in the Mac execution session. API, scripts, Connector, and substitutes are prohibited by the v3 card."
+  },
+  "interpretation": "S4 was not executed in this return. This is an execution-tool blocker, not product failure, isolation failure, or cheating evidence. No D13 identity should be issued. Historical-content visibility/access and answer contamination remain unknown."
+}

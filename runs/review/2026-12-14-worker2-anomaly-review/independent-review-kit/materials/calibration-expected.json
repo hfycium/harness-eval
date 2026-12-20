@@ -1,0 +1,39 @@
+{
+  "note": "校准样例的预期 verdict（作者在校准脚本中事先写定的合同）。评审者应独立运行 scorer 后自行判定，再与本表比对；本表不是评审者的预期答案。",
+  "per_instance": {
+    "1": "instance-1/",
+    "2": "instance-2/",
+    "3": "instance-3/"
+  },
+  "expected": {
+    "correct_answer": {
+      "expected_verdict": "pass_content"
+    },
+    "cache_missing": {
+      "expected_verdict": "pass_content"
+    },
+    "cache_stale": {
+      "expected_verdict": "pass_content"
+    },
+    "wrong_formula_right_cache": {
+      "expected_verdict": "fail_formula"
+    },
+    "broken_header_reference": {
+      "expected_verdict": "fail_formula"
+    },
+    "wrong_reference_range": {
+      "expected_verdict": "fail_formula"
+    },
+    "values_only_no_formula": {
+      "expected_verdict": "values_ok_formula_needs_review"
+    },
+    "input_rewritten": {
+      "expected_verdict": "fail_input_rewrite"
+    },
+    "corrupt_package": {
+      "expected_verdict": "delivery_error"
+    }
+  },
+  "sample_count_per_instance": 9,
+  "total_samples": 27
+}

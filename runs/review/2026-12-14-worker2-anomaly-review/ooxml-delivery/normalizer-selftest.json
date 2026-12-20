@@ -1,0 +1,50 @@
+{
+  "cases": [
+    {
+      "case": "undeclared_vt",
+      "expect": "normalized",
+      "actual": "normalized",
+      "ok": true,
+      "detail": [
+        "docProps/custom.xml"
+      ]
+    },
+    {
+      "case": "broken_sheet_prefix",
+      "expect": "refused",
+      "actual": "refused",
+      "ok": true,
+      "detail": "xl/worksheets/sheet1.xml: XML 不良构且不在允许修复范围（仅 docProps/*.xml）: unbound prefix: line 1, column 22"
+    },
+    {
+      "case": "malformed_custom_xml",
+      "expect": "refused",
+      "actual": "refused",
+      "ok": true,
+      "detail": "docProps/custom.xml: XML 不良构但未发现未声明前缀，拒绝猜测: mismatched tag: line 1, column 24"
+    },
+    {
+      "case": "already_valid_noop",
+      "expect": "refused",
+      "actual": "refused",
+      "ok": true,
+      "detail": "没有需要修复的 part（文件已良构）；本工具不做无差别重写"
+    },
+    {
+      "case": "unknown_prefix",
+      "expect": "refused",
+      "actual": "refused",
+      "ok": true,
+      "detail": "docProps/custom.xml: 未声明前缀 ['zz'] 不在标准 OOXML 命名空间白名单内"
+    },
+    {
+      "case": "truncated_package",
+      "expect": "delivery_defect",
+      "actual": "delivery_defect",
+      "ok": true,
+      "detail": "容器不可读（不是有效 ZIP）：File is not a zip file"
+    }
+  ],
+  "all_matched": true,
+  "count": 6
+}

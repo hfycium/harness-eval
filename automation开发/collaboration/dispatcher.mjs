@@ -97,12 +97,16 @@ export class ExistingThreadDispatcher {
       assertThreadIdle(resumed?.thread);
       let resolveTerminal;
       let rejectTerminal;
+      const earlyTerminals = new Map();
       const terminal = new Promise((resolve, reject) => { resolveTerminal = resolve; rejectTerminal = reject; });
       terminalListener = message => {
         const p = message.params || {};
         const turn = p.turn;
-        if (message.method === 'turn/completed' && p.threadId === binding.threadId && turn?.id === dispatch.turnId) resolveTerminal({ state: turn.status, turn });
-        if (['turn/failed', 'turn/interrupted'].includes(message.method) && p.threadId === binding.threadId && p.turn?.id === dispatch.turnId) resolveTerminal({ state: message.method.slice(5), turn: p.turn });
+        if (p.threadId !== binding.threadId || !turn?.id) return;
+        const state = message.method === 'turn/completed' ? turn.status : ['turn/failed', 'turn/interrupted'].includes(message.method) ? message.method.slice(5) : null;
+        if (!state) return;
+        if (dispatch.turnId === turn.id) resolveTerminal({ state, turn });
+        else if (!dispatch.turnId && earlyTerminals.size < 32) earlyTerminals.set(turn.id, { state, turn });
       };
       client.on('notification', terminalListener);
       turnStartIssued = true;
@@ -117,6 +121,7 @@ export class ExistingThreadDispatcher {
         fail('TURN_ID_UNKNOWN', 'App Server 未返回 turn ID；派发状态不明，禁止自动重试');
       }
       dispatch = await this.repository.updateDispatch(dispatch.dispatchId, { state: 'running', turnId });
+      if (earlyTerminals.has(turnId)) resolveTerminal(earlyTerminals.get(turnId));
       const currentTask = this.repository.getTask(taskId);
       if (currentTask.status === 'assigned') {
         const revision = this.repository.getSnapshot().revision;

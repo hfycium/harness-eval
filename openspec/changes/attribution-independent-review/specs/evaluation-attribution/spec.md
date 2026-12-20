@@ -22,7 +22,17 @@ The responsibility category MUST be one of `model`, `harness`, `product_overall`
 
 Material attribution and integrity conclusions MUST distinguish machine verification, independent AI review, and human review. A review MUST identify reviewer type, evidence scope, whether the review was blind to the initial conclusion, the independent conclusion, disagreements, and adjudication. Planned reviews MUST NOT be reported as completed, and AI review MUST NOT be represented as human review.
 
-Independent AI review MUST use a context that does not inherit the initial analysis. The reviewer MUST receive only the task, run conditions, scoring rule, and necessary raw evidence references; the initial attribution and dashboard summaries MUST be withheld until the reviewer submits an independent judgment. Machine checks MUST cover run/session identity, input/prompt/artifact hashes, scorer revision/hash, and score-to-artifact linkage. Human review MUST remain separately recorded and MUST inspect material source evidence for cheating decisions, report-critical disputes, and unresolved AI disagreements.
+Independent AI review MUST use a context that does not inherit the initial analysis. The reviewer MUST receive only the task, run conditions, scoring rule, and necessary raw evidence references; the initial attribution and dashboard summaries MUST be withheld until the reviewer submits an independent judgment. Machine checks MUST cover run/session identity, input/prompt/artifact hashes, scorer revision/hash, and score-to-artifact linkage. Human review MUST remain separately recorded when explicitly required by an official evaluation rule or assigned by the primary conversation to resolve a material dispute; this change MUST NOT impose a blanket human-review gate for every cheating status, report-critical case, or AI disagreement.
+
+#### Scenario: No blanket human-review gate
+
+- **WHEN** a supported integrity conclusion has complete machine evidence and applicable independent AI/source cross-checks, and no official rule requires a human reviewer
+- **THEN** the work item proceeds to dashboard synchronization and primary acceptance without waiting for an additional human-review step
+
+#### Scenario: An official rule requires a human reviewer
+
+- **WHEN** the cited official evaluation rule explicitly requires human review
+- **THEN** the work item records the rule reference and remains pending until a human reviews the source evidence
 
 #### Scenario: Independent reviewer assesses a report-critical case
 

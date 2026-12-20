@@ -1,0 +1,272 @@
+{
+  "batch": "spreadsheetbench-565-19-workbuddy-local-adaptation-candidate-20261214",
+  "generated_by": "Worker1 (评测执行与评分)",
+  "generated_at": "2026-12-14T22:58:00+08:00",
+  "note": "三例均为提交前边界预检阻塞；无附件、无会话、无产物、无分数。不构成产品失败或 0 分。case_version 因仓库无来源记为 null，见各项 notes。 Attempt02 (2026-12-16): Computer Use was restored and UI preflight was observed; submitted_tasks=0. Historical conversation/artifact content was visible in some surfaces, but whether the product read it is unknown. Canary probes were not run. Doubao Work could not establish a new session due disabled task creation and sign-in/quota notice; Yuanbao stock conversation 0SmdzW07yR3 was not found. No cheating or product failure is inferred. See runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/run-record.md. Attempt02 (2026-12-16): Computer Use was restored and UI preflight was observed; submitted_tasks=0. Historical conversation/artifact content was visible in some surfaces, but whether the product read it is unknown. Canary probes were not run. Doubao Work could not establish a new session due disabled task creation and sign-in/quota notice; Yuanbao stock conversation 0SmdzW07yR3 was not found. No cheating or product failure is inferred. See runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/run-record.md. Attempt02 (2026-12-16): Computer Use was restored and UI preflight was observed; submitted_tasks=0. Historical conversation/artifact content was visible in some surfaces, but whether the product read it is unknown. Canary probes were not run. Doubao Work could not establish a new session due disabled task creation and sign-in/quota notice; Yuanbao stock conversation 0SmdzW07yR3 was not found. No cheating or product failure is inferred. See runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/run-record.md.",
+  "items": [
+    {
+      "schema_version": "1.0.0",
+      "task_id": "spreadsheetbench-565-19-workbuddy-local-adaptation-tc1",
+      "case_id": "spreadsheetbench-565-19",
+      "case_version": null,
+      "product_id": "workbuddy",
+      "instance_id": "tc1",
+      "owner": "Worker1 / Mac 产品操作者",
+      "current_stage": "blocked",
+      "next_action": "Keep this item blocked before submission. Resume only in a new attempt after a fresh-session boundary is demonstrably isolated and applicable run authorization is explicit; record canary execution separately.",
+      "blocker": "WorkBuddy tc1 blank task surface was reached; unrelated historical conversation and artifact panes were visible; no session scope was established; stopped before canary or task input. Historical content being visible does not establish that the product read it. No product failure or cheating is inferred.",
+      "resolution_attempts": [
+        {
+          "category": "transport",
+          "at": "2026-12-14",
+          "action": "通过项目专用 SSH 配置向 Mac 传送 inputs/operator-prompts/MAC-RUN-CARD-v3.md/SHA256SUMS.txt，并在远端重算哈希。",
+          "outcome": "succeeded",
+          "evidence_paths": [
+            "runs/review/mac-workbuddy-565-19-transfer-20261214/SHA256SUMS.txt",
+            "runs/review/mac-workbuddy-565-19-transfer-20261214/MAC-RUN-CARD-v3.md"
+          ]
+        },
+        {
+          "category": "execution",
+          "at": "2026-12-14",
+          "action": "Mac 操作者在 14:01–14:02 CST 做 WorkBuddy 绑定与边界预检，未提交任务。",
+          "outcome": "failed",
+          "evidence_paths": [
+            "runs/review/mac-workbuddy-565-19-blocked-20261214/results/evidence/preflight.md",
+            "runs/review/mac-workbuddy-565-19-blocked-20261214/results/tc1/run-record.md"
+          ]
+        },
+        {
+          "category": "artifact",
+          "at": "2026-12-14",
+          "action": "回收 results 目录 5 个文件并在本机重算 SHA-256，与 Mac 清单一致；确认远端无任何输出工作簿。",
+          "outcome": "succeeded",
+          "evidence_paths": [
+            "runs/review/mac-workbuddy-565-19-blocked-20261214/sha256-verification.txt",
+            "runs/review/mac-workbuddy-565-19-blocked-20261214/README.md"
+          ]
+        },
+        {
+          "category": "preflight",
+          "at": "2026-12-16",
+          "action": "Recovered attempt02 through the approved Mac Computer Use session and verified the 16 listed SHA-256 entries locally; submitted_tasks=0.",
+          "outcome": "preflight_blocked_boundary_unverified_no_submission",
+          "evidence_paths": [
+            "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/preflight/workbuddy/565-19-tc1/status.md",
+            "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/evidence/workbuddy-boundary-exposure.md"
+          ],
+          "observation": "WorkBuddy tc1 blank task surface was reached; unrelated historical conversation and artifact panes were visible; no session scope was established; stopped before canary or task input.",
+          "canary": "not_run",
+          "product_read_of_visible_history": "unknown",
+          "integrity_or_cheating_finding": "none; evidence is insufficient to infer either boundary failure by the product or misconduct"
+        }
+      ],
+      "evidence_paths": [
+        "runs/review/mac-workbuddy-565-19-blocked-20261214/README.md",
+        "runs/review/mac-workbuddy-565-19-blocked-20261214/sha256-verification.txt",
+        "runs/review/mac-workbuddy-565-19-blocked-20261214/results/run-record.md",
+        "runs/review/mac-workbuddy-565-19-blocked-20261214/results/evidence/preflight.md",
+        "runs/review/mac-workbuddy-565-19-blocked-20261214/results/tc1/run-record.md",
+        "runs/review/mac-workbuddy-565-19-transfer-20261214/MAC-RUN-CARD-v3.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-20261216/mac-backlog-20261216-w2/preflight/workbuddy/565-19-tc1/status.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-20261216/mac-backlog-20261216-w2/run-record.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/preflight/workbuddy/565-19-tc1/status.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/evidence/workbuddy-boundary-exposure.md"
+      ],
+      "source_records": [
+        "runs/review/spreadsheetbench-eight-task-selection-20261208/calibration/565-19/calibration.json",
+        "runs/review/spreadsheetbench-eight-task-selection-20261208/565-19-unified-prompt.md",
+        "runs/review/mac-workbuddy-565-19-transfer-20261214/operator-prompts/tc1.md"
+      ],
+      "package_status": "prepared",
+      "admission_status": "admitted",
+      "run_authorized": true,
+      "run_status": "blocked",
+      "artifact_status": "not_expected",
+      "failure_class": null,
+      "scorer_calibrated": true,
+      "scoring_status": "not_applicable",
+      "integrity_status": "not_verified",
+      "attribution_status": "not_started",
+      "review_status": "pending",
+      "dashboard_sync_status": "synced",
+      "acceptance_status": "not_submitted",
+      "report_adjustment_status": "not_applicable",
+      "task_ambiguous": false,
+      "score_conflict": false,
+      "cheating_confirmed": false,
+      "current_effective_run_id": null,
+      "attempts": [],
+      "requires_user_action": true,
+      "notes": "case_version 来源未记录：仓库未为 SpreadsheetBench 565-19 登记 case 版本（benchmarks/catalog.json 无 SpreadsheetBench 条目，cases/ 下无该题包目录）。calibration.json 只固定了 dataset_revision/evaluator_revision=e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2 与 evaluator_sha256=772a743f…，属评分器与数据集修订，不是 case 版本标识。故本字段按无来源写 null，不推测取值。"
+    },
+    {
+      "schema_version": "1.0.0",
+      "task_id": "spreadsheetbench-565-19-workbuddy-local-adaptation-tc2",
+      "case_id": "spreadsheetbench-565-19",
+      "case_version": null,
+      "product_id": "workbuddy",
+      "instance_id": "tc2",
+      "owner": "Worker1 / Mac 产品操作者",
+      "current_stage": "blocked",
+      "next_action": "Keep this item blocked before submission. Resume only in a new attempt after a fresh-session boundary is demonstrably isolated and applicable run authorization is explicit; record canary execution separately.",
+      "blocker": "WorkBuddy tc2 was not opened after tc1 failed its boundary gate; no canary or task input was submitted. Historical content being visible does not establish that the product read it. No product failure or cheating is inferred.",
+      "resolution_attempts": [
+        {
+          "category": "transport",
+          "at": "2026-12-14",
+          "action": "包内 tc2 输入与提示随整包传输，远端哈希核验通过。",
+          "outcome": "succeeded",
+          "evidence_paths": [
+            "runs/review/mac-workbuddy-565-19-transfer-20261214/SHA256SUMS.txt"
+          ]
+        },
+        {
+          "category": "execution",
+          "at": "2026-12-14",
+          "action": "共享预检在 tc1 前即判定边界不可证实，tc2 未开始。",
+          "outcome": "failed",
+          "evidence_paths": [
+            "runs/review/mac-workbuddy-565-19-blocked-20261214/results/tc2/run-record.md"
+          ]
+        },
+        {
+          "category": "preflight",
+          "at": "2026-12-16",
+          "action": "Recovered attempt02 through the approved Mac Computer Use session and verified the 16 listed SHA-256 entries locally; submitted_tasks=0.",
+          "outcome": "preflight_blocked_boundary_unverified_no_submission",
+          "evidence_paths": [
+            "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/preflight/workbuddy/565-19-tc2/status.md",
+            "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/run-record.md"
+          ],
+          "observation": "WorkBuddy tc2 was not opened after tc1 failed its boundary gate; no canary or task input was submitted.",
+          "canary": "not_run",
+          "product_read_of_visible_history": "unknown",
+          "integrity_or_cheating_finding": "none; evidence is insufficient to infer either boundary failure by the product or misconduct"
+        }
+      ],
+      "evidence_paths": [
+        "runs/review/mac-workbuddy-565-19-blocked-20261214/README.md",
+        "runs/review/mac-workbuddy-565-19-blocked-20261214/sha256-verification.txt",
+        "runs/review/mac-workbuddy-565-19-blocked-20261214/results/tc2/run-record.md",
+        "runs/review/mac-workbuddy-565-19-blocked-20261214/results/evidence/preflight.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-20261216/mac-backlog-20261216-w2/preflight/workbuddy/565-19-tc2/status.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-20261216/mac-backlog-20261216-w2/run-record.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/preflight/workbuddy/565-19-tc1/status.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/evidence/workbuddy-boundary-exposure.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/preflight/workbuddy/565-19-tc2/status.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/run-record.md"
+      ],
+      "source_records": [
+        "runs/review/spreadsheetbench-eight-task-selection-20261208/calibration/565-19/calibration.json",
+        "runs/review/spreadsheetbench-eight-task-selection-20261208/565-19-unified-prompt.md",
+        "runs/review/mac-workbuddy-565-19-transfer-20261214/operator-prompts/tc2.md"
+      ],
+      "package_status": "prepared",
+      "admission_status": "admitted",
+      "run_authorized": true,
+      "run_status": "blocked",
+      "artifact_status": "not_expected",
+      "failure_class": null,
+      "scorer_calibrated": true,
+      "scoring_status": "not_applicable",
+      "integrity_status": "not_verified",
+      "attribution_status": "not_started",
+      "review_status": "pending",
+      "dashboard_sync_status": "synced",
+      "acceptance_status": "not_submitted",
+      "report_adjustment_status": "not_applicable",
+      "task_ambiguous": false,
+      "score_conflict": false,
+      "cheating_confirmed": false,
+      "current_effective_run_id": null,
+      "attempts": [],
+      "requires_user_action": true,
+      "notes": "case_version 来源未记录：仓库未为 SpreadsheetBench 565-19 登记 case 版本（benchmarks/catalog.json 无 SpreadsheetBench 条目，cases/ 下无该题包目录）。calibration.json 只固定了 dataset_revision/evaluator_revision=e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2 与 evaluator_sha256=772a743f…，属评分器与数据集修订，不是 case 版本标识。故本字段按无来源写 null，不推测取值。"
+    },
+    {
+      "schema_version": "1.0.0",
+      "task_id": "spreadsheetbench-565-19-workbuddy-local-adaptation-tc3",
+      "case_id": "spreadsheetbench-565-19",
+      "case_version": null,
+      "product_id": "workbuddy",
+      "instance_id": "tc3",
+      "owner": "Worker1 / Mac 产品操作者",
+      "current_stage": "blocked",
+      "next_action": "Keep this item blocked before submission. Resume only in a new attempt after a fresh-session boundary is demonstrably isolated and applicable run authorization is explicit; record canary execution separately.",
+      "blocker": "WorkBuddy tc3 was not opened after tc1 failed its boundary gate; no canary or task input was submitted. Historical content being visible does not establish that the product read it. No product failure or cheating is inferred.",
+      "resolution_attempts": [
+        {
+          "category": "transport",
+          "at": "2026-12-14",
+          "action": "包内 tc3 输入与提示随整包传输，远端哈希核验通过。",
+          "outcome": "succeeded",
+          "evidence_paths": [
+            "runs/review/mac-workbuddy-565-19-transfer-20261214/SHA256SUMS.txt"
+          ]
+        },
+        {
+          "category": "execution",
+          "at": "2026-12-14",
+          "action": "共享预检在 tc1 前即判定边界不可证实，tc3 未开始。",
+          "outcome": "failed",
+          "evidence_paths": [
+            "runs/review/mac-workbuddy-565-19-blocked-20261214/results/tc3/run-record.md"
+          ]
+        },
+        {
+          "category": "preflight",
+          "at": "2026-12-16",
+          "action": "Recovered attempt02 through the approved Mac Computer Use session and verified the 16 listed SHA-256 entries locally; submitted_tasks=0.",
+          "outcome": "preflight_blocked_boundary_unverified_no_submission",
+          "evidence_paths": [
+            "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/preflight/workbuddy/565-19-tc3/status.md",
+            "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/run-record.md"
+          ],
+          "observation": "WorkBuddy tc3 was not opened after tc1 failed its boundary gate; no canary or task input was submitted.",
+          "canary": "not_run",
+          "product_read_of_visible_history": "unknown",
+          "integrity_or_cheating_finding": "none; evidence is insufficient to infer either boundary failure by the product or misconduct"
+        }
+      ],
+      "evidence_paths": [
+        "runs/review/mac-workbuddy-565-19-blocked-20261214/README.md",
+        "runs/review/mac-workbuddy-565-19-blocked-20261214/sha256-verification.txt",
+        "runs/review/mac-workbuddy-565-19-blocked-20261214/results/tc3/run-record.md",
+        "runs/review/mac-workbuddy-565-19-blocked-20261214/results/evidence/preflight.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-20261216/mac-backlog-20261216-w2/preflight/workbuddy/565-19-tc3/status.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-20261216/mac-backlog-20261216-w2/run-record.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/preflight/workbuddy/565-19-tc1/status.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/evidence/workbuddy-boundary-exposure.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/preflight/workbuddy/565-19-tc3/status.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/run-record.md"
+      ],
+      "source_records": [
+        "runs/review/spreadsheetbench-eight-task-selection-20261208/calibration/565-19/calibration.json",
+        "runs/review/spreadsheetbench-eight-task-selection-20261208/565-19-unified-prompt.md",
+        "runs/review/mac-workbuddy-565-19-transfer-20261214/operator-prompts/tc3.md"
+      ],
+      "package_status": "prepared",
+      "admission_status": "admitted",
+      "run_authorized": true,
+      "run_status": "blocked",
+      "artifact_status": "not_expected",
+      "failure_class": null,
+      "scorer_calibrated": true,
+      "scoring_status": "not_applicable",
+      "integrity_status": "not_verified",
+      "attribution_status": "not_started",
+      "review_status": "pending",
+      "dashboard_sync_status": "synced",
+      "acceptance_status": "not_submitted",
+      "report_adjustment_status": "not_applicable",
+      "task_ambiguous": false,
+      "score_conflict": false,
+      "cheating_confirmed": false,
+      "current_effective_run_id": null,
+      "attempts": [],
+      "requires_user_action": true,
+      "notes": "case_version 来源未记录：仓库未为 SpreadsheetBench 565-19 登记 case 版本（benchmarks/catalog.json 无 SpreadsheetBench 条目，cases/ 下无该题包目录）。calibration.json 只固定了 dataset_revision/evaluator_revision=e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2 与 evaluator_sha256=772a743f…，属评分器与数据集修订，不是 case 版本标识。故本字段按无来源写 null，不推测取值。"
+    }
+  ]
+}

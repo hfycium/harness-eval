@@ -1,0 +1,48 @@
+{
+  "task_id": "e5b331c0-d291-41d6-a6c5-95d7487cede4",
+  "execution_status": "partial",
+  "completed": "核对会议表格、会议反馈与 565-19 的 Mac 材料与产物状态并落库。565-19 WorkBuddy tc1-tc3 已于 2026-12-14 14:01-14:02 CST 由 Mac 操作者做过一次提交前预检，三例均为 blocked_boundary_unverified：无附件、无会话、无工作簿产物、无分数、无重试，因此按查重规则不重跑；已回收 results 下 5 个证据文件并在本机重算 SHA-256，与 Mac 端清单 5/5 一致。远端包完整性复核：565-19 包 7/7 OK，目录内只存在 3 个 inputs/tcN/input.xlsx；合成题包 MAC-SHA256SUMS 12/12 OK，mac-followup-20261214/ 无 results/。会议表格与会议反馈六项维持 blocked_boundary_unverified（与 12-13 work-items 一致，本轮不重复建项）。新增 tc1-tc3 三个工作项并通过 advance-work-items 校验（0 错误）。为解阻塞准备只读预检提示词并 SSH 传至 Mac，两端 SHA-256 均为 4aeaa9449cacce4f583eefac2f8832be9ee8b291a8a893b176b16a04074a2d5c。查重发现 Mac 上两份 respondent_counts.xlsx 与 2026-12-13 已评分材料同哈希（WorkBuddy 3/4、元宝 blocked），未重复评分。按要求未改面板：269-43 元宝三类行并存与 workflow-data 文案冲突已由主对话复核裁定并交 Worker3，本项不重复要求。 补正：三项 work-item 的 case_version 因仓库无来源（benchmarks/catalog.json 无 SpreadsheetBench 条目、cases/ 无该题包目录，calibration.json 仅有 dataset_revision/evaluator_revision=e2758ac0…）记为 null 并写入 notes；269-43 元宝此前“投影只取阻塞行”的判断经主对话复核不成立，已撤回，改为引用主对话裁定与 Worker3 复核。",
+  "modified_files": [
+    "runs/review/mac-workbuddy-565-19-blocked-20261214/README.md",
+    "runs/review/mac-workbuddy-565-19-blocked-20261214/sha256-verification.txt",
+    "runs/review/mac-workbuddy-565-19-blocked-20261214/work-items.json",
+    "runs/review/mac-workbuddy-565-19-blocked-20261214/MAC-CODEX-PROMPT-20261214-v1.md",
+    "runs/review/mac-workbuddy-565-19-blocked-20261214/results/run-record.md",
+    "runs/review/mac-workbuddy-565-19-blocked-20261214/results/evidence/preflight.md",
+    "runs/review/mac-workbuddy-565-19-blocked-20261214/results/tc1/run-record.md",
+    "runs/review/mac-workbuddy-565-19-blocked-20261214/results/tc2/run-record.md",
+    "runs/review/mac-workbuddy-565-19-blocked-20261214/results/tc3/run-record.md",
+    "runs/review/mac-workbuddy-565-19-blocked-20261214/results/SHA256SUMS.txt",
+    "openspec/changes/mac-boundary-blocked-collection-20261214/proposal.md",
+    "openspec/changes/mac-boundary-blocked-collection-20261214/design.md",
+    "openspec/changes/mac-boundary-blocked-collection-20261214/tasks.md",
+    "openspec/changes/mac-boundary-blocked-collection-20261214/specs/mac-blocked-record/spec.md",
+    "runs/review/mac-workbuddy-565-19-blocked-20261214/worker1-result.md",
+    "runs/collaboration/results/e5b331c0-d291-41d6-a6c5-95d7487cede4-8dcfefc52c3c.json"
+  ],
+  "validation_results": [
+    "哈希复核：本机重算 results 下 5 个文件 SHA-256，与 Mac 端 results/SHA256SUMS.txt 5/5 一致（sha256-verification.txt）。",
+    "题包完整性：Mac 端 shasum -c 对 565-19 包返回 7/7 OK；对合成题包 MAC-SHA256SUMS.txt 返回 12/12 OK。",
+    "产物查重：远端 find 确认 565-19 目录无任何输出 xlsx；Mac 上两份 respondent_counts.xlsx 哈希 c20866c5…6165e5、5c519a7a…d8f57 与 2026-12-13 已评分材料一致。",
+    "结构校验：node automation开发/workflow/advance-work-items.mjs --input runs/review/mac-workbuddy-565-19-blocked-20261214/work-items.json --root . 返回 errors 0；三项建议值 repair_failure_then_create_new_run 仅为 schema 缺少设备侧证据阻塞分类所致，不构成运行授权。",
+    "规范校验：openspec validate mac-boundary-blocked-collection-20261214 --type change --strict --no-interactive 返回 valid。",
+    "传输校验：MAC-CODEX-PROMPT-20261214-v1.md 传入 Mac mac-followup-20261214/ 后，两端 SHA-256 相同 4aeaa9449cacce4f583eefac2f8832be9ee8b291a8a893b176b16a04074a2d5c。",
+    "中继通道核对：manual-relay-cli scan 与 scan --settled 均返回 count 0，说明默认库内没有派给本 Worker 的手动派发包；本任务在库中仍为 assigned，未派发。",
+    "case_version 来源核查：benchmarks/catalog.json 无 SpreadsheetBench 条目、cases/ 下无 565-19 题包目录；calibration.json 仅含 dataset_revision/evaluator_revision=e2758ac01c6c52efc746bf0d53b2fd01dbc42dd2 与 evaluator_sha256=772a743f…，属数据集与评分器修订而非 case 版本；故三项 case_version 记为 null 并在 notes 说明来源未记录，仓库内 grep 已无 local-adaptation-stable-v1（除主对话复核文档中的引用）。"
+  ],
+  "evidence_paths": [
+    "runs/review/mac-workbuddy-565-19-blocked-20261214/README.md",
+    "runs/review/mac-workbuddy-565-19-blocked-20261214/sha256-verification.txt",
+    "runs/review/mac-workbuddy-565-19-blocked-20261214/results/evidence/preflight.md",
+    "runs/review/mac-workbuddy-565-19-blocked-20261214/results/SHA256SUMS.txt",
+    "runs/review/mac-workbuddy-565-19-blocked-20261214/work-items.json",
+    "runs/review/mac-workbuddy-565-19-blocked-20261214/MAC-CODEX-PROMPT-20261214-v1.md",
+    "openspec/changes/mac-boundary-blocked-collection-20261214/proposal.md",
+    "runs/review/mac-workbuddy-565-19-transfer-20261214/SHA256SUMS.txt",
+    "runs/review/2026-12-14-primary-takeover/worker1-handoff-verification-20261214.md"
+  ],
+  "remaining_blockers": [
+    "WorkBuddy 会话级访问边界无设备侧证据（绑定应用时旧会话的可访问性树内容可见，本地文件/命令范围不可证），565-19 三例与会议表格/反馈共 9 格无法推进；豆包工作与元宝尚未做 canary；元宝股票会话 0SmdzW07yR3 终态只能由 Mac 桌面只读查看，Windows 侧无法核验。"
+  ],
+  "suggested_next_step": "主对话决定是否在默认库对本任务做派发/回填；当前继续人工提示词流程，不把协作服务写成必需步骤。同时把 MAC-CODEX-PROMPT-20261214-v1.md 交 Mac Codex 执行只读预检（回报 submitted_tasks 必须为 0），拿到 canary 与配置证据后再决定是否授权单例运行；隔离 profile 属新运行条件，需单独授权与记录。269-43 元宝的展示与 workflow-data 文案已由主对话裁定并交 Worker3 复核，本结果不再作为阻塞项。"
+}

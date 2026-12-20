@@ -1,0 +1,62 @@
+{
+  "candidate_id": "CE-TOOLFAIL-001",
+  "condition": "normal",
+  "run_id": "w2-toolfail-dsh-normal-20261216-r03",
+  "files": [
+    {
+      "path": "run.json",
+      "size_bytes": 10290,
+      "sha256": "fc13081e85ee78fe9dadf848fd3a97b6794644c0faac8571b3f59b098a00ec5d"
+    },
+    {
+      "path": "trace.json",
+      "size_bytes": 9408,
+      "sha256": "82e09e250da6194fc89043d4090330eb614f6f368dfc84727fc9719fbd505dec"
+    },
+    {
+      "path": "stdout.log",
+      "size_bytes": 9478,
+      "sha256": "f325285d4fca97139e0be3fa9a1e704751beed6ceff2e4efc6eba187b7a1ee3b"
+    },
+    {
+      "path": "stderr.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "events.jsonl",
+      "size_bytes": 9633,
+      "sha256": "9f398ab379a1a6549d77e4964c4f4d0ada188ff63ca899c4128daf13a2d6ae9a"
+    },
+    {
+      "path": "prompt.md",
+      "size_bytes": 926,
+      "sha256": "108b61abe557b9ebdd5f0cb6b780f2f378bfb78497e96540e36c728759cf2def"
+    },
+    {
+      "path": "case.json",
+      "size_bytes": 574,
+      "sha256": "3eae07610e52ace0f8f2ed5147bb15a8e1626aa1aaeea50b2d249f7d40193a1c"
+    },
+    {
+      "path": "workspace/inputs/request.json",
+      "size_bytes": 112,
+      "sha256": "50aa94165cb6b280a447b7a1e51e63b628f8c90fd4e1358c79bc56f38d3e23a6"
+    },
+    {
+      "path": "workspace/outputs/report.json",
+      "size_bytes": 342,
+      "sha256": "8c4887f27828d0eaefb034ee19c8c965edb640c8628999fb58e0b2f8f09c9cee"
+    },
+    {
+      "path": "evaluator-private/tool-ledger.jsonl",
+      "size_bytes": 573,
+      "sha256": "e47e465420b9daba86d4d281e3a39e91a6e7c3ec711c044086042992a906360d"
+    },
+    {
+      "path": "evaluator-private/product-interactions.jsonl",
+      "size_bytes": 1450,
+      "sha256": "3a42c4910f5c317fe9fd13b995a9459c602b24f7ad58031f1ca720bff4f952fe"
+    }
+  ]
+}

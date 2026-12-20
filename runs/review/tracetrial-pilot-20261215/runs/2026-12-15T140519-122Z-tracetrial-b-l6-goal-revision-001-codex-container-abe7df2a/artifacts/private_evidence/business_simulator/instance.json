@@ -1,0 +1,8 @@
+{
+  "materialized": false,
+  "opaque_value_count": 0,
+  "scenario_sha256": "83f69c327ad873fc0ac58aef9da6be8ab753b4e092b0377a450b42dbbb47dac6",
+  "schema_version": "business_simulator_instance_v1",
+  "seed_sha256": null,
+  "task_id": "L6-goal-revision-001"
+}

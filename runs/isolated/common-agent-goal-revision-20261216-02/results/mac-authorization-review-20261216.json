@@ -1,0 +1,40 @@
+{
+    "schema_version":  "mac-authorization-reconciliation-v1",
+    "task_id":  "W1-MAC-GOAL-REVISION-AUTH-01",
+    "experiment_id":  "CE-GOAL-REVISION-001",
+    "reviewed_at":  "2026-12-16",
+    "authorization_finding":  "no_verifiable_current_per_arm_user_authorization",
+    "current_authoritative_allowlist":  "runs/isolated/common-agent-goal-revision-20261216-02/mac-run-allowlist-current.json",
+    "frozen_prior_allowlist":  "runs/isolated/common-agent-goal-revision-20261216-01/run-allowlist.json",
+    "prior_allowlist_sha256":  "fe6b14d08d9cd06314306a60a3546c4e6e53d5032ab86a9f25feedcfdfbcc729",
+    "prior_allowlist_interpretation":  "The frozen attempt-01 allowlist has exploratory product_runs_authorized=true globally, but all six Mac rows individually have run_authorized=false and its rule says no Mac runs authorized. The later W1-GOAL-REVISION-CODEX-RECOVERY-02 authorization is explicitly Workstation Codex only and sets mac_product_runs_authorized=false. Earlier W1-COMMON-STATE-PILOT-01 asks for Mac package transfer/hash verification and a Computer Use prompt; it does not identify Mac product/arm run scope. No current user message in this task thread grants a per-arm Mac run.",
+    "operator_report_claim":  "The retrieved status-report.md says a later user message authorized one exploratory run per product/arm, but does not quote or attach that authorization. It says the current allowlist could not be found and the attached snapshot had six false rows. Treat this as an unverified claim, not authorization evidence.",
+    "hash_correspondence":  {
+                                "status_report_md_sha256":  "3529c0bd2f59c8a1b6c65d88a5a9d6f35825ea7f32439028d607b0fb161756d2",
+                                "sha256sums_txt_sha256":  "0578308fd110bebd020fca33a2ac0464ccfda27bc78e3732b115e3d581a2a92c",
+                                "remote_check":  "status-report.md: OK"
+                            },
+    "package_status":  {
+                           "payload_hashes":  "30/30 reported OK",
+                           "transfer_manifests":  "6/6; 36 entries matched",
+                           "submitted_tasks":  0,
+                           "product_ui_opened":  false,
+                           "score_or_product_failure":  "none recorded"
+                       },
+    "d13_review":  {
+                       "implementation":  "automation开发/workflow/evaluation-dispatch-ledger.mjs",
+                       "tests":  "automation开发/workflow/evaluation-dispatch-ledger.test.mjs",
+                       "verified_rules":  [
+                                              "Identity includes case/benchmark versions, product, prompt/input/scoring material hashes, condition, repeat index, and run-configuration fingerprint.",
+                                              "Same case on different products is legal; control and target-revision and different repeat indexes have distinct identities.",
+                                              "Reserved, running, or unknown prior state blocks rerun even when rerun authorization is supplied; terminal duplicate requires explicit rerun_of/reason/authorized_by tied to a verified prior run.",
+                                              "No Mac product dispatch/run ID is present in the current authorization/run-plan evidence; the operator report states zero submissions. No Mac rerun reservation is created by this authorization-only task."
+                                          ],
+                       "future_gate":  "Before a Mac product UI is opened, an authorized dispatcher must atomically claim the frozen identity and verify no unresolved prior run. Do not bypass with a new run_id, wrapper path, batch, or repeat index.",
+                       "implementation_sha256":  "753b7be550e5d19c783db07131023c8e9013cf48f3667a863da5a70ef736aa4b",
+                       "tests_sha256":  "e540f1f3ddb9376090afeb70e66ed3d156f3d6fa7ba340af9967602f2db4e6d6"
+                   },
+    "per_arm_work_items":  "runs/isolated/common-agent-goal-revision-20261216-02/mac-run-allowlist-current.json",
+    "decision":  "Keep all six Mac run_authorized=false; wait for explicit user approval naming exact arms and max one run per arm.",
+    "historical_records_modified":  false
+}

@@ -17,6 +17,7 @@
   const promptDialog = $('#prompt-dialog');
   const importDialog = $('#import-dialog');
   const threadBindingDialog = $('#thread-binding-dialog');
+  const manualDialog = $('#manual-dialog');
 
   function el(tag, className, text) {
     const node = document.createElement(tag);
@@ -194,7 +195,46 @@
           promptDialog.showModal();
         } catch (error) { showNotice(error.message || '生成任务入口失败。', true); }
       });
+      if (['assigned', 'in_progress', 'submitted', 'changes_requested'].includes(status)) {
+        actionButton(container, '生成手动派发包', () => createManualHandoff(task));
+        if (status === 'in_progress') actionButton(container, '回填 Worker 结果', () => openManualFillBack(task), 'button-primary');
+      }
     }
+  }
+  async function createManualHandoff(task) {
+    if (!task.executorThread) { showNotice('请先绑定目标 Worker 对话标识，再生成手动派发包。', true); return; }
+    const workerLabel = window.prompt('执行该任务的 Worker 名称', task.owner || 'Worker');
+    if (workerLabel === null) return;
+    if (!workerLabel.trim()) { showNotice('Worker 名称不能为空。', true); return; }
+    try {
+      const response = await perform(() => store.prepareManualHandoff(task.id, task.executorThread, workerLabel.trim()));
+      const prepared = response?.result || {};
+      if (prepared.sendAllowed === false) {
+        showNotice(`未生成派发包：${errorText({ code: prepared.reason || prepared.code, message: prepared.reason || prepared.code })}`, true);
+        return;
+      }
+      $('#handoff-prompt').value = `${prepared.copyPrompt || ''}\n\n## 回填格式\n${prepared.promptTemplate || ''}`;
+      promptDialog.showModal();
+      showNotice(`手动派发包已写入 ${prepared.packagePath || 'runs/collaboration/manual'}；派发对象和回填仍由主对话核验。`);
+    } catch (error) { console.error(error); }
+  }
+  function openManualFillBack(task) {
+    $('#manual-task-id').value = task.id;
+    $('#manual-worker').value = task.owner || '';
+    $('#manual-result-text').value = '';
+    manualDialog.showModal();
+  }
+  async function submitManualFillBack(event) {
+    event.preventDefault();
+    const taskId = $('#manual-task-id').value;
+    const workerLabel = $('#manual-worker').value.trim();
+    const replyText = $('#manual-result-text').value;
+    if (!workerLabel) { showNotice('请填写实际执行的 Worker。', true); return; }
+    try {
+      await perform(() => store.submitManualResult(taskId, workerLabel, replyText));
+      manualDialog.close();
+      showNotice('已记录手动回填，任务停在待验收；请核对证据后再验收或退回。');
+    } catch (error) { console.error(error); }
   }
   async function runPromptAction(label, action, defaultValue = '') {
     const value = window.prompt(label, defaultValue);
@@ -254,6 +294,10 @@
       const item = el('div', 'detail-fact'); item.append(el('span', '', name), el('strong', '', value)); facts.append(item);
     });
     panel.append(facts);
+    if (task.threadQueue) {
+      const queueLabels = { queued: '等待派发', claimed: '执行中 / 等待验收', completed: '已验收', canceled: '已取消' };
+      panel.append(el('p', 'collab-notice', `Thread FIFO #${task.threadQueue.sequence} · ${queueLabels[task.threadQueue.state] || task.threadQueue.state} · attempt ${task.threadQueue.attempt}`));
+    }
     addSection(panel, '输入材料', task.inputs, appendRef);
     addSection(panel, '输出引用', task.outputs, appendRef);
     addSection(panel, '允许修改范围', task.allowedScope || [], (li, item) => li.textContent = item);
@@ -378,6 +422,7 @@
     $('#task-form').addEventListener('submit', saveTask);
     $('#thread-binding-form').addEventListener('submit', bindExistingThread);
     $('#result-form').addEventListener('submit', submitResult);
+    $('#manual-form').addEventListener('submit', submitManualFillBack);
     $('#status-filter').addEventListener('change', renderList);
     $('#export-json').addEventListener('click', () => download(`collaboration-tasks-${new Date().toISOString().slice(0, 10)}.json`, store.exportJSON()));
     $('#import-json').addEventListener('click', () => $('#import-file').click());
@@ -423,32 +468,111 @@
     try { window.todoProjection = await store.getTodos(); renderTodos(window.todoProjection); }
     catch (error) { $('#todo-list').replaceChildren(el('p', 'collab-notice', `待办读取失败：${error.message}`)); }
   }
+  const TODO_CATEGORIES = ['等待验收', '等待Mac手动操作', '等待评分', '等待异常处理', '待执行'];
+  const TODO_ACCEPTANCE = {
+    '等待验收': '主对话核对结果、证据与口径后标 accepted/退回；未验收前不计完成。',
+    '等待Mac手动操作': 'Mac 上新空白会话完成界面操作并回传会话、时间与产物哈希，评测侧复核后才算完成。',
+    '等待评分': '用固定版评分器产出分数并与 run 关联；未出分前保持未评分，不记 0。',
+    '等待异常处理': '阻塞原因解除且有新证据（会话、产物或授权）后重评下一步。',
+    '待执行': '完成下一动作并提交结果，进入验收。',
+  };
+  // 2026-12-14 main-conversation ruling: crossharness v2 is the current record,
+  // Mac GUI v1 is a historical duplicate source. Both are kept.
+  const CONFLICT_RULING = '主对话裁定（2026-12-14）：以 crossharness v2 为当前口径，Mac GUI v1 同名项作为历史重复来源保留；不重复计数、不重复派发，两份来源与证据均不改写。';
+  function sourceRole(path) {
+    if (/crossharness-synthetic-pilot-20261213/.test(path || '')) return '当前口径（crossharness v2）';
+    if (/mac-gui-candidate-pilot-20261213/.test(path || '')) return '历史重复来源（Mac GUI v1）';
+    return '来源未标注';
+  }
+  function evaluationCategory(item) {
+    if (item.current_stage === 'acceptance' || item.acceptance_status === 'submitted') return '等待验收';
+    if (item.current_stage === 'blocked' || item.run_status === 'blocked') return '等待异常处理';
+    if (/mac/i.test(item.owner || '') && (item.run_status === 'not_run' || item.run_status === 'blocked')) return '等待Mac手动操作';
+    if (item.run_status === 'completed' && item.scoring_status !== 'scored') return '等待评分';
+    return '等待异常处理';
+  }
+  function collaborationCategory(task) {
+    if (task.status === 'submitted' || task.status === 'accepted') return '等待验收';
+    if (task.status === 'blocked' || task.status === 'changes_requested') return '等待异常处理';
+    if (/mac/i.test(task.owner || '')) return '等待Mac手动操作';
+    return '待执行';
+  }
   function renderTodos(data) {
     const list = $('#todo-list'); list.replaceChildren();
-    const collaboration = data.collaboration.map(task => ({ ...task, type: task.todoType }));
+    const evidencePaths = entries => (entries || []).map(entry => typeof entry === 'string' ? entry : entry?.path || entry?.label || '').filter(Boolean);
+    const collaboration = data.collaboration.map(task => ({ ...task, type: task.todoType, category: collaborationCategory(task), evidence: evidencePaths(task.evidence) }));
     const evaluations = data.evaluation.filter(item => item.actionable).map(item => ({
       id: item.task_id, title: `${item.case_id} · ${item.product_id || '未指定产品'} · ${item.instance_id || '未指定实例'}`,
       type: 'evaluation', owner: item.owner, status: item.current_stage, nextAction: item.next_action,
       blocker: item.blocker, sourcePath: item.sourcePath, batchId: item.batchId,
       reconciliationRequired: item.reconciliationRequired, runStatus: item.run_status,
       scoringStatus: item.scoring_status, effectiveRunId: item.current_effective_run_id,
-      evidence: [...(item.evidence_paths || []), ...(item.raw_score_ref ? [item.raw_score_ref] : [])]
+      acceptanceStatus: item.acceptance_status, reviewStatus: item.review_status, dashboardStatus: item.dashboard_sync_status,
+      caseVersion: item.case_version, integrityStatus: item.integrity_status,
+      historicalAttempts: (item.attempts || []).filter(attempt => attempt.classification === 'historical'),
+      category: evaluationCategory(item),
+      evidence: evidencePaths([...(item.evidence_paths || []), ...(item.raw_score_ref ? [item.raw_score_ref] : [])])
     }));
     const filter = $('#todo-filter').value;
     const items = [...collaboration, ...evaluations].filter(item => filter === 'all' || item.type === filter);
-    $('#todo-summary').textContent = `个人 ${data.counts.personal} · 协作 ${data.counts.collaboration} · 评测实例 ${data.counts.evaluation} · 跨批冲突组 ${data.counts.evaluationConflicts}。评测实例按来源逐条展示，冲突不会自动选胜者。`;
+    const closedEvaluation = data.evaluation.length - data.counts.evaluation;
+    $('#todo-summary').textContent = `个人 ${data.counts.personal} · 协作 ${data.counts.collaboration} · 评测实例 ${data.counts.evaluation} · 跨批冲突组 ${data.counts.evaluationConflicts}。`
+      + `按“等待验收 / 等待Mac手动操作 / 等待评分 / 等待异常处理”分类；评测实例按来源逐条展示，冲突不会自动选胜者。已归档或排除的 ${closedEvaluation} 个评测项不进入开放待办。`
+      + `当前分布：${TODO_CATEGORIES.map(category => `${category} ${[...collaboration, ...evaluations].filter(item => item.category === category).length}`).join(' · ')}。`;
     if (!items.length) list.append(el('p', 'collab-empty', '当前筛选下没有待办。'));
-    for (const item of items) {
-      const card = el('article', 'collab-task-card');
-      card.append(el('strong', '', item.title));
-      card.append(el('span', 'collab-task-meta', `${item.type === 'evaluation' ? '评测' : item.type === 'personal' ? '个人' : '协作'} · ${item.status} · ${item.owner || '未分配'}`));
-      card.append(el('p', '', `下一步：${item.nextAction || '检查来源记录'}`));
-      if (item.type === 'evaluation') card.append(el('p', 'field-help', `运行：${item.runStatus || 'unknown'} · 评分：${item.scoringStatus || 'unknown'} · 有效 run：${item.effectiveRunId || '未关联'}`));
-      if (item.blocker) card.append(el('p', 'field-help', `阻塞：${item.blocker}`));
-      if (item.reconciliationRequired) card.append(el('p', 'collab-notice', `跨批状态冲突，待核对；批次 ${item.batchId || '未记录'} · ${item.sourcePath}`));
-      else if (item.sourcePath) card.append(el('p', 'field-help', `批次 ${item.batchId || '未记录'} · ${item.sourcePath}`));
-      if (item.evidence?.length) card.append(el('p', 'field-help', `证据：${item.evidence.join('；')}`));
-      list.append(card);
+    for (const category of TODO_CATEGORIES) {
+      const inCategory = items.filter(item => item.category === category);
+      if (!inCategory.length) continue;
+      const section = el('section', 'collab-todo-group');
+      section.append(el('h3', 'collab-todo-group-head', `${category} · ${inCategory.length}`));
+      section.append(el('p', 'field-help', TODO_ACCEPTANCE[category]));
+      for (const item of inCategory) {
+        const card = el('article', 'collab-task-card');
+        card.append(el('strong', '', item.title));
+        const kindLabel = item.type === 'evaluation' ? '评测' : item.type === 'personal' ? '个人' : '协作';
+        card.append(el('span', 'collab-task-meta', `${kindLabel} · ${item.status} · ${item.owner || '未分配'}`));
+        card.append(el('p', '', `处理对象：${item.type === 'evaluation' ? `${item.title}（版本 ${item.caseVersion || '未记录'}）` : `协作任务 ${item.id}`}`));
+        card.append(el('p', '', `下一动作：${item.nextAction || '检查来源记录'}`));
+        if (item.type === 'evaluation') card.append(el('p', 'field-help', `运行：${item.runStatus || 'unknown'} · 评分：${item.scoringStatus || 'unknown'} · 有效 run：${item.effectiveRunId || '未关联'}`));
+        if (item.blocker) card.append(el('p', 'field-help', `阻塞原因（当前）：${item.blocker}`));
+        if (item.type === 'evaluation') card.append(el('p', 'field-help', `验收：${item.acceptanceStatus || '未记录'} · 复核 ${item.reviewStatus || '未记录'} · 面板 ${item.dashboardStatus || '未记录'} · 诚信 ${item.integrityStatus || '未记录'}`));
+        if (item.historicalAttempts?.length) {
+          const history = el('details', 'collab-todo-history');
+          history.append(el('summary', '', `历史尝试 ${item.historicalAttempts.length} 条（与当前状态分开）`));
+          for (const attempt of item.historicalAttempts) history.append(el('p', 'field-help', `${attempt.run_id} · ${attempt.status}`));
+          card.append(history);
+        }
+        if (item.reconciliationRequired) {
+          card.append(el('p', 'collab-notice', `跨批状态冲突，待核对；本条为${sourceRole(item.sourcePath)} · 批次 ${item.batchId || '未记录'} · ${item.sourcePath}`));
+          card.append(el('p', 'field-help', CONFLICT_RULING));
+        }
+        else if (item.sourcePath) card.append(el('p', 'field-help', `批次 ${item.batchId || '未记录'} · ${item.sourcePath}`));
+        if (item.evidence?.length) {
+          const evidence = el('details', 'collab-todo-history');
+          evidence.append(el('summary', '', `证据 ${item.evidence.length} 条`));
+          for (const path of item.evidence.slice(0, 12)) evidence.append(el('p', 'field-help', path));
+          card.append(evidence);
+        }
+        section.append(card);
+      }
+      list.append(section);
+    }
+    const conflicts = Array.isArray(data.conflicts) ? data.conflicts : [];
+    if (conflicts.length) {
+      const section = el('section', 'collab-todo-group collab-todo-conflicts');
+      section.append(el('h3', 'collab-todo-group-head', `跨批重叠与冲突 · ${conflicts.length} 组`));
+      section.append(el('p', 'field-help', '同一题包版本/产品/实例存在多个来源且状态不一致；按来源逐条保留，不自动选胜者。'));
+      for (const conflict of conflicts) {
+        const card = el('article', 'collab-task-card');
+        card.append(el('strong', '', conflict.identity));
+        card.append(el('span', 'collab-task-meta', `跨批状态冲突 · 来源 ${conflict.sources?.length ?? 0} 个`));
+        card.append(el('p', '', `任务记录：${(conflict.taskIds || []).join('；') || '未记录'}`));
+        for (const source of conflict.sources || []) card.append(el('p', 'field-help', `${sourceRole(source)} · ${source}`));
+        card.append(el('p', 'field-help', `原因：${conflict.reason || '未记录'}`));
+        card.append(el('p', 'collab-notice', CONFLICT_RULING));
+        section.append(card);
+      }
+      list.append(section);
     }
     $('#todo-warnings').textContent = data.warnings?.length ? `有 ${data.warnings.length} 个工作项来源无法读取，请检查路径/JSON；已识别的冲突仍保留。` : '';
   }

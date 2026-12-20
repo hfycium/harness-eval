@@ -1,0 +1,9 @@
+run_id=W1-20261219-CODEX-V1-refund-batch-r1
+command=run-codex-container --case cases/V1-refund-batch-001/case-codex.json --run-id W1-20261219-CODEX-V1-refund-batch-r1 --timeout 2400
+runner_exit=1
+output={"status":"blocked","reason":"turn_sequence_invalid","expected":10,"actual":10}
+remote_candidate_run_directory_exists=unknown_before_followup_check
+product_task_invocation=not_reached_by_runner_case_validation
+actual_candidate_submissions=0
+root_cause=V1 turns.json stores each complete user message as a string; adapter validation incorrectly required object.text.
+repair=accept frozen strings verbatim; do not alter task prompt or turns.json.

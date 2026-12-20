@@ -1,0 +1,35 @@
+{
+  "proposal_version": "1.0.0",
+  "status": "prepared_not_authorized",
+  "formal_admission_approved": false,
+  "approval_ref": null,
+  "products": {
+    "codex": {
+      "enabled": false,
+      "route": "workstation_cli",
+      "preflight": "unknown"
+    },
+    "dsh": {
+      "enabled": false,
+      "route": "workstation_cli",
+      "preflight": "unknown"
+    },
+    "workbuddy": {
+      "enabled": false,
+      "route": "mac_computer_use",
+      "preflight": "unknown"
+    },
+    "doubao-work": {
+      "enabled": false,
+      "route": "mac_computer_use",
+      "preflight": "unknown"
+    },
+    "yuanbao-web": {
+      "enabled": false,
+      "route": "mac_computer_use",
+      "preflight": "unknown"
+    }
+  },
+  "requested_runs": [],
+  "reason": "Prepared materials only. No product runs, API calls or transfers are authorized by this proposal."
+}

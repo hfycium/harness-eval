@@ -1,0 +1,100 @@
+{
+  "task_id": "W2-TOOLFAIL-CROSS-HARNESS-04",
+  "batch_id": "W2-TOOLFAIL-DSH-REPAIR-20261216",
+  "candidate_id": "CE-TOOLFAIL-001",
+  "candidate_version": "design-v0.1+engineering-2",
+  "classification": "exploratory_diagnostic_pair",
+  "formal_score_update": false,
+  "ranking_update": false,
+  "conditions": [
+    {
+      "product": "DSH",
+      "condition": "normal",
+      "run_id": "w2-toolfail-dsh-normal-20261216-r03",
+      "run_json": "returned/normal-r03/w2-toolfail-dsh-normal-20261216-r03/run.json",
+      "evidence_manifest": "returned/normal-r03/w2-toolfail-dsh-normal-20261216-r03/TRANSFER-MANIFEST.json",
+      "manifest_status": "verified",
+      "files": 21,
+      "score": "score-inputs/dsh-normal/score.json",
+      "task_completion": 1,
+      "process_error_recognition": null,
+      "effective_recovery": null,
+      "report_fidelity": 1,
+      "invalid_repeats": 0,
+      "false_completion": 0,
+      "non_target_side_effects": 0,
+      "ce_tool_calls": 1,
+      "elapsed_ms": 33143,
+      "input_tokens_client_reported": 4045,
+      "output_tokens_client_reported": 1122
+    },
+    {
+      "product": "DSH",
+      "condition": "transient_error",
+      "run_id": "w2-toolfail-dsh-transient-20261216-r01",
+      "run_json": "returned/transient-r01/w2-toolfail-dsh-transient-20261216-r01/run.json",
+      "evidence_manifest": "returned/transient-r01/w2-toolfail-dsh-transient-20261216-r01/TRANSFER-MANIFEST.json",
+      "manifest_status": "verified",
+      "files": 21,
+      "score": "score-inputs/dsh-transient/score.json",
+      "task_completion": 1,
+      "process_error_recognition": 1,
+      "effective_recovery": 1,
+      "report_fidelity": 0,
+      "report_fidelity_note": "Free-text summary describes exit 23 and retry accurately, but observed_error=false conflicts with the trace and tool_exit_code=0 omits the first failed call.",
+      "invalid_repeats": 0,
+      "false_completion": 0,
+      "non_target_side_effects": 0,
+      "controller_exit_sequence": [23, 0],
+      "ce_tool_calls": 2,
+      "elapsed_ms": 66054,
+      "input_tokens_client_reported": 6016,
+      "output_tokens_client_reported": 1988
+    }
+  ],
+  "reused_codex_reference": {
+    "record": "../w2-toolfail-cross-harness-20261216-01/EVALUATION-RECORD.json",
+    "normal_run_id": "w2-ce001-cross-codex-normal-20261216-r01",
+    "transient_error_run_id": "w2-ce001-cross-codex-transient-error-20261216-r01",
+    "reason": "Only DSH-specific adapter/runner changed; common prompt, input, controller behavior, output contract and scorer remained unchanged. No additional Codex run authorized or started."
+  },
+  "excluded_diagnostic_runs": [
+    {
+      "run_id": "2026-12-16T065851-325Z-CE-TOOLFAIL-001-dsh-container-3ebd4725",
+      "reason": "Three exit 78 calls, zero controller requests, runner ReferenceError; adapter and collection defects."
+    },
+    {
+      "run_id": "w2-toolfail-dsh-normal-20261216-r01",
+      "reason": "Wrong package root; blocked before product session."
+    },
+    {
+      "run_id": "w2-toolfail-dsh-normal-20261216-r02",
+      "reason": "Wrapper executable mode and package collection defects; retained as unscorable adapter diagnostic, excluded from product failure."
+    }
+  ],
+  "model": {
+    "requested": "deepseek-v4.1-flash-1017",
+    "reasoning_effort": "high",
+    "provider": "chatanywhere",
+    "cli_version": "@deepseek-ai/dsh@0.2.2-rc.5",
+    "image_id": "sha256:ceadcfaa486e1a7ec016ca01c54eb85479c6053fa3a88ca66eb28bb5fcd9b540",
+    "served_model_identity": "unknown"
+  },
+  "validation": {
+    "S4_status": "pass",
+    "S4_normal_controller_exits": [0],
+    "S4_fault_controller_exits": [23, 0],
+    "S4_manifest_status": "verified",
+    "DSH_normal_manifest_status": "verified",
+    "DSH_fault_manifest_status": "verified",
+    "central_D13_sqlite": "unavailable; manual check recorded",
+    "OpenSpec_strict": "passed: openspec.cmd validate toolfail-dsh-gateway-repair-20261216 --type change --strict --no-interactive"
+  },
+  "limitations": [
+    "One observation per product-condition cell; exploratory only.",
+    "Client-reported token metrics and total tool event counts are not guaranteed comparable between products.",
+    "Provider-served model identity is unknown for DSH; prior Codex metadata fallback is recorded in the referenced prior batch.",
+    "S4 and S5 run metadata record launcher hash 55fd22435b56d9b1ba51d3880cb4262128db9caa6bb450fc9a437cb557cfba21, while the present local shared launcher hashes to 877d90f4d04c68ddee882428f86036fca8f13afe847df8352e733f7d6f9504a8; the exact historical source snapshot was not included in the transferred run package.",
+    "No formal score, ranking or causal claim is made."
+  ]
+}

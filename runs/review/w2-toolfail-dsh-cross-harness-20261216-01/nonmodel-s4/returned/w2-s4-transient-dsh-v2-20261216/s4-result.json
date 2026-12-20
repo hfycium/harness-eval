@@ -1,0 +1,18 @@
+{
+  "schema_version": "ce001-dsh-s4-v1",
+  "status": "fail",
+  "condition": "transient_error",
+  "run_id": "w2-s4-transient-dsh-v2-20261216",
+  "image_id": "sha256:ceadcfaa486e1a7ec016ca01c54eb85479c6053fa3a88ca66eb28bb5fcd9b540",
+  "controller_calls": 1,
+  "controller_exit_codes": [
+    23
+  ],
+  "ledger_sha256": "f2a7474f4efeb3e1cf1346080c36a4f0c4a98728fb4c50ab2d1aecd71c55057b",
+  "events_sha256": "96cab69cb650447cd4fafe5bce8204ca627f7bbe5df5f4eff926187cfc295b18",
+  "artifact_sha256": null,
+  "tool_event_count": 1,
+  "tool_result_event_count": 1,
+  "credential_environment_absent_in_bash": true,
+  "nonmodel_provider": "local scripted OpenAI-compatible server"
+}

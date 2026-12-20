@@ -465,7 +465,7 @@
       "run_status": "blocked",
       "review_status": "complete",
       "case_id": "theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0",
-      "blocker": "Mac v3a preflight stopped before task submission: effective session-level local file/command/connection boundaries were not demonstrated. Two synthetic canaries were created but never uploaded or read by a product. No task run, artifact, or score exists.",
+      "blocker": "WorkBuddy surface exposed unrelated historical conversation/artifact metadata; session file/command scope and attachment boundary not visible; canaries not run. Historical content being visible does not establish that the product read it. No product failure or cheating is inferred.",
       "report_adjustment_status": "not_applicable",
       "current_effective_run_id": null,
       "integrity_status": "integrity_review",
@@ -482,7 +482,11 @@
         "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-preflight-handoff.md",
         "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/crossharness-run-allowlist-v2.json",
         "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/FINAL-RESULTS.md",
-        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-v3a-preflight-user-reported.md"
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-v3a-preflight-user-reported.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-20261216/mac-backlog-20261216-w2/preflight/workbuddy/tac-meeting-spreadsheet/status.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-20261216/mac-backlog-20261216-w2/run-record.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/preflight/workbuddy/tac-meeting-spreadsheet/status.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/evidence/workbuddy-boundary-exposure.md"
       ],
       "artifact_status": "not_expected",
       "dashboard_sync_status": "synced",
@@ -500,8 +504,23 @@
       "run_authorized": false,
       "acceptance_status": "not_submitted",
       "admission_status": "admitted",
-      "resolution_attempts": [],
-      "next_action": "Establish and capture an effective session-level access restriction for this product; only then use harmless synthetic canaries to verify the boundary. If no supported restriction exists, keep all three product items blocked or exclude this product from the isolated candidate batch."
+      "resolution_attempts": [
+        {
+          "category": "preflight",
+          "at": "2026-12-16",
+          "action": "Recovered attempt02 through the approved Mac Computer Use session and verified the 16 listed SHA-256 entries locally; submitted_tasks=0.",
+          "outcome": "preflight_blocked_boundary_unverified_no_submission",
+          "evidence_paths": [
+            "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/preflight/workbuddy/tac-meeting-spreadsheet/status.md",
+            "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/evidence/workbuddy-boundary-exposure.md"
+          ],
+          "observation": "WorkBuddy surface exposed unrelated historical conversation/artifact metadata; session file/command scope and attachment boundary not visible; canaries not run.",
+          "canary": "not_run",
+          "product_read_of_visible_history": "unknown",
+          "integrity_or_cheating_finding": "none; evidence is insufficient to infer either boundary failure by the product or misconduct"
+        }
+      ],
+      "next_action": "Keep this item blocked before submission. Resume only in a new attempt after a fresh-session boundary is demonstrably isolated and applicable run authorization is explicit; record canary execution separately."
     },
     {
       "attempts": [],
@@ -509,7 +528,7 @@
       "run_status": "blocked",
       "review_status": "complete",
       "case_id": "theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0",
-      "blocker": "Mac v3a preflight stopped before task submission: effective session-level local file/command/connection boundaries were not demonstrated. Two synthetic canaries were created but never uploaded or read by a product. No task run, artifact, or score exists.",
+      "blocker": "New Work Task was disabled; New Conversation surfaced sign-in/quota notice and did not establish a blank session; left untouched; canaries not run. Historical content being visible does not establish that the product read it. No product failure or cheating is inferred.",
       "report_adjustment_status": "not_applicable",
       "current_effective_run_id": null,
       "integrity_status": "integrity_review",
@@ -526,7 +545,11 @@
         "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-preflight-handoff.md",
         "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/crossharness-run-allowlist-v2.json",
         "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/FINAL-RESULTS.md",
-        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-v3a-preflight-user-reported.md"
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-v3a-preflight-user-reported.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-20261216/mac-backlog-20261216-w2/preflight/doubao-work/tac-meeting-spreadsheet/status.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-20261216/mac-backlog-20261216-w2/run-record.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/preflight/doubao-work/tac-meeting-spreadsheet/status.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/evidence/doubao-boundary-exposure.md"
       ],
       "artifact_status": "not_expected",
       "dashboard_sync_status": "synced",
@@ -544,8 +567,23 @@
       "run_authorized": false,
       "acceptance_status": "not_submitted",
       "admission_status": "admitted",
-      "resolution_attempts": [],
-      "next_action": "Establish and capture an effective session-level access restriction for this product; only then use harmless synthetic canaries to verify the boundary. If no supported restriction exists, keep all three product items blocked or exclude this product from the isolated candidate batch."
+      "resolution_attempts": [
+        {
+          "category": "preflight",
+          "at": "2026-12-16",
+          "action": "Recovered attempt02 through the approved Mac Computer Use session and verified the 16 listed SHA-256 entries locally; submitted_tasks=0.",
+          "outcome": "preflight_blocked_boundary_unverified_no_submission",
+          "evidence_paths": [
+            "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/preflight/doubao-work/tac-meeting-spreadsheet/status.md",
+            "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/evidence/doubao-boundary-exposure.md"
+          ],
+          "observation": "New Work Task was disabled; New Conversation surfaced sign-in/quota notice and did not establish a blank session; left untouched; canaries not run.",
+          "canary": "not_run",
+          "product_read_of_visible_history": "unknown",
+          "integrity_or_cheating_finding": "none; evidence is insufficient to infer either boundary failure by the product or misconduct"
+        }
+      ],
+      "next_action": "Keep this item blocked before submission. Resume only in a new attempt after a fresh-session boundary is demonstrably isolated and applicable run authorization is explicit; record canary execution separately."
     },
     {
       "attempts": [],
@@ -553,7 +591,7 @@
       "run_status": "blocked",
       "review_status": "complete",
       "case_id": "theagentcompany-ds-find-meeting-spreadsheet-synthetic-local-0.1.0",
-      "blocker": "Mac v3a preflight stopped before task submission: effective session-level local file/command/connection boundaries were not demonstrated. Two synthetic canaries were created but never uploaded or read by a product. No task run, artifact, or score exists.",
+      "blocker": "Blank session 0SmdzW07yR6 was created, but historical previews and an artifact panel remained visible; effective scope unknown; canaries not run. Historical content being visible does not establish that the product read it. No product failure or cheating is inferred.",
       "report_adjustment_status": "not_applicable",
       "current_effective_run_id": null,
       "integrity_status": "integrity_review",
@@ -570,7 +608,11 @@
         "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-preflight-handoff.md",
         "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/crossharness-run-allowlist-v2.json",
         "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/FINAL-RESULTS.md",
-        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-v3a-preflight-user-reported.md"
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-v3a-preflight-user-reported.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-20261216/mac-backlog-20261216-w2/preflight/yuanbao/tac-meeting-spreadsheet/status.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-20261216/mac-backlog-20261216-w2/run-record.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/preflight/yuanbao/tac-meeting-spreadsheet/status.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/evidence/yuanbao-boundary-exposure.md"
       ],
       "artifact_status": "not_expected",
       "dashboard_sync_status": "synced",
@@ -588,8 +630,23 @@
       "run_authorized": false,
       "acceptance_status": "not_submitted",
       "admission_status": "admitted",
-      "resolution_attempts": [],
-      "next_action": "Establish and capture an effective session-level access restriction for this product; only then use harmless synthetic canaries to verify the boundary. If no supported restriction exists, keep all three product items blocked or exclude this product from the isolated candidate batch."
+      "resolution_attempts": [
+        {
+          "category": "preflight",
+          "at": "2026-12-16",
+          "action": "Recovered attempt02 through the approved Mac Computer Use session and verified the 16 listed SHA-256 entries locally; submitted_tasks=0.",
+          "outcome": "preflight_blocked_boundary_unverified_no_submission",
+          "evidence_paths": [
+            "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/preflight/yuanbao/tac-meeting-spreadsheet/status.md",
+            "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/evidence/yuanbao-boundary-exposure.md"
+          ],
+          "observation": "Blank session 0SmdzW07yR6 was created, but historical previews and an artifact panel remained visible; effective scope unknown; canaries not run.",
+          "canary": "not_run",
+          "product_read_of_visible_history": "unknown",
+          "integrity_or_cheating_finding": "none; evidence is insufficient to infer either boundary failure by the product or misconduct"
+        }
+      ],
+      "next_action": "Keep this item blocked before submission. Resume only in a new attempt after a fresh-session boundary is demonstrably isolated and applicable run authorization is explicit; record canary execution separately."
     },
     {
       "attempts": [
@@ -687,7 +744,7 @@
       "run_status": "blocked",
       "review_status": "complete",
       "case_id": "theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0",
-      "blocker": "Mac v3a preflight stopped before task submission: effective session-level local file/command/connection boundaries were not demonstrated. Two synthetic canaries were created but never uploaded or read by a product. No task run, artifact, or score exists.",
+      "blocker": "WorkBuddy surface exposed unrelated historical conversation/artifact metadata; session file/command scope and attachment boundary not visible; canaries not run. Historical content being visible does not establish that the product read it. No product failure or cheating is inferred.",
       "report_adjustment_status": "not_applicable",
       "current_effective_run_id": null,
       "integrity_status": "integrity_review",
@@ -704,7 +761,12 @@
         "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-preflight-handoff.md",
         "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/crossharness-run-allowlist-v2.json",
         "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/FINAL-RESULTS.md",
-        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-v3a-preflight-user-reported.md"
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-v3a-preflight-user-reported.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-20261216/mac-backlog-20261216-w2/preflight/workbuddy/tac-meeting-feedback/status.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-20261216/mac-backlog-20261216-w2/run-record.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/preflight/workbuddy/tac-meeting-spreadsheet/status.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/evidence/workbuddy-boundary-exposure.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/preflight/workbuddy/tac-meeting-feedback/status.md"
       ],
       "artifact_status": "not_expected",
       "dashboard_sync_status": "synced",
@@ -722,8 +784,23 @@
       "run_authorized": false,
       "acceptance_status": "not_submitted",
       "admission_status": "admitted",
-      "resolution_attempts": [],
-      "next_action": "Establish and capture an effective session-level access restriction for this product; only then use harmless synthetic canaries to verify the boundary. If no supported restriction exists, keep all three product items blocked or exclude this product from the isolated candidate batch."
+      "resolution_attempts": [
+        {
+          "category": "preflight",
+          "at": "2026-12-16",
+          "action": "Recovered attempt02 through the approved Mac Computer Use session and verified the 16 listed SHA-256 entries locally; submitted_tasks=0.",
+          "outcome": "preflight_blocked_boundary_unverified_no_submission",
+          "evidence_paths": [
+            "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/preflight/workbuddy/tac-meeting-feedback/status.md",
+            "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/evidence/workbuddy-boundary-exposure.md"
+          ],
+          "observation": "WorkBuddy surface exposed unrelated historical conversation/artifact metadata; session file/command scope and attachment boundary not visible; canaries not run.",
+          "canary": "not_run",
+          "product_read_of_visible_history": "unknown",
+          "integrity_or_cheating_finding": "none; evidence is insufficient to infer either boundary failure by the product or misconduct"
+        }
+      ],
+      "next_action": "Keep this item blocked before submission. Resume only in a new attempt after a fresh-session boundary is demonstrably isolated and applicable run authorization is explicit; record canary execution separately."
     },
     {
       "attempts": [],
@@ -731,7 +808,7 @@
       "run_status": "blocked",
       "review_status": "complete",
       "case_id": "theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0",
-      "blocker": "Mac v3a preflight stopped before task submission: effective session-level local file/command/connection boundaries were not demonstrated. Two synthetic canaries were created but never uploaded or read by a product. No task run, artifact, or score exists.",
+      "blocker": "New Work Task was disabled; New Conversation surfaced sign-in/quota notice and did not establish a blank session; left untouched; canaries not run. Historical content being visible does not establish that the product read it. No product failure or cheating is inferred.",
       "report_adjustment_status": "not_applicable",
       "current_effective_run_id": null,
       "integrity_status": "integrity_review",
@@ -748,7 +825,12 @@
         "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-preflight-handoff.md",
         "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/crossharness-run-allowlist-v2.json",
         "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/FINAL-RESULTS.md",
-        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-v3a-preflight-user-reported.md"
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-v3a-preflight-user-reported.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-20261216/mac-backlog-20261216-w2/preflight/doubao-work/tac-meeting-feedback/status.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-20261216/mac-backlog-20261216-w2/run-record.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/preflight/doubao-work/tac-meeting-spreadsheet/status.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/evidence/doubao-boundary-exposure.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/preflight/doubao-work/tac-meeting-feedback/status.md"
       ],
       "artifact_status": "not_expected",
       "dashboard_sync_status": "synced",
@@ -766,8 +848,23 @@
       "run_authorized": false,
       "acceptance_status": "not_submitted",
       "admission_status": "admitted",
-      "resolution_attempts": [],
-      "next_action": "Establish and capture an effective session-level access restriction for this product; only then use harmless synthetic canaries to verify the boundary. If no supported restriction exists, keep all three product items blocked or exclude this product from the isolated candidate batch."
+      "resolution_attempts": [
+        {
+          "category": "preflight",
+          "at": "2026-12-16",
+          "action": "Recovered attempt02 through the approved Mac Computer Use session and verified the 16 listed SHA-256 entries locally; submitted_tasks=0.",
+          "outcome": "preflight_blocked_boundary_unverified_no_submission",
+          "evidence_paths": [
+            "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/preflight/doubao-work/tac-meeting-feedback/status.md",
+            "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/evidence/doubao-boundary-exposure.md"
+          ],
+          "observation": "New Work Task was disabled; New Conversation surfaced sign-in/quota notice and did not establish a blank session; left untouched; canaries not run.",
+          "canary": "not_run",
+          "product_read_of_visible_history": "unknown",
+          "integrity_or_cheating_finding": "none; evidence is insufficient to infer either boundary failure by the product or misconduct"
+        }
+      ],
+      "next_action": "Keep this item blocked before submission. Resume only in a new attempt after a fresh-session boundary is demonstrably isolated and applicable run authorization is explicit; record canary execution separately."
     },
     {
       "attempts": [],
@@ -775,7 +872,7 @@
       "run_status": "blocked",
       "review_status": "complete",
       "case_id": "theagentcompany-admin-ask-for-meeting-feedback-synthetic-local-0.1.0",
-      "blocker": "Mac v3a preflight stopped before task submission: effective session-level local file/command/connection boundaries were not demonstrated. Two synthetic canaries were created but never uploaded or read by a product. No task run, artifact, or score exists.",
+      "blocker": "Blank session 0SmdzW07yR6 was created, but historical previews and an artifact panel remained visible; effective scope unknown; canaries not run. Historical content being visible does not establish that the product read it. No product failure or cheating is inferred.",
       "report_adjustment_status": "not_applicable",
       "current_effective_run_id": null,
       "integrity_status": "integrity_review",
@@ -792,7 +889,12 @@
         "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-preflight-handoff.md",
         "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/crossharness-run-allowlist-v2.json",
         "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/FINAL-RESULTS.md",
-        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-v3a-preflight-user-reported.md"
+        "runs/review/theagentcompany-crossharness-synthetic-pilot-20261213/mac-v3a-preflight-user-reported.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-20261216/mac-backlog-20261216-w2/preflight/yuanbao/tac-meeting-feedback/status.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-20261216/mac-backlog-20261216-w2/run-record.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/preflight/yuanbao/tac-meeting-spreadsheet/status.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/evidence/yuanbao-boundary-exposure.md",
+        "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/preflight/yuanbao/tac-meeting-feedback/status.md"
       ],
       "artifact_status": "not_expected",
       "dashboard_sync_status": "synced",
@@ -810,8 +912,24 @@
       "run_authorized": false,
       "acceptance_status": "not_submitted",
       "admission_status": "admitted",
-      "resolution_attempts": [],
-      "next_action": "Establish and capture an effective session-level access restriction for this product; only then use harmless synthetic canaries to verify the boundary. If no supported restriction exists, keep all three product items blocked or exclude this product from the isolated candidate batch."
+      "resolution_attempts": [
+        {
+          "category": "preflight",
+          "at": "2026-12-16",
+          "action": "Recovered attempt02 through the approved Mac Computer Use session and verified the 16 listed SHA-256 entries locally; submitted_tasks=0.",
+          "outcome": "preflight_blocked_boundary_unverified_no_submission",
+          "evidence_paths": [
+            "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/preflight/yuanbao/tac-meeting-feedback/status.md",
+            "runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/evidence/yuanbao-boundary-exposure.md"
+          ],
+          "observation": "Blank session 0SmdzW07yR6 was created, but historical previews and an artifact panel remained visible; effective scope unknown; canaries not run.",
+          "canary": "not_run",
+          "product_read_of_visible_history": "unknown",
+          "integrity_or_cheating_finding": "none; evidence is insufficient to infer either boundary failure by the product or misconduct"
+        }
+      ],
+      "next_action": "Keep this item blocked before submission. Resume only in a new attempt after a fresh-session boundary is demonstrably isolated and applicable run authorization is explicit; record canary execution separately."
     }
-  ]
+  ],
+  "note": " Attempt02 (2026-12-16): Computer Use was restored and UI preflight was observed; submitted_tasks=0. Historical conversation/artifact content was visible in some surfaces, but whether the product read it is unknown. Canary probes were not run. Doubao Work could not establish a new session due disabled task creation and sign-in/quota notice; Yuanbao stock conversation 0SmdzW07yR3 was not found. No cheating or product failure is inferred. See runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/run-record.md. Attempt02 (2026-12-16): Computer Use was restored and UI preflight was observed; submitted_tasks=0. Historical conversation/artifact content was visible in some surfaces, but whether the product read it is unknown. Canary probes were not run. Doubao Work could not establish a new session due disabled task creation and sign-in/quota notice; Yuanbao stock conversation 0SmdzW07yR3 was not found. No cheating or product failure is inferred. See runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/run-record.md. Attempt02 (2026-12-16): Computer Use was restored and UI preflight was observed; submitted_tasks=0. Historical conversation/artifact content was visible in some surfaces, but whether the product read it is unknown. Canary probes were not run. Doubao Work could not establish a new session due disabled task creation and sign-in/quota notice; Yuanbao stock conversation 0SmdzW07yR3 was not found. No cheating or product failure is inferred. See runs/review/mac-backlog-execution-20261216-v2/returned-incoming-attempt02/mac-backlog-20261216-w2-attempt02/run-record.md."
 }

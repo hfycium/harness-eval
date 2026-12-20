@@ -315,6 +315,13 @@
           '## 回报格式', '完成后请提交：摘要、变更文件、产物/证据路径、阻塞项、注意事项。不要自行宣布验收；主对话负责最终验收。'
         ].join('\n');
       },
+      prepareManualHandoff: async () => {
+        fail('MANUAL_MODE_REQUIRES_SQLITE_SERVICE', '手动派发需要本机协作 SQLite 服务；当前页面没有连接共享库，不会写入本地副本');
+      },
+      submitManualResult: async () => {
+        fail('MANUAL_MODE_REQUIRES_SQLITE_SERVICE', '手动回填需要本机协作 SQLite 服务；当前页面没有连接共享库，不会写入本地副本');
+      },
+      readManualStatus: async () => ({ count: 0, items: [] }),
       exportJSON: () => JSON.stringify(read(), null, 2),
       previewImport,
       importJSON: async (raw, actor, expectedRevision) => {

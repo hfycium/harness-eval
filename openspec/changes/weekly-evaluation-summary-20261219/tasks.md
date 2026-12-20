@@ -1,0 +1,4 @@
+- [x] Extract and reconcile weekly work-item submissions with raw run and score evidence.
+- [x] Publish per-run data, product/task totals, seven-dimension coverage and denominator notes.
+- [x] Index evidence and preserve an incremental V1 update slot.
+- [x] Run `openspec.cmd validate weekly-evaluation-summary-20261219 --type change --strict --no-interactive`; passed.

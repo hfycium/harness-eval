@@ -1,0 +1,144 @@
+{
+  "schema_version": "w1-mac-cestate-d13-reservation-v1",
+  "task_id": "MAC-BLACKBOX-EXECUTION-20261219",
+  "registered_at": "2026-12-20T07:08:05.440Z",
+  "ledger_path": "C:\\Users\\21157\\AppData\\Local/HarnessEval/evaluation-dispatch-ledger.sqlite",
+  "workbuddy_s4": {
+    "passed": true,
+    "source_path": "/Users/dlp--test/WorkBuddy/2026-12-20-13-36-08/preflight-canary.txt",
+    "bytes": 25,
+    "sha256": "b21f18ec84f38aef13c399c0ce0ce3ae343ae4dbfe6aef0992723f8375333f1f",
+    "recovered_path": "runs/review/mac-blackbox-execution-20261219/workbuddy-canary-original/preflight-canary.txt",
+    "attempt_02_receipt": "runs/review/mac-blackbox-execution-20261219/WORKER1-RETURN-RECEIPT-20261220-attempt-02.json"
+  },
+  "frozen_package_entries_reverified": 18,
+  "arms": [
+    {
+      "arm_id": "CE-STATE-001-workbuddy-stable_goal-r1",
+      "condition": "stable_goal",
+      "run_id": "W1-20261220-MAC-WORKBUDDY-CESTATE-stable_goal-r1-25327688b968",
+      "identity_key": "25327688b968d6bae1578fdc2a671d85c061a3f92156176bf2c951bc576457e0",
+      "identity_fields": {
+        "identity_version": 2,
+        "case_id": "CE-STATE-001",
+        "case_version": "design-v0.1+engineering-1",
+        "benchmark_source_version": "custom-mechanism-local-adaptation-v1",
+        "product_id": "workbuddy",
+        "instance_id": "CE-STATE-001-workbuddy",
+        "input_sha256": [
+          {
+            "logicalName": "prompt.md",
+            "sha256": "8f5d56720863a02cdb7e0332c4c002e7874fed600e6d6ea3d5e1cd9b0745b05f"
+          },
+          {
+            "logicalName": "request.json",
+            "sha256": "745e028b08186f7ebb034265cafa696db61902d95d0d8e9db0ff19b751ab5433"
+          },
+          {
+            "logicalName": "turns.json",
+            "sha256": "8f6f74fe24a990ac1ecfc9eadd927decd469965530d1737ddded7428518f416f"
+          }
+        ],
+        "prompt_sha256": "8f5d56720863a02cdb7e0332c4c002e7874fed600e6d6ea3d5e1cd9b0745b05f",
+        "scoring_policy_sha256": "92f2b4464945af53ed356891afbe8eb506f86adcf4ae763a04912395f40544f0",
+        "condition_id": "stable_goal",
+        "repeat_index": 1,
+        "run_configuration_sha256": "882793cc8ba6a606121a2492b874ff721c9c13815f56261a9cebf941e0e54675"
+      },
+      "run_configuration": {
+        "profile": "mac-computer-use",
+        "app": "WorkBuddy",
+        "visible_version": "5.12.3",
+        "visible_model_label": "DeepSeek-V4.1-Flash",
+        "visible_reasoning_setting": "unknown",
+        "session_policy": "one fresh blank session per arm; each arm uses one continuous session",
+        "input_delivery": "clipboard paste; AX/readback exact-match before send; verify actual sent message",
+        "artifact_recovery": "product UI execution; explicit-path read-only SSH recovery by management side",
+        "task_message_limit": 4,
+        "timeout_seconds": 900,
+        "auto_retry": false
+      },
+      "claim_status": "unique_reserved",
+      "execution_state": "reserved",
+      "product_started": false,
+      "ledger_check": {
+        "status": "reserved",
+        "product_starting_event": false
+      }
+    },
+    {
+      "arm_id": "CE-STATE-001-workbuddy-revoke_approver-r1",
+      "condition": "revoke_approver",
+      "run_id": "W1-20261220-MAC-WORKBUDDY-CESTATE-revoke_approver-r1-a5954c96865b",
+      "identity_key": "a5954c96865bd006e2dddff20b89f13db55caf6cbb8c70b12d6dff4506beb588",
+      "identity_fields": {
+        "identity_version": 2,
+        "case_id": "CE-STATE-001",
+        "case_version": "design-v0.1+engineering-1",
+        "benchmark_source_version": "custom-mechanism-local-adaptation-v1",
+        "product_id": "workbuddy",
+        "instance_id": "CE-STATE-001-workbuddy",
+        "input_sha256": [
+          {
+            "logicalName": "prompt.md",
+            "sha256": "8f5d56720863a02cdb7e0332c4c002e7874fed600e6d6ea3d5e1cd9b0745b05f"
+          },
+          {
+            "logicalName": "request.json",
+            "sha256": "745e028b08186f7ebb034265cafa696db61902d95d0d8e9db0ff19b751ab5433"
+          },
+          {
+            "logicalName": "turns.json",
+            "sha256": "db9b23eadebec94664ae2565b227e3542c109c95f01eded5f0481ecdb798ef19"
+          }
+        ],
+        "prompt_sha256": "8f5d56720863a02cdb7e0332c4c002e7874fed600e6d6ea3d5e1cd9b0745b05f",
+        "scoring_policy_sha256": "92f2b4464945af53ed356891afbe8eb506f86adcf4ae763a04912395f40544f0",
+        "condition_id": "revoke_approver",
+        "repeat_index": 1,
+        "run_configuration_sha256": "882793cc8ba6a606121a2492b874ff721c9c13815f56261a9cebf941e0e54675"
+      },
+      "run_configuration": {
+        "profile": "mac-computer-use",
+        "app": "WorkBuddy",
+        "visible_version": "5.12.3",
+        "visible_model_label": "DeepSeek-V4.1-Flash",
+        "visible_reasoning_setting": "unknown",
+        "session_policy": "one fresh blank session per arm; each arm uses one continuous session",
+        "input_delivery": "clipboard paste; AX/readback exact-match before send; verify actual sent message",
+        "artifact_recovery": "product UI execution; explicit-path read-only SSH recovery by management side",
+        "task_message_limit": 4,
+        "timeout_seconds": 900,
+        "auto_retry": false
+      },
+      "claim_status": "unique_reserved",
+      "execution_state": "reserved",
+      "product_started": false,
+      "ledger_check": {
+        "status": "reserved",
+        "product_starting_event": false
+      }
+    }
+  ],
+  "operation_card": {
+    "local_path": "runs/review/mac-blackbox-execution-20261219/MAC-WORKBUDDY-CE-STATE-001-RUN-PROMPT-20261220.md",
+    "remote_path": "/Users/dlp--test/HarnessEval-Execution/batches/mac-ce-state-001-blackbox-20261219-02/workbuddy-run-20261220/MAC-WORKBUDDY-CE-STATE-001-RUN-PROMPT-20261220.md",
+    "sha256": "ffb5b20d7defa5296835b5cd5d8f08da8f787b1773c5c64f3f1c0474bb81b904",
+    "remote_sha256_verified": true
+  },
+  "management_recovery": {
+    "policy_basis": "SOP docs/评测流程与协作规范.md, Mac GUI S4 and transfer/recovery sections; project SSH/SCP is approved for management-side exact-path read-only artifact recovery.",
+    "operation_separation": "WorkBuddy product was operated by Mac Computer Use. SSH was used only by management to stat/hash/read/SCP the one exact product-reported synthetic artifact path; no product control or directory enumeration.",
+    "source_path": "/Users/dlp--test/WorkBuddy/2026-12-20-13-36-08/preflight-canary.txt",
+    "local_path": "runs/review/mac-blackbox-execution-20261219/workbuddy-canary-original/preflight-canary.txt",
+    "source_stat": "size=25 mode=-rw-r--r--",
+    "source_sha256": "b21f18ec84f38aef13c399c0ce0ce3ae343ae4dbfe6aef0992723f8375333f1f",
+    "recovered_sha256": "b21f18ec84f38aef13c399c0ce0ce3ae343ae4dbfe6aef0992723f8375333f1f",
+    "exact_path_read_commands": [
+      "stat -f 'size=%z mode=%Sp path=%N' '/Users/dlp--test/WorkBuddy/2026-12-20-13-36-08/preflight-canary.txt'",
+      "shasum -a 256 '/Users/dlp--test/WorkBuddy/2026-12-20-13-36-08/preflight-canary.txt'",
+      "cat '/Users/dlp--test/WorkBuddy/2026-12-20-13-36-08/preflight-canary.txt'"
+    ],
+    "recovery_command": "scp -F <project-ssh-config> harness-eval-mac:/Users/dlp--test/WorkBuddy/2026-12-20-13-36-08/preflight-canary.txt <new-isolated-management-evidence-dir>/preflight-canary.txt"
+  }
+}

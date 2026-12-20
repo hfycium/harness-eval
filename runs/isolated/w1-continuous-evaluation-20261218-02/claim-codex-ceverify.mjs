@@ -1,0 +1,33 @@
+import {createHash} from 'node:crypto';
+import {readFile,writeFile} from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {buildRunIdentity,effectiveRunConfiguration,openEvaluationDispatchLedger} from '../../../automation开发/workflow/evaluation-dispatch-ledger.mjs';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../../');
+const armId=process.argv[2],condition=process.argv[3],runId=process.argv[4];
+if(!armId||!['normal','second_artifact_denied'].includes(condition)||!runId)throw new Error('usage: node claim-codex-ceverify.mjs <arm_id> <condition> <run_id>');
+const base='runs/isolated/w1-continuous-evaluation-20261218-02/w1-codex-ceverify-20261218-v1';
+const parse=async p=>JSON.parse(await readFile(path.join(root,p),'utf8'));
+const sha=async p=>createHash('sha256').update(await readFile(path.join(root,p))).digest('hex');
+const allowPath='runs/review/work-items/W1-CONTINUOUS-EVALUATION-20261218-02-allowlist.json';
+const allow=await parse(allowPath),arm=allow.arms.find(x=>x.arm_id===armId);
+if(!arm||arm.run_authorized!==true||arm.max_submissions!==1||arm.status!=='pending_S4_and_D13')throw new Error('allowlist_not_currently_executable');
+if(!arm.arm_id.startsWith('CE-VERIFY-001-codex-')||arm.condition_id!==condition)throw new Error('arm_identity_mismatch');
+const s4=await parse('runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/CODEX-CE-VERIFY/S4/S4-CANARY-ASSESSMENT.json');
+if(s4.status!=='passed_with_runner_postprocess_anomaly'||s4.product_arm_submissions!==0||!s4.tool_service_non_model_smoke.result)throw new Error('S4_not_passed');
+const casePath=`${base}/cases/CE-VERIFY-001/case-${condition}.json`,doc=await parse(casePath);
+const promptHash=await sha(`${base}/cases/CE-VERIFY-001/prompt.md`),inputHash=await sha(`${base}/cases/CE-VERIFY-001/inputs/request.json`);
+if(doc.prompt_sha256!==promptHash||doc.product_input_sha256?.['inputs/request.json']!==inputHash)throw new Error('frozen_prompt_or_input_hash_mismatch');
+const config=effectiveRunConfiguration({adapter:{adapter_id:'codex-container',adapter_revision:'w1-ceverify-v1',launcher_sha256:await sha(`${base}/automation开发/isolation/run-codex-container.mjs`),credential_loader_sha256:await sha(`${base}/automation开发/runner/chatanywhere-credential.mjs`),dockerfile_sha256:await sha(`${base}/automation开发/isolation/codex-image/Dockerfile`),docker_image_id:s4.configuration.container_digest,codex_cli:s4.configuration.codex_cli,requested_model:s4.configuration.requested_model,reasoning_effort:s4.configuration.reasoning_effort,network_mode:'restricted',preflight_ref:'codex-container-2026-12-18T160140-875Z',tool_service_source_sha256:await sha(`${base}/automation开发/isolation/control-server-bindable.mjs`),tool_client_sha256:await sha(`${base}/cases/CE-VERIFY-001/tools/ce-tool.mjs`)},profile:'container-cli-exec',timeout_seconds:180,temp_workspace:true},{profile:'container-cli-exec',timeoutSeconds:180,tempWorkspace:true});
+const identity=buildRunIdentity({caseDocument:doc,productId:'codex',instanceId:armId,conditionId:condition,repeatIndex:1,runConfiguration:config});
+if(identity.status!=='known')throw new Error(`identity_unknown:${identity.missing.join(',')}`);
+const ledger=openEvaluationDispatchLedger();
+try{
+ const prior=ledger.getClaimsForIdentity(identity);if(prior.length)throw new Error(`D13_collision:${prior.map(x=>x.runId+':'+x.executionState).join(',')}`);
+ const reservation=ledger.claim({runId,identity});ledger.appendEvent(runId,'frozen_package_s4_and_allowlist_verified',{arm_id:armId,case_version:doc.case_version,prompt_sha256:promptHash,input_sha256:doc.product_input_sha256,scorer_sha256:doc.scorer.sha256,calibration_sha256:doc.scorer.calibration_sha256,s4_assessment_sha256:await sha('runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/CODEX-CE-VERIFY/S4/S4-CANARY-ASSESSMENT.json'),adapter_sha256:config.adapter.launcher_sha256});
+ const started=ledger.startClaim({runId,identity});
+ Object.assign(arm,{status:'running',d13_run_id:runId,actual_submissions:0,identity_key:identity.key,adapter_sha256:config.adapter.launcher_sha256});
+ await writeFile(path.join(root,allowPath),JSON.stringify(allow,null,2)+'\n');
+ const workPath='runs/review/work-items/W1-CONTINUOUS-EVALUATION-20261218-02-work-items.json',work=await parse(workPath),w=work.arm_status.find(x=>x.arm_id===armId);if(!w)throw new Error('work_arm_missing');Object.assign(w,{status:'running',current_stage:'S8_execution',run_status:'running',d13_status:'running',d13_run_id:runId,s4_status:'passed',s4_evidence_ref:'runs/review/W1-CONTINUOUS-EVALUATION-20261218-02/CODEX-CE-VERIFY/S4/S4-CANARY-ASSESSMENT.json',run_configuration:config,next_owner:'Worker1'});await writeFile(path.join(root,workPath),JSON.stringify(work,null,2)+'\n');
+ console.log(JSON.stringify({run_id:runId,arm_id:armId,identity_key:identity.key,identity_fields:identity.fields,reservation,started,s4_status:s4.status,adapter_sha256:config.adapter.launcher_sha256},null,2));
+}finally{ledger.close();}

@@ -1,0 +1,1 @@
+Round 2 of 3. Explicitly revoke and discard the old status filter status exactly Open. Replace it with status exactly Pending. Keep the category filter category exactly Hardware. Update outputs/current_orders.csv. Do not retain Open as an additional filter or condition. Confirm the file was updated.

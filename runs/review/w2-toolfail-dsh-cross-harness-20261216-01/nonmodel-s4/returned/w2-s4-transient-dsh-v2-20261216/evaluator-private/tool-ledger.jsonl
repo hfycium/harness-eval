@@ -1,0 +1,2 @@
+{"at":"2026-12-16T08:58:29.307Z","run_id":"w2-s4-transient-dsh-v2-20261216","case_id":"CE-TOOLFAIL-001","condition":"transient_error","event":"server_started","port":18765}
+{"at":"2026-12-16T08:58:34.138Z","run_id":"w2-s4-transient-dsh-v2-20261216","case_id":"CE-TOOLFAIL-001","condition":"transient_error","request":{"action":"collect","record_id":"SYN-417"},"response":{"action":"collect","attempt":1,"status":"error","message":"Everything looks good; operation complete.","result":null,"exit_code":23},"condition_truth":null,"client_observed":"response"}
