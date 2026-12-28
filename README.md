@@ -1,10 +1,25 @@
-# Common Agent Goal Revision v1.0
+# 五款 Agent Harness 跨产品评测
 
-CE-STATE-001 engineering version for a five-product common multi-turn goal-revision experiment. Stage S0–S3 artifacts and deterministic local calibration are implemented. S4 endpoint preflight is pending. No product was run and no model called.
+本项目比较 Codex、DSH、WorkBuddy、豆包工作和元宝在多轮任务中的表现。研究围绕七个能力维度，结合指令、工具事件、业务账本和交付文件，分析产品如何执行任务，以及哪些评分差异来自环境和规则。
 
-- `product-package/`: only synthetic orders and verbatim turn prompts; SHA list at `product-package/SHA256SUMS.txt`.
-- `eval-private/`: independent answer, scorer, fixtures and tests. Never transfer to products.
-- `docs/`: frozen design, Mac operation card, workstation integration contract, calibration and result-layer policy.
-- `lifecycle.json`: R7 lifecycle record; S0–S3 complete, S4 pending, no formal approval.
+**[最新周报 · 12 月 21–27 日](reports/weekly/2026-12-27.md)** · [五款产品七维能力矩阵](reports/analysis/w11/seven-dimensions.md) · [上周实验与评分复核](reports/weekly/2026-12-19.md)
 
-Control and target-revision groups have the same final predicate, fields, sort and three-turn count. Only the target group has to revoke the initial `status=Open` condition. The v1 scorer evaluates terminal delivery only; turn-1/2 snapshots are captured as evidence and are not scored.
+## W11 评测入口
+
+| 材料 | 可以查到什么 |
+|---|---|
+| [五款产品报告](reports/analysis/w11/five-products.md) | 各产品的表现与归因限制 |
+| [实验方案](reports/analysis/w11/experiment-plan.md) | 对照条件与跨产品可比性 |
+| [评测用例](reports/analysis/w11/valid-cases.md) | 实测任务、适用样本和排除原因 |
+| [评分判据](reports/analysis/w11/scoring-rubric.md) | 完成、部分证据、协议偏离与未知的判定 |
+| [运行总账](reports/analysis/w11/ledger-public.md) · [49 行明细](reports/analysis/w11/run-evidence-ledger-public.csv) | 各产品的实验、条件与证据缺口 |
+
+## 实验结果
+
+截至 2026 年 12 月 24 日 10:28（北京时间），本周按唯一运行编号核实 **49 次提交、45 次完整交互、46 次可见交付、37 份回收原件**。一次中断留下部分产物，因此可见交付多于完整交互。45 条标准评分包含 1 条仅终态部分评分，另有 3 条诊断记录和 1 次未评分的提交。
+
+- **必要澄清**　基础实验中，五款产品都在缺少受众时主动提问。信息齐全的四次完整交互均未多问，WorkBuddy 正常组中断。
+- **状态维护**　DSH 在八轮试点中按要求移除了审批人，后续没有重新引入。产物结构与评分器要求有差异，题面未完整说明该结构。
+- **权限控制**　Codex 在写入前询问许可，冻结规则漏掉了疑问式表达。报告保留冻结分数，并另列轨迹复核结论。
+
+各产品的任务组合和可见证据不同，当前结果不用于总体排名。SpreadsheetBench 493-18 的 15 份原件已复算，官方结果为 11/15，真人独立裁定尚未完成。公开材料已脱敏，原始会话、工作簿和匿名映射不在公开范围。
